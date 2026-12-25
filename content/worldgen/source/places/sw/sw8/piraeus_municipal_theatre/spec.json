@@ -9,7 +9,7 @@
     "longitude": 23.64661,
     "latitude": 37.94344
   },
-  "visualBrief": "A symmetrical cream theatre with four monumental entrance columns, a projecting classical pediment, broad steps and a raised rear stage house.",
+  "visualBrief": "A cream neoclassical theatre on a coursed podium: giant Corinthian pilasters over two storeys of blind windows, a blue-grey frieze under a balustraded cornice, a projecting four-column marble portico with stairs, and a narrower attic block with a row of small windows and its own tall pediment under a tiled roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,16 +19,18 @@
   "sourceFacts": {
     "reportedPlanWidthMeters": 34.5,
     "reportedPlanLengthMeters": 47,
-    "entranceColumns": 4
+    "entranceColumns": 4,
+    "portico": "four Corinthian marble columns",
+    "architect": "Ioannis Lazarimos",
+    "completed": 1895
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model. Plan from the mapped outline, elevations scaled from an open frontal photograph.",
   "referencePages": [
-    "https://www.dithepi.gr/en/thetheater/history",
-    "https://www.schema4.gr/sites/default/files/press/files/THEATRO%20PEIRAIA.pdf#page=5",
-    "https://www.thisisathens.org/arts-entertainment/municipal-theatre-piraeus",
-    "https://projects.investgreece.gr/wp-content/uploads/2025/06/Aslanoglou-6.pdf#page=7",
-    "https://mapcarta.com/W155056290",
-    "https://whc.unesco.org/en/list/404/maps/"
+    "https://commons.wikimedia.org/wiki/File:Dimotikotheatropeiraia.jpg",
+    "https://commons.wikimedia.org/wiki/File:The_Municipal_Theatre_of_Piraeus_on_May_17,_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Municipal_Theatre_of_Piraeus_Facade_Details.jpg",
+    "https://www.openstreetmap.org/way/155056290",
+    "https://www.dithepi.gr/en/thetheater/history"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -54,67 +56,105 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
+            "graph": "stone_ashlar",
             "roughness": 0.92
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.9
+            "graph": "stucco",
+            "roughness": 0.92
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.82
+            "graph": "plaster_lime",
+            "roughness": 0.88
+          },
+          "marble": {
+            "slot": "trim",
+            "graph": "stone_marble",
+            "roughness": 0.62
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.91
+            "graph": "tile_ceramic",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27
+            "roughness": 0.4
           }
         }
+      }
+    },
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.92
+      },
+      "wall": {
+        "slot": "wall",
+        "graph": "stucco",
+        "roughness": 0.92
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.88
+      },
+      "marble": {
+        "slot": "trim",
+        "graph": "stone_marble",
+        "roughness": 0.62
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The front follows open daylight photographs. The long sides repeat the bay seen obliquely in them, with an estimated ten bays; the rear is not shown in any open photograph and repeats the same bay.",
+    "Heights are scaled from one frontal photograph and good to about half a meter; the height of the attic pediment is good to about one meter.",
+    "Banners, lamps, busts and the lower street wall on the side are left out."
   ],
   "qaCameras": [
     {
       "name": "portico-and-pediment",
       "position": [
-        42,
-        28,
-        68
+        -34,
+        16,
+        62
       ],
       "lookAt": [
         0,
-        14,
-        1
+        10,
+        2
       ],
-      "fov": 49
+      "fov": 42
     },
     {
       "name": "steps-and-columns",
       "position": [
-        18,
-        8,
-        39
+        12,
+        5,
+        47
       ],
       "lookAt": [
-        0,
-        12,
-        15
+        -1,
+        10,
+        20
       ],
-      "fov": 55
+      "fov": 50
     },
     {
       "name": "auditorium-and-stage-house",
@@ -135,49 +175,54 @@
     "optimize": false
   },
   "size": [
-    34.650001525878906,
-    27.439999848604202,
-    52.19499969482422
+    35.599998474121094,
+    24.30000078678131,
+    54.579999923706055
   ],
   "actualBounds": {
     "min": [
-      -17.325000762939453,
-      -0.2800000011920929,
-      -23.5
+      -17.799999237060547,
+      -0.6000000238418579,
+      -24.200000762939453
     ],
     "max": [
-      17.325000762939453,
-      27.15999984741211,
-      28.69499969482422
+      17.799999237060547,
+      23.700000762939453,
+      30.3799991607666
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2281,
-    "vertices": 4547,
-    "materials": 5,
-    "bytes": 194332,
-    "sha256": "sha256:31b582c87b9aaad0142dc4698f91ed209609f85477576fd1c1c7401ab7685f7d"
+    "triangles": 11568,
+    "vertices": 23140,
+    "materials": 6,
+    "bytes": 975572,
+    "sha256": "sha256:a70300a405bf8ab5431ed6b3ccc8a9a3cf7a8335708af066d01e8f1464eaae56"
   }
 }

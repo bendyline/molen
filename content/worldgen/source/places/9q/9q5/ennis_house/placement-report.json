@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ennis_house",
+  "inputHash": "sha256:f7705604a5e062d8ddd38d14601ad7d8971716757c78b2915acb168ed3c2ac7b",
+  "sourceHash": "sha256:676b41ead373cb7cf75f60ddfc53a043967ee67725d70f6071615336a856c6b6",
+  "runtimeHash": "sha256:34f1e1e4092573f37b63fcf2d1661e01fea6ed73f770232c28041e17c02e8e24",
+  "placementHash": "sha256:6aa2f3112daa6e54ef7358acaa85597b81e08f2b918a3db32524f44a11b2fc7d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "ennis-house",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ennis-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -22.3,
+    "baseElevation": 251.92,
+    "groundAtAnchor": 252.23,
+    "siteGrades": [],
+    "planM2": 1177,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.692,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 5.5,
+      "buildings": [
+        {
+          "osm": "way/426658114",
+          "id": 35184798746946,
+          "areaM2": 1480,
+          "covered": 0.73
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.05,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.62,
+      "gapP95": -2.27,
+      "gapMax": -1.57,
+      "zeroMin": -7.06,
+      "zeroP50": 0.89,
+      "zeroMax": 5.55,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 254.71,
+      "groundAtAnchor": 254.04,
+      "gapP50": -5.8,
+      "gapMax": -0.67,
+      "zeroMin": -5.34,
+      "zeroP50": 1.69,
+      "zeroMax": 6.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped house (way 426658114, 1480 m²) goes. It covered the motor court and the entrance drive as if they were rooms; the model has the house, the garage wing and the terraces on the same outline with the court open, and only the drive outside the gate, about 100 m² at the north-west, has no part in it. The neighboring houses stay and Glendower Avenue passes outside. No edge is free and the terrace walls reach 4.5 m or more into the slope on the south. On the north-west the ground is too high: the garage wing is 4 to 5.5 m high, and the published terrain stands 2.4 to 4.1 m over its floor (regional terrain 1.5 to 3.7 m) and covers the north half of the motor court by up to 2.2 m. The low wall beside the drive at the north-west is buried whole. The terrain there needs a grade at the level of the court, 252 m, as far as the street gate."
+}

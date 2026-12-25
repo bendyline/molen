@@ -11,14 +11,74 @@
   "datum": "sea-level",
   "elevation": 0,
   "bounds": [
-    -8.610186697782996,
-    41.138322778223916,
-    -8.608822452219947,
-    41.14195916866677
+    -8.610218008,
+    41.138233841,
+    -8.608784355,
+    41.142016058
   ],
   "minLevel": 13,
   "status": "preview",
   "replaceFootprint": false,
+  "buildingCutout": {
+    "outline": [
+      [
+        -54.35,
+        -211.05
+      ],
+      [
+        -50.62,
+        -211.85
+      ],
+      [
+        -49.36,
+        -206.31
+      ],
+      [
+        -53.1,
+        -205.51
+      ]
+    ],
+    "outlines": [
+      [
+        [
+          -54.35,
+          -211.05
+        ],
+        [
+          -50.62,
+          -211.85
+        ],
+        [
+          -49.36,
+          -206.31
+        ],
+        [
+          -53.1,
+          -205.51
+        ]
+      ],
+      [
+        [
+          -56.61,
+          -210.36
+        ],
+        [
+          -48.36,
+          -212.3
+        ],
+        [
+          -47.57,
+          -208.34
+        ],
+        [
+          -55.56,
+          -206.41
+        ]
+      ]
+    ],
+    "minimumCoverage": 0.8,
+    "basis": "Two small mapped buildings at the north end of the upper deck (OSM ways 1079535081 and 1079535082). As generic blocks they would stand up through the deck; the modelled bridge end takes their place."
+  },
   "mapIdentity": {
     "wikidata": "Q1322447",
     "names": [
@@ -30,115 +90,138 @@
     "maxDistance": 94
   },
   "replaceRoads": {
-    "length": 179.160825,
+    "length": 187.8,
     "width": 8.04,
     "outline": [
       [
-        -14.758075410034145,
-        -71.90314746076375
+        -16.668924,
+        -79.980193
       ],
       [
-        26.488822589965853,
-        102.44505153923626
+        26.566908,
+        102.775116
       ],
       [
-        18.664793410034147,
-        104.29604246076374
+        18.742879,
+        104.626107
       ],
       [
-        -22.58210458996585,
-        -70.05215653923626
+        -24.492953,
+        -78.129202
       ]
     ],
     "deckHeights": [
-      5.3,
-      5.05
+      11.8,
+      11.7
     ],
     "deckEndpoints": [
       [
-        -18.67009,
-        -70.977652
+        -20.580939,
+        -79.054697
       ],
       [
-        22.576808,
-        103.370547
+        22.654894,
+        103.700611
       ]
     ],
     "deckProfile": [
       [
-        -18.67009,
-        5.3,
-        -70.977652
+        -20.580939,
+        11.8,
+        -79.054697
       ],
       [
-        22.576808,
-        5.05,
-        103.370547
+        22.654894,
+        11.7,
+        103.700611
       ]
     ],
     "bridgeFeatureIds": [
       35184537749591,
-      35185064339110,
-      35184411768724
+      35185064339110
+    ],
+    "approachFeatureIds": [
+      35184403661735,
+      35184470924680,
+      35185064339113,
+      35184411790674
     ],
     "additionalDecks": [
       {
-        "length": 408.249982,
-        "width": 11.25,
+        "length": 413.7,
+        "width": 10.3,
         "outline": [
           [
-            -47.34703267124364,
-            -213.3173604908929
+            -48.108763,
+            -214.677652
           ],
           [
-            47.46214832875636,
-            183.77112750910715
+            47.966093,
+            187.711851
           ],
           [
-            36.51972167124364,
-            186.38375049089285
+            37.850427,
+            190.127076
           ],
           [
-            -58.289459328756365,
-            -210.70473750910713
+            -58.224428,
+            -212.262427
           ]
         ],
         "deckHeights": [
-          66.64,
-          65.91
+          60.48,
+          61.04
         ],
         "deckEndpoints": [
           [
-            -52.818246,
-            -212.011049
+            -53.166596,
+            -213.470039
           ],
           [
-            41.990935,
-            185.077439
+            42.90826,
+            188.919464
           ]
         ],
         "deckProfile": [
           [
-            -52.818246,
-            66.64,
-            -212.011049
+            -53.166596,
+            60.48,
+            -213.470039
           ],
           [
-            41.990935,
-            65.91,
-            185.077439
+            -11.016278,
+            62.24,
+            -36.932222
+          ],
+          [
+            0.595379,
+            62.3,
+            11.700785
+          ],
+          [
+            14.529369,
+            62.22,
+            70.060394
+          ],
+          [
+            42.90826,
+            61.04,
+            188.919464
           ]
         ],
         "bridgeFeatureIds": [
           35184470924813,
           35184611000123,
-          35184403661817,
-          35185064339110,
-          35184411768724
+          35184403661817
+        ],
+        "approachFeatureIds": [
+          35184470924863,
+          35184704849421,
+          35184470924761
         ]
       }
     ]
   },
   "source": "https://www.openstreetmap.org/relation/1712632",
-  "note": "Upper and lower deck axes are separately aligned to their archived paths. Replacement applies only to the corresponding bridge features. The banks, mapped lines beyond the deck and other buildings remain host content."
+  "note": "Upper and lower deck follow their own mapped lines, ways 98835981 and 165660759. Heights are metres above the sea from the Portuguese lidar survey of 2024: upper deck 60.5 m at the north end, 62.3 m over the river, 61.1 m at the south end; lower deck 11.8 to 11.7 m. The metro (way 31572985) and the walkways use the upper deck, the road and two pavements the lower. Each deck replaces only its own bridge ways and the first metres of the streets that meet it. The houses under the northern half of the upper deck stand on the slope below it and stay."
 }

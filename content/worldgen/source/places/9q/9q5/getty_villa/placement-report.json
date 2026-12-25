@@ -1,0 +1,119 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.getty_villa",
+  "inputHash": "sha256:1b6a5be6e9e8ad4388367693390722349ef5d8f3b40484109788ccbda9cec97c",
+  "sourceHash": "sha256:a80fdc9e9422d9b2a14aee4039598dbfac3c03069c718a04b5b4354a338a5a97",
+  "runtimeHash": "sha256:9575eeafdd46b927075b23850921a06ad4b4226da66269646cfc1f84210146d5",
+  "placementHash": "sha256:7890b74ee9b9ae9edcbbd76a4e6ae801f3a88b5070cbeca66686b7e255d33dde",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "getty-villa",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "getty-villa",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -34.4,
+    "baseElevation": 54.05,
+    "groundAtAnchor": 49.67,
+    "siteGrades": [],
+    "planM2": 5453,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.756,
+      "modelOutsideMapped": 0.24,
+      "centroidOffsetM": 8.7,
+      "buildings": [
+        {
+          "osm": "relation/6180870",
+          "id": 52776564314118,
+          "areaM2": 2861,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17667725",
+          "id": 52776575800973,
+          "areaM2": 1116,
+          "covered": 1
+        },
+        {
+          "osm": "way/1282343734",
+          "id": 35185654432566,
+          "areaM2": 211,
+          "covered": 1
+        },
+        {
+          "osm": "way/414614915",
+          "id": 35184786703747,
+          "areaM2": 460,
+          "covered": 0.41
+        },
+        {
+          "osm": "way/1282343733",
+          "id": 35185654432565,
+          "areaM2": 163,
+          "covered": 1
+        },
+        {
+          "osm": "way/1288908416",
+          "id": 35185660997248,
+          "areaM2": 74,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1288908418",
+          "id": 35185660997250,
+          "areaM2": 69,
+          "covered": 1
+        },
+        {
+          "osm": "way/1282343712",
+          "id": 35185654432544,
+          "areaM2": 41,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184978688513,
+        "osm": "way/606599681",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 320
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.09,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.37,
+      "gapP95": 4.21,
+      "gapMax": 5.76,
+      "zeroMin": -3.25,
+      "zeroP50": 3.55,
+      "zeroMax": 15.56,
+      "floatingRimShare": 0.29
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 54.79,
+      "groundAtAnchor": 50.63,
+      "gapP50": -1.46,
+      "gapMax": 6.79,
+      "zeroMin": -4.72,
+      "zeroP50": 2.24,
+      "zeroMax": 16.79,
+      "floatingRimShare": 0.28
+    }
+  },
+  "notes": "The mapped museum (relation 6180870), the outer peristyle (relation 17667725), its balconies and the long terrace roof at the south end (way 414614915) with its end pavilions go; the model has all of them, overlap 0.756, with garden and pool open between the colonnades. Two mapped garden arbors of 15 m² in the court go as well and are not in the model. The theater, café and neighbors stay. The ground does not fit: floor datum 54.05 m, while both open terrains fall to 46 m along the west colonnade and to 39 to 44 m at the south terrace, where the walls hang up to 4.5 m and 5.8 m free. The finer survey ground used for the model had only 2.5 m below the floor at the west colonnade and 7 m at the south terrace, so the terrain should be raised to about 51.5 m and 47 m there."
+}

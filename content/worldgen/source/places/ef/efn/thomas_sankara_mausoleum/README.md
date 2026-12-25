@@ -1,9 +1,7 @@
 # Thomas Sankara Mausoleum
 
-The completed laterite mausoleum has a 34 m dome, repeating terracotta masonry bays and paired ochre louvred gates. A modest red entrance pavilion fronts the dome.
+The mausoleum of 2025 on the grounds of the Conseil de l'Entente in Ouagadougou: a low oval drum of red brick with deep bays, a sloping canopy over the gate, and the winding entrance pavilion on the street side.
 
-Exterior height, bay openings and the reduced entry pavilion follow visible proportions. The memorial park and future tower are outside this asset.
-
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The model follows openly licensed photographs of May 2025 and January 2026 and the outlines that OpenStreetMap gives. They show the mausoleum without the tower, which is only planned. Sources and estimates: [open-review.md](reference-rights/open-review.md). The placement is explained in [site-reference.json](site-reference.json).
 
 `node content/worldgen/source/places/ef/efn/thomas_sankara_mausoleum/models/generate.mjs`

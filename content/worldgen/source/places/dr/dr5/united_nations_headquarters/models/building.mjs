@@ -41,14 +41,14 @@ const MARBLE = rgb('d6d2c6'),
   MARBLE_GREY = rgb('b9b7b0');
 const STONE = rgb('d3cab6'),
   STONE_TOP = rgb('dcd5c5');
-const GREEN = rgb('44786b'),
-  GREEN_LIT = rgb('78ae9d'),
-  GREEN_DARK = rgb('2e564d'),
-  SPANDREL = rgb('233d39'),
+const GREEN = rgb('43757a'),
+  GREEN_LIT = rgb('7aa9aa'),
+  GREEN_DARK = rgb('2d5256'),
+  SPANDREL = rgb('223a3e'),
   LINE = rgb('c3c8c2'),
   GRID = rgb('b3b1a7'),
   GRID_DARK = rgb('5c605c');
-const PANE = rgb('4c8781'),
+const PANE = rgb('4b8186'),
   PANE_DARK = rgb('27393a'),
   FRAME = rgb('4a4f4e');
 const ROOF = rgb('8c8c88'),
@@ -57,7 +57,9 @@ const ROOF = rgb('8c8c88'),
   TERRACE = rgb('b58f84'),
   UNIT = rgb('9b9a94'),
   LEAD = rgb('8a877e'),
-  LEAD_DARK = rgb('6f6c64');
+  LEAD_DARK = rgb('6f6c64'),
+  DOME_CAP = rgb('ccc8b8'),
+  DOME_SIDE = rgb('b3b0a1');
 const WHITE = rgb('e6e5df'),
   STEEL = rgb('3a4240'),
   DARK = rgb('191d1d'),
@@ -378,8 +380,8 @@ function assembly(out, detail) {
   // Two round housings at the north end, the box against the dome and its hatches.
   for (const z of [-53, -18.6]) {
     const n = detail === 3 ? 20 : detail === 2 ? 12 : 8;
-    lathe(out, 'lead', [174.6, z], [[21.5, 4.5, 4.5], [27.4, 4.5, 4.5]], n, LEAD_DARK, { capTop: detail < 2 });
-    if (detail > 1) lathe(out, 'lead', [174.6, z], [[27.4, 4.5, 4.5], [27.4, 3.9, 3.9], [26.8, 3.9, 3.9]], n, LEAD_DARK);
+    lathe(out, 'lead', [174.6, z], [[21.5, 4.5, 4.5], [27.4, 4.5, 4.5]], n, DOME_SIDE, { capTop: detail < 2 });
+    if (detail > 1) lathe(out, 'lead', [174.6, z], [[27.4, 4.5, 4.5], [27.4, 3.9, 3.9], [26.8, 3.9, 3.9]], n, DOME_SIDE);
   }
   // Vent housing leaning against the dome's downtown side.
   prism(out, 'lead', [[113.4, 16.2], [124, 16.2], [124, 27.6], [118.6, 28.6], [116.6, 27.4]], -38.9, -32.6, LEAD_DARK);
@@ -423,7 +425,7 @@ function prism(out, slot, ring, z0, z1, color) {
 
 function dome(out, detail) {
   const n = [12, 20, 32, 48][detail];
-  lathe(out, 'lead', DOME, [[14.5, 17.6, 17.6], [24, 14.9, 14.9]], n, LEAD_DARK, { capTop: false });
+  lathe(out, 'lead', DOME, [[14.5, 17.6, 17.6], [24, 14.9, 14.9]], n, DOME_SIDE, { capTop: false });
   const R = [];
   const m = [1, 2, 4, 6][detail];
   for (let i = 0; i <= m; i++) {
@@ -431,10 +433,10 @@ function dome(out, detail) {
     const r = 14.9 * Math.cos((t * Math.PI) / 2);
     R.push([24 + 6.2 * Math.sin((t * Math.PI) / 2), i === m ? 0 : r, i === m ? 0 : r]);
   }
-  lathe(out, 'lead', DOME, R, n, LEAD, { capTop: false });
+  lathe(out, 'lead', DOME, R, n, DOME_CAP, { capTop: false });
   if (detail < 2) return;
   // Gutter, standing seams on the lower cone and rings on the cap.
-  lathe(out, 'lead', DOME, [[23.7, 15.05, 15.05], [23.7, 15.35, 15.35], [24.25, 15.2, 15.2], [24.25, 14.6, 14.6]], n, LEAD_DARK, { capTop: false });
+  lathe(out, 'lead', DOME, [[23.7, 15.05, 15.05], [23.7, 15.35, 15.35], [24.25, 15.2, 15.2], [24.25, 14.6, 14.6]], n, DOME_SIDE, { capTop: false });
   if (detail === 3)
     for (let i = 0; i < 72; i++) {
       const a = (i / 72) * 2 * Math.PI,
@@ -450,9 +452,9 @@ function dome(out, detail) {
         O = f.P(0, 0, 0);
       const out1 = (G[0] - O[0]) * c + (G[2] - O[2]) * s > 0 ? f : F;
       void p;
-      quad4(out, 'lead', out1.P(-0.09, y0, d0 + 0.14), out1.P(0.09, y0, d0 + 0.14), out1.P(0.09, 23.7, d1 + 0.14), out1.P(-0.09, 23.7, d1 + 0.14), LEAD);
+      quad4(out, 'lead', out1.P(-0.09, y0, d0 + 0.14), out1.P(0.09, y0, d0 + 0.14), out1.P(0.09, 23.7, d1 + 0.14), out1.P(-0.09, 23.7, d1 + 0.14), DOME_CAP);
     }
-  lathe(out, 'metal', DOME, [[29.9, 0.7, 0.7], [30.9, 0.7, 0.7]], 8, LEAD_DARK);
+  lathe(out, 'metal', DOME, [[29.9, 0.7, 0.7], [30.9, 0.7, 0.7]], 8, DOME_SIDE);
 }
 
 /** Second-floor terraces beside the assembly's doors, and the tent over the delegates' entrance. */

@@ -1,0 +1,150 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.buckingham_palace",
+  "inputHash": "sha256:c6b9efae0c2c0845f1a43f5b5f90fe649dfbe7bdb7217fa6e01ebb21bfb6f6f5",
+  "sourceHash": "sha256:000fa1b910270ca84353a6893818b7fe568d65856b444417bb120ea513e43959",
+  "runtimeHash": "sha256:fe915f8c485685d662900a02b3988d229093d3f30c801112c8363405d2aba729",
+  "placementHash": "sha256:d37cc5ad28564ea4d8e9b66e6c3154110b92538c7d3b5c8e91c6f4e926919067",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "buckingham-palace",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "buckingham-palace",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 123.3,
+    "baseElevation": 6.33,
+    "groundAtAnchor": 6.2,
+    "siteGrades": [],
+    "planM2": 15152,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.868,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 2.9,
+      "buildings": [
+        {
+          "osm": "relation/5208404",
+          "id": 52776563341652,
+          "areaM2": 13144,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754901",
+          "id": 35185598843733,
+          "areaM2": 2290,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754902",
+          "id": 35185598843734,
+          "areaM2": 1858,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754898",
+          "id": 35185598843730,
+          "areaM2": 1636,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754892",
+          "id": 35185598843724,
+          "areaM2": 1106,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754899",
+          "id": 35185598843731,
+          "areaM2": 1082,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754894",
+          "id": 35185598843726,
+          "areaM2": 933,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754900",
+          "id": 35185598843732,
+          "areaM2": 755,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754895",
+          "id": 35185598843727,
+          "areaM2": 676,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754887",
+          "id": 35185598843719,
+          "areaM2": 534,
+          "covered": 1
+        },
+        {
+          "osm": "way/1226754896",
+          "id": 35185598843728,
+          "areaM2": 405,
+          "covered": 1
+        },
+        {
+          "osm": "way/1037796041",
+          "id": 35185409884873,
+          "areaM2": 390,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184459168428,
+        "osm": "way/87079596",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184539147921,
+        "osm": "way/167059089",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 19
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.98,
+      "gapP95": -2.94,
+      "gapMax": -2.74,
+      "zeroMin": -0.46,
+      "zeroP50": 0.02,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.39,
+      "groundAtAnchor": 6.29,
+      "gapP50": -3.98,
+      "gapMax": -2.84,
+      "zeroMin": -0.46,
+      "zeroP50": 0.02,
+      "zeroMax": 1.16,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped palace, relation/5208404 (13,144 m2), and its 19 mapped parts now go; the model covers all of them. Overlap 0.87, centers 2.9 m apart; what reaches beyond is the terrace on the garden side and the raised platform before the east front. The Royal Mews to the south, the memorial and the lodges stay. The east front, which looks north-east down the Mall, meets the ground within 0.15 m of the zero level. The ground falls up to 1.26 m below it on the south side and rises 0.46 m above it on the garden side; the foundation goes down 4 m and is at least 2.74 m in the ground everywhere, on the regional terrain too. No road runs through the building; one service road in a tunnel passes under it."
+}

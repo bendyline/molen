@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.maputo_cathedral",
+  "inputHash": "sha256:a4d2bd83971343b42755dffc99b82c24f5e65dcb1c6f00302be72b6063fe3464",
+  "sourceHash": "sha256:6d4de7ab82d1f255026f1d57ee615c9dbe06fae5960b6a48cc0f995ae820e1f6",
+  "runtimeHash": "sha256:cf056fb4d34c35d7883d9a1a106aded404c30a651dd64fe32b6964e592ba7f16",
+  "placementHash": "sha256:c971d1c56cd2b062760c0a26f38e0f79a09abe48ecf0a7c65b99da93db017020",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "maputo.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "maputo.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -33,
+    "baseElevation": 28.82,
+    "groundAtAnchor": 30.3,
+    "siteGrades": [
+      "Maputo Cathedral terrace and stair"
+    ],
+    "planM2": 1963,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.836,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 5.9,
+      "buildings": [
+        {
+          "osm": "way/226884919",
+          "id": 35184598973751,
+          "areaM2": 1655,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.88,
+      "gapP95": -1.58,
+      "gapMax": -1.58,
+      "zeroMin": -1.48,
+      "zeroP50": -1.48,
+      "zeroMax": 1.82,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 28.82,
+      "groundAtAnchor": 30.3,
+      "gapP50": -4.88,
+      "gapMax": -1.58,
+      "zeroMin": -1.48,
+      "zeroP50": -1.48,
+      "zeroMax": 1.82,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan sits on the mapped outline of way 226884919; the overlap is 0.836 because the front stair and its terrace are not mapped. The front looks down the stair to the southwest, toward the roundabout of the square, and no street crosses the model. The ground now follows the photographs: level at 30.3 m round the nave, transepts and apse, 0.12 m under the church floor, and 27.0 m at the foot of the stair, 0.07 m under the lowest step. Nothing floats on either terrain; the walls reach 4.9 m into the terrace and the stair 1.6 m into the forecourt, also as drawn. The city hall across the street has no landmark of its own and its ground is unchanged."
+}

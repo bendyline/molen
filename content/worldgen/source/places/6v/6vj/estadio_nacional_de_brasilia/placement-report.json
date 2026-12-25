@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.estadio_nacional_de_brasilia",
   "inputHash": "sha256:a841e077cdc95e645da279816d5cb159030fd62e6c57c3b2387eff71be0a287b",
-  "placementHash": "sha256:6399c850b96b8f368c867040c62581542ebca0d369ab022a77847d6d8436cb59",
+  "sourceHash": "sha256:dbb74f03bb33f11809ef6ffea3c84fe19a5d36ef7b8e3278ba532834fb8296f7",
+  "runtimeHash": "sha256:2f14824021684fa2140f2304e47f98dbc1a1d5cbc11981e6c9c9e164b44f81ce",
+  "placementHash": "sha256:395cfc1189af2701f022aa74230986a04d0fe79bb46e2d4834b6c386515c2adc",
   "entry": {
     "id": "estadio.nacional.de.brasilia",
     "title": "Estádio Nacional de Brasília",
@@ -19,7 +21,7 @@
       "wikidata": "Q336088",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -422,5 +424,80 @@
     "source": "https://www.openstreetmap.org/way/178591256",
     "note": "The inspected picture supports the open pale-concrete circular colonnade and tapered roof ring. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and preserves surrounding raw PMTiles. The browser outer apron meets sampled perimeter grade; field/plaza levels remain reconstructed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "estadio.nacional.de.brasilia",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "estadio.nacional.de.brasilia",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 169,
+    "baseElevation": 1128.15,
+    "groundAtAnchor": 1117.05,
+    "siteGrades": [],
+    "planM2": 67557,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.807,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 17.5,
+      "buildings": [
+        {
+          "osm": "relation/3749555",
+          "id": 52776561882803,
+          "areaM2": 66892,
+          "covered": 0.9
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184657538832,
+        "osm": "way/285450000",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 65
+      },
+      {
+        "id": 35184413743808,
+        "osm": "way/41654976",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 46
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.42,
+      "gapP95": 3.67,
+      "gapMax": 5.35,
+      "zeroMin": -17.51,
+      "zeroP50": -1.02,
+      "zeroMax": 5.75,
+      "floatingRimShare": 0.38
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1129.79,
+      "groundAtAnchor": 1118.84,
+      "gapP50": 0.09,
+      "gapMax": 7.9,
+      "zeroMin": -14.75,
+      "zeroP50": 0.49,
+      "zeroMax": 8.3,
+      "floatingRimShare": 0.48
+    }
+  },
+  "notes": "The mapped stadium ring (relation 3749555, 66892 m²) goes whole. The model is centred on the outline as OpenStreetMap has it since 27 August 2026; the published map tiles still hold the older position 17.5 m farther east, so overlap reads 0.807 until the next map release, and the walkway ring is shifted in the same way. The pitch lies in its ground opening. The base does not meet the ground around the colonnade: with the floor at 1128.15 m the terrain is up to 3.9 m lower in the north, 3.2 m in the east and 5.8 m in the south, where the rim hangs up to 5.35 m free (38 % of the rim), while a hill of the old terrain covers the west side by up to 17 m. The forecourt 200 m out lies at 1126 to 1131 m, so a level ring at about 1128 m, some 40 m wide outside the opening, is needed."
 }

@@ -2143,9 +2143,9 @@ function southTower(out, detail) {
     const G = (d) => ({ ...F, P: (u, y, e = 0) => F.P(u, y, e + d) });
     if (detail === 1) {
       for (const [low, spring, d, half] of [
-        [17, 26, 9, 1.7],
-        [33, 42, 7.6, 1.8],
-        [59, 71, 6.3, 1.4],
+        [17, 26, 9.8, 1.7],
+        [33, 42, 8.4, 1.8],
+        [59, 71, 7.1, 1.4],
       ])
         traceried(out, G(d), 0, low, half, spring, 2.6, 2, 1);
       continue;
@@ -2389,8 +2389,8 @@ function northTower(out, detail) {
     const G = (d) => ({ ...F, P: (u, y, e = 0) => F.P(u, y, e + d) });
     if (detail === 1) {
       for (const [low, spring, d] of [
-        [17, 23, 8.7],
-        [31, 38, 7.7],
+        [17, 23, 9.5],
+        [31, 38, 8.5],
       ])
         traceried(out, G(d), 0, low, 1.7, spring, 2.4, 2, 1);
       continue;

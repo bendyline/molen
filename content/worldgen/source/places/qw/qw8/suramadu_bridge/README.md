@@ -1,7 +1,7 @@
 # Suramadu Bridge
 
-Long concrete crossing with twin pale cable-stayed pylons and repeated low approaches across Madura Strait.
+Low concrete viaducts from both shores, haunched box-girder spans that climb to the channel, and a cable-stayed middle with two tan portal towers, 146 m high, and red stays.
 
-Indonesia’s public works book documents 5,438 m total length, 434 m main span, 30 m deck and 146 m towers. It also documents the unequal approach viaduct lengths and seven transition spans on each side. Vertical limits and shore alignment still need native checks.
+The total length of 5,438 m, the span lengths, the 30 m deck, the tower height and the 35 m clearance are published. The axis and both ends are mapped. Pier shapes, stays, colours and barriers follow openly licensed photographs, see [reference-rights/open-review.md](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+[geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json) describe an earlier model and position (2026-12-01) and are kept as a record.

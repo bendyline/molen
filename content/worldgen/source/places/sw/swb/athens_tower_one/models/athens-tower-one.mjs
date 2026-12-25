@@ -16,7 +16,11 @@ export const surfaces = {
 const tint = ['657777', '607376', '687a7a', '698181', '657975', '647675'].map(rgb);
 const pale = rgb('d3cbb4');
 const frame = rgb('a4aa9e');
-const brown = rgb('a19a83');
+const marble = rgb('dcd6c6');
+const spandrel = rgb('8b6a5b');
+const mullion = rgb('b3a48f');
+// Dark glass, and the olive blinds drawn behind about half of it.
+const glazing = ['3f484d', '6f6c5c', '474f52', '7a7563', '39434a', '66675b', '4c5356'].map(rgb);
 const rooftop = rgb('8d9e9a');
 const foot = rgb('b2afa1');
 const box = (out, slot, x, z, w, d, y0, y1, color) =>
@@ -71,50 +75,95 @@ function eastArrival(out, detail) {
   }
 }
 
+// The shaft, read from an open photograph (reference-rights/sources.json): pale marble piers run the
+// full height, seven on a broad side and four on a short one, joined by a beam over an open crown.
+// Between them lie fine mullions, red-brown spandrels and dark glass, some of it behind blinds.
+const WIDTH = 47.84;
+const DEPTH = 20.29;
+const PIER = 1.25;
+const INSET = 0.6;
+const SHAFT = [7.03, 91.9];
+const BEAM = [94.9, 96.42];
+
+function piers(out) {
+  const along = (span, bays, i) => ((span - PIER) * i) / bays - (span - PIER) / 2;
+  for (const side of [-1, 1]) {
+    for (let i = 0; i <= 6; i++)
+      box(out, 'trim', along(WIDTH, 6, i), side * (DEPTH / 2 - PIER / 2), PIER, PIER, 6.9, BEAM[0], marble);
+    for (const i of [1, 2])
+      box(out, 'trim', side * (WIDTH / 2 - PIER / 2), along(DEPTH, 3, i), PIER, PIER, 6.9, BEAM[0], marble);
+    box(out, 'trim', 0, side * (DEPTH / 2 - PIER / 2), WIDTH, PIER, ...BEAM, marble);
+    box(out, 'trim', side * (WIDTH / 2 - PIER / 2), 0, PIER, DEPTH - 2 * PIER, ...BEAM, marble);
+  }
+}
+
 function make(out, detail) {
-  podiumBand(out, 'base', -0.98, 0.78, foot);
+  podiumBand(out, 'base', -1.6, 0.78, foot);
   podiumBand(out, 'glass', 0.76, 6.03, tint[2], 0.979);
   podiumBand(out, 'base', 5.94, 7.03, pale, 0.994);
   eastArrival(out, detail);
-  const w = 47.84;
-  const d = 20.29;
-  box(out, 'wall', 0, 0, w, d, 7.03, 95.34, brown);
-  box(out, 'trim', 0, 0, w + 0.82, d + 0.63, 95.22, 96.42, frame);
-  box(out, 'roof', -0.2, -1.1, 18.1, 13.7, 96.42, 99.07, rooftop);
-  box(out, 'wall', 7.2, -5.1, 5.65, 3.45, 96.4, 98.65, pale);
-  box(out, 'trim', 0.73, -0.2, 0.34, 0.34, 98.8, 103, frame);
-  box(out, 'trim', -0.9, -0.6, 3.77, 0.12, 101.7, 101.86, frame);
-
   for (const x of [-28.2, -22.8, -17.4, -10.7, 5.78]) {
     box(out, 'base', x, 17.73, 0.66, 0.71, 0.42, 6.46, pale);
   }
-  for (const face of [-1, 1]) {
-    const z = face * (d / 2 + 0.03);
-    box(out, 'trim', 0, z, w + 0.22, 0.09, 7.19, 95.13, frame);
-    for (const x of [-w / 2 + 0.22, w / 2 - 0.22]) box(out, 'wall', x, z, 0.45, 0.3, 7.23, 95.16, pale);
+
+  const w = WIDTH - 2 * INSET;
+  const d = DEPTH - 2 * INSET;
+  box(out, 'wall', 0, 0, w, d, ...SHAFT, spandrel);
+  box(out, 'roof', 0, 0, w - 0.1, d - 0.1, SHAFT[1] - 0.4, SHAFT[1] + 0.1, rooftop);
+  piers(out);
+  // Plant rooms fill the crown behind the middle bays and leave the corner bays open to the sky.
+  box(out, 'wall', 0, 0, WIDTH - 17.4, DEPTH - 3.4, SHAFT[1] + 0.05, 95.4, spandrel);
+  box(out, 'roof', 0, 0, WIDTH - 18, DEPTH - 4, 95.3, 95.6, rooftop);
+  box(out, 'roof', -9.4, -1.1, 7.2, 8.4, 95.5, 98.6, rooftop);
+  box(out, 'wall', 3.2, 0.6, 6.4, 5.2, 95.5, 98.2, pale);
+  box(out, 'roof', 11.6, -1.6, 4.4, 6, 95.5, 97.6, rooftop);
+  for (const [x, z, top] of [[0.73, -4.2, 103], [-4.6, 3.4, 101.6], [8.2, 3.1, 100.4]]) {
+    box(out, 'trim', x, z, 0.34, 0.34, 95.5, top, frame);
+    if (detail > 0) box(out, 'trim', x, z, 2.2, 0.12, top - 1.9, top - 1.74, frame);
   }
+
   const facades = [
-    [facade([-w / 2, d / 2], [1, 0]), w],
-    [facade([w / 2, d / 2], [0, -1]), d],
-    [facade([w / 2, -d / 2], [-1, 0]), w],
-    [facade([-w / 2, -d / 2], [0, 1]), d],
+    [facade([-w / 2, d / 2], [1, 0]), w, 6],
+    [facade([w / 2, d / 2], [0, -1]), d, 3],
+    [facade([w / 2, -d / 2], [-1, 0]), w, 6],
+    [facade([-w / 2, -d / 2], [0, 1]), d, 3],
   ];
-  const floors = detail === 0 ? 9 : detail === 1 ? 18 : 28;
-  const step = 87.7 / floors;
-  for (const [j, [F, span]] of facades.entries()) {
-    const bays = detail === 0 ? 4 : detail === 1 ? 8 : j % 2 === 0 ? 17 : 9;
-    const pitch = span / bays;
-    for (let floor = 0; floor < floors; floor++)
-      for (let bay = 0; bay < bays; bay++) {
-        const u = (bay + 0.5) * pitch,
-          p = pitch * 0.43,
-          y = 7.2 + step * floor;
-        const a = F.P(u - p, y + 0.19 * step, 0.064),
-          b = F.P(u + p, y + 0.19 * step, 0.064);
-        const c = F.P(u + p, y + 0.81 * step, 0.064),
-          d0 = F.P(u - p, y + 0.81 * step, 0.064);
-        quad4(out, 'glass', a, b, c, d0, tint[(floor + 2 * bay + j) % tint.length]);
+  const floors = [7, 13, 25][detail];
+  const panes = [1, 2, 3][detail];
+  const step = (SHAFT[1] - SHAFT[0]) / floors;
+  for (const [j, [F, span, bays]] of facades.entries()) {
+    // Piers stand on the outer width, so the bays start inside the first one.
+    const outer = span + 2 * INSET;
+    const pitch = (outer - PIER) / bays;
+    for (let bay = 0; bay < bays; bay++) {
+      const from = bay * pitch + PIER - INSET;
+      const clear = pitch - PIER;
+      for (let floor = 0; floor < floors; floor++) {
+        const y = SHAFT[0] + step * floor;
+        for (let pane = 0; pane < panes; pane++) {
+          const u0 = from + (clear * (pane + 0.03)) / panes;
+          const u1 = from + (clear * (pane + 0.97)) / panes;
+          const [a, b, c, e] = [
+            [u0, 0.4],
+            [u1, 0.4],
+            [u1, 0.93],
+            [u0, 0.93],
+          ].map(([u, k]) => F.P(u, y + k * step, 0.06));
+          quad4(out, 'glass', a, b, c, e, glazing[(5 * floor + 3 * bay + 2 * pane + j) % glazing.length]);
+        }
       }
+      if (detail < 2) continue;
+      for (let i = 1; i < 6; i++) {
+        const u = from + (clear * i) / 6;
+        const [a, b, c, e] = [
+          [u - 0.06, SHAFT[0]],
+          [u + 0.06, SHAFT[0]],
+          [u + 0.06, SHAFT[1]],
+          [u - 0.06, SHAFT[1]],
+        ].map(([v, y]) => F.P(v, y, 0.16));
+        quad4(out, 'trim', a, b, c, e, mullion);
+      }
+    }
   }
 }
 export const buildSkyline = (out) => make(out, 0);

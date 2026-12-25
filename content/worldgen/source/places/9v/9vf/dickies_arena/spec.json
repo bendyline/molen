@@ -6,41 +6,47 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -97.36849,
-    "latitude": 32.74106
+    "longitude": -97.3684722,
+    "latitude": 32.7410574
   },
-  "visualBrief": "Low vaulted arena roof over clay masonry, twin tall arched entries and stepped pale Art Deco pilasters.",
+  "visualBrief": "A broad burnt-orange brick arena on a brick plaza. A light eight-sided vaulted dome with a long lantern along its crown stands on a brick drum in the middle of a wide flat-roofed base. The base steps out from four corner blocks to a curved entrance porch on each side, with five tall pale bays, and two brick and stone towers with silver domes flank the north porch.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the north entrance by Harley Avenue. The east-side plaza faces local −X."
+    "origin": "Middle of the dome at the level of the plaza",
+    "note": "+Z faces the north entrance, +X the Montgomery Street side in the west."
   },
   "sourceFacts": {
     "mainBuildingLengthMeters": 131.064,
     "mainBuildingWidthMeters": 94.488,
+    "plinthMeters": 5.4864,
+    "surveyedLanternHeightMeters": 44.97,
     "opened": 2019
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model measured in the USGS lidar survey of 2019 and in public-domain NAIP air photos, with the materials from published text.",
   "referencePages": [
-    "https://www.fortworthtexas.gov/departments/public-events/dickies-arena",
-    "https://www.dmsas.com/media/update/dickies-arena-wins-icaa-texas-john-staub-award-for-civic-architecture/",
+    "https://www.openstreetmap.org/way/878763596",
+    "https://www.openstreetmap.org/way/1592987223",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/TX_Pecos_Dallas_B3_2018/ept.json",
+    "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP20_NCCIR_60cm/ImageServer",
+    "https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer",
     "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/fortworth/DICKIES_ARENA_TECHNICAL_GUIDE_V10_382fb7a0-dfcb-4cf9-b133-436bafeeb0c4.pdf#page=4",
-    "https://www.fortwortharchitecture.com/cd/dickiesarena.htm",
-    "https://mapcarta.com/W878763596",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.dmsas.com/media/update/dickies-arena-wins-icaa-texas-john-staub-award-for-civic-architecture/",
+    "https://www.period-homes.com/palladio-awards/2020-palladio-award-david-m-schwarz",
+    "https://www.walterpmoore.com/projects/dickies-arena",
+    "https://www.sgh.com/project/dickies-arena/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -97.36849,
-      32.74106
+      -97.3684722,
+      32.7410574
     ],
-    "heading": 3.141592653589793,
+    "heading": 3.12769,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/878763596",
     "sourceDocument": "site-reference.json",
-    "note": "The named Fort Worth arena polygon and 1911 Montgomery Street municipal address identify this 2019 venue. The north entry and east plaza are documented by the architectural photo survey. The adjacent Will Rogers Memorial Center is a distinct complex."
+    "note": "See the placement record."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,7 +59,7 @@
         "errorMeters": 2,
         "surfaces": {
           "brick": {
-            "graph": "brick_flemish",
+            "graph": "brick",
             "slot": "wall",
             "metallic": 0,
             "roughness": 0.94
@@ -64,108 +70,118 @@
             "metallic": 0,
             "roughness": 0.86
           },
-          "roof": {
-            "graph": "metal_painted",
-            "slot": "roof",
-            "metallic": 0.26,
-            "roughness": 0.64
-          },
           "grade": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
             "roughness": 0.9
           },
+          "roof": {
+            "localRef": "palette:#ffffff",
+            "name": "arena roof membrane",
+            "slot": "roof",
+            "roughness": 0.8
+          },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "arena bronze-frame entry glazing",
+            "name": "arena glazing and grilles",
             "slot": "window",
-            "metallic": 0.21,
-            "roughness": 0.27
+            "metallic": 0.2,
+            "roughness": 0.3
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph from the ground was found. The openings of the west side are read from the oblique part of an air photo and repeated on the other sides.",
+    "The mosaics over the north and south entrances, the relief and the pattern of the tower grilles are left out or drawn plainly.",
+    "The plaza, its stairs, trees and the garage are left out."
   ],
   "qaCameras": [
     {
-      "name": "vault-and-masonry",
+      "name": "northwest-from-the-air",
       "position": [
-        93,
-        65,
-        114
+        105,
+        62,
+        125
       ],
       "lookAt": [
-        0,
-        18,
-        0
+        4,
+        12,
+        8
       ],
       "fov": 46
     },
     {
-      "name": "arched-north-entry",
+      "name": "north-entrance",
       "position": [
-        19,
-        7,
-        101
+        24,
+        3,
+        150
       ],
       "lookAt": [
         0,
-        15,
-        45
+        16,
+        60
       ],
-      "fov": 55
+      "fov": 50
     },
     {
-      "name": "east-plaza-and-roof",
+      "name": "west-side",
       "position": [
-        -81,
-        87,
-        -102
+        140,
+        14,
+        -46
+      ],
+      "lookAt": [
+        40,
+        13,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-side",
+      "position": [
+        -70,
+        40,
+        -150
       ],
       "lookAt": [
         0,
-        18,
-        0
+        13,
+        -20
       ],
-      "fov": 48
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    94.48799896240234,
-    39.2400016784668,
-    134.36399841308594
+    124.69999694824219,
+    51.77000141143799,
+    178.0745849609375
   ],
   "actualBounds": {
     "min": [
-      -47.24399948120117,
-      0,
-      -68.44200134277344
+      -62.349998474121094,
+      -6.800000190734863,
+      -88.91268157958984
     ],
     "max": [
-      47.24399948120117,
-      39.2400016784668,
-      65.9219970703125
+      62.349998474121094,
+      44.970001220703125,
+      89.16190338134766
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -180,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5424,
-    "vertices": 10848,
+    "triangles": 13882,
+    "vertices": 28008,
     "materials": 5,
-    "bytes": 458872,
-    "sha256": "sha256:36596f8b0d2bf38db5aa0ed9c7c7fe77bfd9985e0ddf7e24f7f5069dcdaed4ef"
+    "bytes": 1178024,
+    "sha256": "sha256:e046a0c6450836bff3574f6761ccc48aa056f0293a52705608af558233a3f4d5"
   }
 }

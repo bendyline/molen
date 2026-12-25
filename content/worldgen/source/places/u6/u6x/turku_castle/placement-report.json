@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.turku_castle",
-  "inputHash": "sha256:5e55a90fb965eb7a2d1b98c79c3e77a49ee9d98cd957ef2e83d217241d5d44fc",
-  "placementHash": "sha256:1fdb36e795d867db4e6af45bfcebd566482dda10f011b8531fa6894a4af6befa",
+  "inputHash": "sha256:b0a2424a24f52779481f42f1008b6e7a24b8c06c52967c27cc4efffac26a3f27",
+  "sourceHash": "sha256:a60704ec23541c779b3f323057000d16c6be37de99c5644437f97ae408091e9e",
+  "runtimeHash": "sha256:b318fbacaebef013b4ee74ca1e1da27879a2274de40737deafa79f5ba4adfa66",
+  "placementHash": "sha256:cbc91815ec45d8f94bf616bbcfe325a92f673aeb5a2108be83e3a753b524c152",
   "entry": {
     "id": "turku.castle",
     "title": "Turku Castle",
@@ -19,11 +21,152 @@
       "wikidata": "Q136893",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/466736288",
     "note": "Native+X East,+Z South and heading0 retain all attributed mapped parts. Source-local city heights establish8.572m N2000 in the inner court; lower bailey4m is reconstructed and not claimed measured. Sparse interpolated review terrain and foundations are included; host terrain resolution/datum agreement controls final ground fit. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "turku.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "turku.castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 4,
+    "groundAtAnchor": 28.86,
+    "siteGrades": [],
+    "planM2": 4846,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.871,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 3,
+      "buildings": [
+        {
+          "osm": "relation/11290149",
+          "id": 52776569423397,
+          "areaM2": 4221,
+          "covered": 1
+        },
+        {
+          "osm": "way/365854889",
+          "id": 35184737943721,
+          "areaM2": 884,
+          "covered": 1
+        },
+        {
+          "osm": "way/365854893",
+          "id": 35184737943725,
+          "areaM2": 788,
+          "covered": 1
+        },
+        {
+          "osm": "way/365854886",
+          "id": 35184737943718,
+          "areaM2": 540,
+          "covered": 1
+        },
+        {
+          "osm": "way/365854883",
+          "id": 35184737943715,
+          "areaM2": 535,
+          "covered": 1
+        },
+        {
+          "osm": "way/365856512",
+          "id": 35184737945344,
+          "areaM2": 435,
+          "covered": 1
+        },
+        {
+          "osm": "way/985107114",
+          "id": 35185357195946,
+          "areaM2": 278,
+          "covered": 1
+        },
+        {
+          "osm": "way/365856515",
+          "id": 35184737945347,
+          "areaM2": 180,
+          "covered": 1
+        },
+        {
+          "osm": "way/365854888",
+          "id": 35184737943720,
+          "areaM2": 158,
+          "covered": 1
+        },
+        {
+          "osm": "way/365854881",
+          "id": 35184737943713,
+          "areaM2": 152,
+          "covered": 1
+        },
+        {
+          "osm": "way/985107113",
+          "id": 35185357195945,
+          "areaM2": 102,
+          "covered": 1
+        },
+        {
+          "osm": "way/985107117",
+          "id": 35185357195949,
+          "areaM2": 43,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184993712321,
+        "osm": "way/621623489",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 44
+      },
+      {
+        "id": 35185360336312,
+        "osm": "way/988247480",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -23.3,
+      "gapP95": -18.16,
+      "gapMax": -16.57,
+      "zeroMin": -26.31,
+      "zeroP50": -23.07,
+      "zeroMax": -18.93,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4,
+      "groundAtAnchor": 28.52,
+      "gapP50": -24.22,
+      "gapMax": -14.4,
+      "zeroMin": -29.85,
+      "zeroP50": -23.56,
+      "zeroMax": -17.09,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The 19 mapped building parts (8.4 thousand m2 for the ones that stood inside) are now replaced and none stays inside; towers, wings and the round south-east tower lie on their mapped outlines (overlap 0.87). The height is wrong, not the plan: the record's inner court of 8.6 m needs ground of about 4 to 9 m, which is what the published terrain gives after taking off the 19 m that it shows on the sea. The model is buried: its base stands at 4 m above sea level, the terrain round it at 23 to 30 m, above two thirds of the model's top surfaces. The terrain here is about 19 m too high as a whole: it gives 18.7 to 19.2 m on the mapped sea 400 to 600 m south of the castle."
 }

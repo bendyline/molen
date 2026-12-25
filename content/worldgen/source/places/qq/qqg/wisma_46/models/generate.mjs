@@ -82,10 +82,11 @@ if (previous && oldMaster)
   );
 
 const cameras = [
-  { name: 'approach', position: [103, 119, 461], lookAt: [0, 130, 0], fov: 36 },
-  { name: 'reverse-quarter', position: [-210, 173, -420], lookAt: [0, 130, 0], fov: 36 },
-  { name: 'podium', position: [42, 7, 111], lookAt: [1, 25, 12], fov: 47 },
-  { name: 'crown', position: [61, 222, 142], lookAt: [2, 222, 0], fov: 34 },
+  { name: 'from-northeast', position: [400, 215, 270], lookAt: [0, 128, 0], fov: 36 },
+  { name: 'from-northwest', position: [330, 60, -330], lookAt: [0, 128, 0], fov: 38 },
+  { name: 'bow-from-below', position: [2, 3, -76], lookAt: [0, 112, -18], fov: 78 },
+  { name: 'podium', position: [88, 12, 40], lookAt: [6, 22, 12], fov: 52 },
+  { name: 'crown', position: [-96, 212, -52], lookAt: [0, 219, -5], fov: 46 },
 ];
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const { anchor, heading, elevation } = wismaSite;
@@ -100,7 +101,7 @@ await json('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'A pale office shaft with a westward curve in the blue glazing, a glazed shoulder, a silver fountain-pen spire and an attached parking wing.',
+    'Two pale concrete walls with small square windows and a blue glass volume between them. The glass bows out to the west, rises above the walls, rounds down to the east and carries an open steel nib like the tip of a fountain pen.',
   size,
   actualBounds: { min, max },
   nativeAxes: {
@@ -115,7 +116,7 @@ await json('spec.json', {
     completed: 1996,
   },
   geometrySource:
-    'Original procedural exterior from the published architectural height, mapped shaft volumes and podium footprint, and daylight photographs.',
+    'Original procedural exterior from the published height, the mapped building parts and podium, and open photographs from the north, the south and below.',
   materialMethod:
     'Shared plain concrete, stainless steel, painted metal and granite with metric UVs. Locally tinted blue-gray glazing.',
   sharedSurfaces: materialList.flatMap((material) =>
@@ -144,10 +145,12 @@ await json('spec.json', {
       closeup: { export: 'buildCloseup', errorMeters: 0, surfaces },
     },
   },
+  // Stand west of the bow, far enough for a tower of this height and clear of the parking wing.
+  mediumFiContext: { scale: 2.6, cameraYaw: 2.9 },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'reviewed-medium-fi',
   limitations: [
-    'The architectural tip is 261.9 m. The mapped shaft parts fix the lower and upper plates. Podium heights, window spacing and the finer crown details remain visual approximations.',
+    'The tip is 261.9 m high and the mapped parts fix the plan. The heights of the walls, of the lower east glass and of the crown are read from photographs. Podium heights and the braces of the nib are approximate.',
     'The model covers the Wisma 46 tower, podium and attached parking wing. Independent BNI buildings and landscaped grounds use the map.',
     'The mapped building outline and its shaft parts fix the placement; the documented South Lobby informs the entrance geometry.',
   ],

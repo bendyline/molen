@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.maidens_tower",
-  "inputHash": "sha256:b2dface41be6f6623423867e3f3e8a4e29e02a7e0f8396b3c96740922e5fb000",
-  "placementHash": "sha256:6dd3d12868347d5b9cb006238dba843a2ccc5acfd6ccd17ab5f65f2d0202bea5",
+  "inputHash": "sha256:d187d4e4ea506a31204a68e4778a699ca2763c053688b25b2bb25db0e0a2cc30",
+  "sourceHash": "sha256:3a502828ef109259fc7906731c1ad21ea4850adf33477961057d09468235908d",
+  "runtimeHash": "sha256:f883e18f728c81a5b8d4cf65689940c331256ad00cc08edc0e1ec3eb1f10f830",
+  "placementHash": "sha256:12292daae1d0c66ec93b3ebf4fbfa83a780dd069c2c57b1801ecff94d3172543",
   "entry": {
     "id": "maidens.tower",
     "title": "Maiden's Tower",
@@ -19,11 +21,101 @@
       "wikidata": "Q848397",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/398210643",
-    "note": "Native+X follows the mapped north-northwest fort axis; native+Z faces east-northeast. Heading1.721295251 places west pavilion, north court entry and newly reopened east Fatih doorway on their published sides. Tower center averages the four actual shaft corners. Historic roof polygons are map controls, not the restored open courtyard. Medium-fi restored2023 daylight exterior: actual mapped6.4m shaft and fort/pavilion plan control horizontal placement;32.5m mast envelope, arch heights, timber covertways, roof/coping and ornament details are proportional reconstruction from official restoration text/illustrations. The homepage courtyard image is an architectural illustration, not a survey photograph. Closed old roof polygons are not recreated after2023 courtyard reopening. Exact masonry, curved profiles, Fatih doorway shape, full visitor/internal routes, flag cloth, night laser show and underground reinforcement are outside this architectural exterior scope. Host terrain supplies inhabited island height; no artificial water offset or footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Native+X follows the mapped north-northwest fort axis; native+Z faces east-northeast. Heading1.721295251 places west pavilion, north court entry and newly reopened east Fatih doorway on their published sides. Tower center averages the four actual shaft corners. Historic roof polygons are map controls, not the restored open courtyard. Medium-fi restored2023 daylight exterior: actual mapped6.4m shaft and fort/pavilion plan control horizontal placement;32.5m mast envelope, arch heights, timber covertways, roof/coping and ornament details are proportional reconstruction from official restoration text/illustrations. The homepage courtyard image is an architectural illustration, not a survey photograph. Closed old roof polygons are not recreated after2023 courtyard reopening. Exact masonry, curved profiles, Fatih doorway shape, full visitor/internal routes, flag cloth, night laser show and underground reinforcement are outside this architectural exterior scope. Host terrain supplies inhabited island height; no artificial water offset. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "maidens.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "maidens.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 98.6,
+    "baseElevation": 0.08,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 293,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.479,
+      "modelOutsideMapped": 0.39,
+      "centroidOffsetM": 1.9,
+      "buildings": [
+        {
+          "osm": "way/398303919",
+          "id": 35184770392751,
+          "areaM2": 91,
+          "covered": 1
+        },
+        {
+          "osm": "way/103821245",
+          "id": 35184475910077,
+          "areaM2": 162,
+          "covered": 0.52
+        },
+        {
+          "osm": "way/398210642",
+          "id": 35184770299474,
+          "areaM2": 133,
+          "covered": 0.4
+        },
+        {
+          "osm": "way/398303494",
+          "id": 35184770392326,
+          "areaM2": 47,
+          "covered": 1
+        },
+        {
+          "osm": "way/398210643",
+          "id": 35184770299475,
+          "areaM2": 40,
+          "covered": 1
+        },
+        {
+          "osm": "way/398219280",
+          "id": 35184770308112,
+          "areaM2": 23,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0,
+      "gapMax": 0,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 0,
+      "gapMax": 0,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped fort, its wing, the tower and their roof parts go (way/103821245, 264 m², and five more ways); the model has the walls on the same outline, the pavilion on the west and the tower at its mapped place. The low overlap (48 %) comes from the courtyard: the map still shows a closed roof there, the model the open court of the restoration. The base meets the ground exactly on every side. Both terrains know nothing of the island, though: it lies at 0.1 m, level with the sea, while the real one stands somewhat higher."
 }

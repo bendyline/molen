@@ -20,27 +20,32 @@ const attachmentControls = JSON.parse(
   readFileSync(new URL('./attachment-controls.json', import.meta.url)),
 );
 const p = palette({
-  red: 'af7160',
-  redLight: 'bc886f',
-  redDark: '885345',
-  roof: 'b4b7a4',
+  red: '9f594d',
+  redLight: 'b0705f',
+  redDark: '7d463b',
+  roof: 'b6b4a8',
   roofDark: '7c8176',
   plaster: 'eddbb8',
   rock: 'c9b58e',
   rockLight: 'd6c49e',
-  dark: '292920',
+  dark: '3a2a24',
+  lattice: 'c3b08c',
   bronze: '9c9878',
   paving: 'bfb8a2',
 });
+// Eave heights, roof rises and widths follow the frontal photograph, scaled by the mapped 21.5 m front.
 const levels = [
-  { y: 5.9, width: 21.5, z: 0, depth: 4.5, floor: 0.45 },
-  { y: 13.0, width: 18.9, z: -2.0, depth: 3.7, floor: 7.1 },
-  { y: 19.3, width: 17.6, z: -2.8, depth: 3.5, floor: 14.2 },
-  { y: 24.2, width: 16.2, z: -3.6, depth: 3.2, floor: 20.4, balcony: true },
-  { y: 27.9, width: 15.1, z: -4.25, depth: 3.1, floor: 25.2 },
-  { y: 30.8, width: 14.0, z: -4.9, depth: 2.9, floor: 28.8, balcony: true },
-  { y: 33.1, width: 13.4, z: -5.4, depth: 2.8, floor: 31.6, balcony: true },
+  { y: 5.9, width: 21.5, z: 0, depth: 4.5, floor: 0.45, rise: 2.6, bracket: 1.15 },
+  { y: 14.1, width: 20.4, z: -2.0, depth: 3.7, floor: 8.5, rise: 1.2, bracket: 1.4 },
+  { y: 19.9, width: 20.2, z: -2.8, depth: 3.5, floor: 15.3, rise: 1.2, bracket: 1.25, balcony: true },
+  { y: 25.2, width: 18.6, z: -3.6, depth: 3.2, floor: 21.1, rise: 1.1, bracket: 1.25, balcony: true },
+  { y: 28.6, width: 16.4, z: -4.25, depth: 3.1, floor: 26.3, rise: 1.0, bracket: 1.0 },
+  { y: 32.3, width: 15.5, z: -4.9, depth: 2.9, floor: 29.6, rise: 0.9, bracket: 1.0, balcony: true },
+  { y: 35.0, width: 15.2, z: -5.4, depth: 2.8, floor: 33.2, rise: 1.1, bracket: 0.85 },
 ];
+/** The small tented roof that crowns the front, and the ground the foundation reaches down to. */
+const crown = { z: -8.9, eave: 36.1, apex: 38.4, finial: 40.4, radius: 3.9 };
+const BURIED = -3.2;
 const up = [0, 1, 0],
   front = [0, 0, 1];
 function panel(out, slot, x0, x1, y0, y1, z, color) {
@@ -62,7 +67,7 @@ function roofPoint(level, u, t) {
   const half = level.width / 2,
     x = u * half,
     corner = Math.pow(Math.abs(u), 6) * (level.y < 10 ? 1.3 : 0.82);
-  return [x, level.y + 1.35 * t * t + corner * (1 - t * 0.42), level.z - level.depth * t];
+  return [x, level.y + level.rise * (0.55 * t + 0.45 * t * t) + corner * (1 - t * 0.42), level.z - level.depth * t];
 }
 function roof(out, level, lod) {
   const across = [4, 10, 18, 30][lod],
@@ -190,11 +195,60 @@ function column(out, x, y0, y1, z, r, lod) {
   if (lod < 2) box(out, 'timber', [x - r, y0, z - r], [x + r, y1, z + r], p.red);
   else tube(out, 'timber', [x, y0, z], [x, y1, z], r, p.red, lod === 2 ? 8 : 12);
 }
+/** The red bracket band that leans out from the beam to the eave, with its bracket arms up close. */
+function brackets(out, level, half, z, top, lod) {
+  const low = [top + 0.06, z + 0.15],
+    high = [level.y - 0.16, level.z - 0.12],
+    back = z - 0.15,
+    end = half + 0.15,
+    flare = half + 0.75;
+  const ring = [
+    [-end, low[0], low[1]],
+    [end, low[0], low[1]],
+    [flare, high[0], high[1]],
+    [-flare, high[0], high[1]],
+  ];
+  face(out, 'timber', ring, front, p.redDark);
+  for (const [a, b] of [
+    [ring[1], ring[2]],
+    [ring[0], ring[3]],
+  ])
+    face(out, 'timber', [a, b, [a[0], high[0], back], [a[0], low[0], back]], [Math.sign(a[0]), 0, 0], p.redDark);
+  face(
+    out,
+    'timber',
+    [
+      [-end, low[0], back],
+      [end, low[0], back],
+      [end, high[0], back],
+      [-end, high[0], back],
+    ],
+    [0, 0, -1],
+    p.redDark,
+  );
+  if (lod < 2) return;
+  const count = Math.round((2 * half) / (lod === 2 ? 2.2 : 1.25)),
+    at = (t) => [low[0] + (high[0] - low[0]) * t, low[1] + (high[1] - low[1]) * t];
+  for (let i = 0; i <= count; i++) {
+    const x = -half + (2 * half * i) / count;
+    const arms = [
+      [0.16, 0.2],
+      [0.82, 0.48],
+      [0.5, 0.34],
+    ];
+    for (const [t, w] of lod === 2 ? arms.slice(0, 2) : arms) {
+      const [y, d] = at(t);
+      box(out, 'timber', [x - w, y - 0.08, d - 0.22], [x + w, y + 0.08, d + 0.14], p.redLight);
+    }
+  }
+}
 function gallery(out, level, index, lod) {
-  const half = level.width / 2 - 1.1,
+  const half = level.width / 2 - 1.45,
+    wall = level.width / 2 - 0.7,
     z = level.z - 1.05,
     back = level.z - level.depth + 0.15,
-    top = level.y - 0.22,
+    top = level.y - level.bracket,
+    wallTop = level.y - 0.22,
     bottom = level.floor;
   const count = lod === 0 ? 4 : 6,
     xs = Array.from({ length: count }, (_, i) => -half + (i * 2 * half) / (count - 1));
@@ -203,18 +257,20 @@ function gallery(out, level, index, lod) {
     index === 0
       ? [0, 0.45, 2.4, 3.5]
       : index === 1
-        ? [0, 8.8, 2.4, 2.5]
+        ? [0, 9.9, 2.8, 2.6]
         : index === 2
-          ? [0, 16, 1.1, 2.3]
+          ? [0, 16.5, 1.1, 2]
           : index === 3
-            ? [0, 20.6, 1.5, 2.8]
-            : null;
+            ? [0, 21.1, 1.9, 2.5]
+            : index === 5
+              ? [0, 29.6, 1.8, 1.5]
+              : null;
   if (opening) {
     const [x, y, w, h] = opening;
-    panel(out, 'plaster', -half - 0.4, x - w / 2, bottom, top, back, p.plaster);
-    panel(out, 'plaster', x + w / 2, half + 0.4, bottom, top, back, p.plaster);
+    panel(out, 'plaster', -wall, x - w / 2, bottom, wallTop, back, p.plaster);
+    panel(out, 'plaster', x + w / 2, wall, bottom, wallTop, back, p.plaster);
     panel(out, 'plaster', x - w / 2, x + w / 2, bottom, y, back, p.plaster);
-    panel(out, 'plaster', x - w / 2, x + w / 2, y + h, top, back, p.plaster);
+    panel(out, 'plaster', x - w / 2, x + w / 2, y + h, wallTop, back, p.plaster);
     panel(out, 'timber', x - w / 2, x + w / 2, y, y + h, back - 0.25, p.dark);
     for (const side of [-1, 1])
       face(
@@ -242,8 +298,9 @@ function gallery(out, level, index, lod) {
         [0, yy === y ? 1 : -1, 0],
         p.plaster,
       );
-  } else panel(out, 'plaster', -half - 0.4, half + 0.4, bottom, top, back, p.plaster);
-  for (const x of xs) column(out, x, bottom, top, z, index === 0 ? 0.19 : 0.14, lod);
+  } else panel(out, 'plaster', -wall, wall, bottom, wallTop, back, p.plaster);
+  for (const x of xs) column(out, x, bottom, top, z, index === 0 ? 0.25 : 0.17, lod);
+  brackets(out, level, half, z, top, lod);
   box(
     out,
     'timber',
@@ -279,35 +336,25 @@ function gallery(out, level, index, lod) {
         beam(out, 'timber', [x, top - 0.65, z], [x - 0.6, top - 0.12, z], 0.12, 0.12, p.redLight);
         beam(out, 'timber', [x, top - 0.65, z], [x + 0.6, top - 0.12, z], 0.12, 0.12, p.redLight);
       }
-      if (lod >= 2) {
-        box(
-          out,
-          'timber',
-          [x - 0.36, top + 0.03, z - 0.44],
-          [x + 0.36, top + 0.17, z + 0.44],
-          p.redLight,
-        );
-        box(
-          out,
-          'timber',
-          [x - 0.52, top + 0.19, z - 0.24],
-          [x + 0.52, top + 0.32, z + 0.24],
-          p.redDark,
-        );
-        beam(out, 'timber', [x, top - 0.1, z], [x, top + 0.35, z + 0.68], 0.14, 0.13, p.red);
-      }
     }
     if (index === 0) {
+      // Dark red door leaves under a row of pale painted panels fill the bays behind the columns.
       for (let i = 0; i < 5; i++) {
-        const x = -half + i * half * 0.4;
-        panel(out, 'timber', x + 0.12, x + half * 0.4 - 0.12, 3.6, 4.5, back + 0.03, p.redDark);
-        if (lod >= 2)
-          for (let j = 1; j < 5; j++)
+        const x0 = -half + i * half * 0.4 + 0.25,
+          x1 = x0 + half * 0.4 - 0.5;
+        if (i !== 2) panel(out, 'timber', x0, x1, 0.5, 3.35, back + 0.04, p.redDark);
+        for (let j = 0; j < 3; j++) {
+          const w = (x1 - x0) / 3;
+          if (i === 2) panel(out, 'plaster', x0 + j * w + 0.08, x0 + (j + 1) * w - 0.08, 4.05, 4.65, back + 0.05, p.lattice);
+          else panel(out, 'plaster', x0 + j * w + 0.08, x0 + (j + 1) * w - 0.08, 3.5, 4.65, back + 0.05, p.lattice);
+        }
+        if (lod >= 2 && i !== 2)
+          for (let j = 1; j < 4; j++)
             box(
               out,
               'timber',
-              [x + j * half * 0.08, 3.62, back + 0.02],
-              [x + j * half * 0.08 + 0.045, 4.45, back + 0.07],
+              [x0 + ((x1 - x0) * j) / 4 - 0.04, 0.55, back + 0.03],
+              [x0 + ((x1 - x0) * j) / 4 + 0.04, 3.3, back + 0.1],
               p.redLight,
             );
       }
@@ -330,10 +377,10 @@ function gallery(out, level, index, lod) {
   }
   if (lod >= 2 && index === 1) {
     // The photographed central timber screen protects the large lower cave opening.
-    for (const y of [8.8, 9.5, 10.9])
-      beam(out, 'timber', [-1.2, y, back + 0.1], [1.2, y, back + 0.1], 0.065, 0.065, p.redDark);
-    for (let x = -1.05; x <= 1.1; x += 0.26)
-      beam(out, 'timber', [x, 9.1, back + 0.1], [x, 10.9, back + 0.1], 0.045, 0.045, p.red);
+    for (const y of [9.95, 10.9, 12.45])
+      beam(out, 'timber', [-1.4, y, back + 0.1], [1.4, y, back + 0.1], 0.065, 0.065, p.redDark);
+    for (let x = -1.3; x <= 1.35; x += 0.26)
+      beam(out, 'timber', [x, 9.95, back + 0.1], [x, 10.9, back + 0.1], 0.045, 0.045, p.red);
   }
   if (lod >= 2 && (index === 1 || index === 3)) {
     const side = index === 1 ? -1 : 1,
@@ -356,23 +403,25 @@ function gallery(out, level, index, lod) {
     }
   }
 }
+// Broad plaster buttresses keep nearly the full mapped width up to the fifth eave, then step in.
 const shoulderSteps = [
-  [-0.6, 10.6, -4.35],
-  [5.68, 10.3, -4.35],
-  [7.1, 10.1, -5.55],
-  [12.78, 9.7, -5.55],
-  [14.2, 9.5, -6.15],
-  [19.08, 9.1, -6.15],
-  [20.4, 8.9, -6.65],
-  [23.98, 8.5, -6.65],
-  [25.2, 8.2, -7.2],
-  [27.68, 8.0, -7.2],
-  [28.8, 7.7, -7.65],
-  [30.58, 7.45, -7.65],
-  [31.6, 7.2, -8.05],
-  [32.88, 7.0, -8.05],
-  [34.1, 6.9, -8.9],
+  [BURIED, 10.6, -4.35],
+  [5.68, 10.6, -4.35],
+  [8.5, 10.6, -5.55],
+  [13.88, 10.55, -5.55],
+  [15.3, 10.5, -6.15],
+  [19.68, 10.45, -6.15],
+  [21.1, 10.4, -6.65],
+  [24.98, 10.35, -6.65],
+  [26.3, 10.3, -7.2],
+  [28.38, 10.2, -7.2],
+  [29.6, 9.8, -7.65],
+  [32.08, 9.4, -7.65],
+  [33.2, 8.7, -8.05],
+  [34.78, 8.6, -8.05],
+  [36.1, 8.6, -8.9],
 ];
+const summit = shoulderSteps.at(-1);
 function shoulderAt(y) {
   let i = shoulderSteps.findIndex((p) => p[0] >= y);
   if (i < 1) return shoulderSteps[Math.max(0, i < 0 ? shoulderSteps.length - 1 : 0)];
@@ -386,7 +435,7 @@ function attachment(out, lod) {
     lod === 0 ? attachmentControls.rear.filter((_, i) => i % 2 === 0) : attachmentControls.rear;
   for (const side of [-1, 1]) {
     const back = side < 0 ? rear[0] : rear.at(-1),
-      foot = [back[0], -0.6, back[2]];
+      foot = [back[0], BURIED, back[2]];
     for (let i = 1; i < shoulderSteps.length; i++) {
       const [y0, w0, z0] = shoulderSteps[i - 1],
         [y1, w1, z1] = shoulderSteps[i];
@@ -404,7 +453,7 @@ function attachment(out, lod) {
         p.plaster,
       );
     }
-    face(out, 'rock', [foot, [side * 6.9, 34.1, -8.9], back], [side, 0, 0], p.rock);
+    face(out, 'rock', [foot, [side * summit[1], summit[0], summit[2]], back], [side, 0, 0], p.rock);
   }
   for (let i = 1; i < rear.length; i++) {
     const a = rear[i - 1],
@@ -414,11 +463,16 @@ function attachment(out, lod) {
     face(
       out,
       'rock',
-      [[-6.9 + 13.8 * u, 34.1, -8.9], [-6.9 + 13.8 * v, 34.1, -8.9], b, a],
+      [
+        [summit[1] * (2 * u - 1), summit[0], summit[2]],
+        [summit[1] * (2 * v - 1), summit[0], summit[2]],
+        b,
+        a,
+      ],
       up,
       p.rockLight,
     );
-    face(out, 'rock', [[a[0], -0.6, a[2]], [b[0], -0.6, b[2]], b, a], [0, 0, -1], p.rock);
+    face(out, 'rock', [[a[0], BURIED, a[2]], [b[0], BURIED, b[2]], b, a], [0, 0, -1], p.rock);
   }
   for (const level of levels) {
     const y0 = level.floor,
@@ -443,7 +497,7 @@ function attachment(out, lod) {
     }
   }
   // The visible sill and gallery apron lie inside the exact mapped building shell.
-  box(out, 'rock', [-10.6, -0.6, -5.32], [10.6, 0.45, -0.07], p.paving);
+  box(out, 'rock', [-10.6, BURIED, -4.4], [10.6, 0.45, -0.07], p.paving);
   // Flanking plaster returns close the shallow cut into the stock slope.
   for (const side of [-1, 1]) {
     const a = side * 10.3,
@@ -456,8 +510,7 @@ function attachment(out, lod) {
       [
         [a, 0.45, frontZ],
         [a, 3.4, backZ],
-        [a, -0.6, backZ],
-        [a, -0.6, frontZ],
+        [a, 0.45, backZ],
       ],
       [-side, 0, 0],
       p.plaster,
@@ -466,10 +519,9 @@ function attachment(out, lod) {
       out,
       'rock',
       [
-        [b, -0.6, frontZ],
-        [b, -0.6, backZ],
-        [b, 3.4, backZ],
         [b, 0.45, frontZ],
+        [b, 0.45, backZ],
+        [b, 3.4, backZ],
       ],
       [side, 0, 0],
       p.rock,
@@ -486,6 +538,70 @@ function attachment(out, lod) {
       up,
       p.plaster,
     );
+  }
+}
+/** A six-sided tent roof with one corner to the front, upswept corners and a stacked bronze finial. */
+function crownRoof(out, lod) {
+  const across = [1, 2, 4, 6][lod],
+    rows = [2, 3, 4, 6][lod];
+  const corner = (k) => {
+    const c = [1, 0.5, -0.5, -1, -0.5, 0.5][k % 6],
+      d = [0, 0.8660254, 0.8660254, 0, -0.8660254, -0.8660254][k % 6];
+    return [crown.radius * d, crown.radius * c];
+  };
+  const at = (k, u, t) => {
+    const a = corner(k),
+      b = corner(k + 1),
+      e = 2 * u - 1,
+      lift = 1.05 * e * e * e * e * (1 - t) * (1 - t),
+      pinch = 1 - 0.1 * (1 - e * e) * (1 - t),
+      r = (1 - t) * pinch;
+    return [
+      (a[0] + (b[0] - a[0]) * u) * r,
+      crown.eave + (crown.apex - crown.eave) * (0.35 * t + 0.65 * t * t) + lift,
+      crown.z + (a[1] + (b[1] - a[1]) * u) * r,
+    ];
+  };
+  const lower = (q) => [q[0], q[1] - 0.16, q[2]];
+  for (let k = 0; k < 6; k++) {
+    const mid = at(k, 0.5, 0),
+      out3 = [mid[0], 3, mid[2] - crown.z];
+    for (let i = 0; i < across; i++) {
+      const u = i / across,
+        v = (i + 1) / across;
+      for (let j = 0; j < rows; j++) {
+        const s = j / rows,
+          t = (j + 1) / rows;
+        const ring = [at(k, u, s), at(k, v, s), at(k, v, t)];
+        face(out, 'roof', ring, out3, p.roof);
+        if (j < rows - 1) face(out, 'roof', [at(k, u, s), at(k, v, t), at(k, u, t)], out3, p.roof);
+      }
+      const a = at(k, u, 0),
+        b = at(k, v, 0),
+        center = [0, crown.eave - 0.1, crown.z];
+      face(out, 'timber', [a, b, lower(b), lower(a)], [out3[0], 0, out3[2]], p.red);
+      if (lod >= 1) face(out, 'timber', [lower(a), lower(b), center], [0, -1, 0], p.redDark);
+    }
+    if (lod >= 1)
+      for (let j = 0; j < rows; j++)
+        beam(out, 'roof', at(k, 0, j / rows), at(k, 0, (j + 1) / rows), 0.2, 0.2, p.roofDark);
+  }
+  // The red drum that carries it stands on the seventh roof.
+  tube(out, 'timber', [0, 35.2, crown.z], [0, crown.eave + 0.1, crown.z], 2.5, p.redDark, 6);
+  const { apex, finial, z } = crown;
+  if (lod === 0) beam(out, 'metal', [0, apex - 0.1, z], [0, finial, z], 0.22, 0.22, p.bronze);
+  else {
+    for (let i = 0; i < 5; i++)
+      sphere(
+        out,
+        'metal',
+        [0, apex + 0.12 + i * 0.36, z],
+        [0.27 - i * 0.035, 0.18, 0.27 - i * 0.035],
+        p.bronze,
+        lod === 1 ? 6 : 10,
+        4,
+      );
+    beam(out, 'metal', [0, apex - 0.1, z], [0, finial, z], 0.08, 0.08, p.bronze);
   }
 }
 function build(out, lod) {
@@ -516,34 +632,40 @@ function build(out, lod) {
     gallery(out, levels[i], i, lod);
     roof(out, levels[i], lod);
   }
-  // Fine bronze finial above the visible seventh roof band; the site name is retained verbatim.
-  const top = levels.at(-1),
-    z = top.z - top.depth * 0.8;
-  if (lod === 0)
+  // Plaster runs on behind the seventh roof up to its head.
+  const [headY, headW, headZ] = shoulderSteps.at(-2);
+  face(
+    out,
+    'plaster',
+    [
+      [-headW, headY, headZ],
+      [headW, headY, headZ],
+      [summit[1], summit[0], summit[2]],
+      [-summit[1], summit[0], summit[2]],
+    ],
+    front,
+    p.plaster,
+  );
+  // The seventh roof closes against the head of the plaster behind it.
+  const last = levels.at(-1),
+    steps = lod === 0 ? 1 : 6;
+  for (let i = 0; i < steps; i++) {
+    const u = -1 + (2 * i) / steps,
+      v = -1 + (2 * (i + 1)) / steps;
     face(
       out,
-      'metal',
+      'plaster',
       [
-        [-0.08, 34.1, z],
-        [0.08, 34.1, z],
-        [0, 35.2, z],
+        roofPoint(last, u, 1),
+        roofPoint(last, v, 1),
+        [v * summit[1], summit[0], summit[2]],
+        [u * summit[1], summit[0], summit[2]],
       ],
-      front,
-      p.bronze,
+      up,
+      p.plaster,
     );
-  else {
-    for (let i = 0; i < 5; i++)
-      sphere(
-        out,
-        'metal',
-        [0, 34.2 + i * 0.19, z],
-        [0.17 - i * 0.025, 0.13, 0.17 - i * 0.025],
-        p.bronze,
-        lod === 1 ? 6 : 10,
-        4,
-      );
-    beam(out, 'metal', [0, 34.1, z], [0, 35.3, z], 0.055, 0.055, p.bronze);
   }
+  crownRoof(out, lod);
   if (lod >= 1) {
     // A shallow entrance sill follows the pictured paving; detached incense vessels stay separate.
     box(out, 'rock', [-2.1, -0.08, -4.8], [2.1, 0.3, -2.8], p.paving);

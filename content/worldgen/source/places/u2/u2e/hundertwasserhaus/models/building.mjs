@@ -45,6 +45,7 @@ const WHITE = rgb('d9d3c3'),
   ORANGE = rgb('b9693f'),
   PINK = rgb('bd8a82'),
   SLATE = rgb('55565b'),
+  GREY = rgb('877f80'), // the weathered mosaic render of the walls between the painted fronts
   OLD = rgb('a3907c');
 const JOINT = rgb('474e5b'),
   SHADOW = rgb('4c4a47'),
@@ -90,6 +91,8 @@ function cell(out, F, u0, u1, y0, y1, color, detail, { amp = 0.34, k0 = 0, k1 = 
     b = u1 - g;
   const low = (u) => y0 + (lo ? g + wave(u + off, k0, amp) : 0),
     high = (u) => y1 + (hi ? wave(u + off, k1, amp) - g : 0);
+  // The dark mosaic line shows between the cells, and only there.
+  if (detail > 0) flat(out, slot, F, u0, u1, y0, y1, D / 2, JOINT);
   for (let i = 0; i < n; i++) {
     const p = a + ((b - a) * i) / n,
       q = a + ((b - a) * (i + 1)) / n;
@@ -282,17 +285,17 @@ function windowsOf(out, F, u0, u1, k, detail, seed, count, d) {
 }
 
 function kegelgasse(out, detail) {
-  const solid = (z0, z1, x0, x1, y, Y, color = JOINT, bottom = false) =>
+  const solid = (z0, z1, x0, x1, y, Y, color = GREY, bottom = false) =>
     abox(out, 'wall', [x0, y, z0], [x1, Y, z1], color, { bottom });
   // Eastern houses, with the two-storey head on the second.
   solid(-29.7, -22.3, -13.2, 4.25, -1.2, 19.1);
   solid(-22.3, -13.5, -14.3, 0, -1.2, 25);
   solid(-22.3, -13.5, 0, 4.25, -1.2, 19.1);
-  solid(-13.5, -2.1, WX, -0.6, 4.2, 19.1, JOINT, true);
+  solid(-13.5, -2.1, WX, -0.6, 4.2, 19.1, GREY, true);
   solid(-13.5, -2.1, -11.6, -0.6, -1.2, 4.3, SHADOW);
   // The stretch down to the corner steps down in terraces.
-  solid(-2.1, 4.2, -11.95, -0.6, 4.2, 16, JOINT, true);
-  solid(4.2, 13.2, -11.95, -0.6, 4.2, 13, JOINT, true);
+  solid(-2.1, 4.2, -11.95, -0.6, 4.2, 16, GREY, true);
+  solid(4.2, 13.2, -11.95, -0.6, 4.2, 13, GREY, true);
   solid(-2.1, 13.2, -9.6, -0.6, -1.2, 4.3, SHADOW);
 
   // Planted roofs and brick-paved terraces.
@@ -329,7 +332,7 @@ function kegelgasse(out, detail) {
   }
   // Two more storeys on the second house, held out on brackets.
   const T = facade([WX - 1, 0], [0, 1]);
-  solid(-22.5, -13.3, WX - 1, -9, lvl(5) - 0.15, 25.4, JOINT, true);
+  solid(-22.5, -13.3, WX - 1, -9, lvl(5) - 0.15, 25.4, GREY, true);
   cell(out, T, -22.5, -13.3, lvl(5) - 0.1, lvl(6), WHITE, detail, { k1: 6, lo: false });
   cell(out, T, -22.5, -13.3, lvl(6), 25.35, SKY, detail, { k0: 6, hi: false });
   for (const k of [5, 6]) windowsOf(out, T, -22.2, -13.6, k, detail, 21 + k, k === 5 ? 4 : 2);
@@ -450,7 +453,7 @@ const TERRACE = [
 
 function corner(out, detail) {
   extrude(out, 'wall', BASTION, -1.2, 4, SHADOW, { top: false });
-  extrude(out, 'wall', BASTION, 4, 10.2, JOINT, { topSlot: 'leaf', topColor: ROOF });
+  extrude(out, 'wall', BASTION, 4, 10.2, GREY, { topSlot: 'leaf', topColor: ROOF });
   extrude(out, 'wall', TERRACE, 3.75, 4.25, rgb('6d7478'), { bottom: true });
   // Painted storeys: ochre below, white above, brick crown.
   for (let i = 2; i < 8; i++) {
@@ -504,13 +507,13 @@ function towerBlock(out, detail) {
   for (let i = 0; i + 1 < ring.length; i++) {
     const [a, ya] = ring[i],
       [b, yb] = ring[i + 1];
-    quad4(out, 'paint', [x0, -1.2, a], [x0, -1.2, b], [x0, yb - 1.4, b], [x0, ya - 1.4, a], SLATE);
+    quad4(out, 'paint', [x0, -1.2, a], [x0, -1.2, b], [x0, yb - 1.4, b], [x0, ya - 1.4, a], GREY);
     quad4(out, 'brick', [x0, ya - 1.4, a], [x0, yb - 1.4, b], [x0, yb, b], [x0, ya, a], BRICK);
     quad4(out, 'wall', [x1, -1.2, b], [x1, -1.2, a], [x1, ya, a], [x1, yb, b], WHITE);
     quad4(out, 'brick', [x0, ya, a], [x0, yb, b], [x1, yb, b], [x1, ya, a], ROOF);
   }
   quad4(out, 'wall', [x1, -1.2, 5.4], [x0, -1.2, 5.4], [x0, 24, 5.4], [x1, 24, 5.4], WHITE);
-  quad4(out, 'wall', [x0, -1.2, 20.4], [x1, -1.2, 20.4], [x1, 28.2, 20.4], [x0, 28.2, 20.4], JOINT);
+  quad4(out, 'wall', [x0, -1.2, 20.4], [x1, -1.2, 20.4], [x1, 28.2, 20.4], [x0, 28.2, 20.4], GREY);
   const N = facade([2.5, 20.4], [1, 0]);
   [BLUE, WHITE, WHITE, SKY, WHITE, WHITE, BLUE, WHITE].forEach((color, k) =>
     cell(out, N, 0, 2.1, k ? lvl(k) : 0, k === 7 ? 28 : lvl(k + 1), color, detail, { k0: k, k1: k + 1, lo: k > 0, hi: k < 7, off: 27.6 }),
@@ -561,7 +564,7 @@ const L = wallFace(LA, LB);
 
 function lowengasse(out, detail) {
   const top = 22.6;
-  extrude(out, 'wall', [[4.5, 5.6], [24.5, 4.4], LB, LA], -1.2, top, JOINT, { topSlot: 'leaf', topColor: ROOF });
+  extrude(out, 'wall', [[4.5, 5.6], [24.5, 4.4], LB, LA], -1.2, top, GREY, { topSlot: 'leaf', topColor: ROOF });
   const e = L.length;
   // Blue and white bay beside the stair, stepping back in balconies.
   const cols = [
@@ -598,7 +601,7 @@ function lowengasse(out, detail) {
     flat(out, 'paint', F, u + r, right, y0, y1, d, WHITE);
     for (let i = 0; i + 1 < arc.length; i++)
       quad4(out, 'paint', F.P(...arc[i], d), F.P(...arc[i + 1], d), F.P(arc[i + 1][0], y1, d), F.P(arc[i][0], y1, d), WHITE);
-    fan(out, 'glass', [[u + r, y0], ...arc.slice().reverse(), [u - r, y0]].reverse().map(([p, q]) => F.P(p, q, 0.05)), rgb('2a2c2e'));
+    fan(out, 'glass', [[u + r, y0], ...arc.slice().reverse(), [u - r, y0]].map(([p, q]) => F.P(p, q, 0.05)), rgb('2a2c2e'));
     if (detail > 1) {
       for (let i = 1; i < 4; i++) flat(out, 'trim', F, u - r + (i * r) / 2 - 0.06, u - r + (i * r) / 2 + 0.06, y0, spring + 0.6, 0.09, STEEL);
       const [x, , z] = F.P(u, 0, 0.7);
@@ -728,7 +731,7 @@ function skyline(out) {
   box([-11.95, -1.2, 4.2], [-0.6, 13.6, 13.2], BLUE);
   extrude(out, 'paint', BASTION, -1.2, 11, WHITE, { topSlot: 'leaf', topColor: ROOF });
   extrude(out, 'wall', TERRACE, -1.2, 5, rgb('70787b'));
-  box([-2.6, -1.2, 5.4], [4.6, 25.6, 20.4], SLATE);
+  box([-2.6, -1.2, 5.4], [4.6, 25.6, 20.4], GREY);
   lathe(out, 'glass', [0.3, 19.7], [[-1.2, 2.4, 2.4], [24, 2.4, 2.4]], 8, rgb('5f7a94'), { rotation: Math.PI / 8 });
   lathe(out, 'paint', [0.3, 19.7], [[23.9, 2.75, 2.75], [30, 2.75, 2.75]], 8, WHITE, { rotation: Math.PI / 8 });
   extrude(out, 'paint', [[4.5, 5.6], [24.5, 4.4], LB, LA], -1.2, 23.2, WHITE, { topSlot: 'leaf', topColor: ROOF });

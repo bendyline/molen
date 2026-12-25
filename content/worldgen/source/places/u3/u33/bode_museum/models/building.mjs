@@ -317,10 +317,11 @@ function rotunda(out, detail) {
         figure(out, s, RAIL - 0.05, 3, detail);
       }
     }
-  // Three steps up from the bridge.
+  // Three steps up from the terrace of the bridge, in front of the three middle arches. The outer arches
+  // stand over the river, so the steps end where the quay walls of the terrace meet the building.
   for (const [r, y] of detail > 1 ? [[R + 3.6, 0.17], [R + 3.1, 0.33], [R + 2.6, 0.5]] : [[R + 3, 0.45]]) {
-    const n = pick(detail, 7, 7, 14, 28);
-    const ring = [...Array.from({ length: n + 1 }, (_, i) => onArc(i / n, r)), [C[0], C[1]]];
+    const n = pick(detail, 3, 3, 6, 12);
+    const ring = [...Array.from({ length: n + 1 }, (_, i) => onArc((2 + (3 * i) / n) / BAYS, r)), [C[0], C[1]]];
     extrude(out, 'base', ring, -1.2, y, DECK, {});
   }
   // Rooflights round the dome.

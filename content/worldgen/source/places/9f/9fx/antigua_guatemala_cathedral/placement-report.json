@@ -1,0 +1,93 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.antigua_guatemala_cathedral",
+  "inputHash": "sha256:3a6f017c6407d64bc1e4d342be72d3cbfd498cc1402487e2390c19b0b98f8263",
+  "sourceHash": "sha256:a1df9db77502ac88f43cde5d839db4e8793ac9720615fda7c10242f47aa3695f",
+  "runtimeHash": "sha256:2e5f64003a4b16bc8a82fff3a9237a994177a212dd552d8134bef72a11dc713d",
+  "placementHash": "sha256:f4a2542cd352a5a26416d9306799e0eae9d1276bfa6b82d1c5326fc00d3f9848",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "antigua-guatemala-cathedral",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "antigua-guatemala-cathedral",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -90,
+    "baseElevation": 1533.39,
+    "groundAtAnchor": 1536,
+    "siteGrades": [],
+    "planM2": 2783,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.518,
+      "modelOutsideMapped": 0.18,
+      "centroidOffsetM": 17.2,
+      "buildings": [
+        {
+          "osm": "relation/7212555",
+          "id": 52776565345803,
+          "areaM2": 3866,
+          "covered": 0.59
+        },
+        {
+          "osm": "way/1374014281",
+          "id": 35185746103113,
+          "areaM2": 93,
+          "covered": 0.33
+        },
+        {
+          "osm": "way/1373970254",
+          "id": 35185746059086,
+          "areaM2": 99,
+          "covered": 0.27
+        },
+        {
+          "osm": "relation/18928710",
+          "id": 52776577061958,
+          "areaM2": 319,
+          "covered": 0.05
+        },
+        {
+          "osm": "relation/18928712",
+          "id": 52776577061960,
+          "areaM2": 210,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.12,
+      "gapP95": 0.08,
+      "gapMax": 7.62,
+      "zeroMin": -5.13,
+      "zeroP50": -3.15,
+      "zeroMax": 0.39,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1533.33,
+      "groundAtAnchor": 1535.3,
+      "gapP50": -3.03,
+      "gapMax": 8.09,
+      "zeroMin": -4.82,
+      "zeroP50": -3.06,
+      "zeroMax": 0.56,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "The mapped cathedral (relation 7212555, 3866 m²) goes. It filled the whole outline, the roofless ruins included, as one solid block; the model has the standing church in the west with its front on the Parque Central, and east of it the ruined nave with its walls, piers and arches on the same outer line, open to the sky. Two mapped parts inside the north-east corner of the ruins (ways 1373970254 and 1374014281, 99 and 93 m²) go too, and the ruined walls stand there. The neighboring houses in the block stay. The west front stands well, with the ground between 0.4 m below and 2 m above the floor. Behind it the terrain rises to 1537 m, so the open floor of the ruins at 1534.3 m lies under 1.5 to 2.7 m of ground and the outer walls at the east end stand up to 5.1 m deep in it, on both terrains. The rims free by 4 to 8 m are the arches between the piers. A level grade near 1534 m under the whole cathedral is needed."
+}

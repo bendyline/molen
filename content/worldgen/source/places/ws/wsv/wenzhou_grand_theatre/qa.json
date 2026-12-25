@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.wenzhou_grand_theatre",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:52a68d4d0685b87bf787ca6a5cb2a5d1cbb6558240b7ec47f2743707a2469088",
+  "sourceHash": "sha256:9e95bdbe47294fc258e9aa4a2deffe63b48c4ec9b5fdd8e63d2c0eb3c0eb9ba1",
+  "runtimeHash": "sha256:cb1d228187781d64177a0b1a4fba8abd2992bccc842c8cf987b2c6ea062886aa",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:dd4dc714bb11cddec372e6c19262685412cd4a012848686ce99bc4c4f59d8528",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-front-and-stair.png",
+      "shots/stepped-north-side.png",
+      "shots/pointed-east-end.png",
+      "shots/porch-and-doors.png"
+    ],
+    "notes": "The front view repeats the photograph of 2016: a leaning green glass wall with pale level bands in a bronze frame, two higher frames behind it, a bevelled bronze porch with seven door panels and a wide stair with a stepped basin on its south half. From the side the shells rise to the middle and fall to a pointed stern, each standing out over the plinth."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9a307273d99c7497d98a3978e742bdd63a7c7274b75ba7bd26bdc04ed76ea3bb",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-front-and-stair.png",
+      "shots/shared/stepped-north-side.png",
+      "shots/shared/pointed-east-end.png",
+      "shots/shared/porch-and-doors.png"
+    ],
+    "notes": "Bronze, green glass and pale edge strips keep apart in the shared frames, and every step between two shells is closed by glass. The slits that an earlier capture showed under the stair's parapet are gone."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:2ca8afc3164b9d60f87e33bd83f43e4710eba82e15e5da4f479ff2124edf3d54",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-front-and-stair.png",
+      "medium-fi/stepped-north-side.png",
+      "medium-fi/pointed-east-end.png",
+      "medium-fi/porch-and-doors.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon the glass is dark and the bronze sides are brown, while late light turns the frames golden and shows the pane pattern. Block and skyline distance keep the fan of shells and the stair in both modes. The coarse level draws the stair as one pale slope, which is the only change visible in the transition frames."
+  },
+  "captureReportHash": "sha256:dd4dc714bb11cddec372e6c19262685412cd4a012848686ce99bc4c4f59d8528",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Wenzhou Grand Theatre: ten nested bronze shells with green glass between them, the flared entrance stair, basin and porch, and the pointed east end",
+    "notes": "The four shells of the front, stair and porch were measured in the photograph against mapped corners, to within 6 pixels. The six shells behind them and the stern follow the steps of the mapped outline, so their heights are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One openly licensed photograph of the west front, published figures and the mapped outline of OpenStreetMap."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:a4b542edecb43fa4b99b288562f7ce823c6c54f6c8f23431b75fa0e519250b2a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ff553bb0520a91e024b997f7d92c17ebb5f41cb9eb57ba795e6b460b0188b051",
+        "bytes": 57520,
+        "gzipBytes": 13479,
+        "triangles": 552,
+        "cpuBytes": 56088,
+        "gpuBytes": 56088,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:507ec4594a303d2e5b012a17da6f18b2e1c33aaae1a3d306e42e768aed545325",
+        "bytes": 91536,
+        "gzipBytes": 33630,
+        "triangles": 886,
+        "cpuBytes": 85384,
+        "gpuBytes": 85384,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:3bd042c33b673fa589be728498704e0043d04f0473365e276e9009414b399490",
+        "bytes": 543472,
+        "gzipBytes": 195544,
+        "triangles": 5577,
+        "cpuBytes": 540432,
+        "gpuBytes": 540432,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:3bd042c33b673fa589be728498704e0043d04f0473365e276e9009414b399490",
+        "bytes": 543472,
+        "gzipBytes": 195544,
+        "triangles": 5577,
+        "cpuBytes": 540432,
+        "gpuBytes": 540432,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-front-and-stair.png, medium-fi/street-noon-high.png, medium-fi/street-late-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Only one open photograph was found, of the west front; the eastern shells and the stern are estimated from the mapped outline.",
+    "The model has one floor level, so the plinth shows up to 2.6 m high where the ground is lowest.",
+    "Lettering, lamps and the planting of the square are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:52a68d4d0685b87bf787ca6a5cb2a5d1cbb6558240b7ec47f2743707a2469088",
+    "sourceHash": "sha256:9e95bdbe47294fc258e9aa4a2deffe63b48c4ec9b5fdd8e63d2c0eb3c0eb9ba1",
+    "runtimeHash": "sha256:cb1d228187781d64177a0b1a4fba8abd2992bccc842c8cf987b2c6ea062886aa",
+    "placementHash": "sha256:eb2529179bad74774f843be735b7560181a2a4d0ae8d89b477f5c4b2304ea37f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "wenzhou.grand.theatre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1ff4bfab5f601d05c2e85b8efe898bc8ce6f3457166cff83c1bdd103a212c88c",
+    "notes": "The stepped outline lies on the mapped theatre, way 175328116, with an overlap of 0.94 and the centre 2.5 m off, and the stair opens to the square on the west side. No mapped building or road stays inside. The plinth goes 4.2 m down while the ground lies at most 2.6 m below the floor, so nothing floats; the walls lean out above it, and that overhang is what the rim check counts. At the highest point the ground stands 1 m over the floor level."
+  }
+}

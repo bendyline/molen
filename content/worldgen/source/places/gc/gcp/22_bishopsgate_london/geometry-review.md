@@ -1,5 +1,7 @@
 # 22 Bishopsgate geometry review
 
+This review of 2026-12-01 describes an older model. The tower was rebuilt with its mapped steps on 2026-12-24; the current evidence is in [open-review.md](reference-rights/open-review.md) and `qa.json`.
+
 Reviewed offline from three exterior angles and at all four runtime detail levels on 2026-12-01. The full model and elevated views check the long faceted envelope, uneven setbacks and flat crown. The entry angle reviews the northwestern street frontage.
 
 PLP documents a 23-sided built form at approximately 278 m. CTBUH measures 278.2 m architectural height and 62 floors. Lease plans and project documentation support a broad inboard crown and asymmetric glazing facets.

@@ -6,38 +6,49 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -123.1154047,
-    "latitude": 49.2796573
+    "longitude": -123.1154,
+    "latitude": 49.2796558
   },
-  "visualBrief": "A pale elliptical colonnaded outer ring, raised terrace gardens, and a glazed atrium wrapping a rectilinear central library building.",
+  "visualBrief": "Library of 1995 in red-brown concrete that recalls the Colosseum: an oval ring of paired columns with a tall arcade, two glazed tiers and an open top tier, cut in three by narrow slits. Inside it stands a square library block with a planted roof. A free-standing curved wall with an open arched end embraces a glass-roofed concourse, and joins a tall office tower whose concave face has rows of tall windows between small square ones.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is a draft public front. Check curved wing spines and entrance at the named Georgia, Homer, Robson and Hamilton block."
+    "front": "-Z",
+    "origin": "Middle of the glass-roofed concourse, at the level of the plaza before it",
+    "note": "Local -Z is the long side of the oval ring towards Homer Street. +X is northeast (West Georgia Street), +Y is up."
   },
   "sourceFacts": {
-    "modelScope": "Library Square main library and attached wrap"
+    "ringTopMeters": 39,
+    "ringLongAxisMeters": 94,
+    "ringShortAxisMeters": 67.7,
+    "curvedWallTopMeters": 30,
+    "officeTowerRoofMeters": 84.8,
+    "modelScope": "Library Square: oval ring, library block, concourse, curved wall, office tower, planted terraces and the steps to Robson Street"
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.vpl.ca/guides/vancouver-library-square-architectural-guide",
-    "https://www.vpl.ca/branches/central",
-    "https://commons.wikimedia.org/wiki/File:Vancouver_Public_Library_-_Library_Square.jpg",
-    "https://www.mapofvancouver.com/attractions/vpl-central-library-map/",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/37111640",
+    "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/BC/Lower_Mainland_2016/bc_092g025_3_4_2_xyes_8_utm10_2018.copc.laz",
+    "https://www.flickr.com/photos/squeakymarmot/8239974970",
+    "https://www.flickr.com/photos/keepitsurreal/26944531314",
+    "https://www.flickr.com/photos/26786061@N00/2536138789",
+    "https://www.flickr.com/photos/scazon/3116454469",
+    "https://www.flickr.com/photos/squeakymarmot/24306289875",
+    "https://www.flickr.com/photos/ntlibrarian/2540766080",
+    "https://www.flickr.com/photos/o_0/7742043704",
+    "https://www.flickr.com/photos/ruthanddave/7789809442",
+    "https://www.flickr.com/photos/ruthanddave/7789813246"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -123.1154047,
-      49.2796573
+      -123.1154,
+      49.2796558
     ],
-    "heading": 0,
+    "heading": 0.795,
     "groundModelY": 0,
-    "source": "https://www.mapofvancouver.com/attractions/vpl-central-library-map/",
+    "source": "https://www.openstreetmap.org/way/37111640",
     "sourceDocument": "site-reference.json",
-    "note": "Published Library Square point matches the full block described by the official public library. The old Burrard Street building and Carnegie branch are different."
+    "note": "OpenStreetMap way 37111640 names the library and gives the outline of the whole complex; the plan measured in the lidar covers it with an overlap of 0.963 at this anchor and heading. Local -Z faces Homer Street in the northwest, +X West Georgia Street. The old Burrard Street building and the Carnegie branch are different."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,40 +60,35 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "masonry": {
+          "wall": {
             "slot": "wall",
-            "graph": "stone_limestone",
+            "graph": "concrete_panel",
+            "roughness": 0.9
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
             "roughness": 0.92
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_ashlar",
-            "roughness": 0.91
-          },
-          "metal": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.84
+            "roughness": 0.6
           },
-          "paving": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.93
-          },
-          "roof": {
+          "gravel": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.81
+            "graph": "membrane",
+            "roughness": 0.92
           },
-          "planted": {
+          "plants": {
             "slot": "roof",
-            "graph": "concrete_plain",
-            "roughness": 0.95
+            "localRef": "palette:#ffffff",
+            "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.25
+            "roughness": 0.24
           }
         }
       }
@@ -91,86 +97,96 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Windows on the office tower towards Hamilton and Georgia Streets, and on the outside of the curved wall, repeat the photographed sides; no open photograph of them was found.",
+    "Trees, the sunken court beside the ring, lamps and railings are left out.",
+    "The planted terraces towards Hamilton Street are simplified to four levels."
   ],
   "qaCameras": [
     {
-      "name": "elliptical-library-envelope",
+      "name": "robson-and-homer-corner",
       "position": [
-        106,
-        52,
-        133
+        -112,
+        1.5,
+        -62
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        -32,
+        17,
+        -14
       ],
-      "fov": 46
+      "fov": 52
     },
     {
-      "name": "arcades-and-atrium",
+      "name": "georgia-street-corner",
       "position": [
-        42,
-        11,
-        74
+        72,
+        2.5,
+        -88
       ],
       "lookAt": [
-        0,
         20,
-        10
+        33,
+        -10
       ],
-      "fov": 54
+      "fov": 62
     },
     {
-      "name": "elliptical-terraces",
+      "name": "roofs-and-concourse",
       "position": [
-        -91,
-        95,
-        -93
+        -75,
+        105,
+        100
       ],
       "lookAt": [
-        0,
+        6,
         22,
+        -8
+      ],
+      "fov": 44
+    },
+    {
+      "name": "steps-and-curved-wall",
+      "position": [
+        -92,
+        1,
+        -40
+      ],
+      "lookAt": [
+        -52,
+        13,
         0
       ],
-      "fov": 46
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    131.39999389648438,
-    49.2599983215332,
-    95.62000274658203
+    149.1446762084961,
+    89.80000305175781,
+    79.77582359313965
   ],
   "actualBounds": {
     "min": [
-      -65.69999694824219,
-      0,
-      -44.400001525878906
+      -78.08467864990234,
+      -5,
+      -54.215824127197266
     ],
     "max": [
-      65.69999694824219,
-      49.2599983215332,
-      51.220001220703125
+      71.05999755859375,
+      84.80000305175781,
+      25.559999465942383
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -180,21 +196,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 15494,
-    "vertices": 31492,
-    "materials": 7,
-    "bytes": 1323860,
-    "sha256": "sha256:5e4de8ca0fc24bc0ff6bcf41cddc3e6722dd476f45c6c6f3ccb34ab9b0b06d1b"
+    "triangles": 15653,
+    "vertices": 32193,
+    "materials": 6,
+    "bytes": 1350424,
+    "sha256": "sha256:dd4311a8c3d5dbed7bd249f8ae704b6da7c92f9c62d1a41591a398298b4e6adf"
   }
 }

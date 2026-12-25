@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.ok(min[1] < -3 && min[1] > -4, `${id}: embedded foundations`);
+assert.ok(min[1] < -4 && min[1] > -5, `${id}: embedded foundations`);
 assert.ok(Math.abs(max[1] - 70.15) < 0.01, `${id}: surveyed water tower`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
@@ -116,7 +116,7 @@ await outputJson('spec.json', {
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: geographic,
   fidelityTarget: 'medium-fi',
-  fidelityStatus: 'reviewed',
+  fidelityStatus: 'review-in-qa.json',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {

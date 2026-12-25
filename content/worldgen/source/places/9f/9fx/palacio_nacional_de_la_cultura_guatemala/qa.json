@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.palacio_nacional_de_la_cultura_guatemala",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d84ec381e508564670b47db910ed9a0b1d221a5c62c04e348efb610a0c65319c",
+  "sourceHash": "sha256:8b53de78965669e0e82d77746c43658159e68b0a22c423ddb0f0d29a7a821021",
+  "runtimeHash": "sha256:438a3e8d431b070640aa0e911431f24ba53d35c257ad66610006f9a69753f146",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9760490eb0322c1e05c8a28817e9622f7632c5693fba59cca49b4d62ea1d0603",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/plaza-front.png",
+      "shots/street-corner-of-the-plaza.png",
+      "shots/roof-and-courts.png",
+      "shots/rear-streets.png"
+    ],
+    "notes": "The old model was a plain rectangle with an invented front. In the new one the middle block carries the stepped gable with the arms, the groups of three arched windows, five round and five arched windows and the portico with grouped columns, in the order of the frontal photograph. Turntable and rear views show closed walls and no torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:88c919b6da33e597a9d40b181df1cf07bf9f8663d180e31e47cbb79176820199",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/plaza-front.png",
+      "shots/shared/street-corner-of-the-plaza.png",
+      "shots/shared/roof-and-courts.png",
+      "shots/shared/rear-streets.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "With the shared materials the walls are pale green ashlar with lighter frames and cornices, close to the green stone in the photographs. The block joints are drawn stronger than in the photographs. The rose panels with the arms, the dark gallery and the white court covers are clear from the corner of the plaza."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:56877ef7c7d9df388ad960e48ed86d190da99a6c892a82e138ea4f42208d6ec8",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/plaza-front.png",
+      "medium-fi/street-corner-of-the-plaza.png",
+      "medium-fi/roof-and-courts.png",
+      "medium-fi/rear-streets.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the gable, the portico and the gallery under the cornice read at once, at noon and late, in both modes. The far level keeps the four pavilions, the middle block and the white vaults; its walls turn a little paler and the window rows become fewer and larger."
+  },
+  "captureReportHash": "sha256:9760490eb0322c1e05c8a28817e9622f7632c5693fba59cca49b4d62ea1d0603",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole palace with middle block, wings, four corner pavilions, portico and the covers of both courts",
+    "notes": "The plan matches the map relation. Heights come from the frontal photograph, scaled with the mapped portico width. Rear and side walls repeat the front windows and the carved ornament is reduced to plain panels."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap relation 8610919 for the plan and five openly licensed Flickr photographs for front, gallery, pavilions and court covers."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:7d3c888cfee8b6ac4e7c0013139e980247aa646131026e7838017416fbbfcc20",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:a3b499aee9d06f074e0596612602e8b8aa1b20887289b6107e5b289276354f94",
+        "bytes": 73984,
+        "gzipBytes": 11921,
+        "triangles": 1000,
+        "cpuBytes": 72564,
+        "gpuBytes": 72564,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:5e7727c18b57c321f07b35e782783600f9665b5eef23a0e2f8ea4cc27b24b904",
+        "bytes": 288508,
+        "gzipBytes": 49484,
+        "triangles": 3822,
+        "cpuBytes": 282384,
+        "gpuBytes": 282384,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:18a9a2951136ce2ad7cf711f794149e3e6755344c4eb9667343ae1cc0f0cffcc",
+        "bytes": 1332044,
+        "gzipBytes": 222429,
+        "triangles": 16000,
+        "cpuBytes": 1329024,
+        "gpuBytes": 1329024,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:18a9a2951136ce2ad7cf711f794149e3e6755344c4eb9667343ae1cc0f0cffcc",
+        "bytes": 1332044,
+        "gzipBytes": 222429,
+        "triangles": 16000,
+        "cpuBytes": 1329024,
+        "gpuBytes": 1329024,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/street-corner-of-the-plaza.png, shots/shared/rear-streets.png",
+    "currentFramesInspected": 39
+  },
+  "limitations": [
+    "Rear and side walls are estimates: no open photograph shows them.",
+    "Coats of arms, urns and carved frames are simplified.",
+    "The coarse terrain rises toward the rear street and hides part of the lowest window row there."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d84ec381e508564670b47db910ed9a0b1d221a5c62c04e348efb610a0c65319c",
+    "sourceHash": "sha256:8b53de78965669e0e82d77746c43658159e68b0a22c423ddb0f0d29a7a821021",
+    "runtimeHash": "sha256:438a3e8d431b070640aa0e911431f24ba53d35c257ad66610006f9a69753f146",
+    "placementHash": "sha256:8512ac82c4d3375719a88aa9049615bc4ea79b5906c98b9a27ba80dabc2551c7",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "palacio.nacional.de.la.cultura.guatemala",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:eafb71016cc9486dea0331c631bfd389107bda6e161d578b6e703bab17b0294a",
+    "notes": "The model lies on the mapped palace with a centre offset of 0.1 m and the heading of its walls, between the four streets around the block, and the generic building goes. The overlap is 0.805 because the map leaves the two covered courts open. The front stands level with the plaza; the walls reach at least 1.65 m into the terrain of the world release and 0.6 m into the regional one along the whole rim. At the rear the coarse terrain covers up to 3.3 m of the walls (4.3 m on the regional terrain)."
+  }
+}

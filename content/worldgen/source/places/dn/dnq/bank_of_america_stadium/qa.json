@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-20",
   "reviewedBy": "Claude",
   "inputHash": "sha256:e1daaac637fd753f64ca9fed7682f8a8f4123c1967f61eeaeeedc55b0e211c21",
@@ -33,35 +33,19 @@
   },
   "captureReportHash": "sha256:0bc00d5e4c6f43bffba1cbae534933c9e069dc54a7dc6927482e7ca46333da40",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:5411749d14ac7e599c05dc4263b3efa877dafd1906ee1c544ae056b8590f2514",
-    "mapGeometryHash": "sha256:899c012a34bec7c20c24c6a8dd0257d3b4c5c0464b15d76daa93e0023418e0d2",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:29bdd3f71fd93eec233dfd65b0dd128fabb7c10dbe18d257d59d03e62c4f47ae",
-      "descriptorHash": "sha256:fe4512f4e47047dbf76c68d0bb6c89cebbda8819042f3a44339af37a19784fdd",
-      "heightfieldHash": "sha256:d07304ed120dd0fc17c68032eb341cf50b15cf022df492bbd7b5ac104b764a79",
-      "independentFieldFrozenBeforeGeometry": true,
-      "sampleCount": 16641,
-      "rawTiles": 2,
-      "originalFieldUnchanged": true,
-      "gridHash": "sha256:29bdd3f71fd93eec233dfd65b0dd128fabb7c10dbe18d257d59d03e62c4f47ae",
-      "originalAbsoluteRangeMeters": [
-        201.0025,
-        229.7244
-      ],
-      "sourceFieldReplaced": false,
-      "contactVerified": false,
-      "sourceFieldView": {
-        "path": ".artifacts/qualla-batch/next-300/bank-of-america-stadium-source-terrain.png",
-        "hash": "sha256:de6096e9511273f3811fd6dd6afc2ead41d096ffa5462a91dce98755c167379e",
-        "inspected": true,
-        "notes": "Original coarse provider relief occludes below-grade field and affects plaza/foundations; raw field/floor remain unchanged. Runtime preview opening bounded by actual native upper-bowl masonry, not a changed heightfield."
-      }
-    },
-    "groundContactVerified": false,
+    "inputHash": "sha256:e1daaac637fd753f64ca9fed7682f8a8f4123c1967f61eeaeeedc55b0e211c21",
+    "sourceHash": "sha256:c1fa66fc94fdb699a122c3a4ce8ae05acc7c2ab66e7c24c9cab4a12a50bbf7a9",
+    "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+    "placementHash": "sha256:92fe4135aecd3cea61dd9bc76bc3b846eec2687a33af737512e20054eed3ed99",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "bank-of-america-stadium",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Actual Bank of America Stadium/Q806673/buildingrelation12346952, whole98 exterior/open-field40 XZ controls physically retained everyLOD; detailed three levels account for all964 saved native whole/component control occurrences, subtracting only points within bounded true entrance apertures when necessary. Complete native body1245929760, lower140/club180/upper51 bowl contours, six native tower/drum outlines, surrounding mapped facade/service and video structures. Fixed wholebbox anchor[-80.85280345,35.22576925]/heading0/+Xeast+Zsouth. Practice dome/fields, offsite highrises/parking/sculptures excluded. Personally inspected original512m field: coarse provider relief occludes the below-grade field and affects plaza/foundation contact. Original16641samples/two raw tiles/grid/PNG/descriptor and once-chosen floor−7.0036m unchanged; no fitting/flattening/reacquire/reframe/late raise. Native upper-bowl masonry bounds intrinsic preview ground opening; raw DEM unchanged. Precise contact unverified, replacementfalse."
+    "report": "placement-report.json",
+    "reportHash": "sha256:da23e910fcc1b59d0ac85a743e17199048e5102ec28db8468690d5ed0a5dca5a",
+    "notes": "The bowl, the towers and the outer blocks lie on relation 12346952 and its parts (centers 4.8 m apart because the field counts as open). All of them now go, also the part that covered the field and the ring of lowest rows, which the model has below the ground; the buildings around and two small ones beside the walls stay. The entry floors are 6.2 to 6.5 m below the model's zero, at 214.9 m on the planet terrain. That fits the ground on the north and west. At the north-east and south-east gates the ground is at 220.2 to 220.6 m, so it buries the gates by 5.2 to 5.9 m, and at the south-west gate by 1.5 to 4.9 m. The ground at the reference point is 2.7 m lower on the planet terrain than on the regional one, where the first two gates are still buried by about 3 m. The entry floors there should be at about 220.5 m. The walls end 7 m or more in the ground (4 m on the regional terrain); what the fit shows as floating are two floodlight banks high up outside the wall."
   },
   "fidelityReview": {
     "target": "medium-fi",

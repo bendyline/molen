@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_05",
-  "inputHash": "sha256:c2dcbbda13d00c9bc2e70dba4d8db84c706a26e70e8315f06891f5245b169f4e",
-  "placementHash": "sha256:ac6ff6fbf2a2a1d919f3f560bf93977e29fdea5d8443f4408be9986b42957ce6",
+  "inputHash": "sha256:647e0e492feed6a63abc945f4fa879f41532b3bd67be665dc0244c4b05b151c9",
+  "sourceHash": "sha256:79aaaeb7562629f19627aba20f313ed0f4372017903547cefc941e88db09bd9a",
+  "runtimeHash": "sha256:b6b0b40a0a4a623a07b3d2be3f0e9437731e4125239fc834680b6b382c12d407",
+  "placementHash": "sha256:fd29e4963d8cadc1e96b6d6a785bf8038a66e53dd266d0397c9106e6f302b5e8",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.05",
     "title": "Atal Setu · Atal Setu interchange link",
@@ -128,7 +130,8 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185456396190
+        35185456396190,
+        35185026952861
       ]
     },
     "minLevel": 13,
@@ -136,5 +139,81 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.05",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.05",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 24.5,
+    "baseElevation": 0,
+    "groundAtAnchor": 1.78,
+    "siteGrades": [],
+    "planM2": 2727,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185661254935,
+        "osm": "way/1289166103",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 27
+      },
+      {
+        "id": 35184524342122,
+        "osm": "way/152253290",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35185661254935,
+        "osm": "way/1289166103",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 28
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.59,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 9.85,
+      "gapP95": 11.31,
+      "gapMax": 11.35,
+      "zeroMin": -6.03,
+      "zeroP50": -1.81,
+      "zeroMax": -0.07,
+      "floatingRimShare": 0.91
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 1.95,
+      "gapP50": 9.75,
+      "gapMax": 11.23,
+      "zeroMin": -6,
+      "zeroP50": -1.99,
+      "zeroMax": -0.2,
+      "floatingRimShare": 0.91
+    }
+  },
+  "notes": "The ramp crosses the shore line at Sewri on the mapped way/1084307358, which is taken away by its exact id. It takes over from ramps 01 and 04 at 13.43 m and hands over to the main deck at 12.90 m, both without a step. Its line and heights are unchanged; ramp 06, which used to lie up to 2.2 m lower where the two decks overlap, has been raised into the same surface from 157 m on, within 0.05 m. The pier that stood in Sewri Fort Road, way/152253290, went from 93 m to 96 m and is now beside the road, with spans of 34 m and 28 m. The road passes underneath and stays. All eight piers are at least 0.79 m deep on both terrains, so the dots mark open spans, up to 11.4 m high. The line along its northern edge is ramp 06, which its own record removes."
 }

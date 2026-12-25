@@ -392,6 +392,58 @@ function chimneys(out, detail) {
   }
 }
 
+/** A relief of convex plates on a facade: each has its outline in [u, y] and the depths of its back and front. */
+function plates(out, F, list, color) {
+  for (const [points, back, front] of list) {
+    const mid = [0, 1].map((k) => points.reduce((sum, p) => sum + p[k], 0) / points.length);
+    const [o, n] = [F.P(...mid, back), F.P(...mid, front)];
+    facing(out, 'trim', points.map(([u, y]) => F.P(u, y, front)), n.map((v, i) => v - o[i]), color);
+    for (const [i, p] of points.entries()) {
+      const q = points[(i + 1) % points.length],
+        m = F.P((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, back);
+      facing(out, 'trim', [F.P(...p, back), F.P(...q, back), F.P(...q, front), F.P(...p, front)], m.map((v, k) => v - o[k]), color);
+    }
+  }
+}
+const disc = (u, y, r, n = 8) =>
+  Array.from({ length: n }, (_, i) => [u + r * Math.cos((i * 2 * Math.PI) / n), y + r * Math.sin((i * 2 * Math.PI) / n)]);
+
+/** Louis XIV on horseback over a plinth, with a seated figure on each side, in the great arch. */
+function kingsRelief(out, F, d) {
+  const [a, b, c] = [d + 0.35, d + 0.75, d + 1];
+  plates(out, F, [
+    [[[-1.75, 18.8], [-1.6, 18.2], [-1.1, 17.9], [0.9, 17.9], [1.5, 18.3], [1.5, 19], [0.9, 19.2], [-1.2, 19.2]], d, b],
+    [[[0.8, 18.9], [1.5, 18.4], [2.15, 19.7], [1.8, 20.2], [1.2, 20]], d, b],
+    [[[1.7, 20.25], [1.8, 19.75], [2.65, 19.1], [2.9, 19.4], [2.2, 20.3]], d, b],
+    [[[-1.65, 18.6], [-0.95, 18.2], [-1.2, 16.6], [-1.55, 16.6]], d, b],
+    [[[-1.1, 18.3], [-0.5, 18], [-0.45, 16.6], [-0.8, 16.6]], d, a],
+    [[[0.65, 18.1], [1.2, 18.1], [1.1, 16.6], [0.75, 16.6]], d, a],
+    [[[1, 18.5], [1.4, 18.1], [2.25, 17.75], [2.15, 18.15]], d, b],
+    [[[1.9, 18.1], [2.25, 17.9], [2, 17], [1.75, 17.05]], d, b],
+    [[[-1.6, 19], [-1.6, 18.5], [-2, 17.2], [-2.3, 17.3], [-2.15, 18.6]], d, a],
+    [[[-0.45, 19.1], [0.4, 19.1], [0.5, 20.4], [0.2, 20.6], [-0.35, 20.6], [-0.5, 20.4]], d, c],
+    [[[-0.2, 19.4], [0.45, 19.4], [0.6, 18.1], [0.3, 18]], d, c],
+    [[[-0.4, 20.5], [-0.4, 19.2], [-1.2, 19.3], [-0.9, 19.9]], d, b],
+    [[[0.35, 20.5], [0.35, 20.05], [1.25, 20.45], [1.2, 20.7]], d, c],
+    [disc(0.08, 20.92, 0.32), d, c],
+    ...[-1, 1].flatMap((s) => [
+      [[[s * 3, 14.45], [s * 5.3, 14.45], [s * 5, 15.8], [s * 3.2, 15.7]], d, c],
+      [[[s * 4, 15.6], [s * 5, 15.6], [s * 4.95, 16.8], [s * 4.7, 17], [s * 4.3, 17], [s * 4.05, 16.8]], d, b],
+      [[[s * 4.15, 16.8], [s * 4.25, 16.4], [s * 3.2, 16.1], [s * 3.1, 16.4]], d, b],
+      [disc(s * 4.45, 17.35, 0.33), d, b],
+    ]),
+  ], PALE);
+}
+
+/** A standing figure of height h with a crested helmet and one hand on a shield. */
+function statue(out, [x, y, z], h, color, side) {
+  const r = h * 0.17;
+  lathe(out, 'trim', [x, z], [[y, r * 1.15, r * 1.1], [y + h * 0.3, r, r * 0.9], [y + h * 0.52, r * 0.76, r * 0.68], [y + h * 0.7, r * 1.05, r * 0.75], [y + h * 0.81, r * 0.7, r * 0.52], [y + h * 0.86, r * 0.34, r * 0.34], [y + h * 0.9, r * 0.44, r * 0.44], [y + h * 0.95, r * 0.4, r * 0.42], [y + h, r * 0.1, r * 0.2]], 8, color, {});
+  beam(out, 'trim', [x + side * r * 0.7, y + h * 0.75, z], [x + side * r * 1.75, y + h * 0.5, z - r * 0.5], r * 0.42, r * 0.42, color);
+  beam(out, 'trim', [x - side * r * 0.7, y + h * 0.75, z], [x - side * r * 1.5, y + h * 0.48, z - r * 0.4], r * 0.42, r * 0.42, color);
+  beam(out, 'trim', [x - side * r * 1.6, y, z - r * 0.6], [x - side * r * 1.6, y + h * 0.46, z - r * 0.6], r * 0.9, r * 0.3, color);
+}
+
 /** The north portal: concave shoulders, the great arch with the king on horseback, door and windows. */
 function portal(out, detail) {
   const z = -233.1,
@@ -433,7 +485,8 @@ function portal(out, detail) {
   flat(out, 'trim', F, -9.7, 9.7, 13.5, spring, 0.3, PALE);
   facing(out, 'trim', [F.P(-7.2, spring, 0.3), F.P(7.2, spring, 0.3), F.P(7.2, spring, tym), F.P(-7.2, spring, tym)], [0, 1, 0], PALE);
   // Louis XIV on horseback between two seated figures.
-  if (detail > 1) {
+  if (detail === 3) kingsRelief(out, F, tym);
+  else if (detail > 1) {
     const at = (u, y) => F.P(u, y, tym + 0.55);
     beam(out, 'trim', at(-1.5, 18.4), at(1.4, 18.9), 0.7, 1.1, PALE);
     beam(out, 'trim', at(1.2, 18.9), at(2.3, 20.2), 0.5, 0.7, PALE);
@@ -461,6 +514,10 @@ function portal(out, detail) {
     flat(out, 'glass', F, s * 4.4 - 0.7, s * 4.4 + 0.7, 1.2, 4.2, 0.1, GLASS);
     for (const u of [7, 8.7]) fbox(out, 'trim', F, s * u - 0.55, s * u + 0.55, 0, 13.5, 0, 0.45, PALE);
     fbox(out, 'stone', F, s * 7.9 - 1.6, s * 7.9 + 1.6, FOOT, 3.2, 0.3, 2.6, STONE);
+    if (detail === 3) {
+      statue(out, F.P(s * 7.9, 3.2, 1.45), 4, PALE, s);
+      continue;
+    }
     const at = (u, y) => F.P(s * 7.9 + u, y, 1.5);
     beam(out, 'trim', at(-0.2, 3.2), at(0, 5.6), 1.3, 1.3, PALE);
     beam(out, 'trim', at(0, 5.5), at(0.1, 6.5), 0.55, 0.55, PALE);

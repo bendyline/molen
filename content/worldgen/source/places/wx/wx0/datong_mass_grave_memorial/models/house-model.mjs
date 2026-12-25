@@ -152,6 +152,8 @@ export function buildHouse(o, _f, lod = 3) {
   block(o, 'concrete', width / 2 - 1.8, -1.8, width / 2 + 1.8, 0.15, P.floor + 2.8, P.floor + 3.02);
   for (const x of [width / 2 - 1.5, width / 2 + 1.5])
     block(o, 'metal', x - 0.07, -1.55, x + 0.07, -1.41, P.floor, P.floor + 2.8);
+  // The entrance landing stands on the slope: its base goes down as far as the foundation of the hall.
+  block(o, 'concrete', width / 2 - 2.1, -2.15, width / 2 + 2.1, -0.1, P.foundationBottom, P.floor);
   if (lod >= 2) {
     for (const side of ['west', 'east'])
       for (let i = 0; i < 6; i++) {
@@ -159,7 +161,6 @@ export function buildHouse(o, _f, lod = 3) {
           x = side === 'west' ? -0.06 : width - 0.02;
         block(o, 'concrete', x, z - 0.82, x + 0.08, z + 0.82, 1.4, 1.5);
       }
-    block(o, 'concrete', width / 2 - 2.1, -2.15, width / 2 + 2.1, -0.1, P.floor - 0.12, P.floor);
   }
   if (lod >= 3) {
     for (let z = 2; z < length; z += 3.8) {

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.winchester_cathedral",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:60e1adf1526cc7ec30a37166b4fa1befd0c33a75c798e8500c4628b8463c3ed8",
+  "sourceHash": "sha256:c1852009b6b80330cbcae663470fb48c134d6ed0eb9657cc7344f0a5e4ddadc5",
+  "runtimeHash": "sha256:62cca1d98851669142baa9267bc12bf92dd98e2bdd74e0e2efd6dfe03d6dbc23",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:69f4ee6b4d5544671d1103b94356b08413706358ecf17f1defee89392108fd30",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-front.png",
+      "shots/south-nave-and-tower.png",
+      "shots/east-end.png",
+      "shots/north-side.png"
+    ],
+    "notes": "The very long nave with its row of free piers on the south, the gabled west front between two spired turrets over three porches and the low square tower read at first sight. Four open shafts beside the tower, seen from above, are now closed with aisle roofs. No holes, loose parts or flicker remain in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:849dfbea1930da035402826cbc935e97bc47975f977a9a355edba5d11ff786c5",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-front.png",
+      "shots/shared/south-nave-and-tower.png",
+      "shots/shared/east-end.png",
+      "shots/shared/north-side.png"
+    ],
+    "notes": "With shared materials the walls are a warm cream ashlar with paler trim, the roofs a light grey ribbed lead, the windows dark with pale tracery and the middle doors dull red. Parapets, hoods and buttress steps stand out on every side."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a60ee11837926ee1eb3907aa170ab1d485df8cb2ff34312e5c314993c0c999cb",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-front.png",
+      "medium-fi/south-nave-and-tower.png",
+      "medium-fi/east-end.png",
+      "medium-fi/north-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline views at noon and late are complete in both modes. The district level keeps piers, window rows, turrets and the tower, the skyline level the long roof, transepts and lower east end; the outline does not jump between the levels."
+  },
+  "captureReportHash": "sha256:69f4ee6b4d5544671d1103b94356b08413706358ecf17f1defee89392108fd30",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Winchester Cathedral exterior: west front, nave with southern flyers, transepts, squat tower, presbytery, retrochoir and Lady Chapel",
+    "notes": "Bays of the nave, stepped window hoods, free buttress piers with two raking struts each, parapets and west turrets match the open photograph of July 2026; the round-arched windows of the south transept and the gabled choir match the one of 2019. Plan and position follow the mapped parts."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two open photographs of 2019 and 2026 were looked at for this review, the mapped parts of OpenStreetMap give the plan, and the open encyclopedia article gives the height of the tower."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:3580f5846367f7e939ad38ca0546c3848abb6aac2b9c6bc25b7f69b4bd4fa286",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:1e4814e0bafb1d823a8f0f72dca4168dc4c3b8999b32cb063f669e43e4d4e0f5",
+        "bytes": 81024,
+        "gzipBytes": 16324,
+        "triangles": 977,
+        "cpuBytes": 76100,
+        "gpuBytes": 76100,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e4001551555401ebc1f26ce84e5a351cfe8b90f4a0f932c518c663699dea1b75",
+        "bytes": 204724,
+        "gzipBytes": 39574,
+        "triangles": 2743,
+        "cpuBytes": 199736,
+        "gpuBytes": 199736,
+        "errorMeters": 0.9,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c5e9b333a001974cd8c7dac6bc267f5e3e74b438091bdb527ce9027d5e9f7266",
+        "bytes": 708480,
+        "gzipBytes": 147412,
+        "triangles": 9975,
+        "cpuBytes": 703496,
+        "gpuBytes": 703496,
+        "errorMeters": 0.3,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:54513b00182653c6af8a8914264559c82717c5d09e76c9919e4ee50ed4598900",
+        "bytes": 2065896,
+        "gzipBytes": 441973,
+        "triangles": 29142,
+        "cpuBytes": 2060896,
+        "gpuBytes": 2060896,
+        "errorMeters": 0.06,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-nave-and-tower.png, shots/shared/west-front.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Storey heights are read from photographs; none is surveyed.",
+    "The north side repeats the bays of the south side with other buttresses and was not seen in this review.",
+    "The aisle roofs over the four corners beside the tower are an estimate."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:60e1adf1526cc7ec30a37166b4fa1befd0c33a75c798e8500c4628b8463c3ed8",
+    "sourceHash": "sha256:c1852009b6b80330cbcae663470fb48c134d6ed0eb9657cc7344f0a5e4ddadc5",
+    "runtimeHash": "sha256:62cca1d98851669142baa9267bc12bf92dd98e2bdd74e0e2efd6dfe03d6dbc23",
+    "placementHash": "sha256:f6710d1634070e0eef496568758dd45415cb91666d7c57f53d7030624e8fcc8c",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "winchester.cathedral",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:74bf40bff13943cf41662677607c5aead90fd7c6c300964ec3b8b9759faa5369",
+    "notes": "The plan lies on the mapped cathedral with an overlap of 0.906 and an offset of 0.7 m; only the buttress piers stand outside the drawn outline. No generic mapped block is left inside. The base stands on the leveled close at 36.1 m with a foundation of 2.2 m below it. The covered passage at the end of the south transept is mapped as a tunnel and runs inside the slype. The gabled front with the three porches faces west."
+  }
+}

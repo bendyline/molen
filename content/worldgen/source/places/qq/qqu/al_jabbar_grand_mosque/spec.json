@@ -1,7 +1,7 @@
 {
   "id": "al_jabbar_grand_mosque",
   "assetId": "molen.worldgen.structure.al_jabbar_grand_mosque",
-  "title": "Al-Jabbar Grand Mosque",
+  "title": "Al Jabbar Grand Mosque",
   "category": "mosque",
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
@@ -9,32 +9,33 @@
     "longitude": 107.7035,
     "latitude": -6.94811
   },
-  "visualBrief": "Blue-gray faceted stacked prayer-hall roof, four tall patterned minarets, white stepped plaza and short approaches above the reservoir.",
+  "visualBrief": "A square dome of white shells stacked like fish scales, with diamonds of dark and coloured glass between them and a gilded finial, on a platform in its lake. Four white blade-shaped minarets with a mosaic band from magenta over amber to blue stand in the water, and a forecourt with a ring of low pointed vaults, two gates and one large canopy opens to the east-southeast.",
   "size": [
-    117,
-    99.40000000596046,
-    127.80000305175781
+    188.89999389648438,
+    90.30000305175781,
+    296.0999984741211
   ],
   "actualBounds": {
     "min": [
-      -58.5,
-      -0.4000000059604645,
-      -58.5
+      -94.69999694824219,
+      -4,
+      -92.0999984741211
     ],
     "max": [
-      58.5,
-      99,
-      69.30000305175781
+      94.19999694824219,
+      86.30000305175781,
+      204
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the provisional southeastern public arrival",
-    "origin": "Prayer hall center at provisional local reservoir surface"
+    "front": "+Z points east-southeast, over the forecourt to the two gates. +X points north-northeast",
+    "origin": "Center of the dome at the surface of the lake"
   },
   "sourceFacts": [
-    "Civil works scope gives 99×99 m main block with a 58 m main roof. Inauguration release and 2022 contractor material identify four 99 m minarets. Earlier concept reports conflict with final public records.",
-    "The glass panels are laid in fish-scale rows on the principal faceted roof, and the building stands above a retention lake."
+    "Published: a main building of 99 by 99 m under a roof of 58 m, a glass skin of 6,136 pieces, four minarets, a lake of 6.9 hectares, architect Ridwan Kamil, opened at the end of 2022.",
+    "The shells follow a fixed pattern on each side: ten arches at the foot, then five, four, two and one, meeting at shared joints. The joints were computed from an open photograph and agree with two others within about a pixel.",
+    "The four minarets stand 172 to 174 m apart on the map. Measured against that, four photographs give 81 to 87 m from the water to the tip; the published 99 m does not fit any of them."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -66,60 +67,76 @@
       107.7035,
       -6.94811
     ],
-    "heading": 0.730723,
+    "heading": 1.14145,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W761092783",
+    "source": "https://www.openstreetmap.org/way/761092783",
     "orientationPolicy": "approximate-visualization",
-    "note": "The mosque surface way anchors the prayer hall. The southeast approach reflects the province’s gate A traffic route near Gelora Bandung Lautan Api. The exact causeway, floor bearing, and reservoir level remain pending."
+    "note": "The center of the mapped outline of the prayer hall, way 761092783, 101 by 106 m. Its sides give the heading. The mapped arcade 1489929147, the four minaret nodes and the inner shore of the lake 772877505 lie where the model has them."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Minaret details, glazing color and short approach lengths are visual approximations. Water serves as an offline review backdrop.",
-    "The modeled footprint stops at the attached prayer-hall platform, minaret bases and immediate access edges. Full reservoir shoreline, peripheral gardens and the separate stadium are excluded."
+    "Minarets are drawn 86 m high, as measured, and not at the published 99 m.",
+    "The size of the gates and of the large canopy, the height of the terrace and the number of steps are read from one aerial video frame and may be off by a few meters.",
+    "The scatter of the coloured panes and of the mosaic is arbitrary; only the color bands follow the photographs.",
+    "Interior, trees, planters, washing places and lettering are left out."
   ],
   "qaCameras": [
     {
-      "name": "dome-and-four-minarets",
+      "name": "across-the-canal",
       "position": [
-        156,
-        135,
-        206
+        -287,
+        6,
+        -108
       ],
       "lookAt": [
-        0,
-        38,
+        -20,
+        34,
         0
       ],
-      "fov": 47
+      "fov": 42
     },
     {
-      "name": "reflecting-platform",
+      "name": "shells-from-the-shore",
       "position": [
-        49,
-        12,
-        134
+        -164,
+        5,
+        129
+      ],
+      "lookAt": [
+        -42,
+        26,
+        -6
+      ],
+      "fov": 52
+    },
+    {
+      "name": "forecourt-from-the-air",
+      "position": [
+        207,
+        50,
+        308
       ],
       "lookAt": [
         0,
-        29,
-        23
+        20,
+        32
       ],
-      "fov": 47
+      "fov": 44
     },
     {
-      "name": "faceted-dome-and-roof",
+      "name": "between-the-gates",
       "position": [
-        123,
-        94,
-        -135
+        30,
+        6,
+        196
       ],
       "lookAt": [
-        0,
-        44,
-        0
+        -4,
+        24,
+        20
       ],
-      "fov": 47
+      "fov": 60
     }
   ],
   "runtimeLodOverlay": {
@@ -131,27 +148,28 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.86
+        "roughness": 0.8,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
-        "localRef": "palette:#b7d3d2",
-        "name": "Faceted turquoise and gray roof panels",
-        "roughness": 0.47,
-        "metallic": 0.19
+        "localRef": "palette:#ffffff",
+        "name": "White shell panels",
+        "roughness": 0.46,
+        "metallic": 0.04
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.44,
-        "metallic": 0.27
+        "metallic": 0.16
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Shaded mosque glazing and doors",
-        "roughness": 0.41,
-        "metallic": 0.23
+        "name": "Coloured dome glazing",
+        "roughness": 0.3,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -161,27 +179,28 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.86
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "localRef": "palette:#b7d3d2",
-            "name": "Faceted turquoise and gray roof panels",
-            "roughness": 0.47,
-            "metallic": 0.19
+            "localRef": "palette:#ffffff",
+            "name": "White shell panels",
+            "roughness": 0.46,
+            "metallic": 0.04
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.44,
-            "metallic": 0.27
+            "metallic": 0.16
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Shaded mosque glazing and doors",
-            "roughness": 0.41,
-            "metallic": 0.23
+            "name": "Coloured dome glazing",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         },
         "errorMeters": 2.2
@@ -192,27 +211,28 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.86
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "localRef": "palette:#b7d3d2",
-            "name": "Faceted turquoise and gray roof panels",
-            "roughness": 0.47,
-            "metallic": 0.19
+            "localRef": "palette:#ffffff",
+            "name": "White shell panels",
+            "roughness": 0.46,
+            "metallic": 0.04
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.44,
-            "metallic": 0.27
+            "metallic": 0.16
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Shaded mosque glazing and doors",
-            "roughness": 0.41,
-            "metallic": 0.23
+            "name": "Coloured dome glazing",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         },
         "errorMeters": 1.2
@@ -223,10 +243,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6608,
-    "vertices": 15840,
+    "triangles": 33160,
+    "vertices": 97572,
     "materials": 4,
-    "bytes": 652216,
-    "sha256": "sha256:fe7bbb9a3de6cafaffab767dbe9080509d2addc41ccdbf96562ffbf6ff8019e7"
+    "bytes": 3913196,
+    "sha256": "sha256:4ef992664e7b258c5fd595991b4f04b67f5a2f21fc74b376633d522709392111"
   }
 }

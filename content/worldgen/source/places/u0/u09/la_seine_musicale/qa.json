@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.la_seine_musicale",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ef71e3e999ab554e9c70fe54d79fb086d5b4643de04f871601f29f5cd1974210",
+  "sourceHash": "sha256:ee0b1ce2087d1599dc563c30641e5983db07f490d58578d2271cdb14ff802f5d",
+  "runtimeHash": "sha256:81748c880db8ea00af6b6d481b68a02c496fcda78665a071628cac05146d6f16",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9cb42fa1edf8ff866990f7f5b10e3f95127776d92ed2fe66bd252c2d6445e75e",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/sevres-bank.png",
+      "shots/sail-and-roof-garden.png",
+      "shots/forecourt-screen.png",
+      "shots/island-tip.png",
+      "shots/garden-from-the-east.png"
+    ],
+    "notes": "The model was rebuilt. The old one had a closed end with two mirrored stairs in place of the forecourt, and its shell and sail had the wrong shape. Now the glazed egg with its timber lattice stands on the round terrace, with the three-cornered sail on its south side. The west wall climbs in a long curve to the garden hill with its ring walk. On the land side two garden arms hold the forecourt, with one stair and the very large screen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:216507b1f43c7bf8ad042abaff4a237e4194264aa65c100758c467d7b83d2174",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/sevres-bank.png",
+      "shots/shared/sail-and-roof-garden.png",
+      "shots/shared/forecourt-screen.png",
+      "shots/shared/island-tip.png",
+      "shots/shared/garden-from-the-east.png"
+    ],
+    "notes": "With the shared materials the lattice stays pale over blue glass with a light band below, the sail blue-green with a silver frame behind it, and the walls pale concrete. No torn faces or flicker in the four corner views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:55be8428d702013069ee6899ed0810de59983eac7a6ef7fd897bca5b2452d4ce",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/sevres-bank.png",
+      "medium-fi/sail-and-roof-garden.png",
+      "medium-fi/forecourt-screen.png",
+      "medium-fi/island-tip.png",
+      "medium-fi/garden-from-the-east.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance the lattice, the space frame and the glazing bars read well at noon and late, in both modes. The district level keeps a coarser lattice, the walk and the openings. The skyline level drops the strips and tints the glass instead, and keeps hull, egg, sail, stair and screen."
+  },
+  "captureReportHash": "sha256:9cb42fa1edf8ff866990f7f5b10e3f95127776d92ed2fe66bd252c2d6445e75e",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "La Seine Musicale on the tip of Ile Seguin: concrete hull, timber-grid auditorium, solar sail, roof garden, forecourt with screen",
+    "notes": "Plan and heights follow the open laser survey. The west side agrees with an openly licensed photograph whose camera was found from the model's own points. The glazed band of the east side is an estimate, because no open photograph of it was found."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open IGN laser survey and orthophoto, OpenStreetMap outline, three openly licensed photographs, and published dimensions of the shell."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:8c959b0ce2fdfbe08a8fd6233b90c69497f924e9ac85ebea2e8b7339450cc2e1",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:94fcef08741811fb5f7bea565436a3d651b7e64987fe420a60770ba86c100dab",
+        "bytes": 94912,
+        "gzipBytes": 30612,
+        "triangles": 1000,
+        "cpuBytes": 88800,
+        "gpuBytes": 88800,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:6cd76bab48cd1f46b598e5a7f8e89778d6f1477c91a0bae595a33aab647317c2",
+        "bytes": 344144,
+        "gzipBytes": 138421,
+        "triangles": 4000,
+        "cpuBytes": 336808,
+        "gpuBytes": 336808,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:66ff8309d5a45df40a997fd3dabf39a1205eb8e7e947bb1c3a1fa2d593e2b1cd",
+        "bytes": 1339900,
+        "gzipBytes": 543031,
+        "triangles": 15832,
+        "cpuBytes": 1332528,
+        "gpuBytes": 1332528,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:bd5985b050c25d95197d979af9f010cebc65214572dc074ff7e4e3c5bc5725b2",
+        "bytes": 2336756,
+        "gzipBytes": 886770,
+        "triangles": 25955,
+        "cpuBytes": 2333328,
+        "gpuBytes": 2333328,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/sevres-bank.png, shots/shared/garden-from-the-east.png, shots/shared/sail-and-roof-garden.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "The sail stands still in the surveyed position; the real one follows the sun.",
+    "The openings of the west wall come from one photograph, the glazing of the east wall is estimated.",
+    "The planet terrain is coarse here, so the quays beside the hull are not at their exact heights."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ef71e3e999ab554e9c70fe54d79fb086d5b4643de04f871601f29f5cd1974210",
+    "sourceHash": "sha256:ee0b1ce2087d1599dc563c30641e5983db07f490d58578d2271cdb14ff802f5d",
+    "runtimeHash": "sha256:81748c880db8ea00af6b6d481b68a02c496fcda78665a071628cac05146d6f16",
+    "placementHash": "sha256:6ca02750a78a9287dda456480350c29ebd2ed12af30ac632a7df4de48823a9d5",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "la.seine.musicale",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c03c591ade5befd6dd0a477c506a097f1fd2e9bbf3e3a7589ccf9ef7298a1dff",
+    "notes": "The hull follows way 547024399 edge for edge. The overlap number is 0.87 only because the low promenade toward the tip counts as ground work. Its walls reach at least 0.35 m into the ground along the whole rim on the planet terrain and 0.05 m on the regional one. It does not touch the river, and the shore and the quays stay as mapped. The mapped service road on the west side keeps its course 2 to 4 m beside the wall. No plain mapped building is left inside. The coarse terrain that rose up to 1.4 m through the forecourt is now capped under the model's paving. At its south-east corner the planet terrain still stands about 0.3 m over the paving."
+  }
+}

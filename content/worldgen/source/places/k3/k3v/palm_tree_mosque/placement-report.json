@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.palm_tree_mosque",
+  "inputHash": "sha256:39a08b71763f84bb02d32724fc5ce50069ce178d7ee3adaf715e6cf11a7046fb",
+  "sourceHash": "sha256:291560a740f4cfa274c77352ea41975323f680eb3ffb5fe0945d2dee54bd026b",
+  "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
+  "placementHash": "sha256:aca9fa74751c45e43b5441aa781ce67bd3007600baafe0cdeaea5d4b7616a213",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "palm-tree-mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "palm-tree-mosque",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 46.7,
+    "baseElevation": 29.63,
+    "groundAtAnchor": 29.27,
+    "siteGrades": [],
+    "planM2": 202,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.887,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/1006207472",
+          "id": 35185378296304,
+          "areaM2": 180,
+          "covered": 1
+        },
+        {
+          "osm": "way/1006207480",
+          "id": 35185378296312,
+          "areaM2": 246,
+          "covered": 0.05
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1,
+      "gapP95": -0.45,
+      "gapMax": -0.35,
+      "zeroMin": -0.6,
+      "zeroP50": 0.23,
+      "zeroMax": 0.6,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 30.44,
+      "groundAtAnchor": 30.23,
+      "gapP50": -1,
+      "gapMax": -0.16,
+      "zeroMin": -0.8,
+      "zeroP50": 0.25,
+      "zeroMax": 0.79,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped house (way 1006207472, 180 m2) goes and the model takes its outline, with the angled rear wing (IoU 0.89; the rest is the palm's crown); the neighbors stay, and nothing mapped is left inside. The ground fits: the base is 0.35 to 1.9 m in the ground all round. The front is on the wrong wall: the model's street door, threshold and palm are on its south-west side, which stands against the neighboring building (way 1006207480), while Long Street runs 10 m in front of the north-west wall, at bearing 42 degrees. The outline is right, so the model's front has to move to the next wall; turning the placement would not help."
+}

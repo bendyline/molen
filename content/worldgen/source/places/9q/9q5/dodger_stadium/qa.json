@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.dodger_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:634a72e95b1759e142772ebd8e1c0536f509fab0cd83df27cd680cbe4f864fc0",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:01a553b3737e25ab5e50c812f6b628fd573cbf23112b9b1c3f8b33236c715e45",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2684b25e080c9db9114d7bc753f4cb9ce547649ca3cd7573226f5a97007eed7b",
-    "mapGeometryHash": "sha256:d4ad7951d7ef8d6a252e976fa4110b0accc48f053200c068f7a80109443c0782",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:e39b8cea4b47e2381fa4bbcd53e292d2255cacd30d3e81328b930b4a95388e35",
-      "descriptorHash": "sha256:bd9cfe0b98d6dc8289e5a3b4310f456d7e39fd90b09c0ceb983870486b4a674f",
-      "heightfieldHash": "sha256:f779ac5e44d76b4762ef24e65aabf0b16505b6e7f735306a3ab9440637c9677a",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "reviewHeightValues": 66049,
-      "independentSpanMeters": 768,
-      "rawTiles": 1,
-      "source": "USGS 3DEP",
-      "datumElevationMeters": 152.8381,
-      "absoluteHeightRangeMeters": [
-        122.2645,
-        191.2504
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:d98c489b4ba08a72118c506a4ea791aa532499cb4b703f1c41d6ca21bada4789",
+    "sourceHash": "sha256:d1a12b87c860860a6d85e4b9393b322d26ce786cb92f839a27273eea5b2876ab",
+    "runtimeHash": "sha256:3e6a5947e4562f5988917ec8555787ceebe7f0b28e467e77bbffca98d1022edc",
+    "placementHash": "sha256:207127fca4a9c2182055f7a3a7294b6d3381c83d564f81df05ab2f6fd9ab80c3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "dodger-stadium",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "One fixed unmodified original USGS 3DEP GeoTIFF supplies 66,049 review samples. The main stands use 115 mapped sections; the two smaller pavilions and the field perimeter follow identified OpenStreetMap controls. Finished deck and site contact are approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:d85b7f0f60bbf3f467f776f55667ac7937d299f7970be75c180685573d7d54ad",
+    "notes": "The mapped grandstand (relation 7348164, 29394 m²), the four outfield pavilion shapes and the many small mapped canopies and light masts on them go, 61 shapes in all, and the model has stands, pavilions and roofs there; overlap 0.87, centres 3.6 m apart. The ticket and shop buildings outside the stands stay, and no parking road crosses. The heights do not fit either terrain. The field lies level at 156.7 m, but the ground runs 1 to 2 m above it around home plate and along the foul lines. The outfield pavilions stand on ground that falls to 153 m, so their floor hangs up to 4.2 m free, and the outer walls behind home plate and third base end 2 to 7 m above a ground of 177 to 182 m. A level field at about 156.3 m, and walls carried about 8 m farther down (pavilions 5 m), are needed."
   },
   "fidelityReview": {
     "target": "medium-fi",

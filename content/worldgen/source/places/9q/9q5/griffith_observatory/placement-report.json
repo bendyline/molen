@@ -1,0 +1,98 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.griffith_observatory",
+  "inputHash": "sha256:ddca8ea376116e6f77be0fb817bfd6e9fbf374f25fa71d22d38c508b6e20a540",
+  "sourceHash": "sha256:d1219b47e75c71781bab5ce27f777a4fe7ec77b745416318eb10e7d594f63cf5",
+  "runtimeHash": "sha256:98b08c8bd96c2503cbd06be6af15d70c6b95106c6031d2b41b712aedc88642ff",
+  "placementHash": "sha256:b05ad1968b544a23598463567821d84c33472421dea17cbc9e556aad8d0314c9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "griffith-observatory",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "griffith-observatory",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 322.93,
+    "groundAtAnchor": 345.67,
+    "siteGrades": [],
+    "planM2": 2361,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/422130705",
+          "id": 35184794219537,
+          "areaM2": 2247,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184416122575,
+        "osm": "way/44033743",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184853697752,
+        "osm": "way/481608920",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184416122575,
+        "osm": "way/44033743",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 139
+      },
+      {
+        "id": 35184853697751,
+        "osm": "way/481608919",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.18,
+      "gapP95": 2.24,
+      "gapMax": 3.05,
+      "zeroMin": -23.63,
+      "zeroP50": -21.71,
+      "zeroMax": -13.06,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 325.61,
+      "groundAtAnchor": 345.68,
+      "gapP50": -3.71,
+      "gapMax": 3.63,
+      "zeroMin": -21.05,
+      "zeroP50": -19.91,
+      "zeroMax": -12.48,
+      "floatingRimShare": 0.13
+    }
+  },
+  "notes": "The mapped observatory way 422130705 (2247 m²) goes and the model covers its outline with both small domes and the planetarium, overlap 0.951, centres 0.5 m apart; the front stairs reach out to the lawn in the north. The paths on the roof and around the drum are the ones people walk on the building. The height is taken from a point on the steep slope southwest of it, and the two terrains disagree there by 2.7 m. On the regional terrain the lawn meets the entrance; on the published one the lawn lies 2.4 to 2.7 m above the entrance level and covers the front steps, while the south side of the drum hangs up to 3.05 m free (regional 3.6 m). The datum should be the front lawn (346.3 m on the published terrain, 20.9 m above the model's zero), and the drum wall in the south needs about 6 m more depth."
+}

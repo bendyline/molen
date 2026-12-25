@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-    "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5"
+    "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f"
   },
-  "sourceHash": "sha256:7c383d0cb5c164fc08482ba7e54e36aa6a4acea2c4cf9e457c9ce993aa3f6051",
-  "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:1ef6d63531f187c11db6245468ee895d4caa7a2623b6296cf85787540b0ba1cf",
+  "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
-      "bytes": 77156,
-      "gzipBytes": 24833,
-      "triangles": 910,
-      "cpuBytes": 72276,
-      "gpuBytes": 72276,
+      "hash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
+      "bytes": 82372,
+      "gzipBytes": 24950,
+      "triangles": 1000,
+      "cpuBytes": 77496,
+      "gpuBytes": 77496,
       "errorMeters": 1.55,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:2f3c3fb7b1d4df826ec1bf250ae64d9bf980ea0db75f93f13942ed03e1db080d",
-      "bytes": 208284,
-      "gzipBytes": 57034,
-      "triangles": 2574,
-      "cpuBytes": 203364,
-      "gpuBytes": 203364,
+      "hash": "sha256:e41c8cecdfc6f489326d246e2e5605ad2732a97895537482c6469840531380cb",
+      "bytes": 274948,
+      "gzipBytes": 73741,
+      "triangles": 3628,
+      "cpuBytes": 270024,
+      "gpuBytes": 270024,
       "errorMeters": 0.75,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:5f0f2c50869de20e108d668cddc00cee06b52d6aa43bea24256bc78ead98909e",
-      "bytes": 946232,
-      "gzipBytes": 250105,
-      "triangles": 11178,
-      "cpuBytes": 941292,
-      "gpuBytes": 941292,
+      "hash": "sha256:e1015dd4a0987901a208b358aba48ab04ec809652a31502a1ae1a198b82d2ec8",
+      "bytes": 1165852,
+      "gzipBytes": 303425,
+      "triangles": 14564,
+      "cpuBytes": 1160904,
+      "gpuBytes": 1160904,
       "errorMeters": 0.22,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
-      "bytes": 1896556,
-      "gzipBytes": 478760,
-      "triangles": 21914,
-      "cpuBytes": 1891596,
-      "gpuBytes": 1891596,
+      "hash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
+      "bytes": 2089084,
+      "gzipBytes": 526838,
+      "triangles": 25094,
+      "cpuBytes": 2084124,
+      "gpuBytes": 2084124,
       "errorMeters": 0.08,
       "drawCalls": 4
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:c29045885e111fb7a6dbb8c6e42becb9885e41d564f582636a8a812686049bd1",
+      "hash": "sha256:d9614d69f5de1dcf87b6334357ed1d112d7c52106b4da283297b8287730dda1e",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -159,7 +166,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -167,17 +175,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:4ece78c6cc99e0315ba8d21498f10c002b9952a9336c7cc0e9a94fd89a987e12",
+      "hash": "sha256:f0591789cb18c547adbab603bba2f4ca7c609d1176dd6c902239c4bd4ae2b845",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -218,7 +226,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -226,17 +235,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:188388559edf98a0be55e0b7dd3ec2a92e16398454e19ffae78ebca6e53d5e04",
+      "hash": "sha256:815e069d7e7b91c401d540630acab8a4a7cc7a1e8068f376b07378fc715d2eed",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -277,7 +286,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -285,17 +295,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:673accf97962183a46e641c8a9ffc4e6824c94adca245c877691fece147f544f",
+      "hash": "sha256:5b28a1cb918818d7dd16d18b88fedfe681a382186e1f517dc6dcfad4567c5023",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -336,7 +346,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -344,17 +355,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:a73c8ff0cccff41dd1ea38401e6871735595ad3fc5c48a6f75fcca904118b743",
+      "hash": "sha256:ed5de8626699f714d9fadaf0b87ab75ab9affef149c0be96d1ccb1a04743e413",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:2f3c3fb7b1d4df826ec1bf250ae64d9bf980ea0db75f93f13942ed03e1db080d",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e41c8cecdfc6f489326d246e2e5605ad2732a97895537482c6469840531380cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 32877,
+        "drawCalls": 12,
+        "triangles": 34233,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -395,7 +406,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -403,17 +415,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7cc9e7788369d72ffeb694bf6c32a33ae648e9b9f735b0b2228bb2328601fd68",
+      "hash": "sha256:295d92653b11aae3535a99b4f67d4917ebe338d54394360c11c5d60e0dff27d8",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:2f3c3fb7b1d4df826ec1bf250ae64d9bf980ea0db75f93f13942ed03e1db080d",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e41c8cecdfc6f489326d246e2e5605ad2732a97895537482c6469840531380cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 32877,
+        "drawCalls": 12,
+        "triangles": 34233,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -454,7 +466,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -462,17 +475,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:44a56333ac80f250c964918e2b744b9f4a6b18c7e6a44f6ff8a20bec17e32c17",
+      "hash": "sha256:62043d288c5092930a72784014f4acab0525140857864cf093b89c796c33f317",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:2f3c3fb7b1d4df826ec1bf250ae64d9bf980ea0db75f93f13942ed03e1db080d",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e41c8cecdfc6f489326d246e2e5605ad2732a97895537482c6469840531380cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 32877,
+        "drawCalls": 12,
+        "triangles": 34233,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -513,7 +526,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -521,17 +535,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:5f3e7bfac091ec746f09bfaa7a0a94ded3337283e4010c64eb26e5da79411b8f",
+      "hash": "sha256:c65df9cffd7432b15a3f8b0ca5ad6c4c9928d1d6e6942305746c845a24a7cde0",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:2f3c3fb7b1d4df826ec1bf250ae64d9bf980ea0db75f93f13942ed03e1db080d",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e41c8cecdfc6f489326d246e2e5605ad2732a97895537482c6469840531380cb",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 32877,
+        "drawCalls": 12,
+        "triangles": 34233,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -572,7 +586,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -580,17 +595,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:d7df01c137232dfe8a4b6f79142fd782d858692f9aeaf2cda5a174cd1f2d0e4b",
+      "hash": "sha256:94bb9e800b5457963452c1718ff0fce36c941341f0a44da51835c79dbb5f9f24",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 31213,
+        "drawCalls": 12,
+        "triangles": 31605,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -631,7 +646,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -639,17 +655,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:064ecc15d288bb2ff4fabee84fc65868cd49f2a69a70afb04f9b205fc4e73a92",
+      "hash": "sha256:98485d13d233aa4e97902412e632b780364c81ae5920709efc64e76f3c0016d0",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 31213,
+        "drawCalls": 12,
+        "triangles": 31605,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -690,7 +706,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -698,17 +715,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:5105001dc30bbe93d7034b9d468c93786fcab164ff8f2cf7657535370c30507a",
+      "hash": "sha256:97c04ddbb32479a2a75446c1153246c8a406acad299567b279fc4103fd9c67ff",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 11,
-        "triangles": 31213,
+        "drawCalls": 12,
+        "triangles": 31605,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -749,7 +766,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -757,17 +775,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:78031d38f2cfaafd41a911156b7d355c3adb6e1d9af6a61dd45a144935df2c0f",
+      "hash": "sha256:1b2d106ec2b93cd3db1d0cf7adc98adf54a08be28ed5d21a4b3cca1707cec7ff",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 31213,
+        "drawCalls": 12,
+        "triangles": 31605,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -808,7 +826,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -816,17 +835,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:55bd593d7801ccbd7d75757c63f8af17e18a33133da694bd2c8e840712c2bafd",
+      "hash": "sha256:0069b4af7a0050cf168022ebf31521e5a701ef11ae7489eda9ec84caec63da8a",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 24973,
+        "drawCalls": 8,
+        "triangles": 25365,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -867,7 +886,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -875,17 +895,17 @@
     },
     {
       "path": "medium-fi/central-beds-and-open-fountain-walks.png",
-      "hash": "sha256:574fd5c08abf3474702ff1a4c1d3cbd8bae6a60b75d28545fc47c64b4823e5a8",
+      "hash": "sha256:c0567093b024d915334db9a0c61fb14cfc1a94328bc066c81b55f70c53d58b3e",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -926,7 +946,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -934,17 +955,17 @@
     },
     {
       "path": "medium-fi/terracotta-pots-and-rose-edges.png",
-      "hash": "sha256:cd1db2b89df7e030528bcbfdf92843689160b1b8708a7e28ec0f84602b479fdc",
+      "hash": "sha256:4229e5e2c65dfd14449f6debad88874e60eb511568229e389c57643af9a2347a",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -985,7 +1006,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -993,17 +1015,17 @@
     },
     {
       "path": "medium-fi/four-curved-bed-outlines.png",
-      "hash": "sha256:256dc8575feac74c5aed4a24856be20453bfc68f4030e7a7295a6658dfcd82e7",
+      "hash": "sha256:451d8e1ee2b98b248ac9e678a79f272fc1fa349a4eed60c5ac001f04cdc73135",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -1044,7 +1066,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1052,17 +1075,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:355346447392c48db55c7c8f6aa80eb977a7bcc2b5bfb7bc6d7ef91e1ffb9d80",
+      "hash": "sha256:d23378ccbaa938b43efd21997a380316081958c331cccf4d775e958de1874321",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:1c38f35ada43174299f3b334d7d229733e8ae45141f788b878e3b70a252c9546",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:fff4234774ba7a29653d4fc1ae82e7a9794d4940ea13129d274539e42d8956dc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 31213,
+        "drawCalls": 12,
+        "triangles": 31605,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -1103,7 +1126,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1111,17 +1135,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7cc9e7788369d72ffeb694bf6c32a33ae648e9b9f735b0b2228bb2328601fd68",
+      "hash": "sha256:295d92653b11aae3535a99b4f67d4917ebe338d54394360c11c5d60e0dff27d8",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:2f3c3fb7b1d4df826ec1bf250ae64d9bf980ea0db75f93f13942ed03e1db080d",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e41c8cecdfc6f489326d246e2e5605ad2732a97895537482c6469840531380cb",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 32877,
+        "drawCalls": 12,
+        "triangles": 34233,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -1162,7 +1186,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1170,17 +1195,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d2f1c5aa67b05d00d6d6fe3377f0dcb578c25fa73404d806ec78bddced9b8260",
+      "hash": "sha256:800b52fd744993195b425a2f739594a75c07a8c85481fcff7548fb3cfdb47aa9",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:5f0f2c50869de20e108d668cddc00cee06b52d6aa43bea24256bc78ead98909e",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e1015dd4a0987901a208b358aba48ab04ec809652a31502a1ae1a198b82d2ec8",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 41481,
+        "drawCalls": 12,
+        "triangles": 45169,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -1221,7 +1246,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1229,17 +1255,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:cc615d9e6fcc9000eff2e6c81c037349fb0d0584050eb2557f3eab8f9d311d5f",
+      "hash": "sha256:fb7b7ff8a45edd12f130d314e633f4b1adcd5f7afcc36c8dcf5630403d22124a",
       "state": {
         "assetId": "molen.worldgen.structure.villa_la_magia_central_parterre_beds",
-        "runtimeHash": "sha256:059bff199936771a5deb0616ee79938c4816b3ef27b49be347af752df85b21e5",
-        "lodHash": "sha256:7d04e6416d0645b99544fe912f515cf547c638729174b02fe12b87cf7e08776a",
+        "runtimeHash": "sha256:59271c68cb43332f97699aa0a93472b7fa6ee594ed6de0bcda389de88e38515f",
+        "lodHash": "sha256:e0e01c64c5dc1b9a47cbeebb1fe359bd980de0e19913c6ef1f8b18843de4d14d",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 11,
-        "triangles": 52217,
+        "drawCalls": 12,
+        "triangles": 55699,
         "groundY": -6,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/sp/spz/villa_la_magia_central_parterre_beds/terrain-review.terrain.json",
@@ -1280,7 +1306,8 @@
           "polygons": 1,
           "holes": 0,
           "triangles": 14,
-          "shorelineCutouts": true
+          "shorelineCutouts": true,
+          "bankTriangles": 320
         },
         "cameraYaw": 0,
         "reflections": "none"

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
+  "inputHash": "sha256:118ecf0066eeaa54be2caa765c28f74bd00f017b3633ecc4b6dd326492a21405",
+  "sourceHash": "sha256:45d69ae15e5bd2dc8738fe0adf511b30d9c87e6ffc11dadd13f828eee4dff349",
+  "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
+  "placementHash": "sha256:e69b95792e34a181c0292053cb21f0d3b52e2383a321666722b87b54a2b6dcd6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "st-peters-basilica-columbia",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st-peters-basilica-columbia",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 93.32,
+    "groundAtAnchor": 94.37,
+    "siteGrades": [],
+    "planM2": 2349,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.968,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/513681742",
+          "id": 35184885770574,
+          "areaM2": 2275,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.32,
+      "gapP95": 1.14,
+      "gapMax": 1.47,
+      "zeroMin": -1.06,
+      "zeroP50": -0.49,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0.13
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 93.1,
+      "groundAtAnchor": 94.51,
+      "gapP50": -0.55,
+      "gapMax": 2.32,
+      "zeroMin": -1.57,
+      "zeroP50": -0.71,
+      "zeroMax": 2.15,
+      "floatingRimShare": 0.26
+    }
+  },
+  "notes": "Church, north wing and the passage between them follow way 513681742 (2,275 m2, overlap 0.97, centers 0.1 m apart). That mapped building now goes; the school building joined to the church on the south stays. No street crosses the plan. The church itself, with its tower on the east, stands 0.3 m or more in the ground. The north wing does not: the lot falls to the west there and the walls have no footing, so its west end hangs 0.4 to 1.5 m above the planet ground (74 m of rim), and on the regional terrain the whole north wall does, by up to 2.3 m. The wing needs a footing about 2.6 m deep."
+}

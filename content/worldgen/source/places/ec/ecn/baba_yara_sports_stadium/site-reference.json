@@ -4,25 +4,32 @@
     -1.60522,
     6.68232
   ],
-  "heading": -1.571,
-  "source": "https://mapcarta.com/35529834",
-  "axes": "Local +Z extends westward toward the main covered grandstand. The pitch runs north–south along local X.",
-  "basis": "The named stadium outline W556150881 provides the draft field center. A distinct venue node near its northeast side names the same venue. The nearby stadium post office supplies a west-side access landmark. Use a provisional westward grandstand bearing from the project references. Establish the signed stadium axis, canopy, site grade and published capacities separately in native review.",
+  "heading": 0,
+  "source": "https://www.openstreetmap.org/way/556150881",
+  "axes": "Local +X is east and +Z is south. The main stand lies on the -X side and looks east over the pitch.",
+  "basis": "OpenStreetMap maps the stadium area (way 556150881), the stand building (relation 10488374), the main stand (way 1069219056), the track (relation 10488375) and the pitch (way 556150882). All bends share two centres on one line that runs due north, so the heading is 0: local +X is east, +Z is south, and the main stand lies on the west side. Zero is the level of the pitch, 266.2 m, the lowest open terrain inside the oval.",
   "datum": "WGS84 longitude and latitude",
   "controls": {
-    "namedStadiumWay": 556150881,
-    "auxiliaryStadiumNode": 11400155702,
-    "auxiliaryPoint": [
-      -1.60497,
-      6.68279
+    "osmStadiumWay": 556150881,
+    "osmStandRelation": 10488374,
+    "osmMainStandWay": 1069219056,
+    "bendCentresLocalMeters": [
+      [
+        9.5,
+        1.1
+      ],
+      [
+        9.5,
+        -73
+      ]
     ],
-    "westernAccessLandmark": "Sports Stadium (Kumasi) Post Office"
+    "terraceRadiiMeters": [
+      54.9,
+      83.5,
+      98
+    ],
+    "pitchLevelAboveSeaMeters": 266.2
   },
-  "standardTile": {
-    "z": 15,
-    "x": 16237,
-    "y": 15774
-  },
-  "reviewState": "draft",
-  "sourceCoverage": "Standard basemap footprint and terrain data were unavailable for this project during the current session."
+  "reviewState": "reviewed-in-qa",
+  "sourceCoverage": "OpenStreetMap ways and relations of the stadium read 2026-12-24; published planet terrain and Terrarium z14."
 }

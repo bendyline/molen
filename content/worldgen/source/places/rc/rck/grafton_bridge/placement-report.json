@@ -1,0 +1,146 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.grafton_bridge",
+  "inputHash": "sha256:b71a6e4f754f2883982da6a829adfbe0387ba349d72b965dc715c007bc2b866e",
+  "sourceHash": "sha256:f9b390be68d9f345fa1f1054e856c3ff9abf624cbaca05966c6cdc4a1ac22373",
+  "runtimeHash": "sha256:3c9a40d43bd1f5ad44c8dc3722fccd596a26aecc77f1ef46d32442fb787fb86c",
+  "placementHash": "sha256:53bf2afd59649f9bdaa46ed00b52b7785de889c327776517c3a614e48b2df738",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "grafton-bridge",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grafton-bridge",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 52.9,
+    "baseElevation": 48.55,
+    "groundAtAnchor": 42.02,
+    "siteGrades": [],
+    "planM2": 3557,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.315,
+      "modelOutsideMapped": 0.69,
+      "centroidOffsetM": 4.3,
+      "buildings": [
+        {
+          "osm": "way/429541501",
+          "id": 35184801630333,
+          "areaM2": 582,
+          "covered": 1
+        },
+        {
+          "osm": "way/429541500",
+          "id": 35184801630332,
+          "areaM2": 537,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376371688,
+        "osm": "way/4282856",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184409875963,
+        "osm": "way/37787131",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 23
+      },
+      {
+        "id": 35184395996511,
+        "osm": "way/23907679",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 37
+      },
+      {
+        "id": 35184404928767,
+        "osm": "way/32839935",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184640568568,
+        "osm": "way/268479736",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35184403844626,
+        "osm": "way/31755794",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35185396052367,
+        "osm": "way/1023963535",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 566
+      },
+      {
+        "id": 35184376368134,
+        "osm": "way/4279302",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184535988526,
+        "osm": "way/163899694",
+        "kind": "secondary",
+        "level": "bridge",
+        "insideM": 283
+      },
+      {
+        "id": 35185527791830,
+        "osm": "way/1155702998",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 26.88,
+      "gapP95": 48.15,
+      "gapMax": 49.02,
+      "zeroMin": -15.66,
+      "zeroP50": -5.97,
+      "zeroMax": 7.76,
+      "floatingRimShare": 0.81
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 46.59,
+      "groundAtAnchor": 41.12,
+      "gapP50": 25.3,
+      "gapMax": 47.02,
+      "zeroMin": -18.25,
+      "zeroP50": -7.8,
+      "zeroMax": 5.84,
+      "floatingRimShare": 0.58
+    }
+  },
+  "notes": "The two mapped buildings are the canopy roofs along both footways (ways 429541500 and 429541501); they go and the model has its own curved canopy on the same line. Direction and length fit the mapped bridge, no house is touched. The height is wrong: the model takes the ground under the main arch as valley floor and puts the deck 43 m above it, but the terrain shows the gully at 42 to 49 m, much too high. The deck therefore lies at 93 m in the west and 91 m in the east, 27 to 29 m above Symonds Street (64 m) and Grafton Road (62 to 64 m), and the abutments and western piers hang free up to 49 m. The regional terrain gives the same picture 2 m lower. With the deck at street level the base would be about 20 m."
+}

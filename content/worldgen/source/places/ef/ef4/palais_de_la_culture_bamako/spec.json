@@ -9,27 +9,22 @@
     "longitude": -7.99079,
     "latitude": 12.62441
   },
-  "visualBrief": "The geometric white gate opens onto a forecourt and a low, broad cultural venue with flanking wings. Behind them rises the larger performance hall.",
+  "visualBrief": "A broad venue of salmon-pink cast panels stands on the mapped outline. Dark joints divide the walls into bays with paired louvred windows, an aged ledge runs over the ground storey, and pale pilasters divide the upper wall. A plain hall rises over the middle.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the documented south access from Badalabougou.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z points south, to the access road.",
+    "origin": "Mapped middle of the building"
   },
-  "sourceFacts": {
-    "inauguratedYear": 1983,
-    "mainHallDirectoryCapacity": 3000,
-    "reportedSiteHectares": 3
-  },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "sourceFacts": [
+    "OpenStreetMap maps one building of about 4,700 square meters with a wing to the north-west.",
+    "The venue has an administration building with a library and a conference room, and a performance hall with about 3,000 seats.",
+    "It is reached from the south; the river Niger lies to the north."
+  ],
+  "geometrySource": "Original meter-scale construction from open map data and an open photograph.",
   "referencePages": [
-    "https://cartographieculturellemali.ml/wp-content/uploads/2026/08/REPERTOIRE-DES-ORGANISATIONS-CULTURELLES-DU-MALI.pdf#page=94",
-    "https://gouvernement.ml/revitalisation-du-palais-de-la-culture-amadou-hampate-ba-concert-en-live-pour-redynamiser-cette-infrastructure-culturelle/",
-    "https://palaisdelaculturedebamako.wordpress.com/",
-    "https://commons.wikimedia.org/wiki/File:Palais_de_la_culture_AHB.jpg",
-    "https://bamada.net/palais-de-la-culture-plus-de-90-millions-carottes-lancien-dg-diombana-dans-loeil-du-cyclone",
-    "https://whc.unesco.org/en/statesparties/ml/",
-    "https://whc.unesco.org/en/tentativelists/6273/",
-    "https://mapcarta.com/W143087078"
+    "https://www.openstreetmap.org/way/143087078",
+    "https://www.flickr.com/photos/robinelaine/102249317",
+    "https://palaisdelaculturedebamako.wordpress.com/"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -37,11 +32,11 @@
       -7.99079,
       12.62441
     ],
-    "heading": 3.141592653589793,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/143087078",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W143087078 names the venue area. The venue description documents its south approach, while the cultural directory confirms Badalabougou. The hall-center registration and gateway distance await native outlines."
+    "note": "OpenStreetMap way 143087078 (version 7, building, community centre, Palais de la Culture) maps the outline with 28 points. The model uses this outline in east and south meters, so the heading is 0: local +X is east, +Z is south. The south side faces the access road, as the published text says. The record stays a draft until the front has been compared with an open photograph."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,137 +48,142 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "clay": {
+          "panel": {
             "slot": "wall",
-            "graph": "plaster_lime",
-            "roughness": 0.86
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone_raw",
-            "roughness": 0.9
-          },
-          "trim": {
-            "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.83
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.51
+            "roughness": 0.93,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.87
+            "graph": "concrete_plain",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Panel joints and louvres",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Dark openings",
+            "roughness": 0.6,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "This exterior reconstruction emphasizes the documented gate, forecourt, central hall and wings. Architectural spans, clearance between the gate and hall, and less visible elevations are provisional.",
-    "Native orientation, footprint, terrain contact and neighboring clearances await World Explorer review."
+    "The front, the entrance and the total height are not seen in the open pictures that could be read. They are assumed.",
+    "One open photograph shows a part of the ground storey and the start of the upper wall. This bay is repeated on all sides.",
+    "The place and height of the raised hall are assumed. The white entrance gate, garden stage, sports grounds and trees are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "south-side-and-hall",
       "position": [
-        155,
-        63,
-        174
+        62,
+        38,
+        96
       ],
       "lookAt": [
-        0,
-        10,
-        8
+        2,
+        2,
+        2
       ],
-      "fov": 42
+      "fov": 48
     },
     {
-      "name": "Opposite view",
+      "name": "north-side-and-wing",
       "position": [
-        -145,
-        75,
-        -159
+        -92,
+        36,
+        -78
       ],
       "lookAt": [
-        0,
-        10,
-        8
+        -4,
+        2,
+        -2
       ],
-      "fov": 42
+      "fov": 46
     },
     {
-      "name": "Entrance and footing",
+      "name": "entrance-doors",
       "position": [
-        10,
-        10,
-        109
+        14,
+        2.2,
+        60
       ],
       "lookAt": [
-        0,
-        7,
-        6
+        6,
+        4.4,
+        34
       ],
-      "fov": 45
+      "fov": 58
+    },
+    {
+      "name": "bay-with-louvred-windows",
+      "position": [
+        -33,
+        2.4,
+        -38.5
+      ],
+      "lookAt": [
+        -32,
+        3,
+        -31
+      ],
+      "fov": 64
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    107.5999984741211,
-    20.359999388456345,
-    87.33000183105469
+    100.46908569335938,
+    17.600000381469727,
+    74.56825637817383
   ],
   "actualBounds": {
     "min": [
-      -53.79999923706055,
-      -0.2199999988079071,
-      -39.59000015258789
+      -50.48505783081055,
+      -5,
+      -37.678714752197266
     ],
     "max": [
-      53.79999923706055,
-      20.139999389648438,
-      47.7400016784668
+      49.98402786254883,
+      12.600000381469727,
+      36.88954162597656
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
-      "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "slot": "roof",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1212,
-    "vertices": 2384,
-    "materials": 5,
-    "bytes": 103736,
-    "sha256": "sha256:676833fa1fde8776ad842b37c4a92f6cf9f459f9c45b6701be8e971eba41983b"
+    "triangles": 6858,
+    "vertices": 13742,
+    "materials": 4,
+    "bytes": 579704,
+    "sha256": "sha256:38fb7fb51c9a8eb38dd20b84688637f7ae6aadff54131e967aae3e2cea565d8c"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1
   }
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.galleria_vittorio_emanuele_ii",
-  "inputHash": "sha256:682de4df39ef7e9997e1a12117ae3360c47acc5de3011d337125751804b7217a",
-  "placementHash": "sha256:04e4ed3dd0b2c1fb321523449bb28563e00f6627f2a3fa844d75b1804bdc942b",
+  "inputHash": "sha256:2062aa74ca63cbe6d4ffbc0a7991aead30913a278a71936c1a561c85187ce25d",
+  "sourceHash": "sha256:e8a0a710dc21650b42a26df540f6a9627b91986dda8ad52bb453117913e7ad85",
+  "runtimeHash": "sha256:148fa4eeadf48f8f3e83d38d06c2acd77d8ef5e1afd7983c383963b306935300",
+  "placementHash": "sha256:ff0689c7f7dbd7d7c96667c8f719a4307bba8f958c6684b79f5d7fcd83ae1de9",
   "entry": {
     "id": "galleria.vittorio.emanuele.ii",
     "title": "Galleria Vittorio Emanuele II",
@@ -160,12 +162,212 @@
       35184395172387,
       35184416691502,
       35184538712525,
-      35184483856821
+      35184669856723
     ],
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/166623705",
-    "note": "The origin is near the middle of the octagon and +Z runs south to Piazza del Duomo. The model replaces the mapped glass cross with its parts and the four blocks round it. The ground is leveled in terrain/site-grades.json at the height already used for the cathedral's square. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The origin is near the middle of the octagon and +Z runs south to Piazza del Duomo. The model replaces the mapped glass cross with its parts and the four blocks round it. The glass cross, the two streets under the wings and the covered walk along the square stay open to walk through at ground level. The ground is leveled in terrain/site-grades.json at the height already used for the cathedral's square. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "galleria.vittorio.emanuele.ii",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "galleria.vittorio.emanuele.ii",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 132,
+    "groundAtAnchor": 132,
+    "siteGrades": [
+      "Galleria Vittorio Emanuele II, Milan",
+      "Milan Cathedral"
+    ],
+    "planM2": 19140,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.924,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "relation/1227161",
+          "id": 52776559360409,
+          "areaM2": 4719,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/166623705",
+          "id": 35184538712537,
+          "areaM2": 4087,
+          "covered": 1
+        },
+        {
+          "osm": "relation/2221146",
+          "id": 52776560354394,
+          "areaM2": 3513,
+          "covered": 0.99
+        },
+        {
+          "osm": "relation/18237339",
+          "id": 52776576370587,
+          "areaM2": 3459,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/166623707",
+          "id": 35184538712539,
+          "areaM2": 1849,
+          "covered": 1
+        },
+        {
+          "osm": "way/176511666",
+          "id": 35184548600498,
+          "areaM2": 1177,
+          "covered": 1
+        },
+        {
+          "osm": "way/291181790",
+          "id": 35184663270622,
+          "areaM2": 985,
+          "covered": 1
+        },
+        {
+          "osm": "way/291181789",
+          "id": 35184663270621,
+          "areaM2": 920,
+          "covered": 1
+        },
+        {
+          "osm": "way/291181788",
+          "id": 35184663270620,
+          "areaM2": 516,
+          "covered": 1
+        },
+        {
+          "osm": "way/291181787",
+          "id": 35184663270619,
+          "areaM2": 485,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18237338",
+          "id": 52776576370586,
+          "areaM2": 238,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18237337",
+          "id": 52776576370585,
+          "areaM2": 103,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395172387,
+        "osm": "way/23083555",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 14
+      },
+      {
+        "id": 35184395316327,
+        "osm": "way/23227495",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184416691502,
+        "osm": "way/44602670",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 15
+      },
+      {
+        "id": 35184416691503,
+        "osm": "way/44602671",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184538712525,
+        "osm": "way/166623693",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 303
+      },
+      {
+        "id": 35184483856821,
+        "osm": "way/111767989",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 37
+      },
+      {
+        "id": 35184544251667,
+        "osm": "way/172162835",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184578852709,
+        "osm": "way/206763877",
+        "kind": "steps",
+        "level": "tunnel",
+        "insideM": 21
+      },
+      {
+        "id": 35184452950221,
+        "osm": "way/80861389",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 46
+      },
+      {
+        "id": 35184669856723,
+        "osm": "way/297767891",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 218
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 132,
+      "groundAtAnchor": 132,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The cross, octagon, arch and blocks lie on way 166623705 and its parts with an overlap of 0.92; no mapped building is left inside, and the walls reach 1.2 m below the leveled square at 132 m. The four mapped paths through the building, 14, 15, 303 and 218 m long, are kept at ground level and run through open space. The metro corridors and stairs below the square stay underground."
 }

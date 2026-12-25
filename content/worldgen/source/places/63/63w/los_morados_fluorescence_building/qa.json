@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.los_morados_fluorescence_building",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-17",
   "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:9671787274c89ebea1489b48a710d36f947c388b6d36052ef669fae32b44eafc",
@@ -229,42 +229,19 @@
     "notes": "Inspected all 23 frames across street, district and skyline at noon and late light in economy and high modes. The low silhouette, continuous dark eave, roof, lighter panels and closed bays hold through the four detail views and distance transitions. Shutter seams and vents simplify. Neighbor houses are synthetic."
   },
   "geographicReview": {
-    "status": "passed",
+    "inputHash": "sha256:9671787274c89ebea1489b48a710d36f947c388b6d36052ef669fae32b44eafc",
+    "sourceHash": "sha256:18e1d8148b75b17931af153bf142d17f022cccb91ca499e688f9a5751b5af86f",
+    "runtimeHash": "sha256:63240aa48e84670d41e302e98f67154fca50cff7f270e0d59711879e03f3e152",
+    "placementHash": "sha256:62f2c9efef03a57bba0a303f4cf267fe63033bf891bcb2a5abd3f96e80c22bbf",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
     "placementId": "los-morados-fluorescence-building",
-    "placementHash": "sha256:6bd9c183708e70185d85521c92272d9cd1c17ed09f769ff194bcacc4ad6410bf",
-    "mapGeometryHash": "sha256:bd9701c77b8d39d233a4cd091e04be75cefd184acec3b5bc7aec953a034947d2",
-    "boundErrorMeters": 0.000003466304502097728,
-    "nativeSource": {
-      "path": "native-map/original-building.json",
-      "hash": "sha256:7166478efb4149b421b9f81d01f2d7cfb0ae4915d36af1bfbcce7fe00dc9dc24",
-      "feature": "way/120426728",
-      "version": 1,
-      "license": "ODbL-1.0"
-    },
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:34188701185b0d49dc0937d052246d28a9e623f7e0b6e0e1097c61c5409fec28",
-      "descriptorHash": "sha256:43aae798553db7ac921bb3d3db39f0f545c3973ce8344660a12677b5ea7e3708",
-      "heightfieldHash": "sha256:12dda6323125a0d0309d6772c438ce72e87edf5f00a72a935982dbbbb63acc14",
-      "datumElevationMeters": 1392.6132,
-      "rawTiles": 1,
-      "rawTileEvidence": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10102/19821.png",
-          "hash": "sha256:1db1c7b1eeb45240e412a4f92fa5363f1701a3a7faf0e32e732b6ceffdfb49ee",
-          "localBytesVerified": false
-        }
-      ],
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "The original field leaves variable exposure along the low wall base. The entire roof and upper facade are rendered, with no floating roof or buried openings in the standard context views."
-    },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "North-up placement remains aligned to OSM way 120426728 version 1, including the full long rear wall and polygonal curved face. The August 2018 fixture uses the original terrain reference and anchor/heading. The terrain render tests coarse contact and through-view, with no survey-grade claim."
+    "report": "placement-report.json",
+    "reportHash": "sha256:087ca72abeafb9f3cba94d2b67285ecd1c958ea0ec25f332393d41b919ff0457",
+    "notes": "The mapped half-round building (way 120426728, 615 m²) goes and the model fills its outline: overlap 0.967, centres together, curved bay side to the west-northwest over the array, straight rear wall along the service road, which stays 9 m clear or more. The base does not meet the ground on the curved side: with the floor fixed at the rear wall at 1393.07 m the terrain lies about 1.0 to 1.1 m below the floor from west to north-northeast, and the 0.6 m foundation hangs up to 0.5 m above it along 36 % of the rim (regional terrain 0.51 m). A level pad at about 1392.9 m under the plan, or a foundation about 1.4 m deep, would close the gap."
   },
   "fidelityReview": {
     "status": "passed",

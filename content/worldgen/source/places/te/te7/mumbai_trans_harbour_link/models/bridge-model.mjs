@@ -225,6 +225,27 @@ function deck(out, lane, d) {
       n,
     );
   }
+  // A ramp girder is much shallower than a steel span: close the ends of the span where the two meet.
+  if (w < 5)
+    for (const [start, end] of lane.steel)
+      for (const [station, sign] of [
+        [start, -1],
+        [end, 1],
+      ]) {
+        const a = at(lane, station);
+        face(
+          out,
+          'steel',
+          'steelBottom',
+          [
+            point(a, -w * 0.982, -0.43),
+            point(a, w * 0.982, -0.43),
+            point(a, w * 0.54, -3.21),
+            point(a, -w * 0.54, -3.21),
+          ],
+          [a[4] * sign, 0, a[5] * sign],
+        );
+      }
 }
 function support(out, row, d, halfWidth, steel) {
   const [, x, z, y, dx, dz, foundation] = row;

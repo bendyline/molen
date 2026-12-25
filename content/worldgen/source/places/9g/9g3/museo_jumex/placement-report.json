@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museo_jumex",
+  "inputHash": "sha256:5530d2bcdc13ad1603474d5c0131de8cfad8bf76b45937706a553ccdc575bb11",
+  "sourceHash": "sha256:0200fb3ded5777009af080a844afb6ec03d2c7e890374d9e7fc5cf28d1f89dc8",
+  "runtimeHash": "sha256:3cb0fbd65c4d2aba8a40dc09146ebcb4d8cdc16b001567b9efa24497d38df446",
+  "placementHash": "sha256:987d1bc36c5eec7aab3cd231bec08d13acda78ac1306a86865ef7d6db62e00ae",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "museo.jumex",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "museo.jumex",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 2263.25,
+    "groundAtAnchor": 2265.73,
+    "siteGrades": [
+      "Museo Jumex south gallery plinth"
+    ],
+    "planM2": 2096,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.526,
+      "modelOutsideMapped": 0.47,
+      "centroidOffsetM": 8.8,
+      "buildings": [
+        {
+          "osm": "way/885052520",
+          "id": 35185257141352,
+          "areaM2": 1102,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.04,
+      "gapP95": -1.37,
+      "gapMax": -0.98,
+      "zeroMin": -4.06,
+      "zeroP50": -3.04,
+      "zeroMax": -0.75,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2263.25,
+      "groundAtAnchor": 2264.63,
+      "gapP50": -2.32,
+      "gapMax": -0.1,
+      "zeroMin": -3.52,
+      "zeroP50": -2.32,
+      "zeroMax": 0.14,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The top volume lies on the mapped roof outline of way 885052520, which it replaces. The overlap of 0.53 is low because the raised plaza, not mapped as a building, reaches to the west and north. No street or path runs through it. The plaza stands about one meter above the ground, as photographed; the north stair, which had hung up to 1.4 m over the regional terrain, now goes down into it on both terrains."
+}

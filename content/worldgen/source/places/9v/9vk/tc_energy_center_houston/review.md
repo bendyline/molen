@@ -1,16 +1,17 @@
 # TC Energy Center geometry review
 
-The red granite bases and public landings follow the retained Louisiana and Smith Street grades. The Louisiana hall landing reaches the pavement at the arch. The Smith elevation uses the documented second arch. Five named building elements are substituted and the surrounding block edges and surface routes remain clear.
-
-The Louisiana and Smith Street sill elevations follow approximate retained terrain. The model shows the exterior glazing and doorway. The mapped North Louisiana Tunnel is a separate subterranean route outside the surface review.
+2026-12-24. The tower was redrawn. The earlier model had its three gables side by side facing the streets, smooth curved outlines
+and the tallest part at the wrong end, and it was squeezed by 4.5 percent to fit the block.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 584 |
-| district | 3148 |
-| street | 3448 |
-| closeup | 3920 |
+| skyline | 902 |
+| district | 3990 |
+| street | 11519 |
+| closeup | 17802 |
 
-Source sha256:52a644c9e234876a0bebb92adc5da4f42f3d1190273d5df08656e958aac17285. Runtime sha256:46c3aa46c1733c2903a45a3664be94f40e019078dadeb1f3983e09ab608510bb.
+The plan covers the mapped block with an intersection over union of 0.97. The mapped block, its three tower parts and the
+hall are removed. The stone foot reaches 1.6 m below the entrance level and lies at least 0.3 m in the ground on the planet
+terrain and the regional terrain. A mapped tunnel walk passes below the building and stays.
 
-[Native geographic placement review](native-placement-review.json)
+[native-placement-review.json](native-placement-review.json) belongs to the earlier model and is kept as history only.

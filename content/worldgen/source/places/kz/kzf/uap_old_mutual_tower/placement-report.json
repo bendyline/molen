@@ -1,0 +1,106 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.uap_old_mutual_tower",
+  "inputHash": "sha256:4a01060b6198e98885941d88dcd3139315b08f07c3bcb571d547b0c136a6ed7c",
+  "sourceHash": "sha256:dfb9e2393feef773df77951c06273172064cce0f311f462d3f6716203469ac61",
+  "runtimeHash": "sha256:3b28044deb490fd513da394c27d4202606e1416869cb522c710d51f7c910076a",
+  "placementHash": "sha256:6480691681fd7975ba2ce0c9fdcd9f85b15afd8d9c18c19ef47af1e27402601f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "uap.old.mutual.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "uap.old.mutual.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 24.2,
+    "baseElevation": 1700.02,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 1696.34,
+    "siteGrades": [],
+    "planM2": 5008,
+    "footprint": {
+      "mappedIdentity": "way/1577488302",
+      "overlapIoU": 0.988,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1189979678",
+          "id": 35185562068510,
+          "areaM2": 4875,
+          "covered": 1
+        },
+        {
+          "osm": "way/1396267630",
+          "id": 35185768356462,
+          "areaM2": 1153,
+          "covered": 1
+        },
+        {
+          "osm": "way/1408837185",
+          "id": 35185780926017,
+          "areaM2": 1153,
+          "covered": 1
+        },
+        {
+          "osm": "way/1396267629",
+          "id": 35185768356461,
+          "areaM2": 831,
+          "covered": 1
+        },
+        {
+          "osm": "way/1396267628",
+          "id": 35185768356460,
+          "areaM2": 780,
+          "covered": 1
+        },
+        {
+          "osm": "way/1408241150",
+          "id": 35185780329982,
+          "areaM2": 291,
+          "covered": 1
+        },
+        {
+          "osm": "way/1189979680",
+          "id": 35185562068512,
+          "areaM2": 80,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -13.84,
+      "gapP95": -2.49,
+      "gapMax": 3.16,
+      "zeroMin": -1.99,
+      "zeroP50": 0.6,
+      "zeroMax": 9.92,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1700.77,
+      "groundAtAnchor": 1695.94,
+      "gapP50": -13.19,
+      "gapMax": 3.15,
+      "zeroMin": -1.32,
+      "zeroP50": 1.03,
+      "zeroMax": 10.88,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The plan covers the mapped outline of way 1577488302 with an overlap of 0.988 and no centre offset. The seven mapped building parts and the canopy go, all other buildings and every road stay. Which side is which comes from photographs with known viewpoints, north and southwest of the tower; the mapped parts show the same arms a quarter turn away. The walls reach 2.5 m or more below the open terrain along the rim; only the two canopy posts stand free, with their feet in the ground."
+}

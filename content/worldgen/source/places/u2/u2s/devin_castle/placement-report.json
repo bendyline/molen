@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.devin_castle",
   "inputHash": "sha256:e9d490a1b88cf4fb0c4abc6ea7a09b271827928457b42a1c7eb5d331dea7285b",
-  "placementHash": "sha256:fe1ffce47759da5e108ede54a97340a39b5b35263f31b0061b23bca9c35c2fc7",
+  "sourceHash": "sha256:5d05198e9a6ab50c153cb7ee03f30e145e6c8065d3e2054fa81150bf284bcd45",
+  "runtimeHash": "sha256:aeb17d05d1dd012653da26924232c6b9266e369512f7b68fa2a48ea837c1d024",
+  "placementHash": "sha256:bf6252762f4077af33574d9f10b205fb19ea0cc6e4529f1f9d3a3c24f8713232",
   "entry": {
     "id": "devin.castle",
     "title": "Devín Castle",
@@ -20,6 +22,56 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -120.86,
+          7.06
+        ],
+        [
+          -125.07,
+          5.73
+        ],
+        [
+          -129.93,
+          0.72
+        ],
+        [
+          -133.38,
+          -3.28
+        ],
+        [
+          -135.54,
+          -8.69
+        ],
+        [
+          -119.04,
+          -16.78
+        ],
+        [
+          -116.27,
+          -10.5
+        ],
+        [
+          -112.7,
+          -10.83
+        ],
+        [
+          -110.16,
+          -3.54
+        ],
+        [
+          -107.35,
+          2.35
+        ],
+        [
+          -117.17,
+          6.81
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "OpenStreetMap outline of the ruined palace (way 60846890), grown by 0.5 m. The model has this palace. The exhibition building north of it (way 60846887) is not modelled and stays mapped."
+    },
     "terrainReference": {
       "anchor": [
         16.979973665,
@@ -28,10 +80,125 @@
       "modelHeight": 0,
       "basis": "Standard viewer PMTiles sample; reconstructed floors."
     },
+    "bounds": [
+      16.9765952,
+      48.171447,
+      16.9823822,
+      48.1748712
+    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/722938329",
     "note": "Inspected aerial picture confirms roofless upper ruins on the pale cliff, lower irregular curtains, ruined palaces, middle court and small separate Maiden Tower on a spur. Retained east/south mapped wall traces and standard viewer PMTiles set approximate location, scale and orientation. The derivative omits the broad grass terrain patch, uses current PMTiles for architectural footings and shifts the old134.99m study datum into the170.02671087466376m PMTiles anchor datum. The bounded pale upper cliff and Maiden Tower spur remain explicit architectural landscape proxies; host PMTiles supplies surrounding ground. Anchor 16.979973665,48.17314752; heading 0; standard PMTiles datum 170.02671087466376m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "devin.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "devin.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 169.9,
+    "groundAtAnchor": 169.9,
+    "siteGrades": [],
+    "planM2": 6156,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.059,
+      "modelOutsideMapped": 0.94,
+      "centroidOffsetM": 89.3,
+      "buildings": [
+        {
+          "osm": "way/60846890",
+          "id": 35184432935722,
+          "areaM2": 362,
+          "covered": 1
+        },
+        {
+          "osm": "way/60846887",
+          "id": 35184432935719,
+          "areaM2": 162,
+          "covered": 0.37
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376731225,
+        "osm": "way/4642393",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 208
+      },
+      {
+        "id": 35184971553324,
+        "osm": "way/599464492",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 67
+      },
+      {
+        "id": 35185093659512,
+        "osm": "way/721570680",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 5
+      },
+      {
+        "id": 35184628590580,
+        "osm": "way/256501748",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184376731225,
+        "osm": "way/4642393",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 131
+      },
+      {
+        "id": 35184550005307,
+        "osm": "way/177916475",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.33,
+      "gapP95": 0.35,
+      "gapMax": 2.36,
+      "zeroMin": -14.63,
+      "zeroP50": 6.58,
+      "zeroMax": 25.09,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 170.1,
+      "groundAtAnchor": 170.1,
+      "gapP50": -0.28,
+      "gapMax": 10.25,
+      "zeroMin": -16.35,
+      "zeroP50": 6.5,
+      "zeroMax": 29.62,
+      "floatingRimShare": 0.12
+    }
+  },
+  "notes": "A cutout removes only the mapped palace ruin (way 60846890, 362 m²), whose walls the model has at the same place. The exhibition building north of it (way 60846887) and the other buildings on the hill are not in the model and stay mapped. The overlap of 0.059 says nothing here, as most of the model is rock and free-standing walls. The upper castle stands on its own modelled crag, up to 40 m above the published terrain, and its foot reaches into the slope. Open places are left: the west tip of the rock spur over the river hangs up to 2.4 m free along 10 m, and the southern outer wall 0.4 to 0.7 m along some 45 m of its rim. On the regional terrain the south is closed, but the north side of the crag hangs up to 10 m free. The foot of the crag should go about 3 m deeper (11 m for the regional terrain), the southern wall about 1 m."
 }

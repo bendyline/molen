@@ -9,7 +9,7 @@
     "longitude": 28.0531444,
     "latitude": -26.1124722
   },
-  "visualBrief": "Three broad curved office wings with silver vertical fins, two glazed atria and horizontal office-floor edges.",
+  "visualBrief": "Rounded lobes of deep blue reflecting glass behind close upright pale fins. The finned skin rises and falls in a wave: tall over the round prows, low between them, with plain dark glass set back above it and a wave-cut foot over recessed glass below. A pale stone base follows the falling street, and two low atrium lights stand on the roof.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+X crosses the Katherine Street approach. +Z points from the mapped building center to the Katherine Street frontage.",
@@ -22,14 +22,9 @@
     "atria": 2,
     "completed": 2018
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Drawn from an openly licensed photograph, published facts and the mapped OpenStreetMap outline.",
   "referencePages": [
-    "https://www.paragongroup.design/projects/1-discovery-place",
-    "https://www.saint-gobain-glass.com/discovery-south-africa",
-    "https://api.gbcsa.org.za/storage/uploads/5ed5e9efe0a51.pdf#page=1",
-    "https://pcma.org.za/wp-content/uploads/2018/01/Discovery_Health_Sandton-map.pdf#page=1",
-    "https://artefacts.co.za/main/Buildings/bldgframes_mob.php?bldgid=15515",
-    "https://whc.unesco.org/en/list/1676/maps/",
+    "https://commons.wikimedia.org/wiki/File:Discovery_HQ.jpg",
     "https://www.openstreetmap.org/way/543529955"
   ],
   "geographicProposal": {
@@ -63,17 +58,11 @@
             "metallic": 0.26,
             "roughness": 0.6
           },
-          "floorline": {
-            "graph": "metal_painted",
-            "slot": "wall",
-            "metallic": 0.16,
-            "roughness": 0.64
-          },
           "podium": {
-            "graph": "concrete_plain",
+            "graph": "stone_travertine",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.88
+            "roughness": 0.86
           },
           "roof": {
             "graph": "membrane",
@@ -95,36 +84,40 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The glazed panels, fins, skylight profiles and entrance steps use representative proportions based on exterior references. The building model covers the visible exterior, with no basement or interior geometry."
+    "One open photograph shows the building, from Katherine Street: the tall eastern prow, the wave beside it and the north-eastern lobe. The other fronts repeat its rule and are estimates.",
+    "Storey height, wave heights and fin spacing are measured in that photograph against the mapped plan, to about one metre in height.",
+    "The street terrace, its planting and the garage entrance lie outside the mapped outline and are left out. No open photograph shows the main entrance.",
+    "The atrium lights keep the position of the first record; their shape is an estimate.",
+    "The company sign is left out."
   ],
   "qaCameras": [
     {
-      "name": "curved-office-frontage",
+      "name": "katherine-street-prow",
       "position": [
-        138,
-        40,
-        175
+        -172,
+        3,
+        122
       ],
       "lookAt": [
-        0,
+        -86,
         17,
-        6
+        56
       ],
-      "fov": 48
+      "fov": 56
     },
     {
-      "name": "street-fins",
+      "name": "waves-between-lobes",
       "position": [
-        34,
-        6,
-        90
+        -60,
+        4,
+        100
       ],
       "lookAt": [
-        0,
-        17,
-        18
+        -66,
+        16,
+        45
       ],
-      "fov": 59
+      "fov": 62
     },
     {
       "name": "paired-atria",
@@ -145,28 +138,23 @@
     "optimize": false
   },
   "size": [
-    192.54094696044922,
-    48.54523849487305,
-    158.8818588256836
+    192.7631072998047,
+    53.02906513214111,
+    159.13194274902344
   ],
   "actualBounds": {
     "min": [
-      -119.83131408691406,
-      -11.05923843383789,
-      -86.58721923828125
+      -119.8852310180664,
+      -14.42906665802002,
+      -86.65387725830078
     ],
     "max": [
-      72.70963287353516,
-      37.486000061035156,
-      72.29463958740234
+      72.87787628173828,
+      38.599998474121094,
+      72.47806549072266
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
@@ -178,16 +166,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_travertine",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 5181,
-    "vertices": 10555,
-    "materials": 5,
-    "bytes": 445416,
-    "sha256": "sha256:c956664f3a05f8b306c27ea42221735948ece0c59bc489da8c77688330de6d8d"
+    "triangles": 13084,
+    "vertices": 36182,
+    "materials": 4,
+    "bytes": 1462372,
+    "sha256": "sha256:7cd11d940a00e7cea1923a312e6b5b78f513592709b4bb55be6014ec87bf4da0"
   }
 }

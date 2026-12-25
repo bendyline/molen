@@ -577,7 +577,6 @@ export const surfaces = {
   base: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.89, metallic: 0 },
   roof: { graph: 'metal_copper', slot: 'roof', roughness: 0.77, metallic: 0.12 },
   tile: { graph: 'tile_ceramic', slot: 'roof', roughness: 0.82, metallic: 0 },
-  door: { graph: 'wood_vertical', slot: 'door', roughness: 0.76, metallic: 0 },
   glass: {
     localRef: 'palette:#ffffff',
     name: 'dark arched cathedral glazing',
@@ -585,15 +584,26 @@ export const surfaces = {
     roughness: 0.43,
     metallic: 0.025,
   },
+  mosaic: {
+    localRef: 'palette:#ffffff',
+    name: 'coloured facade mosaic',
+    slot: 'trim',
+    roughness: 0.6,
+    metallic: 0,
+  },
 };
-const walls = [0.69, 0.64, 0.55];
-const tan = [0.75, 0.7, 0.6];
-const base = [0.54, 0.52, 0.47];
-const copper = [0.46, 0.37, 0.32];
-const ribs = [0.52, 0.43, 0.36];
-const terracotta = [0.45, 0.31, 0.26];
-const glass = [0.24, 0.27, 0.22];
-const door = [0.34, 0.27, 0.21];
+const walls = [0.58, 0.475, 0.36];
+const tan = [0.64, 0.54, 0.42];
+const base = [0.45, 0.38, 0.3];
+const copper = [0.27, 0.25, 0.24];
+const ribs = [0.36, 0.33, 0.31];
+const terracotta = [0.43, 0.27, 0.2];
+const glass = [0.1, 0.12, 0.13];
+const shade = [0.075, 0.068, 0.06];
+const louvre = [0.12, 0.1, 0.085];
+const blue = [0.035, 0.085, 0.42];
+const green = [0.2, 0.27, 0.14];
+const gold = [0.55, 0.42, 0.2];
 const ref = 'palette:#ffffff';
 function slab(out, slot, a, b, tint) {
   box(out, slot, a, b, tint);
@@ -624,7 +634,7 @@ function loop(id, level) {
   }, 0);
   return area > 0 ? work : [...work].reverse();
 }
-function mass(out, id, y0, y1, slot, tint, level) {
+function mass(out, id, y0, y1, slot, tint, level, under = false) {
   const pg = loop(id, level);
   const pos = (i, y) => [pg[i][0], y, pg[i][1]];
   for (let i = 0; i < pg.length; i++) {
@@ -636,6 +646,9 @@ function mass(out, id, y0, y1, slot, tint, level) {
     const sub = indices.slice(i, i + 3);
     const face = sub.map((v) => pos(v, y1));
     t(out, slot, normalFor(...face)[1] > 0 ? face : face.reverse(), tint);
+    if (!under) continue;
+    const below = sub.map((v) => pos(v, y0));
+    t(out, slot, normalFor(...below)[1] < 0 ? below : below.reverse(), tint);
   }
 }
 function foundation(out, level) {
@@ -673,8 +686,14 @@ function approach(out, level) {
   };
   const returnPoint = (index, tier, z) => {
     const vertex = point(index, tier, z);
-    return [vertex[0], Math.min(toeY[index], vertex[1]) - 0.2, z];
+    return [vertex[0], Math.min(toeY[index], vertex[1]) - 0.6, z];
   };
+  // The first riser goes into the ground.
+  for (let j = 1; j < xs.length; j++) {
+    const [a, b] = [point(xs[j - 1], 0, toeZ), point(xs[j], 0, toeZ)];
+    const sunk = ([px, y, z]) => [px, y - 0.6, z];
+    q(out, 'base', [sunk(a), sunk(b), b, a], base);
+  }
   for (let i = 1; i <= count; i++) {
     const front = toeZ + ((landingEndZ - toeZ) * (i - 1)) / count;
     const back = toeZ + ((landingEndZ - toeZ) * i) / count;
@@ -717,132 +736,335 @@ function approach(out, level) {
   for (let i = 1; i < xs.length; i++) walk(xs[i - 1], xs[i], count, landingEndZ, innerZ);
 }
 
-function frame(cx, cz, y, x, z = x) {
-  return [
-    [cx - x, y, cz - z],
-    [cx + x, y, cz - z],
-    [cx + x, y, cz + z],
-    [cx - x, y, cz + z],
-  ];
+/** An opening or panel lying on a wall: `place(u, y)` maps to the wall plane, `n` points outdoors. */
+function facing(out, slot, points, n, tint) {
+  const flip = normalFor(...points.slice(0, 3)).reduce((sum, v, i) => sum + v * n[i], 0) < 0;
+  const p = flip ? [...points].reverse() : points;
+  if (p.length === 3) t(out, slot, p, tint);
+  else q(out, slot, p, tint);
 }
-function roof(out, id, y0, peak, slot, tint, level) {
-  const l = loop(id, level),
-    [x, z] = controls[id].center;
-  const xs = l.map((p) => p[0]),
-    zs = l.map((p) => p[1]),
-    x0 = Math.min(...xs),
-    x1 = Math.max(...xs),
-    z0 = Math.min(...zs),
-    z1 = Math.max(...zs);
-  const w = (x1 - x0) / 2,
-    d = (z1 - z0) / 2;
+const onZ = (x, z, side = 1) => ({ place: (u, y) => [x + u, y, z], n: [0, 0, side] });
+const onX = (x, z, side = 1) => ({ place: (u, y) => [x, y, z + u], n: [side, 0, 0] });
+function panel(out, { place, n }, slot, u0, u1, y0, y1, tint) {
+  facing(out, slot, [place(u0, y0), place(u1, y0), place(u1, y1), place(u0, y1)], n, tint);
+}
+/** Half a disc of radius `r` standing on height `y`. */
+function lunette(out, { place, n }, slot, r, y, segments, tint, u = 0) {
+  const v = (i) =>
+    place(u + r * Math.cos((Math.PI * i) / segments), y + r * Math.sin((Math.PI * i) / segments));
+  for (let i = 0; i < segments; i++) facing(out, slot, [place(u, y), v(i), v(i + 1)], n, tint);
+}
+function arched(out, plane, slot, width, y0, y1, segments, tint, u = 0) {
+  const r = width / 2;
+  panel(out, plane, slot, u - r, u + r, y0, y1 - r, tint);
+  lunette(out, plane, slot, r, y1 - r, segments, tint, u);
+}
+function disc(out, { place, n }, slot, r, y, segments, tint) {
+  const v = (i) =>
+    place(r * Math.cos((2 * Math.PI * i) / segments), y + r * Math.sin((2 * Math.PI * i) / segments));
+  for (let i = 1; i < segments - 1; i++) facing(out, slot, [v(0), v(i), v(i + 1)], n, tint);
+}
+function column(out, x, z, y0, y1, r, level) {
+  const sides = level === 'master' ? 10 : 6;
   loft(
     out,
-    slot,
-    [
-      frame(x, z, y0, w, d),
-      frame(
-        x,
-        z,
-        peak,
-        Math.max(0.12, d > w ? 0.21 : w * 0.36),
-        Math.max(0.12, d > w ? d * 0.4 : 0.21),
-      ),
-    ],
-    tint,
-  );
-}
-function arch(out, place, y, width, height, segments, slot, tint, flip = false) {
-  const r = width / 2,
-    rise = y + height - r;
-  const quad = [place(-r, y), place(r, y), place(r, rise), place(-r, rise)];
-  q(out, slot, flip ? quad.reverse() : quad, tint);
-  for (let i = 0; i < segments; i++) {
-    const v = (a) => place(r * Math.cos(a), rise + r * Math.sin(a));
-    const p = [place(0, rise), v((Math.PI * i) / segments), v((Math.PI * (i + 1)) / segments)];
-    t(out, slot, flip ? p.reverse() : p, tint);
-  }
-}
-function pairedTowers(out, level) {
-  const pairs = ['419053895', '419053894'].map((lower, i) => [
-    lower,
-    ['419053892', '419053893'][i],
-    ['419053902', '419053903'][i],
-  ]);
-  for (const [a, b, c] of pairs) {
-    mass(out, a, 14, 25, 'wall', walls, level);
-    mass(out, b, 25, 34, 'wall', walls, level);
-    roof(out, c, 33.6, 37, 'roof', copper, level);
-    const [x, z] = controls[b].center;
-    slab(out, 'trim', [x - 3.1, 32.4, z - 2.9], [x + 3.1, 32.9, z + 2.9], tan);
-    for (const h of [19.3, 27.2]) {
-      const front = h < 25 ? 49.28 : z + 2.88;
-      arch(
-        out,
-        (u, y) => [x + u, y, front],
-        h,
-        2.13,
-        3.7,
-        level === 'master' ? 7 : 4,
-        'glass',
-        glass,
-      );
-    }
-  }
-}
-function entrance(out, level) {
-  const z = 50.84;
-  for (const x of [-6.15, 0, 6.15]) {
-    const on = (u, y) => [x + u, y, z + 0.04];
-    arch(out, on, 2.05, 3.28, 7.06, level === 'master' ? 9 : 4, 'trim', tan);
-    arch(
-      out,
-      (u, y) => [x + u, y, z + 0.065],
-      2.08,
-      2.65,
-      6.68,
-      level === 'master' ? 9 : 4,
-      'door',
-      door,
-    );
-  }
-  if (level !== 'skyline')
-    for (const x of [-9, -3.1, 3.1, 9]) {
-      slab(out, 'trim', [x - 0.3, 1.65, 50.3], [x + 0.3, 12.62, 51.02], tan);
-      slab(out, 'trim', [x - 0.55, 12.61, 50.29], [x + 0.55, 13.17, 51.1], tan);
-    }
-  const front = 50.96;
-  t(
-    out,
     'trim',
-    [
-      [-10.4, 14, front],
-      [10.4, 14, front],
-      [0, 20.3, front],
-    ],
+    [radialRing(y0, r, r, sides, [x, z]), radialRing(level === 'district' ? y1 : y1 - 0.5, r * 0.88, r * 0.88, sides, [x, z])],
     tan,
   );
-  t(
-    out,
-    'tile',
-    [
-      [-8.92, 14.35, front + 0.018],
-      [8.92, 14.35, front + 0.018],
-      [0, 19.45, front + 0.018],
-    ],
-    [0.45, 0.43, 0.32],
-  );
+  if (level === 'district') return;
+  slab(out, 'trim', [x - r * 1.35, y1 - 0.52, z - r * 1.35], [x + r * 1.35, y1, z + r * 1.35], tan);
 }
+const arcs = { master: 12, street: 9, district: 4, skyline: 2 };
+
+/** The far level's masses: the same mapped planes without their small pilaster jogs. */
+function farMasses(out) {
+  for (const [x0, z0, x1, z1] of [
+    [-23.8, 39.8, 23.8, 49.06],
+    [-9.1, 49, 8.6, 50.33],
+    [-7, 50, 6.7, 50.95],
+    [-17, 8, 17, 40],
+    [-24, -5, 24, 5],
+    [-20.5, -8, 20.5, 8],
+    [-17.3, -12.7, 16.7, 0],
+    [-12, -17.35, 11.9, -12],
+    [-7.6, -20, 7.8, -17],
+    [-4.4, -23.3, 4.8, -20],
+  ])
+    slab(out, 'wall', [x0, 2, z0], [x1, 14, z1], walls);
+  for (const [x0, z0, x1, z1] of [
+    [-8.9, 12, 8.45, 50.39],
+    [-17.55, -8.2, 17.3, 8.04],
+    [-12.7, -12.7, 12.5, 12.78],
+    [-7.6, -17.35, 7.9, -12],
+  ])
+    slab(out, 'wall', [x0, 13.9, z0], [x1, 25, z1], walls);
+}
+
+/** Paired columns and rectangular bell-storey masses, open eight-column lanterns and small domes. */
+function pairedTowers(out, level) {
+  const far = level === 'skyline';
+  const towers = [
+    {
+      ids: ['419053895', '419053892'],
+      x: 18.9,
+      z: 44.6,
+      bell: { front: 48.9, back: 40.07, left: 14.42, right: 23.32, cx: 18.65, cz: 44.5 },
+      open: { front: 47.32, back: 41.22, left: 15.86, right: 22.24, cx: 18.98, cz: 44.4 },
+    },
+    {
+      ids: ['419053894', '419053893'],
+      x: -19.03,
+      z: 44.6,
+      bell: { front: 48.93, back: 40.3, left: -23.56, right: -14.66, cx: -19.3, cz: 44.75 },
+      open: { front: 47.2, back: 41.09, left: -22.16, right: -15.77, cx: -19.04, cz: 44.4 },
+    },
+  ];
+  for (const { ids, x, z, bell, open } of towers) {
+    if (far) {
+      slab(out, 'wall', [x - 4.45, 13.9, z - 4.4], [x + 4.45, 25, z + 4.24], walls);
+      slab(out, 'wall', [x - 3.1, 24.9, z - 3.1], [x + 3.15, 34, z + 2.55], walls);
+    } else {
+      mass(out, ids[0], 14, 25, 'wall', walls, level);
+      mass(out, ids[1], 25, 34, 'wall', walls, level);
+    }
+    slab(out, 'trim', [x - 4.95, 24.35, z - 4.75], [x + 4.95, 25.15, z + 4.85], tan);
+    const faces = (s) => [
+      onZ(s.cx, s.front),
+      onX(s.left, s.cz, -1),
+      onX(s.right, s.cz),
+      onZ(s.cx, s.back, -1),
+    ];
+    for (const plane of far ? faces(bell).slice(0, 3) : faces(bell))
+      arched(out, plane, 'glass', 3.3, 15.4, 22.9, arcs[level], louvre);
+    for (const plane of far ? faces(open).slice(0, 3) : faces(open))
+      arched(out, plane, 'glass', 2.5, 26.3, 32.2, arcs[level], shade);
+    slab(out, 'trim', [x - 3.6, 33.3, z - 3.45], [x + 3.6, 34.05, z + 3.0], tan);
+    const c = [x, z - 0.2];
+    const sides = { master: 16, street: 12, district: 8, skyline: 6 }[level];
+    loft(
+      out,
+      'trim',
+      [
+        [34.02, 2.75],
+        [35.3, 2.45],
+        [36.3, 1.5],
+        [36.8, 0.55],
+        [38.6, 0.16],
+      ]
+        .filter((_, i) => !far || i % 2 === 0)
+        .map(([y, r]) => radialRing(y, r, r, sides, c)),
+      tan,
+    );
+    if (!far) {
+      slab(out, 'roof', [c[0] - 0.09, 38.5, c[1] - 0.09], [c[0] + 0.09, 40, c[1] + 0.09], ribs);
+      slab(out, 'roof', [c[0] - 0.45, 39.25, c[1] - 0.08], [c[0] + 0.45, 39.43, c[1] + 0.08], ribs);
+      for (const dx of level === 'district' ? [] : [-3.1, 3.1])
+        for (const dz of [-2.95, 2.55])
+          loft(
+            out,
+            'trim',
+            [
+              radialRing(34, 0.38, 0.38, 4, [x + dx, z + dz], Math.PI / 4),
+              radialRing(36, 0.05, 0.05, 4, [x + dx, z + dz], Math.PI / 4),
+            ],
+            tan,
+          );
+    }
+  }
+}
+
+/** Porch, big central arch, side mosaics and the gabled attic with its three-arched mosaic. */
+function entrance(out, level) {
+  const far = level === 'skyline';
+  const n = arcs[level];
+  const centre = -0.09;
+  if (!far) arched(out, onZ(centre, 50.67), 'trim', 7.1, 2.02, 11.95, n, tan);
+  arched(out, onZ(centre, far ? 51.02 : 50.72), 'glass', 6, 2.03, 11.4, n, shade);
+  for (const side of [-1, 1]) {
+    const x = side * 11.6 - 0.1;
+    panel(out, onZ(x, 49.16), 'glass', -2.45, 2.45, 2.03, 8.4, shade);
+    panel(out, onZ(x, 49.16), 'mosaic', -2.5, 2.5, 9.4, 12.6, blue);
+    panel(out, onZ(x, 49.21), 'mosaic', -2.4, 2.4, 9.5, 10.5, green);
+    // The sunk bay of the tower base between its mapped piers.
+    const block = side < 0 ? -19.23 : 18.81;
+    panel(out, onZ(block, 49.14), 'glass', -1.05, 1.05, 3.6, 7.6, glass);
+    disc(out, onZ(block, 49.14), 'glass', 1.3, 10.9, { master: 20, street: 14 }[level] ?? 8, glass);
+    if (far) continue;
+    for (const dx of [-0.95, 0.95]) column(out, x + dx, 49.62, 2, 8.6, 0.36, level);
+    slab(out, 'trim', [x - 2.7, 8.55, 48.9], [x + 2.7, 9.1, 50.05], tan);
+    column(out, centre + side * 2.55, 51.05, 2, 8.5, 0.38, level);
+    slab(out, 'trim', [x - 2.75, 15, 48.55], [x + 2.75, 15.25, 48.95], tan);
+    slab(out, 'trim', [x - 2.75, 14, 48.6], [x + 2.75, 14.25, 48.9], tan);
+    for (let i = 0; level !== 'district' && i <= 6; i++) {
+      const u = x - 2.6 + (i * 5.2) / 6;
+      slab(out, 'trim', [u - 0.11, 14.2, 48.65], [u + 0.11, 15.05, 48.85], tan);
+    }
+  }
+  slab(out, 'trim', [-24.2, 13.25, 48.4], [-14.35, 14.05, 49.95], tan);
+  slab(out, 'trim', [14.15, 13.25, 48.4], [24.2, 14.05, 49.95], tan);
+  slab(out, 'trim', [-14.4, 13.27, 48.4], [14.2, 14.03, 49.62], tan);
+  slab(out, 'trim', [-7.35, 13.29, 49.3], [7.15, 14.07, 51.62], tan);
+  const wide = onZ(centre, 50.47);
+  panel(out, wide, 'mosaic', -3.8, 3.8, 15.1, 22.6, gold);
+  const upper = onZ(centre, 50.53);
+  for (const u of [-2.45, 0, 2.45]) arched(out, upper, 'mosaic', 2.15, 17.6, 22.1, n, blue, u);
+  panel(out, upper, 'mosaic', -3.52, 3.52, 15.9, 17.6, green);
+  slab(out, 'trim', [-9.3, 23.55, 49.6], [8.85, 24.95, 51.3], tan);
+}
+
+/** Tiled nave roof running back from the front gable, whose pediment tops the facade. */
+function naveRoof(out, level) {
+  const [x0, x1, back, front, eaves, ridge] = [-9.35, 8.9, 12.86, 51.2, 25, 28.9];
+  const c = (x0 + x1) / 2;
+  const slope = (x) => [
+    [x, eaves, back],
+    [x, eaves, front - 0.6],
+    [c, ridge, front - 0.6],
+    [c, ridge, back],
+  ];
+  facing(out, 'tile', slope(x0), [-1, 1, 0], terracotta);
+  facing(out, 'tile', slope(x1), [1, 1, 0], terracotta);
+  const gable = (z, x, low, top) => [
+    [c - x, low, z],
+    [c + x, low, z],
+    [c, top, z],
+  ];
+  // The pediment is a slab a little taller than the roof behind it.
+  const [f, r] = [gable(front, 9.2, 24.9, 29.35), gable(front - 0.75, 9.2, 24.9, 29.35)];
+  facing(out, 'trim', f, [0, 0, 1], tan);
+  facing(out, 'trim', r, [0, 0, -1], tan);
+  facing(out, 'trim', [f[0], r[0], r[2], f[2]], [-1, 1, 0], tan);
+  facing(out, 'trim', [f[1], r[1], r[2], f[2]], [1, 1, 0], tan);
+  facing(out, 'mosaic', gable(front + 0.05, 5.6, 25.55, 28.35), [0, 0, 1], gold);
+  if (level === 'skyline') return;
+  facing(out, 'mosaic', gable(front + 0.1, 4.2, 25.75, 27.9), [0, 0, 1], blue);
+  slab(out, 'trim', [c - 0.14, 29.2, front - 0.5], [c + 0.14, 31, front - 0.22], tan);
+  slab(out, 'trim', [c - 0.6, 30.1, front - 0.48], [c + 0.6, 30.38, front - 0.24], tan);
+}
+
+/** Lunettes in the aisles, wide arched windows in the nave wall above and the balustrade between them. */
+function sides(out, level) {
+  const far = level === 'skyline';
+  for (const side of [-1, 1]) {
+    const aisle = (z) => side * (side > 0 ? 16.985 + (z - 13) * 0.0054 : 16.99 - (z - 13) * 0.0054);
+    const nave = side > 0 ? 8.09 : -8.7;
+    for (let i = 0; i < (far ? 4 : 5); i++) {
+      const z = far ? 16.6 + i * 6.6 : 15.9 + i * 5.25;
+      lunette(out, onX(aisle(z) + side * 0.08, z, side), 'glass', 1.75, 8.6, arcs[level], glass);
+      if (far) {
+        arched(out, onX(nave, z, side), 'glass', 3, 17.8, 22.4, arcs[level], glass);
+        continue;
+      }
+      if (level !== 'district') arched(out, onX(nave, z, side), 'trim', 3.8, 17.6, 22.8, arcs[level], tan);
+      arched(out, onX(nave + side * 0.06, z, side), 'glass', 3, 17.8, 22.4, arcs[level], glass);
+      if (level !== 'district') {
+        const bars = onX(nave + side * 0.11, z, side);
+        for (const u of [-0.5, 0.5]) panel(out, bars, 'trim', u - 0.06, u + 0.06, 17.8, 22.2, tan);
+        for (const y of [19.3, 20.8]) panel(out, bars, 'trim', -1.5, 1.5, y - 0.06, y + 0.06, tan);
+      }
+      const edge = z + 2.625;
+      if (i < 4 && level !== 'district')
+        for (const [x, y0, y1] of [
+          [aisle(edge), 2, 13.3],
+          [side > 0 ? 7.97 : -8.6, 14, 24.3],
+        ])
+          slab(
+            out,
+            'trim',
+            [Math.min(x - side * 0.2, x + side * 0.32), y0, edge - 0.45],
+            [Math.max(x - side * 0.2, x + side * 0.32), y1, edge + 0.45],
+            tan,
+          );
+    }
+    const strip = (a, b, y0, y1) =>
+      slab(out, 'trim', [Math.min(a, b), y0, 13.1], [Math.max(a, b), y1, 39.6], tan);
+    strip(side * 16.6, side * 17.65, 13.3, 14.1);
+    if (!far) strip(side * 16.75, side * 17.05, 14.08, 15.1);
+    strip(nave - side * 0.4, nave + side * 0.55, 24.25, 25.05);
+  }
+}
+
+/** The three apses carry half domes against the crossing. */
+function apses(out, level) {
+  const profile =
+    level === 'skyline'
+      ? [
+          [14.4, 1],
+          [18.4, 0.86],
+          [21.8, 0.02],
+        ]
+      : [
+          [14.4, 1],
+          [16.4, 0.98],
+          [18.4, 0.87],
+          [20.2, 0.66],
+          [21.4, 0.38],
+          [21.9, 0.01],
+        ];
+  for (const [id, at] of [
+    ['431206102', [17.0, -0.1]],
+    ['431206103', [-17.2, -0.05]],
+    ['431206104', [0.1, -17.0]],
+  ]) {
+    const plan = loop(id, 'master');
+    const rounded = plan.flatMap((p, i) => {
+      const next = plan[(i + 1) % plan.length];
+      return [p, [(p[0] + next[0]) / 2, (p[1] + next[1]) / 2]];
+    });
+    loft(
+      out,
+      'roof',
+      profile.map(([y, k]) =>
+        [...rounded].reverse().map(([x, z]) => [at[0] + (x - at[0]) * k, y, at[1] + (z - at[1]) * k]),
+      ),
+      copper,
+      { cap: false },
+    );
+  }
+}
+
 function dome(out, level) {
-  mass(out, '419053907', 25, 42, 'trim', walls, level);
-  const n = { master: 48, street: 36, district: 28, skyline: 12 }[level];
+  const n = { master: 48, street: 36, district: 18, skyline: 10 }[level];
+  if (level === 'skyline')
+    loft(out, 'trim', [radialRing(24.9, 11.5, 11.5, n), radialRing(41.3, 11.5, 11.5, n)], walls);
+  else if (level === 'district') mass(out, '419053907', 25, 41.4, 'trim', walls, level);
+  else {
+    // Twelve mapped piers: a pedestal, a pair of free columns and a block of the entablature on each.
+    mass(out, '419053907', 25, 30.3, 'trim', walls, level);
+    mass(out, '419053907', 38.9, 41.4, 'trim', walls, level, true);
+    loft(out, 'trim', [radialRing(30.2, 10.86, 10.86, n), radialRing(39, 10.86, 10.86, n)], walls);
+    for (let i = 0; i < 12; i++) {
+      const angle = (Math.PI * i) / 6 + 0.277;
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+      for (const u of [-0.78, 0.78]) column(out, 11.42 * cos - u * sin, 11.42 * sin + u * cos, 30.25, 38.95, 0.46, level);
+    }
+  }
+  // Pairs of tall windows between the drum's twelve column groups.
+  for (let i = 0; i < 12; i++) {
+    const angle = (Math.PI * i) / 6 + 0.01;
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    const r = level === 'skyline' ? 11.62 : 10.96;
+    const plane = { place: (u, y) => [r * cos - u * sin, y, r * sin + u * cos], n: [cos, 0, sin] };
+    if (level === 'skyline' || level === 'district')
+      panel(out, plane, 'glass', -1.15, 1.15, 31.2, 38.4, glass);
+    else
+      for (const u of [-0.68, 0.68]) {
+        panel(out, plane, 'glass', u - 0.5, u + 0.5, 31.2, 35.6, glass);
+        panel(out, plane, 'glass', u - 0.5, u + 0.5, 36.2, 38.4, glass);
+      }
+  }
+  const band = (y0, y1, r) =>
+    loft(out, 'trim', [radialRing(y0, r, r, n), radialRing(y1, r, r, n)], tan);
+  band(40.4, 42.05, 12.45);
+  if (level !== 'skyline') band(25, 27.4, 12.4);
   const yv = [
-    [42, 10.74],
-    [45, 10.38],
-    [48.6, 9.2],
+    [42, 10.9],
+    [45, 10.5],
+    [48.6, 9.25],
     [52.2, 6.92],
     [54.9, 4.03],
-    [56, 1.96],
+    [56, 2.3],
   ];
   loft(
     out,
@@ -850,36 +1072,77 @@ function dome(out, level) {
     yv.map(([y, r]) => radialRing(y, r, r, n)),
     copper,
   );
-  const ribsCount = { master: 18, street: 14, district: 10, skyline: 4 }[level];
+  // Twelve pairs of ribs stand over the piers; a round window and a sunk panel lie between them.
+  const ribsCount = { master: 24, street: 24, district: 12, skyline: 0 }[level];
   for (let i = 0; i < ribsCount; i++) {
-    const angle = (2 * Math.PI * i) / ribsCount;
+    const angle = ribsCount === 24 ? (Math.PI * (i >> 1)) / 6 + 0.277 + (i % 2 ? 0.06 : -0.06) : (Math.PI * i) / 6 + 0.277;
     const p = ([y, r], d) => [
-      (r + 0.065) * Math.cos(angle + d),
-      y,
-      (r + 0.065) * Math.sin(angle + d),
+      (r + 0.075) * Math.cos(angle + d),
+      y + 0.03,
+      (r + 0.075) * Math.sin(angle + d),
     ];
-    for (let j = 0; j < yv.length - 1; j++) {
+    for (let j = 0; j < yv.length - (level === 'district' ? 2 : 1); j++) {
       const a = yv[j],
         b = yv[j + 1];
-      q(out, 'roof', [p(a, 0.022), p(a, -0.022), p(b, -0.022), p(b, 0.022)], ribs);
+      q(out, 'roof', [p(a, 0.02), p(a, -0.02), p(b, -0.02), p(b, 0.02)], ribs);
     }
   }
+  if (level !== 'skyline')
+    for (let i = 0; i < 12; i++) {
+      const angle = (Math.PI * i) / 6 + 0.01;
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+      const at = (d) => ({ place: (u, y) => [d * cos - u * sin, y, d * sin + u * cos], n: [cos, 0, sin] });
+      const round = level === 'master' ? 14 : level === 'street' ? 10 : 6;
+      const [front, back, y] = [at(9.6), at(8.3), 49.3];
+      const rim = (plane, k) => plane.place(0.98 * Math.cos((2 * Math.PI * k) / round), y + 0.98 * Math.sin((2 * Math.PI * k) / round));
+      if (level !== 'district')
+        for (let k = 0; k < round; k++) {
+          const a = (2 * Math.PI * (k + 0.5)) / round;
+          facing(out, 'roof', [rim(front, k), rim(front, k + 1), rim(back, k + 1), rim(back, k)], [-sin * Math.cos(a), Math.sin(a), cos * Math.cos(a)], ribs);
+        }
+      if (level !== 'district') disc(out, front, 'roof', 0.98, y, round, ribs);
+      disc(out, at(level === 'district' ? 9.2 : 9.65), 'glass', 0.62, y, round, glass);
+      if (level === 'district') continue;
+      const sunk = (u, h) => {
+        const reach = 10.9 - ((h - 42) / 3) * 0.4 + 0.05;
+        return at(reach * Math.cos(u / reach)).place(reach * Math.sin(u / reach), h);
+      };
+      for (let k = 0; k < 4; k++) {
+        const [u0, u1] = [-1.6 + k * 0.8, -0.8 + k * 0.8];
+        facing(out, 'roof', [sunk(u0, 42.9), sunk(u1, 42.9), sunk(u1, 44.7), sunk(u0, 44.7)], [cos, 0, sin], copper.map((v) => v * 0.72));
+      }
+    }
   const [x, z] = controls['419053906'].center;
-  mass(out, '419053906', 55.85, 60, 'trim', tan, level);
-  loft(out, 'roof', [frame(x, z, 60, 1.65), frame(x, z, 63.55, 0.37)], copper);
-  slab(out, 'roof', [x - 0.09, 63.55, z - 0.08], [x + 0.09, 65, z + 0.08], ribs);
+  const sides = { master: 16, street: 12, district: 8, skyline: 6 }[level];
+  const circle = (y, r) => radialRing(y, r, r, sides, [x, z]);
+  loft(out, 'trim', [circle(55.6, 2.75), circle(56.3, 2.75), circle(56.35, 2.05), circle(60, 2.05)], tan);
+  if (level !== 'skyline') {
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI * i) / 4;
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+      const plane = {
+        place: (u, y) => [x + 2.1 * cos - u * sin, y, z + 2.1 * sin + u * cos],
+        n: [cos, 0, sin],
+      };
+      arched(out, plane, 'glass', 0.95, 56.8, 59.4, 4, shade);
+    }
+  }
+  const cap = [circle(59.95, 2.5), circle(60.6, 2.5), circle(61.3, 1.5), circle(62.4, 0.6)];
+  loft(out, 'trim', [...(level === 'skyline' ? cap.slice(1, 3) : cap), circle(63.5, 0.3)], tan);
+  slab(out, 'roof', [x - 0.09, 63.4, z - 0.08], [x + 0.09, 65, z + 0.08], ribs);
   slab(out, 'roof', [x - 0.46, 64.34, z - 0.08], [x + 0.46, 64.49, z + 0.08], ribs);
 }
 function build(out, level) {
   foundation(out, level);
   approach(out, level);
-  mass(out, '419053909', 2, 14, 'wall', walls, level);
-  mass(out, '419053899', 14, 25, 'wall', walls, level);
-  roof(out, '430123304', 24.6, 30, 'tile', terracotta, level);
-  if (level !== 'skyline')
-    for (const id of ['431206102', '431206104', '431206103']) {
-      roof(out, id, 14.5, 22, 'tile', terracotta, level);
-    }
+  if (level === 'skyline') farMasses(out);
+  else {
+    mass(out, '419053909', 2, 14, 'wall', walls, level);
+    mass(out, '419053899', 14, 25, 'wall', walls, level);
+  }
+  naveRoof(out, level);
+  sides(out, level);
+  apses(out, level);
   pairedTowers(out, level);
   dome(out, level);
   entrance(out, level);

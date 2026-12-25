@@ -1,0 +1,152 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.museum_of_the_portuguese_language",
+  "inputHash": "sha256:79dc5526983736bdcdc0f632ce859c1153ea025f569d193f3c9091fae5d0e75e",
+  "sourceHash": "sha256:ecde8bf9d7d0f2e3e17ea6a44efaefb566978b835b4f3d261de55708038fc9d1",
+  "runtimeHash": "sha256:47b8a3046d47c8bea25bf43d697fd0f9783992c413b68dfd6fd202e9a9890ffb",
+  "placementHash": "sha256:26fe9b91f8b77783445f8c17aa65985d04aaf5d0ffd877f46eaa95a1ec415bce",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "museum-of-the-portuguese-language",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "museum-of-the-portuguese-language",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -16,
+    "baseElevation": 747.72,
+    "groundAtAnchor": 752.22,
+    "siteGrades": [],
+    "planM2": 9969,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.879,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 3,
+      "buildings": [
+        {
+          "osm": "way/8105832",
+          "id": 35184380194664,
+          "areaM2": 9070,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/453409290",
+          "id": 35184825498122,
+          "areaM2": 2045,
+          "covered": 1
+        },
+        {
+          "osm": "way/453409260",
+          "id": 35184825498092,
+          "areaM2": 720,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400998761,
+        "osm": "way/28909929",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 169
+      },
+      {
+        "id": 35184545627190,
+        "osm": "way/173538358",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 301
+      },
+      {
+        "id": 35184423503746,
+        "osm": "way/51414914",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 136
+      },
+      {
+        "id": 35184555551355,
+        "osm": "way/183462523",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184633105136,
+        "osm": "way/261016304",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 162
+      },
+      {
+        "id": 35184633105137,
+        "osm": "way/261016305",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 151
+      },
+      {
+        "id": 35184633105169,
+        "osm": "way/261016337",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 157
+      },
+      {
+        "id": 35184633105170,
+        "osm": "way/261016338",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 151
+      },
+      {
+        "id": 35185064192105,
+        "osm": "way/692103273",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 61
+      },
+      {
+        "id": 35184614553100,
+        "osm": "way/242464268",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.05,
+      "gapP95": 0.79,
+      "gapMax": 5.47,
+      "zeroMin": -5.24,
+      "zeroP50": -1.92,
+      "zeroMax": 1.25,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 748.25,
+      "groundAtAnchor": 752.63,
+      "gapP50": -6.18,
+      "gapMax": 5.97,
+      "zeroMin": -4.94,
+      "zeroP50": -1.24,
+      "zeroMax": 2.92,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The mapped Luz station (way 8105832, 9070 m²) and its museum wing (way 453409290) go together; the model shows both, wing, clock tower and train shed, overlap 0.879, centres 3 m apart, and only 170 m² of small projections are outside it. The rails and platforms run through the shed, as they do in reality. The floor is the street level at the north front, 747.7 m, taken outside its east half. The open terrain bulges over the station: it lies 3.3 to 4.7 m above the floor at the western half of the north front with the clock tower, and 4.4 to 5.2 m along the south wall, so the ground floor is buried there. The street canopy at the northeast hangs free by design. The streets north and south lie at 747 to 750 m; a level grade at about 748 m is needed, with the track bed left open."
+}

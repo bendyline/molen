@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.romanian_athenaeum_bucharest",
+  "inputHash": "sha256:7f8fd3b519c3f26b6ca64a3aab9c2bf9eb3c625018d9eba61fe678ceb5265cd1",
+  "sourceHash": "sha256:3e3f71f2ccc94fd21606ba5effa1b4a840917f475e08f87f4ce5d5f4c2dfa027",
+  "runtimeHash": "sha256:d743c0218e83a0d4f506ff763533d4212f7936ac16e2bc27b9dd54e5ec442e37",
+  "placementHash": "sha256:19c44a91b50d1aebfaade8222630f2b9ce29acaa340b73fd03dfbb7e69a29f13",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "romanian.athenaeum.bucharest",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "romanian.athenaeum.bucharest",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -55.2,
+    "baseElevation": 85.94,
+    "groundAtAnchor": 86.44,
+    "siteGrades": [],
+    "planM2": 2904,
+    "footprint": {
+      "mappedIdentity": "way/16291602",
+      "overlapIoU": 0.932,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/16291602",
+          "id": 35184388380434,
+          "areaM2": 2707,
+          "covered": 1
+        },
+        {
+          "osm": "way/1192148713",
+          "id": 35185564237545,
+          "areaM2": 2707,
+          "covered": 1
+        },
+        {
+          "osm": "way/232348212",
+          "id": 35184604437044,
+          "areaM2": 768,
+          "covered": 1
+        },
+        {
+          "osm": "way/1192148712",
+          "id": 35185564237544,
+          "areaM2": 269,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.08,
+      "gapP95": -2.3,
+      "gapMax": -2.23,
+      "zeroMin": -0.81,
+      "zeroP50": -0.48,
+      "zeroMax": 0.37,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 85.94,
+      "groundAtAnchor": 86.58,
+      "gapP50": -3.21,
+      "gapMax": -2.34,
+      "zeroMin": -0.8,
+      "zeroP50": -0.61,
+      "zeroMax": 0.26,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline agrees with way 16291602 (overlap 0.93, centre offset 0.4 m) and the drum lies over its mapped circle. The portico stairs face south-west to the garden and stand in front of the mapped outline. The mapped building is cut out, no generic building and no road is left inside. The floor lies between 0.8 m below and 0.4 m above the open terrain, and the base reaches at least 2.2 m below it, so nothing floats."
+}

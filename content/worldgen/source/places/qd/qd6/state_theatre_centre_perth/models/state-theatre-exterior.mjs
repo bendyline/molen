@@ -16,6 +16,8 @@ const dark=rgb('595d5c'), charcoal=rgb('4d5152'), roofDark=rgb('61645f'), brown=
 const frames=rgb('545650'), sheet=['e3e3d9','dedfd9','d9dad2','e7e8df'].map(rgb);
 const glass=['596367','596a6c','646f72','5a635f','6c7473'].map(rgb);
 const metal=['9b7443','a68146','9a7246','ad8a58','987041'].map(rgb);
+/** Foundation level: about 0.7 m below the lowest open terrain along the walls. */
+const foot=-1.48484;
 const P=([x,z],y)=>[x,y,z];
 function plane(out,F,s,a,b,lo,hi,d,c){
   if(b-a<=.008||hi-lo<=.008)return;
@@ -57,15 +59,15 @@ function lower(out,tier){
         continue;
       }
       const d=publicFace?-.19:0;
-      quad4(out,'concrete',F.P(a,lo-.55,d),F.P(b,hi-.55,d),F.P(b,hi+.11,d),F.P(a,lo+.11,d),stone);
+      quad4(out,'concrete',F.P(a,foot,d),F.P(b,foot,d),F.P(b,hi+.11,d),F.P(a,lo+.11,d),stone);
       quad4(out,s,F.P(a,lo+.11,d),F.P(b,hi+.11,d),F.P(b,height.base,d),F.P(a,height.base,d),c);
       if(publicFace){
         quad4(out,'dark',F.P(b,height.base,0),F.P(a,height.base,0),
           F.P(a,height.base,d),F.P(b,height.base,d),charcoal);
         if(j===0||!position(F,positions[j-1],a).publicFace)
-          quad4(out,'trim',F.P(a,lo-.55,0),F.P(a,lo-.55,d),F.P(a,height.base,d),F.P(a,height.base,0),frames);
+          quad4(out,'trim',F.P(a,foot,0),F.P(a,foot,d),F.P(a,height.base,d),F.P(a,height.base,0),frames);
         if(j===positions.length-2||!position(F,b,positions[j+2]).publicFace)
-          quad4(out,'trim',F.P(b,hi-.55,d),F.P(b,hi-.55,0),F.P(b,height.base,0),F.P(b,height.base,d),frames);
+          quad4(out,'trim',F.P(b,foot,d),F.P(b,foot,0),F.P(b,height.base,0),F.P(b,height.base,d),frames);
       }
       if(publicFace&&tier>0){
         const divisions=Math.max(1,Math.ceil((b-a)/(tier===1?2.8:1.5)));

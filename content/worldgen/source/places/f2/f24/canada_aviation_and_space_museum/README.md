@@ -16,4 +16,4 @@ The authoring model represents April 2024. Aircraft, parking and airfield vehicl
 
 The frozen airport terrain establishes local contact; foundations bridge the small grade differences. Floor elevations and access apron grades are approximate.
 
-Build: `node content/worldgen/source/places/f2/f24/canada_aviation_and_space_museum/models/generate-canada-aviation-and-space-museum.mjs`. Add `--check` to verify exact regeneration. 1806 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/f2/f24/canada_aviation_and_space_museum/models/generate-canada-aviation-and-space-museum.mjs`. Add `--check` to verify exact regeneration. 1798 triangles; 5 materials; no embedded photographs.

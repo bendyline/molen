@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.petit_palais",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ec02322772b330a045b73f9e999ede7fd9d15190957514c890bf1da7458236a6",
+  "sourceHash": "sha256:91f9b41fa1abbcf370043b0ead19e3e15ef5b70a0e0076977276521416dbc0a2",
+  "runtimeHash": "sha256:469c7ede8c32730dc3447d93c2921f261791f83f829524e047dfea395858192e",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:020a3033290f4aec0a587a5d9253dd21d08c25d69a710e7c9fad313f2a37f114",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/avenue-winston-churchill.png",
+      "shots/porch.png",
+      "shots/court-from-above.png",
+      "shots/rear-corner.png"
+    ],
+    "notes": "The four turntable views show a complete building: the arched porch with wide steps and a gilded gate, the ribbed dome with its lantern above it, a colonnade on either side, rounded end pavilions under slate domes, and arched windows on the other fronts. The half-round court is open to the sky, with its colonnade, beds and pool. No holes."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1505bcad578c64eea1c43bf4b2c04ad3289fb6db153f42a91aacbee9fe63dbba",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/avenue-winston-churchill.png",
+      "shots/shared/porch.png",
+      "shots/shared/court-from-above.png",
+      "shots/shared/rear-corner.png"
+    ],
+    "notes": "The shared stone is pale and warm, the slate dark blue grey and the lead ribs lighter, so the domes read clearly. The gate stays gold without glare. The glazed bands of the ring roof differ from the zinc beside them, and the urns on the balustrade are sharp against the sky."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1348817cafc110cda48984afa87e7a7fb46ff619c6f4f7e19c61a4b1519a9167",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/avenue-winston-churchill.png",
+      "medium-fi/porch.png",
+      "medium-fi/court-from-above.png",
+      "medium-fi/rear-corner.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Porch, gate, dome and the row of columns are recognizable at street and block range, noon and late, in both modes. At skyline range the columns merge into a darker band but the dome, porch, pavilion roofs and the open court stay. The transitions between the four levels keep the outline."
+  },
+  "captureReportHash": "sha256:020a3033290f4aec0a587a5d9253dd21d08c25d69a710e7c9fad313f2a37f114",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Petit Palais exterior: porch and dome, long colonnaded front, end pavilions, side and rear fronts, half-round garden court",
+    "notes": "Compared with two open photographs of the front: the porch arch before the dome, the count and spacing of the columns, basement windows, the gable over the end bay, the rounded pavilion with its arched windows, the urns and the lantern all agree. Plan and roof heights come from the LiDAR grid. Sculpture is simplified and the ironwork of the gate is reduced to bars and discs."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "IGN LiDAR and orthophoto under Licence Ouverte, openly licensed photographs and OpenStreetMap for the outline; each is listed with author, licence and what it gave."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b9261a79cb7af882e25138f44a29289b471a7c32c101a4c2b2cc8ee494174d79",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:a47830c609e2417073b02158adb95726c5efb17cd92fed05c9fef064dfd82148",
+        "bytes": 55140,
+        "gzipBytes": 12404,
+        "triangles": 660,
+        "cpuBytes": 47956,
+        "gpuBytes": 47956,
+        "errorMeters": 2.4,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:0618f2748654a857d56f3f0db923c90fe2215e22e5eb26997ba38e5597a63557",
+        "bytes": 225908,
+        "gzipBytes": 48067,
+        "triangles": 2958,
+        "cpuBytes": 217480,
+        "gpuBytes": 217480,
+        "errorMeters": 0.9,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:9ce9ddce9418fa7a4a509765e6409b29392f528382e9442a0bac6b7a972c9fc2",
+        "bytes": 1076192,
+        "gzipBytes": 237946,
+        "triangles": 14276,
+        "cpuBytes": 1067668,
+        "gpuBytes": 1067668,
+        "errorMeters": 0.3,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:b1cb8d0430ba9f0bf5d81ecd3886998a43886ba07512ae13836d93bc12cded06",
+        "bytes": 3361688,
+        "gzipBytes": 764401,
+        "triangles": 44079,
+        "cpuBytes": 3353096,
+        "gpuBytes": 3353096,
+        "errorMeters": 0.08,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/court-from-above.png, medium-fi/porch.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Bays of the side and rear fronts are spaced evenly between measured ends.",
+    "Statues, reliefs and the ironwork of the gate are simplified.",
+    "Palms and the café of the garden are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ec02322772b330a045b73f9e999ede7fd9d15190957514c890bf1da7458236a6",
+    "sourceHash": "sha256:91f9b41fa1abbcf370043b0ead19e3e15ef5b70a0e0076977276521416dbc0a2",
+    "runtimeHash": "sha256:469c7ede8c32730dc3447d93c2921f261791f83f829524e047dfea395858192e",
+    "placementHash": "sha256:87c0b033a88f7ef450bb1f52cbe59afe54781c536a0521ef4f546bf395b257a6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "petit.palais",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f397fb5ac33c7ce540446ba6718cf0e5ca965b74ee3bba9716311c52be8e1920",
+    "notes": "The mapped outline, relation 2778854, is fully covered and nothing plain is left in it. The overlap of 0.752 is lower because the map fills in the garden court, which the model leaves open, and leaves out the front steps. The ground is level at 39.2 m under the whole building and the base ends 2.5 m below it, so no wall hangs over a slope. The avenue in front keeps free of the steps."
+  }
+}

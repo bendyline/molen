@@ -4,165 +4,88 @@
   "inputHash": "sha256:67a7ae5cc3c2220d3a9a0a35e151ef2998f51bfd987c44202b14eb635676398a",
   "sourceHash": "sha256:77e289f42242982c3f2689d7d4f727eb4f44251a3a6dbce841577f27e5a73bc1",
   "runtimeHash": "sha256:3c3b6c274c7c11b9d3ec5044ad4584612e6b7102a8a1cc9c6cd3ca1190d778af",
-  "placementHash": "sha256:6b5a0d1d31c347a128d2ab74329761d2ad88ade2056fbd4169f3c6dd98eca15c",
-  "reviewedOn": "2026-12-24",
-  "reviewedBy": "Codex",
+  "placementHash": "sha256:0503db33bc6a2cc249633448ca929de471342d6e0629767edb0da16dc3dfbf92",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
   "status": "pending",
   "placementId": "art.gallery.western.australia.main.perth",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "sourceRecord": "reference-rights/open-review.md",
-  "notes": "Fitted the gallery apron at five points along the raised walkway and repaired the three missing review camera names. A continuous stock parapet crosses the gallery side of the walkway in the entry view. Check the opening before approving this placement. Support was measured against the drawn surface. This checks the exterior, without an indoor or walkability claim.",
-  "method": "Raised gallery apron. Stock World Explorer WebGL High, 2026-12-24 at 04:00 UTC. Check selected footing and frontage stations in the current viewer. Use the highest of the surface, visible ground drape and transport. Positive differences are above the surface. Measurements refer to the rendered terrain.",
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
-    "nativePackageHash": "sha256:0656a23728d6296c4ea0c065318c479b8b7e31be33b7645a6e7bd3fc590c1be6",
-    "priorEdgeMinusSurfaceM": [
-      -0.25395,
-      -0.23552,
-      -0.34476,
-      -0.48151,
-      -0.50711
-    ],
-    "edgeMinusSurfaceM": [
-      0.06,
-      0.06,
-      0.06,
-      0.06,
-      0.06
-    ],
-    "controls": [
+    "placement": "art.gallery.western.australia.main.perth",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -87.5,
+    "baseElevation": 28.01,
+    "groundAtAnchor": 27.38,
+    "siteGrades": [],
+    "planM2": 3859,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.973,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/30736563",
+          "id": 35184402825395,
+          "areaM2": 3754,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "x": -10.5,
-        "z": 39.37,
-        "edgeY": -0.64245,
-        "drawn": -0.70245,
-        "layer": "semantic:transportation"
+        "id": 35184380114952,
+        "osm": "way/8026120",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 7
       },
       {
-        "x": -4.65,
-        "z": 39.37,
-        "edgeY": 0.02949,
-        "drawn": -0.03051,
-        "layer": "semantic:transportation"
+        "id": 35184516439940,
+        "osm": "way/144351108",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 2
       },
       {
-        "x": 1.18,
-        "z": 39.37,
-        "edgeY": 0.81311,
-        "drawn": 0.75311,
-        "layer": "semantic:transportation"
-      },
-      {
-        "x": 7.01,
-        "z": 39.37,
-        "edgeY": 1.64255,
-        "drawn": 1.58255,
-        "layer": "semantic:transportation"
-      },
-      {
-        "x": 10.3,
-        "z": 39.37,
-        "edgeY": 2.10217,
-        "drawn": 2.04217,
-        "layer": "semantic:transportation"
+        "id": 35185761537573,
+        "osm": "way/1389448741",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 49
       }
     ],
-    "minimumPerimeterEmbedM": 5.03057,
-    "footingSamples": 13,
-    "approachSamples": 230,
-    "plan": [
-      {
-        "role": "outer",
-        "url": "https://www.openstreetmap.org/way/30736563/history/14",
-        "pointCount": 29,
-        "maxVertexToOpposingSegmentM": 8.63459
-      }
-    ]
-  },
-  "frames": [
-    {
-      "name": "0-entry",
-      "imageHash": "sha256:962fa598f8bb5eb988cf0ae7b140d8f31cc10eb6a94f66b772dc56a9348ff7a2",
-      "camera": {
-        "x": 10943173.312864762,
-        "y": 31.51,
-        "z": 3187555.459328296,
-        "yaw": 0.022349219397123084,
-        "pitch": -0.0994493563843786
-      },
-      "triangles": [
-        2590
-      ]
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.88,
+      "gapP95": 3.31,
+      "gapMax": 4.81,
+      "zeroMin": 0.01,
+      "zeroP50": 1.27,
+      "zeroMax": 3.77,
+      "floatingRimShare": 0.08
     },
-    {
-      "name": "0-west-concourse",
-      "imageHash": "sha256:560d30dca3fc2b7b80a6f42093d0f2ddc89224b077a286e9f13275a01fa9432d",
-      "camera": {
-        "x": 10943106.389869716,
-        "y": 61.010000000000005,
-        "z": 3187513.3782904614,
-        "yaw": 0.38878691724492587,
-        "pitch": -0.202696543533496
-      },
-      "triangles": [
-        2590
-      ]
-    },
-    {
-      "name": "0-rear-gallery",
-      "imageHash": "sha256:8e21abfdf1b262f237e03c03a3c8eb2bcfa8b2d3d9d07ec602bff5e8d0e55f50",
-      "camera": {
-        "x": 10943309.094936213,
-        "y": 63.010000000000005,
-        "z": 3187615.5132127567,
-        "yaw": -2.5711486460463284,
-        "pitch": -0.25390663092233373
-      },
-      "triangles": [
-        2590
-      ]
-    },
-    {
-      "name": "0-visitor-entrance",
-      "imageHash": "sha256:87b838836b7405302c0182b303b9cef1a0492a9175c9050d825cb83df8e560f9",
-      "camera": {
-        "x": 10943160.105076838,
-        "y": 34.010000000000005,
-        "z": 3187551.039051215,
-        "yaw": 0.2472378500991664,
-        "pitch": 0.1049736001741621
-      },
-      "triangles": [
-        2590
-      ]
-    },
-    {
-      "name": "0-site",
-      "imageHash": "sha256:91de8468ae74cff7eb27223be9958dae98a375c289bb87b3bf3d96c7654f455e",
-      "camera": {
-        "x": 10943214.447963301,
-        "y": 160.01,
-        "z": 3187557.6429451774,
-        "yaw": -0.04421894437870072,
-        "pitch": -1.5
-      },
-      "triangles": [
-        2590
-      ]
-    },
-    {
-      "name": "0-door",
-      "imageHash": "sha256:b2757cb711c0c46de2f3d501814f7f3b8ee11728109c6084d2db585b1304ca01",
-      "camera": {
-        "x": 10943181.70343472,
-        "y": 30.51,
-        "z": 3187559.592287369,
-        "yaw": -0.10823392221304477,
-        "pitch": -0.10199882270995028
-      },
-      "triangles": [
-        2590
-      ]
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 28.01,
+      "groundAtAnchor": 26.2,
+      "gapP50": -7.18,
+      "gapMax": 5.99,
+      "zeroMin": 0.01,
+      "zeroP50": 1.97,
+      "zeroMax": 4.91,
+      "floatingRimShare": 0.08
     }
-  ]
+  },
+  "notes": "The plan covers mapped way 30736563 with an overlap of 0.97. The west apron stands up to 4.81 m above the planet terrain along about 20 m (5.99 m on the regional one). Two open photographs by Orderinchaos now confirm why: from the west (2012, CC BY-SA 3.0) the forecourt runs level into the glazed entrance, and from the walkway beside the gallery (2022, CC BY-SA 4.0) one looks down on Roe Street a full storey below. The apron therefore belongs at the height of the raised pedestrian way 8026120. One point stays open: the model's own review saw a stock parapet across the entrance side of that walkway, and this check has no view of the viewer's walkway to clear it."
 }

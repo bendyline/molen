@@ -1,5 +1,7 @@
 # Berlin Hauptbahnhof
 
-gmp, led by Meinhard von Gerkan designed Berlin Hauptbahnhof in Europaplatz, Moabit, Berlin. The model follows long glazed east-west rail shed, transverse north-south hall, pair of steel-and-glass bracket buildings spanning the station.
+Berlin main station: a curved glass shed over the east-west tracks, crossed by a glass entrance hall between two office slabs that bridge the shed.
 
-Canopy curvature, bracket bay spacing, braking patterns and plinth outline are simplified. Railway tracks retain six visible alignments without separate track beds feeding the wider network. Below-grade rail levels, management signs, trains and navigation are outside the static exterior model.
+The plan follows the building parts in OpenStreetMap. Sizes come from the engineers’ pages; shape and colours were compared with open photographs. See the [open review](reference-rights/open-review.md).
+
+`node content/worldgen/source/places/u3/u33/berlin_hauptbahnhof/models/generate.mjs`

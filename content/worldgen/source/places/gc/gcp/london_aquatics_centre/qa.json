@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.london_aquatics_centre",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3788c753bbec065352402f83c31d09d3286218981a9150ae3ae391af8c525ad1",
+  "sourceHash": "sha256:de49c4aa5d59e00ac66d6fa55922b587684442e37cbddcb7819f7168bf32dc2e",
+  "runtimeHash": "sha256:7e5896414880d48b810e16b3b21bfd8fa6ee9293227c1bb78048ce2b8c9a00f0",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:06abc49fa32fb53f8430b4732900355469e88ec8f9fe21282108e03739dc98c7",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/river-front.png",
+      "shots/legacy-wave.png",
+      "shots/bridge-end.png",
+      "shots/pool-hall-wave.png"
+    ],
+    "notes": "The wave roof with its thin rim now rests on two landings at the bridge end and one at the far tip, with one arched wall of glass along each side and a low glass front under the beak. The underside is one closed skin at every level; holes at the far tip seen in an earlier capture are mended. No loose parts in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:97d9fc39cfdf6c935c01b9cc8b5f196f4fdb5b3ff9a6dc0879524c74bef4b0af",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/river-front.png",
+      "shots/shared/legacy-wave.png",
+      "shots/shared/bridge-end.png",
+      "shots/shared/pool-hall-wave.png"
+    ],
+    "notes": "With shared materials the roof is a pale matt metal, the underside a weathered dark grey-brown, the glass a mid teal with pale level transoms and mullions. The podium shows a pale concrete band over a dark recessed wall towards the river, with a glazed part near the bridge."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c752ef07fce17485da86129e7d1fe3947d22027122c83c5597f662901ac1ce8c",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/river-front.png",
+      "medium-fi/legacy-wave.png",
+      "medium-fi/bridge-end.png",
+      "medium-fi/pool-hall-wave.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Roof curve, landings and arched glass hold at street, block and skyline distance, at noon and late, in both modes. The district level keeps two or three transoms, the skyline level plain glass; the rim keeps the same line at every level, so the changes are quiet."
+  },
+  "captureReportHash": "sha256:06abc49fa32fb53f8430b4732900355469e88ec8f9fe21282108e03739dc98c7",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "London Aquatics Centre exterior after the Games: wave roof, timber underside, glazed long sides, podium, plaza at the bridge with planters",
+    "notes": "The roof surface is measured lidar. Arched head of the glass, dark timber, landings, low bridge front, level transoms and the concrete band over a dark ground floor match the open river photograph of 2015 and the air photograph of 2012; podium edges and heights follow lidar point readings."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three open photographs of 2010, 2012 and 2015 were looked at for form and colors; the open lidar surface and terrain models give roof, podium and ground, OpenStreetMap the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:fed76a07ad3d5a9bf1578aac8126548a110659509678115aaf8ea0ca02a32341",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:3ea6cfd7b50cb6cd9af490322ba7f36684bfd4cffb466b13d27a64acce7a4c61",
+        "bytes": 53612,
+        "gzipBytes": 13106,
+        "triangles": 590,
+        "cpuBytes": 52176,
+        "gpuBytes": 52176,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:39dab628dc1b5f125df7fbbbaa10506eee25844c1931aa1a1cdf2e9fb5d4adc3",
+        "bytes": 241692,
+        "gzipBytes": 87292,
+        "triangles": 2728,
+        "cpuBytes": 234564,
+        "gpuBytes": 234564,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8998966e8d32e71fedb832b578874dad92edcc2ce35f1f35ad6d3e1cb7c485de",
+        "bytes": 1060732,
+        "gzipBytes": 395252,
+        "triangles": 11200,
+        "cpuBytes": 1057512,
+        "gpuBytes": 1057512,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:8998966e8d32e71fedb832b578874dad92edcc2ce35f1f35ad6d3e1cb7c485de",
+        "bytes": 1060732,
+        "gzipBytes": 395252,
+        "triangles": 11200,
+        "cpuBytes": 1057512,
+        "gpuBytes": 1057512,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/bridge-end.png, shots/shared/river-front.png, medium-fi/pool-hall-wave.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The side towards the railway was not seen in an open photograph since the stands were removed; it mirrors the glass of the river side.",
+    "The height of the glass is scaled in one photograph, within about one metre.",
+    "Mapped footways that cross the podium do not show on its deck."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3788c753bbec065352402f83c31d09d3286218981a9150ae3ae391af8c525ad1",
+    "sourceHash": "sha256:de49c4aa5d59e00ac66d6fa55922b587684442e37cbddcb7819f7168bf32dc2e",
+    "runtimeHash": "sha256:7e5896414880d48b810e16b3b21bfd8fa6ee9293227c1bb78048ce2b8c9a00f0",
+    "placementHash": "sha256:d6587263563d3494c44573bcba0bdbc8ee781e62ec7a79fe8f0de9fff7be3b00",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "london.aquatics.centre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d7b52fc9fb6f5361779a708bf0b77297c79f19fb780a8db3c47cadd3cf55b16f",
+    "notes": "The roof covers the mapped outline with an overlap of 0.782; it stands where the lidar shows it, some metres beside the drawn outline, and the podium and plaza reach beyond it as measured. No generic mapped block is left inside. The red points of the plan are the free edge of the plaza at the bridge, eight metres up with a wall set back below it, and the roof tip that hangs over the podium. All other edges reach below the ground. Two mapped footways and two flights of steps run inside the podium and are hidden by it. The low glass front faces north-west to the bridge."
+  }
+}

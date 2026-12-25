@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.national_museum_malaysia",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-10",
   "reviewedBy": "Codex",
   "inputHash": "sha256:6d7a5f49fcdbe6e13b2b61e6d149b644601f83c7bddb78a8ef987507d8b97933",
@@ -70,31 +70,19 @@
   },
   "captureReportHash": "sha256:fa9195c9fb655a53e1da5c1f153fd6f32561dcee3be4b0fefbe3d1775d925acd",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:d5e18a7e36d77a8e83f65b85cf029bb962c628d292c9b1a9d3fc8ca9f7311f64",
-    "mapGeometryHash": "sha256:019a36e7ed8396951f60f17fa35853fb9c592153b75d2bf5b6a45c93335e2ff9",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:27f8e7d7a946e37236979e0366d9abf5b0a85d9d82169ab9591596cc1d5f1c7a",
-      "descriptorHash": "sha256:f190580269ff682e9cef8e2840427f79b5f8c84d6e6fcee68593e72901d05553",
-      "heightfieldHash": "sha256:b6857e5de7359e2b05bfd4d2c2425e2ad1ce44dcce3091ca36a0270779f7c76d",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 41.6155,
-      "absoluteHeightRangeMeters": [
-        28.5508,
-        65.6791
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:3fb2376cb62f9383bd0250c9f13cf3878a396f5c1fe32ddb0a796aeeac251cd0",
+    "sourceHash": "sha256:db85f652acfd3b774090648b09681b4008bdc846335100123b5230294ef247b7",
+    "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
+    "placementHash": "sha256:61a5ff6a4884a44c66a1a79ea0b24d6eb823be1258b0a70e52f8f49b96c7c312",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "national-museum-malaysia",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The named 16-vertex museum outline anchors the 2008 main building. The original 256-meter elevation field remains visible. The lower left stair edge meets and partially intersects the original sloping field, and the stair sides and wings stay grounded."
+    "report": "placement-report.json",
+    "reportHash": "sha256:b950b1ae0ce7c8718c06602d7e809721a20ceb1f2d63466d1c030c48ceb6d067",
+    "notes": "The plan shows the model on the mapped main building (overlap 0.865, offset 0.9 m; the outer part is the eaves and the front stairs), with the stairs toward the main road in the south. The ground is now right: a site grade from laser heights gives an even platform of 41.0 m in front and up to 41.7 m behind, on both terrains, and the model zero stands at 41.0 m, the forecourt. The walls reach well into the ground on every side. One fault is left, and it is in the model, not in the ground: the side landing west of the stairs (red dots, x -8 to -2, z 17 to 22) ends 2.0 m above the ground, while its twin in the east goes 1.2 m into it. The recipe took the foot of this landing from the old elevation data, which had a false hill there. It needs a deeper foot and a rebuild; then the placement can pass. A mapped footway crosses the plan for 86 m inside the building and stays hidden by it."
   },
   "fidelityReview": {
     "target": "medium-fi",

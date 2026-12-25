@@ -1,7 +1,7 @@
 # Nakanoshima Museum of Art
 
-Matte-black gallery box over recessed glass and a pedestrian passage, with an L-shaped façade opening and broad entry steps.
+A matte-black box, 63 m square and 26.4 m high, on a set-back glass storey above a planted podium in Osaka. An L-shaped window cuts the east face; the south and north faces each have one tall window. A broad stair fans down from under the south-east corner to the street.
 
-Shinkenchiku reports a 63 m square, 26.4 m high envelope. Individual openings, plinth transitions and interior faces visible from the approach are reconstructed from published photographs.
+The published heights are 34.3 m to the eaves and 36.9 m to the top. The podium follows the mapped outline. Windows, storey heights and the stair were scaled from openly licensed photographs. No open photograph shows the west face, so its window is assumed.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

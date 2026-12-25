@@ -1,9 +1,19 @@
+/**
+ * Halls 1 and 2 of the Lahore Expo Centre.
+ *
+ * Each hall is one steep tent: the roof falls from a ridge at 19.9 m to an eave at 4.2 m, and white
+ * braces on dark fin walls carry the same slope on down to the ground, twelve on a side. Glazed boxes
+ * break through the slope and a white zigzag truss rides the middle of the ridge. The proportions were
+ * read from an open photograph of the garden side (Lahore Expo Centre.jpg) with a camera solved from the
+ * mapped halls; the brace feet stand on the mapped outline, and the 23 m are the published height.
+ */
+import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import {
-  beam,
-  normalFor,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+  abox,
+  quad4,
+  rgb,
+  tri,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { hallFrames } from './hall-controls.mjs';
 
 export const surfaces = {
@@ -14,421 +24,260 @@ export const surfaces = {
   silhouette: { localRef: 'palette:#ffffff', slot: 'wall', roughness: 0.89, metallic: 0 },
 };
 
-const t = {
-  paint: rgb('c4c8bd'),
-  white: rgb('ddddcf'),
-  eave: rgb('bfc3b7'),
-  roof: rgb('bcbeb0'),
-  coolRoof: rgb('bbbdb0'),
-  seams: rgb('b2b3a7'),
-  concrete: rgb('9e9c90'),
-  paver: rgb('b1b0a1'),
-  gray: rgb('92958f'),
-  metal: rgb('747f7b'),
-  deep: rgb('555c58'),
-  back: rgb('717872'),
-  glazing: rgb('74888a'),
-  window: rgb('5c6f72'),
-  darkGlass: rgb('454f50'),
-  brightGlass: rgb('829597'),
-};
-const tint = (v, s) => v.map((x) => x * s);
+const WHITE = rgb('e9e7e0'),
+  ROOF = ['b2aaa0', 'aea69c', 'b6aea4', 'aaa298'].map((c) => rgb(c)),
+  EAVE = rgb('8d877f'),
+  SOFFIT = rgb('6a6763'),
+  FIN = rgb('565860'),
+  METAL = rgb('9ba3a4'),
+  GLASS = rgb('7fa3a6'),
+  WINDOW = rgb('4f6a70'),
+  DARK = rgb('33434a'),
+  SLAB = rgb('b3b0a6'),
+  STEP = rgb('a5a196');
 
-function face(out, slot, points, expected, color) {
-  let normal = normalFor(...points.slice(0, 3));
-  if (normal.reduce((sum, x, i) => sum + x * expected[i], 0) < 0) {
-    points = points.slice().reverse();
-    normal = normalFor(...points.slice(0, 3));
-  }
-  if (points.length === 3)
-    out.addTriangle(
-      slot,
-      'palette:#ffffff',
-      points,
-      normal,
-      [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-      ],
-      color,
-    );
-  else quad(out, slot, points, normal, color);
-}
+const RIDGE = 19.9,
+  EAVE_Y = 4.2,
+  TRUSS = 23,
+  BRACES = 12,
+  DEEP = -2.4;
 
-function transformed(out, frame, single) {
-  const { rotation, center, baseY } = frame,
-    C = Math.cos(rotation),
+/** Hall frames turn and move with the hall; the skyline draws everything in one plain material. */
+function placed(out, { rotation, center, baseY }, single) {
+  const C = Math.cos(rotation),
     S = Math.sin(rotation);
-  const vector = ([x, y, z]) => [C * x + S * z, y, -S * x + C * z];
-  const point = (p) =>
-    vector(p).map((n, i) => n + (i === 0 ? center[0] : i === 1 ? baseY : center[1]));
+  const turn = ([x, y, z]) => [C * x + S * z, y, -S * x + C * z];
+  const point = (p) => {
+    const [x, y, z] = turn(p);
+    return [x + center[0], y + baseY, z + center[1]];
+  };
   const write = (method, slot, ref, points, normal, uv, color) =>
-    out[method](single ? 'silhouette' : slot, ref, points.map(point), vector(normal), uv, color);
+    out[method](single ? 'silhouette' : slot, ref, points.map(point), turn(normal), uv, color);
   return {
     addTriangle: (...a) => write('addTriangle', ...a),
     addQuad: (...a) => write('addQuad', ...a),
     addConvexPolygon: (...a) => write('addConvexPolygon', ...a),
   };
 }
+const box = (out, slot, a, b, color, bottom = false) =>
+  abox(out, slot, a.map((v, i) => Math.min(v, b[i])), a.map((v, i) => Math.max(v, b[i])), color, { bottom });
 
-function shallowApron(out, [x0, z0, x1, z1], entryHeight, drop, toHigh, detail) {
-  const ground = entryHeight - drop;
-  const zBack = toHigh > 0 ? z0 : z1,
-    zFront = toHigh > 0 ? z1 : z0;
-  const xy = (x, z, y) => [x, y, z];
-  face(
-    out,
-    'concrete',
-    [
-      xy(x0, zBack, ground),
-      xy(x1, zBack, ground),
-      xy(x1, zFront, entryHeight),
-      xy(x0, zFront, entryHeight),
-    ],
-    [0, 1, 0],
-    t.paver,
-  );
-  if (detail > 0)
-    for (const side of [x0, x1]) {
-      const normal = [side === x0 ? -1 : 1, 0, 0];
-      face(
-        out,
-        'concrete',
-        [
-          xy(side, zBack, ground - 0.26),
-          xy(side, zBack, ground),
-          xy(side, zFront, entryHeight),
-          xy(side, zFront, entryHeight - 0.31),
-        ],
-        normal,
-        t.concrete,
-      );
-    }
-}
-
-function daylightBay(out, [center, z, direction, width, high], detail) {
-  const flank = width / 2;
-  const x0 = center - flank,
-    x1 = center + flank;
-  const rise = high - 5.71;
-  const rear = z - direction * ((rise / 14.17) * 27.5 + 0.38);
-  const front = z + direction * 0.23;
-  const order = (a, b) => [Math.min(a, b), Math.max(a, b)];
-  const [lo, hi] = order(rear, front);
-  box(out, 'facade', [x0, -0.035, lo], [x1, high, hi], t.back);
-  const [g0, g1] = order(front - 0.027 * direction, front + 0.044 * direction);
-  box(out, 'glass', [x0 + 0.24, 0.18, g0], [x1 - 0.25, high - 0.35, g1], t.glazing);
-  if (detail === 0) return;
-  for (const y of [2.34, 5.25, high - 0.27]) {
-    const [a, b] = order(front - 0.021 * direction, front + 0.118 * direction);
-    box(out, 'facade', [x0 + 0.18, y - 0.07, a], [x1 - 0.16, y + 0.09, b], t.metal);
+/** A bar of width w along x from a to b ([x, y, z]), t thick across its slope in the y-z plane. */
+function bar(out, a, b, w, t, color, slot = 'facade') {
+  const dy = b[1] - a[1],
+    dz = b[2] - a[2],
+    l = Math.hypot(dy, dz) || 1;
+  const n = [0, dz / l, -dy / l].map((v) => v * (t / 2));
+  const up = n[1] >= 0 ? 1 : -1;
+  const at = (p, u, v) => [p[0] + u * (w / 2), p[1] + n[1] * v * up, p[2] + n[2] * v * up];
+  const ring = [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ];
+  const turned = dz * up > 0;
+  for (let i = 0; i < 4; i++) {
+    const [p, q] = [ring[i], ring[(i + 1) % 4]];
+    const f = [at(a, ...p), at(a, ...q), at(b, ...q), at(b, ...p)];
+    quad4(out, slot, ...(turned ? f.reverse() : f), color);
   }
-  const [cx0, cx1] = order(rear - direction * 0.19, z + direction * 0.8);
-  box(out, 'facade', [x0 - 0.25, high - 0.14, cx0], [x1 + 0.24, high + 0.19, cx1], t.eave);
-  for (let i = 0; i <= 5; i++) {
-    const x = x0 + 0.22 + ((width - 0.44) * i) / 5;
-    const [u, v] = order(front - 0.01 * direction, front + 0.11 * direction);
-    box(out, 'facade', [x - 0.057, 0.18, u], [x + 0.06, high - 0.34, v], t.metal);
-  }
-}
-
-function visitorGlazing(out, [x0, x1, z, direction, top], detail) {
-  const count = detail === 0 ? 8 : detail === 1 ? 15 : 22;
-  const spans = (x1 - x0) / count;
-  for (let j = 0; j < count; j++) {
-    const a = x0 + j * spans + 0.08,
-      b = a + spans - 0.14;
-    const glass = j % 6 === 4 ? t.darkGlass : j % 3 === 0 ? t.glazing : t.window;
-    const plane = z + 0.058 * direction;
-    face(
-      out,
-      'glass',
-      [
-        [a, 0.16, plane],
-        [b, 0.16, plane],
-        [b, top, plane],
-        [a, top, plane],
-      ],
-      [0, 0, direction],
-      glass,
-    );
-    if (detail > 1)
-      box(
-        out,
-        'facade',
-        [a - 0.12, 0.12, plane - 0.052],
-        [a - 0.03, top + 0.025, plane + 0.048],
-        t.metal,
-      );
-  }
-  const f = z + 0.06 * direction;
-  box(out, 'facade', [x0, 0.03, f - 0.08], [x1, 0.16, f + 0.1], t.metal);
-}
-
-function roof(out, [x0, x1, z, half], detail) {
-  const peak = 19.88,
-    lower = 5.71;
-  const cols = detail === 0 ? 4 : detail === 1 ? 8 : 12;
-  for (const side of [-1, 1]) {
-    const edge = z + side * (half + 0.48);
-    for (let i = 0; i < cols; i++) {
-      const a = x0 + ((x1 - x0) * i) / cols,
-        b = x0 + ((x1 - x0) * (i + 1)) / cols;
-      const color = tint(side > 0 ? t.roof : t.coolRoof, 0.96 + ((i * 3) % 7) * 0.011);
-      face(
-        out,
-        'roof',
-        [
-          [a, peak, z],
-          [b, peak, z],
-          [b, lower, edge],
-          [a, lower, edge],
-        ],
-        [0, 1, 0],
-        color,
-      );
-    }
-    face(
-      out,
-      'facade',
-      [
-        [x0, lower - 0.08, edge - 0.02 * side],
-        [x1, lower - 0.08, edge - 0.02 * side],
-        [x1, lower + 0.18, edge],
-        [x0, lower + 0.18, edge],
-      ],
-      [0, 0, side],
-      t.white,
-    );
-  }
-  if (detail > 1)
-    for (const [side, x, zStep] of [
-      [1, x0 + 4.55, 0.54],
-      [-1, x0 + 6.95, 0.48],
-      [1, x1 - 13, 0.62],
-    ]) {
-      const p = (u, v) => [u, peak + (lower - peak) * v + 0.023, z + (half + 0.48) * v * side];
-      face(
-        out,
-        'roof',
-        [p(x, zStep), p(x + 8.15, zStep), p(x + 8.15, zStep + 0.18), p(x, zStep + 0.18)],
-        [0, 1, 0],
-        tint(t.seams, 1.04),
-      );
-    }
-  // The low crown is an open rectangular truss above the continuous roof panels.
-  const x = detail === 0 ? [-10.1, 10.1] : [-10.1, -3.57, 3.56, 10.1];
-  for (const side of [-1, 1])
-    for (const p of x)
-      beam(
-        out,
-        'facade',
-        [p, 19.28, z + side * 1.72],
-        [p, 22.78, z + side * 0.56],
-        0.28,
-        0.23,
-        t.paint,
-      );
-  for (const side of [-1, 1])
-    beam(
-      out,
-      'facade',
-      [-10.38, 22.78, z + side * 0.57],
-      [10.38, 22.78, z + side * 0.57],
-      0.28,
-      0.43,
-      t.white,
-    );
-  for (const p of [-10.1, 10.1])
-    beam(out, 'facade', [p, 22.78, z - 0.57], [p, 22.78, z + 0.57], 0.25, 0.43, t.white);
-  if (detail > 0)
-    for (let i = 0; i < x.length - 1; i++) {
-      beam(
-        out,
-        'facade',
-        [x[i], 19.36, z + 1.64],
-        [x[i + 1], 22.78, z + 0.53],
-        0.12,
-        0.12,
-        t.paint,
-      );
-      beam(
-        out,
-        'facade',
-        [x[i + 1], 19.36, z - 1.64],
-        [x[i], 22.78, z - 0.53],
-        0.12,
-        0.12,
-        t.paint,
-      );
-    }
-}
-
-function gables(out, [x0, x1, zone, half], detail) {
-  for (const side of [-1, 1]) {
-    const x = side === 1 ? x1 : x0;
-    const [a, b] = [zone - half + 0.65, zone + half - 0.65];
-    face(
-      out,
-      'facade',
-      [
-        [x, 0.02, a],
-        [x, 5.7, a],
-        [x, 5.7, b],
-        [x, 0.02, b],
-      ],
-      [side, 0, 0],
-      t.gray,
-    );
-    face(
-      out,
-      'glass',
-      [
-        [x, 5.58, a],
-        [x, 19.71, zone],
-        [x, 5.58, b],
-      ],
-      [side, 0, 0],
-      t.darkGlass,
-    );
-    if (detail === 0) continue;
-    for (const s of [-1, 1]) {
-      beam(
-        out,
-        'facade',
-        [x + 0.18 * side, 5.59, zone + s * (half - 0.17)],
-        [x + 0.17 * side, 19.78, zone],
-        0.36,
-        0.5,
-        t.paint,
-      );
-      for (const factor of [0.25, 0.51, 0.73]) {
-        const z = zone + (half - 0.7) * s * factor;
-        beam(
-          out,
-          'facade',
-          [x + 0.15 * side, 5.69, z],
-          [x + 0.15 * side, 5.68 + 14.13 * (1 - factor), z],
-          0.12,
-          0.13,
-          t.metal,
-        );
-      }
-    }
-    beam(
-      out,
-      'facade',
-      [x + 0.15 * side, 9.35, zone - half * 0.7],
-      [x + 0.15 * side, 9.35, zone + half * 0.7],
-      0.28,
-      0.22,
-      t.paint,
-    );
-    if (detail > 1) {
-      const doorZ = zone + side * 5.82;
-      box(out, 'facade', [x - 0.12, -0.05, doorZ - 2.26], [x + 0.12, 5.21, doorZ + 2.26], t.deep);
-    }
-  }
-}
-
-function visitorBrace(out, [x, z, direction], detail) {
-  const lean = x >= 0 ? 1 : -1;
-  beam(
-    out,
-    'facade',
-    [x + 2.15 * lean, 0.16, z + 2.14 * direction],
-    [x - 0.32 * lean, 5.89, z + 0.26 * direction],
-    detail > 0 ? 0.61 : 0.55,
-    0.62,
-    t.white,
-  );
-}
-
-function projectingLobby(out, detail) {
-  // The uniquely projecting Hall 2 lobby is the geographic tie to the operator floor plan.
-  box(out, 'concrete', [-15.71, -0.98, 8.66], [16.64, 0.29, 28.23], t.concrete);
-  box(out, 'facade', [-15.49, 0.1, 8.74], [16.42, 10.21, 27.99], t.deep);
-  box(out, 'roof', [-15.96, 10.12, 8.23], [16.91, 10.59, 28.51], t.coolRoof);
-  box(out, 'glass', [-15.27, 0.27, 27.99], [16.08, 10.04, 28.19], t.glazing);
-  for (const x of [-15.28, -5.27, 5.66, 16.05])
-    box(out, 'facade', [x - 0.31, 0.235, 28.025], [x + 0.29, 10.26, 28.52], t.metal);
-  for (const y of [2.47, 5.56, 8.88, 10.13])
-    box(out, 'facade', [-15.42, y - 0.18, 28.03], [16.13, y + 0.16, 28.56], t.paint);
-  shallowApron(out, [-16.7, 28.22, -11.08, 38.08], 0.25, 0.9, -1, detail);
-  const steps = detail === 0 ? 2 : 5;
-  for (let i = 0; i < steps; i++) {
-    const z = 28.25 + (i * 2.83) / steps;
-    box(
-      out,
-      'concrete',
-      [-11.1, -1.01, z],
-      [17.2, 0.25 - (0.9 * i) / steps, z + 2.85 / steps],
-      t.paver,
-    );
-  }
-  if (detail === 0) return;
-  for (let i = 0; i < 15; i++) {
-    const x = -14.92 + 2.12 * i;
-    box(out, 'facade', [x - 0.059, 0.31, 28.2], [x + 0.06, 10.1, 28.39], t.metal);
-  }
-  for (const x of [-10.25, 0.14, 10.53]) {
-    box(out, 'glass', [x - 3.91, 0.25, 28.25], [x + 3.91, 2.39, 28.4], t.window);
-    if (detail > 1)
-      for (const d of [-3.9, -1.94, 0, 1.94, 3.9])
-        box(out, 'facade', [x + d - 0.054, 0.22, 28.38], [x + d + 0.054, 2.41, 28.53], t.paint);
-  }
+  const ends = [ring.map((r) => at(a, ...r)), ring.map((r) => at(b, ...r)).reverse()];
+  for (const e of ends) quad4(out, slot, ...(turned ? e.reverse() : e), color);
 }
 
 function hall(out, index, detail) {
-  const first = index === 0;
-  const geom = first ? [-52.24, 52.19, 0, 27.37] : [-53.42, 51.69, -18.48, 28.19];
-  const [x0, x1, z, half] = geom;
-  box(
-    out,
-    'concrete',
-    [x0 - 0.34, -1.62, z - half - 0.02],
-    [x1 + 0.35, 0.06, z + half + 0.02],
-    t.concrete,
-  );
-  box(out, 'facade', [x0 + 0.08, 0.02, z - half + 1.22], [x1 - 0.08, 6.6, z + half - 1.22], t.deep);
+  const second = index === 1;
+  const [x0, x1, mid, half] = second ? [-53.42, 51.69, -18.48, 28.19] : [-52.24, 52.19, 0, 27.37];
+  const down = (dz) => RIDGE * (1 - dz / half); // the one slope, roof and braces alike
+  const out0 = (y) => half * (1 - y / RIDGE);
+  const eave = out0(EAVE_Y),
+    wall = eave - 1.1;
+  const step = (x1 - x0 - 0.5) / (BRACES - 1);
+  const brace = (k) => x0 + 0.25 + k * step;
+  const bay = (k) => (brace(k) + brace(k + 1)) / 2;
+  const lobby = second ? [-15.49, 16.42] : null;
+  const seen = (x, side) => !(side === 1 && lobby && x > lobby[0] - 0.5 && x < lobby[1] + 0.5);
+
+  box(out, 'concrete', [x0 - 0.3, -1.62, mid - half], [x1 + 0.3, 0.06, mid + half], SLAB);
+
   for (const side of [-1, 1]) {
-    const plane = z + (half - 1.18) * side;
-    visitorGlazing(out, [x0 + 0.9, x1 - 0.87, plane, side, 5.28], detail);
-    const posts =
-      detail === 0 ? [-45, -26, 0, 26, 45] : [-45, -35, -25, -15, -5, 5, 15, 25, 35, 45];
-    for (const x of posts) {
-      if (side === 1 && !first && Math.abs(x) < 18) continue;
-      if (side === 1 && [-29.6, 28.7].some((door) => Math.abs(x - door) < 6.7)) continue;
-      if (side === -1 && Math.abs(x) < 6.6) continue;
-      visitorBrace(out, [x, plane, side], detail);
+    const Z = (dz) => mid + side * dz;
+    const face = (slot, a, b, c, d, color) => quad4(out, slot, ...(side === 1 ? [a, b, c, d] : [b, a, d, c]), color);
+    // Roof plane in sheets of slightly different age, its edge and its underside.
+    const sheets = detail === 0 ? 4 : detail === 1 ? 8 : 12;
+    for (let i = 0; i < sheets; i++) {
+      const a = x0 + ((x1 - x0) * i) / sheets,
+        b = x0 + ((x1 - x0) * (i + 1)) / sheets;
+      face('roof', [a, EAVE_Y, Z(eave)], [b, EAVE_Y, Z(eave)], [b, RIDGE, mid], [a, RIDGE, mid], ROOF[(i * 3 + index) % 4]);
+    }
+    face('facade', [x0, EAVE_Y - 0.45, Z(eave - 0.1)], [x1, EAVE_Y - 0.45, Z(eave - 0.1)], [x1, EAVE_Y, Z(eave)], [x0, EAVE_Y, Z(eave)], EAVE);
+    const soffit = down(wall) - 0.45;
+    face('facade', [x0, soffit, Z(wall)], [x1, soffit, Z(wall)], [x1, EAVE_Y - 0.45, Z(eave - 0.1)], [x0, EAVE_Y - 0.45, Z(eave - 0.1)], SOFFIT);
+    // The recessed glass wall under the eave.
+    const panes = detail === 0 ? 1 : detail === 1 ? BRACES - 1 : (BRACES - 1) * 3;
+    for (let i = 0; i < panes; i++) {
+      const a = x0 + 1.2 + ((x1 - x0 - 2.4) * i) / panes,
+        b = x0 + 1.2 + ((x1 - x0 - 2.4) * (i + 1)) / panes;
+      face('glass', [a, 0.06, Z(wall)], [b, 0.06, Z(wall)], [b, soffit, Z(wall)], [a, soffit, Z(wall)], i % 3 === 1 ? WINDOW : DARK);
+      if (detail > 1 && i > 0) box(out, 'facade', [a - 0.07, 0.06, Z(wall)], [a + 0.07, soffit, Z(wall + 0.12)], METAL);
+    }
+    // Fin walls with their white braces.
+    for (let k = 0; k < BRACES; k++) {
+      const x = brace(k);
+      if (!seen(x, side)) continue;
+      const w = 0.2;
+      const low = [x, 0.06, Z(wall)],
+        toe = [x, 0.06, Z(half - 0.3)],
+        top = [x, down(wall) - 0.5, Z(wall)];
+      for (const s of [-1, 1]) {
+        const f = [low, toe, top].map(([a, y, z]) => [a + s * w, y, z]);
+        tri(out, 'facade', ...(s * side === 1 ? [f[1], f[0], f[2]] : f), FIN);
+      }
+      const rake = k === 0 || k === BRACES - 1;
+      if (detail === 0) {
+        const [a, b] = [Z(half), Z(rake ? 0 : eave)],
+          y = rake ? RIDGE : EAVE_Y;
+        face('facade', [x - 0.35, 0.18, a], [x + 0.35, 0.18, a], [x + 0.35, y + 0.12, b], [x - 0.35, y + 0.12, b], WHITE);
+      } else bar(out, [x, down(rake ? 0.12 : eave) - 0.02, Z(rake ? 0.12 : eave)], [x, 0.12, Z(half - 0.15)], 0.55, 0.42, WHITE);
+    }
+    // Glazed boxes: one above the slope, a lower and narrower one standing out in front over the doors.
+    for (const k of side === 1 ? [2, 8] : [5]) glassBay(out, bay(k), Z, side, { eave, wall, half, out0 }, detail);
+  }
+  gables(out, { x0, x1, mid, half, wall, down }, detail);
+  truss(out, (x0 + x1) / 2, mid, detail);
+  if (lobby) entranceHall(out, lobby, detail);
+}
+
+function glassBay(out, x, Z, side, { eave, wall, half, out0 }, detail) {
+  const [w, high] = [4.3, 12];
+  const front = eave + 0.35;
+  const panel = (slot, a, b, y, Y, dz, color) => {
+    const p = [
+      [x + a, y, Z(dz)],
+      [x + b, y, Z(dz)],
+      [x + b, Y, Z(dz)],
+      [x + a, Y, Z(dz)],
+    ];
+    quad4(out, slot, ...(side === 1 ? p : [p[1], p[0], p[3], p[2]]), color);
+  };
+  const boxes = [
+    [w, 4.35, high, out0(high) - 1, front, GLASS],
+    [3, 2.4, 5.6, wall, eave + 4.2, WINDOW],
+  ];
+  for (const [n, [hw, y, Y, back, dz, color]] of boxes.entries()) {
+    box(out, 'glass', [x - hw, y, Z(back)], [x + hw, Y - 0.25, Z(dz)], color, true);
+    box(out, 'facade', [x - hw - 0.12, Y - 0.25, Z(back)], [x + hw + 0.12, Y, Z(dz + 0.12)], METAL, true);
+    if (detail === 0) continue;
+    box(out, 'facade', [x - hw - 0.1, y - 0.12, Z(dz - 0.3)], [x + hw + 0.1, y + 0.12, Z(dz + 0.1)], METAL, true);
+    const posts = detail === 1 ? 2 : n ? 3 : 5;
+    for (let i = 0; i <= posts; i++) {
+      const u = -hw + (2 * hw * i) / posts;
+      box(out, 'facade', [x + u - 0.08, y, Z(dz - 0.1)], [x + u + 0.08, Y - 0.2, Z(dz + 0.1)], METAL);
+    }
+    if (detail > 1) panel('facade', -hw, hw, (y + Y) / 2 - 0.07, (y + Y) / 2 + 0.07, dz + 0.06, METAL);
+  }
+  // Doors under the lower box, its two posts and a paved way that runs out past the braces.
+  panel('glass', -2.7, 2.7, 0.12, 2.35, wall + 0.05, DARK);
+  if (detail > 0)
+    for (const u of [-2.85, 2.85]) box(out, 'facade', [x + u - 0.14, 0.06, Z(eave + 3.9)], [x + u + 0.14, 2.4, Z(eave + 4.15)], METAL);
+  box(out, 'concrete', [x - 4, DEEP, Z(half - 0.4)], [x + 4, 0.05, Z(half + 3.2)], STEP);
+}
+
+function gables(out, { x0, x1, mid, half, wall, down }, detail) {
+  for (const s of [-1, 1]) {
+    const x = s === 1 ? x1 - 1.2 : x0 + 1.2;
+    const at = (dz, y) => [x, y, mid + dz];
+    const put = (slot, pts, color) => (pts.length === 3 ? tri : quad4)(out, slot, ...(s === 1 ? pts.reverse() : pts), color);
+    const shoulder = down(wall) - 0.45;
+    put('glass', [at(-wall, 0.06), at(wall, 0.06), at(wall, shoulder), at(-wall, shoulder)], DARK);
+    put('glass', [at(-wall, shoulder), at(wall, shoulder), at(0, RIDGE - 0.45)], WINDOW);
+    // Underside of the roof where it stands out past the glass.
+    for (const side of [-1, 1]) {
+      const [e, f] = s === 1 ? [x, x1] : [x0, x];
+      const q = [
+        [e, shoulder, mid + side * wall],
+        [f, shoulder, mid + side * wall],
+        [f, RIDGE - 0.45, mid],
+        [e, RIDGE - 0.45, mid],
+      ];
+      quad4(out, 'facade', ...(side === 1 ? q.reverse() : q), SOFFIT);
+    }
+    if (detail === 0) continue;
+    const lines = detail === 1 ? 4 : 8;
+    for (let i = 1; i < lines; i++) {
+      const dz = -wall + (2 * wall * i) / lines;
+      const y = shoulder + (RIDGE - 0.45 - shoulder) * (1 - Math.abs(dz) / wall);
+      box(out, 'facade', [x, 0.06, mid + dz - 0.1], [x + s * 0.14, y - 0.05, mid + dz + 0.1], METAL);
+    }
+    for (const y of detail === 1 ? [shoulder] : [shoulder, 9.4, 13.9]) {
+      const w = y <= shoulder ? wall : wall * (1 - (y - shoulder) / (RIDGE - 0.45 - shoulder)) - 0.2;
+      box(out, 'facade', [x, y - 0.12, mid - w], [x + s * 0.18, y + 0.12, mid + w], METAL);
+    }
+    box(out, 'facade', [x, 0.06, mid - 2.6], [x + s * 0.1, 3.4, mid + 2.6], FIN);
+  }
+}
+
+/** Four white peaks over the middle of the ridge, one zigzag on either side of it. */
+function truss(out, x, mid, detail) {
+  const wide = 11,
+    pitch = (2 * wide) / 8;
+  for (const side of [-1, 1]) {
+    const lo = (i) => [x - wide + pitch * i, RIDGE - 0.35, mid + side * 1.1];
+    const hi = (i) => [x - wide + pitch * i, TRUSS - 0.19, mid + side * 0.5];
+    for (let i = 0; i < 8; i++) slant(out, i % 2 ? hi(i) : lo(i), i % 2 ? lo(i + 1) : hi(i + 1), detail ? 0.34 : 0.42);
+    box(out, 'facade', [hi(1)[0] - 0.2, TRUSS - 0.38, hi(1)[2] - 0.17], [hi(7)[0] + 0.2, TRUSS, hi(1)[2] + 0.17], WHITE, true);
+  }
+}
+/** A square bar that leans along the ridge. */
+function slant(out, a, b, w) {
+  const h = w / 2;
+  const foot = (p) => [
+    [p[0] - h, p[1], p[2] + h],
+    [p[0] + h, p[1], p[2] + h],
+    [p[0] + h, p[1], p[2] - h],
+    [p[0] - h, p[1], p[2] - h],
+  ];
+  const [A, B] = a[1] < b[1] ? [foot(a), foot(b)] : [foot(b), foot(a)];
+  for (let i = 0; i < 4; i++) quad4(out, 'facade', A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i], WHITE);
+}
+
+/** Hall 2's wide glass entrance hall toward the outer drive. */
+function entranceHall(out, [x0, x1], detail) {
+  const [back, front, top] = [-6, 27.99, 10.2];
+  box(out, 'concrete', [x0 - 0.3, DEEP, 9], [x1 + 0.3, 0.27, front + 0.25], SLAB);
+  box(out, 'glass', [x0, 0.27, back], [x1, top, front], GLASS);
+  box(out, 'facade', [x0 - 0.35, top, back], [x1 + 0.35, top + 0.45, front + 0.4], METAL, true);
+  const steps = detail === 0 ? 2 : 5;
+  for (let i = 0; i < steps; i++) {
+    const z = front + 0.25 + (i * 2.8) / steps;
+    box(out, 'concrete', [x0 + 3, DEEP, z], [x1 - 1, 0.2 - (0.9 * i) / steps, z + 2.8 / steps], STEP);
+  }
+  if (detail === 0) return;
+  const post = detail === 1 ? 6 : 13;
+  for (let i = 0; i <= post; i++) {
+    const x = x0 + ((x1 - x0) * i) / post;
+    box(out, 'facade', [x - 0.09, 0.27, front], [x + 0.09, top, front + 0.16], METAL);
+  }
+  for (const y of detail === 1 ? [4] : [3.6, 5.8, 8]) {
+    box(out, 'facade', [x0 - 0.1, y - 0.08, front], [x1 + 0.1, y + 0.08, front + 0.2], METAL, true);
+    for (const s of [-1, 1]) {
+      const x = s < 0 ? x0 : x1;
+      box(out, 'facade', [x, y - 0.08, 9.8], [x + s * 0.12, y + 0.08, front], METAL, true);
     }
   }
-  roof(out, geom, detail);
-  gables(out, geom, detail);
-  const front = z + half;
-  const garden = z - half;
-  for (const x of [-29.6, 28.7]) {
-    daylightBay(out, [x, front, 1, 8.55, 11.9], detail);
-    shallowApron(
-      out,
-      [x - 5.1, front + 0.14, x + 5.1, front + 8.5],
-      0.18,
-      first ? 0.78 : 0.53,
-      -1,
-      detail,
-    );
+  for (let i = 0; i < 3; i++) {
+    const x = x0 + ((x1 - x0) * (i + 0.5)) / 3;
+    box(out, 'facade', [x - 3.1, 0.27, front], [x + 3.1, 3.3, front + 0.7], FIN);
+    quad4(out, 'glass', [x - 2.7, 0.3, front + 0.75], [x + 2.7, 0.3, front + 0.75], [x + 2.7, 2.8, front + 0.75], [x - 2.7, 2.8, front + 0.75], DARK);
   }
-  daylightBay(out, [0.14, garden, -1, first ? 8.6 : 9.25, first ? 12.15 : 12.4], detail);
-  shallowApron(out, [-5.0, garden - 7.8, 5.3, garden - 0.14], 0.14, first ? 0.39 : 0.47, 1, detail);
-  if (!first) projectingLobby(out, detail);
 }
 
 function build(out, detail) {
-  for (const [i, h] of hallFrames.entries()) hall(transformed(out, h, detail === 0), i, detail);
+  for (const [i, frame] of hallFrames.entries()) hall(placed(out, frame, detail === 0), i, detail);
 }
 
-export const buildSkyline = (out) => build(out, 0);
-export const buildDistrict = (out) => build(out, 1);
-export const buildStreet = (out) => build(out, 2);
-export const buildMaster = (out) => build(out, 3);
+export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { maxTriangles: 16000 });
+export const buildMaster = outward((out) => build(out, 3));

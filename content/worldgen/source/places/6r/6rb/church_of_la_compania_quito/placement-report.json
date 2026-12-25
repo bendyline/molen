@@ -1,0 +1,119 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.church_of_la_compania_quito",
+  "inputHash": "sha256:18ed775c8638da9d5f0830d92d5d1797afeab0af21547774fe4044342297e170",
+  "sourceHash": "sha256:85e993630cc295879de665986b39501f6620411f68841dad23167cda52cd4132",
+  "runtimeHash": "sha256:7bb6e33ead43badf612f1fdc6c7b1da95eeadbf612919855141cc013812a442c",
+  "placementHash": "sha256:0606d66a6570ba3d6ee68fd46f11d8e3d1bb5aa1d4d92f19bc68a3c0b00dbcfc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "church-of-la-compania-quito",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "church-of-la-compania-quito",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -130.5,
+    "baseElevation": 2828.39,
+    "groundAtAnchor": 2830.78,
+    "siteGrades": [
+      "La Compañía de Jesús, Quito, church block between García Moreno and Benalcázar"
+    ],
+    "planM2": 2133,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.953,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/673869411",
+          "id": 35185045958243,
+          "areaM2": 2031,
+          "covered": 1
+        },
+        {
+          "osm": "way/673869409",
+          "id": 35185045958241,
+          "areaM2": 774,
+          "covered": 1
+        },
+        {
+          "osm": "way/673869408",
+          "id": 35185045958240,
+          "areaM2": 545,
+          "covered": 1
+        },
+        {
+          "osm": "way/1118492144",
+          "id": 35185490580976,
+          "areaM2": 361,
+          "covered": 1
+        },
+        {
+          "osm": "way/1118492145",
+          "id": 35185490580977,
+          "areaM2": 341,
+          "covered": 1
+        },
+        {
+          "osm": "way/673869410",
+          "id": 35185045958242,
+          "areaM2": 128,
+          "covered": 1
+        },
+        {
+          "osm": "way/673869402",
+          "id": 35185045958234,
+          "areaM2": 369,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/673869401",
+          "id": 35185045958233,
+          "areaM2": 368,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/31134646",
+          "id": 35184403223478,
+          "areaM2": 4364,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.89,
+      "gapP95": -0.9,
+      "gapMax": -0.88,
+      "zeroMin": -3.09,
+      "zeroP50": -1.89,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2828.39,
+      "groundAtAnchor": 2830.78,
+      "gapP50": -2.89,
+      "gapMax": -0.88,
+      "zeroMin": -3.09,
+      "zeroP50": -1.89,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church lies on its mapped parts, IoU 0.953, with the façade on the south-east at Calle García Moreno and the domed end to the north-west; the model's +Z points to the rear, so the black tick is not the front. replaceFootprint removes the six mapped building parts and nothing outside the model. The new site grade for the church block takes away a ridge along Calle Benalcázar that open photographs rule out. Before it the ground covered the rear walls up to 6.9 m on the published terrain and 4.9 m on the regional one, and the sill of the north-east door lay about 0.2 m under the ground. Now both terrains give the same numbers: along the front the ground lies between 0.1 m below and 0.25 m above model zero, with the floor at 0.25 m, so the door sills are clear; it rises to 3.1 m above model zero at the rear, where the walls are about 11 m high. No wall floats: the base reaches at least 0.87 m into the ground along the whole rim. The rise of about 3 m toward the rear follows GEDTM30, an open 30 m model of the bare ground, not a survey. The height is now fixed at 2828.39 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -3.09 to 0.12 m, largest gap -0.88 m)."
+}

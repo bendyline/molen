@@ -1,19 +1,42 @@
 {
   "format": "molen/terrain@2",
-  "name": "Millau Viaduct Terrarium context",
-  "origin": [-165, -165],
-  "chunkSize": 330,
-  "tileResolution": 33,
-  "gridSize": [1, 1],
-  "height": { "min": -14, "max": 20 },
-  "tiles": { "heightUrl": "terrain-review.height.png" },
-  "layers": [{ "name": "site ground", "color": "#576f75", "tiling": 7 }],
-  "lod": { "levels": 1, "distanceBands": [], "skirts": false },
+  "name": "Tarn valley at the Millau Viaduct, from the planet release terrain (zoom 13)",
+  "origin": [
+    -1408,
+    -1408
+  ],
+  "chunkSize": 2816,
+  "tileResolution": 129,
+  "gridSize": [
+    1,
+    1
+  ],
+  "height": {
+    "min": -160,
+    "max": 320
+  },
+  "tiles": {
+    "heightUrl": "terrain-review.height.png"
+  },
+  "layers": [
+    {
+      "name": "valley ground",
+      "color": "#7f8562",
+      "tiling": 60
+    }
+  ],
+  "lod": {
+    "levels": 1,
+    "distanceBands": [],
+    "skirts": false
+  },
   "streaming": {
     "loadRadius": 1,
     "unloadRadius": 2,
     "maxConcurrentLoads": 1,
     "maxResidentTiles": 1
   },
-  "collision": { "enabled": true }
+  "collision": {
+    "enabled": true
+  }
 }

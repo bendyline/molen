@@ -147,7 +147,7 @@ it('retains asymmetric shafts, closed four-face pyramid and four attached dormer
     }
     const vertices = triangles.flat();
     expect(vertices.reduce((s, p) => Math.max(s, p[1]), -Infinity)).toBeCloseTo(282.5496, 3);
-    expect(vertices.reduce((s, p) => Math.min(s, p[1]), Infinity)).toBe(0);
+    expect(vertices.reduce((s, p) => Math.min(s, p[1]), Infinity)).toBeCloseTo(-1.8, 5);
     const poleTop = vertices.filter((p) => Math.abs(p[1] - 282.5496) < 0.001),
       poleCenter = [0, 2].map(
         (axis) =>

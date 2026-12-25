@@ -47,7 +47,7 @@ const BRICK = rgb('b8a894'),
   TRIM = rgb('cbc4b4'),
   CAP = rgb('a9a596'),
   SLATE = rgb('777d81'),
-  LEAD = rgb('828c93'),
+  LEAD = rgb('67717a'),
   GLASS = rgb('4b5356'),
   PALE = rgb('c9c6bb'),
   DOOR = rgb('6b4336'),
@@ -699,7 +699,16 @@ function northChapel(out, L) {
   finial(out, 'iron', [c[0], 18.5, c[1]], 1.6, [0, 1], L, IRON, 0.12);
 }
 
+/** Low lead roofs that close the gaps beside the tower and before the southeast chapels. */
+function links(out) {
+  for (const [x0, z0, x1, z1, top] of [[-8.4, -16.3, 4.5, -12.2, 11.4], [10.7, 12.5, 22.6, 15.3, 8]]) {
+    abox(out, 'brick', [x0, -1.4, z0], [x1, top, z1], BRICK, { bottom: false });
+    abox(out, 'metal', [x0, top - 0.05, z0], [x1, top + 0.3, z1], LEAD);
+  }
+}
+
 function model(out, L) {
+  links(out);
   tower(out, L);
   nave(out, L);
   west_(out, L);

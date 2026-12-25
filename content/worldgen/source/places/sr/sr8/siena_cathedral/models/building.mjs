@@ -39,11 +39,11 @@ export const surfaces = {
   gold: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.42, metallic: 0.25 },
 };
 
-const WHITE = rgb('e4dccb'),
+const WHITE = rgb('e8e1d2'),
   PALE = rgb('efe8d9'),
   GREY = rgb('c9c1b1'),
-  DARK = rgb('3b443f'),
-  PINK = rgb('c99c8a'),
+  DARK = rgb('4a544e'),
+  PINK = rgb('d5b1a0'),
   SHADE = rgb('8f8779'),
   FAR = rgb('c6bfb1'), // the striped walls run together from a distance
   FARTHER = rgb('aaa498');
@@ -318,6 +318,9 @@ const mass = (out, [x0, z0, x1, z1], y, Y, slot = 'marble', color = WHITE) =>
 const W = facade([-50, 0], [0, 1]); // the portals' plane: u is z, d runs out to the piazza
 const G = facade([-48.3, 0], [0, 1]); // the upper storey, set back behind the gallery
 
+// The square falls away at the west corner, so the lowest step goes deep into the ground.
+const STEPS_FOOT = -3.4;
+
 function steps(out, detail) {
   const n = pick(detail, 1, 1, 6, 7);
   for (let i = 0; i < n; i++) {
@@ -336,7 +339,7 @@ function steps(out, detail) {
         [-18, 13],
         [-44, 13],
       ],
-      i === 0 ? -1.2 : y - 0.5,
+      i === 0 ? STEPS_FOOT : y - 0.5,
       y,
       i === n - 1 ? rgb('d6cfc0') : i % 2 ? GREY : rgb('d3cbbb'),
     );
@@ -860,13 +863,17 @@ function clerestory(out, s, detail) {
   }
 }
 
+/** Foot of the north transept's walls, under the lowest ground beside them. */
+const NORTH_FOOT = -8.6;
+
 function church(out, detail) {
   // Masses: aisles, choir on its deep base, transepts, the campanile's foot.
   mass(out, [-46.6, -14, 14, 14], -1.2, EAVE);
   mass(out, [13.5, -14, 41.6, 14], PIAZZA - 1.6, EAVE);
   mass(out, [-46.6, -7.2, 40.8, 7.2], EAVE, HIGH);
   mass(out, [-7, 13, 19.6, 27.2], -1.2, EAVE);
-  mass(out, [-10.9, -27, 17.2, -13], -1.2, EAVE);
+  // The hill falls away under the north transept: its base goes on down to the street.
+  mass(out, [-10.9, -27, 17.2, -13], NORTH_FOOT, EAVE);
   mass(out, [-17.4, 13, -6.5, 21.5], -1.2, EAVE);
   for (const s of [-1, 1]) {
     // Lean-to roofs over the aisles, closed at both ends.
@@ -949,7 +956,7 @@ function church(out, detail) {
   aisle(out, facade([-7, 0], [0, 1]), 21.5, 27.2, [24.3], detail);
   aisle(out, facade([19.6, 0], [0, -1]), -27, -14, [-20.6], detail);
   aisle(out, TN, -17.2, 10.9, [-12, -2, 6.5], detail, { south: false });
-  piers(out, TN, [-16.4, -7, 2.2, 10.1], -1.2, detail, false);
+  piers(out, TN, [-16.4, -7, 2.2, 10.1], NORTH_FOOT, detail, false);
   aisle(out, facade([-10.9, 0], [0, 1]), -27, -14, [-20], detail, { south: false });
   aisle(out, facade([17.2, 0], [0, -1]), 14, 27, [20], detail, { south: false });
   // The campanile's foot, with the door called del Perdono.
@@ -1387,31 +1394,35 @@ function campanile(out, detail) {
           bands(out, F, -w, w, CROWN + 0.35, 58.4, detail > 2 ? { pitch: 0.95, thick: 0.44 } : { pitch: 1.6, thick: 0.75, d: 0.06 });
       // The pyramids are striped too.
       for (let k = 0; k < rows; k++) {
-        const y = 58.5 + (3.7 * k) / rows,
-          Y = 58.5 + (3.7 * (k + 1)) / rows,
-          r = (v) => 1.1 * (1 - (v - 58.5) / 3.75);
+        const y = 58.5 + (3.5 * k) / rows,
+          Y = 58.5 + (3.5 * (k + 1)) / rows,
+          r = (v) => 1.1 * (1 - (v - 58.5) / 3.55);
         lathe(out, 'marble', [x, z], [[y, r(y), r(y)], [Y, r(Y), r(Y)]], 4, k % 2 ? SHADE : WHITE, { rotation: Math.PI / 4, capTop: k === rows - 1, capBottom: false });
       }
     }
-  const sides = pick(detail, 4, 6, 8, 8);
-  lathe(out, 'marble', [cx, cz], detail < 2 ? [[CROWN - 0.1, 3.1, 3.1], [57.2, 3.1, 3.1]] : [[CROWN - 0.1, 3, 3], [57, 3, 3], [57.02, 3.15, 3.15], [57.2, 3.15, 3.15]], sides, WHITE, { rotation: Math.PI / sides });
+  // A low drum as wide as the shaft carries a spire that fills the space between the pinnacles.
+  const sides = pick(detail, 4, 6, 8, 8),
+    foot = 56.2,
+    neck = 63,
+    wide = pick(detail, 4.9, 4.1, 3.9, 3.9);
+  lathe(out, 'marble', [cx, cz], detail < 2 ? [[CROWN - 0.1, wide, wide], [foot, wide, wide]] : [[CROWN - 0.1, wide, wide], [foot - 0.2, wide, wide], [foot - 0.18, wide + 0.12, wide + 0.12], [foot, wide + 0.12, wide + 0.12]], sides, WHITE, { rotation: Math.PI / sides });
   const rows = pick(detail, 1, 1, 5, 7);
   for (let k = 0; k < rows; k++) {
-    const y = 57.2 + (6 * k) / rows,
-      Y = 57.2 + (6 * (k + 1)) / rows,
-      r = (v) => 3.05 - (2.55 * (v - 57.2)) / 6;
+    const y = foot + ((neck - foot) * k) / rows,
+      Y = foot + ((neck - foot) * (k + 1)) / rows,
+      r = (v) => wide - ((wide - 0.55) * (v - foot)) / (neck - foot);
     lathe(out, 'marble', [cx, cz], [[y, r(y), r(y)], [Y, r(Y), r(Y)]], sides, detail > 1 && k % 2 ? SHADE : GREY, { rotation: Math.PI / sides, capTop: k === rows - 1 });
   }
   if (detail > 1)
     for (let k = 0; k < 8; k++) {
       const a = Math.PI / 8 + (k / 8) * 2 * Math.PI;
-      ridge(out, 'marble', [cx + 3 * Math.cos(a), 57.2, cz + 3 * Math.sin(a)], [cx + 0.46 * Math.cos(a), 63.2, cz + 0.46 * Math.sin(a)], [-Math.sin(a), 0, Math.cos(a)], 0.15, 0.16, [Math.cos(a), 0.4, Math.sin(a)], PALE);
+      ridge(out, 'marble', [cx + (wide - 0.05) * Math.cos(a), foot, cz + (wide - 0.05) * Math.sin(a)], [cx + 0.5 * Math.cos(a), neck, cz + 0.5 * Math.sin(a)], [-Math.sin(a), 0, Math.cos(a)], 0.15, 0.16, [Math.cos(a), 0.4, Math.sin(a)], PALE);
     }
-  lathe(out, 'marble', [cx, cz], detail < 2 ? [[63, 0.8, 0.8], [66.6, 0.14, 0.14]] : [[63, 0.55, 0.55], [63.3, 0.95, 0.95], [63.8, 0.8, 0.8], [64.2, 0.4, 0.4], [66.4, 0.14, 0.14]], pick(detail, 4, 4, 6, 8), PALE);
-  if (detail > 0) beam(out, 'gold', [cx, 66.2, cz], [cx, 70.6, cz], 0.12, 0.12, VOID);
+  lathe(out, 'marble', [cx, cz], detail < 2 ? [[62.8, 0.8, 0.8], [65.9, 0.14, 0.14]] : [[62.8, 0.6, 0.6], [63.2, 1, 1], [63.7, 0.95, 0.95], [64.3, 0.42, 0.42], [65.6, 0.3, 0.3], [65.9, 0.14, 0.14]], pick(detail, 4, 4, 6, 8), PALE);
+  if (detail > 0) beam(out, 'gold', [cx, 65.7, cz], [cx, 69.6, cz], 0.12, 0.12, VOID);
   if (detail > 1) {
-    beam(out, 'gold', [cx, 69.9, cz - 0.5], [cx, 69.9, cz + 0.5], 0.1, 0.1, VOID);
-    fbox(out, 'gold', facade([cx, cz], [1, 0]), 0.1, 1.5, 67.8, 68.5, -0.06, 0.06, rgb('c9c9c4'), { bottom: true });
+    beam(out, 'gold', [cx, 69, cz - 0.45], [cx, 69, cz + 0.45], 0.1, 0.1, VOID);
+    fbox(out, 'gold', facade([cx, cz], [1, 0]), 0.1, 1.5, 67.2, 67.9, -0.06, 0.06, rgb('c9c9c4'), { bottom: true });
   }
 }
 
@@ -1447,6 +1458,8 @@ function newCathedral(out, detail) {
     // Vault seen through the arches.
     quad4(out, 'marble', M.P(-0.4, 18.6, -0.9), M.P(22, 18.6, -0.9), M.P(22, 18.6, -17), M.P(-0.4, 18.6, -17), GREY);
     quad4(out, 'marble', M.P(-0.4, 0.32, -0.2), M.P(22, 0.32, -0.2), M.P(22, 0.32, -17), M.P(-0.4, 0.32, -17), GREY);
+    // The porch floor's edge, down into the square.
+    flat(out, 'marble', M, -0.4, 22, -1.2, 0.32, -0.2, GREY);
     if (detail > 1) {
       const R = facade(M.P(21.9, 0, 0).filter((_, i) => i !== 1), [M.normal[0], M.normal[1]]);
       // The museum's door in the porch's end wall, seen facing back to the cathedral.
@@ -1617,10 +1630,10 @@ function facciatone(out, detail) {
 /** The skyline level on its own: striped tower, dome, long roof, gabled front, the wall beyond. */
 function skyline(out) {
   const M0 = 'marble';
-  mass(out, [-60, -18, -18, 25], -1.2, 1.3, M0, GREY);
+  mass(out, [-60, -18, -18, 25], STEPS_FOOT, 1.3, M0, GREY);
   mass(out, [-46.6, -14, 41.6, 14], -10.8, EAVE, M0, FAR);
   mass(out, [-46.6, -7.2, 41, 7.2], EAVE, HIGH, M0, FARTHER);
-  mass(out, [-9.5, -27, 18.5, 27.2], -1.2, EAVE, M0, FAR);
+  mass(out, [-9.5, -27, 18.5, 27.2], NORTH_FOOT, EAVE, M0, FAR);
   mass(out, [-17.4, 13, -7, 21.5], -1.2, EAVE, M0, FAR);
   for (const s of [-1, 1]) {
     const q = [[-46.6, EAVE, s * 14.3], [41.6, EAVE, s * 14.3], [41.6, LEAN, s * 7.2], [-46.6, LEAN, s * 7.2]];

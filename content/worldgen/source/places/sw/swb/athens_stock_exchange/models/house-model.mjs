@@ -174,7 +174,7 @@ function entrance(o, lod) {
       (front + P.frontZ) / 2,
       E.width + 1.6,
       depth,
-      0,
+      j === 0 ? -0.9 : 0, // the lowest step reaches into the sloping street
       (j + 1) * E.stepRise,
       j === 0,
     );
@@ -429,7 +429,7 @@ export const houseModel = {
     'Complete named former exchange at8Sofokleous in approximate2015post-extension form: original nine-control full building, six-level office/hall/mezzanine interpretation, entire flat roof/parapet, all side/rear walls and monumental marble stair/column/simple-pediment entrance. Original owner/Ministry/OpenHouse written architecture and named native footprint; all imagery unused. Exact heights/floor interpretation/columncount/openings/roof/finish/grade explicitly estimated.',
   camera,
   lookAt: look,
-  portableGroundY: H.foundationBottom - 0.03,
+  portableGroundY: -1.03,
   mediumFiContext: {
     scale: 1,
     groundY: 0,

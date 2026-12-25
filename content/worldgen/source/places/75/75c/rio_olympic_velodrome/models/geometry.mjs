@@ -17,15 +17,16 @@ export const surfaces = {
   ribbon: { slot: 'wall', localRef: 'palette:#ffffff', roughness: 0.74, metallic: 0.07 },
 };
 const tones = {
-  pale: rgb('c5c8c1'),
-  eave: rgb('d2d4cd'),
-  roof: rgb('e2e4df'),
+  pale: rgb('d3d6d6'),
+  rim: rgb('eef1f2'),
+  roof: [rgb('d8d2c6'), rgb('d3ccbf'), rgb('dcd7cc'), rgb('cfc8ba'), rgb('d6d0c3')],
   concrete: rgb('a2a59e'),
   pavers: rgb('a8aba5'),
-  shadow: rgb('424949'),
-  wall: rgb('555959'),
-  panel: rgb('5c6261'),
-  glass: rgb('405660'),
+  shadow: rgb('23272a'),
+  plinth: rgb('54585d'),
+  wall: rgb('34363a'),
+  panel: rgb('383a3e'),
+  glass: rgb('2b3a42'),
 };
 const tau = 2 * Math.PI;
 const blend = (a, b, u) => a + (b - a) * u;
@@ -59,57 +60,282 @@ function ellipse(a, y, r = 1) {
 function fullRing(n, at) {
   return Array.from({ length: n }, (_, i) => at((-tau * i) / n));
 }
-const yEave = (a) => 17.25 - 2.94 * Math.cos(a) + 0.28 * Math.sin(a);
+// Lower outer edge of the white rim, solved from two aerial photographs of 2016 on the mapped plan:
+// about 10 m high at the north and south ends, 18 to 19 m on the long east and west sides.
+const yEave = (a) =>
+  14.83 -
+  0.48 * Math.cos(a) -
+  4.58 * Math.cos(2 * a) -
+  0.15 * Math.cos(3 * a) -
+  0.37 * Math.cos(4 * a) +
+  0.14 * Math.sin(a) -
+  0.89 * Math.sin(2 * a) +
+  0.47 * Math.sin(3 * a);
+const [bandLow, bandHigh] = [5.5, 7.45];
+const rimInner = 0.946;
+const roofEdge = 0.94;
+const crest = 24.95;
+/** Height of the membrane; r runs from the middle (0) to its edge (1). */
+function roofHeight(x, z) {
+  const a = Math.atan2(z / radiusZ, x / radiusX);
+  const r = Math.min(1, Math.hypot(x / radiusX, z / radiusZ) / roofEdge);
+  return crest + (yEave(a) + 1.05 - crest) * r ** 2.28 - 1.6 * (r - r * r) * Math.sin(a);
+}
 
 function shell(out, detail) {
-  const n = detail > 1 ? 96 : detail === 1 ? 56 : 32;
+  const n = detail > 1 ? 96 : detail === 1 ? 52 : 24;
   const band = (r, y) => fullRing(n, (a) => ellipse(a, typeof y === 'number' ? y : y(a), r));
-  loft(out, 'base', [band(0.981, -2.0), band(0.981, 3.78)], tones.shadow, { cap: false });
-  loft(out, 'base', [band(0.989, 3.77), band(0.989, 7.43)], tones.pale, { cap: false });
+  const rim = (r, h) => band(r, (a) => yEave(a) + h);
+  loft(out, 'base', [band(0.985, -2.0), band(0.985, bandLow + 0.01)], tones.plinth, { cap: false });
+  loft(
+    out,
+    'base',
+    [band(0.985, bandLow), band(0.996, bandLow), band(0.996, bandHigh), band(0.985, bandHigh)],
+    tones.pale,
+    { cap: false },
+  );
   for (let i = 0; i < n; i++) {
     const a = (-tau * i) / n,
       b = a - tau / n,
       middle = (a + b) / 2;
-    const color = detail > 0 && (i % 9 === 2 || i % 9 === 3) ? tones.panel : tones.wall;
     face(
       out,
       'wall',
       [
-        ellipse(a, 7.42, 0.977),
-        ellipse(b, 7.42, 0.977),
-        ellipse(b, yEave(b) - 0.63, 0.989),
-        ellipse(a, yEave(a) - 0.63, 0.989),
+        ellipse(a, bandHigh - 0.01, 0.985),
+        ellipse(b, bandHigh - 0.01, 0.985),
+        ellipse(b, yEave(b) - 1.0, 0.985),
+        ellipse(a, yEave(a) - 1.0, 0.985),
       ],
       [Math.cos(middle), 0, Math.sin(middle)],
-      color,
+      i % 2 ? tones.wall : tones.panel,
     );
   }
-  loft(
-    out,
-    'trim',
-    [band(0.989, (a) => yEave(a) - 0.66), band(1.001, (a) => yEave(a) - 0.14)],
-    tones.shadow,
-    { cap: false },
-  );
-  loft(
-    out,
-    'roof',
-    [band(1.002, (a) => yEave(a) - 0.19), band(1.004, (a) => yEave(a) + 0.64)],
-    tones.eave,
-    { cap: false },
-  );
-  const rows = detail > 1 ? 11 : detail === 1 ? 6 : 3;
-  const ring = (t, a) => {
-    const [x, , z] = ellipse(a, 0, 1.003 * (1 - t));
-    const y = blend(yEave(a) + 0.55, 23.95, Math.sin((t * Math.PI) / 2));
-    return [x - 10 * t, y, z];
+  // Ledge, dark glazed gap and soffit under the wide white rim.
+  if (detail > 0)
+    loft(out, 'trim', [rim(0.985, -1.01), rim(0.968, -1.0)], tones.shadow, { cap: false });
+  loft(out, 'glaze', [rim(0.968, -1.0), rim(0.97, -0.05)], tones.glass, { cap: false });
+  if (detail > 0)
+    loft(out, 'trim', [rim(0.97, -0.06), rim(1.0, -0.06)], tones.shadow, { cap: false });
+  loft(out, 'trim', [rim(1.0, -0.07), rim(1.0, 0.22), rim(rimInner, 1.12)], tones.rim, { cap: false });
+  loft(out, 'trim', [rim(rimInner, 1.12), rim(roofEdge, 1.05)], tones.shadow, { cap: false });
+
+  // Membrane laid in strips along the long axis.
+  const [strips, steps] = detail > 1 ? [36, 18] : detail === 1 ? [18, 10] : [10, 8];
+  const [reachX, reachZ] = [radiusX * roofEdge, radiusZ * roofEdge];
+  const across = (i) => -reachZ * Math.cos((Math.PI * i) / strips);
+  const at = (z, u) => {
+    const half = reachX * Math.sqrt(Math.max(0, 1 - (z / reachZ) ** 2));
+    const x = -half * Math.cos(Math.PI * u);
+    return [x, roofHeight(x, z), z];
   };
-  const arch = Array.from({ length: rows }, (_, r) => fullRing(n, (a) => ring(r / rows, a)));
-  loft(out, 'roof', arch, tones.roof, { cap: false });
-  const top = arch.at(-1);
-  for (let i = 0; i < n; i++) {
-    face(out, 'roof', [top[i], top[(i + 1) % n], [-10, 23.95, 0]], [0, 1, 0], tones.roof);
+  for (let i = 0; i < strips; i++) {
+    const [z0, z1] = [across(i), across(i + 1)];
+    const tone = tones.roof[(i * 3) % tones.roof.length];
+    for (let k = 0; k < steps; k++) {
+      const [u, v] = [k / steps, (k + 1) / steps];
+      face(out, 'roof', [at(z0, u), at(z0, v), at(z1, v), at(z1, u)], [0, 1, 0], tone);
+    }
   }
+  if (detail > 1) smallWindows(out);
+}
+
+/** Small square windows in the dark base, singly and in pairs. */
+function smallWindows(out) {
+  for (let i = 0; i < 74; i++) {
+    if (i % 5 === 3) continue;
+    const a = 0.31 + (i * tau) / 74 + (i % 3 ? 0.012 : -0.012);
+    const half = 0.26 / Math.hypot(radiusX * Math.sin(a), radiusZ * Math.cos(a));
+    face(
+      out,
+      'glaze',
+      [
+        ellipse(a - half, 2.25, 0.9862),
+        ellipse(a + half, 2.25, 0.9862),
+        ellipse(a + half, 2.8, 0.9862),
+        ellipse(a - half, 2.8, 0.9862),
+      ],
+      [Math.cos(a), 0, Math.sin(a)],
+      tones.shadow,
+    );
+  }
+}
+
+/** Point outside the wall: angle on the plan ellipse and distance along its normal. */
+function beside(a, away, y) {
+  const nx = Math.cos(a) / radiusX,
+    nz = Math.sin(a) / radiusZ;
+  const l = Math.hypot(nx, nz);
+  return [radiusX * Math.cos(a) + (nx / l) * away, y, radiusZ * Math.sin(a) + (nz / l) * away];
+}
+
+/** Concrete ramp round the west side from an end entrance down to the ground; `end` -1 is north. */
+function longRamp(out, end, detail) {
+  const degrees = [186, 180, 176, 170, 164, 158, 152, 146, 140, 134, 128, 121, 114];
+  const middle = [3.3, 3.7, 3.9, 3.2, 3.2, 3.5, 3.9, 4.6, 5.1, 5.4, 6.4, 7.4, 8.0];
+  const angle = (d) => (end < 0 ? (d * Math.PI) / 180 : ((180 - d) * Math.PI) / 180);
+  const landing = 2;
+  const pick = (i) => (detail === 0 && i % 2 && i !== landing ? undefined : i);
+  const nodes = degrees.map((_, i) => pick(i)).filter((i) => i !== undefined);
+  const height = (i) =>
+    i <= landing ? 5.95 : 5.95 - (5.85 * (degrees[landing] - degrees[i])) / (degrees[landing] - degrees.at(-1));
+  const half = 1.6;
+  const p = (i, side, h) => beside(angle(degrees[i]), middle[i] + side * half, height(i) + h);
+  for (let k = 0; k + 1 < nodes.length; k++) {
+    const [i, j] = [nodes[k], nodes[k + 1]];
+    const m = (angle(degrees[i]) + angle(degrees[j])) / 2;
+    const outward = [Math.cos(m), 0, Math.sin(m)];
+    face(out, 'base', [p(i, -1, 0), p(j, -1, 0), p(j, 1, 0), p(i, 1, 0)], [0, 1, 0], tones.pavers);
+    if (detail > 0)
+      face(
+        out,
+        'base',
+        [p(i, -1, -0.5), p(j, -1, -0.5), p(j, 1, -0.5), p(i, 1, -0.5)],
+        [0, -1, 0],
+        tones.concrete,
+      );
+    for (const side of [-1, 1]) {
+      const look = outward.map((v) => v * side);
+      face(out, 'base', [p(i, side, -0.5), p(j, side, -0.5), p(j, side, 0.12), p(i, side, 0.12)], look, tones.concrete);
+      if (detail === 0 || (detail === 1 && side < 0)) continue;
+      for (const h of detail > 1 ? [0.5, 1.05] : [1.05])
+        beam(out, 'trim', p(i, side, h), p(j, side, h), 0.06, 0.06, tones.pale);
+      for (const u of detail > 1 ? [0, 0.33, 0.67] : []) {
+        const foot = interpolate(p(i, side, 0.1), p(j, side, 0.1), u);
+        beam(out, 'trim', foot, [foot[0], foot[1] + 0.98, foot[2]], 0.07, 0.07, tones.pale);
+      }
+    }
+    if (detail > 0 && j % 2 === 0 && height(j) > 1.6) {
+      const [x, y, z] = p(j, 0, -0.48);
+      box(out, 'base', [x - 0.35, -1.6, z - 0.35], [x + 0.35, y, z + 0.35], tones.concrete);
+    }
+  }
+}
+
+/** Dark glazed bays between white posts in the pale band, and the landing before them. */
+function endEntrance(out, end, detail) {
+  const angle = (d) => (end < 0 ? (d * Math.PI) / 180 : ((180 - d) * Math.PI) / 180);
+  for (const [from, to] of [
+    [180.5, 186.6],
+    [187.6, 194.0],
+    [195.6, 201.6],
+  ]) {
+    const n = detail > 0 ? 3 : 1;
+    for (let i = 0; i < n; i++) {
+      const [a, b] = [angle(blend(from, to, i / n)), angle(blend(from, to, (i + 1) / n))];
+      face(
+        out,
+        'glaze',
+        [
+          ellipse(a, bandLow + 0.42, 0.998),
+          ellipse(b, bandLow + 0.42, 0.998),
+          ellipse(b, bandHigh - 0.03, 0.998),
+          ellipse(a, bandHigh - 0.03, 0.998),
+        ],
+        [Math.cos((a + b) / 2), 0, Math.sin((a + b) / 2)],
+        tones.glass,
+      );
+    }
+  }
+  // The landing runs along the bays and joins the ramp.
+  const edge = [
+    [178, 5.3],
+    [186, 4.9],
+    [194, 4.7],
+    [199, 1.6],
+    [199, -0.6],
+    [186, -0.6],
+    [178, -0.6],
+  ];
+  const ring = edge.map(([d, away]) => beside(angle(d), away, 0));
+  const top = (q) => [q[0], 5.93, q[2]];
+  const low = (q) => [q[0], 5.4, q[2]];
+  for (let i = 1; i + 1 < ring.length; i++) {
+    face(out, 'base', [ring[0], ring[i], ring[i + 1]].map(top), [0, 1, 0], tones.pavers);
+    face(out, 'base', [ring[0], ring[i], ring[i + 1]].map(low), [0, -1, 0], tones.concrete);
+  }
+  for (let i = 0; i < 4; i++) {
+    const [p, q] = [ring[i], ring[i + 1]];
+    const look = [p[0] + q[0] - 2 * end * 62, 0, p[2] + q[2]];
+    face(out, 'base', [low(p), low(q), top(q), top(p)], look, tones.concrete);
+    if (detail > 0 && i > 0 && i < 4) {
+      for (const h of detail > 1 ? [0.5, 1.05] : [1.05])
+        beam(out, 'trim', [p[0], 5.93 + h, p[2]], [q[0], 5.93 + h, q[2]], 0.06, 0.06, tones.pale);
+      beam(out, 'trim', [q[0], 5.9, q[2]], [q[0], 7, q[2]], 0.07, 0.07, tones.pale);
+    }
+  }
+  if (detail > 0)
+    for (const d of [188, 196]) {
+      const [x, , z] = beside(angle(d), 3.2, 0);
+      box(out, 'base', [x - 0.35, -1.6, z - 0.35], [x + 0.35, 5.41, z + 0.35], tones.concrete);
+    }
+}
+
+/** Straight open stair from a door bay in the band to the ground; `side` -1 is east. */
+function sideStair(out, side, detail) {
+  const [half, near, far, top] = [4.0, 55.7, 65.4, 5.95];
+  const wide = half - 0.6;
+  const z = (d) => side * d;
+  const bays = detail > 0 ? [[-wide, -1.5], [-1.1, 1.1], [1.5, wide]] : [[-wide, wide]];
+  for (const [x0, x1] of bays)
+    face(
+      out,
+      'glaze',
+      [
+        [x0, top, z(56.12)],
+        [x1, top, z(56.12)],
+        [x1, bandHigh - 0.05, z(56.12)],
+        [x0, bandHigh - 0.05, z(56.12)],
+      ],
+      [0, 0, side],
+      tones.glass,
+    );
+  const count = detail > 1 ? 30 : detail === 1 ? 10 : 2;
+  const [headEnd, foot] = [near + 1.7, far];
+  face(
+    out,
+    'base',
+    [[-half, top, z(near)], [half, top, z(near)], [half, top, z(headEnd)], [-half, top, z(headEnd)]],
+    [0, 1, 0],
+    tones.pavers,
+  );
+  const rail = [[near + 0.6, top], [headEnd, top], [foot, 0.1]];
+  for (let i = 0; i < count; i++) {
+    const [d0, d1] = [blend(headEnd, foot, i / count), blend(headEnd, foot, (i + 1) / count)];
+    const [h0, h1] = [blend(top, 0, i / count), blend(top, 0, (i + 1) / count)];
+    face(out, 'base', [[-half, h0, z(d0)], [half, h0, z(d0)], [half, h1, z(d0)], [-half, h1, z(d0)]], [0, 0, side], tones.concrete);
+    face(out, 'base', [[-half, h1, z(d0)], [half, h1, z(d0)], [half, h1, z(d1)], [-half, h1, z(d1)]], [0, 1, 0], tones.pavers);
+  }
+  // Raking underside and stringers.
+  const under = (d) => (d < headEnd ? top - 0.55 : blend(top - 0.55, -0.55, (d - headEnd) / (foot - headEnd)));
+  for (const [d0, d1] of [[near, headEnd], [headEnd, foot]]) {
+    face(
+      out,
+      'base',
+      [[-half, under(d0), z(d0)], [half, under(d0), z(d0)], [half, under(d1), z(d1)], [-half, under(d1), z(d1)]],
+      [0, -1, -side * 0.5],
+      tones.concrete,
+    );
+    for (const x of [-half, half])
+      face(
+        out,
+        'base',
+        [[x, under(d0), z(d0)], [x, under(d1), z(d1)], [x, under(d1) + 0.6, z(d1)], [x, under(d0) + 0.6, z(d0)]],
+        [Math.sign(x), 0, 0],
+        tones.pale,
+      );
+  }
+  if (detail < 2) return;
+  for (const x of [-half, -half / 2, 0, half / 2, half]) {
+    for (let i = 0; i + 1 < rail.length; i++) {
+      const [[d0, h0], [d1, h1]] = [rail[i], rail[i + 1]];
+      beam(out, 'trim', [x, h0 + 1, z(d0)], [x, h1 + 1, z(d1)], 0.06, 0.06, tones.pale);
+      beam(out, 'trim', [x, h0, z(d0)], [x, h0 + 1, z(d0)], 0.07, 0.07, tones.pale);
+    }
+    beam(out, 'trim', [x, -0.1, z(foot - 0.1)], [x, 1.1, z(foot - 0.1)], 0.07, 0.07, tones.pale);
+  }
+  for (const x of [-half + 0.5, half - 0.5])
+    box(out, 'base', [x - 0.2, -1.6, Math.min(z(headEnd - 0.4), z(headEnd))], [x + 0.2, top - 0.5, Math.max(z(headEnd - 0.4), z(headEnd))], tones.concrete);
 }
 
 function deckBetween(out, start, end, width, detail) {
@@ -188,7 +414,6 @@ function museumRamp(out, detail) {
   const top = walk(1);
   deckBetween(out, top, [46.35, 6.73, 40.76], 3.04, detail);
   deckBetween(out, [48.24, -0.4, 72.57], walk(0), 3.38, detail);
-  deckBetween(out, [36.44, 2.04, 55.1], [42.93, 2.55, 55.92], 2.63, detail);
   if (detail > 0)
     for (const [x, z, y] of [
       [55.2, 57.1, 3.15],
@@ -284,20 +509,15 @@ function entries(out, detail) {
       tones.glass,
     );
   }
-  deckBetween(out, [-54.8, 0.21, 46.1], [-22.5, 2.12, 56.0], 2.8, detail);
-  deckBetween(out, [-22.5, 2.12, 56.0], [0, 2.32, 58.4], 2.8, detail);
-  deckBetween(out, [0, 2.32, 58.4], [24.1, 2.5, 61.3], 2.8, detail);
-  deckBetween(out, [24.1, 2.5, 61.3], [36.44, 2.04, 55.1], 2.8, detail);
-  deckBetween(out, [-0.42, -0.41, -69.1], [-0.42, 1.34, -55.28], 4.78, detail);
-  box(out, 'glaze', [-3.12, 1.31, -55.7], [2.27, 4.52, -55.13], tones.glass);
-  box(out, 'trim', [-3.25, 4.51, -55.74], [2.4, 4.67, -55.08], tones.pale);
-  for (const x of [-3.2, -0.47, 2.33]) {
-    box(out, 'trim', [x - 0.08, 1.3, -55.73], [x + 0.08, 4.56, -55.11], tones.pale);
-  }
 }
 
 function build(out, detail) {
   shell(out, detail);
+  for (const end of [-1, 1]) {
+    endEntrance(out, end, detail);
+    longRamp(out, end, detail);
+    sideStair(out, end, detail);
+  }
   entries(out, detail);
 }
 export const buildModel = (out) => build(out, 2);

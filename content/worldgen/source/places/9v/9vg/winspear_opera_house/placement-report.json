@@ -1,0 +1,150 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.winspear_opera_house",
+  "inputHash": "sha256:8592aeef45d27604168f0affc48bd52f6b44c316f9cfb70f6b102acd744393a1",
+  "sourceHash": "sha256:99ef08a152546b873ff0dcf6bfae302166a33b249d89993010a54603117ede61",
+  "runtimeHash": "sha256:7affb8ff1ffccec963ba1c39633b94a29b8a2b71dcdd61706306627d3ce560a3",
+  "placementHash": "sha256:ba408fc5ebe8b4b2cf870e9788b141379abe7d680fd5db761070e2435ddf1a21",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "winspear.opera.house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "winspear.opera.house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 44.5,
+    "baseElevation": 141.37,
+    "groundAtAnchor": 141.37,
+    "siteGrades": [],
+    "planM2": 14721,
+    "footprint": {
+      "mappedIdentity": "way/179918603",
+      "overlapIoU": 0.874,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/312168249",
+          "id": 35184684257081,
+          "areaM2": 16596,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/179918603",
+          "id": 35184552007435,
+          "areaM2": 5197,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653503",
+          "id": 35185786742335,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653505",
+          "id": 35185786742337,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653506",
+          "id": 35185786742338,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653508",
+          "id": 35185786742340,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653509",
+          "id": 35185786742341,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653510",
+          "id": 35185786742342,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653511",
+          "id": 35185786742343,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653514",
+          "id": 35185786742346,
+          "areaM2": 4,
+          "covered": 1
+        },
+        {
+          "osm": "way/1414653502",
+          "id": 35185786742334,
+          "areaM2": 4,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/1414653507",
+          "id": 35185786742339,
+          "areaM2": 4,
+          "covered": 0.88
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184382041023,
+        "osm": "way/9952191",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 23
+      },
+      {
+        "id": 35184843715740,
+        "osm": "way/471626908",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 45
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 17.69,
+      "gapP95": 19.09,
+      "gapMax": 19.23,
+      "zeroMin": -1.34,
+      "zeroP50": -0.09,
+      "zeroMax": 1.23,
+      "floatingRimShare": 0.86
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 141.16,
+      "groundAtAnchor": 141.16,
+      "gapP50": 17.62,
+      "gapMax": 19.11,
+      "zeroMin": -1.56,
+      "zeroP50": -0.14,
+      "zeroMax": 1.11,
+      "floatingRimShare": 0.86
+    }
+  },
+  "notes": "The plan covers way 179918603 completely, with an overlap of 0.87 and a centre offset of 0.4 m; the entrance roof and the canopy reach beyond the outline. The mapped canopy, way 312168249, and its mapped columns are replaced by the model. Walls and columns end 2 m below the entrance level and stay in the ground on both open terrains; the red points in the plan are the open canopy, 18 m above the ground. A service road and a footway stay mapped and pass under the canopy."
+}

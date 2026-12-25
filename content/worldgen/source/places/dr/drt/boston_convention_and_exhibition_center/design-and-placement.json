@@ -4,89 +4,111 @@
   "category": "landmark",
   "wikidataId": "Q4947862",
   "anchor": [
-    -71.04616,
-    42.34574
+    -71.0461781,
+    42.3457097
   ],
-  "heading": 2.473649496,
+  "heading": 2.42643,
   "mapSource": "https://www.openstreetmap.org/way/94482797",
-  "headingBasis": "Architect and operator identify the north lobby and Summer Street approach. The named venue footprint center and separate north-side address point give a provisional northeast heading.",
+  "headingBasis": "The mapped building (way 94482797) and the public 2021 lidar survey fix the long axis; the canopy faces Summer Street to the north-east.",
   "brief": [
-    "Lengthwise silver double-curved roof over wide exhibition halls",
-    "Low parallel reception and meeting-room wings",
-    "Raised front canopy over ribbed angled supports and a recessed glass entrance"
+    "One silver roof, curved across and 470 m long, falls from a high canopy at Summer Street to the low south end",
+    "The canopy swells from a thin rim and rests on tall pairs of leaning columns above a raised glass foyer with a white leaning middle bay",
+    "Flat-roofed meeting-room and service wings with stone stair blocks stand on both sides"
   ],
   "facts": {
-    "heightMeters": 37.5,
-    "heightEstimated": true,
-    "publishedLengthMeters": 610,
-    "typicalHallWidthMeters": 145.39,
-    "interiorRoofRangeMeters": [
+    "heightMeters": 35.4,
+    "heightEstimated": false,
+    "heightBasis": "Highest roof kerb in the public 2021 lidar survey, metres above the model base at 3 m above sea level",
+    "roofLengthMeters": 469.7,
+    "roofWidthMeters": 95.4,
+    "publishedHallWidthMeters": 145.39,
+    "publishedInteriorRoofRangeMeters": [
       23,
       30
-    ],
-    "footprintWidthEstimatedMeters": 216.4
+    ]
   },
   "limits": [
-    "The architect's length is used. The top, overhang, upper entry deck clearances and peripheral wing width use exterior estimates.",
-    "Model covers the exhibition center only. Adjacent hotel, lower loading roads, Lawn on D and exterior streets are native setting.",
-    "Native footprint and plaza grade require in-world verification."
+    "The front stands on the open terrain. The real entrance plaza is a structure about 3 to 4 m higher, so the lobby glass and the columns reach further down than in reality.",
+    "The elevated ring road, the truck docks under it and the Summer Street plaza are not part of the model.",
+    "Side walls behind the ring road are simplified; open photographs show only the front and parts of the south-west side."
   ],
+  "nativeAxes": {
+    "up": "+Y up",
+    "front": "+Z north-east, toward Summer Street",
+    "right": "+X north-west across the hall",
+    "origin": "Ground behind the south end, 3 m above sea level, on the axis of the roof"
+  },
+  "groundY": 0,
   "cameras": [
     {
-      "name": "north-overview",
+      "name": "summer-street-front",
       "position": [
-        444,
-        200,
-        521
+        -100,
+        10,
+        305
       ],
       "lookAt": [
         0,
-        18,
-        13
+        17,
+        205
       ],
-      "fov": 49
+      "fov": 52
     },
     {
-      "name": "aerial-roof",
+      "name": "under-the-canopy",
       "position": [
-        -414,
-        583,
-        -408
+        34,
+        6.5,
+        266
+      ],
+      "lookAt": [
+        -6,
+        16,
+        192
+      ],
+      "fov": 64
+    },
+    {
+      "name": "aerial-from-the-north",
+      "position": [
+        250,
+        170,
+        420
       ],
       "lookAt": [
         0,
-        14,
-        0
+        8,
+        40
       ],
       "fov": 48
     },
     {
-      "name": "summer-street-lobby",
+      "name": "aerial-from-the-south",
       "position": [
-        84,
-        15.3,
-        375
+        -260,
+        190,
+        -400
       ],
       "lookAt": [
         0,
-        18,
-        284
+        10,
+        -20
       ],
-      "fov": 58
+      "fov": 46
     },
     {
-      "name": "roof-ribs",
+      "name": "side-wing",
       "position": [
-        121,
-        71,
-        254
+        205,
+        30,
+        75
       ],
       "lookAt": [
-        44,
-        26,
-        183
+        95,
+        12,
+        0
       ],
-      "fov": 53
+      "fov": 55
     }
   ]
 }

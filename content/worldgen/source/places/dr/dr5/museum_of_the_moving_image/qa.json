@@ -1,0 +1,166 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.museum_of_the_moving_image",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:bbf8c04897d477b0f1d5948167279edde07bb6310be65657591bd1327fbcdd70",
+  "sourceHash": "sha256:9e79111d1bafe2dee9d02b2c01e3e16009701d4c667a0d053b7fa3a64742ae61",
+  "runtimeHash": "sha256:a8614a61c64b5ed2177b1f9c4056a8aee431537d966f9778fbc2afe03e16a279",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f82b3be47f1d5072c605357eef1b19a10cd3ee7a837af7bc210929eca6e9fa1d",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/street-corner.png",
+      "shots/35th-avenue.png",
+      "shots/entrance.png",
+      "shots/cladding-close.png",
+      "shots/courtyard-overview.png",
+      "shots/roof-and-studio.png"
+    ],
+    "notes": "The old model was an ivory block with nine wide windows and a long mirrored band. Now the white loft has 24 narrow bays of small-paned windows on 35th Avenue, a curved gable and garage doors on 37th Street, a lavender and dark green room on the roof and the pale blue triangular panels behind. The turntable shows closed walls and roofs on all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:bbdf51460d2e9dc64c0c667e3a621b3403f8e790ca8ee38792b9f57504ad0efe",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/street-corner.png",
+      "shots/shared/35th-avenue.png",
+      "shots/shared/entrance.png",
+      "shots/shared/cladding-close.png",
+      "shots/shared/courtyard-overview.png",
+      "shots/shared/roof-and-studio.png"
+    ],
+    "notes": "With shared materials the walls are matt white, the window glass pale green with white bars and darker lower panes, the addition pale blue with dark and fine joints. MUSEUM OF THE MOVING IMAGE reads correctly over the three entrance bays, in letters outlined in magenta on dark glass, with the steel canopy before them."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:220b18559d383b767dacf647f72c76b9cdb1d664292a95f01c7c119fdc65283b",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/street-corner.png",
+      "medium-fi/35th-avenue.png",
+      "medium-fi/entrance.png",
+      "medium-fi/cladding-close.png",
+      "medium-fi/courtyard-overview.png",
+      "medium-fi/roof-and-studio.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street frames show recessed windows, sills, cornice and panel joints without flicker between surfaces. At block distance the window rows, the magenta entrance and the rooftop room remain. The skyline level keeps plain green window panes, the gable and the blue rear. The four transitions keep outline and colours at noon and late."
+  },
+  "captureReportHash": "sha256:f82b3be47f1d5072c605357eef1b19a10cd3ee7a837af7bc210929eca6e9fa1d",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Museum of the Moving Image: white studio loft, gable, entrance and canopy, rooftop rooms and the blue addition",
+    "notes": "Heights, bays and the start of the addition were measured in one photograph with the camera fitted to the mapped plan, and its scale agrees with the published panel size within one per cent. A second view and a close view of the canopy were compared. The garden side lacks its folds, and the 36th Street side was not seen in any open photograph."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three Commons photographs under CC BY-SA 3.0 and CC BY 4.0 for the exterior, OpenStreetMap for the outline, open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:717ae8a58f0c95bb370febe468c9237b0bd8b4a74dc4962135843c4139aab38b",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:a0f8e6367b9b108a5ed29f85a2bb18b2941acf089814539b314676a4577d4c72",
+        "bytes": 39368,
+        "gzipBytes": 8517,
+        "triangles": 455,
+        "cpuBytes": 34556,
+        "gpuBytes": 34556,
+        "errorMeters": 6,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4e0645c0cd405efc2eeaa0f781c3833425aada28acd73094368bfda1a2506d7d",
+        "bytes": 130656,
+        "gzipBytes": 29629,
+        "triangles": 1687,
+        "cpuBytes": 125828,
+        "gpuBytes": 125828,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:270ad459bdad9e474ae62396429ffce428a5a7bab762814fbc1b4ed828c17000",
+        "bytes": 1015140,
+        "gzipBytes": 170299,
+        "triangles": 11999,
+        "cpuBytes": 1012632,
+        "gpuBytes": 1012632,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:270ad459bdad9e474ae62396429ffce428a5a7bab762814fbc1b4ed828c17000",
+        "bytes": 1015140,
+        "gzipBytes": 170299,
+        "triangles": 11999,
+        "cpuBytes": 1012632,
+        "gpuBytes": 1012632,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/street-corner.png, shots/shared/entrance.png, shots/shared/cladding-close.png",
+    "currentFramesInspected": 44
+  },
+  "limitations": [
+    "The garden side is a plain panel wall over a glazed band; its folds are missing.",
+    "The 36th Street side repeats the loft windows without a photograph.",
+    "Canopy depth and the depth of the rooftop rooms are estimates."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:bbf8c04897d477b0f1d5948167279edde07bb6310be65657591bd1327fbcdd70",
+    "sourceHash": "sha256:9e79111d1bafe2dee9d02b2c01e3e16009701d4c667a0d053b7fa3a64742ae61",
+    "runtimeHash": "sha256:a8614a61c64b5ed2177b1f9c4056a8aee431537d966f9778fbc2afe03e16a279",
+    "placementHash": "sha256:972f28a62aee3ab26d65c66a4bfd37e378e0f63e84387adbe67784173c1ad8f3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "museum.of.the.moving.image",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c766112105f8a67c9d579cbc9cbbca97b0c7f5602f22bea593b497c2a5ed2fd3",
+    "notes": "The plan covers the mapped museum with an overlap of 0.971 and a centre offset of 0.1 m; what lies outside is cornice and canopy over the sidewalk. No generic building is left inside and no road runs through it. The walls go into the ground everywhere, by at least 0.67 m, and the lettered front faces 35th Avenue."
+  }
+}

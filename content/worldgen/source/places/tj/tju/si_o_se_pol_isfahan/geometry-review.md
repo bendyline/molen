@@ -1,16 +1,12 @@
-# Si-o-Se-Pol exterior review
+# Si-o-se-pol exterior review
 
-The authored historic deck follows the named 295.825 m bridge outline and meets both separately mapped banks. Calibrated approach slope, a slight continuous camber and fitted pier feet reconcile the visible bridge with standard World Explorer terrain and mapped water. Only the duplicate central paving is replaced. The arches, two approaches and adjoining paths were inspected in settled native views.
+2026-12-24. The elevation was redrawn from open photographs of both faces.
 
-Vault profiles, local pier depths, deck camber and crossfall are approximate medium-fi geometry. The native map depicts a wet channel. The outermost vaults meet higher embankments, and water naturally covers lower portions of some arches.
+- The upper arcade was a thin wall with small square holes. It is now a deep wall of 4.2 m with tall pointed niches, a shaded back and a flat band above and below.
+- The water arches are 5 m wide and lower and rounder than before, with stone up to the spring and brick above.
+- Stone noses with brick half cones stand on the upstream piers. Six round turrets stand where the photographs show them: after the third arch from the south on both faces, two round the middle bay upstream, two at the north end downstream.
+- Strips of two materials no longer share a plane, and the far levels have closed walls, so the flicker and the see-through arcade are gone. The deck bends at bay lines only.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 932 |
-| district | 3928 |
-| street | 15584 |
-| closeup | 15584 |
+The 295.825 m by 13.661 m plan, the slope toward the two banks and the slight camber are unchanged. The mapped river is wet and covers the foot of the piers; near the banks the ground hides part of the outer arches.
 
-Source sha256:6989d596e60109442ebe60cf8a63beb4cd28edcbb8a6aaa5435186cb68d560a5. Runtime sha256:b50b25db3fcc61ddb82d1fe61be69d0ce59d7e6c58a96769903f8c57e4d6d0ae.
-
-[Native geographic placement review](native-placement-review.json)
+[Open sources and estimates](reference-rights/open-review.md) · [Earlier native placement review](native-placement-review.json), which shows the earlier model.

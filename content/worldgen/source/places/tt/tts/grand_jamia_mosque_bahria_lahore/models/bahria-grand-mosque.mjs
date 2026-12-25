@@ -1,541 +1,647 @@
-/** Lahore's circular prayer hall, square minarets and arcaded Charbagh. */
+/**
+ * Grand Jamia Mosque, Bahria Town, Lahore: a round brick prayer hall under one great and twenty small
+ * domes, four square minarets and an arcaded garden court with three gates.
+ *
+ * Plan and minaret places come from the open map, the height of the minarets and the size and number
+ * of the domes are published, and everything else is measured on open photographs
+ * (reference-rights/open-review.md). +Z runs from the hall into the garden, +X to the west. The hall,
+ * its portals and the minarets are turned a few degrees against the garden, as the map draws them.
+ */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import {
-  box,
-  profile,
-  quad,
-} from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import {
+  abox,
+  facade,
+  fbox,
+  quad4,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  brick: { graph: 'brick_flemish', slot: 'wall', roughness: 0.87 },
-  tile: { graph: 'clay_fired', slot: 'roof', roughness: 0.77 },
-  roof: { graph: 'membrane', slot: 'roof', roughness: 0.82 },
-  stone: { graph: 'stone_travertine', slot: 'foundation', roughness: 0.89 },
-  trim: { graph: 'brick_glazed', slot: 'trim', roughness: 0.65 },
-  glass: { localRef: 'palette:#566469', slot: 'window', roughness: 0.48, metallic: 0.09 },
+  stone: { graph: 'stone_sandstone', slot: 'foundation', roughness: 0.92 },
+  roof: { graph: 'membrane', slot: 'roof', roughness: 0.86 },
+  brick: { graph: 'brick', slot: 'wall', roughness: 0.9 },
+  tile: { graph: 'clay_fired', slot: 'roof', roughness: 0.84 },
+  panel: { graph: 'tile_ceramic', slot: 'trim', roughness: 0.7 },
+  trim: { graph: 'tile_glazed', slot: 'trim', roughness: 0.5 },
+  glass: { localRef: 'palette:#ffffff', slot: 'window', roughness: 0.75, metallic: 0 },
 };
 
 const tau = 2 * Math.PI;
-const terracotta = rgb('ab8479');
-const matte = rgb('946f62');
-const rim = rgb('bd9780');
-const dark = rgb('4d4946');
-const tile = rgb('607b6d');
-const jade = rgb('537b6b');
-const stone = rgb('bcb6a5');
-const brass = rgb('b2935d');
-const roof = rgb('bfc1b8');
-const courtyardY = 1.64;
+const color = {
+  brick: rgb('b7694c'),
+  shaft: rgb('b0634a'),
+  dome: rgb('a4664c'),
+  smallDome: rgb('9c5d47'),
+  floor: rgb('b98a75'),
+  steps: rgb('a65f4d'),
+  roof: rgb('b5937c'),
+  teal: rgb('3f7f7b'),
+  blue: rgb('3c5a78'),
+  slate: rgb('6d6a75'),
+  green: rgb('8c9170'),
+  lattice: rgb('a45a40'),
+  darkTile: rgb('55645b'),
+  louvre: rgb('4b3a33'),
+  dark: rgb('3a2a24'),
+  open: rgb('d9dcd8'),
+};
 
-function panel(out, key, points, color, preferred) {
-  let p = points;
-  let n = normalFor(...p);
-  if (preferred && n.reduce((sum, v, i) => sum + v * preferred[i], 0) < 0) {
-    p = [...p].reverse();
-    n = normalFor(...p);
-  }
-  if (p.length === 3)
-    out.addTriangle(
-      key,
-      'palette:#ffffff',
-      p,
-      n,
-      [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-      ],
-      color,
-    );
-  else quad(out, key, p, n, color);
+/** The hall's own axes against the garden's, and the ground levels: plaza 0, garden and platform. */
+const turn = (3.5 * Math.PI) / 180;
+const garden = 1.6;
+const foot = -4.4;
+const wallTop = 17.3;
+const blockTop = 21.2;
+const springing = 27;
+const hallRadius = 39.3;
+const portalRadius = 41;
+const maximumHeight = 50.292;
+
+const at = (angle, r) => [r * Math.cos(angle), r * Math.sin(angle)];
+/** A wall touching the circle of radius `r`, looking out along `angle`. */
+const tangent = (angle, r) => facade(at(angle, r), [Math.sin(angle), -Math.cos(angle)]);
+
+function face(out, slot, points, hint, tint) {
+  const n = normalFor(...points.slice(0, 3));
+  const list = n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] >= 0 ? points : [...points].reverse();
+  const normal = normalFor(...list.slice(0, 3));
+  const flat = Math.abs(normal[1]) > 0.9;
+  const along = Math.abs(normal[0]) > Math.abs(normal[2]) ? 2 : 0;
+  const uv = list.map((p) => (flat ? [p[0], p[2]] : [p[along], p[1]]));
+  if (list.length === 3) out.addTriangle(slot, 'palette:#ffffff', list, normal, uv, tint);
+  else out.addQuad(slot, 'palette:#ffffff', list, normal, uv, tint);
 }
 
-function dome(out, center, y, r, h, tier, large = false) {
-  const sides = large
-    ? tier === 2
-      ? 44
-      : tier === 1
-        ? 22
-        : 12
-    : tier === 2
-      ? 13
-      : tier === 1
-        ? 6
-        : 5;
-  const full = [
-    [0, r * 0.96, 'brick', matte],
-    [0.12, r, 'trim', large ? jade : rim],
-    [0.29, r * 1.047, 'tile', terracotta],
-    [0.47, r * 0.986, 'tile', terracotta],
-    [0.65, r * 0.79, 'tile', terracotta],
-    [0.84, r * 0.495, 'tile', rim],
-    [0.96, r * 0.14, 'tile', rim],
-  ];
-  const simple =
-    tier === 2 || (large && tier)
-      ? full
-      : tier === 1
-        ? [full[0], full[2], full[4], full[6]]
-        : large
-          ? [full[0], full[2], full[4]]
-          : [full[0], full[3]];
-  const point = (a, [f, r]) => [
-    center[0] + r * Math.cos(a),
-    y + f * h,
-    center[1] + r * Math.sin(a),
-  ];
-  const tip = [center[0], y + h, center[1]];
+/** A body of rotation between two angles; each ring [height, radius, slot, tint] names the band below. */
+function turned(out, [x, z], rings, sides, from = 0, to = tau) {
+  const point = (i, [y, r]) => {
+    const angle = from + ((to - from) * i) / sides;
+    return [x + Math.cos(angle) * r, y, z + Math.sin(angle) * r];
+  };
   for (let i = 0; i < sides; i++) {
-    const a = (-i * tau) / sides,
-      b = (-(i + 1) * tau) / sides;
-    for (let j = 1; j < simple.length; j++) {
-      const lower = simple[j - 1],
-        upper = simple[j],
-        [, , key, color] = upper;
-      panel(out, key, [point(a, lower), point(b, lower), point(b, upper), point(a, upper)], color);
-    }
-    panel(out, 'tile', [point(a, simple.at(-1)), point(b, simple.at(-1)), tip], rim);
-  }
-  if (large && tier)
-    profile(
-      out,
-      [
-        [y + h - 0.13, 0.22, 0.22, 'trim', brass],
-        [y + h + 0.72, 0.13, 0.13, 'trim', brass],
-        [y + h + 1.32, 0.039, 0.039, 'trim', brass],
-      ],
-      8,
-      center,
-    );
-}
-
-/** An arch tangent to the circular wall, or laid along a straight arcade. */
-function pointed(f, half, shoulder, top) {
-  const u = 2 * f - 1;
-  return [u * half, shoulder + (top - shoulder) * Math.pow(Math.max(0, 1 - u * u), 0.78)];
-}
-function recess(out, point, half, bottom, shoulder, top, segments, w, direction) {
-  panel(
-    out,
-    'glass',
-    [
-      point(-half, bottom, 0),
-      point(half, bottom, 0),
-      point(half, shoulder, 0),
-      point(-half, shoulder, 0),
-    ],
-    dark,
-    direction,
-  );
-  const center = point(0, shoulder, 0);
-  for (let i = 0; i < segments; i++) {
-    const p = pointed(i / segments, half, shoulder, top),
-      q = pointed((i + 1) / segments, half, shoulder, top);
-    panel(out, 'glass', [center, point(q[0], q[1], 0), point(p[0], p[1], 0)], dark, direction);
-    if (w > 0) {
-      const a = pointed(i / segments, half + w, shoulder, top + w),
-        b = pointed((i + 1) / segments, half + w, shoulder, top + w);
-      panel(
-        out,
-        'trim',
-        [
-          point(q[0], q[1], 0.014),
-          point(b[0], b[1], 0.014),
-          point(a[0], a[1], 0.014),
-          point(p[0], p[1], 0.014),
-        ],
-        jade,
-        direction,
-      );
+    const mid = from + ((to - from) * (i + 0.5)) / sides;
+    for (let j = 1; j < rings.length; j++) {
+      const [low, high] = [rings[j - 1], rings[j]];
+      const corners = low[1] ? [point(i, low), point(i + 1, low)] : [point(i, low)];
+      if (high[1]) corners.push(point(i + 1, high), point(i, high));
+      else corners.push(point(i, high));
+      const level = high[0] === low[0];
+      const hint = level ? [0, high[1] < low[1] ? 1 : -1, 0] : [Math.cos(mid), 0, Math.sin(mid)];
+      face(out, high[2] ?? 'brick', corners, hint, high[3] ?? color.brick);
     }
   }
 }
 
-function hall(out, tier) {
-  const n = [13, 30, 58][tier];
-  const rings = [
-    [-4.05, 43.2, 'stone', stone],
-    [-1.05, 46.45, 'stone', stone],
-    [0.28, 46.75, 'stone', stone],
-    [1.25, 43.42, 'brick', rim],
-    [4.98, 42.7, 'brick', terracotta],
-    [5.77, 42.0, 'stone', stone],
-    [6.1, 39.2, 'brick', matte],
-    [21.82, 39.06, 'brick', terracotta],
-    [22.58, 39.39, 'trim', tile],
-    [23.11, 39.11, 'roof', roof],
-    [24.29, 39.22, 'roof', roof],
-    [27.59, 23.98, 'roof', roof],
-  ];
-  const shell = tier ? rings : rings.filter((_, i) => [0, 2, 5, 7, 10, 11].includes(i));
-  profile(
-    out,
-    shell.map(([y, r, k, t]) => [y, r, r, k, t]),
-    n,
-  );
-  // Grand dome: 15.2 m spread and 12.1 m rise (Wikipedia), concentric with the hall.
-  dome(out, [0, 0], 27.7, 15.2, 12.1, tier, true);
-  // Sixteen roof domes (the published 20 smaller domes less the four minaret cupolas), evenly spaced
-  // midway between the grand dome rim and the upper roof edge, the first on the +X axis.
-  const smallDomes = 16;
-  const ringRadius = (15.2 + 23.98) / 2;
-  for (let i = 0; i < smallDomes; i++) {
-    const angle = (tau * i) / smallDomes;
-    dome(
-      out,
-      [ringRadius * Math.cos(angle), ringRadius * Math.sin(angle)],
-      27.34,
-      3.01,
-      4.24,
-      tier,
-    );
-  }
-  const openings = tier === 2 ? 29 : 17;
-  if (tier)
-    for (let i = 0; i < openings; i++) {
-      const a = (tau * (i + 0.53)) / openings;
-      const x = Math.cos(a),
-        z = Math.sin(a);
-      const point = (u, y, v) => [(39.27 + v) * x - u * z, y, (39.27 + v) * z + u * x];
-      recess(out, point, 2.29, 8.36, 15.7, 19.88, tier === 2 ? 7 : 4, tier === 2 ? 0.16 : 0, [x, 0, z]);
-    }
-  const front = 41.78;
-  // The porch, stair and entrance corridor are centred on the mapped entrance arm of the compound
-  // outline (OSM way 788417487), 5.92 m east of their earlier placement.
-  const px = 5.92;
-  box(out, 'brick', [px - 18.2, 4.5, 34.3], [px + 8.18, 23.7, front], matte);
-  box(out, 'brick', [px - 18.64, 23.69, 34.2], [px + 8.7, 24.52, front + 0.19], rim);
-  box(out, 'stone', [px - 18.9, -0.68, 40.5], [px + 8.82, 6.07, 45.56], stone);
-  const doors = tier >= 1 ? 3 : 1;
-  for (let i = 0; i < doors; i++) {
-    const x = px + (doors === 1 ? -4.8 : -13.15 + i * 8.42);
-    const center = i === 1 || doors === 1;
-    const point = (u, y, v) => [x + u, y, front + 0.08 + v];
-    recess(
-      out,
-      point,
-      center ? 3.35 : 2.65,
-      6.08,
-      center ? 15.65 : 13.16,
-      center ? 20.27 : 18.48,
-      tier === 2 ? 10 : 5,
-      0.22,
-      [0, 0, 1],
-    );
-  }
-  const steps = [6, 11, 17][tier];
-  for (let i = 0; i < steps; i++) {
-    const from = 44.8 + (16.3 * i) / steps,
-      to = 44.8 + (16.3 * (i + 1)) / steps;
-    const high = 6.1 - ((6.1 - courtyardY) * (i + 1)) / steps;
-    box(out, 'stone', [px - 17.0, -0.68, from], [px + 7.85, high, to + 0.018], stone);
-  }
-  // Red entrance corridor roof gives the garden-side gallery its visual termination.
-  box(out, 'brick', [px - 18.2, -0.68, 43.6], [px - 17.48, 13.03, 64.6], matte);
-  box(out, 'brick', [px + 7.91, -0.68, 43.6], [px + 8.62, 13.03, 65.21], matte);
-  box(out, 'roof', [px - 18.19, 12.38, 44], [px + 8.59, 13.3, 64.96], roof);
+function pane(out, F, u, y, width, height, d, tint = color.dark, slot = 'glass') {
+  const [a, b] = [u - width / 2, u + width / 2];
+  quad4(out, slot, F.P(a, y, d), F.P(b, y, d), F.P(b, y + height, d), F.P(a, y + height, d), tint);
 }
 
-const towerCenters = [
-  [-35.288, 25.358],
-  [-33.61, -30.256],
-  [29.313, 35.521],
-  [31.324, -31.899],
+/** The flat pointed arch of the building: a quick curve at the sides, then nearly straight. */
+const bow = [
+  [-1, 0],
+  [-0.84, 0.44],
+  [-0.46, 0.76],
+  [0, 1],
+  [0.46, 0.76],
+  [0.84, 0.44],
+  [1, 0],
 ];
-function minaret(out, [x, z], tier) {
-  const s = 2.23;
-  if (!tier) {
-    box(out, 'brick', [x - s, -1.8, z - s], [x + s, 40.84, z + s], matte);
-    box(out, 'brick', [x - 1.93, 40.84, z - 1.93], [x + 1.93, 47.68, z + 1.93], terracotta);
-    dome(out, [x, z], 47.59, 1.21, 2.702, tier);
-    return;
-  }
-  box(out, 'stone', [x - s, -2.45, z - s], [x + s, 1.27, z + s], stone);
-  box(out, 'brick', [x - s, 1.26, z - s], [x + s, 5.88, z + s], terracotta);
-  box(out, 'brick', [x - 1.93, 5.84, z - 1.93], [x + 1.93, 40.81, z + 1.93], matte);
-  box(out, 'brick', [x - 2.06, 40.5, z - 2.06], [x + 2.06, 42.06, z + 2.06], rim);
-  for (const a of [-1.51, 1.51])
-    for (const b of [-1.51, 1.51])
-      box(
-        out,
-        'brick',
-        [x + a - 0.355, 41.95, z + b - 0.355],
-        [x + a + 0.355, 47.21, z + b + 0.355],
-        terracotta,
-      );
-  box(out, 'trim', [x - 1.96, 47.07, z - 1.96], [x + 1.96, 47.65, z + 1.96], jade);
-  dome(out, [x, z], 47.59, 1.21, 2.702, tier);
-  if (tier < 2) return;
-  for (const s of [-1, 1]) {
-    for (const y of [8.65, 18.36, 28.09, 36.61]) {
-      box(
-        out,
-        'trim',
-        [x - 0.93, y, z + s * 1.936 - 0.026],
-        [x + 0.93, y + 3.1, z + s * 1.936 + 0.026],
-        tile,
-      );
-      box(
-        out,
-        'trim',
-        [x + s * 1.936 - 0.026, y, z - 0.93],
-        [x + s * 1.936 + 0.026, y + 3.1, z + 0.93],
-        tile,
-      );
-    }
-    box(
-      out,
-      'brick',
-      [x - 1.55, 9.35, z + s * 1.95 - 0.05],
-      [x - 1.44, 37.65, z + s * 1.95 + 0.05],
-      rim,
-    );
-    box(
-      out,
-      'brick',
-      [x + 1.44, 9.35, z + s * 1.95 - 0.05],
-      [x + 1.55, 37.65, z + s * 1.95 + 0.05],
-      rim,
-    );
-  }
+const arch = ({ u, half, spring, apex }, plain) =>
+  (plain ? [bow[0], bow[1], bow[3], bow[5], bow[6]] : bow).map(([a, b]) => [u + a * half, spring + b * (apex - spring)]);
+
+/** The arch as a flat panel. */
+function niche(out, F, opening, sill, d, tint = color.dark, plain = false, slot = 'glass') {
+  const edge = [
+    [opening.u - opening.half, sill],
+    [opening.u + opening.half, sill],
+    ...arch(opening, plain).reverse(),
+  ];
+  out.addConvexPolygon(
+    slot,
+    'palette:#ffffff',
+    edge.map(([u, y]) => F.P(u, y, d)),
+    [F.normal[0], 0, F.normal[1]],
+    ([x, y, z]) => [x + z, y],
+    tint,
+  );
 }
 
-function arcade(out, a, b, count, tier, entrance = false) {
-  const y = courtyardY, depth = 5.1, high = entrance ? 11.7 : 8.86;
-  const length = Math.hypot(b[0] - a[0], b[1] - a[1]),
-    span = length / count;
-  const ux = (b[0] - a[0]) / length,
-    uz = (b[1] - a[1]) / length,
-    nx = -uz,
-    nz = ux;
-  const p = (offset, height, d) => [
-    a[0] + offset * ux + d * nx,
-    height,
-    a[1] + offset * uz + d * nz,
-  ];
-  const face = (key, points, color, d) => panel(out, key, points, color, [nx * d, 0, nz * d]);
-  if (!tier) {
-    for (const side of [-1, 1]) {
-      const d = (side * depth) / 2;
+/** A wall with arches cut into it, each `depth` deep and dark behind, or open where `through` says so. */
+function archedWall(out, F, u0, u1, y0, y1, openings, depth, tint = color.brick) {
+  const strip = (a, b, low, high) => {
+    if (b - a > 1e-3) quad4(out, 'brick', F.P(a, low, 0), F.P(b, low, 0), F.P(b, high, 0), F.P(a, high, 0), tint);
+  };
+  let from = u0;
+  for (const opening of [...openings].sort((a, b) => a.u - b.u)) {
+    const { u, half, spring, sill = y0, through } = opening;
+    strip(from, u - half, y0, y1);
+    if (sill > y0) strip(u - half, u + half, y0, sill);
+    const edge = arch(opening, opening.plain);
+    const reach = -(through ?? depth);
+    const inside = (a, b) =>
       face(
-        'brick',
-        [p(0, y, d), p(length, y, d), p(length, high, d), p(0, high, d)],
-        terracotta,
-        side,
-      );
-    }
-    panel(
-      out,
-      'roof',
-      [
-        p(0, high, -depth / 2),
-        p(length, high, -depth / 2),
-        p(length, high, depth / 2),
-        p(0, high, depth / 2),
-      ],
-      roof,
-      [0, 1, 0],
-    );
-    return;
-  }
-  for (let j = 0; j < count; j++) {
-    const center = span * (j + 0.5),
-      left = center - span * 0.5,
-      right = center + span * 0.5;
-    const half = span * 0.397,
-      shoulder = y + (entrance ? 3.7 : 2.1),
-      top = y + (entrance ? 7.7 : 4.44);
-    const arch = (z) => pointed(z, half, shoulder, top);
-    const segments = tier === 2 ? 6 : 2;
-    for (const side of [-1, 1]) {
-      const edge = (side * depth) / 2;
-      for (const [u, v] of [
-        [left, center - half],
-        [center + half, right],
-      ]) {
-        face(
-          'brick',
-          [p(u, y - 0.61, edge), p(v, y - 0.61, edge), p(v, high, edge), p(u, high, edge)],
-          terracotta,
-          side,
-        );
-      }
-      for (let i = 0; i < segments; i++) {
-        const [u, uy] = arch(i / segments),
-          [v, vy] = arch((i + 1) / segments);
-        const topU = p(center + u, uy, edge),
-          topV = p(center + v, vy, edge);
-        face(
-          'brick',
-          [topU, topV, p(center + v, high, edge), p(center + u, high, edge)],
-          terracotta,
-          side,
-        );
-        if (tier === 2)
-          face(
-            'trim',
-            [
-              p(center + u, uy, edge + 0.019 * side),
-              p(center + v, vy, edge + 0.019 * side),
-              p(center + v, vy + 0.16, edge + 0.019 * side),
-              p(center + u, uy + 0.16, edge + 0.019 * side),
-            ],
-            jade,
-            side,
-          );
-      }
-    }
-    panel(
-      out,
-      'roof',
-      [
-        p(left, high, -depth / 2),
-        p(right, high, -depth / 2),
-        p(right, high, depth / 2),
-        p(left, high, depth / 2),
-      ],
-      roof,
-      [0, 1, 0],
-    );
-    if (tier === 2) {
-      const l = center - half,
-        r = center + half,
-        d = depth / 2;
-      panel(
         out,
         'brick',
-        [p(l, y - 0.61, -d), p(l, shoulder, -d), p(l, shoulder, d), p(l, y - 0.61, d)],
-        matte,
-        [ux, 0, uz],
+        [F.P(a[0], a[1], 0), F.P(b[0], b[1], 0), F.P(b[0], b[1], reach), F.P(a[0], a[1], reach)],
+        [F.P(u, 0, 0)[0] - F.P((a[0] + b[0]) / 2, 0, 0)[0], (sill + spring) / 2 - (a[1] + b[1]) / 2, F.P(u, 0, 0)[2] - F.P((a[0] + b[0]) / 2, 0, 0)[2]],
+        color.shaft,
       );
-      panel(
-        out,
-        'brick',
-        [p(r, y - 0.61, -d), p(r, shoulder, -d), p(r, shoulder, d), p(r, y - 0.61, d)],
-        matte,
-        [-ux, 0, -uz],
-      );
+    inside([u - half, sill], [u - half, spring]);
+    inside([u + half, sill], [u + half, spring]);
+    for (let i = 1; i < edge.length; i++) {
+      const [a, b] = [edge[i - 1], edge[i]];
+      quad4(out, 'brick', F.P(a[0], a[1], 0), F.P(b[0], b[1], 0), F.P(b[0], y1, 0), F.P(a[0], y1, 0), tint);
+      inside(a, b);
     }
+    if (through === undefined) niche(out, F, opening, sill, reach, color.dark, opening.plain);
+    from = u + half;
   }
+  strip(from, u1, y0, y1);
 }
 
-function gate(out, [x, z], side, tier) {
-  const along = side === 'north';
-  const half = 6.7;
-  const to = (u, h, v) => (along ? [x + u, h, z + v] : [x + v, h, z + u]);
-  const top = 10.6;
-  if (!tier) {
-    box(out, 'brick', [x - half, courtyardY - 0.92, z - half], [x + half, top, z + half], matte);
-    return;
+function dome(out, center, base, r, height, neck, options) {
+  const steps = options.fine ? 5 : options.near ? 2 : 1;
+  const rings = [[base, r * 0.97]];
+  if (options.fine) rings.push([neck - 0.75, r * 0.97, 'brick', color.smallDome], [neck - 0.75, r * 1.02], [neck - 0.3, r * 1.02, 'trim', color.blue], [neck - 0.3, r]);
+  rings.push([neck, r, 'tile', color.smallDome]);
+  for (let i = 1; i <= steps; i++) {
+    const angle = (i * Math.PI) / 2 / steps;
+    rings.push([neck + height * Math.sin(angle), i === steps ? 0 : r * Math.cos(angle), 'tile', color.smallDome]);
   }
-  const portal = half * 0.63;
-  for (const s of [-1, 1]) {
-    const lo = along
-      ? [x + s * 4.75 - 1.8, courtyardY - 0.92, z - half]
-      : [x - half, courtyardY - 0.92, z + s * 4.75 - 1.8];
-    const hi = along ? [x + s * 4.75 + 1.8, top, z + half] : [x + half, top, z + s * 4.75 + 1.8];
-    box(out, 'brick', lo, hi, matte);
-  }
-  box(out, 'roof', [x - half, top, z - half], [x + half, top + 0.57, z + half], roof);
-  for (const depth of [-half, half]) {
-    const steps = tier >= 2 ? 8 : tier ? 5 : 2;
-    for (let i = 0; i < steps; i++) {
-      const [a, ya] = pointed(i / steps, portal, courtyardY + 1.9, 9.45);
-      const [b, yb] = pointed((i + 1) / steps, portal, courtyardY + 1.9, 9.45);
-      panel(
-        out,
-        'brick',
-        [to(a, ya, depth), to(b, yb, depth), to(b, top, depth), to(a, top, depth)],
-        terracotta,
-        along ? [0, 0, Math.sign(depth)] : [Math.sign(depth), 0, 0],
-      );
-      if (tier)
-        panel(
-          out,
-          'trim',
-          [
-            to(a, ya, depth + Math.sign(depth) * 0.015),
-            to(b, yb, depth + Math.sign(depth) * 0.015),
-            to(b, yb + 0.19, depth + Math.sign(depth) * 0.016),
-            to(a, ya + 0.19, depth + Math.sign(depth) * 0.016),
-          ],
-          jade,
-          along ? [0, 0, Math.sign(depth)] : [Math.sign(depth), 0, 0],
-        );
-    }
-    if (tier === 2)
-      for (const x of [-5.35, 5.35]) {
-        const point = (u, y, v) => to(x + u, y, depth + Math.sign(depth) * (0.025 + v));
-        recess(
-          out,
-          point,
-          1.03,
-          courtyardY + 1.28,
-          courtyardY + 2.95,
-          courtyardY + 4.07,
-          5,
-          0.11,
-          along ? [0, 0, Math.sign(depth)] : [Math.sign(depth), 0, 0],
-        );
-      }
-  }
-  if (tier && along) {
-    for (let i = 0; i < 6; i++) {
-      const top = courtyardY - i * 0.225;
-      box(
-        out,
-        'stone',
-        [x - half + 0.14, courtyardY - 1.45, z + half + i * 0.69],
-        [x + half - 0.14, top, z + half + (i + 1) * 0.69],
-        stone,
-      );
-    }
-  }
+  turned(out, center, rings, options.dome);
 }
 
-function compound(out, tier) {
-  // Gallery corners: the mapped courtyard walls of the compound outline (OSM way 788417487) inset 3 m.
-  const north = [
-      [-51.02, 158.66],
-      [23.27, 161.69],
+function hall(out, options) {
+  const n = options.round;
+  // Terrace wall, platform, wall, roof, the low block under the domes.
+  turned(
+    out,
+    [0, 0],
+    options.near
+      ? [
+          [foot, 47],
+          [0.5, 47, 'stone', color.steps],
+          [0.5, 43.4, 'stone', color.floor],
+          [garden, 43.4, 'stone', color.steps],
+          [garden, hallRadius, 'stone', color.floor],
+          [wallTop, hallRadius],
+          [wallTop, hallRadius - 0.7],
+          [wallTop - 0.8, hallRadius - 0.7],
+          [wallTop - 0.8, 26.5, 'roof', color.roof],
+          [blockTop, 26.5],
+          [blockTop, 15.4, 'roof', color.roof],
+        ]
+      : [
+          [foot, 45],
+          [garden, 45, 'stone', color.steps],
+          [garden, hallRadius, 'stone', color.floor],
+          [wallTop, hallRadius],
+          [wallTop, 26.5, 'roof', color.roof],
+          [blockTop, 26.5],
+          [blockTop, 15.4, 'roof', color.roof],
+        ],
+    n,
+    turn,
+    turn + tau,
+  );
+  // The great dome: 12.1 m high, 15.2 m from its middle to its edge.
+  const steps = options.fine ? 9 : options.near ? 4 : 2;
+  const shell = Array.from({ length: steps }, (_, i) => {
+    const angle = ((i + 1) * Math.PI) / 2 / steps;
+    return [springing + 12.1 * Math.sin(angle), i === steps - 1 ? 0 : 15.2 * Math.cos(angle), 'tile', color.dome];
+  });
+  turned(
+    out,
+    [0, 0],
+    [
+      [blockTop, 15.4],
+      ...(options.near
+        ? [
+            [23.6, 15.4],
+            [24.3, 15.4, 'trim', color.blue],
+            [25.2, 15.4, 'tile', color.dome],
+            [26.5, 15.4, 'trim', color.darkTile],
+          ]
+        : []),
+      [springing, 15.3, 'tile', color.dome],
+      ...shell,
     ],
-    south = [
-      [-48.19, 66.26],
-      [24.7, 69.63],
-    ];
-  const short = tier === 2 ? 4 : 3;
-  const long = tier === 2 ? 7 : 5;
-  const galleries = [
-    [north[0], [-22.02, 159.84], [-11.9, 160.26], north[1], short, short],
-    [south[0], [-12.2, 67.92], [14.1, 69.14], south[1], short + 1, 2],
-    [south[0], [-49.52, 109.57], [-49.83, 119.75], north[0], long, long],
-    [south[1], [24.09, 109.0], [23.93, 119.28], north[1], long, long],
-  ];
-  for (const [start, entryStart, entryEnd, end, before, after] of galleries) {
-    arcade(out, start, entryStart, before, tier);
-    const prayerEntrance = start === south[0];
-    arcade(out, entryStart, entryEnd, prayerEntrance ? 3 : 1, tier, prayerEntrance);
-    arcade(out, entryEnd, end, after, tier);
+    options.fine ? 40 : options.near ? 20 : 10,
+  );
+  // Twenty domes in a ring, the four on the axes larger.
+  for (let i = 0; i < 20; i++) {
+    const center = at(turn + (i * tau) / 20, 21.4);
+    if (i % 5 === 0) dome(out, center, blockTop, 3.65, 4, 23.6, options);
+    else dome(out, center, blockTop, 2.85, 2.8, 22.3, options);
   }
-  gate(out, [-16.96, 168.02], 'north', tier);
-  gate(out, [-60.58, 114.66], 'side', tier);
-  gate(out, [27.97, 114.14], 'side', tier);
-  // The native fountain stays inside this stone rim and either side is open to the garden walk.
-  const [left, right, low, high] = [-21.92, -10.23, 103.83, 124.05],
-    y = courtyardY + 0.18;
-  for (const z of [low, high])
-    box(out, 'stone', [left, y - 0.18, z - 0.24], [right, y + 0.17, z + 0.24], stone);
-  for (const x of [left, right])
-    box(out, 'stone', [x - 0.24, y - 0.18, low], [x + 0.24, y + 0.17, high], stone);
+  if (options.fine)
+    for (let i = 0; i < 40; i++) pane(out, tangent(turn + ((i + 0.5) * tau) / 40, 26.5 * Math.cos(Math.PI / n)), 0, 18.9, 1.7, 1.1, 0.05, i % 3 ? color.green : color.dark, i % 3 ? 'panel' : 'glass');
 }
 
-function mosque(out, tier) {
-  hall(out, tier);
-  for (const p of towerCenters) minaret(out, p, tier);
-  compound(out, tier);
+/** Two rows of windows between the portals. */
+function hallWindows(out, options) {
+  const wall = hallRadius * Math.cos(Math.PI / options.round);
+  const places = [];
+  for (const quarter of [0, 3]) for (const off of [-37, -27, -15, -5, 5, 15, 27, 37]) places.push([quarter, off]);
+  for (const quarter of [1, 2]) for (const off of [-33, 33]) places.push([quarter, off]);
+  for (const [quarter, off] of places) {
+    const F = tangent(turn + (quarter * Math.PI) / 2 + (off * Math.PI) / 180, wall);
+    const plain = !options.fine;
+    const low = { u: 0, half: 0.95, spring: 4.6, apex: 5.7 };
+    const high = { u: 0, half: 0.65, spring: 9, apex: 9.8 };
+    if (options.fine) {
+      pane(out, F, 0, 1.9, 2.9, 4.7, 0.05, color.blue, 'trim');
+      pane(out, F, 0, 1.9, 2.6, 4.55, 0.09, color.brick, 'brick');
+      pane(out, F, 0, 9.4, 1.9, 1.2, 0.05, color.slate, 'panel');
+      pane(out, F, 0, 11, 1.7, 1.7, 0.05, color.green, 'panel');
+    }
+    niche(out, F, low, 2.2, 0.13, color.dark, plain);
+    niche(out, F, high, 7.9, 0.09, color.dark, plain);
+  }
 }
-export const buildMaster = outward((out) => mosque(out, 2), { grade: -2 });
-export const buildDistrict = outward((out) => mosque(out, 1), { grade: -2, maxTriangles: 4000 });
-export const buildSkyline = outward((out) => mosque(out, 0), { grade: -2, maxTriangles: 1000 });
+
+/** Four tall portals side by side: a deep arch, tiles round a small window, a door below. */
+function portals(out, angle, options) {
+  const step = (12.5 * Math.PI) / 180;
+  const top = 14.4;
+  const half = portalRadius * Math.tan(step / 2);
+  const depth = 1.5;
+  for (let i = 0; i < 4; i++) {
+    const F = tangent(angle + (i - 1.5) * step, portalRadius);
+    const opening = { u: 0, half: 3.35, spring: 8.5, apex: 11.4 };
+    quad4(out, 'brick', F.P(-half, top, 0), F.P(half, top, 0), F.P(half * 0.94, top, -2.2), F.P(-half * 0.94, top, -2.2), color.shaft);
+    if (!options.fine) {
+      pane(out, F, 0, garden, 2 * half, top - garden, 0, color.brick, 'brick');
+      niche(out, F, opening, garden, 0.08, color.dark, true);
+      if (options.near) pane(out, F, 0, garden, 6.2, 5.6, 0.14, color.shaft, 'brick');
+      if (options.near) pane(out, F, 0, garden, 2.3, 4, 0.2);
+    } else {
+      // The recess is drawn whole, and its back covered with tiles.
+      archedWall(out, F, -half, half, garden, top, [{ ...opening, through: depth }], depth);
+      const back = -depth;
+      niche(out, F, opening, garden, back, color.brick, false, 'brick');
+      for (const s of [-1, 1]) pane(out, F, s * 2.35, 7.5, 1.25, 2, back + 0.05, color.green, 'panel');
+      niche(out, F, { u: 0, half: 1.6, spring: 9.4, apex: 10.7 }, 7.5, back + 0.05, color.lattice, false, 'panel');
+      niche(out, F, { u: 0, half: 0.7, spring: 9, apex: 9.7 }, 7.9, back + 0.1);
+      fbox(out, 'brick', F, -3.33, 3.33, garden, 7.3, back, -0.55, color.brick);
+      pane(out, F, 0, 5.5, 3.1, 1, -0.5, color.slate, 'panel');
+      pane(out, F, 0, 6.62, 3.1, 0.35, -0.5, color.green, 'panel');
+      niche(out, F, { u: 0, half: 1.35, spring: 4.9, apex: 6 }, garden, -0.46, color.shaft, false, 'brick');
+      niche(out, F, { u: 0, half: 1.1, spring: 4.6, apex: 5.6 }, garden, -0.42);
+      for (const s of [-1, 1]) pane(out, F, s * 2.3, 2.1, 0.85, 1.5, -0.5, color.slate, 'panel');
+    }
+    if (i === 0 || i === 3) {
+      const u = i === 0 ? half : -half;
+      const low = F.P(u, garden, 0);
+      const inner = F.P(u * 0.94, garden, -2.2);
+      face(
+        out,
+        'brick',
+        [low, inner, [inner[0], top, inner[2]], [low[0], top, low[2]]],
+        [F.along[0] * u, 0, F.along[1] * u],
+        color.brick,
+      );
+    }
+  }
+  if (!options.near) return;
+  // Three small openings in the wall above.
+  for (const off of [-4.4, 0, 4.4]) {
+    const F = tangent(angle + (off * Math.PI) / 180, hallRadius * Math.cos(Math.PI / options.round));
+    pane(out, F, 0, 14.75, 2.3, 1.9, 0.06, color.louvre);
+    niche(out, F, { u: 0, half: 0.75, spring: 15.6, apex: 16.2 }, 14.95, 0.12, color.open, !options.fine);
+  }
+}
+
+/** Broad stairs from the plaza up to the portals of the street side. */
+function stairs(out, angle, options) {
+  const count = options.fine ? 10 : 4;
+  const spread = (27 * Math.PI) / 180;
+  const bottom = -1.4;
+  for (let i = 0; i < count; i++) {
+    const high = garden - ((garden - bottom) * i) / count;
+    const outer = 43.4 + (4.6 * (i + 1)) / count;
+    turned(
+      out,
+      [0, 0],
+      [
+        [Math.max(foot, high - 1.5), outer],
+        [high, outer, 'stone', color.steps],
+        [high, outer - 4.7 / count, 'stone', color.floor],
+      ],
+      options.fine ? 12 : 8,
+      angle - spread,
+      angle + spread,
+    );
+  }
+  // Planters divide the flight.
+  for (const off of options.fine ? [-1, -0.42, 0.42, 1] : [-1, 1]) {
+    const F = tangent(angle + off * spread, 48.4);
+    fbox(out, 'brick', F, -0.6, 0.6, foot, -0.4, -2.4, 0, color.shaft);
+    fbox(out, 'brick', F, -0.6, 0.6, foot, garden + 0.9, -5.2, -2.4, color.shaft);
+  }
+}
+
+/** Square brick towers with a sunk, tiled middle in every face. */
+function minaret(out, [x, z], options) {
+  const along = [Math.cos(turn), Math.sin(turn)];
+  const F = facade([x, z], along);
+  const cube = (slot, half, y0, y1, tint, close) => fbox(out, slot, F, -half, half, y0, y1, -half, half, tint, { bottom: close });
+  if (!options.near) {
+    cube('brick', 3.3, foot, 40, color.shaft);
+    cube('brick', 2.1, 40, 48.2, color.shaft);
+    turned(out, [x, z], [[48.2, 1.7], [maximumHeight, 0, 'tile', color.smallDome]], 4);
+    return;
+  }
+  cube('stone', 3.55, foot, garden, color.steps);
+  cube('brick', options.fine ? 3 : 3.3, garden, 39.7, color.shaft);
+  if (options.fine)
+    for (const a of [-1, 1])
+      for (const b of [-1, 1]) {
+        const [u0, u1] = a > 0 ? [1.4, 3.3] : [-3.3, -1.4];
+        const [d0, d1] = b > 0 ? [1.4, 3.3] : [-3.3, -1.4];
+        fbox(out, 'brick', F, u0, u1, garden, 40.3, d0, d1, color.shaft);
+      }
+  cube('glass', 2.6, 39.7, 42.1, color.louvre);
+  cube('brick', 1.95, 42.1, 47.3, color.shaft);
+  cube('trim', 1.8, 47.3, 48.2, color.teal);
+  const steps = options.fine ? 4 : 2;
+  turned(
+    out,
+    [x, z],
+    Array.from({ length: steps + 1 }, (_, i) => {
+      const angle = (i * Math.PI) / 2 / steps;
+      return [48.2 + (maximumHeight - 48.2) * Math.sin(angle), i === steps ? 0 : 1.65 * Math.cos(angle), 'tile', color.smallDome];
+    }),
+    options.fine ? 12 : 6,
+  );
+  for (let side = 0; side < 4; side++) {
+    const c = Math.cos(turn + (side * Math.PI) / 2);
+    const s = Math.sin(turn + (side * Math.PI) / 2);
+    const G = facade([x, z], [c, s]);
+    const d = options.fine ? 3 : 3.3;
+    pane(out, G, 0, 18.5, 2.3, 8, d + 0.05, color.darkTile, 'panel');
+    pane(out, G, 0, 26.5, 2.3, 5.2, d + 0.05, color.lattice, 'panel');
+    pane(out, G, 0, 33.2, 2.3, 5.5, d + 0.05, color.slate, 'panel');
+    niche(out, G, { u: 0, half: 0.75, spring: 43.6, apex: 44.4 }, 42.4, 1.95 + 0.1, color.dark, !options.fine);
+    if (!options.fine) continue;
+    fbox(out, 'glass', G, -0.65, 0.65, 34.7, 36.9, d, d + 0.5, color.louvre, { bottom: true });
+    pane(out, G, 0, 42.3, 2.2, 2.6, 1.95 + 0.05, color.teal, 'trim');
+    pane(out, G, 0, 45.5, 2.1, 1.1, 1.95 + 0.05, color.darkTile, 'panel');
+    pane(out, G, 0, 5.4, 2.1, 2.7, d + 0.05, color.blue, 'trim');
+    pane(out, G, 0, 5.75, 1.4, 2, d + 0.1, color.darkTile, 'panel');
+    niche(out, G, { u: 0, half: 0.75, spring: 3.6, apex: 4.5 }, garden, d + 0.05);
+    for (const u of [-0.8, 0, 0.8]) pane(out, G, u, 16.7, 0.4, 0.5, d + 0.05);
+    for (const u of [-2.4, -0.8, 0.8, 2.4]) pane(out, G, u, 39.8, 0.4, 2.2, 2.65, color.shaft, 'brick');
+  }
+}
+
+/** Openings of an arcade between two ends, leaving out what stands within `skip`. */
+function bays(from, to, skip = []) {
+  const count = Math.round((to - from) / 3.95);
+  const pitch = (to - from) / count;
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    const u = from + (i + 0.5) * pitch;
+    if (skip.every(([a, b]) => u + 1.7 < a || u - 1.7 > b)) list.push(u);
+  }
+  return list;
+}
+
+const galleryTop = garden + 5.8;
+/** One face of the galleries: arches, a dark lattice over each and a teal line round both. */
+function gallery(out, F, from, to, options, { skip = [], passage, gap } = {}) {
+  const list = bays(from, to, gap ? [gap] : skip);
+  if (!options.fine) {
+    if (options.near)
+      for (const u of list) {
+        niche(out, F, { u, half: 1.05, spring: garden + 2.35, apex: garden + 3.4 }, garden, 0.06, color.dark, true);
+        pane(out, F, u, garden + 4.75, 3.3, 0.25, 0.06, color.teal, 'trim');
+      }
+    else pane(out, F, (from + to) / 2, garden + 0.2, to - from - 2, 3, 0.1, color.lattice, 'panel');
+    return;
+  }
+  const openings = list.map((u) => ({ u, half: 0.98, spring: garden + 2.35, apex: garden + 3.35, plain: true }));
+  if (passage) openings.push(passage);
+  // No wall where a gate or the porch stands in front, or it would close the way through.
+  for (const [a, b] of gap ? [[from, gap[0]], [gap[1], to]] : [[from, to]]) {
+    const here = openings.filter((o) => o.u > a && o.u < b).map((o) => ({ ...o, sill: garden }));
+    archedWall(out, F, a, b, garden - 2.2, galleryTop, here, 0.7);
+  }
+  for (const u of list) {
+    pane(out, F, u, garden + 3.72, 2.5, 0.72, 0.05);
+    pane(out, F, u, garden + 4.72, 3.3, 0.18, 0.05, color.teal, 'trim');
+    for (const s of [-1, 1]) pane(out, F, u + s * 1.56, garden + 2.9, 0.18, 1.82, 0.05, color.teal, 'trim');
+  }
+}
+
+/** A gate or porch front: three bays, the middle one open. */
+function front(out, F, half, top, passage, tall, options) {
+  const side = tall ? 4.4 : 4.35;
+  const low = { half: tall ? 1.05 : 0.85, spring: garden + (tall ? 3.7 : 2.7), apex: garden + (tall ? 4.85 : 3.6) };
+  const sides = [-side, side].map((u) => ({ ...low, u, sill: garden + (tall ? 0 : 0.5) }));
+  const upper = { u: 0, half: passage.half, spring: passage.apex + (tall ? 1.3 : 0.9), apex: passage.apex + (tall ? 2 : 1.7) };
+  if (!options.fine) {
+    for (const o of [...sides, passage])
+      if (options.near) niche(out, F, o, garden, 0.06, color.dark, true);
+      else pane(out, F, o.u, garden, 1.9 * o.half, (o.spring + o.apex) / 2 - garden, 0.1);
+    if (options.near) niche(out, F, upper, passage.apex + 0.35, 0.06, color.dark, true);
+    return;
+  }
+  archedWall(out, F, -half, half, garden - 2.2, top, [...sides, { ...passage, sill: garden }], 0.9);
+  niche(out, F, upper, passage.apex + 0.35, 0.05);
+  for (const s of [-1, 1])
+    if (tall) pane(out, F, s * side, garden + 5.3, 2.8, 2.5, 0.05);
+    else pane(out, F, s * side, garden + 5, 2.3, 0.95, 0.05, color.louvre, 'panel');
+}
+
+const west = 27.5;
+const east = -54.2;
+const inner = { west: 15, east: -48.8, south: 67.2, north: 156.2 };
+const outer = { south: 62, north: 161 };
+const gateHalf = 6.65;
+const gateTop = garden + 7.1;
+const porch = { x: -2.5, half: 6.65, front: 67.7, back: 47, top: garden + 9 };
+const gateOpening = { half: 1.15, spring: garden + 3.2, apex: garden + 4.2 };
+const porchOpening = { half: 1.2, spring: garden + 4, apex: garden + 5.15 };
+const gates = {
+  north: { x: -16.8, z: 167.35 },
+  east: { x: -60.6, z: 114.05 },
+  west: { x: 28.05, z: 113.7 },
+};
+
+/** Walls round a block, with its flat roof a hand below the edge. */
+function block(out, [x0, z0], [x1, z1], top, low = garden - 2.2) {
+  abox(out, 'brick', [x0 + 0.02, low, z0 + 0.02], [x1 - 0.02, top - 0.02, z1 - 0.02], color.brick, { bottom: false });
+  abox(out, 'roof', [x0 + 0.4, top - 0.02, z0 + 0.4], [x1 - 0.4, top + 0.08, z1 - 0.4], color.roof, { bottom: false });
+}
+
+/** Only roofs and what no arcade covers: a passage must stay free of solid blocks. */
+function roofOver(out, [x0, z0], [x1, z1], top) {
+  face(out, 'roof', [[x0, top, z0], [x1, top, z0], [x1, top, z1], [x0, top, z1]], [0, 1, 0], color.roof);
+}
+
+function court(out, options) {
+  const build = options.fine ? roofOver : block;
+  // Galleries round the garden; the western one is two rooms deep.
+  build(out, [east, outer.south], [inner.east, outer.north], galleryTop);
+  build(out, [inner.west, outer.south], [west, outer.north], galleryTop);
+  build(out, [inner.east, outer.south], [inner.west, inner.south], galleryTop);
+  build(out, [inner.east, inner.north], [inner.west, outer.north], galleryTop);
+  const S = facade([0, inner.south], [1, 0]);
+  const N = facade([0, inner.north], [-1, 0]);
+  const E = facade([inner.east, 0], [0, -1]);
+  const W = facade([inner.west, 0], [0, 1]);
+  const open = (gate, u, depth) => ({ skip: [[u - 1.7, u + 1.7]], passage: { ...gate, u, through: depth } });
+  gallery(out, S, inner.east, inner.west, options, { gap: [porch.x - porch.half, porch.x + porch.half] });
+  gallery(out, N, -inner.west, -inner.east, options, open(gateOpening, -gates.north.x, 0.7));
+  gallery(out, E, -inner.north, -inner.south, options, open(gateOpening, -gates.east.z, 0.7));
+  gallery(out, W, inner.south, inner.north, options, open(gateOpening, gates.west.z, 0.7));
+  // Their outer faces.
+  const around = (u) => [u - gateHalf, u + gateHalf];
+  gallery(out, facade([0, outer.north], [1, 0]), east, west, options, { gap: around(gates.north.x) });
+  gallery(out, facade([0, outer.south], [-1, 0]), -west, -east, options, { gap: [-16.8, 14.3] });
+  gallery(out, facade([east, 0], [0, 1]), outer.south, outer.north, options, { gap: around(gates.east.z) });
+  gallery(out, facade([west, 0], [0, -1]), -outer.north, -outer.south, options, { gap: around(-gates.west.z) });
+
+  // Three gates, thirteen meters square, with a way through the middle.
+  const fronts = {
+    north: [[1, 0], outer.north, 'z'],
+    east: [[0, 1], east, 'x'],
+    west: [[0, -1], west, 'x'],
+  };
+  for (const [name, gate] of Object.entries(gates)) {
+    const lo = [gate.x - gateHalf, gate.z - gateHalf];
+    const hi = [gate.x + gateHalf, gate.z + gateHalf];
+    build(out, lo, hi, gateTop);
+    const [along] = fronts[name];
+    const F = facade(
+      name === 'north' ? [gate.x, hi[1]] : [name === 'west' ? hi[0] : lo[0], gate.z],
+      along,
+    );
+    front(out, F, gateHalf, gateTop, { ...gateOpening, u: 0, through: 0.9 }, false, options);
+    for (const s of [-1, 1]) {
+      const middle = F.P(s * gateHalf, 0, -gateHalf);
+      const G = facade([middle[0], middle[2]], [-F.normal[0] * s, -F.normal[1] * s]);
+      front(out, G, gateHalf, gateTop, { ...gateOpening, u: 0 }, false, options);
+    }
+    if (!options.fine) continue;
+    // Back wall over the gallery roof, and the vaulted way from front to garden.
+    quad4(
+      out,
+      'brick',
+      F.P(gateHalf, galleryTop, -2 * gateHalf),
+      F.P(-gateHalf, galleryTop, -2 * gateHalf),
+      F.P(-gateHalf, gateTop, -2 * gateHalf),
+      F.P(gateHalf, gateTop, -2 * gateHalf),
+      color.brick,
+    );
+    const last = name === 'north' ? hi[1] - inner.north : name === 'west' ? hi[0] - inner.west : inner.east - lo[0];
+    way(out, F, gateOpening, 0.9, last - 0.7);
+  }
+
+  // The tall porch on the garden axis and the covered way behind it, between two low wings.
+  build(out, [porch.x - porch.half, porch.back], [porch.x + porch.half, porch.front], porch.top);
+  build(out, [-14.3, 48.6], [16.8, outer.south], galleryTop - 0.1);
+  const P = facade([porch.x, porch.front], [1, 0]);
+  front(out, P, porch.half, porch.top, { ...porchOpening, u: 0, through: 0.9 }, true, options);
+  for (const [a, b] of [
+    [[-14.3, 48.6], [0, 1]],
+    [[16.8, outer.south], [0, -1]],
+  ])
+    gallery(out, facade(a, b), 0, outer.south - 48.6, options);
+  if (!options.fine) return;
+  way(out, P, porchOpening, 0.9, porch.front - porch.back);
+  const back = facade([porch.x, porch.back], [-1, 0]);
+  archedWall(out, back, -porch.half, porch.half, garden - 2.2, porch.top, [{ ...porchOpening, u: 0, sill: garden, through: 0.2 }], 0.2);
+  for (const s of [-1, 1]) {
+    const F = facade([porch.x + s * porch.half, 0], [0, -s]);
+    const [u0, u1] = s > 0 ? [-porch.front, -porch.back] : [porch.back, porch.front];
+    quad4(out, 'brick', F.P(u0, garden - 2.2, 0), F.P(u1, garden - 2.2, 0), F.P(u1, porch.top, 0), F.P(u0, porch.top, 0), color.brick);
+    for (let i = 0; i < 4; i++) pane(out, F, u0 + 2.6 + i * 5, galleryTop + 0.8, 2.2, 1.5, 0.05, color.louvre, 'panel');
+  }
+  const wings = facade([0, 48.6], [-1, 0]);
+  for (const [a, b] of [
+    [-16.8, -porch.x - porch.half],
+    [-porch.x + porch.half, 14.3],
+  ])
+    quad4(out, 'brick', wings.P(a, garden - 2.2, 0), wings.P(b, garden - 2.2, 0), wings.P(b, galleryTop - 0.1, 0), wings.P(a, galleryTop - 0.1, 0), color.brick);
+}
+
+/** A vaulted passage from `from` to `to` behind a front. */
+function way(out, F, opening, from, to) {
+  const edge = [[-opening.half, garden], ...arch({ ...opening, u: 0 }), [opening.half, garden]];
+  const middle = (garden + opening.spring) / 2;
+  for (let i = 1; i < edge.length; i++) {
+    const [a, b] = [edge[i - 1], edge[i]];
+    const at0 = F.P((a[0] + b[0]) / 2, 0, 0);
+    const mid = F.P(0, 0, 0);
+    face(
+      out,
+      'brick',
+      [F.P(a[0], a[1], -from), F.P(b[0], b[1], -from), F.P(b[0], b[1], -to), F.P(a[0], a[1], -to)],
+      [mid[0] - at0[0], middle - (a[1] + b[1]) / 2, mid[2] - at0[2]],
+      color.shaft,
+    );
+  }
+  face(out, 'stone', [F.P(-opening.half, garden, 0), F.P(opening.half, garden, 0), F.P(opening.half, garden, -to), F.P(-opening.half, garden, -to)], [0, 1, 0], color.floor);
+}
+
+/** The rim of the mapped basin; the map's own water lies inside. */
+function basin(out, options) {
+  if (!options.near) return;
+  const [x0, x1, z0, z1] = [-21.9, -10.15, 103.5, 123.5];
+  for (const [lo, hi] of [
+    [[x0 - 0.3, z0 - 0.3], [x1 + 0.3, z0 + 0.3]],
+    [[x0 - 0.3, z1 - 0.3], [x1 + 0.3, z1 + 0.3]],
+    [[x0 - 0.3, z0 + 0.3], [x0 + 0.3, z1 - 0.3]],
+    [[x1 - 0.3, z0 + 0.3], [x1 + 0.3, z1 - 0.3]],
+  ])
+    abox(out, 'stone', [lo[0], garden - 0.8, lo[1]], [hi[0], garden + 0.35, hi[1]], color.steps, { bottom: false });
+}
+
+/** Middles of the four mapped towers. */
+const minarets = [
+  [-35.3, 25.2],
+  [-33.6, -30.2],
+  [29.3, 35.4],
+  [31.2, -31.8],
+];
+/** The far level is drawn without materials, which darken brick and roofs: its own tints make up for it. */
+const plainTint = { brick: [0.62, 0.52, 0.5], roof: [0.55, 0.48, 0.42], stone: [0.8, 0.75, 0.72] };
+function withoutMaterials(out) {
+  const toned = Object.create(out);
+  for (const method of ['addTriangle', 'addQuad', 'addConvexPolygon'])
+    toned[method] = (slot, material, points, normal, uv, tint) =>
+      out[method](slot, material, points, normal, uv, tint.map((v, i) => v * (plainTint[slot]?.[i] ?? 1)));
+  return toned;
+}
+
+const levels = [
+  { round: 18, dome: 4 },
+  { round: 30, dome: 6, near: true },
+  { round: 60, dome: 10, near: true, fine: true },
+];
+
+function build(target, tier) {
+  const options = levels[tier];
+  const out = options.near ? target : withoutMaterials(target);
+  hall(out, options);
+  if (options.near) hallWindows(out, options);
+  // Portals look on the garden and on the street; the prayer wall in the west has windows only.
+  for (const quarter of [1, 2]) portals(out, turn + (quarter * Math.PI) / 2, options);
+  if (options.near) stairs(out, turn + Math.PI, options);
+  for (const center of minarets) minaret(out, center, options);
+  court(out, options);
+  basin(out, options);
+}
+
+const over = { over: ['stone', 'roof', 'brick', 'tile', 'panel', 'trim', 'glass'], grade: -3 };
+const drawn = (tier, maxTriangles) =>
+  layered(outward((out) => build(out, tier), { grade: -3, maxTriangles, dropUnseen: true }), { ...over, maxTriangles });
+
+export const buildSkyline = drawn(0, 1000);
+export const buildDistrict = drawn(1, 4000);
+export const buildMaster = drawn(2, 16000);

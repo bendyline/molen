@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.alcatraz_federal_penitentiary",
-  "inputHash": "sha256:43dcdefa3eb1b93855f4bac100715d90d6a88745864806134d05e116947c31b3",
-  "placementHash": "sha256:4a67e8adf743a7a1aeb94176ca8a1b33a49155dbf8fe28bb659e05e8707f4842",
+  "inputHash": "sha256:019c256284f69753265552f93e9a73b26923c09021ed58d170f1cbacba547de6",
+  "sourceHash": "sha256:11b13314d20c19d2e7b758b3e9e717f0afbf636c65179416a02ccbc200227ab1",
+  "runtimeHash": "sha256:0e89b45aff45477504feac98c48bb16c6f1e9d030a39f3c323c531255bd70da9",
+  "placementHash": "sha256:615572d0019991ee6f41c14a5ef9253bb714e4deafdca05e99959a9f8ca85304",
   "entry": {
     "id": "alcatraz-federal-penitentiary",
     "title": "Alcatraz Federal Penitentiary",
@@ -23,7 +25,7 @@
       "modelHeight": 0,
       "basis": "Native dry footway vertex southeast of principal prison, outside every extracted building footprint including separate lighthouse. Freeze independent USGS source ground before model geometry. No fitting, flattening, rooftop substitution or survey-datum alignment claim."
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 14,
     "status": "preview",
     "groundCutout": {
@@ -110,5 +112,77 @@
     "source": "https://build.protomaps.com/20261012.pmtiles",
     "note": "Principal prison cellhouse/attached wings only; separate lighthouse/island ruins excluded. Native plan, documented6.4cm dining-junction seam and original USGS2023 ground. Heights/facade/roof details remain photographic interpretations. Preview under review; completion annotation requires current qa.json."
   },
-  "review": "Passed bounded geographic preview, native plan and unchanged source-field review. Photographic dimensions and source-ground limitations are recorded in qa.json."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "alcatraz-federal-penitentiary",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "alcatraz-federal-penitentiary",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 44.2,
+    "baseElevation": 33.34,
+    "groundAtAnchor": 42.8,
+    "siteGrades": [],
+    "planM2": 4691,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.925,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/128245373",
+          "id": 35184500334205,
+          "areaM2": 2836,
+          "covered": 1
+        },
+        {
+          "osm": "way/24433437",
+          "id": 35184396522269,
+          "areaM2": 994,
+          "covered": 1
+        },
+        {
+          "osm": "way/128245367",
+          "id": 35184500334199,
+          "areaM2": 513,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -12.48,
+      "gapP95": -8.87,
+      "gapMax": -7.67,
+      "zeroMin": -9.4,
+      "zeroP50": -4.28,
+      "zeroMax": 0.53,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 37.86,
+      "groundAtAnchor": 41.69,
+      "gapP50": -8.18,
+      "gapMax": -2.12,
+      "zeroMin": -4.66,
+      "zeroP50": 0.02,
+      "zeroMax": 6.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped cellhouse (way 128245373, 2836 m²), the dining hall wing (way 24433437) and the administration front (way 128245367) go, and the model has all three, overlap 0.925, centres 0.8 m apart; the lighthouse, the ruins and the industries building stay. The ground opening follows the building. The height does not fit the published terrain: the datum point southeast of the front lies on a slope at 33.3 m there, but the hilltop around the walls lies at 38 to 42.8 m, so the front in the southeast stands 8 to 9 m deep in the ground and the long sides 2 to 6 m. On the regional terrain the same point gives 37.9 m and the front fits within about 4.5 m. The floor should lie at about 41.5 m, the ground directly in front of the southeast entrance on the published terrain."
 }

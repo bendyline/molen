@@ -1,0 +1,156 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.auditorio_metropolitano_puebla",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3c59b7611173ec3f6113954db5a7438171422d236e1961acda0207f631cae823",
+  "sourceHash": "sha256:adb3b0aa6852d70db93c06d9aef8a3e331eef50f8a2c13b4f08c213ec29adf68",
+  "runtimeHash": "sha256:7bdcc46ef549c2549f64e3b4a6eeeb6f1d9a8349b2087d5ca51a5e86c9882c4d",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d356aec84677250e981bb2c899895d62eadf86e2fc566da985825609242a99c2",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/forecourt.png",
+      "shots/roof-service.png"
+    ],
+    "notes": "The front runs in a soft S under a thin dark edge. Panes in several dark blues and grays, the white letters on the left half, the fields of white diamonds that fade toward their foot and the dark strip between the two halves stand where the photograph has them. The turntable and the close views show no holes and no stray faces, and the letters read the right way round."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7a9cb2b1ac29b2712f5257d483ba7c2cd4421f733c48162255ade8f56e3545f9",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/forecourt.png",
+      "shots/shared/roof-service.png"
+    ],
+    "notes": "Dark glass, white print, dark metal and pale lower walls separate clearly. The joints of the panes and their fixing points stay readable from the plaza."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c94aa2cc5aaff75f813462c2499279ed603ef433ef8dd5dce5ddaa7e887c8704",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/forecourt.png",
+      "medium-fi/roof-service.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The outline and height are the same at every level. From the district level on the print is part of the tint of the panes, so the fields read as lighter patches; at skyline distance the letters are gone."
+  },
+  "captureReportHash": "sha256:d356aec84677250e981bb2c899895d62eadf86e2fc566da985825609242a99c2",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole building: curved glass front with letters, printed fields and dark strips, recessed foyer, roof edge, hall and lower wings",
+    "notes": "The front follows one photograph; its camera was fitted to the roof line, the two ends of the glass and the horizon, and the roof line falls within about three pixels of its place. Everything behind the front is an estimate on the mapped outline."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One Commons photograph by the Comisión Mexicana de Filmaciones, 7 March 2017, CC BY-SA 2.0, and OpenStreetMap way 529054200 for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:604645738f9da27fa692eaf728483dcfbf9f3908f7c51a498378fe36a9527851",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e6447a1e98738932dc1094c13fd85d08ccb118fe52be5286fff5a09eede1cee9",
+        "bytes": 52132,
+        "gzipBytes": 8301,
+        "triangles": 520,
+        "cpuBytes": 50712,
+        "gpuBytes": 50712,
+        "errorMeters": 2.3,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:85da6b14b6e5e371de7e34bf76489032ff8d3b26bfeabf58dc827ac8ec72a030",
+        "bytes": 121228,
+        "gzipBytes": 29943,
+        "triangles": 1435,
+        "cpuBytes": 114092,
+        "gpuBytes": 114092,
+        "errorMeters": 1.33,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:b476521fd7a4e7fb433b0d179f4453c30a7a6256cbd1a657b6b4c27516c933a7",
+        "bytes": 824880,
+        "gzipBytes": 190965,
+        "triangles": 10559,
+        "cpuBytes": 817664,
+        "gpuBytes": 817664,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:e58261d3906223c33c5dfa31c17c943a8fc05070f217f0d92e36ec8da8f18917",
+        "bytes": 1393740,
+        "gzipBytes": 281984,
+        "triangles": 11587,
+        "cpuBytes": 1390440,
+        "gpuBytes": 1390440,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/forecourt.png, shots/shared/roof-service.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "The height of 32.5 m was read from the photograph and may be about 3 m off; no published height was found.",
+    "Rear walls, roofs, the lower wings with their windows and doors, and the front east of the third printed field are assumed.",
+    "The foot of the tail stands behind the food court in the photograph, so its foyer is assumed.",
+    "The earlier review notes a muted red part of the rear roof; its place is not known and it was left out.",
+    "geometry-review.md and native-placement-review.json describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3c59b7611173ec3f6113954db5a7438171422d236e1961acda0207f631cae823",
+    "sourceHash": "sha256:adb3b0aa6852d70db93c06d9aef8a3e331eef50f8a2c13b4f08c213ec29adf68",
+    "runtimeHash": "sha256:7bdcc46ef549c2549f64e3b4a6eeeb6f1d9a8349b2087d5ca51a5e86c9882c4d",
+    "placementHash": "sha256:1d1fc8c2e14bf5e48a21f6f4f58eeb32a15a66b0a184b56c20a98829bd919c05",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "auditorio.metropolitano.puebla",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:93decb2059730d10aeeb1e05340a5ef86be1b6b12323af8dfe218f4b6002e786",
+    "notes": "The model lies on way 529054200, which it replaces, with an overlap of 0.977 and an offset of 0.2 m. The front faces the plaza in the south. No street runs through the model and no generic building is left inside. The base goes at least 0.45 m into the ground on both terrains. The food court Zona Gourmet in front of the tail keeps its mapped volume."
+  }
+}

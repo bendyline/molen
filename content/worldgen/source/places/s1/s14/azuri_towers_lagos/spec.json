@@ -9,28 +9,28 @@
     "longitude": 3.40618,
     "latitude": 6.40274
   },
-  "visualBrief": "Three separate Marina District towers share a low waterside podium. Pale concrete fins, darker glazing, warm red accent panels and stacked residential terraces articulate the ensemble.",
+  "visualBrief": "Three towers rise from one white podium in Eko Atlantic. The tallest carries pale green glass balconies across its long sides and an orange stripe down its cream end wall, ending in a stone portal. A cream residential tower with small windows and orange corner stripes stands to the south, and a blue glass office tower to the west.",
   "size": [
-    116.73259735107422,
+    119.2746353149414,
     147.20000004768372,
-    112.46359825134277
+    140.48443603515625
   ],
   "actualBounds": {
     "min": [
-      -45.702301025390625,
+      -47.056495666503906,
       -1.2000000476837158,
-      -27.32819938659668
+      -46.15785217285156
     ],
     "max": [
-      71.0302963256836,
+      72.2181396484375,
       146,
-      85.1353988647461
+      94.32658386230469
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X from Oban toward Orun, about east-northeast",
-    "front": "+Z toward Zuna and the southern terrace side",
+    "longitudinal": "+X about east-northeast (25.8 degrees north of east)",
+    "front": "+Z toward the south-southeast; the photographed fronts face -Z and +X",
     "origin": "Mapped Azuri Peninsula complex reference point"
   },
   "sourceFacts": {
@@ -38,15 +38,24 @@
     "residentialTowerCount": 2,
     "officeTowerCount": 1,
     "documentedTallResidenceHeightMeters": 146,
-    "towerNames": [
-      "Oban",
-      "Orun",
-      "Zuna"
-    ]
+    "documentedTallResidenceFloors": 33,
+    "solvedSouthTowerHeightMeters": 130.1,
+    "solvedGlassTowerHeightMeters": 141.8,
+    "solvedPodiumDeckMeters": 21.6,
+    "mappedLevels": {
+      "way/743462616": 32,
+      "way/743462617": 32,
+      "way/743462618": 28
+    },
+    "mappedNames": {
+      "way/743462616": "Orun Azuri Tower",
+      "way/743462617": "Oban Azuri Tower",
+      "way/743462618": "Zuna Azuri Tower"
+    }
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -67,18 +76,15 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Lagos-Nigeria-Azuri-towers-IMG_7334b.jpg",
     "https://www.pdammous.com/ProjectDetails.aspx?PageID=698&Type=Mixed+Use",
     "https://eko-development.com/azuri-towers-offices/",
-    "https://estateintel.com/app/projects/azuri-towers",
     "https://www.skyscrapercenter.com/complex/3937",
-    "https://mapcarta.com/W743462619",
-    "https://whc.unesco.org/en/statesparties/ng/",
-    "https://www.openstreetmap.org/way/743462617",
-    "https://www.openstreetmap.org/way/743462616",
-    "https://www.openstreetmap.org/way/743462618",
-    "https://eko-development.com/wp-content/uploads/2022/04/Azuri-Towers-Brochures.pdf",
     "https://www.doka.com/web/media/files/newsroom/DOKA_Xpress_MEA_2019.pdf#page=6",
-    "https://www.skyscrapercenter.com/building/orun-tower/34510"
+    "https://www.openstreetmap.org/way/743462616",
+    "https://www.openstreetmap.org/way/743462617",
+    "https://www.openstreetmap.org/way/743462618",
+    "https://www.openstreetmap.org/way/743462619"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -90,57 +96,72 @@
     "groundModelY": 0,
     "source": "https://mapcarta.com/W743462619",
     "featureId": "way/743462619",
-    "note": "Three named outline controls now set individual shaft bearings, footprints and centers. The five-level podium is an approximate shape conservatively bounded within W743462619. The surrounding public roads and marina stay independent."
+    "note": "The three towers stand on their mapped outlines. An open photograph solved against these outlines shows which tower stands where: the 146 m balcony tower on way 743462616, the residential tower with small windows on way 743462618 and the glass tower on way 743462617. The podium rim is estimated inside the mapped Azuri parcel; its north and east fronts follow the photograph."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Oban follows the engineer’s published 146 m height. Orun 98 m and Zuna 130 m use retained mapped height estimates. The operator describes Orun as the smaller residential tower and the current registry gives 29 floors without a measured height. Podium perimeter and facade details are approximate.",
-    "Reconstruction includes the two residential towers and distinct third tower, without the marina, boats, landscaped surroundings or interior.",
-    "Native retained zoom-15 shore and roads with effective zoom-13 elevation support standard World Explorer fit on reclaimed land."
+    "Shape and heights come from one open photograph taken from the north-northeast. It shows the north and east fronts of the balcony tower, the east front and a strip of the north front of the southern tower, and the north-east front of the glass tower. All other fronts repeat these.",
+    "The top of the glass tower is partly covered by palm leaves in the photograph, so its crown is approximate. The height of 146 m of the balcony tower is published; the other heights follow from it.",
+    "OpenStreetMap gives the names and a height of 145 m to other towers than the photograph suggests. The model follows the photograph and does not settle which name belongs to which tower.",
+    "The podium rim to the south and west, its fronts there and the pools on the deck are assumed. The marina, the grounds and the interior are left out."
   ],
   "qaCameras": [
     {
       "name": "waterside-podium",
       "position": [
-        85,
-        11,
-        150
+        59.8,
+        16,
+        -109.9
       ],
       "lookAt": [
-        5,
-        33,
-        28
+        31,
+        25,
+        -27.2
       ],
-      "fov": 53
+      "fov": 52
     },
     {
       "name": "three-tower-spacing",
       "position": [
-        91,
-        239,
-        -151
+        219.7,
+        215,
+        39.6
       ],
       "lookAt": [
-        4,
-        60,
-        29
+        0.2,
+        58,
+        17.9
       ],
       "fov": 42
     },
     {
       "name": "frames-and-terraces",
       "position": [
-        -92,
-        103,
-        49
+        136.5,
+        96,
+        -25
       ],
       "lookAt": [
-        -6,
-        83,
-        2
+        50.1,
+        110,
+        -2.4
       ],
       "fov": 46
+    },
+    {
+      "name": "stone-portal",
+      "position": [
+        117.4,
+        9,
+        14.6
+      ],
+      "lookAt": [
+        58.3,
+        17,
+        12.7
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -155,44 +176,30 @@
         "roughness": 0.93,
         "metallic": 0
       },
-      "frame": {
+      "wall": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.75,
-        "metallic": 0
-      },
-      "terrace": {
-        "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.87,
+        "graph": "concrete_plain",
+        "roughness": 0.8,
         "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.55,
-        "metallic": 0.13
+        "roughness": 0.6,
+        "metallic": 0.05
       },
-      "clay": {
-        "slot": "wall",
-        "localRef": "palette:#aa786a",
-        "name": "warm residential accent panels",
-        "roughness": 0.78,
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.87,
         "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#62838a",
-        "name": "dark blue-green glazing",
-        "roughness": 0.25,
-        "metallic": 0.2
-      },
-      "water": {
-        "slot": "foundation",
-        "localRef": "palette:#468285",
-        "name": "quiet terrace pool surface",
-        "roughness": 0.25,
-        "metallic": 0.13
+        "localRef": "palette:#ffffff",
+        "name": "windows, balcony glass and glass walls",
+        "roughness": 0.3,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -206,44 +213,30 @@
             "roughness": 0.93,
             "metallic": 0
           },
-          "frame": {
+          "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.75,
-            "metallic": 0
-          },
-          "terrace": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.8,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.13
+            "roughness": 0.6,
+            "metallic": 0.05
           },
-          "clay": {
-            "slot": "wall",
-            "localRef": "palette:#aa786a",
-            "name": "warm residential accent panels",
-            "roughness": 0.78,
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#62838a",
-            "name": "dark blue-green glazing",
-            "roughness": 0.25,
-            "metallic": 0.2
-          },
-          "water": {
-            "slot": "foundation",
-            "localRef": "palette:#468285",
-            "name": "quiet terrace pool surface",
-            "roughness": 0.25,
-            "metallic": 0.13
+            "localRef": "palette:#ffffff",
+            "name": "windows, balcony glass and glass walls",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         }
       },
@@ -257,44 +250,30 @@
             "roughness": 0.93,
             "metallic": 0
           },
-          "frame": {
+          "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.75,
-            "metallic": 0
-          },
-          "terrace": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.8,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.13
+            "roughness": 0.6,
+            "metallic": 0.05
           },
-          "clay": {
-            "slot": "wall",
-            "localRef": "palette:#aa786a",
-            "name": "warm residential accent panels",
-            "roughness": 0.78,
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.87,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#62838a",
-            "name": "dark blue-green glazing",
-            "roughness": 0.25,
-            "metallic": 0.2
-          },
-          "water": {
-            "slot": "foundation",
-            "localRef": "palette:#468285",
-            "name": "quiet terrace pool surface",
-            "roughness": 0.25,
-            "metallic": 0.13
+            "localRef": "palette:#ffffff",
+            "name": "windows, balcony glass and glass walls",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         }
       }
@@ -304,10 +283,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6342,
-    "vertices": 12596,
-    "materials": 7,
-    "bytes": 533528,
-    "sha256": "sha256:63518b76ef8aa609d5bce1d12651d7fe8d826123f36d5db9730393c9837460a1"
+    "triangles": 12442,
+    "vertices": 25106,
+    "materials": 5,
+    "bytes": 1056380,
+    "sha256": "sha256:d69a886807c8ba3fa681a126420ed042077e855ff5d8443070caf13d7b77a3d6"
   }
 }

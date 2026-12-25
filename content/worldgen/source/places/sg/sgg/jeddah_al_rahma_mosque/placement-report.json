@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jeddah_al_rahma_mosque",
+  "inputHash": "sha256:3ad23d98cc365143fe29ef8ff4c5f7b56016399099c7d328240df3e7ae939c27",
+  "sourceHash": "sha256:a85d8b3a7af7311a7812497d044103075a4b42bb6ba17e3e6525293b3774d6d4",
+  "runtimeHash": "sha256:00ae5c6200249b55b336ccd3bed2962e7d5d5b259ce80baf10d9f141b584bb2d",
+  "placementHash": "sha256:3b7602c8d41e342ee71ede4b75f67457c7a9472957a54c1a692ca756df5ac045",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "jeddah.al.rahma.mosque",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jeddah.al.rahma.mosque",
+    "status": "draft",
+    "datum": "sea-level",
+    "heading": 67.5,
+    "baseElevation": 0,
+    "groundAtAnchor": 2.98,
+    "siteGrades": [],
+    "planM2": 4420,
+    "footprint": {
+      "mappedIdentity": "node/539501874",
+      "overlapIoU": 0.266,
+      "modelOutsideMapped": 0.73,
+      "centroidOffsetM": 19.3,
+      "buildings": [
+        {
+          "osm": "way/1258945369",
+          "id": 35185631034201,
+          "areaM2": 1245,
+          "covered": 0.96
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.17,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.29,
+      "gapP95": -2.54,
+      "gapMax": -1.34,
+      "zeroMin": -5.04,
+      "zeroP50": -4.93,
+      "zeroMax": -2.99,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 3.1,
+      "gapP50": -9.45,
+      "gapMax": -1.42,
+      "zeroMin": -5.86,
+      "zeroP50": -4.99,
+      "zeroMax": -3.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and turn fit the mapped hall, and the sea level is the base. The open terrain stands 3.3 to 4.9 m above the sea where the terrace is, so the deck at 2.3 m would be buried, and the planet tiles draw most of the terrace as land. Needs a site grade with the sea bed 1.5 to 2 m below sea level under hall, terrace and footbridge, water at 0 m reaching under the terrace, and shore pavement at about 1.4 m at the east end of the footbridge."
+}

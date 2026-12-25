@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_4_reactor_lower_building",
+  "inputHash": "sha256:ab47c96f328f5ffa945c59bb34998b96da9c49611622d29a377aebc0e941dd19",
+  "sourceHash": "sha256:2131a1b707d3322109347200eb262b594d4afed218f4b8df38dc9e21ba6105a8",
+  "runtimeHash": "sha256:a35c01c74a09b29790d65df8511b8100040384610ec65d007f30d2e3126285a1",
+  "placementHash": "sha256:0f6d55be8666221d3350df62eb3ac1a8dd8ed0043e3163953b71ac39a3d2664c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-4-reactor-lower-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-4-reactor-lower-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 10,
+    "groundAtAnchor": 9.98,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 2339,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.545,
+      "modelOutsideMapped": 0.18,
+      "centroidOffsetM": 16,
+      "buildings": [
+        {
+          "osm": "way/915666707",
+          "id": 35185287755539,
+          "areaM2": 3109,
+          "covered": 0.62
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.03,
+      "gapP95": -0.82,
+      "gapMax": -0.78,
+      "zeroMin": -0.19,
+      "zeroP50": 0.17,
+      "zeroMax": 0.42,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10,
+      "groundAtAnchor": 9.98,
+      "gapP50": -1.03,
+      "gapMax": -0.78,
+      "zeroMin": -0.19,
+      "zeroP50": 0.17,
+      "zeroMax": 0.42,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Unit 4 identity is inferred from the native source sequence south of explicitly named Unit 3 and west of the inferred Unit 4 turbine hall. Original 14-corner GERS dd782e95-18b3-4f13-bb1f-ceba91cb18a1 / OSM w915666707@1 envelope is retained as context, including cover/service parts; it is not a literal bare-reactor footprint. Anchor [141.03271185,37.419921450000004], heading 0. Chosen 49 m NS x 47 m EW lower and 49 m NS x 38 m EW upper plans are explicit 8 m estimates informed by original foundation/numerical width and native context, not source-exact plans. Own 256 m 129 x 129 field, 16641 values and two original raw tiles were frozen before floor/section choices. Personally inspected the original unmasked field. Most foundation and entry thresholds are buried in rising source terrain; a thin pale foundation edge remains at the front/right toe. The lower wall meets a visibly sloping raw field. This is not surveyed historical ground or a verified vertical tie. No terrain/frame/floor/main-section mask, flatten, refit or reframe was applied. Update of 24 December 2026: the slope along the lower wall was wrong ground, now corrected with GSI DEM5A. The building stands at 10.0 m, zero 0.19 m under to 0.42 m above the yard, foundation at least 0.78 m in the ground. In the plan it fills the northern half of way 915666707; the southern half belongs to the cover (overlap 0.55), and the whole block is replaced. The east terrace reaches 9 m over the mapped edge into the low service wing, whose roof is 0.1 m higher."
+}

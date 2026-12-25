@@ -1,14 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.seattle_asian_art_museum",
-  "inputHash": "sha256:88b7e3cb7a1f08605464bb19e55adbd548ae9b1aafac76e4f6aa5b79995e1441",
-  "sourceHash": "sha256:bc5e6014980d19811699bd05370ae6ed9eda991d8515a2bb5bf15c87f856cd88",
-  "runtimeHash": "sha256:99cbc0683f64de294640e2a90983c664c2089c5bb4eda37d3be0b3df88e1efc4",
+  "inputHash": "sha256:43851ff1c58c31d23e346e30df13d59bc0af8b332aef32891ccd6e62575809fe",
+  "sourceHash": "sha256:4ade2328f2d883d8789d864ce50e55e956471eb04102cf0d2f8a5be7ffc7bf9d",
+  "runtimeHash": "sha256:e98112001e7f8300369ac364d68d8ad1debfcf3325a44d75eadd366de484b537",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "placementHash": "sha256:5e1df33014733478d5f68085bd06df358c8ccb2699f199d753497ce912173c6d",
+  "reviewBoundedPlacement": true,
+  "placementHash": "sha256:30d78cd6c5d74e23f9ed9ab5f11a1493bd9719ce1fe0478336553d7526f4aaba",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_standing_seam": {
       "path": "materials/metal_standing_seam.matgraph.json",
@@ -34,51 +35,71 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:c255ef1682db76dc6e326ea2de0428b0543aba4d90c42d9d02bf82e39912d6e3",
+      "hash": "sha256:477aa333cba0762aa4a70c21858413e0f6d115b59fb55f2065fed36b93d9de12",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -87,56 +108,76 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:742ff9145147fa6ffffd3160781a8dc6d33db04abcdb05598c5d45475c3c1c22",
+      "hash": "sha256:071139c217baf271ec270514374997cb68ba6bd6bf8bc846793eeb4cbaf67a87",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -145,56 +186,76 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:0366e851473a8c1d54c3af68d5030592d2fa6144df4518366481c5fcaf3062cc",
+      "hash": "sha256:0ed54b82479bdef6d6b35abd2c3260c4acff67dc8759df22337382a4c06889c3",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -203,56 +264,76 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:a4e83dc3229c6718a1ea25b4216d6cdfeba23f8323e6a35485af61982bcc0f56",
+      "hash": "sha256:70f2607f5a05924c63921d852e36e2cc03179f109281abd766f20adaaee5c5e6",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -261,12 +342,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/front-quarter.png",
-      "hash": "sha256:e28d7a4b42f0e197809fab00c40f90412081ff7386803bfb0a916c6a83beab61",
+      "hash": "sha256:3845754c7c0e60ab4507ead410fa2b57c5d97bf583037ee64be16ff5a99f4aee",
       "camera": {
         "name": "front-quarter",
         "position": [
@@ -283,44 +364,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -329,12 +430,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/street-front.png",
-      "hash": "sha256:7cc52fbca78404e1865382286b42efbf3a315c200333e383f8e63f30937f7f39",
+      "hash": "sha256:cfebd66d302710af6bc3e05093ce49c8a1d7cff5db15169dc2ddc16bd8ad1fc5",
       "camera": {
         "name": "street-front",
         "position": [
@@ -351,44 +452,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -397,12 +518,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/rear-quarter.png",
-      "hash": "sha256:2b88ee1241246cba9c76822846c7db173b3de7c85f61bae27d6795a65152208e",
+      "hash": "sha256:44dbbc947ba2252f5067aff975d0a315cbc0070a01678a607d9e8b6a23c10dec",
       "camera": {
         "name": "rear-quarter",
         "position": [
@@ -419,44 +540,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -465,12 +606,12 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
       }
     },
     {
       "path": "shots/shared/roof-and-plan.png",
-      "hash": "sha256:fc7e7ba7b21e3eb2a0dac7178c391f379bdc3608f18be8a7487c7f3952e1ccb7",
+      "hash": "sha256:8b26d84cede79b406c1a309bb7fee80dc6b59c71fc88401d6e7cab3930a11c84",
       "camera": {
         "name": "roof-and-plan",
         "position": [
@@ -487,44 +628,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.seattle_asian_art_museum",
-        "mode": "asset-review",
-        "placementId": null,
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
         "position": [
           0,
-          0,
+          136.4246,
           0
         ],
-        "heading": 0,
+        "heading": -1.111774733520388,
         "meshes": 8,
-        "triangles": 3029,
+        "triangles": 2889,
         "bounds": {
           "min": [
-            -39.20899963378906,
-            -5.099999904632568,
-            -27.59000015258789
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
           ],
           "max": [
-            32.968631744384766,
-            12.697999954223633,
-            30.84000015258789
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "e27a09a2-8838-430c-b47e-90586b48fc78",
-          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "9cb0161c-ee25-4923-911e-3fc513cb56b5",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "49914e04-e236-40f6-b82f-865a740a73b9",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "6716f05f-b0ce-4610-9166-b75eafe45a36",
-          "worldgen:matgraph:molen.worldgen.material.stone_granite": "ee2c4ddb-565d-4848-92bb-ade57680fba8"
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
         },
         "loads": [
           "molen.worldgen.structure.seattle_asian_art_museum"
         ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
         "terrainSamples": [],
-        "visibleStructures": [],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
         "surfaceReads": {
           "molen.worldgen.material.metal_standing_seam": 1,
           "molen.worldgen.material.stone_sandstone": 1,
@@ -533,7 +694,85 @@
           "molen.worldgen.material.stone_granite": 1
         },
         "draws": 9,
-        "renderedTriangles": 3031
+        "renderedTriangles": 2923
+      }
+    },
+    {
+      "path": "shots/shared/placement.png",
+      "hash": "sha256:689f3833cdabf06e38c5c61e25cd39932e08c46c007557514384217577d94c2a",
+      "camera": {
+        "name": "placement",
+        "placement": true
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.seattle_asian_art_museum",
+        "mode": "geographic-flat-terrain",
+        "placementId": "seattle.asian.art.museum",
+        "position": [
+          0,
+          136.4246,
+          0
+        ],
+        "heading": -1.111774733520388,
+        "meshes": 8,
+        "triangles": 2889,
+        "bounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "expectedBoundedPlacementBounds": {
+          "min": [
+            -35.35617197906207,
+            131.32460009536743,
+            -38.52348880977751
+          ],
+          "max": [
+            36.11966084966912,
+            149.12259995422363,
+            38.22449822420441
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "165dd8d0-bccf-4eac-b9b1-a357d043ca8d",
+          "worldgen:matgraph:molen.worldgen.material.stone_sandstone": "6e132830-f09a-4464-94ad-bfbb2bededee",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4f24d934-6754-40af-9d2f-53b2c1d4d72e",
+          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "725fd778-1342-492b-8872-9d68b9ad5e02",
+          "worldgen:matgraph:molen.worldgen.material.stone_granite": "62f9677f-28cf-42bc-8aa4-3613b02166ec"
+        },
+        "loads": [
+          "molen.worldgen.structure.seattle_asian_art_museum"
+        ],
+        "selectionBounds": [
+          -122.3150331110233,
+          47.62970507683469,
+          -122.31332688897669,
+          47.630854920398335
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [
+          "seattle.asian.art.museum"
+        ],
+        "groundCutoutActive": true,
+        "groundCoversCutoutProbe": false,
+        "groundCutoutProbes": 3,
+        "surfaceReads": {
+          "molen.worldgen.material.metal_standing_seam": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 2923
       }
     }
   ],
@@ -543,8 +782,11 @@
     "groundRestored": true
   },
   "groundLifecycle": {
-    "applicable": false,
-    "unchanged": true
+    "applicable": true,
+    "hiddenRestored": true,
+    "visibleOpen": true,
+    "visibleCapped": false,
+    "unchanged": false
   },
   "errors": [],
   "scope": "Actual viewer model/material loading and geographic placement on flat test terrain. This checks rendering and transforms, not terrain-data accuracy or maximum fidelity."

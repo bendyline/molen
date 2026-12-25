@@ -1,0 +1,119 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.india_gate",
+  "inputHash": "sha256:09ca49f9233bb700536f9511ee3529b0eefb657f4b575219fb528c4b86e11ad7",
+  "sourceHash": "sha256:a02fa1eb6a92fd3f90f5331d05964041a3c6a27965b297e52d87a05920d60f06",
+  "runtimeHash": "sha256:219308e079899264ae20cd18084c7041d11ecdc2ef0921c11217f4c07b343ed9",
+  "placementHash": "sha256:b4d7d5ad7bff0ddb6fcff2acc9f5c6e769b7aba8f015376507380941c7ac81c1",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "india-gate",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "india-gate",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 87.8,
+    "baseElevation": 210.8,
+    "groundAtAnchor": 210.8,
+    "siteGrades": [
+      "India Gate round place, pools and canopy place, New Delhi"
+    ],
+    "planM2": 613,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.936,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1078065894",
+          "id": 35185450154726,
+          "areaM2": 574,
+          "covered": 1
+        },
+        {
+          "osm": "way/361709652",
+          "id": 35184733798484,
+          "areaM2": 479,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065895",
+          "id": 35185450154727,
+          "areaM2": 479,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065893",
+          "id": 35185450154725,
+          "areaM2": 345,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065892",
+          "id": 35185450154724,
+          "areaM2": 222,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065899",
+          "id": 35185450154731,
+          "areaM2": 58,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065898",
+          "id": 35185450154730,
+          "areaM2": 56,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065896",
+          "id": 35185450154728,
+          "areaM2": 54,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078065897",
+          "id": 35185450154729,
+          "areaM2": 52,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.8,
+      "gapP95": -0.8,
+      "gapMax": -0.8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 210.8,
+      "groundAtAnchor": 210.8,
+      "gapP50": -0.8,
+      "gapMax": -0.8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped gate: overlap 0.94, middle within 0.1 m, long side north to south across Kartavya Path, and no road or water lies under it; the mapped ring paths run clear round it. A site grade now levels the round place, the pools and the canopy place at 210.8 m, where the elevation data fell by 7 m across the gate. The red foot reaches 0.8 m into this ground on the whole rim, on the planet terrain and on Terrarium z14 alike, and its zero level lies at the paving, so no part is buried or stands free. The ground is an estimate from GEDTM30 and Copernicus GLO-30. The two long pools beside the gate need their own water level (210.9 m); that does not touch the model."
+}

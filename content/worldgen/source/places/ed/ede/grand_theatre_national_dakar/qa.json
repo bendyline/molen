@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.grand_theatre_national_dakar",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3e54136f005635b3ac36bb9dc0ab577a4864b7d5f7bad8977a0350ea5752e3d9",
+  "sourceHash": "sha256:f7ca062b46825498d5ffc50d350b6ae2b3071f848780faf9975f4aed0a31beb6",
+  "runtimeHash": "sha256:43824aabc8061a9aae37978f3f5b51ce9f1eba70d6c1a56ec9d0eec802d825f3",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:31b23c1225f6af83a222e7d0f3a97e7d6c284363bd60d993f5f7a0a71d666080",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-corner-from-the-road.png",
+      "shots/entrance-side.png",
+      "shots/portico-and-slots.png",
+      "shots/roof-and-stage-tower.png"
+    ],
+    "notes": "From the west corner the model shows what the open photograph shows: a pale block with narrow dark slots, a teal lintel and a gold grille over each, a gold lattice at the corner, two grooved cornices with a dark band between them and the square stage tower set back above. The five round columns of the side portico stand under one long teal lintel. No holes or torn faces from any of the four turntable sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b91de5e5143f5c30d3b353f8d3624c3b02fe0dd3fe6539a5455ef2494cb39b77",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-corner-from-the-road.png",
+      "shots/shared/entrance-side.png",
+      "shots/shared/portico-and-slots.png",
+      "shots/shared/roof-and-stage-tower.png"
+    ],
+    "notes": "The shared sandstone gives the walls a small coursed pattern where the real walls have large smooth slabs; the colour is right. Teal and gold stay clear on the lit and the shaded sides, the glass is dark blue-grey and the roof plain pale concrete."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f0581bc3759b3043104d730e4e9c2710df77ac9e489d56d4c4f07103bfad2e43",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-corner-from-the-road.png",
+      "medium-fi/entrance-side.png",
+      "medium-fi/portico-and-slots.png",
+      "medium-fi/roof-and-stage-tower.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance the cornice grooves, the grilles and the portico read at noon and late in both modes. At block and skyline distance the teal line, the column rhythm and the stage tower remain; the far levels lose the grille pattern and the roof slits only. The four transition frames keep the outline."
+  },
+  "captureReportHash": "sha256:31b23c1225f6af83a222e7d0f3a97e7d6c284363bd60d993f5f7a0a71d666080",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Grand Théâtre National, Dakar: the theatre block with its porticoes and steps, without the fence, car park and garden",
+    "notes": "The south-west and north-west sides are measured in one photograph with the mapped outline as scale. The north-east side repeats the south-west one. The entrance side is not shown in any open photograph and repeats the measured portico, so its columns and doors are an assumption."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC BY 4.0 photograph for the appearance, OpenStreetMap for the outline, heading and side of the entrance."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:774f2a5b8f924d65d620fb8287bc4fb8a5c1fc5b89d43b0346b07e36ee34ad0b",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:a1aac5f1c871fd0f5475d32fb5dfff26b9ff03cb14954fea6815ac730f183462",
+        "bytes": 65208,
+        "gzipBytes": 9443,
+        "triangles": 818,
+        "cpuBytes": 63804,
+        "gpuBytes": 63804,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:cf40904b05579db63583d1a0f1c673ac2b9fd421c4203c670217db729ee41af3",
+        "bytes": 111684,
+        "gzipBytes": 19550,
+        "triangles": 1410,
+        "cpuBytes": 105660,
+        "gpuBytes": 105660,
+        "errorMeters": 3,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:0ffb10f0ea627121ecb4fbfcafedaf3c113d3ddf7d450494d9fecd070be408f7",
+        "bytes": 233244,
+        "gzipBytes": 43481,
+        "triangles": 2742,
+        "cpuBytes": 230328,
+        "gpuBytes": 230328,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:0ffb10f0ea627121ecb4fbfcafedaf3c113d3ddf7d450494d9fecd070be408f7",
+        "bytes": 233244,
+        "gzipBytes": 43481,
+        "triangles": 2742,
+        "cpuBytes": 230328,
+        "gpuBytes": 230328,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-corner-from-the-road.png, medium-fi/entrance-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The entrance side and the north-east side are not shown in an open photograph; they repeat the measured south-west side.",
+    "The shared sandstone draws small courses instead of large slabs.",
+    "The open terrain slopes by about 5 m where the photograph shows a flat yard."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3e54136f005635b3ac36bb9dc0ab577a4864b7d5f7bad8977a0350ea5752e3d9",
+    "sourceHash": "sha256:f7ca062b46825498d5ffc50d350b6ae2b3071f848780faf9975f4aed0a31beb6",
+    "runtimeHash": "sha256:43824aabc8061a9aae37978f3f5b51ce9f1eba70d6c1a56ec9d0eec802d825f3",
+    "placementHash": "sha256:0902dc11361b129b5ea0c2c3e8a1a28efef52815310f620e64e8ae5bb81080ee",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "grand.theatre.national.dakar",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:7794be5b49ddb8e3d6d43030d4ecb005ec4b686dc4c3fcb587c78d5601d0297d",
+    "notes": "The plan lies on the mapped rectangle of way 234204438 with an overlap of 0.955; only cornices and steps reach past it. The front looks south-east to the mapped entrance. No road or path crosses the model and the mapped block is removed. The open terrain slopes across the site, so the floor is set to the forecourt in front of the entrance: the foundation stays about 2 m below the ground along the whole rim, the west corner shows about 3 m of base, and at the north corner the ground stands about 2 m up the wall."
+  }
+}

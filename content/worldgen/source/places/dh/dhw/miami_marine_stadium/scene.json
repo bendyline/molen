@@ -37,7 +37,7 @@
           "pos": [
             0,
             -0.13,
-            0
+            -99
           ],
           "rot": [
             0,
@@ -48,13 +48,44 @@
           "scale": [
             440,
             0.2,
-            360
+            170
           ]
         },
         "renderable": {
           "kind": "primitive",
           "ref": "box",
           "materialRef": "palette:#b4b2a8",
+          "shadows": {
+            "receive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "water",
+      "components": {
+        "transform": {
+          "pos": [
+            0,
+            -2.15,
+            120
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            440,
+            0.2,
+            270
+          ]
+        },
+        "renderable": {
+          "kind": "primitive",
+          "ref": "box",
+          "materialRef": "palette:#5d8a88",
           "shadows": {
             "receive": true
           }
@@ -91,16 +122,16 @@
   "camera": {
     "mode": "fixed",
     "position": [
-      42,
-      24,
-      92
+      -14,
+      1.7,
+      -98
     ],
     "lookAt": [
-      1,
-      6.5,
-      0
+      -14,
+      8,
+      -30
     ],
-    "fov": 49
+    "fov": 36
   },
   "physics": {
     "engine": "none"

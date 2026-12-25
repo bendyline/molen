@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fundacao_ibere_camargo_porto_alegre",
+  "inputHash": "sha256:883638d98eb407006c7c7b3a1bbcd8803194bf1f49eafe44169b5003a8da7198",
+  "sourceHash": "sha256:e5391296ba379383bda9ba80958b6ad4ba96fe145f7a806a426deb5572df8aca",
+  "runtimeHash": "sha256:d7539d764fcab30293f61684ea7bcf0de54b55f3f540e8e76d7263910ccee17c",
+  "placementHash": "sha256:f6e4052629b68c8e404048b8a8e1d47ebeb0c93b914bbefeae376af816b66059",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "porto.alegre.fundacao.ibere.camargo",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "porto.alegre.fundacao.ibere.camargo",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -148.5,
+    "baseElevation": 12.48,
+    "groundAtAnchor": 12.4,
+    "siteGrades": [
+      "Fundação Iberê Camargo terrace"
+    ],
+    "planM2": 722,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.936,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/6781092",
+          "id": 52776564914340,
+          "areaM2": 676,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.52,
+      "gapP95": -1.97,
+      "gapMax": -1.95,
+      "zeroMin": -6.91,
+      "zeroP50": 0.08,
+      "zeroMax": 0.64,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.48,
+      "groundAtAnchor": 12.4,
+      "gapP50": -2.52,
+      "gapMax": -1.95,
+      "zeroMin": -6.91,
+      "zeroP50": 0.08,
+      "zeroMax": 0.64,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped relation 6781092 with an overlap of 0.935, the ramps follow the mapped void, and no street, path or neighbor is crossed. A new site grade makes the terrace, the void and the strip before the café buildings level at 12.4 m, 0.1 m under the model's floor, as in the photographs of 2021 and 2023, and lowers the pavement in front to 11.7 m where the short ramp comes down. The wooded slope behind the building keeps its height. The edge walls reach 2 m or more into the ground on both terrains, also as the viewer draws it."
+}

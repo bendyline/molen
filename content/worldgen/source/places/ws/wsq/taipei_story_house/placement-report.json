@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.taipei_story_house",
+  "inputHash": "sha256:7237cf75f50a070929b88b3ab3c9c93adbc5926a67608e117802e056cba982d2",
+  "sourceHash": "sha256:36df3324c8698919786b646967e4f8550d20819684872720bd4e02297edaab3b",
+  "runtimeHash": "sha256:6dc56e54dc17fb14a0870aea4bc270b2207b214128a5967ba965cfa41cd9eaaa",
+  "placementHash": "sha256:157e06e03476840fbf6dc8d8aab782bdd3d47ba2bcf15de80eae62101661ac66",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "taipei-story-house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "taipei-story-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -67,
+    "baseElevation": 8.26,
+    "groundAtAnchor": 8.01,
+    "siteGrades": [],
+    "planM2": 211,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/441102729",
+          "id": 35184813191561,
+          "areaM2": 180,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.05,
+      "gapP95": -0.97,
+      "gapMax": -0.07,
+      "zeroMin": -0.02,
+      "zeroP50": 0.25,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.93,
+      "groundAtAnchor": 8.31,
+      "gapP50": -0.62,
+      "gapMax": -0.01,
+      "zeroMin": 0.07,
+      "zeroP50": 0.67,
+      "zeroMax": 0.99,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The setting takes away way 441102729 (180 m2), the mapped villa, which the model covers completely with a centre offset of 0.1 m; the small rest of the model plan is the round entrance steps on the west side, which the map does not draw. The gallery blocks in the south stay. The ground lies between 0.3 m under and level with the base all round, the foundation reaches 1.3 m down, and no point of the rim hangs: the nearest margin is 0.07 m at the steps on the planet terrain and 0.01 m on the regional one, so the entrance side sits right on the garden path."
+}

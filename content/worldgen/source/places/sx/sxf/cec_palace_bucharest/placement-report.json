@@ -1,0 +1,137 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cec_palace_bucharest",
+  "inputHash": "sha256:505d7c84452b00669fc60bf401f7256b19cf2d1ee667089863fd35dc1c850793",
+  "sourceHash": "sha256:7927a74cef5afe8923f8a1338c6ae836e6ed2ca301201cd9f1ba67baa17c75d9",
+  "runtimeHash": "sha256:0e061365018f50a0907a303535c459cd0e0cb494f4db63a9aff7487b5b6de0e7",
+  "placementHash": "sha256:eda90044ecca4175d1fa675ad55422ed74defb23c15c1cc2f463e3c9e83f179e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "cec.palace.bucharest",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cec.palace.bucharest",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 78.2,
+    "baseElevation": 86.25,
+    "groundAtAnchor": 86.15,
+    "siteGrades": [
+      "CEC Palace, Bucharest, palace ground, forecourt and the streets round it"
+    ],
+    "planM2": 2553,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/973712798",
+          "id": 35185345801630,
+          "areaM2": 2400,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898118",
+          "id": 35185029986950,
+          "areaM2": 256,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13104092",
+          "id": 52776571237340,
+          "areaM2": 222,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898191",
+          "id": 35185029987023,
+          "areaM2": 157,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898199",
+          "id": 35185029987031,
+          "areaM2": 148,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898194",
+          "id": 35185029987026,
+          "areaM2": 129,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898123",
+          "id": 35185029986955,
+          "areaM2": 121,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898124",
+          "id": 35185029986956,
+          "areaM2": 115,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898120",
+          "id": 35185029986952,
+          "areaM2": 112,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898189",
+          "id": 35185029987021,
+          "areaM2": 102,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898193",
+          "id": 35185029987025,
+          "areaM2": 102,
+          "covered": 1
+        },
+        {
+          "osm": "way/657898101",
+          "id": 35185029986933,
+          "areaM2": 98,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.74,
+      "gapP95": -0.75,
+      "gapMax": -0.65,
+      "zeroMin": 0.02,
+      "zeroP50": 0.56,
+      "zeroMax": 1.84,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 86.25,
+      "groundAtAnchor": 86.15,
+      "gapP50": -2.74,
+      "gapMax": -0.65,
+      "zeroMin": 0.02,
+      "zeroP50": 0.56,
+      "zeroMax": 1.84,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The palace lies on way 973712798 (overlap 0.94, no centre offset), its portal toward Calea Victoriei in the east, clear of Strada Lipscani to the north and the lane to the south; the mapped building and its parts are removed and no road runs through it. A site grade now levels the forecourt and the street at 86.25 m, where the open terrain climbed by more than 5 m along the front, and lets the ground fall by 1.85 m to the rear wall. No part of the rim floats on either terrain: the foot of the walls is 0.65 m or more below the ground everywhere, and the model's zero stands 0.02 m above the ground at the front and 1.84 m at the rear, where the plain base shows as a plinth. The ground height is an estimate after photographs and the streets around."
+}

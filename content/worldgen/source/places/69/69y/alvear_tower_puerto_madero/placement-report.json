@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.alvear_tower_puerto_madero",
+  "inputHash": "sha256:7c0bdd0d4b1ae755d451c4464d94efad5f8589630597f781689e12e1aea4056a",
+  "sourceHash": "sha256:79c4731701b94e409f10068fc32daa8974db2555e2e6e0767be761950080e613",
+  "runtimeHash": "sha256:16f57eca4a3e4d35fffba50b8fedd4ba0a9b9172bcb896d5610aa81ab62b603c",
+  "placementHash": "sha256:b55358230c59816f9deec471d3b4269182185ff2ada7365f1d700d7f7e03110e",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "alvear.tower.puerto.madero",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "alvear.tower.puerto.madero",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 95.9,
+    "baseElevation": 6.1,
+    "groundAtAnchor": 5.08,
+    "siteGrades": [
+      "Alvear Tower Azucena Villaflor frontage and north arrival"
+    ],
+    "planM2": 1315,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 2.9,
+      "buildings": [
+        {
+          "osm": "way/472831272",
+          "id": 35184844920104,
+          "areaM2": 1110,
+          "covered": 1
+        },
+        {
+          "osm": "way/472854925",
+          "id": 35184844943757,
+          "areaM2": 1064,
+          "covered": 1
+        },
+        {
+          "osm": "way/472854924",
+          "id": 35184844943756,
+          "areaM2": 662,
+          "covered": 1
+        },
+        {
+          "osm": "way/472867141",
+          "id": 35184844955973,
+          "areaM2": 550,
+          "covered": 1
+        },
+        {
+          "osm": "way/472867140",
+          "id": 35184844955972,
+          "areaM2": 522,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.39,
+      "gapP95": 6.06,
+      "gapMax": 6.3,
+      "zeroMin": -0.33,
+      "zeroP50": 0.18,
+      "zeroMax": 0.93,
+      "floatingRimShare": 0.16
+    }
+  },
+  "notes": "All five mapped parts of the tower (ways 472831272, 472854925, 472854924, 472867141 and 472867140) lie wholly under the model and are removed by the cutout; the overlap is 0.847 with a centre offset of 2.9 m because the arrival canopy reaches out to the north toward the street. The edge of that canopy, 6.1 to 6.3 m up, is the whole red rim of 16 percent. The walls are embedded, 1.39 m at the middle value, on the corrected frontage grade. No street runs through. The tower now shows from zoom level 11, which only changes how far away it appears."
+}

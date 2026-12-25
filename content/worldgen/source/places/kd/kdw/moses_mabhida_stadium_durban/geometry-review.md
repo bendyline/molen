@@ -1,11 +1,15 @@
-# Moses Mabhida Stadium exterior review
+# Moses Mabhida Stadium geometry review
 
-The 340 m arch, split southern feet and elliptical white membrane remain legible at all levels. The source matches the architect’s 105 m apex, with the city’s 106 m measurement recorded separately.
+Rebuilt on 24 December 2026. The older model stood 26 degrees off the mapped axis, had one height for the whole rim and a closed bowl. The new one follows the mapped edge, roof opening and arch.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+| Level | Triangles | Budget |
+| --- | ---: | ---: |
+| skyline | 900 | 1000 |
+| district | 3936 | 4000 |
+| street and closeup | 10988 | 16000 |
 
-Source hash sha256:2d929dc6812befe2562a63eab615adcd96992e36fb319293e3654032997a1d63
-
-Staged runtime hash sha256:411d5158d11bec1909d7a4beebb2d752afe04adcd291deade58cdd712a3c5810
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+- Plan: outer edge, roof opening, the middle lines of the arch and both southern legs, and the edge of the raised platform with the opening in it from OpenStreetMap.
+- Arch: published span 340 m; published heights are 104, 105 and 106 m, the model reaches 106 m at the top edge.
+- Rim, roof points and platform height: read from a frontal panorama taken on the northern plaza. Its scale comes from people, the mapped foot and the published arch height.
+- Left out: the narrow promenade that leads on from the platform to the north-west.
+- Estimated: seating tiers and their colors, the slope of the southern way in, spacing of the beams between the legs, facade blades.

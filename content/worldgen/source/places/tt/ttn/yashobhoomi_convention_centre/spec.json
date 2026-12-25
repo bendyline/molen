@@ -10,9 +10,9 @@
     "longitude": 77.0457614666811,
     "latitude": 28.55506072574928
   },
-  "visualBrief": "Blue and copper-toned projecting roof folds above pearl-white folded star screens, recessed glazed entries and broad plaza stairs.",
+  "visualBrief": "A long hall clad in pale star-perforated panels under a thin flat roof that flares out on all four sides over a dark steel lattice, with a wide open entrance above a stepped terrace and a slanted copper-brown drop-off canopy with a stepped, star-clad gable on the northeast side.",
   "sourceFacts": {
-    "heightMeters": 47.4,
+    "heightMeters": 41.75,
     "publishedRoofSlabHeightMeters": 41.75,
     "publishedFootprintSquareMeters": 14755.5,
     "publishedBuiltConventionAreaSquareMeters": 73000,
@@ -21,20 +21,20 @@
   },
   "actualBounds": {
     "min": [
-      -88.09566497802734,
-      -2.75,
-      -44.125
+      -87.59204864501953,
+      -3.5,
+      -46.619998931884766
     ],
     "max": [
-      88.09528350830078,
-      47.400001525878906,
-      81
+      128,
+      41.75,
+      61.012569427490234
     ]
   },
   "size": [
-    176.19094848632812,
-    50.150001525878906,
-    125.125
+    215.59204864501953,
+    45.25,
+    107.632568359375
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -47,16 +47,6 @@
     {
       "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -76,13 +66,14 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Yashobhoomi_%E2%80%93_India_International_Convention_and_Expo_Centre,_Delhi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Yashobhoomi_-_IICC.jpg",
     "https://www.cpkukreja.com/architecture/yashobhoomi-new-delhi.html",
     "https://mirugrc.com/projects/yashobhoomi",
     "https://besconsultants.net/blogs/relevant-projects/yashobhoomi-convention-center-new-delhi-iicc",
     "https://iiccl.dpiit.gov.in/public/storage/events/pdf/270825045938-Urban-Design-Guidelines.pdf#page=96",
     "https://www.iiccnewdelhi.com/public/storage/media/YASHOBHOOMI-Organisers%20Guide.pdf#page=11",
     "https://www.theisn.org/wcn/wp-content/uploads/sites/7/2024/09/Working-Mannual-V.10.1.pdf#page=61",
-    "https://commons.wikimedia.org/wiki/File:Yashobhoomi_-_IICC.jpg",
     "https://en.wikipedia.org/wiki/Yashobhoomi",
     "https://www.openstreetmap.org/way/563433017",
     "https://build.protomaps.com/20261208.pmtiles",
@@ -122,7 +113,7 @@
       },
       "screen": {
         "slot": "trim",
-        "graph": "concrete_panel",
+        "localRef": "palette:#ffffff",
         "roughness": 0.82,
         "metallic": 0
       },
@@ -131,12 +122,6 @@
         "graph": "metal_bronze_cast",
         "roughness": 0.68,
         "metallic": 0.22
-      },
-      "cobalt": {
-        "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.65,
-        "metallic": 0.16
       },
       "edge": {
         "slot": "trim",
@@ -149,12 +134,6 @@
         "localRef": "palette:#ffffff",
         "roughness": 0.24,
         "metallic": 0.2
-      },
-      "lawn": {
-        "slot": "foundation",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.97,
-        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -176,7 +155,7 @@
           },
           "screen": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "localRef": "palette:#ffffff",
             "roughness": 0.82,
             "metallic": 0
           },
@@ -185,12 +164,6 @@
             "graph": "metal_bronze_cast",
             "roughness": 0.68,
             "metallic": 0.22
-          },
-          "cobalt": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.65,
-            "metallic": 0.16
           },
           "edge": {
             "slot": "trim",
@@ -203,12 +176,6 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.24,
             "metallic": 0.2
-          },
-          "lawn": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.97,
-            "metallic": 0
           }
         }
       },
@@ -230,7 +197,7 @@
           },
           "screen": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "localRef": "palette:#ffffff",
             "roughness": 0.82,
             "metallic": 0
           },
@@ -239,12 +206,6 @@
             "graph": "metal_bronze_cast",
             "roughness": 0.68,
             "metallic": 0.22
-          },
-          "cobalt": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.65,
-            "metallic": 0.16
           },
           "edge": {
             "slot": "trim",
@@ -257,12 +218,6 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.24,
             "metallic": 0.2
-          },
-          "lawn": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.97,
-            "metallic": 0
           }
         }
       },
@@ -284,7 +239,7 @@
           },
           "screen": {
             "slot": "trim",
-            "graph": "concrete_panel",
+            "localRef": "palette:#ffffff",
             "roughness": 0.82,
             "metallic": 0
           },
@@ -293,12 +248,6 @@
             "graph": "metal_bronze_cast",
             "roughness": 0.68,
             "metallic": 0.22
-          },
-          "cobalt": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.65,
-            "metallic": 0.16
           },
           "edge": {
             "slot": "trim",
@@ -311,12 +260,6 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.24,
             "metallic": 0.2
-          },
-          "lawn": {
-            "slot": "foundation",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.97,
-            "metallic": 0
           }
         }
       }
@@ -325,76 +268,91 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The venue's 41.75 m design roof slab height and 14,755.5 m² coverage constrain the model. The canopy extent, apex elevation and arrangement of the folded panels are visual estimates.",
-    "The recipe represents the main Convention Centre and its immediate stepped forecourt. The attached exhibition halls and metro structures use the native map.",
-    "The 174.8 by 92.6 m map frame covers the convention wing. The reviewed 214 m site datum fits the retained terrain with a bounded pavement grade at the stairs."
+    "The published 41.75 m roof level is the top of the model. Levels and depths below it are measured from two open photographs, about one metre either way.",
+    "The recipe represents the Convention Centre wing, its terrace and stair, and the northeast drop-off canopy. The foyer and the exhibition halls behind it stay on the native map; the second slanted canopy at the foyer entrance is not modelled.",
+    "The depth of the drop-off canopy beyond 57 m, the ramp and the number of steps are estimates. The roof surface is not visible in any open photograph and is drawn plain.",
+    "The model follows the 214 m forecourt grade. The open terrain rises 2 to 3 m above that level on the northeast side."
   ],
   "qaCameras": [
     {
       "name": "plaza-approach",
       "position": [
-        -105,
-        42,
-        165
+        -70,
+        26,
+        150
       ],
       "lookAt": [
-        0,
-        21,
-        11
-      ],
-      "fov": 51
-    },
-    {
-      "name": "canopy-creases",
-      "position": [
-        102,
-        122,
-        128
-      ],
-      "lookAt": [
-        0,
-        25,
-        3
-      ],
-      "fov": 54
-    },
-    {
-      "name": "service-and-roof",
-      "position": [
-        115,
-        100,
-        -144
-      ],
-      "lookAt": [
-        0,
-        21,
-        0
+        10,
+        17,
+        10
       ],
       "fov": 52
     },
     {
-      "name": "glazed-entrance",
+      "name": "drop-off-corner",
       "position": [
-        16,
-        8,
-        103
+        153,
+        6,
+        66
       ],
       "lookAt": [
-        -15,
-        19,
-        42
+        77,
+        20,
+        4
       ],
-      "fov": 65
+      "fov": 66
+    },
+    {
+      "name": "southwest-side",
+      "position": [
+        -215,
+        14,
+        18
+      ],
+      "lookAt": [
+        -70,
+        20,
+        -4
+      ],
+      "fov": 38
+    },
+    {
+      "name": "roof-and-foyer-side",
+      "position": [
+        150,
+        92,
+        -150
+      ],
+      "lookAt": [
+        10,
+        14,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entrance-terrace",
+      "position": [
+        -20,
+        8,
+        92
+      ],
+      "lookAt": [
+        4,
+        16,
+        30
+      ],
+      "fov": 66
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 10838,
-    "vertices": 26998,
-    "materials": 8,
-    "bytes": 1106536,
-    "sha256": "sha256:1ab69dfcf7f15da520e179d14431f6c358dbae483027e8a1bb23c51e527237d1"
+    "triangles": 12812,
+    "vertices": 27626,
+    "materials": 6,
+    "bytes": 1151900,
+    "sha256": "sha256:ca5e264de6b688a14606225a9ae8db1fb2812cb7f8fe3f6e29f5c1b90736fd28"
   }
 }

@@ -290,6 +290,8 @@ export function serviceCore(out, colors, core, section, lod) {
     F = section.floorYs[0],
     T = core.topY;
   if (lod === 0) {
+    // The walls reach up to the sloping roof.
+    const eave = (z) => T + core.roofRise * (z / W + 0.5);
     for (const z of [-W / 2, W / 2])
       doubleFace(
         o,
@@ -297,8 +299,8 @@ export function serviceCore(out, colors, core, section, lod) {
         [
           [0, F, z],
           [L, F, z],
-          [L, T, z],
-          [0, T, z],
+          [L, eave(z), z],
+          [0, eave(z), z],
         ],
         [0, 0, z < 0 ? -1 : 1],
       );
@@ -313,8 +315,8 @@ export function serviceCore(out, colors, core, section, lod) {
           [
             [x, F, a],
             [x, F, b],
-            [x, T, b],
-            [x, T, a],
+            [x, eave(b), b],
+            [x, eave(a), a],
           ],
           [x === 0 ? -1 : 1, 0, 0],
         );
@@ -348,7 +350,9 @@ export function serviceCore(out, colors, core, section, lod) {
     for (const y of lod === 1 ? [F, section.floorYs.at(-1)] : section.floorYs) {
       const low = y + section.coreSlitBottom,
         high = Math.min(T, y + section.coreSlitTop);
-      if (low > bottom) o.box('core', [x, bottom, a], [x + t, Math.min(low, T), b]);
+      // Near by, the sill of the ground floor is the dark one; it is drawn once only.
+      if (low > bottom)
+        o.box(lod > 1 && y === F ? 'inside' : 'core', [x, bottom, a], [x + t, Math.min(low, T), b]);
       bottom = Math.max(bottom, high);
     }
     if (bottom < T) o.box('core', [x, bottom, a], [x + t, T, b]);
@@ -386,13 +390,6 @@ export function serviceCore(out, colors, core, section, lod) {
     ],
     [0, 0, 1],
   );
-  if (lod > 1)
-    for (const x of [0, L - t])
-      o.box(
-        'inside',
-        [x, F, -section.coreSlitWidth / 2],
-        [x + t, F + section.coreSlitBottom, section.coreSlitWidth / 2],
-      );
   return {
     hollow: true,
     wholeLength: L,
@@ -416,8 +413,8 @@ export function lowHall(out, colors, hall, section, lod) {
       -R * Math.sin((Math.PI * i) / count),
     ]);
   ring.push([R, D], [-R, D]);
+  // The plinth in house-model.mjs closes the floor below.
   o.cap('concrete', ring, F);
-  o.cap('concrete', ring, F - section.slabThickness, false);
   if (lod === 0) {
     for (let i = 0; i < ring.length; i++) {
       const a = ring[i],
@@ -459,7 +456,8 @@ export function lowHall(out, colors, hall, section, lod) {
       v = [-u[1], u[0]],
       wall = tools(local(outLocal, a, u, v), colors),
       w = section.hallPierWidth;
-    wall.box('concrete', [0, F, 0], [Math.min(w, len / 3), T, section.coreWallThickness]);
+    // The beam above covers the pier's top.
+    columnSides(wall, 'concrete', [0, F, 0], [Math.min(w, len / 3), T, section.coreWallThickness]);
     wall.box('concrete', [0, T - section.hallBeamDepth, 0], [len, T, section.coreWallThickness]);
     wall.box('concrete', [0, F, 0], [len, F + section.hallSillHeight, section.coreWallThickness]);
     if (lod > 1 && i < count && i % hall.retainedRoofEvery === 0) {

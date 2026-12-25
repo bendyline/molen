@@ -1,18 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-  "inputHash": "sha256:3c0c85a71d1cd51a690719313de6d35f38524353b1b999151b7fa2d0310a3b32",
-  "sourceHash": "sha256:93af7430258077420d572895fdab5f3969b38f803d1684df7f4bfe2fbdf8c981",
-  "runtimeHash": "sha256:bf21552333d158c4c29846240bbd4aa045679ebb5fd4f2eaf2ff748135fdde63",
+  "inputHash": "sha256:8438c703048faad5c1aa3ccd2680b1f3363b825022da5cd2d371fb3ea2c7fd77",
+  "sourceHash": "sha256:afbfdd4bd08bd98fe78ac5b2460245911a1a8dd69218e6778c2d712bb20baf06",
+  "runtimeHash": "sha256:2a79e004e9ddbda8f1958d809efc7abfecd8835cc99b66ea9bcaf8ce07e919c1",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
-  "footprintEvidenceHash": "sha256:5c28459a601670674c2c5e3953a001b8b9bded9f63ea4ea708cefd08545e69a8",
-  "footprintLabel": "Actual full bridge centreline/pylons; estimated deck width/footing envelope",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:2e4541d2fab0017ea04153c0d230a94331f75382cc1dd1e3eeaedf8f08726934",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:f4a8dcd739c9b5dbd5e583cb75a2cb8ba94068dfa56f96cd860b59240cd0bb52",
+  "footprintLabel": "Bridge axis and an envelope of 16 m, not the model outline",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:9272707d0d96fd327557c4dd3ca22217121dd6dc856472394b40cfd6dc1fab19",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
@@ -30,63 +28,46 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:c42840bd2d0f2a2c5eaec88b37e304d992659d0ce408c5f03864fd7a0ada21ab",
+      "hash": "sha256:acd9b5941e707a900e99a973fd8e0b35480d78afa73454d9e64df1c2c75e59b5",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -96,68 +77,51 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:1933efd9dd89530e5270f0a401bbab052d796e44f02041012f72ee161a201572",
+      "hash": "sha256:66e70807e26ce3d602897083f76721b25ece9e321e5b1e1db51d3a1c6ad4563f",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -167,68 +131,51 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:415039cef3802638b5b9730da0886fa17d2dd61a5496319d8ee0a70c1421786a",
+      "hash": "sha256:2543b67d11e6f2dddc015ac40a361357845192bf2f514ed322662148a0ac0f4d",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -238,68 +185,51 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:4898c568b8a3496171ff1b5383e3d04a418a8d0752f837b14d406f8233616c2d",
+      "hash": "sha256:9171acd769a8b7013759817c8b96d147cb9f877a7c0f150570e150b3f0f84115",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -309,21 +239,21 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
-      "path": "shots/shared/whole-three-span-red-towers-cables-water-pipes-and-abutments.png",
-      "hash": "sha256:5cc08158969211409ad48ebe6188285da528690a6c2b59fb4ddc781af0e367c1",
+      "path": "shots/shared/whole-bridge-from-the-north.png",
+      "hash": "sha256:546942ef41adab85f0f8e2e623f4d22128f7c9fe3c48b9995a87be3e4cf461d9",
       "camera": {
-        "name": "whole-three-span-red-towers-cables-water-pipes-and-abutments",
+        "name": "whole-bridge-from-the-north",
         "position": [
-          225,
-          100,
-          230
+          7,
+          45,
+          -260
         ],
         "lookAt": [
-          0,
+          7,
           8,
           0
         ],
@@ -331,56 +261,39 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -390,157 +303,61 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
-      "path": "shots/shared/south-elevation-two-native-pylons-fan-and-sagging-cable-system.png",
-      "hash": "sha256:d88a8792f96a259b31fa37fc09eb350f38f1af6ed83bdc81d53f3696631d6343",
+      "path": "shots/shared/from-the-west-bank.png",
+      "hash": "sha256:4ece07be94525d034a98878db9356325edf7097880357ca633d9bf399ae0dcfc",
       "camera": {
-        "name": "south-elevation-two-native-pylons-fan-and-sagging-cable-system",
+        "name": "from-the-west-bank",
         "position": [
-          10,
-          15,
-          210
+          -119,
+          0,
+          -103
         ],
         "lookAt": [
-          10,
-          10,
-          0
-        ]
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": -0.24470653615227814,
-        "meshes": 5,
-        "triangles": 47584,
-        "bounds": {
-          "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
-          ],
-          "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
-        },
-        "loads": [
-          "molen.worldgen.structure.puente_colgante_de_santa_fe"
-        ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1,
-          "molen.worldgen.material.concrete_plain": 1
-        },
-        "draws": 6,
-        "renderedTriangles": 47586
-      }
-    },
-    {
-      "path": "shots/shared/eastern-red-lattice-tower-three-arched-openings-and-concrete-pier.png",
-      "hash": "sha256:f7255b6f524842b96dbd1792552a94b6abf4dbc92691f71b24e3d5c4dfe7314a",
-      "camera": {
-        "name": "eastern-red-lattice-tower-three-arched-openings-and-concrete-pier",
-        "position": [
-          111.73427803146059,
+          -35,
           12,
-          30
-        ],
-        "lookAt": [
-          87.73427803146059,
-          10,
           0
-        ]
+        ],
+        "fov": 60
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -550,157 +367,61 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
-      "path": "shots/shared/road-through-western-tower-open-portals-sidewalks-and-rails.png",
-      "hash": "sha256:0a294e8aa3a6e83c4902cd383efad7efc98c6be696b5c873cd8b2fce19a36d3c",
+      "path": "shots/shared/west-tower-and-pier.png",
+      "hash": "sha256:b45474f473703dfa08a44d62f52d12a4e3333c3e48428f5035334af92b8d1722",
       "camera": {
-        "name": "road-through-western-tower-open-portals-sidewalks-and-rails",
+        "name": "west-tower-and-pier",
         "position": [
-          -91.5825602318821,
-          5.5,
-          0
+          -104,
+          3,
+          -28
         ],
         "lookAt": [
-          -36.5825602318821,
-          6.5,
-          0
-        ]
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "heading": -0.24470653615227814,
-        "meshes": 5,
-        "triangles": 47584,
-        "bounds": {
-          "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
-          ],
-          "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
-          ]
-        },
-        "reviewGroundY": 0,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
-        },
-        "loads": [
-          "molen.worldgen.structure.puente_colgante_de_santa_fe"
-        ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.gravel": 1,
-          "molen.worldgen.material.concrete_plain": 1
-        },
-        "draws": 6,
-        "renderedTriangles": 47586
-      }
-    },
-    {
-      "path": "shots/shared/main-cable-clamps-suspenders-and-fan-stays.png",
-      "hash": "sha256:7300fccf20d6f60ecc9d16a37c46449d00eb28c61f93c41fdb317375fdb8eaeb",
-      "camera": {
-        "name": "main-cable-clamps-suspenders-and-fan-stays",
-        "position": [
-          25,
-          20,
-          19
-        ],
-        "lookAt": [
-          25,
+          -70.2,
           14,
-          4.6
-        ]
+          0
+        ],
+        "fov": 62
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -710,77 +431,61 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
-      "path": "shots/shared/large-water-pipes-underdeck-cross-girders-and-iron-railings.png",
-      "hash": "sha256:7812ac2bec96a28cb9ed52f67b498cd52994cc7f7b5c0dadc4e919d8f4e4ff9d",
+      "path": "shots/shared/on-the-road-toward-the-tower.png",
+      "hash": "sha256:390ae9601252b98252c0a47b4192e712c519d8eaab155b5d39f3b2f91d45c7e9",
       "camera": {
-        "name": "large-water-pipes-underdeck-cross-girders-and-iron-railings",
+        "name": "on-the-road-toward-the-tower",
         "position": [
-          67.73427803146059,
-          2,
-          18
+          -102.2,
+          6,
+          1.5
         ],
         "lookAt": [
-          57.73427803146059,
-          2.8,
-          4.5
-        ]
+          -70.2,
+          13,
+          0
+        ],
+        "fov": 58
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -790,77 +495,61 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
-      "path": "shots/shared/western-abutment-cable-anchors-and-full-side-span.png",
-      "hash": "sha256:90b5cb9644a155ab1e2c8022babb25bbdbe5d7e57b13797d545d87c42e3a1428",
+      "path": "shots/shared/pipes-railing-and-hangers.png",
+      "hash": "sha256:a2621870d6322725364742a7d521babeae11d382fbc14f7ade5ef34412766d62",
       "camera": {
-        "name": "western-abutment-cable-anchors-and-full-side-span",
+        "name": "pipes-railing-and-hangers",
         "position": [
-          -174.66170371562484,
-          15,
-          29
+          42.849999999999994,
+          1.4,
+          -17
         ],
         "lookAt": [
-          -131.66170371562484,
-          7,
-          0
-        ]
+          66.85,
+          5,
+          -4
+        ],
+        "fov": 55
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -870,68 +559,61 @@
           "molen.worldgen.material.concrete_plain": 1
         },
         "draws": 6,
-        "renderedTriangles": 47586
+        "renderedTriangles": 37372
       }
     },
     {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:2c7be45ec297c638e8d28cea7161e33e4b673175872a33f7202d37b881db8efc",
+      "path": "shots/shared/east-end-portal.png",
+      "hash": "sha256:3786254540aea2a0a70f69dbc71f9eabed8a20851fb5cf09a2f8f86f1c979173",
       "camera": {
-        "name": "placement",
-        "placement": true
+        "name": "east-end-portal",
+        "position": [
+          120.5,
+          10,
+          -26
+        ],
+        "lookAt": [
+          154.5,
+          4,
+          0
+        ],
+        "fov": 48
       },
       "state": {
         "asset": "molen.worldgen.structure.puente_colgante_de_santa_fe",
-        "mode": "geographic-flat-terrain",
-        "placementId": "puente-colgante-de-santa-fe",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
           0,
           0,
           0
         ],
-        "heading": -0.24470653615227814,
+        "heading": 0,
         "meshes": 5,
-        "triangles": 47584,
+        "triangles": 37370,
         "bounds": {
           "min": [
-            -155.35046504631993,
-            -7.300000190734863,
-            -45.49909991574609
+            -159.39999389648438,
+            -7.599999904632568,
+            -11.5
           ],
           "max": [
-            155.2429940083754,
-            25.71756935119629,
-            45.929481787371486
+            159.3000030517578,
+            33.70000076293945,
+            11.399999618530273
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "41142d17-0c1a-48c1-8ca0-ec827c0ad9c8",
-          "worldgen:matgraph:molen.worldgen.material.gravel": "b53ed552-10f1-4750-9163-e0643e78b68b",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "69dedff4-7b3d-492f-a51d-5725a5e544ab"
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "99ce057d-ba37-4c89-a7b8-7be141ab713a",
+          "worldgen:matgraph:molen.worldgen.material.gravel": "783ba103-4d29-4d53-83ac-5c0a1541a24d",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "a07b035e-d0c3-4dd7-8e93-e967c33ff076"
         },
         "loads": [
           "molen.worldgen.structure.puente_colgante_de_santa_fe"
         ],
-        "selectionBounds": [
-          -60.68263869560488,
-          -31.64121023645436,
-          -60.679937504395134,
-          -31.638910549327104
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "puente-colgante-de-santa-fe",
-            "coordinate": [
-              -60.68290210416291,
-              -31.639717272480745
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "puente-colgante-de-santa-fe"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
@@ -940,8 +622,8 @@
           "molen.worldgen.material.gravel": 1,
           "molen.worldgen.material.concrete_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 47586
+        "draws": 6,
+        "renderedTriangles": 37372
       }
     }
   ],

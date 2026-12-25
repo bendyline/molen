@@ -21,13 +21,13 @@
     ],
     "max": [
       56.156402587890625,
-      19.414926528930664,
+      21.553321838378906,
       8.716148376464844
     ]
   },
   "size": [
     116.92162322998047,
-    15.345246315002441,
+    17.483641624450684,
     32.75597381591797
   ],
   "geometrySource": "Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with Terrarium terrain samples.",
@@ -129,8 +129,8 @@
         35184918180680
       ],
       "deckHeights": [
-        10.80895,
-        9.01482
+        10.8,
+        10.6
       ],
       "deckEndpoints": [
         [
@@ -145,27 +145,27 @@
       "deckProfile": [
         [
           -55.91777,
-          10.80895,
+          10.8,
           1.28756
         ],
         [
           -18.63926,
-          9.41753,
+          11.82223,
           0.42919
         ],
         [
           6.2411,
-          8.83412,
+          12.06626,
           -0.14371
         ],
         [
           18.6374,
-          8.90521,
+          11.89397,
           0.2135
         ],
         [
           55.91032,
-          9.01482,
+          10.6,
           1.28756
         ]
       ],
@@ -215,8 +215,8 @@
             35184918180680
           ],
           "deckHeights": [
-            10.48717,
-            7.00246
+            10.8,
+            10.6
           ],
           "deckEndpoints": [
             [
@@ -231,22 +231,22 @@
           "deckProfile": [
             [
               -60.54819,
-              10.48717,
+              10.8,
               -16.26662
             ],
             [
               -24.31029,
-              9.29636,
+              11.85323,
               -16.38104
             ],
             [
               11.92761,
-              8.21968,
+              11.82859,
               -16.49547
             ],
             [
               48.16551,
-              7.00246,
+              10.6,
               -16.6099
             ]
           ],
@@ -268,13 +268,13 @@
   "sourceGeometry": {
     "module": "content/worldgen/source/places/tj/tj1/sheikh_jaber_al_ahmad_al_sabah_causeway_doha_01/models/causeway-model.mjs",
     "export": "buildMaster",
-    "layoutHash": "sha256:8f22b99765f5ae8a400304afb3640f54c3167de3b4ffc29ea489b8ca3a20a511"
+    "layoutHash": "sha256:9cd7eb2eefda49529761b4b621f5c9eab1c1470d82a5cb3fd29cab789f2b825d"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tj/tj1/sheikh_jaber_al_ahmad_al_sabah_causeway_doha_01/models/causeway-model.mjs",
     "export": "buildSkyline",
-    "inputHash": "sha256:12f420f13c20c5ebee06ff7048b4e3b24af4d19789bdd31a0bbc05f4a67166bc",
+    "inputHash": "sha256:6d0be0754bd5564f2448306574838da90f32c9ead63cb1e40f96cd3609065abb",
     "errorMeters": 1.7,
     "surfaces": {
       "concrete": {
@@ -363,25 +363,30 @@
       }
     }
   },
+  "mediumFiContext": {
+    "groundY": 5
+  },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "reviewStatus": "Current visual and placement acceptance is recorded separately.",
   "limitations": [
     "The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native.",
     "Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos.",
-    "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
+    "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon.",
+    "Where a deck crosses a mapped ground road its height follows one estimating rule: level of the road plus 4 to 4.7 m of free room plus the girder depth of this model (3.28 m main line, 2.72 m Doha Link, 1.64 m ramps). It applies to Main Link viaducts 01, 05, 06, 07, 23, 24 and 25, Doha Link viaducts 01 and 02 and interchange ramps 06, 07, 12, 13 and 14.",
+    "Piers were moved along the deck, or up to 2 m across it, out of the mapped carriageways. On Main Link viaduct 01 the southbound carriageway of Al-Ghazali Road is mapped within 1 to 5 m of the pier line; three southbound piers near stations 939, 985 and 1032 still stand inside it."
   ],
   "qaCameras": [
     {
       "name": "section",
       "position": [
         -38,
-        51.414926528930664,
+        53.553321838378906,
         66
       ],
       "lookAt": [
         0,
-        11.742303371429443,
+        12.811501026153564,
         0
       ],
       "fov": 53
@@ -391,10 +396,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1960,
-    "vertices": 4848,
+    "triangles": 1972,
+    "vertices": 4884,
     "materials": 3,
-    "bytes": 200528,
-    "sha256": "sha256:028ac732990c111f7d0f52ac08a2bfbb697612e5b7a99f40199d1f361532a125"
+    "bytes": 201968,
+    "sha256": "sha256:11762d85d6ce0a61892c45204cb3bcc0ca72fbf522e002fa6c745c1d253a2a0a"
   }
 }

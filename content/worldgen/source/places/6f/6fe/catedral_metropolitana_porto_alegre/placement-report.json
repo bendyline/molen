@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.catedral_metropolitana_porto_alegre",
+  "inputHash": "sha256:59a81ba7d68185424a67f84c083b6433c7c5d6a054aedc1d747fbad14ffe95de",
+  "sourceHash": "sha256:a013e4b2852ba8bd3108c25208952d2880a87ed75e5f033bec269fdeecfa1925",
+  "runtimeHash": "sha256:190f3543d13770d67f19b571800fa839afd771fed6877a29f8feee7c010d3f18",
+  "placementHash": "sha256:97ca89ef108f2d28dcf928b2cceaf86cc92f5e1f6cdae6c42ba857758e76fea2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "porto.alegre.catedral.metropolitana",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "porto.alegre.catedral.metropolitana",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 174.8,
+    "baseElevation": 45.35,
+    "groundAtAnchor": 44.16,
+    "siteGrades": [],
+    "planM2": 3235,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.953,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/419053911",
+          "id": 35184791142743,
+          "areaM2": 3084,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053909",
+          "id": 35184791142741,
+          "areaM2": 2677,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053899",
+          "id": 35184791142731,
+          "areaM2": 1515,
+          "covered": 1
+        },
+        {
+          "osm": "way/430123304",
+          "id": 35184802212136,
+          "areaM2": 559,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053907",
+          "id": 35184791142739,
+          "areaM2": 407,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053898",
+          "id": 35184791142730,
+          "areaM2": 363,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053895",
+          "id": 35184791142727,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053894",
+          "id": 35184791142726,
+          "areaM2": 78,
+          "covered": 1
+        },
+        {
+          "osm": "way/431206102",
+          "id": 35184803294934,
+          "areaM2": 52,
+          "covered": 1
+        },
+        {
+          "osm": "way/431206103",
+          "id": 35184803294935,
+          "areaM2": 51,
+          "covered": 1
+        },
+        {
+          "osm": "way/431206104",
+          "id": 35184803294936,
+          "areaM2": 49,
+          "covered": 1
+        },
+        {
+          "osm": "way/419053892",
+          "id": 35184791142724,
+          "areaM2": 34,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184934692314,
+        "osm": "way/562603482",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.83,
+      "gapP95": -0.58,
+      "gapMax": -0.36,
+      "zeroMin": -5.31,
+      "zeroP50": 0.16,
+      "zeroMax": 5.45,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 45.35,
+      "groundAtAnchor": 44.38,
+      "gapP50": -2.51,
+      "gapMax": -2.21,
+      "zeroMin": -3.77,
+      "zeroP50": -0.27,
+      "zeroMax": 3.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The towers and porch look north to the square and the plan covers relation 6229597 with an overlap of 0.953; steps and cornices make the difference. The sidewalk in front of the steps touches them for 17 m, and no carriageway or other building is inside. The base ends at least 0.36 m below the planet terrain and 2.21 m below Terrarium terrain, so nothing floats. The rebuild changed nothing below the nave windows."
+}

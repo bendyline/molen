@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.anitkabir",
-  "inputHash": "sha256:544d54c1b64f540a91999922f1693efb807aa2e00f026d833f062d342931f2f4",
+  "inputHash": "sha256:aea95751a556a8b4fe81225e31ad87db498820880fce43b428dd77309b3f8475",
+  "sourceHash": "sha256:7413cdf44585d5b4b9396cf13b405284644ca0e72d43a7a8f401fb64cd4e8794",
+  "runtimeHash": "sha256:fd33504c8a2ffd204748fe587761f5bc606de4424d8a5f0870e9b53b4850cbc9",
   "placementHash": "sha256:785a6a93d0e70d1d94c0999729afed70853a18d23c6f92b44ef465271803584c",
   "entry": {
     "id": "anitkabir",
@@ -141,5 +143,146 @@
     "source": "https://www.openstreetmap.org/way/28241512",
     "note": "Y = 0 is the paving of the plaza, 0.35 m above the ground graded at 907.2 m; the Road of Lions (906.3 m), the southeast forecourt (903.3 m), the foot of the southwest wing, the foot of the road's retaining wall and the entrance court are graded at their own levels in terrain/site-grades.json. +Z runs southwest down the axis of the plaza (heading -52.3 degrees). Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "anitkabir",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "anitkabir",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -52.3,
+    "baseElevation": 907.55,
+    "groundAtAnchor": 907.2,
+    "siteGrades": [
+      "Anitkabir, Ankara: entrance court of the Road of Lions",
+      "Anitkabir, Ankara: Road of Lions and its two towers",
+      "Anitkabir, Ankara: foot of the retaining wall of the Road of Lions",
+      "Anitkabir, Ankara: ceremonial plaza and Hall of Honour",
+      "Anitkabir, Ankara: forecourt of the southeast stairs",
+      "Anitkabir, Ankara: foot of the southwest wing"
+    ],
+    "planM2": 10894,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.746,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/397750660",
+          "id": 35184769839492,
+          "areaM2": 3196,
+          "covered": 1
+        },
+        {
+          "osm": "way/28241512",
+          "id": 35184400330344,
+          "areaM2": 3192,
+          "covered": 1
+        },
+        {
+          "osm": "way/28241509",
+          "id": 35184400330341,
+          "areaM2": 2563,
+          "covered": 1
+        },
+        {
+          "osm": "way/28241501",
+          "id": 35184400330333,
+          "areaM2": 1028,
+          "covered": 1
+        },
+        {
+          "osm": "way/28241510",
+          "id": 35184400330342,
+          "areaM2": 972,
+          "covered": 1
+        },
+        {
+          "osm": "way/28241495",
+          "id": 35184400330327,
+          "areaM2": 177,
+          "covered": 1
+        },
+        {
+          "osm": "way/267161020",
+          "id": 35184639249852,
+          "areaM2": 173,
+          "covered": 1
+        },
+        {
+          "osm": "way/396621131",
+          "id": 35184768709963,
+          "areaM2": 140,
+          "covered": 1
+        },
+        {
+          "osm": "way/396621132",
+          "id": 35184768709964,
+          "areaM2": 140,
+          "covered": 1
+        },
+        {
+          "osm": "way/396621133",
+          "id": 35184768709965,
+          "areaM2": 112,
+          "covered": 1
+        },
+        {
+          "osm": "way/396621129",
+          "id": 35184768709961,
+          "areaM2": 52,
+          "covered": 1
+        },
+        {
+          "osm": "way/396621130",
+          "id": 35184768709962,
+          "areaM2": 41,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400330445,
+        "osm": "way/28241613",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 29
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.75,
+      "gapP95": -1.75,
+      "gapMax": -0.61,
+      "zeroMin": 0.33,
+      "zeroP50": 1.25,
+      "zeroMax": 6.39,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 907.55,
+      "groundAtAnchor": 907.2,
+      "gapP50": -3.75,
+      "gapMax": -0.31,
+      "zeroMin": 0.32,
+      "zeroP50": 1.25,
+      "zeroMax": 6.69,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The twelve mapped buildings of hall, wings, towers and flagpole base are covered completely and none is left inside; the centre offset is 2.2 m. The overlap of 0.746 comes from the plaza, stair and road, which the map does not draw as buildings. Roads pass outside; only the mapped steps, way 28241613, run 29 m over the model's own southeast stair. The rim ends at least 0.3 m below the ground on both terrain sources, on the site grades already recorded."
 }

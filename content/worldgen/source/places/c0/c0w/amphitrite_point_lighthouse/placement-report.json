@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.amphitrite_point_lighthouse",
+  "inputHash": "sha256:0de83f06e9b5bc8390a28316445f59a79dae2cd99fc5362103dea81c41c2bce3",
+  "sourceHash": "sha256:ad0e2d8ebc7b22f62e9522e85087891427a26a191f6726db94adb8df88f30579",
+  "runtimeHash": "sha256:b5bf19c47be7bd918a1f28d880ad405f0bff572d566dbfd604f1c487befe43f9",
+  "placementHash": "sha256:4678aa53d425ebb12a7060ee7644c5c56ef292fec6f7a699a4d9d74babc3e5a4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "amphitrite-point-lighthouse",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "amphitrite-point-lighthouse",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 6,
+    "groundAtAnchor": 4.56,
+    "siteGrades": [],
+    "planM2": 84,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/374651008",
+          "id": 35184746739840,
+          "areaM2": 85,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.7,
+      "gapP95": 1.72,
+      "gapMax": 1.74,
+      "zeroMin": 0.22,
+      "zeroP50": 1.05,
+      "zeroMax": 2.09,
+      "floatingRimShare": 0.66
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.66,
+      "groundAtAnchor": 5.46,
+      "gapP50": 0.64,
+      "gapMax": 1.56,
+      "zeroMin": 0.3,
+      "zeroP50": 0.99,
+      "zeroMax": 1.91,
+      "floatingRimShare": 0.62
+    }
+  },
+  "notes": "The D-shaped base lies on way 374651008 (85 m2, overlap 0.95, centers 0.2 m apart), with the door on the north-east side where the mapped path ends. That mapped building, the only one here, now goes. The ground does not fit: the footing ends 0.35 m below the model's zero, but both terrains fall toward the sea under the building. The north corner touches the ground; from the north-east round the south to the west the wall ends 0.6 to 1.7 m above it (planet; up to 1.6 m on the regional terrain), over 66% of the rim. It needs level rock at about 6.0 m, the height of the path at the door, under the whole plan, or a footing about 2.2 m deep."
+}

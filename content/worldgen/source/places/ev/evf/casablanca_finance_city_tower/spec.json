@@ -6,39 +6,42 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -7.661,
-    "latitude": 33.56355
+    "longitude": -7.6609625,
+    "latitude": 33.5635843
   },
-  "visualBrief": "A tall glass shaft encased by a pale diagonal exoskeleton, with a fractured base and sharp asymmetrical roof shoulders.",
+  "visualBrief": "An office tower of 122 m. A square shaft with a pale lattice of small openings ends in a dark recessed storey. Above it projects a folded upper part with white fins: slanting facets, some closed and pale, some of dark glass, and two pointed open screens over the south front.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z shows the tower's split chevron face above the formal entrance. Yaw is provisional until the parcel and facade are matched in Earth."
+    "front": "Local +Z is the south front toward the promenade, with the two pointed screens.",
+    "origin": "Center of the mapped tower outline at the level of the street on the east side",
+    "note": ""
   },
   "sourceFacts": {
     "architecturalHeightMeters": 122,
     "storeys": 28,
-    "completed": 2019
+    "completed": 2019,
+    "mappedOutlineMeters": [
+      30,
+      35
+    ]
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from one openly licensed photograph with a solved camera, the OpenStreetMap outline and published figures.",
   "referencePages": [
-    "https://www.morphosis-architects.com/projects/cfc-tower",
-    "https://bouygues-batiment-grand-ouest.fr/en/sectors/tertiary-sector/offices/cfc-tower",
-    "https://www.international-highrise-award.com/en/best-high-rises/20202021/",
+    "https://commons.wikimedia.org/wiki/File:CFC_Casa_Tower.jpg",
+    "https://www.openstreetmap.org/way/871612907",
     "https://www.wikidata.org/wiki/Q60851364"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -7.661,
-      33.56355
+      -7.6609625,
+      33.5635843
     ],
-    "heading": 0.43,
+    "heading": -0.394,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q60851364",
+    "source": "https://www.openstreetmap.org/way/871612907",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z shows the tower's split chevron face above the formal entrance. Yaw is provisional until the parcel and facade are matched in Earth. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 871612907 (Tour CFC First, office, 22 levels, height 122) fixes place and heading: the anchor is the center of its outline of 30 m by 35 m, and local +Z looks along the outline to the south-southwest, down the planted promenade. The solved camera of an openly licensed photograph stands on that promenade 445 m away and shows the south and east fronts where the outline puts them. The building CFC Bridge (way 586649061) beside the tower stays a generic building."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,30 +49,36 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "concrete": {
+      "panel": {
+        "slot": "wall",
         "graph": "concrete_plain",
-        "slot": "foundation",
-        "roughness": 0.81,
+        "roughness": 0.8,
         "metallic": 0
       },
-      "lattice": {
-        "graph": "metal_painted",
+      "fins": {
         "slot": "trim",
-        "roughness": 0.65,
-        "metallic": 0.16
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.12
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "petrol blue window joints",
         "slot": "window",
-        "roughness": 0.25,
-        "metallic": 0.2
-      },
-      "roof": {
-        "graph": "metal_stainless_beadblasted",
-        "slot": "roof",
-        "roughness": 0.76,
-        "metallic": 0.16
+        "localRef": "palette:#ffffff",
+        "name": "tower glazing",
+        "roughness": 0.24,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -77,105 +86,131 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "concrete": {
+          "panel": {
+            "slot": "wall",
             "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.81,
+            "roughness": 0.8,
             "metallic": 0
           },
-          "lattice": {
-            "graph": "metal_painted",
+          "fins": {
             "slot": "trim",
-            "roughness": 0.65,
-            "metallic": 0.16
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.12
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "petrol blue window joints",
             "slot": "window",
-            "roughness": 0.25,
-            "metallic": 0.2
-          },
-          "roof": {
-            "graph": "metal_stainless_beadblasted",
-            "slot": "roof",
-            "roughness": 0.76,
-            "metallic": 0.16
+            "localRef": "palette:#ffffff",
+            "name": "tower glazing",
+            "roughness": 0.24,
+            "metallic": 0.15
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Only one open photograph shows the tower, from 445 m in the south. The south front and the edge of the east front follow it; the west and north fronts, the north half of the crown and the lowest storeys follow a rule.",
+    "The mast on the roof is left out, because the published height does not say whether it counts.",
+    "CFC Bridge, the low office building around the west and south sides, is not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "south-front-from-the-promenade",
       "position": [
-        95,
-        85,
-        185
+        70,
+        6,
+        235
       ],
       "lookAt": [
-        0,
-        59,
+        2,
+        64,
         0
       ],
-      "fov": 45
+      "fov": 36
     },
     {
-      "name": "reverse-overview",
+      "name": "folded-crown",
       "position": [
-        -105,
-        91,
-        -184
+        58,
+        88,
+        92
       ],
       "lookAt": [
-        0,
-        59,
-        0
+        2,
+        98,
+        6
       ],
-      "fov": 45
+      "fov": 40
     },
     {
-      "name": "close-detail",
+      "name": "east-front-from-the-street",
       "position": [
-        33,
-        55,
-        78
+        120,
+        12,
+        46
+      ],
+      "lookAt": [
+        6,
+        58,
+        -2
+      ],
+      "fov": 58
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -120,
+        78,
+        -190
       ],
       "lookAt": [
         0,
         62,
         0
       ],
-      "fov": 45
+      "fov": 42
     }
   ],
   "size": [
-    49,
-    122,
-    37
+    37.910587310791016,
+    127,
+    40.91548538208008
   ],
   "actualBounds": {
     "min": [
-      -25,
-      0,
-      -18
+      -18.33548355102539,
+      -5,
+      -20.367534637451172
     ],
     "max": [
-      24,
+      19.575103759765625,
       122,
-      19
+      20.547950744628906
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -185,16 +220,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2824,
-    "vertices": 5646,
-    "materials": 4,
-    "bytes": 239892,
-    "sha256": "sha256:b2441b0273df45148bc65552eccdd34d3783d6f0ac1089840a27b3e16ac6915d"
+    "triangles": 8144,
+    "vertices": 16332,
+    "materials": 5,
+    "bytes": 688908,
+    "sha256": "sha256:4a48a2c6b46c101c7d81c73fb628da60dff9b0630d9ffe6851879bef40b3a738"
   }
 }

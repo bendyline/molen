@@ -1,5 +1,7 @@
 # Ponte dos Ingleses
 
-A narrow rebuilt concrete deck projects from Iracema Beach on closely spaced piles. Bright open railings border a wider seaward platform.
+The pier at Praia de Iracema in Fortaleza, as rebuilt in 2024. A white deck 128 m long stands on rows of dark square piles, with lattice railings, lamp posts, an open hall, four eight-sided kiosks and a lookout tower.
 
-The named pier point and 2025 shore and seaward camera positions identify an approach about 17 degrees east of north. Local positive X points seaward. Deck datum, exact pile feet and water clearance require native terrain and shoreline review. Pending native viewer footprint, terrain contact and overlap review.
+The model follows OpenStreetMap relation 5899924; +Z faces the shore. A site grade takes away the false ridge that the open terrain has under the pier. Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
+
+Regenerate with `node content/worldgen/source/places/7p/7pk/ponte_dos_ingleses_fortaleza/models/generate.mjs`; add `--check` to verify.

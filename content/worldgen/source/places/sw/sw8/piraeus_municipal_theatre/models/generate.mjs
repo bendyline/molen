@@ -57,7 +57,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert.equal(min[1], Math.fround(-0.28), 'The theatre foundation reaches below viewer grade');
+assert.equal(min[1], Math.fround(-0.6), 'The theatre foundation reaches below viewer grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -72,6 +72,7 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
+spec.runtimeLodOverlay.surfaces = surfaces;
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
 spec.mesh = {
   triangles: mesh.triangleCount,

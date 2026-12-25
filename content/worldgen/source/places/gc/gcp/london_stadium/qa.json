@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.london_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:46525b4f717ca03994f9e11ad5af344e50ba6289c7c5a5432650ae43523ed426",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:f774227bc38a50373db8bba2df9b977c6ecf181dba226cd80d40e04a2329a5af",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:8f314d5985d3b425ae800f85bffb177669937e6e9a848ab8428afc4884d4aef5",
-    "mapGeometryHash": "sha256:4487a63a687df10efe6984b2a6849b55e1af82a25a53caa783f34a03b623d302",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:ed7b5d5aefb49783e28a5cfd0d8c745ca710115c7958e90bd4b3d82c7bb4069d",
-      "descriptorHash": "sha256:02922321441c7cb5736554662181699b225ac3e4040593d982778b38ea276ccc",
-      "heightfieldHash": "sha256:a962b45be32f3cec5a7537b5e873b88f5a94893aa4a59010426a6c93dca8183c",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "reviewHeightValues": 66049,
-      "independentSpanMeters": 512,
-      "rawTiles": 1,
-      "source": "Terrarium",
-      "datumElevationMeters": 11.5203,
-      "absoluteHeightRangeMeters": [
-        2.732,
-        12.087
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:46525b4f717ca03994f9e11ad5af344e50ba6289c7c5a5432650ae43523ed426",
+    "sourceHash": "sha256:759497ccc34fd6d9abe39952770916d995a66c3cd896e765191149b8be67d3c4",
+    "runtimeHash": "sha256:0403047f2d50d7049e7dc3243797d090f61c1f9a046b6a85aab3cbb5008ca7d3",
+    "placementHash": "sha256:d546bc8e6710357a880c61416f503b8ba9719cfb41c59f7c751d7aa10b07d328",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "london-stadium",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Native outer and inner roof rings and the turf bearing align with the source map. The stadium uses the original 512 m elevation tile, the playing field sits about 5 m below the inlet grade and remains visible over original turf samples. No runtime ground cutout was needed."
+    "report": "placement-report.json",
+    "reportHash": "sha256:26a6baea2e1732a0f4ec2127a9642afdf1453914152d6192b73628cd073d9576",
+    "notes": "The mapped stadium, relation/10266378 (46,875 m2), and the two strips of stand mapped inside its roof opening now go; the model covers all of them. Overlap 0.98, centers 0.2 m apart; no other building is touched and the service road below runs in a tunnel. The ring of red dots is not a fault: it is the edge of the raised deck, which cantilevers 8.7 m beyond the enclosure wall with its underside at 4.12 m; the wall behind it goes down to 0.57 m below the zero level and stands in the ground. Pending because of the bowl: the pitch lies at 4.9 m below the zero level, that is 4.7 m, while the planet terrain is at 6.4 to 6.6 m there, so about 1.8 m of ground covers the pitch and the first rows of seats. On the regional terrain it is 0.5 m. The ground round the stadium is 10.9 to 11.3 m, 1.3 to 1.8 m above the zero level taken from the point at the south-east entrance. A ground cutout inside the enclosure wall, as at King's Cross, or a grade of 4.5 m under the bowl would free the pitch."
   },
   "fidelityReview": {
     "target": "medium-fi",

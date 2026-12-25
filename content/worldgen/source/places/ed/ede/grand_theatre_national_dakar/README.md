@@ -1,9 +1,9 @@
 # Grand Théâtre National Doudou Ndiaye Coumba Rose
 
-A monumental pale contemporary theater with a long striped colonnade, deep green horizontal entrance band, central stairs and stepped auditorium roof.
+A long flat block of pale limestone with a square stage tower near its rear. Deep, narrow slots under teal lintels carry gold grilles. A portico of five round columns runs along each side, two stepped cornices go round the building, and gold lattices mark its corners.
 
-The asset covers the main theater and immediate steps. The museum, esplanade sculptures, parking and neighboring facilities stay separate.
+The model covers the theatre and its steps. The fence, the car park and the Museum of Black Civilisations stay with the map or have their own model.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/ed/ede/grand_theatre_national_dakar/models/generate.mjs`

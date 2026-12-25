@@ -9,30 +9,36 @@
     "longitude": -78.4766148608,
     "latitude": -0.1775653782
   },
-  "visualBrief": "Open concrete stadium bowl with a single taller roofed west grandstand. Reddish athletics track, green pitch, and perimeter floodlight masts behind curved stands.",
+  "visualBrief": "Oval concrete bowl of two tiers with a red running track around the pitch. In the west stands a white block with a portico of eight yellow columns, two dark blue advertising boards and a tall white tower; behind it a canopy of seven vaulted shells on eight curved ribs covers yellow seats between blocks of red and blue ones. A smooth white wall with a long dark opening under the rim runs along the street. The other terraces are bare concrete with ochre stairs under a white wall, with a scoreboard in the north, a blue-roofed gate house in the east and four lattice light towers.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the west grandstand according to the mapped canopy chord and exterior outline.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z faces west, from the covered stand to Avenida 6 de Diciembre.",
+    "origin": "Middle of the mapped outline; the pitch lies 0.45 m above model zero."
   },
   "sourceFacts": {
     "osmWay": 24611185,
+    "osmInnerWay": 275593576,
     "osmRoofWay": 622168887,
     "osmBuildingRelation": 3666555,
     "openingYear": 1951,
+    "altitudeMeters": 2783,
+    "lightTowers": 4,
+    "scoreboardMeters": [
+      30,
+      10
+    ],
     "mappedWidthMeters": 249.2,
     "mappedDepthMeters": 197.7
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
-    "https://www7.quito.gob.ec/mdmq_ordenanzas/actas%20de%20sesiones/2012/Sesi%C3%B3n%20Ordinaria%202012-06-21.pdf#page=8",
-    "https://www.openstreetmap.org/way/24611185",
-    "https://whc.unesco.org/en/list/2/maps/",
+    "https://www.openstreetmap.org/relation/3666555",
     "https://www.openstreetmap.org/way/622168887",
-    "https://www.extra.ec/noticia/deportes/intervencion-cdp-incumplio-promesas-atahualpa-llegara-ano-149691.html"
+    "https://es.wikipedia.org/wiki/Estadio_Ol%C3%ADmpico_Atahualpa",
+    "https://commons.wikimedia.org/wiki/Category:Estadio_Ol%C3%ADmpico_Atahualpa"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -78.4766148608,
       -0.1775653782
@@ -40,16 +46,8 @@
     "heading": 4.518934987108326,
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
-    "source": "https://www.openstreetmap.org/way/24611185",
-    "terrainReference": {
-      "anchor": [
-        -78.4766148608,
-        -0.1775653782
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "The 33-point outer way W24611185 supplies the existing bowl outline. The west roof has 13 mapped corners in W622168887. The outline and canopy chord control yaw and shared center. The mapped pitch area is separately recorded in relation R3666555."
+    "source": "https://www.openstreetmap.org/relation/3666555",
+    "note": "OpenStreetMap relation 3666555 (building=stadium) gives the outer line (way 24611185) and the inner edge of the seats (way 275593576); way 622168887 is the covered west stand, which fixes the heading: +Z faces west to Avenida 6 de Diciembre. The pitch is set at 2,783 m, the published height of the stadium. The open terrain has a pit of 14 to 20 m under the pitch that does not exist, so the record uses a sea-level height and opens the ground under the bowl; the hillside outside the walls stays as it is."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -62,9 +60,9 @@
         "errorMeters": 2.5,
         "surfaces": {
           "body": {
-            "graph": "concrete_panel",
+            "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.91,
+            "roughness": 0.93,
             "metallic": 0
           },
           "deck": {
@@ -74,10 +72,10 @@
             "metallic": 0
           },
           "roof": {
-            "graph": "metal_corrugated",
+            "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.79,
-            "metallic": 0.23
+            "roughness": 0.86,
+            "metallic": 0
           },
           "trim": {
             "graph": "metal_painted",
@@ -98,61 +96,89 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Current as-built bowl and covered west stand seen in 2026. Construction plans, interiors, signage and adjacent outer sports buildings are omitted. Stand heights and pier levels are photo estimates."
+    "Heights are measured from one open aerial photograph and one panorama, to about one metre. The outer wall toward the hill in the east is plain, because no open photograph shows it. Billboards and signs carry no text."
   ],
   "qaCameras": [
     {
       "name": "front-quarter",
       "position": [
-        166,
-        120,
-        198
+        -150,
+        95,
+        195
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        -5,
+        4,
+        8
       ],
       "fov": 48
     },
     {
       "name": "street-front",
       "position": [
-        0,
-        32,
-        319
+        -60,
+        14,
+        190
       ],
       "lookAt": [
-        0,
+        -6,
         10,
-        0
+        60
       ],
-      "fov": 48
+      "fov": 58
     },
     {
-      "name": "rear-quarter",
+      "name": "north-terrace",
       "position": [
-        -161,
-        115,
-        -203
+        -101,
+        9,
+        18
+      ],
+      "lookAt": [
+        10,
+        15,
+        42
+      ],
+      "fov": 58
+    },
+    {
+      "name": "canopy-and-seats",
+      "position": [
+        -28,
+        17,
+        4
+      ],
+      "lookAt": [
+        2,
+        14,
+        66
+      ],
+      "fov": 55
+    },
+    {
+      "name": "east-side",
+      "position": [
+        70,
+        70,
+        -200
       ],
       "lookAt": [
         0,
-        10,
-        0
+        4,
+        8
       ],
       "fov": 48
     },
     {
       "name": "roof-and-plan",
       "position": [
-        22,
-        363,
-        29
+        6,
+        290,
+        10
       ],
       "lookAt": [
         0,
-        10,
+        5,
         0
       ],
       "fov": 48
@@ -162,30 +188,30 @@
     "optimize": false
   },
   "size": [
-    249.62999725341797,
-    43.2599983215332,
-    197.6999969482422
+    249.1999969482422,
+    48.5061354637146,
+    207.5999984741211
   ],
   "actualBounds": {
     "min": [
-      -125.02999877929688,
-      0,
-      -98.8499984741211
+      -124.5999984741211,
+      -5.0061354637146,
+      -104.4000015258789
     ],
     "max": [
       124.5999984741211,
-      43.2599983215332,
-      98.8499984741211
+      43.5,
+      103.19999694824219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -201,10 +227,15 @@
     }
   ],
   "mesh": {
-    "triangles": 6058,
-    "vertices": 12210,
+    "triangles": 9841,
+    "vertices": 19731,
     "materials": 5,
-    "bytes": 515528,
-    "sha256": "sha256:8a796f492b2f40112ab4fd8a5071261e12edb4f4c463bb4435e83d0b507e8c0e"
+    "bytes": 831676,
+    "sha256": "sha256:a7eb66ac1aead4911a163be6038fcd2a955ff02da5fa8cb0ca30e86d87fe3ae2"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 3.5,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
   }
 }

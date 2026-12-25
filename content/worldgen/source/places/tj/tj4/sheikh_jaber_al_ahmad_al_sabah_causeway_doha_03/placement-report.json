@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_doha_03",
-  "inputHash": "sha256:4bf6a18c2ebdc78d229748ade486d859e95e0de8db8a2b96dfabb39b6136926b",
-  "placementHash": "sha256:a78fef89123b00226b8dc50879ea5af76b909d4dc70e1ebf2abebd9d52850e8a",
+  "inputHash": "sha256:79db5d4c140668a6c90007e2ad8b5adcfcffd803510843a81819a2360752ec5c",
+  "sourceHash": "sha256:2b3a739f07e51fceaf90b6e58d5a86bf30eb923f36757df4943e1d83a470068d",
+  "runtimeHash": "sha256:c83831f6cf69266782c04c3081e9ecd23b46c65ac69ecfe1ddd0e2e22c22bf94",
+  "placementHash": "sha256:9f561a62359eb088f792f8f9d032998a218babb15acb8cffa04734e9dc328625",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.03",
     "title": "Sheikh Jaber Causeway · Doha Link viaduct 03",
@@ -392,13 +394,14 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185102982870,
-        35185041933450,
-        35185010864840,
-        35184918180680
+        35185102982872,
+        35185102982874,
+        35185041933457,
+        35185010864843,
+        35184918180683
       ],
       "deckHeights": [
-        -0.71041,
+        2.9,
         9.48574
       ],
       "deckEndpoints": [
@@ -414,22 +417,22 @@
       "deckProfile": [
         [
           -772.4328,
-          -0.71041,
+          2.9,
           14.23263
         ],
         [
           -730.77083,
-          4.11273,
+          4.98848,
           11.23556
         ],
         [
           -689.10885,
-          7.61392,
+          6.91979,
           8.23849
         ],
         [
           -678.99807,
-          7.6175,
+          7.18946,
           7.51115
         ],
         [
@@ -1006,13 +1009,14 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35185102982870,
-            35185041933450,
-            35185010864840,
-            35184918180680
+            35185102982872,
+            35185102982874,
+            35185041933457,
+            35185010864843,
+            35184918180683
           ],
           "deckHeights": [
-            -1.13645,
+            2.9,
             9.48573
           ],
           "deckEndpoints": [
@@ -1028,22 +1032,22 @@
           "deckProfile": [
             [
               -773.09212,
-              -1.13645,
+              2.9,
               -3.72621
             ],
             [
               -731.36995,
-              3.93754,
+              4.98998,
               -6.2688
             ],
             [
               -689.64779,
-              7.61415,
+              6.92179,
               -8.8114
             ],
             [
               -678.79596,
-              7.61771,
+              7.20629,
               -9.47272
             ],
             [
@@ -1261,5 +1265,61 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.03",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.03",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -4.6,
+    "baseElevation": 0,
+    "groundAtAnchor": 0,
+    "siteGrades": [
+      "Sheikh Jaber Causeway Doha Link viaduct 03 west landing"
+    ],
+    "planM2": 54298,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 3,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.91,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 5.48,
+      "gapP95": 6.64,
+      "gapMax": 6.69,
+      "zeroMin": -3.62,
+      "zeroP50": -0.08,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.91
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0.03,
+      "gapP50": 5.42,
+      "gapMax": 6.77,
+      "zeroMin": -3.61,
+      "zeroP50": 0,
+      "zeroMax": 0.09,
+      "floatingRimShare": 0.9
+    }
+  },
+  "notes": "Plan opened: the twin decks leave the shore at 2.9 m, 0.1 m over the graded ground, and climb to doha_04 at 9.49 m without step or gap, within 0.31 m of way 638776011. The landing stood in a false pit and began below the sea before; the grade now holds it at 2.8 m on both terrains. Behind the landing the mapped motorway, way 700238025, goes on. All 76 piers reach into sea bed or shore, no road passes below, and the shore line south of the landing is where the map has it."
 }

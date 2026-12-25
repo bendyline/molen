@@ -1,0 +1,125 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tokyo_metropolitan_government_building",
+  "inputHash": "sha256:0bfe95fdcb1b8e7d8b3c82de5362defbbf61d5fd045f67fb835db18e4e1aae95",
+  "sourceHash": "sha256:5276ebdbc27cfdffc2a083b34a6168a2b96a4f69d97a0afc687e97a25c2ada14",
+  "runtimeHash": "sha256:56c85ca336ab3f84e55aae2dabaf9e917eb2a1e79b6c73e244c0a34c15b9b92c",
+  "placementHash": "sha256:4f94cdafcc948f98fa455f1a40402f4636fcb8912db2be0dde6a1a6b894238ce",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tokyo-metropolitan-government-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tokyo-metropolitan-government-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 101,
+    "baseElevation": 41.18,
+    "groundAtAnchor": 41.2,
+    "siteGrades": [
+      "Tokyo Metropolitan Government Building, entrance terrace under the main building"
+    ],
+    "planM2": 4208,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.958,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/89877471",
+          "id": 35184461966303,
+          "areaM2": 4029,
+          "covered": 1
+        },
+        {
+          "osm": "way/568387704",
+          "id": 35184940476536,
+          "areaM2": 1581,
+          "covered": 1
+        },
+        {
+          "osm": "way/568387707",
+          "id": 35184940476539,
+          "areaM2": 1532,
+          "covered": 1
+        },
+        {
+          "osm": "way/568387708",
+          "id": 35184940476540,
+          "areaM2": 1332,
+          "covered": 1
+        },
+        {
+          "osm": "way/568387705",
+          "id": 35184940476537,
+          "areaM2": 1295,
+          "covered": 1
+        },
+        {
+          "osm": "way/568387709",
+          "id": 35184940476541,
+          "areaM2": 1223,
+          "covered": 1
+        },
+        {
+          "osm": "way/568387706",
+          "id": 35184940476538,
+          "areaM2": 1200,
+          "covered": 1
+        },
+        {
+          "osm": "way/89878322",
+          "id": 35184461967154,
+          "areaM2": 1972,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/245962674",
+          "id": 35184618051506,
+          "areaM2": 896,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/245962675",
+          "id": 35184618051507,
+          "areaM2": 780,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.51,
+      "gapP95": -0.24,
+      "gapMax": 0.11,
+      "zeroMin": -0.12,
+      "zeroP50": 0.01,
+      "zeroMax": 6.48,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 41.18,
+      "groundAtAnchor": 41.2,
+      "gapP50": -0.51,
+      "gapMax": 0.11,
+      "zeroMin": -0.12,
+      "zeroP50": 0.01,
+      "zeroMax": 6.48,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the mapped main building (way 89877471, IoU 0.96, centre 0.2 m off) with both rotated towers on their mapped parts; the front looks east over the oval plaza. The cutout takes the building and its six upper parts, and nothing generic is left inside. Before, the base was read from terrain that follows the building itself (63.2 and 59.0 m), and three quarters of the rim hung, up to 29 m. Now two site grades from the Japanese laser survey carry the entrance terrace at 41.2 m and the streets below it at 33 to 36 m, and the height is fixed at 41.18 m. No part of the rim hangs more than 0.11 m on either terrain, also with the streets leveled as the viewer does it; toward the plaza the south-east and north-east feet go down with their foundations to the lower level. No street runs through the building."
+}

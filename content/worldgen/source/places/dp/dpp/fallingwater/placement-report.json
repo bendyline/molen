@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fallingwater",
+  "inputHash": "sha256:ba4182312a4b89dba23d0057dbd0bf216ae7086829477e1fa08ab12c443c7054",
+  "sourceHash": "sha256:5d6cc07da79bbb592f355b9e78144e15782b0541035b30eb4d77b0b43984981f",
+  "runtimeHash": "sha256:8e47fa288b1121aa95b5a82449b6254e0f1aa4373fa5c43ae850aa390e687632",
+  "placementHash": "sha256:33ac5a77a2ebf8b5a531d5cd969e3e952499ce7b4b6878f967edfaba4ad62a0e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "fallingwater",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fallingwater",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 45,
+    "baseElevation": 401.08,
+    "groundAtAnchor": 400.2,
+    "siteGrades": [],
+    "planM2": 936,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.575,
+      "modelOutsideMapped": 0.34,
+      "centroidOffsetM": 4.3,
+      "buildings": [
+        {
+          "osm": "way/354728127",
+          "id": 35184726816959,
+          "areaM2": 415,
+          "covered": 0.73
+        },
+        {
+          "osm": "way/354728128",
+          "id": 35184726816960,
+          "areaM2": 267,
+          "covered": 0.92
+        },
+        {
+          "osm": "way/354728129",
+          "id": 35184726816961,
+          "areaM2": 84,
+          "covered": 0.85
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184383925587,
+        "osm": "way/11836755",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.63,
+      "gapP95": 2.84,
+      "gapMax": 5.39,
+      "zeroMin": -14.7,
+      "zeroP50": -1.49,
+      "zeroMax": 4.91,
+      "floatingRimShare": 0.29
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 403.65,
+      "groundAtAnchor": 402.93,
+      "gapP50": -1.44,
+      "gapMax": 3.47,
+      "zeroMin": -14.3,
+      "zeroP50": -2.1,
+      "zeroMax": 9.73,
+      "floatingRimShare": 0.12
+    }
+  },
+  "notes": "The main house, the curved covered walk and the guest wing lie on ways 354728127, 354728128 and 354728129; all three now go, and nothing else is mapped here. The overlap is 0.58 because the map draws simplified outlines (the main house is 73% covered) and the model adds terraces, the car court and the stream bed. The drive touches the plan for 4 m by the car court. The ground does not fit this steep place. The entry is on surveyed ground at 403.5 m, but the planet terrain gives 401.1 m there, so the whole house stands about 2.4 m low against the hill behind and yet hangs on the other side: the downhill wall of the guest wing by up to 4.3 m, the walk's supports by up to 2.1 m. On the finer regional terrain the base is right (403.65 m) and these gaps are 1.8 m at most. Ground also covers the modelled stream bed, by up to 6.9 m at the edge of the opening. The terraces over the stream hang free by design. It needs a local grade from the bundle's own survey grid."
+}

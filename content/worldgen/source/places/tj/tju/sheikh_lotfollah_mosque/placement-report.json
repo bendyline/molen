@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_lotfollah_mosque",
   "inputHash": "sha256:04421b19685ea69f8e8cb599f43b578778a97e225b8c11bf7b144446bc3745d4",
-  "placementHash": "sha256:fa90fee4c79429ae54e2c0f6013749d1a7d9145fccfedc8337f20305bac8afe8",
+  "sourceHash": "sha256:9aff3e5e8ff7c664e8420ebf2775a1074aff3dfcee68b0d19e939cddf1aebb3a",
+  "runtimeHash": "sha256:a083cf24ed40bc05746e56b3b6a272552d8f7c075a0fc3e1e00d449d1ad258aa",
+  "placementHash": "sha256:2cbc67ae30a8b4559cdbc9a24358b59dedd8c9cd78589869ea77ee1811cb1df7",
   "entry": {
     "id": "sheikh.lotfollah.mosque",
     "title": "Sheikh Lotfollah Mosque",
@@ -12,8 +14,8 @@
       32.657419862
     ],
     "heading": -1.350192875179,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 1572.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q856356",
@@ -49,14 +51,6 @@
       ],
       "basis": "Normal viewer DEM datum 1572.0794094897037 m; working floor -0.37405241159531216 m is the median of 50 outside-perimeter samples at 1 m offset plus 0.3 m. 142 raw main-footprint samples span -2.1642793043172333..1.4588514007439244 m. Adaptive footings follow the mapped outline. Preview terrain seats the footprint and 1.5 m margin; model paving covers the exact main-outline cutout. Exact raised entrance steps, thresholds, street/paving levels, basement levels and terrain joins remain unverified."
     },
-    "terrainReference": {
-      "anchor": [
-        51.678716706,
-        32.657419862
-      ],
-      "modelHeight": 0,
-      "basis": "Normal viewer DEM datum 1572.0794094897037 m; working floor -0.37405241159531216 m is the median of 50 outside-perimeter samples at 1 m offset plus 0.3 m. 142 raw main-footprint samples span -2.1642793043172333..1.4588514007439244 m. Adaptive footings follow the mapped outline. Preview terrain seats the footprint and 1.5 m margin; model paving covers the exact main-outline cutout. Exact raised entrance steps, thresholds, street/paving levels, basement levels and terrain joins remain unverified."
-    },
     "bounds": [
       51.673,
       32.652,
@@ -66,7 +60,81 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261014.pmtiles",
-    "note": "Retained exact way 244271852 / Q856356 is current viewer building 35184616360684. Its six current outer vertices, original anchor and heading remain fixed. Current rounded building part 35185027499279 / way655410447 has 19 outer vertices and guides the drum/dome plan. Positive Z points approximately west-southwest toward the square and entrance; positive X approximately south-southeast along the frontage. Two pictures guide the signed entrance, dome and blue drum. The entrance is centered approximately at local [-2.55,21.4]. Detailed roof divisions, entrance dimensions and side/rear bays are estimates. Long neighboring bazaar building 35184756945754 and the square remain host content; they are not absorbed into this mosque model. Normal viewer DEM datum 1572.0794094897037 m; working floor -0.37405241159531216 m is the median of 50 outside-perimeter samples at 1 m offset plus 0.3 m. 142 raw main-footprint samples span -2.1642793043172333..1.4588514007439244 m. Adaptive footings follow the mapped outline. Preview terrain seats the footprint and 1.5 m margin; model paving covers the exact main-outline cutout. Exact raised entrance steps, thresholds, street/paving levels, basement levels and terrain joins remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Retained exact way 244271852 / Q856356 is current viewer building 35184616360684. Its six current outer vertices, original anchor and heading remain fixed. Current rounded building part 35185027499279 / way655410447 has 19 outer vertices and guides the drum/dome plan. Positive Z points approximately west-southwest toward the square and entrance; positive X approximately south-southeast along the frontage. Two pictures guide the signed entrance, dome and blue drum. The entrance is centered approximately at local [-2.55,21.4]. Detailed roof divisions, entrance dimensions and side/rear bays are estimates. Long neighboring bazaar building 35184756945754 and the square remain host content; they are not absorbed into this mosque model. Normal viewer DEM datum 1572.0794094897037 m; working floor -0.37405241159531216 m is the median of 50 outside-perimeter samples at 1 m offset plus 0.3 m. 142 raw main-footprint samples span -2.1642793043172333..1.4588514007439244 m. Adaptive footings follow the mapped outline. Preview terrain seats the footprint and 1.5 m margin; model paving covers the exact main-outline cutout. Exact raised entrance steps, thresholds, street/paving levels, basement levels and terrain joins remain unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Height fixed at 1572.4 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Naqsh-e Jahan Square with the Shah Mosque, Isfahan\" changes the ground here. Reference point 51.6787167, 32.6574199, model height 0 m. Normal viewer DEM datum 1572.0794094897037 m; working floor -0.37405241159531216 m is the median of 50 outside-perimeter samples at 1 m offset plus 0.3 m. 142 raw main-footprint samples span -2.1642793043172333..1.4588514007439244 m. Adaptive footings follow the mapped outline. Preview terrain seats the footprint and 1.5 m margin; model paving covers the exact main-outline cutout. Exact raised entrance steps, thresholds, street/paving levels, basement levels and terrain joins remain unverified."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.lotfollah.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.lotfollah.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -77.4,
+    "baseElevation": 1572.4,
+    "groundAtAnchor": 1571.85,
+    "siteGrades": [
+      "Naqsh-e Jahan Square with the Shah Mosque, Isfahan"
+    ],
+    "planM2": 1274,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.963,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/244271852",
+          "id": 35184616360684,
+          "areaM2": 1227,
+          "covered": 1
+        },
+        {
+          "osm": "way/655410447",
+          "id": 35185027499279,
+          "areaM2": 421,
+          "covered": 1
+        },
+        {
+          "osm": "way/490845428",
+          "id": 35184862934260,
+          "areaM2": 531,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.74,
+      "gapP95": -0.13,
+      "gapMax": -0.13,
+      "zeroMin": 0.53,
+      "zeroP50": 0.54,
+      "zeroMax": 0.57,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1572.4,
+      "groundAtAnchor": 1571.85,
+      "gapP50": -0.74,
+      "gapMax": -0.13,
+      "zeroMin": 0.53,
+      "zeroP50": 0.54,
+      "zeroMax": 0.57,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mosque sits on its mapped outline (way 244271852) behind the east arcade, dome over the mapped round part. The ground under it is now even, 1571.85 m, with the site grade of the square; before, it fell by about 4 m across the building. The model's floor is 0.37 m under its zero, so with zero at ground height it would have been below the street. The record therefore fixes zero at 1572.4 m, 0.55 m over the ground: the floor is 0.18 m above the ground, and the shallowest footing still reaches 0.13 m into it, in both elevation sets. The real steps at the entrance are not modeled in height. Nothing of the model itself was changed."
 }

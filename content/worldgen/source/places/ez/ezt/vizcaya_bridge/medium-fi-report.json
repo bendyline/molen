@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.vizcaya_bridge",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.vizcaya_bridge",
-    "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b"
+    "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13"
   },
-  "sourceHash": "sha256:99e6c5ab3db7c44f967e4f43308b9f728084546466e2d62da0b8e52ca4351298",
-  "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:61238dedca353b2ef1b0b99f94d1e8b57719b517dd9afd5f629a26b8a2b1598b",
+  "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
-      "bytes": 96684,
-      "gzipBytes": 30268,
+      "hash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
+      "bytes": 96688,
+      "gzipBytes": 30274,
       "triangles": 972,
       "cpuBytes": 90504,
       "gpuBytes": 90504,
@@ -47,9 +54,9 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:ca19744e9d825e2765ccbb582172718ec19a938bbce9d0ebcb5af76c76bf0ec4",
+      "hash": "sha256:32ae499e989cfd9ed05de7ed0a86107e681a8b954979046422958867e62f3bfe",
       "bytes": 328224,
-      "gzipBytes": 107241,
+      "gzipBytes": 107228,
       "triangles": 3340,
       "cpuBytes": 322008,
       "gpuBytes": 322008,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:558f097a1fc84decb8466d64a96c2cd7971d21b0727330ce32af72782e291861",
+      "hash": "sha256:80eb4487aef1cbfc1536e444b24e9e7a40ee2b81454d42abbf2745b72b0be68a",
       "bytes": 1256508,
-      "gzipBytes": 333461,
+      "gzipBytes": 333456,
       "triangles": 15920,
       "cpuBytes": 1250256,
       "gpuBytes": 1250256,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+      "hash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
       "bytes": 1340752,
-      "gzipBytes": 349874,
+      "gzipBytes": 349857,
       "triangles": 17000,
       "cpuBytes": 1334496,
       "gpuBytes": 1334496,
@@ -88,7 +95,7 @@
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:a5f207c450e9e0e6befa0a40d98af9c6ef4bd5ccf8256ea5a2b700300096bf45"
+      "hash": "sha256:cb14c626daf700a94e186a45aa90b2b5f2b42146d15520f99c394dce9b8cd2fd"
     }
   },
   "waterFixture": {
@@ -108,11 +115,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:812881f3213875abf770eb7d001b88892f584523974672a197e93e4e7869bd3c",
+      "hash": "sha256:406eab13b6dc4f4fa40decad4970d0403ae53602585cc3b2b6c982982665e7d7",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -168,11 +175,11 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d0ce3e0501d49011da47cdfba438e405be128a285f40934181cd14a9b34c26bd",
+      "hash": "sha256:865b1bc133a5cfe94248abe66f9461aca0ae1c45b57e951f050388e0154a4d93",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -228,11 +235,11 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:a22cc5a3b08ccd4e11ffcff07dfd3f2a0b31ff5595cc9d327213546208927311",
+      "hash": "sha256:650cfedb39eb1220401e8fc5595ea50c50ab37b699998a1a0098a62366a8931c",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -288,11 +295,11 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:751e51f1158703e06b04bd191932312459b37dc911e3b1946af1478e4c7529f5",
+      "hash": "sha256:6a32dcb466331982d8deec48b7cce23cd0a20a7b9c67dd5a1a5eec11309f9b24",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -348,11 +355,11 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d030b6f9f3a9961a58ee169c399e1cf63543d6b04c839b3e99a25d3d8ac24565",
+      "hash": "sha256:44934ef2349955602ebed770c454b4d83437a5bc010c8470625dc9c8e70e3ae7",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:ca19744e9d825e2765ccbb582172718ec19a938bbce9d0ebcb5af76c76bf0ec4",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:32ae499e989cfd9ed05de7ed0a86107e681a8b954979046422958867e62f3bfe",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -408,11 +415,11 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:83dcbc496a6d185bfa29aa157b5bea8e60164870ad8911b809e45c88b72a29b6",
+      "hash": "sha256:9939f645a188df4a21d50954f32ec3833ceb6b95debb9892b1f32e51571fd538",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:ca19744e9d825e2765ccbb582172718ec19a938bbce9d0ebcb5af76c76bf0ec4",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:32ae499e989cfd9ed05de7ed0a86107e681a8b954979046422958867e62f3bfe",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -468,11 +475,11 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:72220e9116668397be2048cc6771f781ff3c776e6c6bbb0b8eeb1343dc46ceda",
+      "hash": "sha256:2e67f9c1a4df48aa95aeb2d79765f2abc551103f2bfcfdfc0dbe06336045566b",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:ca19744e9d825e2765ccbb582172718ec19a938bbce9d0ebcb5af76c76bf0ec4",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:32ae499e989cfd9ed05de7ed0a86107e681a8b954979046422958867e62f3bfe",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -528,11 +535,11 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:da3facbaa4cf5bbf637d2f923ae33c4af17d46bdf42e5ae9ff966ef1d0c12e87",
+      "hash": "sha256:d1b6e439b73ae74c9b0186b124182d31a038143df1c771c5e05f5421ed9a8b31",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:ca19744e9d825e2765ccbb582172718ec19a938bbce9d0ebcb5af76c76bf0ec4",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:32ae499e989cfd9ed05de7ed0a86107e681a8b954979046422958867e62f3bfe",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -588,11 +595,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:3f8dea3acd00eb0a15b443a41d77d9e4e6b24db5a4aa56857d43a37336251acd",
+      "hash": "sha256:2de09ac4d046029bb4fe0ec80ad54fdac3f40393b40e592efc1b6b5f3865621b",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -648,11 +655,11 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6eef60ff7795915c6ad1589d3a0eaeb814b4cf0a0a3afa96e25e784845b303e6",
+      "hash": "sha256:2fb3bec7a5571dfd173fc34f11f56124547bafde0d702d41b32c6b0a76a08b33",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -708,11 +715,11 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:18abf8ce2318041eb7c684bf60758bdc235f00f1c43c84165c774baed26b7d30",
+      "hash": "sha256:3413bd2882f17d994f06e3ccaa99153033b6a888b0421476b16f07fbf5fb1fc9",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -768,11 +775,11 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:58e9d06b2d51354f330832665de7b087e460e1c82ebb8588ead2ecafd9dc9a7e",
+      "hash": "sha256:97ded2a57a276d58a518a138a118afb93c18d3d795bf57d14eb21c0d13d48e6d",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -828,11 +835,11 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:5f13874a6e49eaabb69f2d9a2277f513be99804860051b109f5950bd67bd6633",
+      "hash": "sha256:11900da28150bc4c65a12087da91a11571ab30f2e18f942a02f3d9943e7134b8",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -888,11 +895,11 @@
     },
     {
       "path": "medium-fi/suspension-over-the-nervion.png",
-      "hash": "sha256:e10389464c6f66242a464efed17e3d79a69b7ffd835a4cbdebc20ac070c94a76",
+      "hash": "sha256:bc2dd65f96b9ca251628c8af30140cd17ec6c225b131d04c0ba3044b5e95d433",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -948,11 +955,11 @@
     },
     {
       "path": "medium-fi/getxo-lattice-portal.png",
-      "hash": "sha256:62425c3465418ec1a84ba141aa51cb5aee1baea71fb9da42ca1a25750b30d928",
+      "hash": "sha256:8e4debf914c8ea8811962b94d3c22ff60c69668cb6a21cd3b6338c71e10a449d",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1008,11 +1015,11 @@
     },
     {
       "path": "medium-fi/transporter-car-and-hangers.png",
-      "hash": "sha256:310af0a6c1ad4e2d1470886e069f3e2cd70b852e2928677acb159a4e362b8641",
+      "hash": "sha256:4ca59e30e2b9272dcf4ac6de636803ebf86a75123297bed64d226de0150da454",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1068,11 +1075,11 @@
     },
     {
       "path": "medium-fi/walkway-and-carriage-rails.png",
-      "hash": "sha256:5be8c88a3362ed8e4367b59f7add86298ec65b2b4474e006b7d3f404eddce39d",
+      "hash": "sha256:e6b812fb8521abb9882b40e998f1bf86559cbc14890383391f68ea66b240de96",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1128,11 +1135,11 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:8c4ea72fe701ac3a108893f96d3154fa3b6918a72fea44ba5fff2148226634f4",
+      "hash": "sha256:2be7fef79fad049a838ffc32f37f1f0a7ff7d3730b56d561f928abe22f5e7bad",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:4a304bb71ee23857374ecd3fd9123c10a80f39594753e89e7822cdc6ee5072ba",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:caf7bf25e2de7674911f73f06e327abdc9a4ceb21dbaa9c499f0b92406fe1c52",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1188,11 +1195,11 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:83dcbc496a6d185bfa29aa157b5bea8e60164870ad8911b809e45c88b72a29b6",
+      "hash": "sha256:9939f645a188df4a21d50954f32ec3833ceb6b95debb9892b1f32e51571fd538",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:ca19744e9d825e2765ccbb582172718ec19a938bbce9d0ebcb5af76c76bf0ec4",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:32ae499e989cfd9ed05de7ed0a86107e681a8b954979046422958867e62f3bfe",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1248,11 +1255,11 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:13dbbfbb51db990395256ed71b2337fc2b42c206b8244c4dce2ccf2fd6708984",
+      "hash": "sha256:a8e9f34981706a753fa22f7048ad69cc3f68d613710f2422f26fb03c564af307",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:558f097a1fc84decb8466d64a96c2cd7971d21b0727330ce32af72782e291861",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:80eb4487aef1cbfc1536e444b24e9e7a40ee2b81454d42abbf2745b72b0be68a",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1308,11 +1315,11 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:159f588e8cc0c1cb977e0ad81207b5cb708f05250dfbb98c3f5d24ead93d1a96",
+      "hash": "sha256:e64f5733baee7d680142e7eb4e6e1d714ea99a7b0b2a02e727caa0f24554c2b7",
       "state": {
         "assetId": "molen.worldgen.structure.vizcaya_bridge",
-        "runtimeHash": "sha256:5f77deb11827811de11f946e4b8174605284a1a1c4dfa2b927fb655e1472581b",
-        "lodHash": "sha256:18e7a8994b0805d813f237052fed71c2db389410fd6363489c5755691052da3d",
+        "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+        "lodHash": "sha256:1b690d884496b06a31a9a3ff4a0d3c73e2b5f2c66841c8ecdf448cf4ffb2771f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",

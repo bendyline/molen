@@ -32,10 +32,10 @@ export const surfaces = {
   door: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.8 },
 };
 
-const BRICK = rgb('b6ae99'),
-  SHADE = rgb('a39a83'),
-  DEEP = rgb('8d8571'),
-  COPING = rgb('9d9179'),
+const BRICK = rgb('c8b994'),
+  SHADE = rgb('b2a37f'),
+  DEEP = rgb('978868'),
+  COPING = rgb('ac9d7a'),
   TILE = rgb('91564a'),
   TILE2 = rgb('844d42'),
   GRANITE = rgb('a49c96'),
@@ -291,6 +291,21 @@ function tower(out, detail) {
   gable(out, west, mirrored(MIDDLE, detail), { base: 15, thick: 1.22, behind: towerRoof, detail });
   for (const s of [-1, 1])
     gable(out, flank, sideColumns(s, detail, true), { base: 15, thick: T, behind: towerRoof, detail });
+  if (detail === 0)
+    // Far off, two or three neighbouring slots become one dark strip with its blind head above.
+    for (const s of [-1, 1]) {
+      const strips = [
+        [west, 0.92, 0.36, 32, 37.8, 46.4],
+        [west, 2.61, 0.36, 29.9, 35.8, 44.2],
+        [west, 4.05, 0.36, 28, 33.6, 41.6],
+        [flank, 7.2, 0.5, 23, 29.4, 39.4],
+        [flank, 9.8, 0.44, 19.8, 25.8, 36],
+      ];
+      for (const [F, m, half, d0, d1, head] of strips) {
+        flat(out, 'glass', F, s * m - half, s * m + half, d0, d1, 0.16, DARK);
+        flat(out, 'brick', F, s * m - half, s * m + half, d1, head, 0.16, DEEP);
+      }
+    }
   // The same gables on the back, blind, above the roofs of nave and aisles.
   const blind = MIDDLE.map(([to, top, s]) => [to, top, s.map(([c, h, , head]) => [c, h, 34, head])]);
   gable(out, east, mirrored(blind, detail), { base: 20, thick: 0.95, behind: towerRoof, detail });
@@ -428,7 +443,7 @@ function tower(out, detail) {
     // The cheek between the middle roof and the lower side roof, and the ridge tiles.
     const K = facade([s * 5.28, 0], [0, -s]);
     flat(out, 'roof', K, Math.min(-s * z0, -s * zm), Math.max(-s * z0, -s * zm), 39, 42.03, 0, TILE2);
-    if (detail >= 2) fbox(out, 'roof', facade([0, z0], [0, 1]), 0, z1 - z0, 47.3, 47.55, -0.18, 0.18, TILE2);
+    if (detail >= 2 && s > 0) fbox(out, 'roof', facade([0, z0], [0, 1]), 0, z1 - z0, 47.3, 47.55, -0.18, 0.18, TILE2);
   }
 }
 

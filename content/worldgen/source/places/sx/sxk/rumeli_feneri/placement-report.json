@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rumeli_feneri",
-  "inputHash": "sha256:ef73f8fdb7e7b5531ce88c5ef21afacace78983c9f0d33a2432dfddaf7ebc45f",
-  "placementHash": "sha256:7db5ad4dcc6ea05107d601f6c616cc04390448a73691644f3441f5252538382c",
+  "inputHash": "sha256:726e188c311d670afe1145293f43d3429b1869580dffc000de50e987dcd9eabb",
+  "sourceHash": "sha256:a92c537fb66e3a8fb103842843f6bc28bef2486354f2b48c5cb94662c8d05524",
+  "runtimeHash": "sha256:229373962284efa3fb29d44dc881703f4a4404eee43998458ebb5c6a7e2e29f8",
+  "placementHash": "sha256:8acbd8f20205f7255ad9db1367023bc5bdb282000feedc430b86e77c4de806cb",
   "entry": {
     "id": "rumeli.feneri",
     "title": "Rumeli Feneri",
@@ -19,11 +21,71 @@
       "wikidata": "Q3269761",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/1035459712",
-    "note": "+Y up; +X east and +Z south, already authored from the mapped eight-sided footprint. Heading0 preserves those earth axes. The tomb entrance is on the western/landward face7; sea and lower detached control tower in operator aerial photo independently sign the south-facing staircase-window/cage arrangement. OSM outlines are approximate map evidence, not an engineering survey. Mapped8.9x8.54m base is preserved without stretching; ordinary plinth/cornice overhangs remain outside it. Operator30m tower height is separate from58m light elevation. Radar/antenna33.8m top and individual tier heights/window allocation/hardware are photographic proportions. Operator-published equipment configuration is represented; completed restoration replacement equipment has not been independently documented. Adjacent keeper/tomb-front buildings, mosque and modern control tower are host map structures; tower interior/optic operation and exact inscriptions are omitted. No footprint replacement; host terrain supplies cliff height. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "+Y up; +X east and +Z south, already authored from the mapped eight-sided footprint. Heading0 preserves those earth axes. The tomb entrance is on the western/landward face7; sea and lower detached control tower in operator aerial photo independently sign the south-facing staircase-window/cage arrangement. OSM outlines are approximate map evidence, not an engineering survey. Mapped8.9x8.54m base is preserved without stretching; ordinary plinth/cornice overhangs remain outside it. Operator30m tower height is separate from58m light elevation. Radar/antenna33.8m top and individual tier heights/window allocation/hardware are photographic proportions. Operator-published equipment configuration is represented; completed restoration replacement equipment has not been independently documented. Adjacent keeper/tomb-front buildings, mosque and modern control tower are host map structures; tower interior/optic operation and exact inscriptions are omitted. Host terrain supplies cliff height. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "rumeli.feneri",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rumeli.feneri",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 15.41,
+    "groundAtAnchor": 15.41,
+    "siteGrades": [],
+    "planM2": 62,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.898,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1035459712",
+          "id": 35185407548544,
+          "areaM2": 56,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.03,
+      "gapP95": 0.55,
+      "gapMax": 0.58,
+      "zeroMin": -0.66,
+      "zeroP50": -0.03,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0.25
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 16.32,
+      "groundAtAnchor": 16.32,
+      "gapP50": 0.12,
+      "gapMax": 0.93,
+      "zeroMin": -0.77,
+      "zeroP50": 0.12,
+      "zeroMax": 0.93,
+      "floatingRimShare": 0.34
+    }
+  },
+  "notes": "The mapped lighthouse (way/1035459712, 56 m²) goes and the eight-sided base of the model lies on it exactly (overlap 90 %); the keeper's houses and the round building beside it stay. The tower has no foundation below its floor. The ground falls to the sea, so on the planet terrain the west side is up to 0.7 m in the ground and the east side 0.4 to 0.6 m above it (a quarter of the rim); on the regional terrain the gap is up to 0.9 m on the north-east. A foundation 1.5 m deep would close it on both."
 }

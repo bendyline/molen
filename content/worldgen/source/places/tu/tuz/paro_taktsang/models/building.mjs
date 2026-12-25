@@ -50,9 +50,9 @@ const WHITE = rgb('f3f0e8'),
 const GILT = rgb('e8c069'),
   GILT_LIGHT = rgb('eed28c'),
   GILT_DEEP = rgb('cf9c40'),
-  RED = rgb('b2807a'),
-  RED_PALE = rgb('be958e'),
-  RED_DEEP = rgb('9d6a63'),
+  RED = rgb('935c59'),
+  RED_PALE = rgb('a06d69'),
+  RED_DEEP = rgb('7f4b48'),
   SOFFIT = rgb('8a5a44');
 const PAVE = rgb('b3a998'),
   MASONRY = rgb('a99c88'),
@@ -1177,8 +1177,8 @@ function site(out, detail) {
   crag(out, ring(TERRACE_CRAG), -34, falls(Math.max(2, n - 2), 5), spacing, 73, rough, [0, 30, -9.8]);
   boulder(out, detail);
   if (detail >= 1) {
-    fir(out, 13.6, -9.6, -15, 21, 3.4, 5, detail);
-    fir(out, 16, -13, -19, 20, 3.2, 6, detail);
+    fir(out, 13.6, -9.6, -21.5, 27.5, 3.6, 5, detail);
+    fir(out, 16, -13, -31.5, 32.5, 3.8, 6, detail);
     fir(out, 12.4, -14.6, -12, 17, 2.7, 7, detail);
     fir(out, -11.4, 17.5, -8, 13, 2.4, 8, detail);
     fir(out, -9.8, 21.4, -9, 11, 2, 9, detail);

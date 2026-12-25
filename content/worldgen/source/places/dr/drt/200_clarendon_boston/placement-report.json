@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.200_clarendon_boston",
+  "inputHash": "sha256:8d0174deb14b5049240d2b5e69211bcb184b9a972e3334bf284820221ff1f357",
+  "sourceHash": "sha256:a3fc7b5769a82e9471746d95985293a8829da4a5eb10762689ed139e2a5c2574",
+  "runtimeHash": "sha256:3de62855df437cd4d1e8b74cef44543eebd379cc07349314cf2c18f2be662ea2",
+  "placementHash": "sha256:a1f9fe8fbebed917d2ec55b191390e1a41422605e83330ede6a194225251bcc3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "200.clarendon.boston",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "200.clarendon.boston",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -160.4,
+    "baseElevation": 3.17,
+    "groundAtAnchor": 3.16,
+    "siteGrades": [],
+    "planM2": 3240,
+    "footprint": {
+      "mappedIdentity": "way/405843558",
+      "overlapIoU": 0.669,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 9.9,
+      "buildings": [
+        {
+          "osm": "way/405843558",
+          "id": 35184777932390,
+          "areaM2": 4351,
+          "covered": 0.65
+        },
+        {
+          "osm": "way/29623484",
+          "id": 35184401712316,
+          "areaM2": 2791,
+          "covered": 1
+        },
+        {
+          "osm": "way/816334373",
+          "id": 35185188423205,
+          "areaM2": 386,
+          "covered": 1
+        },
+        {
+          "osm": "way/236608503",
+          "id": 35184608697335,
+          "areaM2": 1561,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184489826029,
+        "osm": "way/117737197",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.88,
+      "gapP95": 4.36,
+      "gapMax": 4.55,
+      "zeroMin": -0.43,
+      "zeroP50": -0.11,
+      "zeroMax": 0.04,
+      "floatingRimShare": 0.12
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.17,
+      "groundAtAnchor": 3.2,
+      "gapP50": -0.86,
+      "gapMax": 4.47,
+      "zeroMin": -0.48,
+      "zeroP50": -0.12,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.12
+    }
+  },
+  "notes": "The plan drawing shows the shaft and the canopy exactly on their mapped outlines. The overlap value of 0.669 comes from the mapped parent outline, which also holds the low triangular wing southwest of the tower; that wing is a mapped building of its own and is not part of the model. The red dots mark only the open edges of the canopy, 4.5 m above the pavement; the shaft reaches the ground all round. One mapped footpath runs 9 m under the canopy to the doors, as it should."
+}

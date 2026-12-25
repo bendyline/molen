@@ -9,23 +9,24 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.79, metallic: 0.25 },
+  wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
   roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.83, metallic: 0.25 },
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
   trim: { slot: 'trim', graph: 'metal_painted', roughness: 0.78, metallic: 0.25 },
   door: { slot: 'door', graph: 'metal_painted', roughness: 0.84, metallic: 0.2 },
-  window: { slot: 'window', graph: 'metal_painted', roughness: 0.9, metallic: 0.12 },
 };
 const colors = {
-  wall: rgb('d5d9d8'),
+  wall: rgb(P.wallTint),
   roof: rgb(P.roofTint),
   foundation: rgb('a9aaa4'),
   trim: rgb('7a8d96'),
   door: rgb('9aaeb4'),
-  window: rgb('38474b'),
+  dark: rgb('17191a'),
+  fin: rgb('4c4f50'),
+  frame: rgb('3b3a44'),
 };
 export const componentEvidence = [];
-export const roofY = () => P.roofTop;
+const roofY = () => P.roofTop;
 function face(o, k, p, n, tint = colors[k]) {
   let normal = normalFor(...p);
   if (n && normal.reduce((s, v, i) => s + v * n[i], 0) < 0) {
@@ -110,29 +111,101 @@ function addApron(o, at, normal, door, apron) {
 }
 
 
-function rooftop(o, lod) {
-  const part = P.raisedRoof;
-  if (part) {
-    solid(o, 'wall', part.ring, part.bottom, part.top - 0.15);
-    cap(o, 'roof', part.ring, () => part.top, 1, rgb(part.roofTint));
-    const lip = part.ring;
-    const sign = Math.sign(lip.reduce((sum, [x, z], i) => {
-      const [nx, nz] = lip[(i + 1) % lip.length];
+/** The ring moved inward by `width`: every corner is where its two shifted edges meet. */
+function insetRing(ring, width) {
+  const sign = Math.sign(
+    ring.reduce((sum, [x, z], i) => {
+      const [nx, nz] = ring[(i + 1) % ring.length];
       return sum + x * nz - nx * z;
-    }, 0));
-    for (let i = 0; i < lip.length; i++) {
-      const [a, b] = [lip[i], lip[(i+1) % lip.length]];
-      face(o, 'roof', [[a[0], part.top - 0.15, a[1]], [b[0], part.top - 0.15, b[1]],
-        [b[0], part.top, b[1]], [a[0], part.top, a[1]]], [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign], rgb(part.roofTint));
-    }
+    }, 0),
+  );
+  const lines = ring.map(([x, z], i) => {
+    const [nx, nz] = ring[(i + 1) % ring.length];
+    const length = Math.hypot(nx - x, nz - z);
+    const d = [(nx - x) / length, (nz - z) / length];
+    return { p: [x - d[1] * sign * width, z + d[0] * sign * width], d };
+  });
+  return lines.map((b, i) => {
+    const a = lines[(i + lines.length - 1) % lines.length];
+    const t =
+      ((b.p[0] - a.p[0]) * b.d[1] - (b.p[1] - a.p[1]) * b.d[0]) /
+      (a.d[0] * b.d[1] - a.d[1] * b.d[0]);
+    return [a.p[0] + a.d[0] * t, a.p[1] + a.d[1] * t];
+  });
+}
+/** Flat deck behind a raised edge: coping, inner faces and the deck itself. */
+function rimmedDeck(o, ring, deck, top, width, deckTint, rimTint) {
+  const inner = insetRing(ring, width);
+  for (let i = 0; i < ring.length; i++) {
+    const j = (i + 1) % ring.length;
+    const [a, b, c, d] = [ring[i], ring[j], inner[j], inner[i]];
+    face(
+      o,
+      'wall',
+      [
+        [a[0], top, a[1]],
+        [b[0], top, b[1]],
+        [c[0], top, c[1]],
+        [d[0], top, d[1]],
+      ],
+      [0, 1, 0],
+      rimTint,
+    );
+    const mid = [(a[0] + b[0] - c[0] - d[0]) / 2, (a[1] + b[1] - c[1] - d[1]) / 2];
+    face(
+      o,
+      'wall',
+      [
+        [d[0], deck, d[1]],
+        [c[0], deck, c[1]],
+        [c[0], top, c[1]],
+        [d[0], top, d[1]],
+      ],
+      [-mid[0], 0, -mid[1]],
+      rimTint,
+    );
   }
-  const sides = [10, 14, 20, 24][lod];
-  for (const unit of P.roofUnits ?? []) {
-    const ring = Array.from({length:sides}, (_, n) => {
-      const angle = n * 2 * Math.PI / sides;
+  cap(o, 'roof', inner, () => deck, 1, deckTint);
+}
+/** Parts that stand above the dark main roof, at the levels of the 2017 surface model. */
+function rooftop(o, lod) {
+  for (const part of P.raisedRoofs) {
+    const { ring, bottom, top } = part;
+    const sign = Math.sign(
+      ring.reduce((sum, [x, z], i) => {
+        const [nx, nz] = ring[(i + 1) % ring.length];
+        return sum + x * nz - nx * z;
+      }, 0),
+    );
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i];
+      const b = ring[(i + 1) % ring.length];
+      face(
+        o,
+        'wall',
+        [
+          [a[0], bottom, a[1]],
+          [b[0], bottom, b[1]],
+          [b[0], top, b[1]],
+          [a[0], top, a[1]],
+        ],
+        [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign],
+        rgb(part.wallTint),
+      );
+    }
+    cap(o, 'wall', ring, () => bottom, -1, rgb(part.wallTint));
+    if (part.deck && lod > 0)
+      rimmedDeck(o, ring, part.deck, top, part.rimWidth, rgb(part.roofTint), rgb(part.wallTint));
+    else cap(o, 'roof', ring, () => top, 1, rgb(part.roofTint));
+  }
+  if (lod < 1) return;
+  const sides = [8, 8, 12, 16][lod];
+  for (const unit of P.roofUnits) {
+    const ring = Array.from({ length: sides }, (_, n) => {
+      const angle = (n * 2 * Math.PI) / sides;
       return [unit.x + unit.radius * Math.cos(angle), unit.z + unit.radius * Math.sin(angle)];
     });
-    solid(o, 'trim', ring, unit.bottom, unit.top, rgb('bdb9a8'));
+    solid(o, 'trim', ring, unit.bottom, unit.top, rgb('8b8d8b'));
   }
 }
 export function buildHouse(o, _frame, lod = 3) {
@@ -146,13 +219,14 @@ export function buildHouse(o, _frame, lod = 3) {
     );
   solid(o, 'foundation', R, P.foundationBottom, P.floor);
   cap(o, 'wall', R, () => P.floor, -1);
-  cap(o, 'roof', R, roofY, 1, colors.roof, [P.lowerRoofPanel]);
-  cap(o, 'roof', P.lowerRoofPanel, roofY, 1, rgb('b9bba8'));
-  cap(o, 'roof', R, () => P.roofTop - 0.18, -1);
+  if (lod > 0) rimmedDeck(o, R, P.roofDeck, P.roofTop, P.parapetWidth, colors.roof, colors.wall);
+  else cap(o, 'roof', R, roofY, 1);
+  cap(o, 'roof', R, () => P.roofDeck - 0.18, -1);
   rooftop(o, lod);
   let louvers = 0,
     entries = 0,
     recesses = 0;
+  const wallTop = P.roofTop;
   for (let i = 0; i < R.length; i++) {
     const a = R[i],
       b = R[(i + 1) % R.length],
@@ -162,29 +236,18 @@ export function buildHouse(o, _frame, lod = 3) {
         a[0] + ((b[0] - a[0]) * t) / L + n[0] * offset,
         y,
         a[1] + ((b[1] - a[1]) * t) / L + n[2] * offset,
-      ],
-      top = (t) => {
-        const q = at(t, 0);
-        return roofY([q[0], q[2]]) - 0.18;
-      },
-      breaks = [];
+      ];
     const patch = (x0, x1, y0, y1) => {
       if (x1 - x0 < 1e-6 || y1 - y0 < 1e-6) return;
-      const cuts = [x0, ...breaks.filter((t) => t > x0 + 1e-5 && t < x1 - 1e-5), x1];
-      for (let j = 1; j < cuts.length; j++) {
-        const u = cuts[j - 1],
-          v = cuts[j],
-          h = top((u + v) / 2);
-        face(
-          o,
-          y0 < P.plinthTop - 0.001 ? 'foundation' : 'wall',
-          [at(u, y0), at(v, y0), at(v, Math.min(y1, h)), at(u, Math.min(y1, h))],
-          n,
-        );
-      }
+      face(
+        o,
+        y0 < P.plinthTop - 0.001 ? 'foundation' : 'wall',
+        [at(x0, y0), at(x1, y0), at(x1, y1), at(x0, y1)],
+        n,
+      );
     };
     const openings = [];
-    if (i === P.entryEdge) {
+    if (i === P.entryEdge)
       openings.push(
         {
           x0: L * P.serviceDoorCenterFraction - P.serviceDoorWidth / 2,
@@ -193,116 +256,97 @@ export function buildHouse(o, _frame, lod = 3) {
           y1: P.floor + P.serviceDoorHeight,
           kind: 'door',
         },
-        { x0: L * P.personnelDoorCenterFraction - 0.6, x1: L * P.personnelDoorCenterFraction + 0.6, y0: P.floor, y1: P.floor + 2.4, kind: 'door' },
+        {
+          x0: L * P.personnelDoorCenterFraction - 0.6,
+          x1: L * P.personnelDoorCenterFraction + 0.6,
+          y0: P.floor,
+          y1: P.floor + 2.4,
+          kind: 'door',
+        },
       );
-    } else if (P.louverCensus && L >= 12) {
-      const count = L > 50 ? Math.max(2, Math.floor(L / 12)) : 2;
-      for (let j = 0; j < count; j++) {
-        const mid = ((j + 1) * L) / (count + 1);
-        openings.push({
-          x0: mid - 1.9,
-          x1: mid + 1.9,
-          y0: P.louverBottom,
-          y1: P.louverTop,
-          kind: 'window',
-        });
-      }
+    // Tall louvre slots: stations measured in the photo of the east wall, an even rule on the others.
+    const { width, bottom, top, spacing, margin } = P.wallSlots;
+    const count = Math.round((L - 2 * margin) / spacing);
+    const stations =
+      P.wallSlots.measured[i] ??
+      Array.from({ length: count + 1 }, (_, k) => margin + ((L - 2 * margin) * k) / count);
+    for (const mid of stations) {
+      const slot = { x0: mid - width / 2, x1: mid + width / 2, y0: bottom, y1: top, kind: 'slot' };
+      if (openings.every((w) => slot.x1 < w.x0 - 0.4 || slot.x0 > w.x1 + 0.4)) openings.push(slot);
     }
+    for (const w of P.gangwayWindows) if (w.edge === i) openings.push({ ...w, kind: 'pane' });
+    openings.sort((u, v) => u.x0 - v.x0);
     if (lod < 2) {
       patch(0, L, P.floor, P.plinthTop);
-      patch(0, L, P.plinthTop, 100);
+      patch(0, L, P.plinthTop, wallTop);
     } else {
       let cursor = 0;
       for (const w of openings) {
         patch(cursor, w.x0, P.floor, P.plinthTop);
-        patch(cursor, w.x0, P.plinthTop, 100);
+        patch(cursor, w.x0, P.plinthTop, wallTop);
         patch(w.x0, w.x1, P.floor, Math.min(w.y0, P.plinthTop));
         if (w.y0 > P.plinthTop) patch(w.x0, w.x1, P.plinthTop, w.y0);
-        patch(w.x0, w.x1, w.y1, 100);
+        patch(w.x0, w.x1, w.y1, wallTop);
         cursor = w.x1;
       }
       patch(cursor, L, P.floor, P.plinthTop);
-      patch(cursor, L, P.plinthTop, 100);
+      patch(cursor, L, P.plinthTop, wallTop);
     }
     for (const w of openings) {
-      const depth = lod > 1 ? -0.18 : 0.016,
-        pts = [
-          at(w.x0, w.y0, depth),
-          at(w.x1, w.y0, depth),
-          at(w.x1, w.y1, depth),
-          at(w.x0, w.y1, depth),
-        ];
-      face(o, w.kind, pts, n);
+      // Opaque louvres and the dark pane are painted metal: the viewer turns a `window` surface into pale glass.
+      const slot = w.kind === 'door' ? 'door' : 'trim';
+      const depth = lod > 1 ? (w.kind === 'slot' ? -0.3 : -0.18) : 0.04;
+      const pts = [
+        at(w.x0, w.y0, depth),
+        at(w.x1, w.y0, depth),
+        at(w.x1, w.y1, depth),
+        at(w.x0, w.y1, depth),
+      ];
+      face(o, slot, pts, n, w.kind === 'door' ? colors.door : colors.dark);
       if (w.kind === 'door') {
         addApron(o, at, n, w, P.apronDisplay.doors[entries]);
         entries++;
+      } else louvers++;
+      if (lod < 2) continue;
+      recesses++;
+      const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];
+      const reveal = w.kind === 'slot' ? 'wall' : 'trim';
+      const mid = at((w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2, depth / 2);
+      for (let j = 0; j < 4; j++) {
+        const quad = [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]];
+        const center = [0, 1, 2].map((k) => quad.reduce((sum, q) => sum + q[k], 0) / 4);
+        face(o, reveal, quad, mid.map((v, k) => v - center[k]));
       }
-      else louvers++;
-      if (lod > 1) {
-        recesses++;
-        const front = [at(w.x0, w.y0), at(w.x1, w.y0), at(w.x1, w.y1), at(w.x0, w.y1)];
-        for (let j = 0; j < 4; j++)
-          face(o, 'trim', [front[j], pts[j], pts[(j + 1) % 4], front[(j + 1) % 4]]);
-        for (const t of [w.x0, w.x1])
-          beam(o, 'trim', at(t, w.y0, 0.02), at(t, w.y1, 0.02), 0.07, 0.07, colors.trim);
-        for (const y of [w.y0, w.y1])
-          beam(o, 'trim', at(w.x0, y, 0.02), at(w.x1, y, 0.02), 0.07, 0.07, colors.trim);
-        if (w.kind === 'window') {
-          const count = lod === 2 ? 4 : 7;
-          for (let j = 1; j <= count; j++) {
-            const y = w.y0 + ((w.y1 - w.y0) * j) / (count + 1);
-            beam(o, 'trim', at(w.x0, y, -0.04), at(w.x1, y, -0.04), 0.035, 0.1, colors.trim);
-          }
-        } else if (w.x1 - w.x0 > 3) {
-          for (let y = w.y0 + 0.5; y < w.y1; y += 0.55)
-            beam(o, 'trim', at(w.x0, y, -0.14), at(w.x1, y, -0.14), 0.025, 0.025, colors.trim);
-          beam(
-            o,
-            'trim',
-            at(w.x1 - 0.6, P.floor + 1, 0.01),
-            at(w.x1 - 0.6, P.floor + 1.2, 0.01),
-            0.045,
-            0.045,
-            colors.trim,
-          );
+      if (w.kind === 'slot') {
+        const fins = lod === 2 ? 16 : 34;
+        for (let j = 1; j <= fins; j++) {
+          const y = w.y0 + ((w.y1 - w.y0) * j) / (fins + 1);
+          beam(o, 'trim', at(w.x0, y, -0.13), at(w.x1, y, -0.13), 0.06, 0.2, colors.fin);
         }
+        continue;
+      }
+      const frame = w.kind === 'pane' ? 0.16 : 0.07;
+      const tint = w.kind === 'pane' ? colors.frame : colors.trim;
+      for (const t of [w.x0, w.x1])
+        beam(o, 'trim', at(t, w.y0, 0.02), at(t, w.y1, 0.02), frame, frame, tint);
+      for (const y of [w.y0, w.y1])
+        beam(o, 'trim', at(w.x0, y, 0.02), at(w.x1, y, 0.02), frame, frame, tint);
+      if (w.kind === 'door' && w.x1 - w.x0 > 3) {
+        for (let y = w.y0 + 0.5; y < w.y1; y += 0.55)
+          beam(o, 'trim', at(w.x0, y, -0.14), at(w.x1, y, -0.14), 0.025, 0.025, colors.trim);
       }
     }
-    const stations = [0, ...breaks, L];
-    for (let j = 1; j < stations.length; j++) {
-      const u = stations[j - 1],
-        v = stations[j],
-        h = top((u + v) / 2);
-      face(o, 'roof', [at(u, h), at(v, h), at(v, h + 0.18), at(u, h + 0.18)], n);
-      if (lod > 0)
-        beam(o, 'trim', at(u, h - 0.1, 0.1), at(v, h - 0.1, 0.1), 0.15, 0.16, colors.trim);
-    }
-    if (lod > 0) {
-      const bays = Math.max(1, Math.round(L / 7));
-      for (let j = 0; j <= bays; j++) {
-        const t = (j * L) / bays;
-        beam(
-          o,
-          'trim',
-          at(t, P.plinthTop, 0.035),
-          at(t, top(t) - 0.1, 0.035),
-          0.09,
-          0.075,
-          colors.trim,
-        );
-      }
-      if (L > 50)
-        for (const t of [0.35, L - 0.35])
-          beam(
-            o,
-            'trim',
-            at(t, P.floor, 0.16),
-            at(t, top(t) - 0.25, 0.16),
-            0.11,
-            0.11,
-            colors.trim,
-          );
-    }
+    // Dark coping line on the parapet.
+    if (lod > 0)
+      beam(
+        o,
+        'trim',
+        at(0, wallTop - 0.08, 0.05),
+        at(L, wallTop - 0.08, 0.05),
+        0.12,
+        0.16,
+        colors.fin,
+      );
   }
   componentEvidence.push({
     lod,
@@ -310,8 +354,8 @@ export function buildHouse(o, _frame, lod = 3) {
     nativeControls: R.length,
     allExteriorWalls: true,
     wholeClosedRoof: true,
-    closedRoofRegions: 2,
-    roofSteps: 1,
+    closedRoofRegions: 1 + P.raisedRoofs.length,
+    roofSteps: P.raisedRoofs.length,
     foundation: true,
     closedEntries: entries,
     louverCensus: louvers,
@@ -352,14 +396,13 @@ export const houseModel = {
   brief: P.limitations.join(' '),
   camera,
   lookAt: look,
-  portableGroundY: -1.35,
+  portableGroundY: -0.3,
   mediumFiContext: {
     scale: 1,
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   embeddedCanonicalGraphs: [
-    'metal_corrugated',
     'metal_standing_seam',
     'metal_painted',
     'concrete_plain',
@@ -392,5 +435,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original deterministic exterior geometry under repository license. Overture / Google Open Buildings full numerical footprint and Google numerical relative heights credited under ODbL. Three already-cleared public-domain U.S. Embassy Montevideo staff photographs inform factory-level material vocabulary only; no photo texture, specific hall correspondence or observed facade/roof census claimed. Exact floor, roof section, openings, trim, condition and ground contact estimated.',
+    'Original deterministic exterior geometry under repository license. Outline, roof parts and roof heights measured in the October 2017 true orthophoto and 10 cm surface model of IDE Uruguay (Licencia de Datos Abiertos de Uruguay). Overture / Google Open Buildings footprint and Google numerical relative heights of the first version credited under ODbL. Three already-cleared public-domain U.S. Embassy Montevideo staff photographs inform factory-level material vocabulary only; no photo texture, specific hall correspondence or observed facade census claimed. Walls, floors, openings, trim, condition and ground contact estimated.',
 };

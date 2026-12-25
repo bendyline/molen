@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fort_hommet",
+  "inputHash": "sha256:b6387410e87173f8894d723d3773d8f476c8da664eaa02f7e384a75bd90bbef3",
+  "sourceHash": "sha256:bc12683db0df2a26a8f93250143ff3bd34bfe16b1d22607e1f301e617a99b1b8",
+  "runtimeHash": "sha256:261daa5303f76115bb912bb61315d1d399b4228f561d9ebe69311902ac8548a8",
+  "placementHash": "sha256:ad6ed1aff2414a406d6e9b914ef63fc0fb4a743fa451b888436c586923478c0c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fort-hommet",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fort-hommet",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 4.96,
+    "groundAtAnchor": 4.96,
+    "siteGrades": [],
+    "planM2": 212,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.461,
+      "modelOutsideMapped": 0.54,
+      "centroidOffsetM": 6.5,
+      "buildings": [
+        {
+          "osm": "way/428855901",
+          "id": 35184800944733,
+          "areaM2": 66,
+          "covered": 1
+        },
+        {
+          "osm": "way/428855874",
+          "id": 35184800944706,
+          "areaM2": 32,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.98,
+      "gapP95": -0.45,
+      "gapMax": -0.42,
+      "zeroMin": -1.16,
+      "zeroP50": 0,
+      "zeroMax": 0.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.85,
+      "groundAtAnchor": 4.98,
+      "gapP50": -0.92,
+      "gapMax": -0.26,
+      "zeroMin": -0.81,
+      "zeroP50": -0.07,
+      "zeroMax": 0.52,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Both mapped buildings inside the model, the round tower way/428855874 (32 m2) and the square concrete block north-east of it way/428855901 (66 m2), now go; the model covers both wholly and lies on their outlines. The overlap of 0.46 comes from the curved battery wall and the small hut north-west of the tower, which are in the model but not on the map as buildings. No other mapped building stands on the headland and the footpaths pass outside the wall. The base lies at 4.96 m; every wall ends at least 0.42 m in the ground (0.26 m on the regional terrain)."
+}

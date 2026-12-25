@@ -9,36 +9,38 @@
     "longitude": -7.63229,
     "latitude": 33.58658
   },
-  "visualBrief": "Two 115 m off-white staggered towers meet at a glazed retail podium, with repetitive window bays, pierced upper bands and blue-glazed crown strips.",
+  "visualBrief": "Two pale towers of 115 m with 28 storeys, turned slightly against each other. Three fronts of each carry five window columns that join into three tall fields of glass between single rows of windows; the fronts that face each other are blank. Rows of small holes mark every floor. South of them lies a wedge-shaped shopping center with plain pale walls.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z shows the glazed mall front and white towers. The named OSM tourism pin differs from the Wikidata point by about 61 m. Resolve the two bases, podium fit and orientation in native maps before using this anchor."
+    "front": "Local +Z is south and +X is east, as mapped.",
+    "origin": "Middle between the towers at street level",
+    "note": ""
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 115,
-    "floorsPerTower": 28
+    "publishedRoofHeightMeters": 115,
+    "storeys": 28,
+    "completed": 1999
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, the OpenStreetMap outlines and published figures.",
   "referencePages": [
-    "https://visitcasablanca.ma/en/pois/twin-center/",
-    "https://archinect.com/ricardo_bofill_taller_arquitectura/project/casablanca-twin-center",
-    "https://www.archilovers.com/projects/69345/casablanca-twin-center.html",
-    "https://mapcarta.com/17432488",
-    "https://www.wikidata.org/wiki/Q2743636"
+    "https://commons.wikimedia.org/wiki/File:Twin_Center,_Boulevard_Mohamed_Zerktouni,_Casablanca.JPG",
+    "https://commons.wikimedia.org/wiki/File:Ma%C3%A2rif,_Morocco_-_panoramio_(7).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ma%C3%A2rif,_Morocco_-_panoramio_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Entre_les_deux_tours_jumelles.jpg",
+    "https://www.openstreetmap.org/way/75698627",
+    "https://www.openstreetmap.org/way/97667268"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -7.63229,
       33.58658
     ],
-    "heading": 0.23,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/17432488",
+    "source": "https://www.openstreetmap.org/way/97667268",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z shows the glazed mall front and white towers. The named OSM tourism pin differs from the Wikidata point by about 61 m. Resolve the two bases, podium fit and orientation in native maps before using this anchor. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 75698627 (East Tower, hotel) and way 97667268 (West Tower, offices), each with 28 levels and height 115, and the shopping center ways 416499076, 416499077 and 416499078 fix place and shape. All five outlines are modelled as mapped, so heading is 0 with local +X east and +Z south. Two openly licensed photographs from the northwest confirm which tower is which and that the towers turn blank walls to each other. The height is the level of the surrounding streets; the open terrain has a false hill below the west tower."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,30 +48,36 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "stucco": {
-        "graph": "stucco",
+      "cladding": {
         "slot": "wall",
-        "roughness": 0.86,
+        "graph": "concrete_plain",
+        "roughness": 0.82,
         "metallic": 0
       },
-      "concrete": {
-        "graph": "concrete_plain",
+      "frame": {
         "slot": "trim",
-        "roughness": 0.84,
+        "graph": "metal_painted",
+        "roughness": 0.7,
+        "metallic": 0.08
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92,
         "metallic": 0
       },
       "base": {
-        "graph": "stone_limestone",
         "slot": "foundation",
-        "roughness": 0.91,
+        "graph": "stone_granite",
+        "roughness": 0.9,
         "metallic": 0
       },
       "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "cool glazing",
         "slot": "window",
-        "roughness": 0.27,
-        "metallic": 0.15
+        "localRef": "palette:#ffffff",
+        "name": "tower glazing",
+        "roughness": 0.25,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -77,124 +85,150 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "stucco": {
-            "graph": "stucco",
+          "cladding": {
             "slot": "wall",
-            "roughness": 0.86,
+            "graph": "concrete_plain",
+            "roughness": 0.82,
             "metallic": 0
           },
-          "concrete": {
-            "graph": "concrete_plain",
+          "frame": {
             "slot": "trim",
-            "roughness": 0.84,
+            "graph": "metal_painted",
+            "roughness": 0.7,
+            "metallic": 0.08
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92,
             "metallic": 0
           },
           "base": {
-            "graph": "stone_limestone",
             "slot": "foundation",
-            "roughness": 0.91,
+            "graph": "stone_granite",
+            "roughness": 0.9,
             "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "cool glazing",
             "slot": "window",
-            "roughness": 0.27,
-            "metallic": 0.15
+            "localRef": "palette:#ffffff",
+            "name": "tower glazing",
+            "roughness": 0.25,
+            "metallic": 0.12
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "No open photograph shows the south fronts or the east front of the East Tower. They repeat the photographed fronts.",
+    "The shopping center is known from one end and one oblique side; its shop windows follow a rule. The terraces with planting between it and the towers are left out.",
+    "The company sign that the photographs of 2010 and 2014 show on the West Tower is left out."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "towers-from-the-boulevard",
       "position": [
-        138,
-        84,
-        204
+        -190,
+        14,
+        -300
       ],
       "lookAt": [
-        0,
-        54,
+        -4,
+        58,
         0
       ],
-      "fov": 45
+      "fov": 32
     },
     {
-      "name": "reverse-overview",
+      "name": "west-tower-from-the-crossing",
       "position": [
         -139,
-        92,
-        -194
+        3,
+        -29
       ],
       "lookAt": [
-        0,
-        54,
-        0
+        -52,
+        46,
+        24
       ],
-      "fov": 45
+      "fov": 74
     },
     {
-      "name": "close-detail",
+      "name": "window-fields",
       "position": [
-        65,
-        101,
-        89
+        -96,
+        78,
+        -66
+      ],
+      "lookAt": [
+        -30,
+        74,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "name": "shopping-center-from-the-southeast",
+      "position": [
+        150,
+        72,
+        175
       ],
       "lookAt": [
         0,
-        94,
-        0
+        42,
+        16
       ],
-      "fov": 45
+      "fov": 52
     }
   ],
   "size": [
-    87,
-    115,
-    53
+    143.0999984741211,
+    132.8000030517578,
+    93.39999771118164
   ],
   "actualBounds": {
     "min": [
-      -44,
-      0,
-      -27
+      -85.5,
+      -5,
+      -18.200000762939453
     ],
     "max": [
-      43,
-      115,
-      26
+      57.599998474121094,
+      127.80000305175781,
+      75.19999694824219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3168,
-    "vertices": 6328,
-    "materials": 4,
-    "bytes": 268508,
-    "sha256": "sha256:c559dd1d0dfdb7e95a9e17d940af61e81fb83b9f68344f2a5ae6f079d24fd80b"
+    "triangles": 12627,
+    "vertices": 25331,
+    "materials": 5,
+    "bytes": 1066672,
+    "sha256": "sha256:d1919aec1c2688fef59bdb390602c5bf8f6b9ed224ab694510d5a88b2ed2680d"
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.amphitrite_point_lighthouse",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-19",
   "reviewedBy": "Codex",
   "inputHash": "sha256:ae80d04c959a5d8eb75e9883bdedbf768f538531639333d1cd0a79b8adf1f78a",
@@ -66,23 +66,19 @@
   },
   "captureReportHash": "sha256:0be86c3f434a7ebccaaede2e0b4e6486338495c20d9bdeba8e7b972ccc7e1e14",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:807a205b9d50ac1a160339f6c116f3fbac1ba81ab5df9ec4f6cdfb10552d888c",
-    "mapGeometryHash": "sha256:f15af0f109228449141f325caa62e2a3a8f75939982c1ca01f46990eba7835cf",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:5378124e9c1471f54cfbb48e58d7c5766dd9c90d9e1516413971718f95ebfe6f",
-      "descriptorHash": "sha256:26b871d663d0e5a3ca1a481e8737c7178a0b89ea817850cd93b4a53f8b6f88b4",
-      "heightfieldHash": "sha256:9b58d1b9194778fc0ef1244d2a65145ff6b19291f6e31441df332d511e20e1fe",
-      "providerDatumMeters": 6.6674,
-      "nativeBuildingPlanRelativeRangeMeters": [
-        -1.8183250942059237,
-        -0.3887205793568329
-      ]
-    },
+    "inputHash": "sha256:0de83f06e9b5bc8390a28316445f59a79dae2cd99fc5362103dea81c41c2bce3",
+    "sourceHash": "sha256:ad0e2d8ebc7b22f62e9522e85087891427a26a191f6726db94adb8df88f30579",
+    "runtimeHash": "sha256:b5bf19c47be7bd918a1f28d880ad405f0bff572d566dbfd604f1c487befe43f9",
+    "placementHash": "sha256:4678aa53d425ebb12a7060ee7644c5c56ef292fec6f7a699a4d9d74babc3e5a4",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "amphitrite-point-lighthouse",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Exact original OSM way374651008 explicitly names Amphitrite Point Lighthouse/Q28375578 and retains the D-shaped building outline. Original attached footway374651033 identifies the actual landward door and off-body dry approach used for a fixed approximateY0 before terrain acquisition. Shared native overlay and actual target-only geographic placement pass.15mseamark height is a focal elevation above sea level, not body height. Source terrain is preserved; rocky foundation/short-entry-step contact remain approximate, with no whole-rock platform or landscape reconstruction."
+    "report": "placement-report.json",
+    "reportHash": "sha256:f638e180ab198a75437ea7e045011fcbbd150aeb3b5f9af277660737fcd19fa2",
+    "notes": "The D-shaped base lies on way 374651008 (85 m2, overlap 0.95, centers 0.2 m apart), with the door on the north-east side where the mapped path ends. That mapped building, the only one here, now goes. The ground does not fit: the footing ends 0.35 m below the model's zero, but both terrains fall toward the sea under the building. The north corner touches the ground; from the north-east round the south to the west the wall ends 0.6 to 1.7 m above it (planet; up to 1.6 m on the regional terrain), over 66% of the rim. It needs level rock at about 6.0 m, the height of the path at the door, under the whole plan, or a footing about 2.2 m deep."
   },
   "fidelityReview": {
     "target": "medium-fi",

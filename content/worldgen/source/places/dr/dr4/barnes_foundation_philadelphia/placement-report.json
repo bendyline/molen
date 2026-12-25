@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.barnes_foundation_philadelphia",
+  "inputHash": "sha256:89b5c6b4127bb382e2cb5c90920f4274085158edbc57149b57d476c17d54f2f2",
+  "sourceHash": "sha256:d5fdc1f32b894be61ec415cd49d706fb24513eab9b82135faedddafd9e33ced9",
+  "runtimeHash": "sha256:116070e385ec78ac7a42d61dee823bca2ec7da1511fb7f681841777fc242a6de",
+  "placementHash": "sha256:40ab28c2fda737f0a1999576313efac62a76038c3b086ff59e7b6a23156258e7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "barnes.foundation.philadelphia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "barnes.foundation.philadelphia",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 136.5,
+    "baseElevation": 12.11,
+    "groundAtAnchor": 11.33,
+    "siteGrades": [],
+    "planM2": 3772,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.977,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/183620616",
+          "id": 35184555709448,
+          "areaM2": 3685,
+          "covered": 1
+        },
+        {
+          "osm": "way/349397315",
+          "id": 35184721486147,
+          "areaM2": 1444,
+          "covered": 1
+        },
+        {
+          "osm": "way/349397318",
+          "id": 35184721486150,
+          "areaM2": 1222,
+          "covered": 1
+        },
+        {
+          "osm": "way/952222496",
+          "id": 35185324311328,
+          "areaM2": 1026,
+          "covered": 1
+        },
+        {
+          "osm": "way/952222505",
+          "id": 35185324311337,
+          "areaM2": 751,
+          "covered": 1
+        },
+        {
+          "osm": "way/952222495",
+          "id": 35185324311327,
+          "areaM2": 365,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.41,
+      "gapP95": -1.02,
+      "gapMax": -1.01,
+      "zeroMin": 0.35,
+      "zeroP50": 0.81,
+      "zeroMax": 1.66,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.11,
+      "groundAtAnchor": 11.26,
+      "gapP50": -1.45,
+      "gapMax": -1,
+      "zeroMin": 0.27,
+      "zeroP50": 0.81,
+      "zeroMax": 1.63,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 183620616 and its parts with an overlap of 0.977 and a centre offset of 0.1 m, and no road runs through it. The mapped path ends at the modelled door in the north-east front. The pool was moved from 4.5 m away to the foot of the wall and now rests on the ground, so the two openings in the terrain were taken out of the record; no part of the rim floats on either terrain."
+}

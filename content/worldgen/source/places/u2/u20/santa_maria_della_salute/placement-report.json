@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.santa_maria_della_salute",
-  "inputHash": "sha256:6cf8bb1c2308ee5978d73c9b80f5dcca00f5dc7621f2501159b90df19e6c8d11",
+  "inputHash": "sha256:029744b03ba8e43f1d6d3275377c9dc18926f36da146c6ff66ce34ebf95af78c",
+  "sourceHash": "sha256:01e1ae5ea5719bef94a3f2c85ea6f162b974071d9fe83f773a665c2601111523",
+  "runtimeHash": "sha256:22c5ee7d9f605e8faa9334d0d49a8e0afa3db567d0393b478dbecd1d55381889",
   "placementHash": "sha256:d5578d5bdbe496f9cb4ef54d9adc308ea4c37aceea0524d2dfae538cdacb46b5",
   "entry": {
     "id": "santa.maria.della.salute",
@@ -141,5 +143,139 @@
     "source": "https://www.openstreetmap.org/way/138801509",
     "note": "The great dome stands at the anchor; the heading is the mapped axis from the presbytery to the canal front. Plan follows the mapped parts (footprint.json). The campo is graded level in terrain/site-grades.json, stopping short of both canals. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "santa.maria.della.salute",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "santa.maria.della.salute",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -178,
+    "baseElevation": 2.2,
+    "groundAtAnchor": 4.55,
+    "siteGrades": [],
+    "planM2": 2607,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.849,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 2.7,
+      "buildings": [
+        {
+          "osm": "way/138801509",
+          "id": 35184510890341,
+          "areaM2": 2215,
+          "covered": 1
+        },
+        {
+          "osm": "way/430796502",
+          "id": 35184802885334,
+          "areaM2": 1131,
+          "covered": 1
+        },
+        {
+          "osm": "way/430763210",
+          "id": 35184802852042,
+          "areaM2": 574,
+          "covered": 1
+        },
+        {
+          "osm": "way/430787273",
+          "id": 35184802876105,
+          "areaM2": 509,
+          "covered": 1
+        },
+        {
+          "osm": "way/430763199",
+          "id": 35184802852031,
+          "areaM2": 452,
+          "covered": 1
+        },
+        {
+          "osm": "way/430763203",
+          "id": 35184802852035,
+          "areaM2": 422,
+          "covered": 1
+        },
+        {
+          "osm": "way/430763202",
+          "id": 35184802852034,
+          "areaM2": 416,
+          "covered": 1
+        },
+        {
+          "osm": "way/430795559",
+          "id": 35184802884391,
+          "areaM2": 411,
+          "covered": 1
+        },
+        {
+          "osm": "way/432886609",
+          "id": 35184804975441,
+          "areaM2": 68,
+          "covered": 1
+        },
+        {
+          "osm": "way/430763208",
+          "id": 35184802852040,
+          "areaM2": 51,
+          "covered": 1
+        },
+        {
+          "osm": "relation/2317792",
+          "id": 52776560451040,
+          "areaM2": 2714,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/430763201",
+          "id": 35184802852033,
+          "areaM2": 25,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184490717736,
+        "osm": "way/118628904",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.92,
+      "gapP95": 0,
+      "gapMax": 0.06,
+      "zeroMin": -3.14,
+      "zeroP50": -1.72,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.2,
+      "groundAtAnchor": 3.89,
+      "gapP50": -2.7,
+      "gapMax": 0.93,
+      "zeroMin": -3.04,
+      "zeroP50": -1.5,
+      "zeroMax": 2.13,
+      "floatingRimShare": 0.16
+    }
+  },
+  "notes": "The plan fits the mapped church: overlap 0.849 with the modelled steps outside the mapped wall, shift 2.7 m toward these steps, canal side and heading right. The ground is wrong: the terrain is a rounded hill of up to 5.3 m above the sea and buries the lower chapels by as much as 3.1 m, while the bottom step in front hangs in the air by up to 0.9 m on the regional terrain. A level campo at 2.2 m is needed in the shared list of site grades, where it is missing although the placement note names it."
 }

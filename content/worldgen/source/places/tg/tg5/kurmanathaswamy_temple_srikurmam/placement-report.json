@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kurmanathaswamy_temple_srikurmam",
+  "inputHash": "sha256:bae16706b4d29c40ec309db25f521303e9f0ae3553c7b10ad02fa64749a10c2f",
+  "sourceHash": "sha256:fe6bfa7b930a8b4acc5b7ad442a6cc46dde06cf5a93e6bfa2af1c74e2ca7c9c6",
+  "runtimeHash": "sha256:a82132a3629cf23d8e2c022d280f33a0a1f429b49641dd7372887f349952c906",
+  "placementHash": "sha256:48c3d6315317053a877bf45bc4a8c502134b97dc86e4e82d9120e2a5d9659795",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kurmanathaswamy-temple-srikurmam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kurmanathaswamy-temple-srikurmam",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 14.9,
+    "baseElevation": 13.32,
+    "groundAtAnchor": 13.96,
+    "siteGrades": [],
+    "planM2": 1261,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.916,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/5943168",
+          "id": 52776564076416,
+          "areaM2": 1154,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.26,
+      "gapP95": -0.24,
+      "gapMax": -0.17,
+      "zeroMin": -0.88,
+      "zeroP50": -0.64,
+      "zeroMax": 0.46,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.76,
+      "groundAtAnchor": 14,
+      "gapP50": -0.86,
+      "gapMax": -0.19,
+      "zeroMin": -0.7,
+      "zeroP50": -0.24,
+      "zeroMax": 0.44,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan opened: the enclosure follows the mapped outline of relation 5943168 (overlap 0.92, centres 0.1 m apart), gate porch to the south-southeast, pond clear to the east, no road through it. The model now stands 0.4 m higher than before, because planet ground covered part of the open court; the court paving is 0.08 m or more above both terrains and the walls still enter the ground by at least 0.17 m all round. The cutout removes the mapped temple and the small mapped block in the court."
+}

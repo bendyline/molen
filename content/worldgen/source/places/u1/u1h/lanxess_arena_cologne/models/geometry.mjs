@@ -1,11 +1,15 @@
+/**
+ * LANXESS Arena, Cologne-Deutz. Metres, y = 0 at the placement level, x along the short axis.
+ * Rim, soffit, columns, arch shape, hanger nodes and roof anchors were measured in the open aerial
+ * photograph of 10 August 2013 with a camera solved on the mapped arch feet and outline (see
+ * reference-rights/open-review.md).
+ */
 import { beam } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
-  abox,
   outwardRing,
   quad4,
   rgb,
   tri,
-  wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import controls from './site-controls.json' with { type: 'json' };
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
@@ -25,34 +29,91 @@ export const surfaces = {
   },
 };
 const granite = rgb('838786');
-const silver = rgb('bac0bf');
-const metal = rgb('8fa3ab');
-const beamBlue = rgb('597686');
-const glazing = ['506d75', '5b777d', '587278', '607d85'].map(rgb);
+const silver = rgb('c9ccca');
+const metal = rgb('7d868a');
+const column = rgb('5b6367');
+const archWhite = rgb('dcdeda');
+const soffit = rgb('8e2a2d');
+const fascia = rgb('b03a38');
+const glazing = ['465a62', '4c6169', '43565d', '51666d'].map(rgb);
 const concrete = ['949996', 'a6aaa7', 'aaaca8', '9daba7'].map(rgb);
-const roof = ['c2c9c7', 'd1d5d1', 'cbd0cc', 'c6ccc9'].map(rgb);
+const roof = ['d3d3cf', 'd9d9d5', 'd6d5d1', 'cfd0cc'].map(rgb);
 const baseY = -5.6;
-const canopyEave = 30.8;
 export const arenaOutline = controls.bodyOutline;
 export const archOutline = controls.archOutline;
 export const attachedFoyerOutlines = controls.annexes.map((row) => row.outline);
 const body = outwardRing(arenaOutline);
-const shell = outwardRing(controls.coreOutline);
-const hub = [2.04, 3.28];
-const ringPoint = (p, y, s = 1) => [hub[0] + (p[0] - hub[0]) * s, y, hub[1] + (p[1] - hub[1]) * s];
+const hub = [2.1, 3.3];
+const rim = [73, 86];
+const EAVE = 28.4;
+const GLASS_TOP = 25.3;
+const GLASS_LEAN = 1.06;
+/** Roof height against the share of the rim radius: a low cone with a rounded crown. */
+const crown = [
+  [1, 28.95],
+  [0.8, 31.8],
+  [0.55, 34.8],
+  [0.3, 37],
+  [0.12, 38],
+];
+const crownTop = 38.3;
 const value = (source, values, p) => values[source.indexOf(p)];
+
+function roofY(x, z) {
+  const k = Math.hypot((x - hub[0]) / rim[0], (z - hub[1]) / rim[1]);
+  const rows = [...crown, [0, crownTop]];
+  for (let i = 1; i < rows.length; i++) {
+    const [k0, y0] = rows[i - 1];
+    const [k1, y1] = rows[i];
+    if (k >= k1) return y1 + ((y0 - y1) * (k - k1)) / (k0 - k1);
+  }
+  return crownTop;
+}
+
+/** Point of the mapped wall line in one direction from the middle, with the ground there. */
+function wallAt(angle) {
+  const [c, s] = [Math.cos(angle), Math.sin(angle)];
+  const ring = controls.coreOutline;
+  for (let i = 0; i < ring.length; i++) {
+    const j = (i + 1) % ring.length;
+    const [ax, az] = [ring[i][0] - hub[0], ring[i][1] - hub[1]];
+    const [bx, bz] = [ring[j][0] - hub[0], ring[j][1] - hub[1]];
+    const d = c * (bz - az) - s * (bx - ax);
+    if (Math.abs(d) < 1e-9) continue;
+    const r = (ax * (bz - az) - az * (bx - ax)) / d;
+    const t = (ax * s - az * c) / d;
+    if (r > 0 && t >= -1e-9 && t <= 1 + 1e-9)
+      return { r, ground: controls.coreGrade[i] + (controls.coreGrade[j] - controls.coreGrade[i]) * t };
+  }
+  throw new Error(`no wall in direction ${angle}`);
+}
+/** Stations round the hall, walked so that faces ordered from one to the next look out. */
+function stationsOf(count, turn = 0) {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = Math.PI / 2 - ((i + turn) * 2 * Math.PI) / count;
+    const [c, s] = [Math.cos(angle), Math.sin(angle)];
+    const { r, ground } = wallAt(angle);
+    return {
+      ground,
+      radius: r,
+      wall: (y, k = 1, out = 0) => [hub[0] + c * (r * k + out), y, hub[1] + s * (r * k + out)],
+      rim: (y, k = 1) => [hub[0] + c * rim[0] * k, y, hub[1] + s * rim[1] * k],
+    };
+  });
+}
 
 function foundations(out) {
   for (let i = 0; i < body.length; i++) {
     const a = body[i],
       b = body[(i + 1) % body.length];
+    const [ga, gb] = [a, b].map((p) => value(arenaOutline, controls.bodyGrade, p) + 0.4);
     quad4(
       out,
       'granite',
       [a[0], baseY, a[1]],
       [b[0], baseY, b[1]],
-      [b[0], 0.95, b[1]],
-      [a[0], 0.95, a[1]],
+      [b[0], gb, b[1]],
+      [a[0], ga, a[1]],
       granite,
     );
   }
@@ -79,139 +140,81 @@ function foundations(out) {
   }
 }
 
-function glazingBands(out, detail) {
-  const skyline = detail === 'skyline';
+const mix = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t);
+
+/** Dark glass wall that leans out with the columns, over a low stone foot. */
+function glassWall(out, stations, detail) {
   const near = detail === 'closeup' || detail === 'street';
-  for (let i = 0; i < shell.length; i++) {
-    const a = shell[i],
-      b = shell[(i + 1) % shell.length];
-    const lowA = value(controls.coreOutline, controls.coreGrade, a) + 0.28;
-    const lowB = value(controls.coreOutline, controls.coreGrade, b) + 0.28;
-    const face = wallFace(a, b);
-    const [cx, cz] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    const portal = (cz < -62 && Math.abs(cx) < 19) || (cz > 46 && Math.abs(cx) > 22);
-    const plinthA = portal ? lowA : Math.max(1.04, lowA);
-    const plinthB = portal ? lowB : Math.max(1.04, lowB);
-    quad4(
-      out,
-      'concrete',
-      ringPoint(a, baseY),
-      ringPoint(b, baseY),
-      ringPoint(b, plinthB),
-      ringPoint(a, plinthA),
-      concrete[i % 4],
-    );
-    quad4(
-      out,
-      'glass',
-      ringPoint(a, plinthA),
-      ringPoint(b, plinthB),
-      ringPoint(b, 25.5, 0.988),
-      ringPoint(a, 25.5, 0.988),
-      glazing[i % 4],
-    );
-    quad4(
-      out,
-      'concrete',
-      ringPoint(a, 25.5, 0.988),
-      ringPoint(b, 25.5, 0.988),
-      ringPoint(b, 29.7, 0.964),
-      ringPoint(a, 29.7, 0.964),
-      silver,
-    );
-    if (skyline) continue;
-    for (const [y, scale, thick] of [
-      [7.8, 0.996, 0.26],
-      [13.88, 0.995, 0.2],
-      [20.16, 0.992, 0.24],
-      [26.3, 0.986, 0.37],
-      [29.5, 0.965, 0.19],
-    ]) {
-      if (detail === 'district' && y === 13.88) continue;
-      const ca = ringPoint(a, y, scale),
-        cb = ringPoint(b, y, scale);
-      beam(out, 'frames', ca, cb, thick, 0.27, metal);
+  stations.forEach((a, i) => {
+    const b = stations[(i + 1) % stations.length];
+    const lowA = a.wall(a.ground + 0.35);
+    const lowB = b.wall(b.ground + 0.35);
+    const topA = a.wall(GLASS_TOP, GLASS_LEAN);
+    const topB = b.wall(GLASS_TOP, GLASS_LEAN);
+    quad4(out, 'granite', a.wall(baseY), b.wall(baseY), lowB, lowA, granite);
+    quad4(out, 'glass', lowA, lowB, topB, topA, glazing[i % 4]);
+    if (detail === 'skyline') return;
+    // Frames lie just in front of the glass: five rails, and posts between the columns.
+    const front = (t, h) => {
+      const p = mix(mix(lowA, lowB, t), mix(topA, topB, t), h);
+      const d = [p[0] - hub[0], p[2] - hub[1]];
+      const l = Math.hypot(...d);
+      return [p[0] + (d[0] / l) * 0.07, p[1], p[2] + (d[1] / l) * 0.07];
+    };
+    for (const h of detail === 'district' ? [0.33, 0.66, 0.985] : [0.17, 0.34, 0.51, 0.68, 0.85, 0.985])
+      beam(out, 'frames', front(0, h), front(1, h), h > 0.9 ? 0.45 : 0.16, 0.14, metal);
+    if (!near) return;
+    const posts = detail === 'closeup' ? 4 : 2;
+    for (let j = 0; j < posts; j++)
+      beam(out, 'frames', front(j / posts, 0), front(j / posts, 0.985), 0.12, 0.14, metal);
+  });
+}
+
+/** Round steel columns before the glass, leaning out from the ground to the red soffit.
+ * They stand half a step aside of the arch, so that one is on either side of each arch leg. */
+function columns(out, detail) {
+  const count = 28;
+  const sides = detail === 'closeup' ? 8 : 4;
+  const radius = detail === 'district' ? 0.55 : 0.45;
+  for (const station of stationsOf(count, 0.5)) {
+    const low = station.wall(station.ground - 0.9, 1, 1.1);
+    const high = station.wall(26.1, 1.082);
+    if (sides === 4) {
+      beam(out, 'steel', low, high, radius * 2, radius * 2, column);
+      continue;
     }
-    if (face.length < 1.5) continue;
-    const count = near ? Math.max(1, Math.round(face.length / 3.4)) : 1;
-    for (let j = 0; j < count; j++) {
-      const t = (j + 0.08) / count;
-      const pr = (j + 0.22) / count;
-      const x = a[0] + (b[0] - a[0]) * t,
-        z = a[1] + (b[1] - a[1]) * t;
-      const tx = a[0] + (b[0] - a[0]) * pr,
-        tz = a[1] + (b[1] - a[1]) * pr;
-      const bottom = lowA + (lowB - lowA) * t;
-      beam(
-        out,
-        'steel',
-        ringPoint([x, z], bottom + 0.38, 1.009),
-        ringPoint([tx, tz], 26.2, 0.999),
-        near ? 0.29 : 0.41,
-        0.3,
-        silver,
-      );
-      if (near && portal) {
-        const center = ((j + 0.54) * face.length) / count;
-        const doorBase = lowA + ((lowB - lowA) * (j + 0.54)) / count;
-        const half = Math.min(0.87, (0.36 * face.length) / count);
-        quad4(
-          out,
-          'glass',
-          face.P(center - half, doorBase, 0.14),
-          face.P(center + half, doorBase, 0.14),
-          face.P(center + half, doorBase + 3.22, 0.14),
-          face.P(center - half, doorBase + 3.22, 0.14),
-          glazing[(i + 1) % 4],
-        );
-        beam(
-          out,
-          'frames',
-          face.P(center, doorBase, 0.19),
-          face.P(center, doorBase + 3.25, 0.19),
-          0.12,
-          0.1,
-          metal,
-        );
-      }
-    }
+    const axis = [high[0] - low[0], high[2] - low[2]];
+    const l = Math.hypot(...axis);
+    const [ox, oz] = [axis[0] / l, axis[1] / l];
+    const at = (p, k) => {
+      const t = (k * 2 * Math.PI) / sides;
+      const [u, v] = [Math.cos(t) * radius, Math.sin(t) * radius];
+      return [p[0] + ox * u - oz * v, p[1], p[2] + oz * u + ox * v];
+    };
+    for (let k = 0; k < sides; k++)
+      quad4(out, 'steel', at(low, k + 1), at(low, k), at(high, k), at(high, k + 1), column);
   }
 }
 
-function canopy(out, detail) {
-  const levels =
-    detail === 'skyline'
-      ? [
-          [canopyEave, 0.964],
-          [38.2, 0.56],
-        ]
-      : [
-          [29.65, 0.958],
-          [31.4, 0.967],
-          [35, 0.82],
-          [38.65, 0.57],
-          [41.2, 0.25],
-          [41.75, 0.075],
-        ];
-  for (let station = 0; station < shell.length; station++) {
-    const a = shell[station],
-      b = shell[(station + 1) % shell.length];
-    for (let i = 1; i < levels.length; i++) {
-      const [y0, s0] = levels[i - 1],
-        [y1, s1] = levels[i];
-      quad4(
-        out,
-        'roof',
-        ringPoint(a, y0, s0),
-        ringPoint(b, y0, s0),
-        ringPoint(b, y1, s1),
-        ringPoint(a, y1, s1),
-        roof[(station + i) % 4],
-      );
+function roofShell(out, stations, detail) {
+  const rows = detail === 'skyline' ? [crown[0], crown[2], crown[4]] : crown;
+  stations.forEach((a, i) => {
+    const b = stations[(i + 1) % stations.length];
+    // Red soffit from the top of the glass out to the rim, then a thin pale edge.
+    quad4(out, 'steel', a.wall(GLASS_TOP, GLASS_LEAN), b.wall(GLASS_TOP, GLASS_LEAN), b.rim(EAVE), a.rim(EAVE), soffit);
+    if (detail === 'skyline') quad4(out, 'steel', a.rim(EAVE), b.rim(EAVE), b.rim(crown[0][1]), a.rim(crown[0][1]), fascia);
+    else {
+      quad4(out, 'steel', a.rim(EAVE), b.rim(EAVE), b.rim(EAVE + 0.3), a.rim(EAVE + 0.3), fascia);
+      quad4(out, 'roof', a.rim(EAVE + 0.3), b.rim(EAVE + 0.3), b.rim(crown[0][1]), a.rim(crown[0][1]), roof[1]);
     }
-    const [y, s] = levels.at(-1);
-    tri(out, 'roof', ringPoint(a, y, s), ringPoint(b, y, s), [hub[0], 42, hub[1]], roof[1]);
-  }
+    for (let j = 1; j < rows.length; j++) {
+      const [k0, y0] = rows[j - 1];
+      const [k1, y1] = rows[j];
+      quad4(out, 'roof', a.rim(y0, k0), b.rim(y0, k0), b.rim(y1, k1), a.rim(y1, k1), roof[(i + j) % 4]);
+    }
+    const [k, y] = rows.at(-1);
+    tri(out, 'roof', a.rim(y, k), b.rim(y, k), [hub[0], crownTop, hub[1]], roof[1]);
+  });
 }
 
 const arch = controls.arch;
@@ -221,17 +224,25 @@ const yNorth = arch.northGround + 0.07;
 const ySouth = arch.southGround + 0.07;
 const rise = 74.64;
 const section = 1.36;
+/** Centre line of the arch: between an ellipse and a parabola, as measured in the photograph. */
+function archPoint(angle) {
+  const sin = Math.sin(angle);
+  const cos = Math.cos(angle);
+  const share = 0.38 * cos + 0.62 * cos * cos;
+  const foot = yNorth + ((ySouth - yNorth) * (sin + 1)) / 2;
+  return [rise * share + foot * (1 - share), mid + sin * halfSpan];
+}
 function archProfile(angle, depth = 0) {
-  const sin = Math.sin(angle),
-    cos = Math.cos(angle);
-  const yBase = yNorth + ((ySouth - yNorth) * (sin + 1)) / 2;
-  const normalY = cos / Math.hypot(cos, (sin * rise) / halfSpan);
-  const normalZ = (sin * rise) / halfSpan / Math.hypot(cos, (sin * rise) / halfSpan);
-  return [
-    arch.x,
-    rise * cos + yBase * (1 - cos) + normalY * depth,
-    mid + sin * halfSpan + normalZ * depth,
-  ];
+  const h = 1e-3;
+  const [y, z] = archPoint(angle);
+  const [y0, z0] = archPoint(angle - h);
+  const [y1, z1] = archPoint(angle + h);
+  const l = Math.hypot(y1 - y0, z1 - z0);
+  return [arch.x, y + ((z1 - z0) / l) * depth, z - ((y1 - y0) / l) * depth];
+}
+/** Arch point at a given distance along the hall. */
+function archAt(z, depth = 0) {
+  return archProfile(Math.asin((z - mid) / halfSpan), depth);
 }
 function archRing(angle) {
   const upper = archProfile(angle, section),
@@ -244,6 +255,23 @@ function archRing(angle) {
     [lower[0] - w, lower[1], lower[2]],
   ];
 }
+/** Box between two z lines, for the footings that carry the arch down into the ground. */
+function footing(out, z, low, high) {
+  const half = [arch.halfWidth + 0.35, 1.9];
+  const ring = [
+    [arch.x - half[0], z - half[1]],
+    [arch.x - half[0], z + half[1]],
+    [arch.x + half[0], z + half[1]],
+    [arch.x + half[0], z - half[1]],
+  ];
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % 4];
+    quad4(out, 'granite', [a[0], low, a[1]], [b[0], low, b[1]], [b[0], high, b[1]], [a[0], high, a[1]], granite);
+  });
+  const top = ring.map(([x, zz]) => [x, high, zz]);
+  quad4(out, 'granite', ...top, granite);
+}
+
 function archSteel(out, detail) {
   const segments =
     detail === 'skyline' ? 20 : detail === 'district' ? 30 : detail === 'street' ? 46 : 64;
@@ -252,52 +280,94 @@ function archSteel(out, detail) {
     const b = archRing(-Math.PI / 2 + ((i + 1) * Math.PI) / segments);
     for (let j = 0; j < 4; j++) {
       const k = (j + 1) % 4;
-      quad4(out, 'steel', a[k], a[j], b[j], b[k], j === 0 ? metal : beamBlue);
+      quad4(out, 'steel', a[k], a[j], b[j], b[k], archWhite);
     }
   }
-  abox(
-    out,
-    'steel',
-    [arch.x - 1.34, arch.northFooting, arch.zNorth - 1.29],
-    [arch.x + 1.34, yNorth + 0.32, arch.zNorth + 1.29],
-    beamBlue,
-  );
-  abox(
-    out,
-    'steel',
-    [arch.x - 1.34, arch.southFooting, arch.zSouth - 1.29],
-    [arch.x + 1.34, ySouth + 0.32, arch.zSouth + 1.29],
-    beamBlue,
-  );
-  const cableStations =
-    detail === 'skyline'
-      ? [-0.4, 0, 0.4]
-      : detail === 'district'
-        ? [-0.67, -0.35, 0, 0.35, 0.67]
-        : [-0.73, -0.55, -0.38, -0.19, 0, 0.19, 0.38, 0.55, 0.73];
-  for (const z of cableStations) {
-    const p = archProfile(Math.asin(z), -section);
-    const endZ = hub[1] + z * 63.5;
-    const flare = Math.sqrt(1 - z * z) * 53;
-    for (const direction of [-1, 1]) {
-      const target = [hub[0] + direction * flare, 34.15 + Math.sqrt(1 - z * z) * 1.75, endZ];
-      beam(
-        out,
-        'frames',
-        p,
-        target,
-        detail === 'skyline' ? 0.26 : 0.16,
-        detail === 'skyline' ? 0.26 : 0.16,
-        silver,
-      );
+  footing(out, arch.zNorth, arch.northFooting, yNorth + 0.45);
+  footing(out, arch.zSouth, arch.southFooting, ySouth + 0.45);
+  if (detail !== 'skyline')
+    // Slender braces from each leg down to the ground on both sides.
+    for (const [z, ground] of [
+      [arch.zNorth, arch.northGround],
+      [arch.zSouth, arch.southGround],
+    ])
+      for (const side of [-1, 1])
+        for (const [y, spread] of [
+          [15.5, 10],
+          [19.7, 11.4],
+        ]) {
+          const toward = Math.sign(z);
+          let angle = (toward * Math.PI) / 2;
+          while (archPoint(angle)[0] < y) angle -= toward * 0.002;
+          const p = archProfile(angle);
+          beam(
+            out,
+            'steel',
+            [arch.x + side * arch.halfWidth * 0.8, p[1], p[2]],
+            [arch.x + side * spread, ground - 0.6, z - toward * 1.5],
+            0.42,
+            0.42,
+            archWhite,
+          );
+        }
+  // Eleven nodes, ten metres apart: one rod runs to the east row, one to the west row, crossing.
+  const nodes = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50];
+  const kept = detail === 'skyline' ? nodes.filter((_, i) => i % 5 === 0) : nodes;
+  const thick = detail === 'skyline' ? 0.4 : detail === 'district' ? 0.3 : 0.2;
+  for (const node of kept) {
+    const top = archAt(node + mid, -section);
+    for (const side of [-1, 1]) {
+      const z = Math.max(-51, Math.min(51, node - side * 12));
+      const x = side * 22.7 * Math.sqrt(1 - (z / 54) ** 2);
+      const foot = [arch.x + x, roofY(arch.x + x, z + mid), z + mid];
+      beam(out, 'frames', top, foot, thick, thick, archWhite);
+      if (detail !== 'closeup' && detail !== 'street') continue;
+      const lean = mix(foot, top, 0.045);
+      beam(out, 'frames', [foot[0], foot[1] - 0.3, foot[2]], lean, 0.7, 0.45, silver);
     }
   }
 }
 
+/** Openings where the legs pass the roof, and the plant along the crest. */
+function roofFittings(out, detail) {
+  if (detail === 'skyline') return;
+  for (const side of [-1, 1]) {
+    let angle = 0;
+    while (archPoint(angle)[0] > roofY(arch.x, archPoint(angle)[1])) angle += side * 0.002;
+    const z = archPoint(angle)[1];
+    const corner = (x, dz, lift) => [arch.x + x, roofY(arch.x + x, z + dz) + lift, z + dz];
+    const ring = [
+      [-3.1, -4.6],
+      [-3.1, 4.6],
+      [3.1, 4.6],
+      [3.1, -4.6],
+    ];
+    quad4(out, 'steel', ...ring.map(([x, dz]) => corner(x, dz, 0.12)), soffit);
+    ring.forEach((a, i) => {
+      const b = ring[(i + 1) % 4];
+      beam(out, 'steel', corner(...a, 0.25), corner(...b, 0.25), 0.45, 0.6, silver);
+    });
+  }
+  if (detail === 'district') return;
+  for (let i = 0; i < 13; i++)
+    for (const [x, tall] of [
+      [-6.5, 1.7],
+      [6, 1.9],
+    ]) {
+      const z = -45 + i * 7.4 + (x > 0 ? 2.6 : 0);
+      const y = roofY(arch.x + x, z);
+      for (const d of [-0.9, 0.9])
+        beam(out, 'steel', [arch.x + x + d, y - 0.3, z], [arch.x + x + d, y + tall, z], 1.1, 1.1, silver);
+    }
+}
+
 function build(out, detail) {
+  const stations = stationsOf({ skyline: 20, district: 28, street: 42, closeup: 56 }[detail]);
   foundations(out);
-  glazingBands(out, detail);
-  canopy(out, detail);
+  glassWall(out, stations, detail);
+  if (detail !== 'skyline') columns(out, detail);
+  roofShell(out, stations, detail);
+  roofFittings(out, detail);
   archSteel(out, detail);
 }
 export const buildSkyline = layered((out) => build(out, 'skyline'));

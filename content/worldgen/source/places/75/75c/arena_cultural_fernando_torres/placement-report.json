@@ -1,0 +1,61 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.arena_cultural_fernando_torres",
+  "inputHash": "sha256:3d7f71940acaf4ee2238c74a05d3fbe7a3ce9ff4bccf65b63c9398dabb9e87a2",
+  "sourceHash": "sha256:5f570bab04f9bd93f933d57b3cdb55dd279232f50494120d7e529a9920c9352a",
+  "runtimeHash": "sha256:26d4a1f201576522c9683560b17d2e9f81916281c0db935fe22a9767fbc2da55",
+  "placementHash": "sha256:65017d4f9d95975297b60c7a44cf91d10ff44c1613f9f820e1f3b60610b0c4cc",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "arena.cultural.fernando.torres",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arena.cultural.fernando.torres",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 68.8,
+    "baseElevation": 17.8,
+    "groundAtAnchor": 18.07,
+    "siteGrades": [
+      "Fernando Torres arena hall and egress",
+      "Fernando Torres detached public gate"
+    ],
+    "planM2": 870,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.911,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/335753421",
+          "id": 35184707842253,
+          "areaM2": 689,
+          "covered": 1
+        },
+        {
+          "osm": "way/734841441",
+          "id": 35185106930273,
+          "areaM2": 104,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.13,
+      "gapP95": -0.37,
+      "gapMax": 0.2,
+      "zeroMin": -1.24,
+      "zeroP50": -0.17,
+      "zeroMax": 0.68,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Hall and ticket office both sit on their mapped outlines, overlap 0.911 with the centre 0.9 m off. The parts outside the outlines are the front stair, the thin sill along the south-east wall and the gate frame, which the map does not draw. The base is below the terrain along nearly the whole rim; the highest point is 0.2 m above it. No mapped road or path passes through the hall or the gate frame."
+}

@@ -9,22 +9,22 @@
     "longitude": 18.09392,
     "latitude": 59.32916
   },
-  "visualBrief": "The long Renaissance Revival sandstone ranges, steep grey slate, four oxidised copper corner turrets and a high stepped tower above the central east portal.",
+  "visualBrief": "A long red-brown sandstone hall on a granite basement with scrolled dormers and stone balustrades under a steep slate roof with a glazed ridge, four octagonal corner turrets and two square entrance towers with copper cupolas, a polygonal staircase apse at the back and an openwork copper spire over the crossing.",
   "size": [
-    154.22206115722656,
-    86.40000009536743,
-    62.00218391418457
+    154.60400390625,
+    81.80000162124634,
+    63.168357849121094
   ],
   "actualBounds": {
     "min": [
-      -76.4034423828125,
+      -76.56050109863281,
       -5.400000095367432,
-      -29.702184677124023
+      -30.618358612060547
     ],
     "max": [
-      77.81861877441406,
-      81,
-      32.29999923706055
+      78.04350280761719,
+      76.4000015258789,
+      32.54999923706055
     ]
   },
   "nativeAxes": {
@@ -36,10 +36,13 @@
     "opened": 1907,
     "architect": "Isak Gustaf Clason",
     "publishedLengthMeters": 153,
-    "architecturalHeightMeters": 81,
-    "wallMaterial": "Roslagen sandstone with limestone dressings",
-    "foundation": "Sundbyberg granite",
-    "roofing": "Grythyttan slate and copper corner towers"
+    "publishedTowerHeightMeters": 81,
+    "hallLengthMeters": 126.5,
+    "wallMaterial": "Sandstone from Roslagen with limestone surrounds and pilasters",
+    "foundation": "Granite from Sundbyberg",
+    "roofing": "Slate from Grythyttan and copper on the corner towers",
+    "modelTopAboveAnchorGroundMeters": 76.4,
+    "modelTopAboveLowestGroundMeters": 80.8
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -49,7 +52,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -70,11 +73,14 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Nordiska_museet_November_2024_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nordiska_back.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nordic_Museum,_Stockholm,_street_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nordiska_Museet_EM1B1476_(46926819655).jpg",
+    "https://commons.wikimedia.org/wiki/File:Nordiska_museet_fasaddetaljer_2012b.jpg",
     "https://www.nordiskamuseet.se/en/about-us/the-history-of-the-building/",
-    "https://www.nordiskamuseet.se/en/visit-us/",
-    "https://www.openstreetmap.org/way/348345482",
-    "https://gocity.com/en/stockholm/attractions/nordic-museum",
-    "https://whc.unesco.org/en/list/558/maps/"
+    "https://sv.wikipedia.org/wiki/Nordiska_museet",
+    "https://www.openstreetmap.org/way/348345482"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -91,37 +97,67 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative exterior. Window mouldings, vertical tower sections and roof details are interpreted from public evidence.",
-    "Stair and accessible approach are fitted to the retained normal-grade viewer. The separate statue, forecourt sculpture and surrounding park are outside the model."
+    "The published tower height of 81 m is met when it is counted from the lowest ground, at the north-eastern end; above the ground at the anchor the model stands 76.4 m, as measured from the photographs.",
+    "Carved ornament, the figures on the gables and the lettering are simplified, and the lettering stands on the north-eastern gable only, the one that is seen in the photographs.",
+    "The south-western gable and end pavilion repeat the north-eastern ones.",
+    "The small rear entrance extension of 2020, the statue of Karl X Gustav and the restaurant Lusknäppen beside the museum are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "portal-and-east-range",
+      "name": "entrance-front",
       "position": [
-        85,
-        57,
-        164
+        -86,
+        6,
+        66
       ],
       "lookAt": [
-        0,
-        28,
-        0
+        -6,
+        24,
+        5
       ],
-      "fov": 32
+      "fov": 55
     },
     {
-      "name": "western-range-and-apse",
+      "name": "rear-from-the-water",
       "position": [
-        -89,
-        57,
-        -161
+        150,
+        14,
+        -215
+      ],
+      "lookAt": [
+        3,
+        30,
+        -5
+      ],
+      "fov": 34
+    },
+    {
+      "name": "towers-and-portal",
+      "position": [
+        38,
+        12,
+        78
       ],
       "lookAt": [
         0,
-        31,
-        0
+        30,
+        8
       ],
-      "fov": 33
+      "fov": 46
+    },
+    {
+      "name": "north-eastern-gable",
+      "position": [
+        150,
+        26,
+        -52
+      ],
+      "lookAt": [
+        58,
+        25,
+        -4
+      ],
+      "fov": 30
     }
   ],
   "runtimeLodOverlay": {
@@ -152,9 +188,9 @@
       },
       "copper": {
         "slot": "roof",
-        "graph": "metal_copper",
+        "graph": "metal_painted",
         "roughness": 0.72,
-        "metallic": 0.16
+        "metallic": 0.1
       },
       "glass": {
         "slot": "window",
@@ -195,9 +231,9 @@
           },
           "copper": {
             "slot": "roof",
-            "graph": "metal_copper",
+            "graph": "metal_painted",
             "roughness": 0.72,
-            "metallic": 0.16
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
@@ -239,9 +275,9 @@
           },
           "copper": {
             "slot": "roof",
-            "graph": "metal_copper",
+            "graph": "metal_painted",
             "roughness": 0.72,
-            "metallic": 0.16
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
@@ -264,10 +300,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 17762,
-    "vertices": 36812,
+    "triangles": 46794,
+    "vertices": 94662,
     "materials": 7,
-    "bytes": 1542432,
-    "sha256": "sha256:cb4c13863e2f30f9db5ba238d8a6e15197cd3673b5cbd84087b20714574c9e40"
+    "bytes": 3973440,
+    "sha256": "sha256:52de0e76bbce02b5f1d89b6f796535437f1c9aba69131c1c38aebfa24b66a70d"
   }
 }

@@ -1,66 +1,105 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.a16_transamerica_pyramid_san_francisco",
+  "inputHash": "sha256:de7f9abfeb5967375b21cc845cf365d9aacab284efd27d40c2699b377791ed27",
+  "sourceHash": "sha256:b8cbe3be27f9cbb9215ccfebf7cc7329d42e7a962a15929b2260e845e1cba965",
+  "runtimeHash": "sha256:46af2ccc3c2c0af390b146cbf57c1a29bf94940c68d40132dfc54b2e06f3fe4e",
+  "placementHash": "sha256:83febe6e66e7dfa8d890c4197d32fe8350f51f99a9984f5d4707405824138c9c",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "a16-transamerica-pyramid-san-francisco",
-  "placementHash": "sha256:08f6091bafe91be2aefe593fcba96280cb267df907cf96f96c017d8ef9b8832b",
-  "anchor": [
-    -122.40278,
-    37.7952
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 5.396022,
-  "identity": "Q216865",
-  "runtimeShard": "structures/placements/cells/9q8.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 5242,
-      "y": 12662,
-      "hash": "sha256:92d7c7f9d1880cfdadc56653c4ea6b9f5ba181440ac573085489fc3c1f082aa6"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "a16-transamerica-pyramid-san-francisco",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 5.4,
+    "groundAtAnchor": 5.57,
+    "siteGrades": [],
+    "planM2": 3006,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.989,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/24222973",
+          "id": 35184396311805,
+          "areaM2": 2973,
+          "covered": 1
+        },
+        {
+          "osm": "way/451336902",
+          "id": 35184823425734,
+          "areaM2": 2112,
+          "covered": 1
+        },
+        {
+          "osm": "way/451336893",
+          "id": 35184823425725,
+          "areaM2": 221,
+          "covered": 1
+        },
+        {
+          "osm": "way/451336895",
+          "id": 35184823425727,
+          "areaM2": 220,
+          "covered": 1
+        },
+        {
+          "osm": "way/451336898",
+          "id": 35184823425730,
+          "areaM2": 210,
+          "covered": 1
+        },
+        {
+          "osm": "way/451336901",
+          "id": 35184823425733,
+          "areaM2": 210,
+          "covered": 1
+        },
+        {
+          "osm": "way/136615987",
+          "id": 35184508704819,
+          "areaM2": 175,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 5242,
-      "y": 12663,
-      "hash": "sha256:e4c741c86dcb243c5bb41521fecd7f14b8b0b177d5ce762f7a2dcc6164527763"
-    }
-  ],
-  "selectedBuildingFeatures": [
-    24222973,
-    136615987,
-    451336893,
-    451336895,
-    451336898,
-    451336901,
-    451336902,
-    1568330382,
-    1568330383,
-    1568330384,
-    1568330385
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 5242,
-        "y": 12662
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5242/12662.png",
-      "sha256": "sha256:8ab6ca3bab15068b61ebfd404c4995542197f23aa5ff85c512b1bd67dbf5fd4d"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 5242,
-        "y": 12663
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/5242/12663.png",
-      "sha256": "sha256:77bc19a18b521cced6ded36e544d01d8dc0a2d738eb0810c1a04d7eac9a1948e"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.96,
+      "gapP95": -2.66,
+      "gapMax": -2.61,
+      "zeroMin": -0.05,
+      "zeroP50": 0.04,
+      "zeroMax": 0.39,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.4,
+      "groundAtAnchor": 5.39,
+      "gapP50": -2.99,
+      "gapMax": -2.88,
+      "zeroMin": -0.21,
+      "zeroP50": 0.01,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
     }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Fit to the named OpenStreetMap outline and the corroborating raster terrain and Protomaps building features. Model axes remain east and south."
+  },
+  "notes": "The square base covers the mapped outline way/24222973 to within the line width (IoU 0.989, centres less than 0.1 m apart), and the two wings run east and west over the mapped upper part. The mapped tower and its parts are taken away; the small building against the east side and the park with its pond stay. Montgomery, Washington and Clay Streets and their pavements keep clear of all four sides. The ground is flat: the base lies between 0.05 m below and 0.4 m above it, and the foundation goes 2.6 m or more into the ground all round on both terrains."
 }

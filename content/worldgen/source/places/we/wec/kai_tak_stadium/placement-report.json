@@ -1,0 +1,110 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kai_tak_stadium",
+  "inputHash": "sha256:80058f9b9c1f6c18a97776ca06475633c6d8f8917e93c25baee45ca9e2b58233",
+  "sourceHash": "sha256:270b51a9421ca81160f30c5eb02a655dbfa291f1e2f18389380155ddae0c88f1",
+  "runtimeHash": "sha256:55a73cfe1b67a0091dc7a77cacd3edbb2e5e86bf5e2df769608ebf16ce742ea8",
+  "placementHash": "sha256:33039bbee89850bfdb0a1c237d67579f00b5ceb3fd0d79af2451d48928506b47",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kai.tak.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kai.tak.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 5.3,
+    "groundAtAnchor": 5.3,
+    "siteGrades": [
+      "Kai Tak Stadium and the ground round it"
+    ],
+    "planM2": 60352,
+    "footprint": {
+      "mappedIdentity": "way/609099609",
+      "overlapIoU": 0.563,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 31.7,
+      "buildings": [
+        {
+          "osm": "way/1328817363",
+          "id": 35185700906195,
+          "areaM2": 106945,
+          "covered": 0.56
+        },
+        {
+          "osm": "relation/13900176",
+          "id": 52776572033424,
+          "areaM2": 39744,
+          "covered": 1
+        },
+        {
+          "osm": "way/1037933569",
+          "id": 35185410022401,
+          "areaM2": 13582,
+          "covered": 1
+        },
+        {
+          "osm": "way/1455543327",
+          "id": 35185827632159,
+          "areaM2": 972,
+          "covered": 0.19
+        },
+        {
+          "osm": "relation/18215716",
+          "id": 52776576348964,
+          "areaM2": 6134,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185700908508,
+        "osm": "way/1328819676",
+        "kind": "driveway",
+        "level": "bridge",
+        "insideM": 798
+      },
+      {
+        "id": 35185431684083,
+        "osm": "way/1059595251",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 98
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5,
+      "gapP95": -5,
+      "gapMax": -4.98,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.3,
+      "groundAtAnchor": 5.3,
+      "gapP50": -5,
+      "gapMax": -4.98,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The site grade makes the ground level at 5.3 m under the stadium and out to the streets, from the spot heights of the Hong Kong Lands Department. The street level of the model lies 0.00 to 0.02 m above the ground on both terrains, and the lowest parts of the terrace reach 5 m into it, so no part of the rim floats. The plan keeps to the outline of way 609099609, with the glass front to the south toward the harbour. The overlap number is low because the mapped shopping deck (way 1328817363) counts as part of the site; the cutout along the terrace takes only the mapped stadium away. The bridge driveway 1328819676 and the bridge footway 1059595251 are mapped along the edge of the terrace. In frames of the viewer with this grade the stadium stands behind the mapped shopping deck, the paths and lawns in the south-west are level, and the edge of the harbour lies where it is mapped."
+}

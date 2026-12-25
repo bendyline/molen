@@ -1,16 +1,14 @@
 # Geometry review
 
-The six-column portico faces North 20th Street. The exact outline covers the connected museum wings and preserves the surrounding streets. The side entrance meets the retained step-free path and a short paved apron connects the retained rear driveway to the garage door.
+Heights and bays of the two street fronts come from two open photographs with the camera fitted to the mapped plan. The belt course stands at 4.6 m, the cornice at 21.1 m, the parapet at 23.8 m, the pediment at 25.4 m and the hall roof at 34.1 m above the pavement. The outline covers the connected museum wings. The side entrance meets the mapped step-free path, and a short paved apron connects the rear driveway to the garage door.
 
-The decorative stonework, stair proportions and wing roofs use representative exterior dimensions. The site uses retained Mapzen relief at its available source resolution.
+The Race Street side and the rear repeat the rhythm of the front. The planetarium dome and roof plant are missing, and capitals and joints are simplified.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 922 |
-| district | 1728 |
-| street | 4676 |
-| closeup | 5636 |
+| skyline | 973 |
+| district | 2501 |
+| street | 13429 |
+| closeup | 24596 |
 
-Source sha256:25a7283fd75e422862a3b816c9217c4d19f84ca7329aa2185ef5883d7e5cb556. Runtime sha256:a110ef1d4f12eff0dc73d3cc621843eab05d7f68388d7b2e0c3d545d6f0ecf1b.
-
-[Native geographic placement review](native-placement-review.json)
+[Placement report](placement-report.json)

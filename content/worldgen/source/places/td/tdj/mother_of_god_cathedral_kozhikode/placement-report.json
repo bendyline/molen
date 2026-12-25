@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mother_of_god_cathedral_kozhikode",
+  "inputHash": "sha256:b5dc2ae0035752120b56de4bb9ff3333cf8729d5a82fc79777ce709cb04bef7d",
+  "sourceHash": "sha256:ee34ec8afa0cd4d521d8027164798cc68a30a1648ee506a796690a7bb101fcc9",
+  "runtimeHash": "sha256:202fb47d6361a3ad903452fef20f898cd3634850aaa384d5e3b5e6d955a4407b",
+  "placementHash": "sha256:d5124e798e30f20217a5ab2d69e81e1f99de9fe9b1c72c36e61e3b6db812dbff",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mother.of.god.cathedral.kozhikode",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mother.of.god.cathedral.kozhikode",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -82,
+    "baseElevation": 16.68,
+    "groundAtAnchor": 17.01,
+    "siteGrades": [],
+    "planM2": 1051,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.901,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1335581703",
+          "id": 35185707670535,
+          "areaM2": 957,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.73,
+      "gapP95": -1.05,
+      "gapMax": -0.98,
+      "zeroMin": -0.33,
+      "zeroP50": -0.33,
+      "zeroMax": 0.42,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 16.68,
+      "groundAtAnchor": 17,
+      "gapP50": -1.57,
+      "gapMax": -0.48,
+      "zeroMin": -0.32,
+      "zeroP50": -0.17,
+      "zeroMax": 0.92,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers 0.99 of its one mapped building with an overlap of 0.901 and no centre offset; what lies outside the outline is the stair, the window hoods and the slanted corner rooms. No other building is left inside and no road crosses it. The plinth ends at least 0.48 m below the ground on both terrain sources, and the entrance stair lies on the west side."
+}

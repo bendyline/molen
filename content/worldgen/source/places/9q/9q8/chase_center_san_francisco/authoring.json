@@ -1,13 +1,115 @@
 {
-"id":"chase_center_san_francisco",
-"title":"Chase Center",
-"category":"arena",
-"visualBrief":"A broad oval arena wrapped in bright silver horizontal ribbons, cut away for deep blue-gray glazed west and southeast entries.",
-"axes":{"up":"+Y up","longitudinal":"+X south across the western plaza","front":"+Z west toward the Third Street plaza","origin":"Grade beneath the mapped arena building center"},
-"facts":{"address":"1 Warriors Way, San Francisco","openingYear":2019,"reportedFacadeHeightMeters":41.148,"reportedFootprintAcres":4.25,"westernEntry":"West plaza and glazed atrium"},
-"geographic":{"status":"draft","anchor":[-122.38742,37.76789],"heading":-1.5707963267948966,"groundModelY":0,"source":"https://mapcarta.com/W579646390","note":"OpenStreetMap way 579646390 identifies the main arena. +Z points west toward the documented Third Street plaza and glazed atrium. The actual entry centerline and stair grades remain draft. Retained Terrarium tiles provide coarse elevation samples around the arena and its main entrances."},
-"limitations":["Rounded bands, exact footprint extents and cladding breaks are interpreted from architecture and mapped scale. The original model represents the main arena and immediate entry steps.","Arena interiors, the separate Gatehouse and surrounding developments are outside scope.","Native plaza steps, adjoining paths and arena foundation contact await visual review."],
-"documents":["geometry-review.md","preview.png","terrain-samples.json"],
-"preview":{"position":[96,76,159],"lookAt":[0,16,0],"fov":52},
-"cameras":[{"name":"west-entry-and-plaza","position":[-6,13,111],"lookAt":[0,19,54],"fov":69},{"name":"southeast-entry-and-ribbon","position":[123,40,-106],"lookAt":[5,17,-12],"fov":55},{"name":"roof-and-wrapped-concourses","position":[-25,184,116],"lookAt":[0,9,0],"fov":55}]
+  "id": "chase_center_san_francisco",
+  "title": "Chase Center",
+  "category": "arena",
+  "visualBrief": "A round arena of two silver shells that wind about the bowl: thin warm grooves climb round the main shell, and on the bay side a tall leaning glass wall, an open terrace and a second shell end in a sharp prow over the southeast plaza.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X south",
+    "front": "+Z west to the plaza on Third Street",
+    "origin": "Ground at the middle of the mapped arena"
+  },
+  "facts": {
+    "address": "1 Warriors Way, San Francisco",
+    "openingYear": 2019,
+    "mappedHeightMeters": 38.1,
+    "mappedPlanMeters": [
+      159.2,
+      157.1
+    ],
+    "designedTopMeters": 38.7
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [
+      -122.38742,
+      37.76789
+    ],
+    "heading": -1.5707963267948966,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/579646390",
+    "note": "The plan is OpenStreetMap way 579646390 in meters from the anchor. +Z faces west to the plaza on Third Street."
+  },
+  "limitations": [
+    "The heights of the grooves, the glass wall and the terrace are scaled from photographs against the mapped height of 38.1 m. The slope of the terrace toward the north and the pattern of the north side are estimates.",
+    "The arena name, the bank's sign and the picture on the big screen are left out: the screen is plain blue.",
+    "The Gatehouse, the office buildings, the plazas with their stairs and the ring of mirrored spheres are not part of the model."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "preview.png",
+    "terrain-samples.json",
+    "reference-rights/open-review.md"
+  ],
+  "preview": {
+    "position": [
+      150,
+      34,
+      -150
+    ],
+    "lookAt": [
+      4,
+      16,
+      0
+    ],
+    "fov": 50
+  },
+  "cameras": [
+    {
+      "name": "southeast-prow",
+      "position": [
+        104,
+        2.2,
+        -104
+      ],
+      "lookAt": [
+        34,
+        18,
+        -46
+      ],
+      "fov": 72
+    },
+    {
+      "name": "west-plaza-and-screen",
+      "position": [
+        34,
+        2.4,
+        142
+      ],
+      "lookAt": [
+        -4,
+        15,
+        60
+      ],
+      "fov": 62
+    },
+    {
+      "name": "bay-side-glass",
+      "position": [
+        -6,
+        12,
+        -172
+      ],
+      "lookAt": [
+        4,
+        17,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roof-and-shells",
+      "position": [
+        120,
+        120,
+        120
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 52
+    }
+  ]
 }

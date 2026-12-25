@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_doha_07",
-  "inputHash": "sha256:06af8e6237b4736d5e4e76637aeb192937370181d640f5848038fde64570bf6f",
-  "placementHash": "sha256:42f7789aa15c8e0c9d992c7288ed20d9c13af8dc2c31fc0ddb182025b1d220d2",
+  "inputHash": "sha256:02450e9df10c39fc22072b2d7178f2a9bd0397f7b8e8fc78d0561a23f2ae1b24",
+  "sourceHash": "sha256:fc105a82196e6b5c12b1969a3f3a63c45c56fa374fbee16c3cc51d7e1dde1c23",
+  "runtimeHash": "sha256:83d2af112964b1597c1dc9b6f6d8107c901bb766e25890669bfd73e47bc11a7f",
+  "placementHash": "sha256:7c6822926562a431988639088a7cb81221f9ff5a324ca1062c0ec683e60e3260",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.07",
     "title": "Sheikh Jaber Causeway · Doha Link viaduct 07",
@@ -416,10 +418,12 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185102982870,
-        35185041933450,
+        35185102982872,
+        35185102982874,
+        35185041933457,
         35185010864840,
-        35184918180680
+        35185010864843,
+        35184918180683
       ],
       "deckHeights": [
         11.55691,
@@ -1069,10 +1073,12 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35185102982870,
-            35185041933450,
+            35185102982872,
+            35185102982874,
+            35185041933457,
             35185010864840,
-            35184918180680
+            35185010864843,
+            35184918180683
           ],
           "deckHeights": [
             11.55695,
@@ -1339,5 +1345,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.07",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.doha.07",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -21.3,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 53821,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.99,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.95,
+      "gapP95": 9.39,
+      "gapMax": 9.53,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.94
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 9.03,
+      "gapMax": 9.61,
+      "zeroMin": -0.03,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.94
+    }
+  },
+  "notes": "Plan opened: from doha_06 at 11.56 m the decks come down over the water to the shore at the east, 0.29 and 0.28 m, where the ground reads 0.08 m or less and the mapped motorway, way 638776014, carries on 1.1 m from the lane line. The decks follow ways 638776011 and 546091851 within 1.24 m, and the link ramps ramp_03, ramp_05 and ramp_08 join at the deck height to within 0.02 m. The red rim is the open deck edge over water; the inner red line is the slit between the two decks. No mapped road is lost beyond the end."
 }

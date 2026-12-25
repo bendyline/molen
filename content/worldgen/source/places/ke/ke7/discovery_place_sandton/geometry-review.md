@@ -1,16 +1,14 @@
 # 1 Discovery Place geometry review
 
-The retained outline carries three connected curved wings, a sloped grade wall and two contrasting skylights. The recessed frontage and its steps face Katherine Street. All 18 independent mapped building shapes and surrounding street corridors remain in World Explorer.
-
-The glazed panels, fins, skylight profiles and entrance steps use representative proportions based on exterior references. The building model covers the visible exterior, with no basement or interior geometry.
+The lobes stand on the mapped outline. The fronts were drawn anew on 2026-12-24 from an openly licensed photograph, see [reference-rights/open-review.md](reference-rights/open-review.md). The stone base follows the sampled ground and goes at least three metres into it, so no wall hangs free on the falling sides. The steps that reached six metres past the outline are gone: the photograph shows a planted terrace there.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 981 |
-| district | 3033 |
-| street | 5181 |
-| closeup | 5181 |
+| skyline | 825 |
+| district | 3986 |
+| street | 13084 |
+| closeup | 13084 |
 
-Source sha256:c956664f3a05f8b306c27ea42221735948ece0c59bc489da8c77688330de6d8d. Runtime sha256:1578581d73cedabec152505b251b7938534e1a11dc1c490dcded6029447be350.
+The skyline level leaves out the fins and draws the skin a little paler for them. The district level has every second fin and two storeys to a pane.
 
-[Native geographic placement review](native-placement-review.json)
+All 18 independent mapped building shapes and the surrounding streets stay in the viewer map: [native placement review](native-placement-review.json).

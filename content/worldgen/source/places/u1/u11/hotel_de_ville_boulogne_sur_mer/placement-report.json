@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hotel_de_ville_boulogne_sur_mer",
+  "inputHash": "sha256:6b66c5263fd0fdf6e8d25d88986dc411b4e978797edc6ad45ab229beedc4d222",
+  "sourceHash": "sha256:9deed6a8f2ef27c6aa157a50393528a24c45f34c9c5411922856111e1c1290c6",
+  "runtimeHash": "sha256:82eda286558eb166f3a5b34f2735aaf3ab8ec155e8dcb61f9813c3426c3d55af",
+  "placementHash": "sha256:aafa559e01cab27b5c0a5932bbcee0ceae87011e12a87183803edd60416f00a4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hotel-de-ville-boulogne-sur-mer",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hotel-de-ville-boulogne-sur-mer",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 33,
+    "baseElevation": 57.47,
+    "groundAtAnchor": 57.5,
+    "siteGrades": [],
+    "planM2": 1381,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.918,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/7379169",
+          "id": 52776565512417,
+          "areaM2": 1253,
+          "covered": 1
+        },
+        {
+          "osm": "way/253073176",
+          "id": 35184625162008,
+          "areaM2": 30,
+          "covered": 0.75
+        },
+        {
+          "osm": "way/96178590",
+          "id": 35184468267422,
+          "areaM2": 177,
+          "covered": 0.07
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.11,
+      "gapP95": -0.6,
+      "gapMax": -0.51,
+      "zeroMin": -1.95,
+      "zeroP50": -0.16,
+      "zeroMax": 1.53,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 57.51,
+      "groundAtAnchor": 57.53,
+      "gapP50": -0.71,
+      "gapMax": -0.45,
+      "zeroMin": -1.7,
+      "zeroP50": 0.27,
+      "zeroMax": 2.32,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped town hall, relation 7379169 (1,253 m2), and the round tower part in its inner corner (way 253073176, 30 m2) now go; the model has the hall, the long rear wing and the belfry in the angle, overlap 0.92, centers 0.4 m apart. The model covers three quarters of the small round part, the rest is open court. The houses that adjoin the wings on both sides stay. The hall faces south-east to the square; there the ground falls from 0.6 m above to 1.4 m below the model's zero toward the street corner. The base is 0.51 m or more in the published ground on all sides and 0.45 m in the regional one."
+}

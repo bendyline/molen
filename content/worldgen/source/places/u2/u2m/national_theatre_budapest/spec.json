@@ -9,7 +9,7 @@
     "longitude": 19.07086,
     "latitude": 47.47084
   },
-  "visualBrief": "Mária Siklós’s National Theatre in Ferencváros, with a curved glazed bow, pale limestone arcades, a layered roof and theatre-stage fly tower.",
+  "visualBrief": "Mária Siklós's National Theatre in Ferencváros: a round, pale stone drum with small arched windows over a glass hall and nine columns with bronze figures, blank stone pylons under two dark, ribbed canopies that sweep upwards, and a see-through lattice arch from the drum over the stage tower. A river wing with grouped arches and a segmental roof stands behind. In the pond in front lie a stone ship's prow with a timber neck and the sunken front of the old theatre.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -20,21 +20,22 @@
     "architect": "Mária Siklós",
     "opened": 2002,
     "mappedHeightMeters": 23,
-    "architecturalHeightMeters": 28,
-    "architecturalHeightBasis": "Official operator published main-stage enclosure height",
+    "mainStageHeightMeters": 28,
+    "mainStageHeightBasis": "Height of the main stage enclosure in the operator's text",
     "principalStageFootprintMetres": [
       24,
       17.9
-    ]
+    ],
+    "modelHeights": "Read from open photographs on the mapped plan, good to about 1 to 1.5 m: ledge 19, drum 26, stage tower 34.6, lattice arch 38."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model on the OpenStreetMap outline, with heights and details from open photographs.",
   "referencePages": [
-    "https://nemzetiszinhaz.hu/latogatas-epulet",
-    "https://nemzetiszinhaz.hu/en/about-us",
-    "https://www.duna-drava.hu/hu/muveszetek-palotaja-es-nemzeti-szinhaz",
-    "https://www.modlar.com/photos/10141/national-theatre-budapest-front-exterior/",
     "https://www.openstreetmap.org/way/127065014",
-    "https://whc.unesco.org/en/list/400/maps/"
+    "https://www.openstreetmap.org/way/469353070",
+    "https://www.flickr.com/photos/topbudapest/8026235751/",
+    "https://www.flickr.com/photos/archer10/31702795653/",
+    "https://www.flickr.com/photos/archer10/32473792106/",
+    "https://nemzetiszinhaz.hu/en/about-us"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -46,7 +47,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/127065014",
     "sourceDocument": "site-reference.json",
-    "note": "The signed bow and public approach face the retained forecourt. The independent Müpa, theatre park pond, memorials, ziggurat and all mapped routes remain."
+    "note": "The round front faces the pond, whose mapped notch is the ship's prow. The ziggurat, the park's memorials, Müpa and all mapped paths stay as mapped."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -68,104 +69,237 @@
             "graph": "stone_limestone",
             "roughness": 0.85
           },
-          "plaster": {
+          "planks": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.67
+            "roughness": 0.6,
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.77
+            "roughness": 0.75
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27
+            "roughness": 0.22,
+            "metallic": 0.15
           },
           "bronze": {
             "slot": "trim",
-            "localRef": "palette:#ede0aa",
-            "name": "medallion patina",
-            "roughness": 0.56,
-            "metallic": 0.32
+            "localRef": "palette:#ffffff",
+            "name": "bronze figures",
+            "roughness": 0.5,
+            "metallic": 0.3
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.88
+          },
+          "pale": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.85
+          },
+          "planks": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.85
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.15
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.75
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.22,
+            "metallic": 0.15
+          },
+          "bronze": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "bronze figures",
+            "roughness": 0.5,
+            "metallic": 0.3
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.88
+      },
+      "pale": {
+        "slot": "wall",
+        "graph": "stone_limestone",
+        "roughness": 0.85
+      },
+      "planks": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.85
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.15
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.75
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.22,
+        "metallic": 0.15
+      },
+      "bronze": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "bronze figures",
+        "roughness": 0.5,
+        "metallic": 0.3
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative exterior. Sculpture accents and technical roof equipment are selectively modeled. The independent ziggurat, memorials and pond remain site context."
+    "Heights are read from photographs and good to about 1 to 1.5 m.",
+    "The city side repeats the river side by rule; the back towards the Palace of Arts is simplified.",
+    "The old theatre's sunken front lies in the right arm of the pond, but its exact place, tilt and size are estimates.",
+    "Bronze figures are simple shapes. Bushes, park memorials and the pond itself are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "bow-and-forecourt",
+      "name": "pond-front",
       "position": [
-        96,
-        49,
-        142
+        -16,
+        6,
+        152
       ],
       "lookAt": [
-        0,
-        12,
-        10
+        6,
+        14,
+        44
       ],
       "fov": 44
     },
     {
-      "name": "stage-and-river-wing",
+      "name": "river-side",
       "position": [
-        -120,
-        51,
-        -94
+        128,
+        20,
+        22
+      ],
+      "lookAt": [
+        6,
+        14,
+        10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "arrival",
+      "position": [
+        22,
+        3.2,
+        88
+      ],
+      "lookAt": [
+        4,
+        12,
+        40
+      ],
+      "fov": 58
+    },
+    {
+      "name": "river-wing",
+      "position": [
+        74,
+        14,
+        -40
+      ],
+      "lookAt": [
+        14,
+        13,
+        -8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -84,
+        72,
+        116
+      ],
+      "lookAt": [
+        2,
+        10,
+        26
+      ],
+      "fov": 44
+    },
+    {
+      "name": "city-side",
+      "position": [
+        -104,
+        24,
+        -44
       ],
       "lookAt": [
         0,
-        12,
-        0
+        13,
+        8
       ],
-      "fov": 43
-    },
-    {
-      "name": "theatre-arrival",
-      "position": [
-        -15,
-        7.8,
-        69
-      ],
-      "lookAt": [
-        5,
-        6,
-        43
-      ],
-      "fov": 56
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    52.29646873474121,
-    30.950000047683716,
-    92.2279281616211
+    66.95999908447266,
+    41.01383066177368,
+    157.94803619384766
   ],
   "actualBounds": {
     "min": [
-      -25.452011108398438,
-      -2.950000047683716,
-      -38.46792984008789
+      -28.18000030517578,
+      -2.4000000953674316,
+      -39.06194305419922
     ],
     "max": [
-      26.844457626342773,
-      28,
-      53.7599983215332
+      38.779998779296875,
+      38.61383056640625,
+      118.88609313964844
     ]
   },
   "sharedSurfaces": [
@@ -196,10 +330,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9869,
-    "vertices": 19589,
+    "triangles": 22165,
+    "vertices": 44557,
     "materials": 7,
-    "bytes": 827720,
-    "sha256": "sha256:9c4ed6822d2363f9af8b568b51e65c5029c7f79eef487a4ea01a77547840d5dc"
+    "bytes": 1874148,
+    "sha256": "sha256:90c44a4fb698e124c93869d985e92f0e5062666d298f27e379ab8328d2fdfbb4"
   }
 }

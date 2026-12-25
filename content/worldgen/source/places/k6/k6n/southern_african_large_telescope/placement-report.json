@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.southern_african_large_telescope",
+  "inputHash": "sha256:de335d9a45e9a4706da8fc9fc008a32f7567519bca63db69e16f0e6789cb5e50",
+  "sourceHash": "sha256:fa3914b86218dadf7485f320c23aa7304814b72ee07d94798a2088945c06503e",
+  "runtimeHash": "sha256:ec3516e4e61b829d6657526138d2cf71e8ca9f4e07b1bca733dff514c8469337",
+  "placementHash": "sha256:2aa343339dbe1963f32db86d9cfab7a7406b8f34b5e83c81e33d27f92a7c2e27",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "southern-african-large-telescope",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "southern-african-large-telescope",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1754.18,
+    "groundAtAnchor": 1753.5,
+    "siteGrades": [],
+    "planM2": 628,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.877,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/1234094999",
+          "id": 35185606183831,
+          "areaM2": 550,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.29,
+      "gapP95": 1.95,
+      "gapMax": 1.99,
+      "zeroMin": -0.88,
+      "zeroP50": 0.29,
+      "zeroMax": 1.99,
+      "floatingRimShare": 0.48
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1753.45,
+      "groundAtAnchor": 1752.46,
+      "gapP50": 0.49,
+      "gapMax": 2.2,
+      "zeroMin": -0.92,
+      "zeroP50": 0.49,
+      "zeroMax": 2.2,
+      "floatingRimShare": 0.52
+    }
+  },
+  "notes": "The mapped telescope building (way 1234094999, 550 m2) goes and the round building with its ventilation tower stands on the same outline (IoU 0.88, 0.7 m off centre; the model adds the square foot of the tower and the stairs in the west). Nothing else is mapped near it. The model has no foundation below its floor, and the hill falls to the north-west: the south and east sides are 0.2 to 0.9 m in the ground, but from the north over the west to the south-west the wall floats, 0.5 to 2.0 m on the planet terrain and up to 2.2 m on the regional one, 48% of the rim. It needs a base about 2.5 m deep."
+}

@@ -6,35 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 10.1862,
-    "latitude": 36.80025
+    "longitude": 10.186199,
+    "latitude": 36.800247
   },
-  "visualBrief": "Tall bronze obelisk shaft with geometric lattice. Four near-crown clock faces beneath a gold pyramid. Low stepped fountain rim and shallow basin.",
+  "visualBrief": "Slender square tower clad in dark red-brown pierced metal screens. The lower half leans in and ends in a ledge with a black lamp on every corner; the upper half is nearly upright and carries a large white clock with black rings on every side. A dull copper pyramid with a gold tip closes it. The bottom row of panels is bright grey metal. It stands on a sloping concrete base in the middle of a round basin.",
   "size": [
-    30.479999542236328,
-    37.349999994039536,
-    30.479999542236328
+    37.79999923706055,
+    38.10000002384186,
+    37.79999923706055
   ],
   "actualBounds": {
     "min": [
-      -15.239999771118164,
-      -0.3499999940395355,
-      -15.239999771118164
+      -18.899999618530273,
+      -1.100000023841858,
+      -18.899999618530273
     ],
     "max": [
-      15.239999771118164,
+      18.899999618530273,
       37,
-      15.239999771118164
+      18.899999618530273
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces west along Avenue Habib Bourguiba",
+    "origin": "Middle of the mapped tower, paving of the square at zero"
   },
   "sourceFacts": [
-    "The published urban-history study dates the 37 m clock tower and fountain to 2001 and identifies the patterned bronze mesh and gold cap.",
-    "The tower occupies the east end of Avenue Habib Bourguiba in the Place du 14 Janvier 2011."
+    "The published urban-history study gives 37 m for the clock tower and dates it to 2001.",
+    "The map gives a tower of 8 m across in the middle of a fountain of 37 m across, on the 14 January 2011 Square at the east end of Avenue Habib Bourguiba."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -54,7 +54,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -62,69 +62,100 @@
   "referencePages": [
     "https://www.academia.edu/26268082/_Re_branding_a_Post_colonial_Streetscape_Tunis_s_Avenue_Bourguiba_and_the_Road_Ahead",
     "https://commons.wikimedia.org/wiki/Category:Clock_tower_of_Tunis",
-    "https://mapcarta.com/N5533914655",
-    "https://mapcarta.com/N5533914655",
-    "https://whc.unesco.org/document/105433"
+    "https://www.openstreetmap.org/way/547962387",
+    "https://www.flickr.com/photos/49399018@N00/52745206597/",
+    "https://www.flickr.com/photos/22490717@N02/7863947018/",
+    "https://www.flickr.com/photos/15606654@N04/1803577516/"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      10.1862,
-      36.80025
+      10.186199,
+      36.800247
     ],
-    "heading": 0.07,
+    "heading": -1.44,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N5533914655",
+    "source": "https://www.openstreetmap.org/way/547962387",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named point N5533914655 at the avenue square. Confirm tower and basin alignment, plaza levels, and clearance from the road and separate statue."
+    "note": "The anchor is the middle of the mapped tower, way 547962387; the basin is way 547956090. The tower is square to the avenue, whose mapped carriageways run along bearing 82 to 83. One open photograph with the bank next door gives the same direction to a few degrees."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The perforation pattern is a simplified geometric reconstruction and excludes the fountain mechanics. Clock time and detailed numerals are illustrative."
+    "The pierced screens are drawn as closed panels with a star, a ring of holes and finer holes; the real pattern is much finer and lets the sky through.",
+    "The state is that of 2023: grey panels at the foot and a dull roof. Earlier photographs show brown panels down to the base and a bright gold roof.",
+    "The water jets, the planted ring and the fence round the basin are left out. The clocks show one fixed time."
   ],
   "qaCameras": [
     {
-      "name": "approach",
+      "name": "front-from-the-avenue",
       "position": [
-        42.73500000000001,
-        34.410000000000004,
-        75.369
+        0,
+        3,
+        52
       ],
       "lookAt": [
         0,
-        15.54,
+        18,
         0
       ],
-      "fov": 52
+      "fov": 44
     },
     {
-      "name": "facade-detail",
+      "name": "corner-view",
       "position": [
-        -24.864,
-        22.57,
-        59.829
+        -31,
+        2.2,
+        57
       ],
       "lookAt": [
         0,
-        15.54,
+        18,
         0
       ],
-      "fov": 51
+      "fov": 38
     },
     {
-      "name": "rear-and-roof",
+      "name": "clock-and-roof",
       "position": [
-        -52.836000000000006,
-        49.21,
-        -74.592
+        14,
+        31,
+        17
       ],
       "lookAt": [
         0,
-        15.17,
+        30.5,
         0
       ],
-      "fov": 53
+      "fov": 34
+    },
+    {
+      "name": "foot-and-basin",
+      "position": [
+        -12,
+        5,
+        17
+      ],
+      "lookAt": [
+        0,
+        4.5,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "from-above",
+      "position": [
+        36,
+        46,
+        -40
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -135,29 +166,38 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
+        "graph": "concrete_plain",
         "roughness": 0.88
       },
-      "bronze": {
+      "screen": {
         "slot": "wall",
         "graph": "metal_painted",
-        "roughness": 0.77
+        "roughness": 0.74,
+        "metallic": 0.1
       },
-      "gold": {
+      "steel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.2
+      },
+      "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.75
+        "roughness": 0.66,
+        "metallic": 0.15
       },
       "clock": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.82
+        "roughness": 0.7,
+        "metallic": 0
       },
       "water": {
         "slot": "foundation",
         "localRef": "palette:#7e9491",
         "name": "Fountain basin",
-        "roughness": 0.58
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -166,29 +206,38 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
-          "bronze": {
+          "screen": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.77
+            "roughness": 0.74,
+            "metallic": 0.1
           },
-          "gold": {
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.2
+          },
+          "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.75
+            "roughness": 0.66,
+            "metallic": 0.15
           },
           "clock": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.82
+            "roughness": 0.7,
+            "metallic": 0
           },
           "water": {
             "slot": "foundation",
             "localRef": "palette:#7e9491",
             "name": "Fountain basin",
-            "roughness": 0.58
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -198,29 +247,38 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
-          "bronze": {
+          "screen": {
             "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.77
+            "roughness": 0.74,
+            "metallic": 0.1
           },
-          "gold": {
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.2
+          },
+          "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.75
+            "roughness": 0.66,
+            "metallic": 0.15
           },
           "clock": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.82
+            "roughness": 0.7,
+            "metallic": 0
           },
           "water": {
             "slot": "foundation",
             "localRef": "palette:#7e9491",
             "name": "Fountain basin",
-            "roughness": 0.58
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -231,10 +289,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7660,
-    "vertices": 21008,
+    "triangles": 17252,
+    "vertices": 35198,
     "materials": 5,
-    "bytes": 851476,
-    "sha256": "sha256:7532f4be39700c8290ff3179b5101a34bb61bca00d6055c860aed22d9b8b1b0b"
+    "bytes": 1477432,
+    "sha256": "sha256:9ecdb96455b42e624b925d8138e23835b207ab1b0c63ccd26fbe2d73f1eda6c8"
   }
 }

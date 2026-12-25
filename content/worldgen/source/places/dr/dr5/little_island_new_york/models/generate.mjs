@@ -15,7 +15,7 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './pier-park.mjs';
+import { buildDistrict, buildMaster, buildSkyline, buildStreet, surfaces } from './pier-park.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/dr/dr5/little_island_new_york';
@@ -37,7 +37,8 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 64000);
+const street = meshFor(buildStreet, 16000).mesh.triangleCount;
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
@@ -67,7 +68,11 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels = {
+  district: { export: 'buildDistrict', errorMeters: 2.4, surfaces },
+  street: { export: 'buildStreet', errorMeters: 1, surfaces },
+  closeup: { export: 'buildMaster', errorMeters: 0, surfaces },
+};
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,
@@ -90,5 +95,5 @@ for (const [name, bytes, old] of outputs) {
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${street} street, ${district} district, ${skyline} skyline triangles. ${sha256}`,
 );

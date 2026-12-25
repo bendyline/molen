@@ -9,20 +9,20 @@
     "longitude": 2.31035,
     "latitude": 48.89505
   },
-  "visualBrief": "Three garden-separated glass office volumes rise above the public socle and attached Bastion. Paired panoramic lift fins and a projecting canopy mark the east-facing courthouse.",
+  "visualBrief": "Three white glass blocks of decreasing length stand on a wide glazed socle beside the glazed Bastion. Their long sides are flat glass screens that run past the end walls and rise over the roofs; rows of solar panels hang out in front of them, a dark outside lift cuts through each, and trees fill the roof gardens where the blocks step back. The public door with its canopy faces the forecourt on the east side.",
   "size": [
-    177.6796417236328,
+    177.66468811035156,
     161.37999999523163,
     176.4700050354004
   ],
   "actualBounds": {
     "min": [
-      -83.19964599609375,
+      -83.19219207763672,
       -1.3799999952316284,
       -146.3800048828125
     ],
     "max": [
-      94.47999572753906,
+      94.47249603271484,
       160,
       30.09000015258789
     ]
@@ -33,10 +33,10 @@
     "origin": "Center of the public socle at the surveyed east door floor"
   },
   "sourceFacts": [
-    "Renzo Piano Building Workshop documents a 160 m height, three setback office blocks, a public 28 m atrium and an east visitor canopy.",
-    "The architect’s section gives the three terraces at 59.23, 99.55 and 138.91 m NVP and the façade headline at 185.15 m NVP. The 192 m NVP maximum applies to the thin rooftop masts.",
-    "The Paris land-use code gives a +0.33 m conversion from NVP to IGN69. IGN’s 32.54–32.56 m ground observations at the current east door set the as-built floor estimate at 32.56 m IGN69.",
-    "The published as-built orthoimage, building footprint and IGN MNS confirm all three masses and the footprint of the attached Bastion."
+    "160 m high, 38 floors, architect Renzo Piano, opened in 2018 (French Wikipedia, Tribunal de Paris).",
+    "IGN LiDAR HD surface model, over the door's floor at 32.56 m: socle roof 27.0 m, Bastion roof 31.8 m, roof gardens 67.4 m and 106.8 m, top roof 146.5 m, plant rooms 152.4 m, trees 5 to 7 m high.",
+    "Open photographs: ten floors in each block, glass screens rising about 6 m over the top roof and 2 m over the gardens, three rows of solar panels that step back towards the south, lifts in front of both long sides, soffits about 4 m over the gardens.",
+    "Outlines of socle, Bastion, three blocks and canopy: way 481196425 and its parts, OpenStreetMap."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -57,15 +57,17 @@
     }
   ],
   "referencePages": [
-    "https://www.rpbw.com/project/paris-courthouse",
-    "https://www.archdaily.com/884074/paris-courthouse-renzo-piano-building-workshop",
-    "https://www.rfr.fr/projets/tribunal-de-paris",
-    "https://www.tribunal-de-paris.justice.fr/75/accessibilite-du-tribunal-de-paris",
-    "https://www.tribunal-de-paris.justice.fr/75/se-rendre-au-tribunal-de-paris",
-    "https://parisplu.paris.fr/LEXIQUE_URBANISME.pdf#page=39",
-    "https://data.geopf.fr/altimetrie/resources/ign_rge_alti_wld",
-    "https://www.data.gouv.fr/datasets/referentiel-a-grande-echelle-rge",
-    "https://www.openstreetmap.org/way/481196425"
+    "https://www.openstreetmap.org/way/481196425",
+    "https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd",
+    "https://www.data.gouv.fr/datasets/rge-alti-r",
+    "https://www.data.gouv.fr/datasets/bd-ortho-r",
+    "https://fr.wikipedia.org/wiki/Tribunal_de_Paris",
+    "https://commons.wikimedia.org/wiki/File:Tribunal_de_Paris_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tribunal_de_Paris_(31032410778).jpg",
+    "https://commons.wikimedia.org/wiki/File:Tribunal_de_Paris_(42805331940).jpg",
+    "https://commons.wikimedia.org/wiki/File:Centre_de_tri_des_Batignolles_Tribunal_de_Paris_(42805330810).jpg",
+    "https://commons.wikimedia.org/wiki/File:Maison_des_Avocats_Tribunal_de_Paris_(29677419197).jpg",
+    "https://commons.wikimedia.org/wiki/File:P%C3%B4le_national_de_lutte_contre_la_haine_en_ligne.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -79,13 +81,14 @@
     "elevation": 32.56,
     "source": "https://www.openstreetmap.org/way/481196425",
     "orientationPolicy": "survey-aligned",
-    "note": "Fit to the Renzo Piano Building Workshop podium and tower axes, the built Parvis Robert Badinter threshold and the published levels of the setbacks. The connected Bastion, level east portal and overhanging canopy share the courthouse placement."
+    "note": "Socle, Bastion and tower follow way 481196425 and its building parts in OpenStreetMap; +Z faces the forecourt on the east side. The floor of the east door stands at 32.56 m, read from the open IGN ground model (RGE ALTI), and the ground is graded to it in terrain/site-grades.json. Roof heights come from the open IGN LiDAR HD surface model."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "Medium-fi representation of the double-skin glass, glazing joints, exterior photovoltaic vanes, planted terraces and rooftop equipment.",
-    "The model describes the courthouse exterior, public entry and connected Bastion. The attached base uses a simplified envelope over the surveyed footprint."
+    "The undercut south-east corner with its open stairs, the set-back top floor of the Bastion and the red lift cabins are left out.",
+    "The east side repeats the solar rows seen on the west side; the glass grid is wider than the real one.",
+    "Trees, hedges and roof lights stand in regular rows; the low wing at the end of the Bastion is a plain block."
   ],
   "qaCameras": [
     {
@@ -157,7 +160,7 @@
         "slot": "window",
         "localRef": "palette:#ffffff",
         "name": "Muted double-skin curtain wall",
-        "metallic": 0.24,
+        "metallic": 0.08,
         "roughness": 0.32
       }
     },
@@ -185,7 +188,7 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "name": "Muted double-skin curtain wall",
-            "metallic": 0.24,
+            "metallic": 0.08,
             "roughness": 0.32
           }
         },
@@ -214,7 +217,7 @@
             "slot": "window",
             "localRef": "palette:#ffffff",
             "name": "Muted double-skin curtain wall",
-            "metallic": 0.24,
+            "metallic": 0.08,
             "roughness": 0.32
           }
         },
@@ -226,10 +229,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7505,
-    "vertices": 19051,
+    "triangles": 15543,
+    "vertices": 38133,
     "materials": 4,
-    "bytes": 778684,
-    "sha256": "sha256:bb179400d89859a716a2a7a65644042a20d4a60099b8ff2ea953ce6fbdd75cf4"
+    "bytes": 1562096,
+    "sha256": "sha256:f5d1374e83d3ca243c093148bba2886497517a74034f304441b76bf087a71818"
   }
 }

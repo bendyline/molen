@@ -39,16 +39,18 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.3 },
 };
 
-const STONE = rgb('a3937a'),
+const STONE = rgb('a59986'),
   STONE_DARK = rgb('7d705d'),
-  SOOT = rgb('675c4e'),
-  RUIN = rgb('8e7a62'),
+  SOOT = rgb('564b46'),
+  PALE = rgb('c0b5a4'),
+  PLUM = rgb('6d5257'),
+  RUIN = rgb('94846f'),
   RUIN_DARK = rgb('735f4b'),
   VOID = rgb('2c2621'),
-  COPPER = rgb('86a99c'),
-  COPPER_DARK = rgb('5f7f76'),
+  COPPER = rgb('6ea297'),
+  COPPER_DARK = rgb('4d7f7a'),
   LEAD = rgb('5d5357'),
-  GOLD = rgb('cfa94a'),
+  GOLD = rgb('e0b23c'),
   CONCRETE = rgb('9c9e9b'),
   STEEL = rgb('565e64'),
   STEEL_DARK = rgb('3f464b'),
@@ -309,7 +311,7 @@ function shaft(out, detail) {
       // Little roofed oriels fill the corners at clock height.
       const [x, , z] = F.P(m, 0, 0.3);
       lathe(out, 'stone', [x, z], [[29.5, 0.6, 0.6], [31.5, 1.7, 1.7], [34.6, 1.7, 1.7]], 6, STONE);
-      lathe(out, 'copper', [x, z], [[34.5, 2, 2], [37.6, 0, 0]], 6, COPPER, { capBottom: true });
+      lathe(out, 'copper', [x, z], [[34.5, 2, 2], [38.3, 0, 0]], 6, PLUM, { capBottom: true });
     }
     if (detail === 0) continue;
     light(out, F, m, 39.3, 0.8, 1.8, detail, { n: 3, d: 0.1 });
@@ -320,6 +322,11 @@ function shaft(out, detail) {
       for (let j = 0; j < k; j++) flat(out, 'stone', F, 0.4 + (j * (F.length - 0.8)) / k, 0.4 + ((j + 0.62) * (F.length - 0.8)) / k, 42.5, 44, 0.06, SOOT);
     }
   }
+  // A green copper skirt sheds the rain under the belfry.
+  if (detail > 0) {
+    band(out, 'copper', at(7.15, 45.6), at(6.76, 46.35), COPPER);
+    band(out, 'stone', at(6.7, 45.6), at(7.15, 45.6), STONE_DARK);
+  }
   belfry(out, detail);
   spire(out, detail);
 }
@@ -327,11 +334,11 @@ function shaft(out, detail) {
 function clock(out, F, u, y, detail) {
   const n = pick(detail, 6, 10, 16, 32),
     p = (k, r, d) => F.P(u + r * Math.cos((k / n) * Math.PI * 2), y + r * Math.sin((k / n) * Math.PI * 2), d);
-  fan(out, 'stone', Array.from({ length: n }, (_, i) => p(i, 2.25, 0.14)), STONE_DARK);
+  fan(out, 'stone', Array.from({ length: n }, (_, i) => p(i, 2.3, 0.14)), SOOT);
   if (detail === 0) return;
   for (let i = 0; i < n; i++) {
-    quad4(out, 'gold', p(i, 1.95, 0.24), p(i, 2.2, 0.24), p(i + 1, 2.2, 0.24), p(i + 1, 1.95, 0.24), GOLD);
-    if (detail > 1) quad4(out, 'gold', p(i, 1.3, 0.24), p(i, 1.42, 0.24), p(i + 1, 1.42, 0.24), p(i + 1, 1.3, 0.24), GOLD);
+    quad4(out, 'gold', p(i, 1.98, 0.24), p(i, 2.36, 0.24), p(i + 1, 2.36, 0.24), p(i + 1, 1.98, 0.24), GOLD);
+    if (detail > 1) quad4(out, 'gold', p(i, 1.28, 0.24), p(i, 1.48, 0.24), p(i + 1, 1.48, 0.24), p(i + 1, 1.28, 0.24), GOLD);
   }
   const bar = (a, r0, r1, w, d) => {
     const c = Math.sin(a),
@@ -339,9 +346,9 @@ function clock(out, F, u, y, detail) {
     const q = (r, k) => F.P(u + c * r + s * k, y + s * r - c * k, d);
     quad4(out, 'gold', q(r0, w), q(r1, w), q(r1, -w), q(r0, -w), GOLD);
   };
-  if (detail > 1) for (let i = 0; i < 12; i++) bar((i / 12) * Math.PI * 2, 1.42, 1.95, 0.08, 0.24);
-  bar(5.24, -0.3, 1.15, 0.12, 0.32);
-  bar(1.05, -0.4, 1.8, 0.09, 0.36);
+  if (detail > 1) for (let i = 0; i < 12; i++) bar((i / 12) * Math.PI * 2, 1.48, 1.98, 0.15, 0.24);
+  bar(5.24, -0.3, 1.3, 0.16, 0.32);
+  bar(1.05, -0.4, 1.95, 0.12, 0.36);
 }
 
 function belfry(out, detail) {
@@ -360,6 +367,8 @@ function belfry(out, detail) {
       fan(out, 'glass', arch(m, y0 + 1, 3, 7.6, pick(detail, 1, 3)).map(([u, y]) => F.P(u, y, detail ? 0.12 : 0.02)), VOID);
     } else {
       pierced(out, 'stone', F, [0, L, y0, y1], arch(m, y0 + 1, 3.3, 8, pick(detail, 0, 0, 4, 9)), 0.9, SOOT);
+      // Pale stone where the tracery and the facing broke away round the heads of the arches.
+      for (const [a, b, y, Y] of [[-2.3, -1.68, 51.6, 55], [1.68, 2.3, 51.6, 55], [-1.9, 1.9, 54.85, 55.6], [-1.25, 1.25, 55.6, 56.5]]) flat(out, 'stone', F, m + a, m + b, y, Y, 0.05, PALE);
       // Slender columns stand in the openings: one pair in the corners, a twin light on the diagonals.
       const cols = cardinal ? [-1.45, 1.45] : [-1.45, 0, 1.45];
       for (const u of cols) {
@@ -379,6 +388,7 @@ function belfry(out, detail) {
     if (detail > 0) {
       quad4(out, 'copper', F.P(L, y1, 0.1), F.P(L, y1, -1), F.P(m, G, -1.7), F.P(m, G, 0.1), COPPER);
       quad4(out, 'copper', F.P(0, y1, -1), F.P(0, y1, 0.1), F.P(m, G, 0.1), F.P(m, G, -1.7), COPPER);
+      tri(out, 'stone', F.P(L, y1, -1), F.P(0, y1, -1), F.P(m, G, -1.7), RUIN_DARK);
       const c = F.P(0, 55.6, 0),
         k = Math.hypot(c[0], c[2]);
       if (detail > 1) {
@@ -392,6 +402,18 @@ function belfry(out, detail) {
   fan(out, 'stone', oct([0, 0], R - 0.3, y1), SOOT);
 }
 
+/**
+ * Height of the broken edge every 9 degrees, from the east over south, west and north. The surface model of 2025
+ * (1 m grid, dl-de/zero-2-0) gives the course: whole in the west, gone down to the belfry in the east; the
+ * photograph from the northwest gives the steps, up to the published 71 m.
+ */
+// biome-ignore format: ten directions a line
+const CROWN = [
+  58.8, 58.8, 59, 59.3, 59.6, 61.2, 63.6, 63.6, 63, 66.6,
+  68, 68.4, 68.9, 68.9, 69.4, 69.4, 69.4, 69.6, 70.9, 71,
+  71, 71, 70.6, 69.4, 69.2, 69, 69, 68.8, 67.9, 65.2,
+  64.6, 63.4, 62.8, 61.2, 59.8, 59.2, 59, 58.8, 58.8, 58.8,
+];
 /** What the bombs of November 1943 left of the 113 m spire: copper skin broken off in steps. */
 function spire(out, detail) {
   const per = pick(detail, 1, 2, 4, 5),
@@ -408,10 +430,7 @@ function spire(out, detail) {
   const r = (y) => 6.15 - ((y - y0) / 14) * 1.9;
   const tip = (k) => {
     const p = dir((k + 0.5) % n);
-    // Tallest on the west and southwest, stepping down to the northeast.
-    const t = (-p[0] * 0.93 + p[1] * 0.36) / 1.05;
-    const step = Math.round((66 + t * 4.6 + Math.sin(k * 2.7) * 0.6) / 0.9) * 0.9;
-    return Math.min(71, Math.max(61.2, step));
+    return CROWN[Math.round((Math.atan2(p[1], p[0]) / Math.PI) * 20 + 40) % 40];
   };
   const P = (k, y, q = 0) => {
     const d = dir(((k % n) + n) % n);

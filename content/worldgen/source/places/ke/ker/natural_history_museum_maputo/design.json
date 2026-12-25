@@ -2,57 +2,74 @@
   "id": "natural_history_museum_maputo",
   "title": "Maputo Natural History Museum",
   "category": "natural history museum",
-  "targetHeight": 21,
-  "visualBrief": "Cream Neo-Manueline wings and pointed central entry. Tall stair approach, pinnacles and crenellated parapets. Tall narrow arched windows with decorative trim.",
+  "targetHeight": 17.83,
+  "visualBrief": "Pale two-storey museum in Neo-Manueline style on a wedge-shaped corner site. A narrow front block of three bays rises above lower wings, with four tall shafts that end in crosses, a red flight of steps, a cusped portal, a balcony under a triple window with a round light, and the name of the museum in dark letters. Round-arched windows sit between twisted columns under buds, a rope band parts the storeys, and small fleurons line every parapet.",
   "facts": [
     "Eduardo Mondlane University records that the museum has occupied the Manueline building since 1933. A further rehabilitation and modernization re-opened in 2025.",
-    "The outer facade and pinnacles use photograph-based dimensions."
+    "OpenStreetMap way 256963593 gives an outline 48 m wide and 42 m deep."
   ],
   "limitations": [
-    "The mesh represents the historic exterior mass and steps. Exhibition fit-out, murals, garden sculptures, accessibility additions and exterior elevations require separate evidence."
+    "Heights are read from open photographs with mapped widths as scale: parapets of the wings about 12.4 m, crosses on the front about 17.8 m. Allow about 8%.",
+    "The map draws a sloping line between the front and the wings; the photographs show a front block with square corners and a wing parallel to it, which the model follows.",
+    "No open photograph shows the rear, the roof or the walls of the front block toward the wings: they are plain. Two triple windows on each long side are inferred from the one that a photograph shows.",
+    "The garden with its fence, animal statues and the eagle on its pedestal is not part of the model. The wall color follows a photograph of October 2026, after the renovation."
   ],
   "cameras": [
     {
-      "name": "main-approach",
+      "name": "garden-front",
       "position": [
-        32.45,
-        19.32,
-        56.05
+        3,
+        3,
+        55
       ],
       "lookAt": [
         0,
-        9.03,
-        0
+        7.5,
+        18
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "entrance-detail",
+      "name": "front-right",
       "position": [
-        -15.34,
-        9.87,
-        38.35
+        22,
+        2.4,
+        42
       ],
       "lookAt": [
-        0,
-        7.35,
-        0
+        1,
+        7.5,
+        14
       ],
-      "fov": 52
+      "fov": 55
+    },
+    {
+      "name": "wing-corner",
+      "position": [
+        42,
+        2.4,
+        15
+      ],
+      "lookAt": [
+        20,
+        6.2,
+        2
+      ],
+      "fov": 58
     },
     {
       "name": "rear-and-side",
       "position": [
-        -40.709999999999994,
-        25.2,
-        -55.459999999999994
+        44,
+        26,
+        -46
       ],
       "lookAt": [
         0,
-        9.24,
-        0
+        4,
+        -4
       ],
-      "fov": 52
+      "fov": 48
     }
   ]
 }

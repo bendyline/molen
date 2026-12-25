@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kwame_nkrumah_mausoleum",
+  "inputHash": "sha256:8fb899d6c4d2501caf62657562a70b10402c6ab05572d5b6e801e19eb7b125a0",
+  "sourceHash": "sha256:2d0345a228330452d0a54fab45ded0edb9e293b14abc6f8ba52e620cb74866c6",
+  "runtimeHash": "sha256:ca499a2bceb6cefbc42dd924d3e729400cc9b0d80b7472517e53bf06c53c4489",
+  "placementHash": "sha256:f5ea9527db45579ed40db23c2e989704e85bc76468e29f91f2a3a97e170722fa",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kwame.nkrumah.mausoleum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kwame.nkrumah.mausoleum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -141.8,
+    "baseElevation": 21.3,
+    "groundAtAnchor": 21,
+    "siteGrades": [
+      "Kwame Nkrumah Memorial Park, mausoleum island and pools"
+    ],
+    "planM2": 150,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.471,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/316143864",
+          "id": 35184688232696,
+          "areaM2": 229,
+          "covered": 0.53
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184519023437,
+        "osm": "way/146934605",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.08,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -1.6,
+      "gapMax": -1.6,
+      "zeroMin": 0.3,
+      "zeroP50": 0.3,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 21.3,
+      "groundAtAnchor": 21,
+      "gapP50": -1.6,
+      "gapMax": -1.6,
+      "zeroMin": 0.3,
+      "zeroP50": 0.3,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan fills the mapped island of way 316143864, the fin tips reach over the pool on both flanks as in the photographs, and the mapped footbridges meet the arches on the front and the rear. A site grade has leveled the ground, which fell from 23 to 20 m across the pool: it now lies at 21.0 m under the island and 21.4 m round the pool on both terrains, and the island curb reaches 1.6 m into it along the whole rim. The record came down from 21.9 to 21.3 m, so the paving stands at 22.35 m. The viewer takes the water level of this pool from the uncorrected data, 21.5 m on the published terrain and 22.0 m on the regional one, so the water lies above its bed and 0.8 or 0.4 m below the paving. The overlap is only 0.471 because the check counts parts above 1.2 m: the paving, at 1.05 m, covers the whole mapped outline, and 19 percent of the taller parts are fin tips beyond it."
+}

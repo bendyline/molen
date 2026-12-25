@@ -1,16 +1,7 @@
-# Swedish History Museum exterior review
+# Swedish History Museum geometry review
 
-The four-wing Swedish History Museum follows retained R93398, with a 1,964 m² open courtyard and the northwest square tower. The main stone stair and adjoining lift touch the retained Narvavägen pedestrian plaza. The connected barracks and separate southeast structure remain visible. The roof projection covers 99.9979% of the retained museum shell.
+The outer walls stand on the mapped outline and the court on the mapped inner edge of the wings. The court lies 1.95 m above the ground at the anchor, level with the entrance hall as the owner describes it, and the portal sill stands at 2.1 m at the top of fifteen steps. The foundation goes 4 m below the ground at the anchor, because the street falls by about 2.5 m from the northern to the southern end of the front.
 
-Wing, tower, stair and window dimensions are representative exterior dimensions. The preserved mapped barracks join has a 0.22 m² shared-boundary sliver. Interface elevations describe the normally graded World Explorer level-15 surface, sampled from level-13 terrain. Sculpted accents are simplified and the scope is the public exterior.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 533 |
-| district | 1232 |
-| street | 1864 |
-| closeup | 2146 |
-
-Source sha256:cb013269df6deaa462b6b136753cccd4c3518cb524adfe61bfb999797f3e23c0. Runtime sha256:ff8c183211f99ad32f241fa5980e65d5811df67cd684f36b27ff6911a59d2012.
+The four detail levels are drawn by the same recipe: closeup and street keep window bars, grilles, railings, balconies and sculptures, district keeps the windows, the portal and the galleries of the court, and skyline keeps the wings, the window rows, the court and the tower with its orb.
 
 [Native geographic placement review](native-placement-review.json)

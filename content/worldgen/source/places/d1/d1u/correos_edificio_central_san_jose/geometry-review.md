@@ -1,16 +1,14 @@
 # Edificio Central de Correos y Telégrafos exterior review
 
-The measured east entrance faces pedestrian Calle 2 between Avenidas 1 and 3. The historic ochre frontage, dark mansards and later court covers fit the exact W264142839 outline. The lower walls and window bays follow the rendered promenade grade while the upper cornice stays level. The short central steps reach the settled pavement. The Juan Rafael Mora Porras statue, park paths and adjoining rear structure retain their separate map geometry.
+The front was modeled again on 24 December 2026 from open street photographs. Two photographs with a solved camera, scaled to the mapped 79 m length, give the heights and the widths of the bays. The [open photo review](reference-rights/open-review.md) lists the photographs and says which sizes are estimates.
 
-Roof heights, sculptural elements, and the central steps use representative dimensions. The steps and lower façades fit the rendered grade. World Explorer uses exact retained level-15 vector data and retained level-13 elevations interpolated to the view.
+The front stands level and has a 6.2 m deep foundation. An earlier version tilted the lower walls and windows to follow the terrain; no photograph shows that.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 588 |
-| district | 2556 |
-| street | 3924 |
-| closeup | 4218 |
+| skyline | 1,000 |
+| district | 4,000 |
+| street | 16,000 |
+| closeup | 40,559 |
 
-Source sha256:a00ad1acf1aff9f06f0538996588593776aad47be9c130e2903a8abf6fe95a0f. Runtime sha256:bbf14d0328fe1bfbfd6ad66d211196968576dfd1791200d80607bed5fa5f4c35.
-
-[Native geographic placement review](native-placement-review.json)
+[Placement review of the earlier version, 2 December 2026](native-placement-review.json)

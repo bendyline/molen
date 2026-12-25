@@ -29,7 +29,7 @@ const wings = {
     ],
     trayEdge: [
       [-40.3, 13.29, -8.9],
-      [-36.25, 17.54, 22.8],
+      [-37.9, 17.4, 22.7],
       [-3.75, 13.14, 22.85],
       [-8.4, 14.53, -7.6],
     ],
@@ -111,14 +111,48 @@ const roofEdge = rgb('c0cacb');
 const roofLip = rgb('819091');
 const trough = rgb('535d62');
 const solar = [rgb('353f48'), rgb('39454e'), rgb('404d55')];
-const plinth = rgb('646965');
-const colors = {
-  south: ['40545b', '343c43', '53686a', '2f3c44', '53646e'].map(rgb),
-  north: ['3b565e', '425565', '50787d', '354b52', '8f9fa7'].map(rgb),
-  side: ['445557', '52676c', '597577', '475663', '798a91'].map(rgb),
-  rear: ['4a5a62', '535e64', '607473', '48535b', '77868d'].map(rgb),
-  entry: ['526b68', '6f807a', '657873', '62797a', '536865'].map(rgb),
+// From above the south tray is as pale as the metal round it; the north one stays darker.
+const trays = {
+  south: [rgb('838c91'), rgb('8d969a'), rgb('798287')],
+  north: [rgb('545e66'), rgb('4c565e'), rgb('545e66')],
 };
+// The west recess drops 3.8 m below the entrance floor (the service yard in the 1 m terrain).
+const FOOTING = -4.3;
+const plinth = rgb('646965');
+const entryGlass = ['526b68', '6f807a', '657873', '62797a', '536865'].map(rgb);
+const SHOP = '35474a',
+  SKIRT = '8796a3',
+  SLATE = '414b56',
+  GREEN = '3c5147',
+  LEAF = '4c6256',
+  NAVY = '31475a',
+  SKY = 'a3b8c4';
+/**
+ * The facets of each façade, S E N W, as the photographs from the dock and the cable car show them: glass of
+ * different tint and sheen meets along slanting lines from corner to corner. A cut is the height at its
+ * left and right end, 0 at the foot and 1 at the top; the tints go from the lowest facet upward.
+ */
+const facets = {
+  south: [
+    { lower: [[0.03, 0.4], [SHOP, SLATE]], upper: [[0.02, 0.72], [SLATE, GREEN]] },
+    {
+      lower: [[0.03, 0.93], [SHOP, SKIRT]],
+      upper: [[0.62, 0.04], [0.97, 0.55], [SLATE, LEAF, NAVY]],
+    },
+    { lower: [[0.9, 0.2], [SHOP, NAVY]], upper: [[0.9, 0.15], ['3c5a72', NAVY]] },
+    { lower: [[0.04, 0.6], [SHOP, SLATE]], upper: [[0.1, 0.55], [0.5, 0.96], [SLATE, GREEN, '4c5863']] },
+  ],
+  north: [
+    { lower: [[0.5, 0.04], [SHOP, SLATE]], upper: [[0.75, 0.2], [GREEN, '4c5863']] },
+    {
+      lower: [[0.93, 0.04], [SHOP, SKIRT]],
+      upper: [[0.06, 0.95], [0.3, 0.98], [GREEN, '83a0af', SKY]],
+    },
+    { lower: [[0.05, 0.9], [SHOP, SKIRT]], upper: [[0.94, 0.12], ['4d565c', '66737b']] },
+    { lower: [[0.6, 0.05], [SHOP, SLATE]], upper: [[0.12, 0.7], [SLATE, GREEN]] },
+  ],
+};
+const facetOf = (rows) => ({ cuts: rows.slice(0, -1), tints: rows.at(-1).map(rgb) });
 
 const lerp = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
 const vertically = ([x, y, z], d) => [x, y + d, z];
@@ -194,7 +228,8 @@ function glass(out, l0, r0, l1, r1, outward, scheme, bands, detail) {
   }
 }
 
-function roof(out, wing, detail) {
+function roof(out, wing, key, detail) {
+  const tray = trays[key];
   const top = wing.rim;
   const edge = wing.trayEdge;
   const inset = wing.tray;
@@ -202,7 +237,7 @@ function roof(out, wing, detail) {
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4;
     face(out, 'roof', [top[i], top[j], edge[j], edge[i]], roofEdge, up);
-    face(out, 'roof', [edge[i], edge[j], inset[j], inset[i]], i % 2 ? roofLip : trough, up);
+    face(out, 'roof', [edge[i], edge[j], inset[j], inset[i]], i % 2 ? roofLip : key === 'south' ? rgb('6d777c') : trough, up);
     if (detail) {
       beam(out, 'frame', top[i], top[j], 0.12, 0.15, frame);
       beam(out, 'frame', edge[i], edge[j], 0.14, 0.13, silver);
@@ -212,15 +247,15 @@ function roof(out, wing, detail) {
     const inner = wing.centralSkylight;
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4;
-      face(out, 'solar', [inset[i], inset[j], inner[j], inner[i]], solar[i % 2], up);
+      face(out, 'solar', [inset[i], inset[j], inner[j], inner[i]], tray[i % 2], up);
       if (detail) beam(out, 'frame', inner[i], inner[j], 0.16, 0.19, silver);
     }
-    face(out, 'solar', [inner[0], inner[1], inner[2]], solar[2], up);
-    face(out, 'solar', [inner[0], inner[2], inner[3]], solar[0], up);
+    face(out, 'solar', [inner[0], inner[1], inner[2]], tray[2], up);
+    face(out, 'solar', [inner[0], inner[2], inner[3]], tray[0], up);
     if (detail) beam(out, 'frame', inner[0], inner[2], 0.11, 0.13, silver);
   } else {
-    face(out, 'solar', [inset[0], inset[1], inset[3]], solar[0], up);
-    face(out, 'solar', [inset[1], inset[2], inset[3]], solar[1], up);
+    face(out, 'solar', [inset[0], inset[1], inset[3]], tray[0], up);
+    face(out, 'solar', [inset[1], inset[2], inset[3]], tray[1], up);
     if (detail) beam(out, 'frame', inset[1], inset[3], 0.13, 0.24, roofLip);
   }
   if (detail > 0) {
@@ -245,44 +280,14 @@ function volume(out, wing, key, detail) {
     const j = (i + 1) % 4;
     const side = [grade[i], grade[j]];
     const outward = sideDirection(center, side);
-    const scheme = i === 1 ? colors[key] : i === 3 ? colors.rear : colors.side;
-    const lower = i === 1 ? [[0.56, 0.84]] : [[0.65, 0.64]];
-    const upper =
-      i === 1
-        ? key === 'south'
-          ? [
-              [0.15, 0.22],
-              [0.25, 0.41],
-              [0.64, 0.53],
-              [0.84, 0.69],
-            ]
-          : [
-              [0.14, 0.22],
-              [0.22, 0.35],
-              [0.52, 0.7],
-              [0.63, 0.82],
-            ]
-        : [
-            [0.22, 0.39],
-            [0.41, 0.57],
-            [0.72, 0.77],
-          ];
-    glass(
-      out,
-      grade[i],
-      grade[j],
-      waist[i],
-      waist[j],
-      outward,
-      [scheme[0], scheme[1]],
-      lower,
-      detail,
-    );
-    glass(out, waist[i], waist[j], rim[i], rim[j], outward, scheme, upper, detail);
+    const low = facetOf(facets[key][i].lower);
+    const high = facetOf(facets[key][i].upper);
+    glass(out, grade[i], grade[j], waist[i], waist[j], outward, low.tints, low.cuts, detail);
+    glass(out, waist[i], waist[j], rim[i], rim[j], outward, high.tints, high.cuts, detail);
     face(
       out,
       'base',
-      [vertically(grade[i], -1.75), vertically(grade[j], -1.75), grade[j], grade[i]],
+      [vertically(grade[i], FOOTING), vertically(grade[j], FOOTING), grade[j], grade[i]],
       plinth,
       outward,
     );
@@ -293,7 +298,7 @@ function volume(out, wing, key, detail) {
       beam(out, 'frame', grade[i], waist[i], 0.115, 0.105, silver);
     }
   }
-  roof(out, wing, detail);
+  roof(out, wing, key, detail);
 }
 
 const civicLettering = {
@@ -358,16 +363,16 @@ function connector(out, detail) {
       transom[i],
       transom[j],
       outward,
-      colors.entry,
+      entryGlass,
       [[0.69, 0.69]],
       detail,
     );
-    face(out, 'glass', [transom[i], transom[j], roof[j], roof[i]], colors.north[2], outward);
+    face(out, 'glass', [transom[i], transom[j], roof[j], roof[i]], rgb('50787d'), outward);
     face(out, 'roof', [roof[i], roof[j], mean(roof)], trough, up);
     face(
       out,
       'base',
-      [vertically(floor[i], -1.2), vertically(floor[j], -1.2), floor[j], floor[i]],
+      [vertically(floor[i], FOOTING), vertically(floor[j], FOOTING), floor[j], floor[i]],
       plinth,
       outward,
     );

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.spreckels_organ_pavilion",
+  "inputHash": "sha256:95b750d919d4eefd2a9d9507dd1511f8d8024a45ec73be5ce86c764aa32449d4",
+  "sourceHash": "sha256:7bbe02777a1d9482d814767c780cded9b3e0bcd92eae9ddbe75a6c96ce1b929f",
+  "runtimeHash": "sha256:5368f36101ee4bcaba62416f2ca63ea1788bd8b3c3de760362a66598c9a0901d",
+  "placementHash": "sha256:dd15534de4d3ef98c9d6aa96cc382f498331ec3dc12d377615aa41c26fa511b7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "spreckels-organ-pavilion",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "spreckels-organ-pavilion",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 180,
+    "baseElevation": 79.56,
+    "groundAtAnchor": 79.27,
+    "siteGrades": [],
+    "planM2": 834,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.751,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "way/31240523",
+          "id": 35184403329355,
+          "areaM2": 705,
+          "covered": 0.94
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.86,
+      "gapP95": -2.37,
+      "gapMax": -2.32,
+      "zeroMin": -0.57,
+      "zeroP50": 0.14,
+      "zeroMax": 1.68,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 80.4,
+      "groundAtAnchor": 80.39,
+      "gapP50": -3.59,
+      "gapMax": -2.74,
+      "zeroMin": 0,
+      "zeroP50": 0.41,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped pavilion way 31240523 goes, organ house and both curved colonnades; the model follows the same U shape, overlap 0.751, centres 2.8 m apart, because it adds the stage steps and end stairs on the audience side and draws the colonnades a little wider. The open side looks north over the seats. Paths and the road behind stay outside. The ground is within 0.6 m of the datum along the colonnades and falls 1.7 m behind the organ house; the deep footing ends at least 2.3 m under the ground on both terrains."
+}

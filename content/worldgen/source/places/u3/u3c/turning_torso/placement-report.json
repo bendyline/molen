@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.turning_torso",
   "inputHash": "sha256:66eb9d046b8c0c5437c589aab0ec0c8f12a6f3940ab88345c84630e4a02e4628",
-  "placementHash": "sha256:2cf04a8ee6aa9de014204d76edfeb7ecc819a2f0905e82899bb4b868c5afd1b3",
+  "sourceHash": "sha256:67c94b37520fbf33eb6691ba8eb2d3c10d1a80721971fd2681b78fbf385d96a5",
+  "runtimeHash": "sha256:368b35c3b18875f28d55052af7ed01ccca218f73d46af365be0f4f3df2ec05fa",
+  "placementHash": "sha256:bb2853ef54503e0000da4daccf503a340efca640b1c05b99dc60e5d256ed5893",
   "entry": {
     "id": "turning.torso",
     "title": "Turning Torso",
@@ -19,22 +21,131 @@
       "wikidata": "Q206435",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/30926877",
-    "note": "Fresh public OSM API2026-10-10 confirms exactQ206435 asymmetric base30926877, circular core940786326 and nine independent upper units940786317–325 unchanged. Named entrance1620585234 is a member of the tower base and gives independent southwest arrival control. Native+X points northeast to ground triangular wing/external spine; -X southwest to the named Lilla Varvsgatan14 entrance; +Z southeast. Positive native90degree sweep rotates the wing from northeast toward southeast around the independent circular core. Retain anchor/heading and scale. Coarse mapped184m top unit is reconciled to published190m total. Accepted plan tolerance2m/1degree; Y0 ground contact, absolute grade/slope unmeasured. Footprint replacement disabled; intended rotated upper overhang remains. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh public OSM API2026-10-10 confirms exactQ206435 asymmetric base30926877, circular core940786326 and nine independent upper units940786317–325 unchanged. Named entrance1620585234 is a member of the tower base and gives independent southwest arrival control. Native+X points northeast to ground triangular wing/external spine; -X southwest to the named Lilla Varvsgatan14 entrance; +Z southeast. Positive native90degree sweep rotates the wing from northeast toward southeast around the independent circular core. Retain anchor/heading and scale. Coarse mapped184m top unit is reconciled to published190m total. Accepted plan tolerance2m/1degree; Y0 ground contact, absolute grade/slope unmeasured. Intended rotated upper overhang remains. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:42be0332a232efe2f3706e5b4c234685eb187e37c10ab5e9da2de038d095589b",
-    "inputHash": "sha256:66eb9d046b8c0c5437c589aab0ec0c8f12a6f3940ab88345c84630e4a02e4628",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 59,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "turning.torso",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "turning.torso",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 62.9,
+    "baseElevation": 0.08,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 1125,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.809,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 1.9,
+      "buildings": [
+        {
+          "osm": "way/940786317",
+          "id": 35185312875149,
+          "areaM2": 603,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786321",
+          "id": 35185312875153,
+          "areaM2": 601,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786319",
+          "id": 35185312875151,
+          "areaM2": 600,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786320",
+          "id": 35185312875152,
+          "areaM2": 595,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786322",
+          "id": 35185312875154,
+          "areaM2": 595,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786324",
+          "id": 35185312875156,
+          "areaM2": 590,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786318",
+          "id": 35185312875150,
+          "areaM2": 588,
+          "covered": 1
+        },
+        {
+          "osm": "way/30926877",
+          "id": 35184403015709,
+          "areaM2": 585,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786323",
+          "id": 35185312875155,
+          "areaM2": 580,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786325",
+          "id": 35185312875157,
+          "areaM2": 576,
+          "covered": 1
+        },
+        {
+          "osm": "way/940786326",
+          "id": 35185312875158,
+          "areaM2": 111,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.43,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 46.79,
+      "gapP95": 171.77,
+      "gapMax": 176.01,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 1.01,
+      "floatingRimShare": 0.72
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0.06,
+      "groundAtAnchor": 0.06,
+      "gapP50": 46.82,
+      "gapMax": 175.53,
+      "zeroMin": -0.09,
+      "zeroP50": 0.03,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0.65
+    }
+  },
+  "notes": "The mapped base (way 30926877, 585 m²) goes with the nine turned upper units and the core; the model shows the same fan of floors and the outer spine, overlap 0.809, centres 1.9 m apart, and stands inside the mapped water basin. The two blocks north and south stay. Most of the marked rim is the overhang of the twisted floors, up to 176 m above the ground, as it should be. But the base has no foundation, and on the published terrain the ground dips by up to 1 m on the south side, so about 15 m of the ground floor and the entrance step in the southwest hang 0.4 to 1.0 m free. On the regional terrain it stands flush all around. A foundation 1.5 m deep would close it."
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.23_marina",
   "inputHash": "sha256:faa163feb8da4b234039b8ac952f757d53a4d7547afb98a01e6d6e7230a14e83",
-  "placementHash": "sha256:d07b83b24050d471501d535f753a15aa2871f6914ebceb6f181a8fe374964093",
+  "sourceHash": "sha256:ff8f88c72fd692149a4b64d8e14f2f25e141318bbd7eafde259e043b2b5a345f",
+  "runtimeHash": "sha256:3fd4e1d2ae9ee7884dc437cb9aae6cca3f014d598fa72c8bf2c1b25f5093abe8",
+  "placementHash": "sha256:5da386105c88f7287af49e6b64979625ac8c4dcc12a0a851bf1a08963be6e539",
   "entry": {
     "id": "23.marina",
     "title": "23 Marina",
@@ -19,22 +21,83 @@
       "wikidata": "Q216264",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/186351097",
-    "note": "Fresh OSM API on 2026-10-10 confirms exact Q216264 podium 186351097, independent octagonal shaft 907717855 and mast 186351102; all geometry matches map-parts. Signed heading -0.72546838218 puts +X southeast and +Z southwest. The independently offset shaft/mast and asymmetric fifth podium edge fix the registration phase; an unsigned long axis alone would not. Architect completed photos show diagonal broad blue facets alternating with native cardinal balcony faces and open four-canopy crown. Door bay on native -Z (northeast) podium front remains photograph-based reconstruction, not a surveyed entrance point; no doorway-bearing claim. Source Y=0 is reconstructed street datum and tip 392.4 m follows CVU record rather than inconsistent 39/393/395 m map tags. Accept 2 m footprint / 1 degree reconstruction allowance; automatic footprint replacement disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API on 2026-10-10 confirms exact Q216264 podium 186351097, independent octagonal shaft 907717855 and mast 186351102; all geometry matches map-parts. Signed heading -0.72546838218 puts +X southeast and +Z southwest. The independently offset shaft/mast and asymmetric fifth podium edge fix the registration phase; an unsigned long axis alone would not. Architect completed photos show diagonal broad blue facets alternating with native cardinal balcony faces and open four-canopy crown. Door bay on native -Z (northeast) podium front remains photograph-based reconstruction, not a surveyed entrance point; no doorway-bearing claim. Source Y=0 is reconstructed street datum and tip 392.4 m follows CVU record rather than inconsistent 39/393/395 m map tags. Accept 2 m footprint / 1 degree reconstruction allowance. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:e220578d118405d5e3c82cde0a97bd19cea949d94561ce86fbf815b40bd3117f",
-    "inputHash": "sha256:b67287c12611c3aefbbca4044be7c6cdcbdc5f05d74267c2088c58f03ab21640",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 68,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "23.marina",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "23.marina",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -41.6,
+    "baseElevation": 0.97,
+    "groundAtAnchor": 0.97,
+    "siteGrades": [],
+    "planM2": 3296,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.936,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/186351097",
+          "id": 35184558439929,
+          "areaM2": 3086,
+          "covered": 1
+        },
+        {
+          "osm": "way/907717855",
+          "id": 35185279806687,
+          "areaM2": 1297,
+          "covered": 1
+        },
+        {
+          "osm": "way/186351102",
+          "id": 35184558439934,
+          "areaM2": 6,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.06,
+      "gapP95": 3.69,
+      "gapMax": 3.89,
+      "zeroMin": -3.06,
+      "zeroP50": 0.06,
+      "zeroMax": 3.89,
+      "floatingRimShare": 0.45
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1.63,
+      "groundAtAnchor": 1.63,
+      "gapP50": 0.09,
+      "gapMax": 1.63,
+      "zeroMin": -2.03,
+      "zeroP50": 0.09,
+      "zeroMax": 1.63,
+      "floatingRimShare": 0.42
+    }
+  },
+  "notes": "The mapped podium (way/186351097, 3086 m²), the shaft and the mast go, and the model stands on them exactly (overlap 94 %); the tower next door touches its north-west side and stays. The ground is wrong: the terrain slopes from 3 to 4 m at the street in the north-east to below sea level (-2.8 m) in the south, where the map has roads and no water. The flat floor at 1.0 m is therefore 1.5 to 3 m in the ground on the north and north-east and up to 3.9 m in the air along the south (45 % of the rim); on the regional terrain the gap is 1.6 m. A level site grade near 3 m, the height of the street, is needed."
 }

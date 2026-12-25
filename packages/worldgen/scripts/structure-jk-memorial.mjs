@@ -174,6 +174,8 @@ function chamber(o, d) {
     );
   }
 }
+/** Top of the monument's plinth: a little below the foot of the museum body, just above the basin it stands in. */
+const MONUMENT_BASE = -0.3;
 function pedestalApron(o) {
   const outline = ([x0, z0, x1, z1], y) => [
     [x0, y, z0],
@@ -181,10 +183,10 @@ function pedestalApron(o) {
     [x1, y, z1],
     [x0, y, z1],
   ];
-  const lower = outline([4.35, -37.15, 14.25, -29.65], 2.58);
-  const foot = outline([4.35, -37.15, 14.25, -29.65], 0.8);
-  const upper = outline([4.8, -35.95, 13.8, -30.1], 3.35);
-  const step = outline([4.8, -35.95, 13.8, -30.1], 2.58);
+  const lower = outline([4.35, -37.15, 14.25, -29.65], MONUMENT_BASE - 0.77);
+  const foot = outline([4.35, -37.15, 14.25, -29.65], MONUMENT_BASE - 2.55);
+  const upper = outline([4.8, -35.95, 13.8, -30.1], MONUMENT_BASE);
+  const step = outline([4.8, -35.95, 13.8, -30.1], MONUMENT_BASE - 0.77);
   const normals = [
     [0, 0, -1],
     [1, 0, 0],
@@ -202,7 +204,7 @@ function pedestalApron(o) {
 }
 function monument(o, d) {
   pedestalApron(o);
-  const base = 3.35;
+  const base = MONUMENT_BASE;
   const [x, z] = plan.statue;
   box(o, 'concrete', [x - 0.78, base - 0.01, z - 0.8], [x + 0.78, base + 20, z + 0.8], C.concrete);
   const n = [12, 22, 38, 64][d],
@@ -432,6 +434,6 @@ export const jkMemorialModel = {
     'Native5.24m museum-only height used. Monument shaft20m/curlto28m and4.5mnominal figure follow photographic proportions, not a surveyed dimensional section. Architect text places figure approximately30maboveground; conventional28m monument description has ambiguous height scope. No claim of exact engineering replica.',
     'The raw native building polygon overlaps separately mapped reflectingpools and is not extruded whole. Model includes120x31m photograph-controlled sloped marble body, chamber and exact mapped monument point. The dry stepped marble plinth is an approximate scaled exterior repair from Daderot CC0 originals DSC00364 and DSC00366. Independent pool outlines, access circulation and landscape are site data. Subterranean museum interiors/entries and ramps, detached outbuilding, bronze seatedcouple, flags/lamps/cars/signage excluded.',
     'Chamber radius12m, centre[-15,-1.95], top10.25m/arched lower void, tower curl5.2mdepth and hidden back/undercuts are photograph-based estimates. Bronze standing suit/raisedright hand/separatelegs recreated as bounded faceted sculptural geometry, fine likeness/hair/eyes/fingers simplified at distant levels.',
-    'Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. Precise source grade/basement/monument foot and compatible live hostterrain contact remain unverified; preview placement only and replaceFootprint=false.',
+    'Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. The monument plinth top is 0.3m below the foot of the museum body, read from three openly licensed photographs(about 0.3-0.9m), not surveyed. Precise source grade and basement remain unverified; preview placement only and replaceFootprint=false.',
   ],
 };

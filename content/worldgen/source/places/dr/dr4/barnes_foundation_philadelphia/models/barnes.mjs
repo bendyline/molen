@@ -1,41 +1,58 @@
-/** The Barnes Foundation's limestone galleries, Light Box and reflecting pool. */
-import {
-  beam,
-  loft,
-  normalFor,
-  radialRing,
-} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * The Barnes Foundation: two limestone galleries with a long translucent Light Box between them.
+ *
+ * Frame: +Z is the entrance front (north-east), +X runs to the cantilevered north-west end of the
+ * Light Box. Outlines are the mapped ones. Heights: 18.59 m to the top of the box is published; the
+ * box's own height (10.4 m), its rise above the galleries (7.2 m) and the three stone tiers were read
+ * from open photographs with the camera fitted to the mapped plan. y = 0 is the gallery floor.
+ */
+import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_limestone', metallic: 0, roughness: 0.86 },
+  stone: { slot: 'wall', graph: 'stone_limestone_raw', metallic: 0, roughness: 0.88 },
   base: { slot: 'foundation', graph: 'stone_granite', metallic: 0, roughness: 0.85 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.16, roughness: 0.42 },
-  lightbox: {
-    slot: 'window',
-    localRef: 'palette:#ffffff',
-    metallic: 0.06,
-    roughness: 0.61,
-    alphaMode: 'BLEND',
-    baseColorFactor: [1, 1, 1, 0.92],
-    doubleSided: true,
-  },
+  lightbox: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.02, roughness: 0.6 },
   roof: { slot: 'roof', graph: 'membrane', metallic: 0, roughness: 0.88 },
   trim: { slot: 'trim', graph: 'metal_painted', metallic: 0.21, roughness: 0.63 },
-  garden: { slot: 'trim', localRef: 'palette:#ffffff', metallic: 0, roughness: 0.92 },
+  bed: { slot: 'foundation', graph: 'gravel', metallic: 0, roughness: 0.8 },
 };
 
-const stone = ['bcae97', 'b8aa93', 'c3b7a0', 'b2a590', 'c3b69c'].map(rgb);
-const seam = rgb('948b77');
-const deck = rgb('a7a391');
-const shade = rgb('686d65');
-const grass = rgb('7d8966');
-const dark = rgb('536463');
-const teal = rgb('4e6966');
-const pale = ['c6ccc2', 'c8ccbd', 'c2c7be', 'c6c9c2'].map(rgb);
+const STONE = ['c9c2b2', 'c1b9a7', 'cfc9ba', 'bdb5a4', 'c8bea6'].map(rgb);
+const JOINT = rgb('57544c');
+const COPING = rgb('b4ae9f');
+const PLINTH = rgb('9c978b');
+const GRASS = rgb('7d8966');
+const ROOF = rgb('74786f');
+const PANE = rgb('2b353a');
+const BRONZE = rgb('7d5a3a');
+const SOFFIT = rgb('b3a78f');
+const LIGHT = ['ccd9d8', 'd4e0de', 'c6d4d4', 'd9e4e1'].map(rgb);
+const LIGHT_JOINT = rgb('8b9a9b');
+const PEBBLE = rgb('7d868b');
+const RIM = rgb('918d83');
+/** Three tiers of stone panels over a low plinth, 0.2 to 11.36 m. */
+const LOW = 0.2,
+  TIER = 3.72,
+  TOP = LOW + 3 * TIER;
+const BOX = { low: 8.2, high: 18.5928, length: 85.344, z: [-9.45, 4.367] };
+/** Panel widths along a tier, read on the entrance front; every wall and tier starts elsewhere in the list. */
+const WIDTHS = [3.6, 3.2, 1.7, 4.6, 3.9, 4.2, 2.8];
+const NORTH = [
+  [-45.744832, 18.175786],
+  [-45.733531, -13.71458],
+  [-32.617318, -13.862675],
+  [-32.602449, 4.430318],
+  [42.344878, 4.578413],
+  [42.318709, 18.175786],
+];
+const SOUTH = site.south.filter((_, i) => i !== 2);
+const ENTRY = { lo: -20.75, hi: -16.35, top: LOW + 2 * TIER };
+
 const up = [0, 1, 0];
 
 function face(out, slot, points, color, direction) {
@@ -66,175 +83,282 @@ function cap(out, slot, ring, y, color) {
   }
 }
 
-function walls(out, ring, low, high, surface, colors, details, entry = undefined) {
-  for (const [i, a] of ring.entries()) {
-    const b = ring[(i + 1) % ring.length];
-    const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (width < 0.001) continue;
-    const dir = [(b[1] - a[1]) / width, 0, (a[0] - b[0]) / width];
-    const point = (f, y, offset = 0) => [
-      a[0] + (b[0] - a[0]) * f + dir[0] * offset,
-      y,
-      a[1] + (b[1] - a[1]) * f + dir[2] * offset,
-    ];
-    const panel = (key, lo, hi, y0, y1, color, offset = 0) => {
-      if (hi <= lo || y1 <= y0) return;
-      face(
-        out,
-        key,
-        [
-          point(lo, y0, offset),
-          point(hi, y0, offset),
-          point(hi, y1, offset),
-          point(lo, y1, offset),
-        ],
-        color,
-        dir,
-      );
-    };
-    const door =
-      entry &&
-      a[1] > 18.15 &&
-      b[1] > 18.15 &&
-      Math.min(a[0], b[0]) < entry.start &&
-      Math.max(a[0], b[0]) > entry.end;
-    if (door) {
-      const ends = [entry.start, entry.end]
-        .map((x) => (x - a[0]) / (b[0] - a[0]))
-        .sort((x, y) => x - y);
-      panel(surface, 0, ends[0], low, high, colors[0]);
-      panel(surface, ends[1], 1, low, high, colors[0]);
-      panel(surface, ends[0], ends[1], 7.1, high, colors[1]);
-      panel('glass', ends[0], ends[1], entry.y, 7.1, dark, -0.19);
-      for (const f of [0, 0.25, 0.5, 0.75, 1]) {
-        const offset = ends[0] + (ends[1] - ends[0]) * f;
-        panel('trim', offset - 0.038 / width, offset + 0.038 / width, entry.y, 7.1, seam, -0.175);
-      }
-      panel('trim', ends[0], ends[1], 3.0, 3.07, seam, -0.175);
-    } else {
-      panel(surface, 0, 1, low, high, colors[0]);
-    }
-    if (!details || colors.length < 2 || width < 0.3) continue;
-    const count = Math.max(1, Math.ceil(width / details.spacing));
-    const rowHeight = (high - low) / details.rows;
-    for (let y = 0; y < details.rows; y++) {
-      for (let j = 0; j < count; j++) {
-        const baseline = j / count;
-        const stagger = j === 0 ? 0 : (Math.sin((j + 2 * y) * 1.7) * 0.16) / count;
-        const end =
-          (j + 1) / count +
-          (j + 1 === count ? 0 : (Math.sin((j + 1 + 2 * y) * 1.7) * 0.16) / count);
-        const lo = baseline + stagger + 0.026 / width;
-        const hi = end - 0.026 / width;
-        const z = low + y * rowHeight;
-        if (
-          door &&
-          z < 7.13 &&
-          Math.max(point(lo, 0)[0], point(hi, 0)[0]) >= entry.start &&
-          Math.min(point(lo, 0)[0], point(hi, 0)[0]) <= entry.end
-        )
-          continue;
-        panel(
-          surface,
-          lo,
-          hi,
-          z + 0.024,
-          z + rowHeight - 0.024,
-          colors[(i + j * 3 + y) % colors.length],
-          0.009,
-        );
-      }
-    }
-  }
-}
-
-function gallery(out, ring, top, roof, details, entry) {
-  walls(out, ring, 0, top, 'stone', stone, details, entry);
-  cap(out, 'roof', ring, top, roof);
-}
-
-function lightbox(out, detail) {
-  const minX = Math.max(...site.lit.map(([x]) => x)) - 85.344;
-  const minZ = -9.52;
-  const maxX = minX + 85.344;
-  const maxZ = minZ + 13.817;
-  const ring = [
-    [minX, minZ],
-    [maxX, minZ],
-    [maxX, maxZ],
-    [minX, maxZ],
+/** A wall from a to b in its own frame: s metres along it, height y, and offset d outwards. */
+function wall(out, a, b) {
+  const width = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const along = [(b[0] - a[0]) / width, (b[1] - a[1]) / width];
+  const dir = [along[1], 0, -along[0]];
+  const at = (s, y, d) => [
+    a[0] + along[0] * s + dir[0] * d,
+    y,
+    a[1] + along[1] * s + dir[2] * d,
   ];
-  walls(out, ring, 12.61, 18.5928, 'lightbox', pale, { spacing: detail.spacing, rows: 1 });
-  walls(out, ring, 12.38, 12.61, 'trim', [pale[1]]);
-  cap(out, 'roof', ring, 18.5928, pale[0]);
-  cap(out, 'trim', ring, 12.38, pale[2]);
+  const panel = (slot, s0, s1, y0, y1, color, d = 0) => {
+    if (s1 - s0 < 0.01 || y1 - y0 < 0.01) return;
+    face(out, slot, [at(s0, y0, d), at(s1, y0, d), at(s1, y1, d), at(s0, y1, d)], color, dir);
+  };
+  return { width, at, panel, dir };
 }
 
-function entryCourt(out) {
-  for (const {
-    lo,
-    hi,
-    z: [back, front],
-    deck: top,
-    base,
-  } of site.pools) {
-    box(out, 'base', [lo, base, back], [hi, top - 0.14, front], dark);
-    box(
+/** Joint positions of one tier, scaled so that the last panel ends at the corner. */
+function joints(width, start, stretch) {
+  const stops = [0];
+  for (let i = start; stops.at(-1) < width - 0.8 * stretch; i++)
+    stops.push(stops.at(-1) + WIDTHS[i % WIDTHS.length] * stretch);
+  return stops.map((s) => (s * width) / stops.at(-1));
+}
+
+function stoneWall(out, a, b, index, level, gap) {
+  const w = wall(out, a, b);
+  const open = gap ? [a[0] - ENTRY.hi, a[0] - ENTRY.lo] : undefined;
+  const plain = (slot, y0, y1, color, d) => {
+    if (open && y0 < ENTRY.top - 0.01) {
+      w.panel(slot, 0, open[0], y0, y1, color, d);
+      w.panel(slot, open[1], w.width, y0, y1, color, d);
+    } else w.panel(slot, 0, w.width, y0, y1, color, d);
+  };
+  const fine = level > 1;
+  plain('stone', 0, ENTRY.top, fine ? JOINT : STONE[0], 0);
+  plain('stone', ENTRY.top, TOP, fine ? JOINT : STONE[0], 0);
+  plain('base', 0, LOW - 0.05, PLINTH, 0.05);
+  if (level) w.panel('trim', 0, w.width, TOP - 0.13, TOP, COPING, 0.1);
+  for (let row = 0; row < 3; row++) {
+    const y0 = LOW + row * TIER,
+      y1 = y0 + TIER;
+    const stops = joints(w.width, index * 2 + row * 3, level ? 1 : 2.3);
+    if (!fine) {
+      const half = level ? 0.12 : 0.2;
+      if (row) plain('trim', y0 - half * 0.6, y0 + half * 0.6, JOINT, 0.05);
+      for (const s of stops.slice(1, -1))
+        if (!(open && row < 2 && s > open[0] - half && s < open[1] + half))
+          w.panel('trim', s - half, s + half, y0, y1, JOINT, 0.09);
+      continue;
+    }
+    for (let i = 1; i < stops.length; i++) {
+      let runs = [[stops[i - 1] + (i > 1 ? 0.08 : 0), stops[i] - (i + 1 < stops.length ? 0.08 : 0)]];
+      if (open && row < 2)
+        runs = runs.flatMap(([s, t]) => [
+          [s, Math.min(t, open[0])],
+          [Math.max(s, open[1]), t],
+        ]);
+      for (const [s, t] of runs) {
+        if (t - s < 0.05) continue;
+        const columns = level > 2 ? Math.max(1, Math.round((t - s) / 1.35)) : 1;
+        const courses = level > 2 ? 2 : 1;
+        for (let c = 0; c < columns; c++)
+          for (let k = 0; k < courses; k++) {
+            const y = (v) => y0 + 0.045 + ((TIER - 0.09) * v) / courses;
+            w.panel(
+              'stone',
+              s + ((t - s) * c) / columns,
+              s + ((t - s) * (c + 1)) / columns,
+              y(k),
+              row === 2 && k + 1 === courses ? TOP - 0.13 : y(k + 1),
+              STONE[(index + i * 3 + row * 2 + c * 2 + k * 3 + ((i * c) % 2)) % STONE.length],
+              0.05,
+            );
+          }
+      }
+    }
+  }
+  return w;
+}
+
+/** A window laid on the stone: bronze frame, dark panes, mullions. */
+function windowOn(w, s0, s1, y0, y1, columns, rows, level) {
+  if (!level) return;
+  w.panel('trim', s0, s1, y0, y1, BRONZE, 0.09);
+  const bar = 0.11;
+  for (let c = 0; c < columns; c++)
+    for (let r = 0; r < rows; r++) {
+      const u = (s1 - s0 - bar) / columns,
+        v = (y1 - y0 - bar) / rows;
+      w.panel(
+        'glass',
+        s0 + bar + u * c,
+        s0 + u * (c + 1),
+        y0 + bar + v * r,
+        y0 + v * (r + 1),
+        PANE,
+        0.13,
+      );
+    }
+}
+
+function entrance(out, w, a, level) {
+  const s0 = a[0] - ENTRY.hi,
+    s1 = a[0] - ENTRY.lo,
+    depth = -1.1;
+  const side = (s, sign) =>
+    face(
       out,
-      'garden',
-      [lo + 0.24, top - 0.13, back + 0.23],
-      [hi - 0.24, top - 0.105, front - 0.23],
-      teal,
+      'trim',
+      [w.at(s, 0, 0.05), w.at(s, 0, depth), w.at(s, ENTRY.top, depth), w.at(s, ENTRY.top, 0.05)],
+      BRONZE,
+      [sign * (w.at(1, 0, 0)[0] - w.at(0, 0, 0)[0]), 0, 0],
     );
-    for (const x of [lo, hi - 0.24])
-      box(out, 'base', [x, top - 0.14, back], [x + 0.24, top, front], shade);
-    for (const z of [back, front - 0.23])
-      box(out, 'base', [lo + 0.24, top - 0.14, z], [hi - 0.24, top, z + 0.23], shade);
-  }
-  for (const [i, a] of site.bridge.slice(0, -1).entries()) {
-    const b = site.bridge[i + 1];
-    for (let j = 0; j < a.length - 1; j++) {
-      face(out, 'base', [a[j], a[j + 1], b[j + 1], b[j]], deck, up);
-    }
-    const lower = (point) => [point[0], point[1] - 0.48, point[2]];
-    for (const j of [0, a.length - 1]) {
-      face(out, 'base', [a[j], b[j], lower(b[j]), lower(a[j])], deck, [j ? 1 : -1, 0, 0]);
-    }
-  }
+  side(s0, 1);
+  side(s1, -1);
+  face(
+    out,
+    'trim',
+    [w.at(s0, ENTRY.top, 0.05), w.at(s1, ENTRY.top, 0.05), w.at(s1, ENTRY.top, depth), w.at(s0, ENTRY.top, depth)],
+    BRONZE,
+    [0, -1, 0],
+  );
+  w.panel('trim', s0, s1, 0, ENTRY.top, BRONZE, depth);
+  const columns = level > 1 ? 4 : 1,
+    u = (s1 - s0 - 0.12) / columns;
+  for (let c = 0; c < columns; c++)
+    for (const [y0, y1] of [
+      [0.12, 2.9],
+      [3.05, ENTRY.top - 0.15],
+    ])
+      w.panel('glass', s0 + 0.12 + u * c, s0 + u * (c + 1), y0, y1, PANE, depth + 0.06);
 }
 
-function mapleRow(out, detail) {
-  if (detail.rows < 4) return;
-  for (const [i, [x, y, z]] of site.treeSites.entries()) {
-    const height = 2.05 + (i % 3) * 0.18;
-    beam(out, 'trim', [x, y, z], [x + 0.03, y + height + 0.7, z], 0.12, 0.12, shade);
-    loft(
+function gallery(out, ring, offset, roof, level) {
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    const north = ring === NORTH;
+    const front = north && i === ring.length - 1;
+    const w = stoneWall(out, a, b, offset + i, level, front);
+    if (front) {
+      entrance(out, w, a, level);
+      windowOn(w, 0, 2.3, LOW + 2 * TIER + 0.25, TOP - 0.45, 2, 2, level);
+    }
+    if (north && i === ring.length - 2)
+      windowOn(w, w.width - 4.6, w.width, LOW + 2 * TIER + 0.25, TOP - 0.45, 3, 2, level);
+    if (!north && i === 1) {
+      windowOn(w, 5.75, 7, 1.5, 3.9, 2, 3, level);
+      for (const s of [18, 22.8, 43.3, 48.1]) {
+        windowOn(w, s - 0.9, s + 0.9, 1.6, 5, 2, 4, level);
+        windowOn(w, s - 0.9, s + 0.9, LOW + 2 * TIER + 0.1, 9.8, 2, 3, level);
+      }
+    }
+    // The tall service slot in the end wall beside the court.
+    if (!north && i === 2) w.panel('trim', 10.9, 12.2, LOW, ENTRY.top, rgb('4b4238'), 0.09);
+  });
+  cap(out, 'roof', ring, TOP, roof);
+}
+
+function lightbox(out, level) {
+  const x1 = Math.max(...site.lit.map(([x]) => x)),
+    x0 = x1 - BOX.length;
+  const ring = [
+    [x0, BOX.z[0]],
+    [x1, BOX.z[0]],
+    [x1, BOX.z[1]],
+    [x0, BOX.z[1]],
+  ];
+  const middle = (BOX.low + BOX.high) / 2;
+  ring.forEach((a, i) => {
+    const w = wall(out, a, ring[(i + 1) % 4]);
+    const fine = level > 1;
+    w.panel('lightbox', 0, w.width, BOX.low, BOX.high, fine ? LIGHT_JOINT : LIGHT[1]);
+    const count = Math.round(w.width / [6.9, 3.45, 1.727, 1.727][level]);
+    const u = w.width / count;
+    if (!fine) {
+      const half = level ? 0.07 : 0.12;
+      w.panel('trim', 0, w.width, middle - half, middle + half, LIGHT_JOINT, 0.05);
+      for (let c = 1; c < count; c++)
+        w.panel('trim', c * u - half, c * u + half, BOX.low, BOX.high, LIGHT_JOINT, 0.09);
+    } else
+      for (let c = 0; c < count; c++)
+        for (const [r, y0, y1] of [
+          [0, BOX.low + 0.05, middle - 0.05],
+          [1, middle + 0.05, BOX.high - 0.08],
+        ])
+          w.panel(
+            'lightbox',
+            c * u + 0.045,
+            (c + 1) * u - 0.045,
+            y0,
+            y1,
+            LIGHT[(c * 3 + r * 2 + i) % 4],
+            0.05,
+          );
+  });
+  cap(out, 'roof', ring, BOX.high, LIGHT[1]);
+  const under = ring.map(([x, z]) => [x, BOX.low, z]);
+  face(out, 'trim', under, SOFFIT, [0, -1, 0]);
+}
+
+/** The linking court under the box: glass toward the terrace, a warm recess at the other end. */
+function court(out, level) {
+  const ring = site.hall;
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    const w = wall(out, a, b);
+    if (Math.abs(a[0] - b[0]) > 5) return;
+    const terrace = a[0] > 0;
+    w.panel('trim', 0, w.width, 0, BOX.low, terrace ? BRONZE : rgb('86704f'));
+    if (!terrace) return;
+    const count = level > 1 ? 7 : 1,
+      u = (w.width - 0.12) / count;
+    for (let c = 0; c < count; c++)
+      for (const [y0, y1] of [
+        [0.1, 3.6],
+        [3.75, BOX.low - 0.1],
+      ])
+        w.panel('glass', 0.12 + c * u, (c + 1) * u, y0, y1, PANE, 0.06);
+  });
+}
+
+/** The shallow reflecting pool, a flush bed of dark pebbles along the entrance wall, and its crossing. */
+function pool(out) {
+  for (const { lo, hi, z, top, base } of site.pools) {
+    box(out, 'base', [lo, base, z[0]], [hi, top, z[1]], RIM);
+    face(
       out,
-      'garden',
+      'bed',
       [
-        [height * 0.7, 0.54],
-        [height, 0.98],
-        [height + 0.54, 0.73],
-        [height + 0.91, 0.16],
-      ].map(([h, r]) => radialRing(y + h, r, r * 0.83, 7, [x, z])),
-      rgb(['8b5556', '95604d', '975954'][i % 3]),
+        [lo + 0.25, top + 0.04, z[0]],
+        [hi - 0.25, top + 0.04, z[0]],
+        [hi - 0.25, top + 0.04, z[1] - 0.25],
+        [lo + 0.25, top + 0.04, z[1] - 0.25],
+      ],
+      PEBBLE,
+      up,
     );
   }
+  const { lo, hi, z, y, base } = site.crossing;
+  const top = [
+    [lo, y[0], z[0]],
+    [hi, y[0], z[0]],
+    [hi, y[1], z[1]],
+    [lo, y[1], z[1]],
+  ];
+  face(out, 'base', top, RIM, up);
+  const down = (p) => [p[0], base, p[2]];
+  for (const [i, dir] of [
+    [1, [1, 0, 0]],
+    [2, [0, 0, 1]],
+    [3, [-1, 0, 0]],
+  ])
+    face(
+      out,
+      'base',
+      [top[i], top[(i + 1) % 4], down(top[(i + 1) % 4]), down(top[i])],
+      RIM,
+      dir,
+    );
 }
 
-function build(out, detail) {
-  walls(out, site.outline, site.foundationY, 0, 'base', [deck]);
-  cap(out, 'base', site.outline, 0, deck);
-  gallery(out, site.north, 12.89, grass, detail, site.entry);
-  gallery(out, site.south, 13.93, shade, detail);
-  walls(out, site.hall, 0, 12.62, 'glass', [dark], detail);
-  cap(out, 'roof', site.hall, 12.62, shade);
-  lightbox(out, detail);
-  entryCourt(out);
-  mapleRow(out, detail);
+function build(out, level) {
+  site.footprint.forEach((a, i) => {
+    const w = wall(out, a, site.footprint[(i + 1) % site.footprint.length]);
+    w.panel('base', 0, w.width, site.foundationY, 0, PLINTH);
+  });
+  cap(out, 'base', site.footprint, 0, PLINTH);
+  gallery(out, NORTH, 0, GRASS, level);
+  gallery(out, SOUTH, 3, ROOF, level);
+  court(out, level);
+  lightbox(out, level);
+  pool(out);
 }
 
-export const buildSkyline = (out) => build(out, { spacing: 11, rows: 1 });
-export const buildDistrict = (out) => build(out, { spacing: 5.7, rows: 2 });
-export const buildStreet = (out) => build(out, { spacing: 3.3, rows: 4 });
-export const buildCloseup = (out) => build(out, { spacing: 1.9, rows: 6 });
+export const buildSkyline = (out) => build(out, 0);
+export const buildDistrict = (out) => build(out, 1);
+export const buildStreet = (out) => build(out, 2);
+export const buildCloseup = (out) => build(out, 3);

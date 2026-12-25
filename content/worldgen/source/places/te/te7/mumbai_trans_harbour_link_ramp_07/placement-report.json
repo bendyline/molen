@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_07",
-  "inputHash": "sha256:5198520e29cd814c93ba73e3985e9ea4d9cd37689c54916d6c02d3bcae680efd",
-  "placementHash": "sha256:eb6421f664945d86478a559dca7cfcbfcdb54fe2b9620dcd1075800ae8fe48f6",
+  "inputHash": "sha256:0141ee187b65c6280c9a653d7e7d30a320966387fa74fa6db109b0710d21e8bd",
+  "sourceHash": "sha256:d9d8f7fc03abbbab56b62fce7b39b146efa263a2cb06e4b3e29732fa10b9f5e1",
+  "runtimeHash": "sha256:69ecc2a9fce6bc1233d1134b7302a341e65e9c3bc81789b26a404f8c6799776f",
+  "placementHash": "sha256:56a004498b9e7c207892c410a8dc46c787d4d56bd447a5324507fa5389d73e46",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.07",
     "title": "Atal Setu · Messant Road - MTHL Ramp",
@@ -129,6 +131,85 @@
       ],
       "bridgeFeatureIds": [
         35185661254937
+      ],
+      "deckHeights": [
+        4.6973,
+        13.25
+      ],
+      "deckEndpoints": [
+        [
+          -158.42629,
+          4.42813
+        ],
+        [
+          157.5554,
+          4.42813
+        ]
+      ],
+      "deckProfile": [
+        [
+          -158.42629,
+          4.6973,
+          4.42813
+        ],
+        [
+          -126.74103,
+          5.72253,
+          3.5425
+        ],
+        [
+          -95.05577,
+          6.73112,
+          2.65688
+        ],
+        [
+          -63.37051,
+          7.70807,
+          1.77125
+        ],
+        [
+          -31.68526,
+          8.64146,
+          0.88563
+        ],
+        [
+          0,
+          9.52365,
+          0
+        ],
+        [
+          31.68526,
+          10.352,
+          -0.88563
+        ],
+        [
+          63.37051,
+          11.12915,
+          -1.77125
+        ],
+        [
+          95.05577,
+          11.86274,
+          -2.65688
+        ],
+        [
+          123.02271,
+          12.48349,
+          -3.43857
+        ],
+        [
+          126.64956,
+          12.56469,
+          -2.61236
+        ],
+        [
+          157.5554,
+          13.25,
+          4.42813
+        ]
+      ],
+      "approachFeatureIds": [
+        35185456396185
       ]
     },
     "minLevel": 13,
@@ -136,5 +217,74 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.07",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.07",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 21.5,
+    "baseElevation": 0,
+    "groundAtAnchor": 4.72,
+    "siteGrades": [],
+    "planM2": 3110,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185456396186,
+        "osm": "way/1084307354",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 18
+      },
+      {
+        "id": 35184524342122,
+        "osm": "way/152253290",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 3.52,
+      "gapP95": 8.44,
+      "gapMax": 8.8,
+      "zeroMin": -5.18,
+      "zeroP50": -3.92,
+      "zeroMax": -2.93,
+      "floatingRimShare": 0.72
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 4.75,
+      "gapP50": 3.5,
+      "gapMax": 8.51,
+      "zeroMin": -6.03,
+      "zeroP50": -4.13,
+      "zeroMax": -3,
+      "floatingRimShare": 0.7
+    }
+  },
+  "notes": "The ramp follows the mapped Messant Road ramp from its landing in the west up to the shore; way/1289166105 is taken away along all 317 m and no building lies under it. At the landing nothing changed: the deck stands at 4.70 m over ground at 4.04 m (planet) and 4.26 m (regional), and the mapped link way/1084307353 takes over at that same height. From there it climbs at 3.3 percent and reaches the surface of ramp 02 at 283 m, where it turns in; from then on the two lie in one surface, 0.05 m apart at most, down to the main deck, which it meets without a step. Before, its edge lay under the edge of ramp 02 for some 70 m. To stay clear until the turn, the deck stands up to 0.42 m north of the mapped line between 190 m and 317 m. The last pier went from 285.3 m to 284.0 m and no longer touches Sewri Fort Road, way/152253290, which passes underneath. All nine piers are at least 0.77 m deep on both terrains; the first 50 m show no dots because the deck runs low over the ground there."
 }

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.los_morados_fluorescence_building",
+  "inputHash": "sha256:9671787274c89ebea1489b48a710d36f947c388b6d36052ef669fae32b44eafc",
+  "sourceHash": "sha256:18e1d8148b75b17931af153bf142d17f022cccb91ca499e688f9a5751b5af86f",
+  "runtimeHash": "sha256:63240aa48e84670d41e302e98f67154fca50cff7f270e0d59711879e03f3e152",
+  "placementHash": "sha256:62f2c9efef03a57bba0a303f4cf267fe63033bf891bcb2a5abd3f96e80c22bbf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "los-morados-fluorescence-building",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "los-morados-fluorescence-building",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -115.9,
+    "baseElevation": 1393.07,
+    "groundAtAnchor": 1392.96,
+    "siteGrades": [],
+    "planM2": 636,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.967,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/120426728",
+          "id": 35184492515560,
+          "areaM2": 615,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.36,
+      "gapP95": 0.49,
+      "gapMax": 0.5,
+      "zeroMin": 0,
+      "zeroP50": 0.96,
+      "zeroMax": 1.1,
+      "floatingRimShare": 0.36
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1392.57,
+      "groundAtAnchor": 1392.28,
+      "gapP50": 0.08,
+      "gapMax": 0.51,
+      "zeroMin": -0.05,
+      "zeroP50": 0.68,
+      "zeroMax": 1.11,
+      "floatingRimShare": 0.21
+    }
+  },
+  "notes": "The mapped half-round building (way 120426728, 615 m²) goes and the model fills its outline: overlap 0.967, centres together, curved bay side to the west-northwest over the array, straight rear wall along the service road, which stays 9 m clear or more. The base does not meet the ground on the curved side: with the floor fixed at the rear wall at 1393.07 m the terrain lies about 1.0 to 1.1 m below the floor from west to north-northeast, and the 0.6 m foundation hangs up to 0.5 m above it along 36 % of the rim (regional terrain 0.51 m). A level pad at about 1392.9 m under the plan, or a foundation about 1.4 m deep, would close the gap."
+}

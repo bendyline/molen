@@ -54,7 +54,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(Math.abs(min[1] + 0.22) < 1e-5, 'Source model must retain its footings');
+assert(min[1] <= -0.6 && min[1] > -0.8, 'Source model must retain its footings');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.002);
 const oldMaster = await read(sourceModel.path).catch((error) => {

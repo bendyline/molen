@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.parliament_hill",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-15",
   "reviewedBy": "Codex",
   "inputHash": "sha256:96850c3664d809452eb6694b7bd279b48ef388b14603c2230d9ef6cd9a63f4d0",
@@ -73,33 +73,19 @@
   },
   "captureReportHash": "sha256:28306c45049d9741d83e5f583d67e8f320ef637bf2c3deaf0f527e706aaa0930",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:7d27786d861d2b3094a70aea15b316d4cf5ceb58daf541668399ddc7a742612a",
-    "mapGeometryHash": "sha256:785330374638957490463336bc3d53ea40a203a185f5bbe68f6421e8f851eee9",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:6ee339fa5cdf85828a0c61209b81156b9eb1c83e0c40577ff0addbc12b68355c",
-      "descriptorHash": "sha256:6c9be546028afa3f8ea6529dd67aae9aaa9de5102d93968b792905adb26b541d",
-      "heightfieldHash": "sha256:ba520276ce597aeb1d7d65932a64bc3c6d241d890b1fd2d96b49c681267f731d",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "reviewHeightValues": 66049,
-      "independentSpanMeters": 736,
-      "rawTiles": 1,
-      "source": "Natural Resources Canada high-resolution digital terrain model",
-      "datumElevationMeters": 86.6005,
-      "absoluteHeightRangeMeters": [
-        41.4414,
-        89.3809
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:f7867029d8e0286a7a9a13242cf0b50693673c238fc7540942d239ed4c30b4e9",
+    "sourceHash": "sha256:f3d187c4285083475605712ee5cb951b50377db84d0acfe8afc396e88db99f76",
+    "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
+    "placementHash": "sha256:d543d37da6afc6aaf6e851858a88aeac9293f4a770e6555ec5539555362b72b2",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "parliament-hill",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Reviewed all three mapped blocks on the original unmasked NRCan elevation field. The lawn, slope and backdrop remain intact. Native exterior coordinates are retained at district and closer levels. Local grade and foundation intersections are approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:df00e3a4647a6160571518b2caa36d88e5975a793238511649ad8e42d9f42b3b",
+    "notes": "The three mapped blocks with all their mapped parts now go: Centre Block and Peace Tower (way/68588665 and way/128127767), West Block (way/68588556) and East Block (relation/2187815 with its courtyard building). The model stands on all three; overlap 0.91, centers 1.5 m apart. The Library of Parliament behind the Centre Block stays; it is a landmark of its own. The mapped front steps of the Peace Tower, low slabs of 1 to 1.5 m, go with the setting, and the model has only narrow steps there. The ground is wrong for this group: the model was built on the Canadian laser terrain, with 86.6 m on the lawn before the Peace Tower, about 82 m round the West Block and 80 to 82 m round the East Block. The planet terrain has only 79.8 m on that lawn, but 82 to 83 m round the West Block. So the ground stands 4 to 7 m higher on the walls of the West Block than in that survey, up to 3.1 m above the zero level, and buries its lower storey; the Centre Block's west end is 3.1 m deep, and the East Block's west corner floats up to 0.75 m along 20 m. The red dots at 20 to 27 m height are eaves over recessed bays. The regional terrain is much the same."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.torre_panoramica_curitiba",
+  "inputHash": "sha256:dd6b3f1e80412a987924f1a44f564db7d8185afa0721f155c6566a91a354bcf6",
+  "sourceHash": "sha256:b99c0659b6d81c4e7f20c0be3d5ea0ed81c3319d6d11031ad505f71a5f59eaaf",
+  "runtimeHash": "sha256:55bffb28a580a954754edfdc6be8aa5bacad46fcda2e293b28c3a5473ffd6f29",
+  "placementHash": "sha256:42e53da41c76406ca2a38b26e786238384fd5698eb5ca46952aad1eaf194d086",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "torre.panoramica.curitiba",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre.panoramica.curitiba",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -85,
+    "baseElevation": 958.43,
+    "groundAtAnchor": 958.43,
+    "siteGrades": [],
+    "planM2": 423,
+    "footprint": {
+      "mappedIdentity": "way/416549739",
+      "overlapIoU": 0.948,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/416549742",
+          "id": 35184788638574,
+          "areaM2": 446,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/416549737",
+          "id": 35184788638569,
+          "areaM2": 440,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/357240867",
+          "id": 35184729329699,
+          "areaM2": 413,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/416549739",
+          "id": 35184788638571,
+          "areaM2": 54,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 83.62,
+      "gapP95": 95.98,
+      "gapMax": 96.24,
+      "zeroMin": -1.64,
+      "zeroP50": 0.68,
+      "zeroMax": 2.13,
+      "floatingRimShare": 1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 957.95,
+      "groundAtAnchor": 957.95,
+      "gapP50": 83.4,
+      "gapMax": 96.39,
+      "zeroMin": -2.74,
+      "zeroP50": -0.26,
+      "zeroMax": 2.12,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "Centre and outlines follow ways 416549739 and 357240867 (overlap 0.948, centre 0.2 m off), and the mapped tower shapes are replaced. No road or other building lies in the model. The ground varies by less than 1 m around the shaft, and the foundation reaches 2 m down. The tool lists the whole rim as open because the deck overhangs the shaft. The direction of signs and beams is known within about 15 degrees."
+}

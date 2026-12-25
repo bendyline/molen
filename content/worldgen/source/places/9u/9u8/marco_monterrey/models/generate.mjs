@@ -98,7 +98,7 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
@@ -106,6 +106,7 @@ await emit('spec.json', {
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
+  mediumFiContext: { scale: 1.9 },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: meta.limitations,

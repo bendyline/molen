@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.red_fort",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:e548ad97359679e29ed6c11311b95b94877521ede1dd2c29a61f4f30b7cdb670",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:68a63e4dd5d0334aa67705b606851230d568921138d8abe838de883088831d1d",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:57f634492fc6e6d84e52194ebd5e910d55da9b775fa815045a5525c8dafb6619",
-    "mapGeometryHash": "sha256:7f3358c8449ca614986c7ec8205c323c9d29806b3275bfe0435fa17b14b818ae",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:08a804e256bbf9b153cb69f034b8e9b3cf8be15706880721cb7bd360b0b0f61c",
-      "descriptorHash": "sha256:63f77b036aaa4378f485ab3c56a2dec1c44d0c2f6aa8ab1db1b96e14046666f7",
-      "heightfieldHash": "sha256:c9729c428c04bd485a1137fe243e2a1154d790d1596d566c89ca957233fd2051",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 59049,
-      "reviewHeightValues": 59049,
-      "independentSpanMeters": 1210,
-      "rawTiles": 4,
-      "source": "Mapzen Terrain Tiles",
-      "datumElevationMeters": 217.5879,
-      "absoluteHeightRangeMeters": [
-        196.6386,
-        227.7251
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:e548ad97359679e29ed6c11311b95b94877521ede1dd2c29a61f4f30b7cdb670",
+    "sourceHash": "sha256:c2d308ce37a2752ce066f129051b1830111357c1e2156457aca03710441a0308",
+    "runtimeHash": "sha256:b2cdb219bbe5dbef517fcb64c6c1904fac61303fb618ee4a63c49e154ed4d38c",
+    "placementHash": "sha256:79bcf99eed921ed3b8bf745b85373a2bf9495b261f92209b8bf34bc320b2b1a8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "red-fort",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Registered the named site and set the wall alignment and principal structures from the mapped walls, ring polygons and monument footprints. Inspected the source elevation field across the whole perimeter and checked the selected Earth placement."
+    "report": "placement-report.json",
+    "reportHash": "sha256:ed816298d3b6a3b51a66d6fea415273f8ed46b1a8b8c7e4dfe36e5cf53d05a06",
+    "notes": "The simple setting would have left the northern and eastern wall ring (way 320351010, 4,662 m2) standing in the model and taken a house that the model lacks, so a cutout names what the model builds: all four mapped wall pieces, the Lahori and Delhi gates with their turrets, the covered bazaar, the drum house, the audience hall and the palaces on the river side. Each lies on its outline, most of them fully covered. The barracks and other houses between these lines stay. The mapped paths go through both gates. The fort stands too high: its zero is the published ground in front of the Lahori Gate, 219.0 m, and from there 73% of the rim hangs, mostly 2 m, at the Delhi Gate 4.3 m and up to 8 m, at the north corner up to 7.5 m. On the regional terrain it is 28%, at most 5.8 m. The walls and gates need feet that go 8 m deeper; the palaces about 2.5 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

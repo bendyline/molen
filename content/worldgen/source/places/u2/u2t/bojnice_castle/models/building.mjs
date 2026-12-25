@@ -526,7 +526,8 @@ function upperCourt(out, L) {
 /** North range, gate tower and gatehouse, plastered under red tiles. */
 function north_(out, L) {
   const N1 = [[17.6, -33], [-10.6, -33.1], [-10.3, -25.9], [17.6, -26]];
-  extrude(out, 'stone', N1, -5, 12.8, PLASTER);
+  // The east end stands as far out as its roof.
+  extrude(out, 'stone', [[20, -33], ...N1.slice(1, 3), [20, -26]], -5, 12.8, PLASTER);
   roof(out, 'tile', [[20, -33], ...N1.slice(1, 3), [20, -26]], 12.8, [[-10.4, 18.2, -29.5], [20, 18.2, -29.5]], TILE, L);
   const G = [[-10.3, -25.9], [-10.6, -33.1], [-20.1, -32.4], [-19.8, -25.8]];
   extrude(out, 'stone', G, -5, 14.7, WHITE);
@@ -534,14 +535,15 @@ function north_(out, L) {
   rod(out, [-15.2, -29.3], 21.5, 23.6, 0.22, L);
   const H = [[-10.6, -33.1], [-12.4, -44.4], [-22, -42.6], [-20.1, -32.4]];
   extrude(out, 'stone', H, -5, 7.6, WHITE);
-  const a = [-17.2, 15, -43.5],
+  const a = [-17.09, 15, -42.91],
     b = [-15.3, 15, -32.7];
-  roof(out, 'tile', H, 7.6, [b, a], TILE, L, 0.45);
+  // The roof ends behind the front, so that the white gable stands free before it.
+  roof(out, 'tile', [H[0], [-12.29, -43.81], [-21.89, -42.01], H[3]], 7.6, [b, a], TILE, L, 0.45);
   const { F, h } = wall(H[1], H[2]);
   if (L < 1) return;
   // The gate front: white gable, coping of tiles, coat of arms, red doors.
-  slab(out, 'stone', F, [[-h, 7.3], [h, 7.3], [0, 14.9]], -0.4, 0.03, WHITE);
-  win(out, F, 0, 0, 2.9, 3.9, L, { round: true, pane: 'door', glass: rgb('8d5a4a'), fw: 0.4, fd: 0.24, frame: CAP });
+  slab(out, 'stone', F, [[-h - 0.5, 7.3], [h + 0.5, 7.3], [0, 15.5]], -0.4, 0.04, WHITE);
+  win(out, F, 0, 0, 2.9, 3.9, L, { round: true, pane: 'door', glass: rgb('54443b'), fw: 0.4, fd: 0.24, frame: CAP });
   if (L > 1) {
     fbox(out, 'tile', F, -h - 0.2, h + 0.2, 7.2, 7.5, -0.1, 0.45, TILE, { bottom: true });
     pane(out, F, 0, 9.4, 0.8, 1.2, L);
@@ -906,8 +908,8 @@ function westSide(out, L) {
     }
     if (L > 1) for (const { F: G, h: k } of line(i.slice(0, 3))) for (const u of [-k / 2, k / 2]) win(out, G, u, 0, 2.4, 3.4, L, { round: true, pane: 'door', glass: WOOD, fw: 0.3 });
   }
-  // Court floor between the ranges.
-  extrude(out, 'trim', [...i.slice().reverse(), [-27, 21.5], [-11.5, 14.7], [28, 2], [41.8, 0.6], [26.4, -26]], DEEP + 3, 0.06, PAVING);
+  // Court floor between the ranges, with the small yard beside the north-east tower.
+  extrude(out, 'trim', [...i.slice().reverse(), [-27, 21.5], [-11.5, 14.7], [28, 2], [41.8, 0.6], [26.4, -26], [27.7, -31.5], [18.4, -33], [18.4, -26]], DEEP + 3, 0.06, PAVING);
   // Little court between the high castle and the south-east wing.
   extrude(out, 'trim', [[10.7, 19], [13.4, 23.6], [16, 29.4], [24, 25], [33.4, 9.3], [21, 8.3]], DEEP, 6, PAVING);
 }

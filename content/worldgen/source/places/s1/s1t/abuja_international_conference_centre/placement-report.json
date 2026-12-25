@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.abuja_international_conference_centre",
+  "inputHash": "sha256:7e3c2b3b4988e153418639f9d54dc528aafd9f49e6eba153e89542d666676340",
+  "sourceHash": "sha256:e61b0904bd9a42c351521a4671da08113e35e722b5ea979b52fd5daf500400bc",
+  "runtimeHash": "sha256:cfa9b882f1b20b5803f77f944d5a8621eeda4ecbf802bf5e8e712b3bd8825acf",
+  "placementHash": "sha256:68dc85a04c7434b6a89a4ff0891d962562f1b6b97fdea2f601ac22b667209a83",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "abuja.international.conference.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "abuja.international.conference.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -58.4,
+    "baseElevation": 502.88,
+    "groundAtAnchor": 503.21,
+    "siteGrades": [],
+    "planM2": 11568,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.984,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/173858928",
+          "id": 35184545947760,
+          "areaM2": 11389,
+          "covered": 1
+        },
+        {
+          "osm": "way/173858926",
+          "id": 35184545947758,
+          "areaM2": 5841,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184416247650,
+        "osm": "way/44158818",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 21
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 9.92,
+      "gapP95": 14.34,
+      "gapMax": 15.34,
+      "zeroMin": -1.18,
+      "zeroP50": 0.94,
+      "zeroMax": 4.76,
+      "floatingRimShare": 0.8
+    }
+  },
+  "notes": "The roof covers the mapped outline with an overlap of 0.98 and the front faces the main gate to the southwest, where both fitted cameras came out. The red dots along the rim are the open eaves, 9 to 15 m above the ground as in the photographs; walls and columns reach the ground, which falls about 4 m toward the west side. One mapped service drive passes under the open southwest corner, as the map says."
+}

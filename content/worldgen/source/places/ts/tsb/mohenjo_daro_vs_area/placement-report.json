@@ -1,195 +1,70 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "mohenjo_daro_vs_area",
+  "assetId": "molen.worldgen.structure.mohenjo_daro_vs_area",
+  "inputHash": "sha256:fae089ea830cd4a31e052dea8a2b81604f14b04352ec39bc3d40392ada91426d",
+  "sourceHash": "sha256:f07114825bf223a798c7a3738f3dc754047fbe24af675245bf9e9078c298a9fd",
+  "runtimeHash": "sha256:9554e9ae28fc0c93559e502c843d32efabdab45e2916464674ad4f151ed8fc19",
+  "placementHash": "sha256:bda1c2336047380e38c21f1bd47cbe9546c7c63843aca49ee9c40b74c76a1e7c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "mohenjo-daro-vs-area",
-  "placementHash": "sha256:47b3326a3043885ff8d849728c251f46d4e335a7a9ec0719cf0e310e8f25740b",
-  "anchor": [
-    68.1365933,
-    27.321657
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261128.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22585,
-        "y": 13795,
-        "hash": "sha256:851f4b340c2f5b89ef7182d8a8292ee8181382e90d14012c60181b34343e7cd5"
-      },
-      "replaced": [],
-      "preserved": 0
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mohenjo-daro-vs-area",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 56.01,
+    "groundAtAnchor": 56.31,
+    "siteGrades": [],
+    "planM2": 1573,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22585,
-        "y": 13796,
-        "hash": "sha256:05cadd7f5dffa5e859cde90b1f8481478683668e4a1a24466e40211d1ae2bd0d"
-      },
-      "replaced": [],
-      "preserved": 23
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22585,
-        "y": 13797,
-        "hash": "sha256:493a3b01bfb4a7c58913f2559b159fd366053321958c0b5296e8fc25fdff211f"
-      },
-      "replaced": [],
-      "preserved": 0
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184666056414,
+        "osm": "way/293967582",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 79
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.12,
+      "gapP95": -0.58,
+      "gapMax": -0.11,
+      "zeroMin": -2.05,
+      "zeroP50": -0.13,
+      "zeroMax": 2.98,
+      "floatingRimShare": 0
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22586,
-        "y": 13795,
-        "hash": "sha256:b46dcdae62cd47f7af69aa674684f2e5bf3bcc98f0fffe30e02579267e4954ef"
-      },
-      "replaced": [],
-      "preserved": 0
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22586,
-        "y": 13796,
-        "hash": "sha256:ddd9769c038b699c459e6bdb32f63e484883f29ba475ffa6ef1db7de49f2f880"
-      },
-      "replaced": [],
-      "preserved": 13
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22586,
-        "y": 13797,
-        "hash": "sha256:b42f7530ee3f73bbde0e52f3373576b82a0bf78d65a8fba73c42445100078bd7"
-      },
-      "replaced": [],
-      "preserved": 0
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22587,
-        "y": 13795,
-        "hash": "sha256:5ff78e8e965a7b260f79e4df93f5a80fbd728edfbf5fd3ab5dc0fc1b66b21b15"
-      },
-      "replaced": [],
-      "preserved": 0
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22587,
-        "y": 13796,
-        "hash": "sha256:a9c29e498775da6c9a870f6add06ccbc98879f105c0596a3d1111f33677cdc7b"
-      },
-      "replaced": [],
-      "preserved": 0
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22587,
-        "y": 13797,
-        "hash": "sha256:905976b5099f6064fcbcd7e4b7d90fc81b3960ecddba0a388e1891478e1d8cba"
-      },
-      "replaced": [],
-      "preserved": 0
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 56.77,
+      "groundAtAnchor": 57.07,
+      "gapP50": -0.89,
+      "gapMax": -0.63,
+      "zeroMin": -1.23,
+      "zeroP50": -0.28,
+      "zeroMax": 3.36,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 841738149,
-  "namedPoi": [
-    68.13494056463242,
-    27.3253245245306
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22585,
-        "y": 13795
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22585/13795.png",
-      "sha256": "sha256:a8a6da4cdc8d07475b47e9d56b402f0454c9d5e5caffce4126a9309b5bb2ff28"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22585,
-        "y": 13796
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22585/13796.png",
-      "sha256": "sha256:c4779154d2c760534e132768ad68c5df3c82ab4c4303c9ef9593c2bac98307d4"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22585,
-        "y": 13797
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22585/13797.png",
-      "sha256": "sha256:6a52475aa9e43c6814320b97bb9664e0500e199dc58111c359eef0e9a47dc886"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22586,
-        "y": 13795
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22586/13795.png",
-      "sha256": "sha256:07ba9be570d4ab75c935184436ae9a3ff6322417f31afc2e1d6c475b39572b16"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22586,
-        "y": 13796
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22586/13796.png",
-      "sha256": "sha256:5c3ef5c0d5c43b3e28219a2c3d6f200bbb4f7176069b1e96ceaf5ef7d8a6ca38"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22586,
-        "y": 13797
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22586/13797.png",
-      "sha256": "sha256:1afe2e1735b21b85f23c9ff4a0d28beaac4f8fd434fe2b1881064e317a27fc51"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22587,
-        "y": 13795
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22587/13795.png",
-      "sha256": "sha256:94cf8d5f0a766a6099a31a02cdf084fa1d04436b1fc5e5cd42a0b886613f3157"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22587,
-        "y": 13796
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22587/13796.png",
-      "sha256": "sha256:56e91d68f141c5b91d6342018e197e80bdce22f40e6135672d71e0deae54a6b0"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22587,
-        "y": 13797
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22587/13797.png",
-      "sha256": "sha256:3f8e8c7196367a70380236c6aac50deacc843b9a3e203e4dcb2896129b6abe89"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 56.956947,
-  "notes": "The mapped V.S. area node anchors the site. OSM maps no wall geometry here, so the walls follow a stated generic plan: a 96 m square centred on the node and aligned to the cardinal axes, an 8 m street through the centre on each axis, and a 4 x 4 grid of 11 m courtyard houses in each quarter. Sampled terrain fits the adjacent ground. Commercial imagery references were removed on 2026-12-15; the imagery-traced wall runs and outline were replaced by the generic grid plan."
+  },
+  "notes": "The base height was a fixed sea-level value that left the west side up to 0.8 m above the planet terrain. The record now takes the ground at the mapped node of the VS area plus 0.3 m, and the footings reach into the ground everywhere: 0.11 m at the shallowest point of the planet terrain, 0.63 m on Terrarium terrain. The ground rises across the block, so walls on the high side stand up to 2 m deep in it. The house grid is a stated generic plan set square on the node, not a survey; one mapped visitor path crosses it for 79 m and stays drawn."
 }

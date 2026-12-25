@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_ramp_06",
-  "inputHash": "sha256:e8c6f6817b1d02ed5133c3e7daab8a978c56ad0dc04fcf8b6cb42757f03eff08",
-  "placementHash": "sha256:72ed2ad785efcd5f036a7000746a017904ab72bcdc8efa13f4df26d7e429f61d",
+  "inputHash": "sha256:b85cdea29203fe19020aec751f405e3e05313564ac3deeb46769d5c3d50bab9a",
+  "sourceHash": "sha256:7bd496a494c498cc253c84a0682db922e73347f3de0f98358c5e8536f416cfbf",
+  "runtimeHash": "sha256:f47b5d828c0587d489a91f9f36187f61d9c82492e4ebd9c38624a2721c569493",
+  "placementHash": "sha256:205cf2428f26f5efce316f9123be17c6b75543678f30c313d71c36c9f3f5460a",
   "entry": {
     "id": "mumbai.trans.harbour.link.ramp.06",
     "title": "Atal Setu · MTHL - Messant Road Ramp",
@@ -224,7 +226,147 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185661254935
+        35185661254935,
+        35185026952861
+      ],
+      "deckHeights": [
+        3.97,
+        12.89821
+      ],
+      "deckEndpoints": [
+        [
+          -332.67296,
+          2.31099
+        ],
+        [
+          332.65142,
+          2.31099
+        ]
+      ],
+      "deckProfile": [
+        [
+          -332.67296,
+          3.97,
+          2.31099
+        ],
+        [
+          -300.98982,
+          4.11646,
+          2.0909
+        ],
+        [
+          -269.30668,
+          4.63979,
+          1.87081
+        ],
+        [
+          -237.62354,
+          5.15949,
+          1.65071
+        ],
+        [
+          -205.9404,
+          5.67387,
+          1.43062
+        ],
+        [
+          -174.25727,
+          6.18133,
+          1.21052
+        ],
+        [
+          -142.57413,
+          6.68042,
+          0.99043
+        ],
+        [
+          -110.89099,
+          7.16992,
+          0.77033
+        ],
+        [
+          -79.20785,
+          7.64877,
+          0.55024
+        ],
+        [
+          -47.52471,
+          8.11619,
+          0.33014
+        ],
+        [
+          -15.84157,
+          8.57162,
+          0.11005
+        ],
+        [
+          15.84157,
+          9.01481,
+          -0.11005
+        ],
+        [
+          47.52471,
+          9.44574,
+          -0.33014
+        ],
+        [
+          79.20785,
+          9.8647,
+          -0.55024
+        ],
+        [
+          110.89099,
+          10.27222,
+          -0.77033
+        ],
+        [
+          133.23975,
+          10.55322,
+          -0.92558
+        ],
+        [
+          142.57314,
+          10.6691,
+          -0.77541
+        ],
+        [
+          174.25293,
+          11.05637,
+          -0.26567
+        ],
+        [
+          205.93271,
+          11.43529,
+          0.24407
+        ],
+        [
+          237.6125,
+          11.80729,
+          0.75381
+        ],
+        [
+          269.29229,
+          12.17395,
+          1.26355
+        ],
+        [
+          300.97207,
+          12.537,
+          1.77329
+        ],
+        [
+          311.62319,
+          12.65855,
+          1.94467
+        ],
+        [
+          332.65142,
+          12.89821,
+          2.31099
+        ]
+      ],
+      "approachFeatureIds": [
+        35185456396182
       ]
     },
     "minLevel": 13,
@@ -232,5 +374,81 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.ramp.06",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.ramp.06",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 23.1,
+    "baseElevation": 0,
+    "groundAtAnchor": 5.06,
+    "siteGrades": [],
+    "planM2": 7016,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185456396190,
+        "osm": "way/1084307358",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 27
+      },
+      {
+        "id": 35184524342122,
+        "osm": "way/152253290",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35185456396190,
+        "osm": "way/1084307358",
+        "kind": "motorway_link",
+        "level": "bridge",
+        "insideM": 29
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.24,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.81,
+      "gapP95": 11.22,
+      "gapMax": 11.32,
+      "zeroMin": -6.03,
+      "zeroP50": -3.79,
+      "zeroMax": -0.07,
+      "floatingRimShare": 0.66
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 4.63,
+      "gapP50": 2.87,
+      "gapMax": 11.18,
+      "zeroMin": -6,
+      "zeroP50": -3.56,
+      "zeroMax": -0.2,
+      "floatingRimShare": 0.63
+    }
+  },
+  "notes": "The ramp follows the mapped MTHL - Messant Road Ramp, way/1289166103, which is taken away in full. At its landing nothing changed: the deck takes over from the ground link way/1084307350 at 3.97 m and stays above both terrains. From there it now climbs at 2.1 percent and reaches the surface of ramp 05 at 540 m, just where the edges of the two decks meet; from then on both lie in one surface, 0.05 m apart at most, down to the joint with the main deck, where there is no step. Before, it lay up to 2.2 m under the road of ramp 05 while the decks overlapped. The pier that stood in Sewri Fort Road, way/152253290, went from 475 m to 471 m and is now beside the road, which passes underneath with a span of 36 m above it. All 20 piers are at least 1.0 m deep; the red dots are open spans. The line beside the deck in the plan is ramp 05, removed by its own record."
 }

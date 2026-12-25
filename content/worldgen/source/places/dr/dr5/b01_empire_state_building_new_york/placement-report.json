@@ -1,67 +1,135 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.b01_empire_state_building_new_york",
+  "inputHash": "sha256:b741a0214897c87798df4184584476e0730717eaa14fb4d4c227298325837039",
+  "sourceHash": "sha256:aa7a38b59b8b7929f0f67f6ab191ca0971b0257a43bc62356620199bd8c8c27e",
+  "runtimeHash": "sha256:3eca52b7a95f32a98021885872b817cde8552a68157cd3ffb8c532643516cd50",
+  "placementHash": "sha256:21b176c46b04e8ed5b548926120531b47fe2aa4a475ea8bd67d6867327ea1655",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "b01-empire-state-building-new-york",
-  "placementHash": "sha256:e512a15f79d98b9717a53a957c11df58aa774411b877d6872ce5354348a3b5f0",
-  "anchor": [
-    -73.98568,
-    40.74844
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 14.607135,
-  "identity": "Q9188",
-  "runtimeShard": "structures/placements/cells/dr.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 9649,
-      "y": 12315,
-      "hash": "sha256:16622d2732e7c17d53cae3985b0fbdfc1509bd8c2807b3969af28043586ecd33"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "b01-empire-state-building-new-york",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 14.61,
+    "groundAtAnchor": 14.61,
+    "siteGrades": [],
+    "planM2": 7832,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.984,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/34633854",
+          "id": 35184406722686,
+          "areaM2": 7705,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425131",
+          "id": 35184509513963,
+          "areaM2": 4280,
+          "covered": 1
+        },
+        {
+          "osm": "relation/10872054",
+          "id": 52776569005302,
+          "areaM2": 3424,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425133",
+          "id": 35184509513965,
+          "areaM2": 3283,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425128",
+          "id": 35184509513960,
+          "areaM2": 2648,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425127",
+          "id": 35184509513959,
+          "areaM2": 2079,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425129",
+          "id": 35184509513961,
+          "areaM2": 1734,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425125",
+          "id": 35184509513957,
+          "areaM2": 1296,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425144",
+          "id": 35184509513976,
+          "areaM2": 1151,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425142",
+          "id": 35184509513974,
+          "areaM2": 769,
+          "covered": 1
+        },
+        {
+          "osm": "way/265932618",
+          "id": 35184638021450,
+          "areaM2": 145,
+          "covered": 1
+        },
+        {
+          "osm": "way/137425145",
+          "id": 35184509513977,
+          "areaM2": 56,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 9649,
-      "y": 12316,
-      "hash": "sha256:39c8d9e4946996ab146adb8d0d20ab497f48082afbc38d85d700eafdd9a0bd4e"
-    }
-  ],
-  "selectedBuildingFeatures": [
-    34633854,
-    137425125,
-    137425127,
-    137425128,
-    137425129,
-    137425131,
-    137425133,
-    137425142,
-    137425144,
-    137425145,
-    265932618,
-    10872054
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 9649,
-        "y": 12315
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9649/12315.png",
-      "sha256": "sha256:f185489d82478ac92bf0e6abaae06a0338840e9af1566e426398a8f1c40ffe0a"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 9649,
-        "y": 12316
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9649/12316.png",
-      "sha256": "sha256:f6db255cc3085534ab35d1908fdf9dfddd42d69ca6b911119bc9c04ddd919097"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.47,
+      "gapP95": -2.23,
+      "gapMax": -2.18,
+      "zeroMin": -0.34,
+      "zeroP50": 0.03,
+      "zeroMax": 0.32,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 14.61,
+      "groundAtAnchor": 14.61,
+      "gapP50": -2.46,
+      "gapMax": -2.23,
+      "zeroMin": -0.3,
+      "zeroP50": 0.04,
+      "zeroMax": 0.27,
+      "floatingRimShare": 0
     }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "The source uses the named OpenStreetMap outline and Protomaps building features in the east/south frame. The foundation datum is sampled from Terrarium."
+  },
+  "notes": "The base block fills the mapped outline of way 34633854 from West 33rd to West 34th Street and up to the Fifth Avenue sidewalk: overlap 0.984, centre offset 0.1 m. The setbacks and the round mast sit concentric on the mapped parts. No street, path or tunnel crosses the plan and the buildings on the west side of the block stay mapped beside it. The base reaches at least 2.18 m into the ground everywhere. The record changed only in minLevel, 14 to 11."
 }

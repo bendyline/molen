@@ -2,11 +2,11 @@
   "id": "necom_house_lagos",
   "title": "NECOM House",
   "category": "skyscraper",
-  "visualBrief": "Tall concrete slab with repetitive shadowed openings, pale service bands, a flat top and the slender telecommunications mast over Lagos Marina.",
+  "visualBrief": "Pale concrete office slab with level window bands and terracotta end walls, and a round terracotta tower standing in its northeast face that rises past the roof to a drum, a dish and a square lattice mast.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X along the main elevation",
-    "front": "+Z follows the southwest Old Marina Street side",
+    "longitudinal": "+X runs southeast along the slab",
+    "front": "+Z faces Old Marina Street and the harbor; the round tower stands in the opposite, northeast face",
     "origin": "Main Old Marina-side lobby datum below the mapped tower shaft"
   },
   "facts": {
@@ -28,12 +28,13 @@
     "heading": -0.5820620793319712,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/10561268",
-    "note": "The long side of the 160 m shaft W482032592 establishes the southwest Old Marina elevation. The named low podium W10561268 and crown equipment W482032593 are separately fitted in the same model. Retained adjacent buildings and circulation remain independent."
+    "note": "The long side of the 160 m shaft W482032592 establishes the southwest Old Marina elevation. The named low podium W10561268 carries the exchange block and the annex. Neighboring buildings and streets stay independent."
   },
   "limitations": [
-    "The CTBUH 160.3 m height sets total model height. The flat roof height, podium and mast dimensions are estimated from reference views. Sources label the published height differently.",
-    "Reconstruction includes the communications mast, concrete slab and adjacent low base, without the equipment interior, signage or nearby standalone infrastructure.",
-    "Authentic effective zoom-13 elevation has substantial local grade change. The separate high lobby and lower L-shaped podium are approximated from the standard displayed terrain and retained building outlines."
+    "The published 160.3 m sets the top of the lantern. The roof at 99 m, the drum, the dish and the mast share it out by the proportions of a 2021 photograph; expect about 5 percent either way.",
+    "The harbor face and the southeast end have no close open photograph. They repeat the bands and the end wall of the photographed sides.",
+    "The round tower stands where the photographs show it, half in front of the northeast face, 8 m from the point of the mapped light.",
+    "Open terrain falls about 11 m across the plot, so plain footings show below the northeast blocks. Antennas are reduced to five dishes; the small mast on the annex is left out."
   ],
   "documents": [
     "geometry-review.md",
@@ -41,59 +42,73 @@
   ],
   "preview": {
     "position": [
-      103,
-      93,
-      164
+      -96,
+      84,
+      -180
     ],
     "lookAt": [
-      0,
-      75,
-      -3
+      -2,
+      76,
+      -6
     ],
-    "fov": 52
+    "fov": 50
   },
   "cameras": [
     {
-      "name": "marina-lobby",
+      "name": "northeast-photograph-2021",
       "position": [
-        29,
-        6,
-        61
+        -104,
+        78,
+        -300
       ],
       "lookAt": [
         0,
-        24,
-        -3
+        78,
+        -10
       ],
-      "fov": 54
+      "fov": 36
     },
     {
-      "name": "window-grid",
+      "name": "round-tower-from-the-north",
       "position": [
-        72,
-        86,
-        -54
+        -88,
+        30,
+        -120
       ],
       "lookAt": [
-        0,
-        82,
-        -2
+        -2,
+        74,
+        -6
       ],
-      "fov": 48
+      "fov": 60
     },
     {
-      "name": "beacon-and-roof",
+      "name": "drum-dish-and-mast",
       "position": [
-        52,
-        189,
-        64
+        -34,
+        118,
+        -62
+      ],
+      "lookAt": [
+        4,
+        122,
+        -6
+      ],
+      "fov": 56
+    },
+    {
+      "name": "harbor-side",
+      "position": [
+        70,
+        40,
+        150
       ],
       "lookAt": [
         0,
-        146,
-        -4
+        70,
+        0
       ],
-      "fov": 46
+      "fov": 56
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:352e1f5b9fba72b4674d7cd45305eed6c40d00c7891cf854a9b84d50c904dcea",
@@ -105,79 +105,19 @@
     ]
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:ed576b6ae7f416669a2623971d3f6be59f0dbb103adad41b42e46729f240bd5b",
-    "mapGeometryHash": "sha256:dd33e34237ab07ad2542a97e3f2fc64d53c2e6437c9091d69fcdbf99d3e4af46",
-    "approximateGeographicPreview": true,
+    "inputHash": "sha256:352e1f5b9fba72b4674d7cd45305eed6c40d00c7891cf854a9b84d50c904dcea",
+    "sourceHash": "sha256:ceacc4ef99d0fba2e96629ec48c8109d2d36d4b18513e8971e0b15eb09116038",
+    "runtimeHash": "sha256:9e125c2bb48418858bf8c2ed15cc1fb2c928e6a5f46a40e6a3e7e77720fc5a73",
+    "placementHash": "sha256:081b10f75a17282f5cf6aee5c9b6b2e9bb293b0ddd9d687f3357ad2c8092e9de",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "buenos-aires-central-post-office",
     "groundContactVerified": false,
-    "sourceGradeContactVerified": true,
-    "placementBoundsErrorMeters": 0,
-    "notes": "The bounded placement view aligns the preserved palace with OSM way 17444532 version 39, including the south projection, smaller side offsets and rounded north corners. It exercises the unchanged geographic anchor, heading and south approach on a flat datum fixture. The independent Buenos Aires City contour fixture supports the approximate local footing and entrance grade. The current geographic record remains a preview. Site-specific live terrain attachment and surveyed elevations have separate unresolved uncertainty.",
-    "nativeMap": {
-      "path": "native-map/building.json",
-      "hash": "sha256:20625ab612479f444d6fd7ffe4cf648286a505c4cbbcb235062242ba586fb3fd",
-      "license": "ODbL-1.0",
-      "attribution": "OpenStreetMap contributors",
-      "controls": [
-        {
-          "feature": "way/17444532",
-          "version": 39,
-          "timestamp": "2026-10-20T14:53:12Z",
-          "uniqueVertices": 46
-        }
-      ]
-    },
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:19dde4fbcac0144c9b65e8b0c5588059f36849caab8287e118604413e64cf888",
-      "descriptorHash": "sha256:08ca51bfbc44b7bb058fbcc9d8536e827fa85310d2d8f020e6f6b7aa2b0d549f",
-      "heightfieldHash": "sha256:2aefb072fbdfc02c9d93879830e420fa61774bf4587fdf001d6318fef3d7897b",
-      "modelDatumElevationMeters": 25.4494,
-      "independentSamples": 16641,
-      "frozenBeforeGeometry": true,
-      "sourceChanged": false,
-      "hostGradeVerified": false,
-      "rawSources": [
-        {
-          "path": "terrain-sources/terrarium-15-11070-19744.png",
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11070/19744.png",
-          "sha256": "sha256:2a05740897c2a583c142bb95385e496291245ab96252f3a2e25b7d0ad1d8828e",
-          "localBytesVerified": false
-        },
-        {
-          "path": "terrain-sources/terrarium-15-11071-19744.png",
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/11071/19744.png",
-          "sha256": "sha256:e3fa987a993ccafe119f84fe22f9ac96bcf7d17a46e43decd487388b582b94ac",
-          "localBytesVerified": false
-        }
-      ],
-      "sourceTerrainEvidence": {
-        "captureReportHash": "sha256:6cf85c59dc7b50ca100f9d6019e9a1f8dc6a242a81a92b6a5ef80c48b4eb0af4",
-        "municipalEvidenceHash": "sha256:e979270df96d1528590badd831e04f2bf6608042e809a9f59ad3e44c2c6fa69d",
-        "municipalDescriptorHash": "sha256:fd30c9ce37d2b0dcf1f8dbc551f35be3f5ec175c05cf4fbc09407528d1103c30",
-        "municipalHeightfieldHash": "sha256:a0c53dbf7e73acdb0460cd2889e49d44eedaf59f40cfda5c727799adb0793137",
-        "terrainRangeAboveDatum": [
-          -0.978721765921172,
-          0.5049010255854984
-        ],
-        "contactPassed": true,
-        "observation": "The archived composite elevation surface buried portions of the first two levels in the original source-grade views. The municipal 1 m contours nearest the native palace boundary are 5 and 6 m, with a 6 m line about 6.2 m from the unchanged approach. Independent interpolation places the perimeter approximately 0.98 m below to 0.50 m above that approach. In the three current municipal-grade frames the south and west/north lower courses remain exposed, and the close south view shows the treads seated and meeting the arches. The municipal derivative is a source-grade fixture. The live Earth host uses separate terrain and remains unverified for this exact contact.",
-        "inspectedFrames": [
-          {
-            "name": "south-grade",
-            "hash": "sha256:91e3637665888440ad7224c72024ea152c1ffad625c69efccd920bc7053a38c2"
-          },
-          {
-            "name": "west-and-north-grade",
-            "hash": "sha256:ad735b5970322ed388f7c61a2d92bcf67129f3da25e811b0c9a42f4e745c92ed"
-          },
-          {
-            "name": "city-threshold",
-            "hash": "sha256:dc81cddd8f09b52e3ec3af35655e032ed0397289e5a0c648174737de304bed39"
-          }
-        ]
-      }
-    }
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:e60ec38cf3ec5f0b41ded2373169015724f35ffcc00b6eaf712afd9676e8cc98",
+    "notes": "The mapped post office way 17444532 (8727 m²) goes and the model fills it, overlap 0.94, centres 0.3 m apart, clear of the streets on all sides. The low annex way 1392898485 (208 m²) on the east wall stays; the model's edge reaches 46 m² into it. The ground is wrong: the open terrain carries roofs, from 13 m in the open plaza south of the front to 47 m over the blocks to the west. With the floor at 23.7 m, taken 3 m in front of the south entrance, the west wall stands 12 to 22 m deep in that slope, the north side 2 to 8 m, while the southeast corner hangs up to 2.7 m in the air. A level grade under the building and its sidewalks is needed; the plaza supports about 17 m, the lowest the south front reaches."
   },
   "fidelityReview": {
     "target": "medium-fi",

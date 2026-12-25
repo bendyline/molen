@@ -4,6 +4,7 @@ import {
   extrude,
   fbox,
   outwardRing,
+  quad4,
   rgb,
   tri,
   wallFace,
@@ -22,21 +23,52 @@ const C = {
   roof: rgb('a5a8a1'),
   glas: rgb('627381'),
   shadow: rgb('455663'),
+  office: rgb('4a4f53'),
   silver: rgb('b8bbb3'),
   white: rgb('c8c8be'),
 };
 const g = site.grade;
 const P = ([x, z], y) => [x, y, z];
 
+// The map draws each tall office tower as eight corners and two nearly full circles, its lift shafts. From the
+// river the shaft away from the hotel stands 8.7 m above the roof and the one toward it ends at 92 m.
+function officeTower(p) {
+  const ring = outwardRing(p.ring),
+    n = ring.length,
+    run = (i) => wallFace(ring[i % n], ring[(i + 1) % n]).length,
+    corner = (i) => run(i + n - 1) > 3 && run(i) > 3,
+    first = ring.findIndex((_, i) => corner(i) && !corner(i + 1)),
+    body = [],
+    shafts = [];
+  for (let k = 1; k <= n; k++) {
+    const i = (first + k) % n;
+    if (corner(i)) body.push(ring[i]);
+    else if (corner((i + n - 1) % n)) shafts.push([ring[i]]);
+    else shafts.at(-1).push(ring[i]);
+  }
+  const reach = (r) =>
+    Math.hypot(
+      r.reduce((s, q) => s + q[0], 0) / r.length - site.center[0],
+      r.reduce((s, q) => s + q[1], 0) / r.length - site.center[1],
+    );
+  const [outer, inner] = shafts.sort((a, b) => reach(b) - reach(a));
+  return [
+    { ...p, ring: body, office: true },
+    { ...p, ring: outer, top: p.top + 8.7, joint: p.top },
+    { ...p, ring: inner, top: 92, joint: 92 },
+  ];
+}
+
 function facade(out, p, detail) {
   const top = g + p.top,
     base = g + p.bottom;
   let r = outwardRing(p.ring);
-  if (!detail && r.length > 25) r = r.filter((_, i) => i % 2 === 0);
+  if (!detail && p.joint) r = r.filter((_, i) => i === r.length - 1 || (i % 2 === 0 && i < r.length - 2));
+  else if (!detail && r.length > 25) r = r.filter((_, i) => i % 2 === 0);
   const hotel = p.kind === 'hotel',
     window = p.kind === 'tower' || hotel || p.kind === 'service' || p.kind === 'atrium';
   if (!window) {
-    extrude(out, 'ribs', r, base, top, C.silver, {
+    extrude(out, 'roof', r, base, top, C.silver, {
       bottom: true,
       topSlot: 'roof',
       topColor: C.roof,
@@ -48,11 +80,14 @@ function facade(out, p, detail) {
       F = wallFace(a, b),
       l = F.length;
     if (l < 0.05) continue;
-    const color = i % 11 === 4 ? C.shadow : C.glas;
+    // A shaft's last side lies on the tower wall and shows only above the roof.
+    const foot = p.joint && i === r.length - 1 ? g + p.joint : base;
+    if (foot >= top) continue;
+    const color = p.office ? C.office : p.joint || hotel ? C.glas : C.shadow;
     glassWall(
       out,
       'glass',
-      [P(a, base), P(b, base), P(b, top), P(a, top)],
+      [P(a, foot), P(b, foot), P(b, top), P(a, top)],
       hotel ? 2.36 : 2.23,
       hotel ? 3.42 : 4.15,
       color,
@@ -64,8 +99,12 @@ function facade(out, p, detail) {
         fbox(out, 'ribs', F, u - 0.072, u + 0.07, base + 0.06, top - 0.046, 0.015, 0.16, C.silver);
       }
     }
-    if (detail > 1 && (hotel || p.kind === 'tower') && l > 3.92)
-      fbox(out, 'ribs', F, 0.036, l - 0.036, top - 4.39, top - 3.96, -0.03, 0.132, C.white);
+    if (!detail || !(hotel || p.office)) continue;
+    // Light band: at the roof edge of the office towers, 13 m below it on the hotel.
+    const [lo, hi] = hotel ? [top - 15, top - 13] : [top - 1.7, top - 0.1];
+    if (detail > 1) fbox(out, 'roof', F, 0.036, l - 0.036, lo, hi, -0.03, 0.2, C.white);
+    else
+      quad4(out, 'roof', F.P(0, lo, 0.15), F.P(l, lo, 0.15), F.P(l, hi, 0.15), F.P(0, hi, 0.15), C.white);
   }
   if (
     !out.addCap(
@@ -121,10 +160,10 @@ function build(output, detail) {
           out,
           'glass',
           [
-            f.P(0.26, g + y, 0.034),
-            f.P(f.length - 0.27, g + y, 0.034),
-            f.P(f.length - 0.27, g + h, 0.034),
-            f.P(0.26, g + h, 0.034),
+            f.P(0.26, g + y, 0.12),
+            f.P(f.length - 0.27, g + y, 0.12),
+            f.P(f.length - 0.27, g + h, 0.12),
+            f.P(0.26, g + h, 0.12),
           ],
           2.43,
           2.26,
@@ -132,7 +171,10 @@ function build(output, detail) {
         );
     }
   }
-  for (const p of site.volumes) if (detail || p.kind !== 'service') facade(out, p, detail);
+  for (const p of site.volumes)
+    if (p.kind === 'tower' && p.ring.length > 40)
+      for (const part of officeTower(p)) facade(out, part, detail);
+    else if (detail || p.kind !== 'service') facade(out, p, detail);
   const center = site.center,
     r = outwardRing(site.volumes.find((p) => p.id === 30258238).ring);
   if (detail > 1)

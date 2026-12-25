@@ -254,32 +254,19 @@
     "notes": "The complete four-corner OpenStreetMap outline and one-story service scale are readable. A 3.2 m flat roof, neutral exterior and regular closed glazing are estimates. The campus association is based on location, with the building function and exact elevation details unverified."
   },
   "geographicReview": {
-    "status": "passed",
     "inputHash": "sha256:c849e2fe07e08bbaaa4509d28938b41e7faa124dd95c5e3d1643702693e5bddf",
+    "sourceHash": "sha256:15a8da21a76d6718b6833526d0793c9137e632d90f3e74b0906583ef1efac509",
+    "runtimeHash": "sha256:29d6f234f5d88492205b31556f5d85a174313e60d5fe0e64d91d831d86bc6b67",
+    "placementHash": "sha256:41915fd9bdac40af651d376f836bbb05b31fd27d4060e1b32ceff6cc96b74353",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
     "placementId": "malargue-campus-southeast-service-building",
-    "placementHash": "sha256:9564a1b3e0db5ffd11b1f5ed3ece2c5f1d155910a9a7f6ffac60d573958e0cd9",
-    "mapGeometryHash": "sha256:ec11328ed7c6491677fd92843d4dd4fb0ba5b18c4b8ffa942ffe1629bf46859e",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:05fcd04085571a0ca60f6e4181e104c07e191b01e8aa31562047e8cb6e0b1c43",
-      "descriptorHash": "sha256:209eaadfebd9f7f8a45058f30441c045f061ffcb8e50905b18e245d0b1c35743",
-      "heightfieldHash": "sha256:3b9ea9594b38f115247b8d806df7999dceb377d796291d5b68af5cf0d3eca023",
-      "sourcePixelGroundSpacing": 3.891046900620113,
-      "stepMeters": 2,
-      "originalHeightValues": 16641,
-      "absoluteHeightRangeMeters": [
-        1402.8131,
-        1422.7728
-      ],
-      "datumElevationMeters": 1419.7694,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "The modeled plinth reaches ground on both detail views and all four perimeter edges in the retained terrain fixture. Samples range from about 0.53 m below to 0.20 m above the model datum, and the foundation extends to 0.60 m below datum. The door sill remains above grade as a generic estimate. The 2 m raster interpolates coarser Terrarium inputs."
-    },
-    "boundedTransformMaxErrorMeters": 0.000003812834620475769,
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Checked ODbL OpenStreetMap way 89717915 v1 and all four retained corners. The way dates to 2010-12-15 and the retained corner revisions to 2014-11-15. The current preview matches their signed world axes and terrain-relative placement. The shared north-up fixture tests horizontal registration. The separately attributed open Terrarium field and the oblique views test approximate grade."
+    "report": "placement-report.json",
+    "reportHash": "sha256:c26f8876fd08d4ec8d43599d3cc862793aa2608285acfc288b98861ecaa6a28a",
+    "notes": "The mapped building way 89717915 (57 m²) goes and the model stands on the same nearly square plan, overlap 0.96, centres 0.1 m apart. The two larger neighbors to the west keep their mapped blocks, and the service road ends about 3 m west of the wall. The ground lies between floor level and 0.42 m below it, and the base ends at least 0.18 m under the ground on every side (0.17 m on the regional terrain). Use and door side of this shed are not known from open sources."
   },
   "runtimeLodReview": {
     "status": "passed",

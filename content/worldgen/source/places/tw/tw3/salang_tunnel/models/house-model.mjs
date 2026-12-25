@@ -50,6 +50,19 @@ function station(route, s) {
   return { p: a.map((v, k) => v + (b[k] - v) * u), U: [V[1], -V[0]], V, s: q };
 }
 export const routeStation = station;
+/** The far levels keep the stations that hold plan and height within their error; their foundations take over the depth of the stations left out. */
+function levelRoute(route, lod) {
+  const keep =
+    route.levelStations[['skyline', 'district'][lod]] ?? route.chainageMeters.map((_, i) => i);
+  return {
+    ...route,
+    chainageMeters: keep.map((i) => route.chainageMeters[i]),
+    roadFloorPoints: keep.map((i) => route.roadFloorPoints[i]),
+    foundationDepths: keep.map((i, n) =>
+      Math.max(...route.foundationDepths.slice(keep[n - 1] ?? i, (keep[n + 1] ?? i) + 1)),
+    ),
+  };
+}
 function routeFrames(route) {
   return route.roadFloorPoints.map((p, i) => {
     const normals = [];
@@ -69,7 +82,7 @@ function routeFrames(route) {
         m = n[0] * normals[0][0] + n[1] * normals[0][1];
       U = n.map((v) => v / m);
     }
-    return { p, U, V: [-U[1], U[0]], s: route.chainageMeters[i] };
+    return { p, U, V: [-U[1], U[0]], s: route.chainageMeters[i], depth: route.foundationDepths[i] };
   });
 }
 const point = (f, [x, y]) => [f.p[0] + f.U[0] * x, f.p[1] + y, f.p[2] + f.U[1] * x];
@@ -192,31 +205,34 @@ function bore(o, lod) {
     id: 'whole-hollow-main-bore-two-open-ends-complete-lining-road-and-walkways',
   });
 }
-function gallery(o, route, lod) {
+function gallery(o, whole, lod) {
   const G = P.galleries,
+    route = levelRoute(whole, lod),
     frames = routeFrames(route),
     half = G.innerWidth / 2,
     side = S.sides.find((s) => s.id === route.id).uphillSide,
     valley = -side;
-  if (lod === 0) {
-    // One closed C section retains the whole road, wall and roof at every native
-    // bend, while removing coincident internal faces and intermediate supports.
-    let profile = [
-      [-half - G.retainingWallThickness, -P.foundationDepth],
-      [half + G.retainingWallThickness, -P.foundationDepth],
-      [half + G.retainingWallThickness, 0],
-      [-half, 0],
-      [-half, G.clearHeight],
-      [half + G.retainingWallThickness, G.clearHeight],
-      [half + G.retainingWallThickness, G.clearHeight + G.roofThickness],
-      [-half - G.retainingWallThickness, G.clearHeight + G.roofThickness],
-    ];
-    if (side === 1) profile = profile.map(([x, y]) => [-x, y]).reverse();
-    const rings = frames.map((f) => profile.map((p) => point(f, p)));
+  if (lod <= 1) {
+    // One closed C section retains the whole road, wall and roof along the route,
+    // while removing coincident internal faces.
+    const section = (f) => {
+      const profile = [
+        [-half - G.retainingWallThickness, -f.depth],
+        [half + G.retainingWallThickness, -f.depth],
+        [half + G.retainingWallThickness, 0],
+        [-half, 0],
+        [-half, G.clearHeight],
+        [half + G.retainingWallThickness, G.clearHeight],
+        [half + G.retainingWallThickness, G.clearHeight + G.roofThickness],
+        [-half - G.retainingWallThickness, G.clearHeight + G.roofThickness],
+      ];
+      return side === 1 ? profile.map(([x, y]) => [-x, y]).reverse() : profile;
+    };
+    const rings = frames.map((f) => section(f).map((p) => point(f, p)));
     for (let j = 1; j < rings.length; j++)
-      for (let i = 0; i < profile.length; i++) {
+      for (let i = 0; i < rings[j].length; i++) {
         const k = i === (side === -1 ? 2 : 4) ? 'road' : 'concrete',
-          next = (i + 1) % profile.length;
+          next = (i + 1) % rings[j].length;
         face(o, k, [rings[j - 1][i], rings[j - 1][next], rings[j][next], rings[j][i]]);
       }
     for (const [f, direction] of [
@@ -224,12 +240,7 @@ function gallery(o, route, lod) {
       [frames.at(-1), 1],
     ]) {
       for (const rect of [
-        rectangle(
-          -half - G.retainingWallThickness,
-          -P.foundationDepth,
-          half + G.retainingWallThickness,
-          0,
-        ),
+        rectangle(-half - G.retainingWallThickness, -f.depth, half + G.retainingWallThickness, 0),
         rectangle(-half - G.retainingWallThickness, 0, -half, G.clearHeight),
         rectangle(
           -half - G.retainingWallThickness,
@@ -244,6 +255,7 @@ function gallery(o, route, lod) {
           rect.map(([x, y]) => point(f, [side === 1 ? -x : x, y])),
           [direction * f.V[0], 0, direction * f.V[1]],
         );
+      if (lod > 0) continue;
       const x = valley * (half + 0.05);
       box(
         o,
@@ -253,55 +265,50 @@ function gallery(o, route, lod) {
         [x + G.columnWidth / 2, G.clearHeight, G.columnDepth / 2],
       );
     }
-    routeEvidence.push({
-      id: route.id,
-      kind: route.kind,
-      nativeControls: route.nativePointCount,
-      lengthMeters: route.lengthMeters,
-      uphillRetainingSide: side,
-      openValleyBays: true,
-      estimatedColumns: 2,
-      closedUnifiedSection: true,
-    });
-    partEvidence.push({ id: `${route.id}-whole-roof-road-uphill-wall-open-valley-supports` });
-    return;
+    if (lod === 0) {
+      routeEvidence.push({
+        id: route.id,
+        kind: route.kind,
+        nativeControls: route.nativePointCount,
+        lengthMeters: route.lengthMeters,
+        uphillRetainingSide: side,
+        openValleyBays: true,
+        estimatedColumns: 2,
+        closedUnifiedSection: true,
+      });
+      partEvidence.push({ id: `${route.id}-whole-roof-road-uphill-wall-open-valley-supports` });
+      return;
+    }
+  } else {
+    sweep(o, 'concrete', frames, (f) =>
+      rectangle(-half - G.retainingWallThickness, -f.depth, half + G.retainingWallThickness, 0),
+    );
+    sweep(o, 'road', frames, rectangle(-half + 0.4, 0.004, half - 0.4, 0.025));
+    sweep(
+      o,
+      'concrete',
+      frames,
+      rectangle(
+        -half - G.retainingWallThickness,
+        G.clearHeight,
+        half + G.retainingWallThickness,
+        G.clearHeight + G.roofThickness,
+      ),
+    );
+    const center = side * (half + G.retainingWallThickness / 2);
+    sweep(
+      o,
+      'concrete',
+      frames,
+      rectangle(
+        center - G.retainingWallThickness / 2,
+        0,
+        center + G.retainingWallThickness / 2,
+        G.clearHeight,
+      ),
+    );
   }
-  sweep(
-    o,
-    'concrete',
-    frames,
-    rectangle(
-      -half - G.retainingWallThickness,
-      -P.foundationDepth,
-      half + G.retainingWallThickness,
-      0,
-    ),
-  );
-  sweep(o, 'road', frames, rectangle(-half + 0.4, 0.004, half - 0.4, 0.025));
-  sweep(
-    o,
-    'concrete',
-    frames,
-    rectangle(
-      -half - G.retainingWallThickness,
-      G.clearHeight,
-      half + G.retainingWallThickness,
-      G.clearHeight + G.roofThickness,
-    ),
-  );
-  const center = side * (half + G.retainingWallThickness / 2);
-  sweep(
-    o,
-    'concrete',
-    frames,
-    rectangle(
-      center - G.retainingWallThickness / 2,
-      0,
-      center + G.retainingWallThickness / 2,
-      G.clearHeight,
-    ),
-  );
-  if (lod > 0) {
+  {
     const x = valley * (half - 0.18);
     sweep(o, 'concrete', frames, rectangle(x - 0.18, 0, x + 0.18, G.curbHeight));
   }
@@ -361,21 +368,15 @@ function portal(o, name, lod) {
     w = cfg.openingWidth / 2,
     dep = cfg.depth;
   for (const side of [-1, 1]) {
-    const x = side * (w + cfg.pierWidth / 2);
+    const x = side * (w + cfg.pierWidth / 2),
+      front = cfg.pierFront; // the blocks stand forward of the beam
     box(
       o,
       'concrete',
       F,
-      [x - cfg.pierWidth / 2, -P.foundationDepth, -dep],
-      [x + cfg.pierWidth / 2, cfg.pierTop, 0.12],
-    );
-    box(
-      o,
-      'concrete',
-      F,
-      [side < 0 ? -w - cfg.pierWidth - 0.8 : w + 0.1, 0, 0.12],
-      [side < 0 ? -w - 0.1 : w + cfg.pierWidth + 0.8, 1.1, cfg.wingLength],
-      rgb('9e9b90'),
+      [x - cfg.pierWidth / 2, -cfg.foundationDepth, -dep],
+      // the cap of the near levels lies over the pier: the pier ends inside it
+      [x + cfg.pierWidth / 2, cfg.pierTop - (lod >= 2 ? 0.1 : 0), front],
     );
     if (lod > 0)
       for (const y of cfg.courseHeights ?? [2.4])
@@ -384,7 +385,7 @@ function portal(o, name, lod) {
           'concrete',
           F,
           [x - cfg.pierWidth / 2 - 0.025, y, -dep - 0.025],
-          [x + cfg.pierWidth / 2 + 0.025, y + 0.065, 0.17],
+          [x + cfg.pierWidth / 2 + 0.025, y + 0.065, front + 0.05],
           rgb('a8a496'),
         );
     if (lod >= 2) {
@@ -393,18 +394,21 @@ function portal(o, name, lod) {
         'concrete',
         F,
         [x - cfg.pierWidth / 2 - 0.08, cfg.pierTop - 0.16, -dep - 0.08],
-        [x + cfg.pierWidth / 2 + 0.08, cfg.pierTop, 0.2],
+        [x + cfg.pierWidth / 2 + 0.08, cfg.pierTop, front + 0.08],
         rgb('c6c0b1'),
       );
-      for (const xx of [x - 0.5, x + 0.5])
+      const strips = Math.round(cfg.pierWidth / 0.8);
+      for (let i = 0; i < strips; i++) {
+        const xx = x + ((i + 0.5) / strips - 0.5) * cfg.pierWidth;
         box(
           o,
           'concrete',
           F,
-          [xx - 0.06, cfg.pierTop - 1.35, 0.13],
-          [xx + 0.06, cfg.pierTop - 0.5, 0.19],
+          [xx - 0.06, cfg.pierTop - 1.35, front - 0.02],
+          [xx + 0.06, cfg.pierTop - 0.5, front + 0.07],
           rgb('aaa99d'),
         );
+      }
     }
   }
   box(o, 'concrete', F, [-w, cfg.openingHeight, -dep], [w, cfg.beamTop, 0.12], rgb('aaa390'));
@@ -527,5 +531,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original authored geometry under repository license. Four exact named U.S. Army DVIDS public-domain published renditions, with official units, Army VIRIN and primary release records, used after prior published-corpus search. USACE 2012 primary engineering TEXT supplies curved tube/variable constriction/galleries/road/walkway context. OSM ODbL whole main bore and northern/southern gallery centerlines: all2/22/24 controls retained. Approximate2011 phase, not current2026 repairs. Hidden section, exact historical route registration, bay census, southern portal and road grade are estimates. No copied banners/graffiti/insignia/vehicles/people/snow, mountain mesh, unrelated culverts, copyrighted images or phototextures. Original field/frame/floors/main sections remain unchanged.',
+    'Original authored geometry under repository license. Four exact named U.S. Army DVIDS public-domain published renditions, with official units, Army VIRIN and primary release records, used after prior published-corpus search. USACE 2012 primary engineering TEXT supplies curved tube/variable constriction/galleries/road/walkway context. OSM ODbL whole main bore and northern/southern gallery centerlines: all2/22/24 controls retained. Approximate2011 phase, not current2026 repairs. Hidden section, exact historical route registration, bay census, southern portal and road grade are estimates. No copied banners/graffiti/insignia/vehicles/people/snow, mountain mesh, unrelated culverts, copyrighted images or phototextures. The original field, frame and sections remain; road floors and foundations were fitted to the published terrains on 2026-12-24.',
 };

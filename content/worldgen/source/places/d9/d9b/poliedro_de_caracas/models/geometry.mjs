@@ -1,5 +1,6 @@
+/** The Poliedro: a white triangulated cap on four corners, with arched open sides over a concrete terrace. */
 import shape from './exterior-fit.json' with { type: 'json' };
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { beam, normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { box, quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
@@ -8,169 +9,245 @@ export const surfaces = {
   roof: { graph: 'metal_painted', slot: 'roof', roughness: 0.67, metallic: 0.09 },
   ribs: { graph: 'metal_painted', slot: 'trim', roughness: 0.73 },
   trim: { graph: 'plaster_lime', slot: 'trim', roughness: 0.84 },
-  glass: { localRef: 'palette:#405855', name: 'shaded concourse doors', slot: 'window',
-    roughness: 0.4, metallic: 0.08, baseColorFactor: [0.21, 0.33, 0.32, 1] },
-  panel: { localRef: 'palette:#468264', name: 'green entrance lettering panel', slot: 'trim',
-    roughness: 0.81, baseColorFactor: [0.2, 0.47, 0.32, 1] },
+  glass: {
+    localRef: 'palette:#405855',
+    name: 'shaded concourse glazing',
+    slot: 'window',
+    roughness: 0.4,
+    metallic: 0.08,
+    baseColorFactor: [0.21, 0.33, 0.36, 1],
+  },
 };
 const colors = {
-  plinth: [0.56, 0.56, 0.50], wall: [0.76, 0.76, 0.68], trim: [0.86, 0.87, 0.78],
-  ribs: [0.57, 0.63, 0.63], glass: [0.40, 0.52, 0.48],
-  roof: [[0.80,0.82,0.80],[0.83,0.85,0.83],[0.76,0.8,0.79],[0.82,0.84,0.84]],
+  plinth: [0.58, 0.57, 0.53],
+  wall: [0.74, 0.73, 0.69],
+  trim: [0.86, 0.86, 0.83],
+  ribs: [0.95, 0.95, 0.94],
+  glass: [0.5, 0.62, 0.68],
+  shade: [0.3, 0.34, 0.36],
+  roof: [
+    [0.77, 0.78, 0.8],
+    [0.72, 0.74, 0.76],
+    [0.81, 0.82, 0.83],
+  ],
 };
-const tau = 2*Math.PI;
+const tau = 2 * Math.PI;
+const degree = Math.PI / 180;
 const top = 33;
 const footing = -14;
-const spring = 10.6;
+// Underside, top and wall line of the terrace that runs round the arena below the dome.
+const slab = [4.4, 5.3];
+const inset = 3.2;
+// Sphere through the crown and the four mapped corners. The arched sides follow from the plan.
+const sphere = 97;
+const heart = [0, top - sphere, 0];
+const height = (r) => top - sphere + Math.sqrt(sphere * sphere - r * r);
+const corners = [45, 140, 220, 315, 405];
+// The mapped outline takes in the entrance terrace (335 to 25 degrees); the dome edge runs behind it.
+const domeRim = shape.radius.slice();
+[62.2, 61.1, 60.3, 59.7, 59.4, 59.3, 59.4, 59.7, 60.3, 61.1, 61.9].forEach((r, i) => {
+  domeRim[(67 + i) % 72] = r;
+});
 
 function around(values, angle) {
-  const index = (((angle / tau) % 1 + 1) % 1) * values.length;
-  const i = Math.floor(index), t = index - i;
-  return values[i] + (values[(i + 1) % values.length] - values[i]) * t;
+  const index = ((((angle / tau) % 1) + 1) % 1) * values.length;
+  const i = Math.floor(index);
+  return values[i] + (values[(i + 1) % values.length] - values[i]) * (index - i);
 }
-function extent(angle) {
-  return around(shape.radius, angle);
-}
-function windowSill(angle) {
-  return around(shape.windowSillByAngle, angle);
-}
-function arc(angle, radius, y) {
-  return [Math.sin(angle)*radius, y, Math.cos(angle)*radius];
-}
-function square(x) { return x*x; }
-function rise(radius) {
-  const run = 72.5;
-  const difference = top-spring;
-  const sphere = (run*run+difference*difference)/(2*difference);
-  return top-sphere+Math.sqrt(sphere*sphere-square(radius*run));
-}
-function shellPoint(angle, f) {
-  const halfStep = tau / shape.radius.length;
-  const rim = (extent(angle - halfStep) + 2 * extent(angle) + extent(angle + halfStep)) / 4;
-  const circular = 68.3;
-  const planRadius = f * (circular + f * f * f * (rim * .997 - circular));
-  return arc(angle, planRadius, rise(f));
-}
-function face(out, material, p, color, upward = false) {
-  let points=p;
-  let normal=normalFor(points[0],points[1],points[2]);
-  if(upward&&normal[1]<0) {
-    points=p.toReversed();
-    normal=normalFor(points[0],points[1],points[2]);
+const arc = (angle, radius, y) => [Math.sin(angle) * radius, y, Math.cos(angle) * radius];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const out3 = (p) => p.map((v, i) => (v - heart[i]) / sphere);
+
+/** A triangle or quad that looks toward a direction. Repeated points are dropped. */
+function face(out, slot, points, tint, toward) {
+  let p = points.filter((a, i) => {
+    const b = points[(i + 1) % points.length];
+    return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 1e-4;
+  });
+  if (p.length < 3) return;
+  let normal = normalFor(p[0], p[1], p[2]);
+  if (dot(normal, toward) < 0) {
+    p = p.toReversed();
+    normal = normalFor(p[0], p[1], p[2]);
   }
-  if(points.length===4) quad(out,material,points,normal,color);
-  else out.addTriangle(material,'palette:#ffffff',points,normal,[[0,0],[1,0],[.5,1]],color);
+  if (p.length === 4) quad(out, slot, p, normal, tint);
+  else
+    out.addTriangle(
+      slot,
+      'palette:#ffffff',
+      p,
+      normal,
+      [
+        [0, 0],
+        [1, 0],
+        [0.5, 1],
+      ],
+      tint,
+    );
 }
-function seam(out,a,b){
-  const x=b[0]-a[0], z=b[2]-a[2], hyp=Math.hypot(x,z);
-  const spread=.075;
-  const dx=-z*spread/hyp,dz=x*spread/hyp;
-  const moved=(point,sign)=>[point[0]+dx*sign,point[1]+.062,point[2]+dz*sign];
-  face(out,'ribs',[moved(a,-1),moved(b,-1),moved(b,1),moved(a,1)],colors.ribs,true);
+
+/** Angle on the rim for a share of its length; the four corners always hold a node. */
+function nodeAngle(share, bands) {
+  const total = 6 * bands;
+  const at = corners.map((c) => Math.round(((c - 45) / 360) * total));
+  const i = share * total;
+  const s = Math.min(
+    3,
+    at.findIndex((_, k) => i < at[k + 1]),
+  );
+  return degree * (corners[s] + ((corners[s + 1] - corners[s]) * (i - at[s])) / (at[s + 1] - at[s]));
 }
-function dome(out,tier) {
-  const bands=[5,8,12,15][tier];
-  const spans=[16,24,36,48][tier];
-  const up=[0,top,0];
-  const rows=Array.from({length:bands},(_,row)=>Array.from({length:spans},(_,column)=>{
-    const angle=tau*(column+(row%2)*.5)/spans;
-    return shellPoint(angle,(row+1)/bands);
-  }));
-  for(let column=0;column<spans;column++)
-    face(out,'roof',[up,rows[0][column],rows[0][(column+1)%spans]],colors.roof[column%3],true);
-  for(let row=1;row<bands;row++){
-    const inside=rows[row-1], outside=rows[row];
-    for(let col=0;col<spans;col++){
-      const next=(col+1)%spans;
-      const a=outside[col],b=outside[next];
-      const insideNearest=inside[row%2?next:col];
-      const outIndex=outside[row%2?col:next];
-      face(out,'roof',[a,b,insideNearest],colors.roof[(col*7+row*3)%4],true);
-      face(out,'roof',[inside[col],inside[next],outIndex],colors.roof[(col*5+row+1)%4],true);
-      if(tier>1){
-        seam(out,a,b);
-        if(tier===3||col%2===0) seam(out,a,insideNearest);
+function dome(out, tier) {
+  const bands = [6, 9, 13, 13][tier];
+  const rings = [[[0, top, 0]]];
+  for (let k = 1; k <= bands; k++) {
+    const f = k / bands;
+    rings.push(
+      Array.from({ length: 6 * k }, (_, i) => {
+        const angle = nodeAngle(i / (6 * k), bands);
+        const r = f * (64 + f ** 3 * (around(domeRim, angle) - 64));
+        return arc(angle, r, height(r));
+      }),
+    );
+  }
+  const panel = (points, shade) => {
+    const tint = colors.roof[shade % 3];
+    const up = out3(points[0]);
+    if (tier < 2) return face(out, 'roof', points, tint, up);
+    // Every panel folds inward behind its three struts.
+    const c = [0, 1, 2].map((i) => (points[0][i] + points[1][i] + points[2][i]) / 3 - up[i] * 0.7);
+    for (let i = 0; i < 3; i++) face(out, 'roof', [points[i], points[(i + 1) % 3], c], tint, up);
+  };
+  const strut = (a, b) => {
+    const n = out3(a.map((v, i) => (v + b[i]) / 2));
+    const d = b.map((v, i) => v - a[i]);
+    const side = [n[1] * d[2] - n[2] * d[1], n[2] * d[0] - n[0] * d[2], n[0] * d[1] - n[1] * d[0]];
+    const half = [0.42, 0.3, 0.24, 0.22][tier] / Math.hypot(...side);
+    const at = (p, s, lift) => p.map((v, i) => v + side[i] * half * s + n[i] * lift);
+    if (tier < 3)
+      face(out, 'ribs', [at(a, -1, 0.2), at(b, -1, 0.2), at(b, 1, 0.2), at(a, 1, 0.2)], colors.ribs, n);
+    else
+      for (const s of [-1, 1])
+        face(
+          out,
+          'ribs',
+          [at(a, s, -0.05), at(b, s, -0.05), at(b, 0, 0.34), at(a, 0, 0.34)],
+          colors.ribs,
+          n.map((v, i) => v * 0.2 + side[i] * s * half),
+        );
+  };
+  for (let k = 1; k <= bands; k++) {
+    const outer = rings[k],
+      inner = rings[k - 1];
+    const o = (i) => outer[i % outer.length],
+      q = (i) => inner[i % inner.length];
+    for (let s = 0; s < 6; s++)
+      for (let j = 0; j < k; j++) {
+        const a = s * k + j,
+          b = s * (k - 1) + j;
+        panel([o(a), o(a + 1), q(b)], a + k);
+        strut(q(b), o(a));
+        if (tier) strut(o(a), o(a + 1));
+        if (j === k - 1) continue;
+        panel([q(b), q(b + 1), o(a + 1)], a + k + 1);
+        strut(q(b), o(a + 1));
       }
-    }
   }
 }
-function shellWall(out,tier) {
-  const count=[20,32,48,72][tier];
-  const pts=Array.from({length:count+1},(_,i)=>tau*i/count);
-  for(let i=1;i<pts.length;i++){
-    const a=pts[i-1],b=pts[i];
-    const stripe=(role,loA,loB,hiA,hiB,offset,color)=>face(out,role,[
-      arc(a,extent(a)+offset,loA),arc(b,extent(b)+offset,loB),
-      arc(b,extent(b)+offset,hiB),arc(a,extent(a)+offset,hiA),
-    ],color);
-    const lowA = windowSill(a), lowB = windowSill(b);
-    stripe('base',footing,footing,-.36,-.36,-1.5,colors.plinth);
-    stripe('wall',-.36,-.36,lowA,lowB,-1.5,colors.wall);
-    stripe('glass',lowA,lowB,7.9,7.9,-1.45,colors.glass);
-    stripe('wall',7.9,7.9,10.44,10.44,-1.5,colors.wall);
-    stripe('trim',9.96,9.96,10.64,10.64,-.02,colors.trim);
-    if(tier>0){
-      const angle=(a+b)/2;
-      const width=.19/extent(angle);
-      face(out,'trim',[arc(angle-width,extent(angle)-1.29,windowSill(angle)),arc(angle+width,extent(angle)-1.29,windowSill(angle)),arc(angle+width,extent(angle)-1.29,7.92),arc(angle-width,extent(angle)-1.29,7.92)],colors.wall);
-    }
+
+/** Edge arch, soffit, glazing, terrace and concourse, one rim piece at a time. */
+function sides(out, tier) {
+  const bands = [6, 9, 13, 13][tier];
+  const nodes = Array.from({ length: 6 * bands + 1 }, (_, i) => {
+    const angle = nodeAngle((i % (6 * bands)) / (6 * bands), bands);
+    const r = around(domeRim, angle);
+    return { angle, r, y: height(r), wall: r - inset, crown: height(r - inset) - 0.9, edge: around(shape.radius, angle) };
+  });
+  const drop = 0.9;
+  for (let i = 1; i < nodes.length; i++) {
+    const a = nodes[i - 1],
+      b = nodes[i];
+    const middle = arc((a.angle + (b.angle < a.angle ? b.angle + tau : b.angle)) / 2, 1, 0);
+    const down = [0, -1, 0];
+    face(out, 'ribs', [arc(a.angle, a.r, a.y + 0.2), arc(b.angle, b.r, b.y + 0.2), arc(b.angle, b.r, b.y - drop), arc(a.angle, a.r, a.y - drop)], colors.ribs, middle);
+    if (tier)
+      face(out, 'wall', [arc(a.angle, a.r, a.y - drop), arc(b.angle, b.r, b.y - drop), arc(b.angle, b.wall, b.crown), arc(a.angle, a.wall, a.crown)], colors.wall, down);
+    const stripe = (slot, low, high, tint) => {
+      const at = (n, y) => arc(n.angle, n.wall, Math.min(y, n.crown));
+      face(out, slot, [at(a, low), at(b, low), at(b, high), at(a, high)], tint, middle);
+    };
+    if (tier) {
+      stripe('base', footing, 0.1, colors.plinth);
+      stripe('glass', 0.1, 3.5, colors.shade);
+      stripe('wall', 3.5, slab[1], colors.wall);
+    } else stripe('wall', footing, slab[1], colors.wall);
+    stripe('glass', slab[1], 40, colors.glass);
+    if (a.y - drop < slab[1] + 0.2 || b.y - drop < slab[1] + 0.2) continue;
+    const e = (n, y) => arc(n.angle, n.edge, y),
+      w = (n, y) => arc(n.angle, n.wall, y);
+    face(out, 'trim', [e(a, slab[0]), e(b, slab[0]), e(b, slab[1]), e(a, slab[1])], colors.trim, middle);
+    face(out, 'wall', [w(a, slab[1]), w(b, slab[1]), e(b, slab[1]), e(a, slab[1])], colors.wall, [0, 1, 0]);
+    if (tier) face(out, 'wall', [w(a, slab[0]), w(b, slab[0]), e(b, slab[0]), e(a, slab[0])], colors.wall, down);
+    if (!tier || (tier === 1 && i % 2)) continue;
+    // Leaning struts carry the edge arch above the terrace; round piers carry the terrace.
+    beam(out, 'ribs', arc(a.angle, a.r - 1.6, slab[1] - 0.1), arc(b.angle, b.r - 0.5, b.y - drop + 0.2), 0.42, 0.5, colors.ribs);
+    if (i % 2 === 0) beam(out, 'trim', arc(a.angle, a.r - 0.8, footing + 4), arc(a.angle, a.r - 0.8, slab[0] + 0.1), 0.6, 0.6, colors.trim);
   }
-  for(const angle of shape.pierAngles){
-    const distance=extent(angle)-1.1;
-    const edges=[angle-.034,angle+.034];
-    face(out,'wall',[arc(edges[0],distance+.12,-3.1),arc(edges[1],distance+.12,-3.1),arc(edges[1],distance+.43,10.05),arc(edges[0],distance+.43,10.05)],colors.trim);
+  // Concrete abutments under the four corners of the cap.
+  for (const c of corners.slice(0, 4)) {
+    const angle = c * degree,
+      r = around(domeRim, angle);
+    const p = (along, side, y) => {
+      const [x, , z] = arc(angle, along, 0);
+      return [x + Math.cos(angle) * side, y, z - Math.sin(angle) * side];
+    };
+    const plan = [
+      [r + 0.7, 2.6, height(r) + 0.1],
+      [r + 0.7, -2.6, height(r) + 0.1],
+      [r - 5.5, -4.4, height(r - 5.5) - 0.9],
+      [r - 5.5, 4.4, height(r - 5.5) - 0.9],
+    ];
+    const outward = arc(angle, 1, 0);
+    const across = [Math.cos(angle), 0, -Math.sin(angle)];
+    const looks = [outward, across.map((v) => -v), outward.map((v) => -v), across];
+    for (let i = 0; i < 4; i++) {
+      if (i === 2) continue;
+      const [m, k] = [plan[i], plan[(i + 1) % 4]];
+      face(out, 'base', [p(m[0], m[1], footing), p(k[0], k[1], footing), p(...k), p(...m)], colors.plinth, looks[i]);
+    }
+    face(out, 'base', plan.map((v) => p(...v)), colors.wall, [0, 1, 0]);
   }
 }
-const letters={
-  P:['1110','1001','1001','1110','1000','1000','1000'],
-  O:['0110','1001','1001','1001','1001','1001','0110'],
-  L:['1000','1000','1000','1000','1000','1000','1111'],
-  I:['111','010','010','010','010','010','111'],
-  E:['1111','1000','1000','1110','1000','1000','1111'],
-  D:['1110','1001','1001','1001','1001','1001','1110'],
-  R:['1110','1001','1001','1110','1010','1001','1001'],
-};
-function entry(out,tier) {
-  const z=shape.entryWallZ;
-  const y=shape.entryThresholdLocal;
-  box(out,'base',[-10,footing,z-3.1],[10,y,z+.67],colors.plinth);
-  for(const link of shape.entryLinks){
-    const x=link.x;
-    const a=x-1.64, b=x+1.64;
-    const at=z+.08;
-    const deck=[[a,y,at],[a,link.deckLocal,link.z],[b,link.deckLocal,link.z],[b,y,at]];
-    face(out,'base',deck,colors.trim,true);
-    for(const [i,j] of [[0,1],[1,2],[2,3]]){
-      const from=deck[i],to=deck[j];
-      const lower=([x,y,z])=>[x,y-.25,z];
-      face(out,'base',[from,to,lower(to),lower(from)],colors.plinth);
-    }
-    box(out,'wall',[x-1.67,y-.02,z-.29],[x+1.67,y+3.55,z+.09],colors.wall);
-    box(out,'glass',[x-1.43,y,z+.095],[x+1.43,y+2.8,z+.15],colors.glass);
-    if(tier>0)
-      for(const v of [-1.44,0,1.44]) box(out,'trim',[x+v-.035,y,z+.15],[x+v+.035,y+2.8,z+.20],colors.trim);
-  }
-  box(out,'trim',[-9.9,y+3.52,z-.1],[9.9,y+4.08,z+1.0],colors.trim);
-  box(out,'panel',[-7.7,y+4.7,z-.15],[7.7,y+7.35,z+.14],[.72,.85,.63]);
-  if(tier>0){
-    const step=tier===1?.30:.29;
-    let origin=-6.35;
-    for(const letter of 'POLIEDRO'){
-      const grid=letters[letter];
-      const columns=grid[0].length;
-      for(let row=0;row<grid.length;row++){
-        for(let column=0;column<columns;column++){
-          if(grid[row][column]!=='1')continue;
-          const a=origin+column*step,b=y+7.02-(row+1)*step;
-          face(out,'trim',[[a,b,z+.15],[a+step+.015,b,z+.15],[a+step+.015,b+step+.015,z+.15],[a,b+step+.015,z+.15]],colors.trim);
-        }
-      }
-      origin+=(columns+1.55)*step;
-    }
+
+/** Two mapped footways reach the doors under the entrance terrace. */
+function entry(out, tier) {
+  const z = shape.entryWallZ,
+    y = shape.entryThresholdLocal;
+  if (tier) box(out, 'base', [-10, footing, z - 5], [10, y, z + 0.67], colors.plinth);
+  box(out, 'glass', [-9.4, y, z - 4], [9.4, slab[0] + 0.1, z - 3.4], colors.shade);
+  if (!tier) return;
+  for (const x of [-9.4, -5.6, -1.9, 1.9, 5.6, 9.4])
+    box(out, 'trim', [x - 0.25, y, z - 3.5], [x + 0.25, slab[0] + 0.05, z - 3], colors.trim);
+  for (const link of shape.entryLinks) {
+    const a = link.x - 1.64,
+      b = link.x + 1.64;
+    const deck = [
+      [a, y, z + 0.6],
+      [a, link.deckLocal, link.z],
+      [b, link.deckLocal, link.z],
+      [b, y, z + 0.6],
+    ];
+    face(out, 'base', deck, colors.trim, [0, 1, 0]);
+    const low = ([u, v, w]) => [u, v - 0.4, w];
+    face(out, 'base', [deck[1], deck[2], low(deck[2]), low(deck[1])], colors.plinth, [0, 0, 1]);
   }
 }
-function model(out,tier) {shellWall(out,tier); entry(out,tier); dome(out,tier);}
-export function buildSkyline(out){model(out,0);}
-export function buildDistrict(out){model(out,1);}
-export function buildStreet(out){model(out,2);}
-export function buildCloseup(out){model(out,3);}
+function model(out, tier) {
+  sides(out, tier);
+  entry(out, tier);
+  dome(out, tier);
+}
+export const buildSkyline = (out) => model(out, 0);
+export const buildDistrict = (out) => model(out, 1);
+export const buildStreet = (out) => model(out, 2);
+export const buildCloseup = (out) => model(out, 3);

@@ -1,0 +1,153 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.museo_del_caribe_barranquilla",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ebd2b1bb6a9397ab4730c28e81a7805fe07e893e5bc7d1911dff3e4d5a601e46",
+  "sourceHash": "sha256:f3e7c97c06c91ca358bd8880dca1734e4dcf7b4118f4a45aec0109e59716f06b",
+  "runtimeHash": "sha256:575999c5c229b1001434fea23b0be24c705c1e5d6092f84d07080f4a0d7430f1",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6d367a5178807996b18150306abc5398891cb18eab5493b0c9bc6e63c941cb41",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/entrance-and-ramp.png",
+      "shots/north-side-and-roof.png"
+    ],
+    "notes": "The museum is now one tall beige stone box over a dark recessed entrance level, with the vertical cut and its pale beams right of the middle, a projecting lip under the wall and the wide ramp with dark benches in front. That is the view in the open photographs. The sides show the set-back wall with louvers, the slot and the white box window. No holes or torn faces in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5ce132d3370ebb96d580df32731fd5253823c66d254b0ea9afff7fed35d3c945",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/entrance-and-ramp.png",
+      "shots/shared/north-side-and-roof.png"
+    ],
+    "notes": "With the shared materials the stone front keeps a fine course pattern, the cut and the louvers stay dark, and the sign MUSEO DEL CARIBE is legible at the lower left corner of the front."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:471f1fbf187548fb295ce29c1062bd4003044ac207a2c92419cac3d2d569d4f0",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/entrance-and-ramp.png",
+      "medium-fi/north-side-and-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Box, cut and entrance shadow are readable from the street, the block and the skyline view, at noon and late, in both modes. The skyline level keeps the cut and the ramp but no benches; the four transition frames keep the outline and the colors."
+  },
+  "captureReportHash": "sha256:6d367a5178807996b18150306abc5398891cb18eab5493b0c9bc6e63c941cb41",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Museum exterior: stone box, recessed entrance level, vertical cut, side walls, sign, ramp and benches",
+    "notes": "Front, cut, entrance level, sign and ramp follow openly licensed daylight photographs that are scaled by the mapped width. The rear wall and the flat roof are plain estimates, because no open photograph shows them."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed Commons photographs listed in the source record, OpenStreetMap for the outline and open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:251fdafb1ce1e73debab1c7ba43819e65bc434350ba38d095f65bf9e66b231f8",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:ed1accda205a3a0fb3a32bcf61fcb5385e73879719c8f990def05e9d27419cfe",
+        "bytes": 38552,
+        "gzipBytes": 6390,
+        "triangles": 430,
+        "cpuBytes": 32532,
+        "gpuBytes": 32532,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:1a6e59bb37b78b4b7cbe26be66365b5fe4c7dd321a11012e92f7e5eb6f880c7a",
+        "bytes": 99872,
+        "gzipBytes": 16567,
+        "triangles": 1216,
+        "cpuBytes": 93840,
+        "gpuBytes": 93840,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ba8ef75da6cc6adbe0b05fb02ec37b07d3a530cb20028f7bb347cacf3a35d810",
+        "bytes": 164220,
+        "gzipBytes": 27212,
+        "triangles": 2056,
+        "cpuBytes": 158172,
+        "gpuBytes": 158172,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:83ac41a68bdf725afa81dde7867a8ef4ea7a1f3e8ce648d6cf43669802212dbd",
+        "bytes": 224056,
+        "gzipBytes": 36623,
+        "triangles": 2632,
+        "cpuBytes": 221088,
+        "gpuBytes": 221088,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/entrance-and-ramp.png, medium-fi/north-side-and-roof.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "Rear wall and roof are representative; no open photograph shows them.",
+    "The ramp end is set by its slope in the photographs, not by a survey."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ebd2b1bb6a9397ab4730c28e81a7805fe07e893e5bc7d1911dff3e4d5a601e46",
+    "sourceHash": "sha256:f3e7c97c06c91ca358bd8880dca1734e4dcf7b4118f4a45aec0109e59716f06b",
+    "runtimeHash": "sha256:575999c5c229b1001434fea23b0be24c705c1e5d6092f84d07080f4a0d7430f1",
+    "placementHash": "sha256:c97a1ff52c57679200bdc13f6b3f52430b424e060fb15c1694e8c31508dbfd15",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "museo.del.caribe.barranquilla",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c9ed59bc97279c373b3bfc3041df7e0207e706568fff93e4e3d563b25ff5459b",
+    "notes": "The box covers the mapped building; the overlap is 0.86 because the ramp reaches out onto the open plaza, where no building is mapped. The mapped footway 561665003 runs through the open passage behind the entrance bays. The foundation is below the ground on both terrains; the only red dots on the plan are the overhanging lip at the south-east corner, which hangs in reality too."
+  }
+}

@@ -11,51 +11,51 @@
       "closeup": "model.closeup.glb"
     }
   },
-  "hash": "sha256:89c5507dd37793a3df7f026086de3261b58762f37b79dff9b1405617ce1be7fa",
-  "sourceHash": "sha256:15f9a71c00a8b7115fad77390fed2c44635ff8f6f891d70afb14e4f1b6cd6b03",
+  "hash": "sha256:0b76099eb371b5de01bdd2900592aa78835348c2b764ad63a2122cd87c89cbb4",
+  "sourceHash": "sha256:389363b0f7fc4502ddaf94a5dafbac1a053b4b003e64e97e6897d76b3002f29e",
   "bounds": {
     "aabb": {
       "min": [
-        -50,
-        0,
-        -30.0011
+        -25.5551,
+        -3.7974,
+        -58.5
       ],
       "max": [
-        75,
-        16.48,
-        32.0011
+        25.5551,
+        11.0474,
+        58.54
       ]
     },
     "sphere": {
       "center": [
-        12.5,
-        8.24,
-        1
+        0,
+        3.625,
+        0.02
       ],
-      "radius": 70.2511
+      "radius": 64.2266
     }
   },
   "stats": {
-    "triangles": 7820,
-    "vertices": 15576,
+    "triangles": 13802,
+    "vertices": 26658,
     "meshes": 1,
-    "primitives": 5,
-    "materials": 5,
+    "primitives": 7,
+    "materials": 7,
     "textures": 0,
     "animations": 0,
-    "sizeBytes": 479528
+    "sizeBytes": 832712
   },
   "nodes": [
     {
       "name": "worldgen",
-      "triangles": 7820
+      "triangles": 13802
     }
   ],
   "nodesTruncated": false,
   "animations": [],
   "materials": [
     {
-      "name": "metal_bronze_cast",
+      "name": "concrete_plain",
       "slots": [
         "baseColor"
       ],
@@ -71,6 +71,14 @@
       "alphaMode": "OPAQUE"
     },
     {
+      "name": "membrane",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": false,
+      "alphaMode": "OPAQUE"
+    },
+    {
       "name": "metal_painted",
       "slots": [
         "baseColor"
@@ -79,7 +87,7 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "stone_limestone",
+      "name": "concrete_plain",
       "slots": [
         "baseColor"
       ],
@@ -87,7 +95,15 @@
       "alphaMode": "OPAQUE"
     },
     {
-      "name": "cool station glazing",
+      "name": "clear hall glazing",
+      "slots": [
+        "baseColor"
+      ],
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "opaque glazing and skylights",
       "slots": [
         "baseColor"
       ],
@@ -100,30 +116,30 @@
       {
         "node": "worldgen",
         "points": [
-          -50,
-          0,
-          -30.0011,
-          -50,
-          0,
-          32.0011,
-          -50,
-          16.48,
-          -30.0011,
-          -50,
-          16.48,
-          32.0011,
-          75,
-          0,
-          -30.0011,
-          75,
-          0,
-          32.0011,
-          75,
-          16.48,
-          -30.0011,
-          75,
-          16.48,
-          32.0011
+          -25.5551,
+          -3.7974,
+          -58.5,
+          -25.5551,
+          -3.7974,
+          58.54,
+          -25.5551,
+          11.0474,
+          -58.5,
+          -25.5551,
+          11.0474,
+          58.54,
+          25.5551,
+          -3.7974,
+          -58.5,
+          25.5551,
+          -3.7974,
+          58.54,
+          25.5551,
+          11.0474,
+          -58.5,
+          25.5551,
+          11.0474,
+          58.54
         ]
       }
     ]
@@ -133,56 +149,56 @@
   ],
   "runtimeLods": {
     "recipe": 1,
-    "recipeHash": "sha256:99161ab40f72c01d66af11f6a9ab347f7ce1196759f667c711c66e59e8b0e18d",
-    "masterHash": "sha256:89c5507dd37793a3df7f026086de3261b58762f37b79dff9b1405617ce1be7fa",
+    "recipeHash": "sha256:72fe50df3ef6f6c30040f3842063e49df2395485c1d256812c1ec1b6e302ad29",
+    "masterHash": "sha256:0b76099eb371b5de01bdd2900592aa78835348c2b764ad63a2122cd87c89cbb4",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:a7c061f20d900430010d4f7d6264b2ccc517e650670e147b9921677543eeaafb",
-        "bytes": 37680,
-        "gzipBytes": 6806,
-        "triangles": 452,
-        "cpuBytes": 32952,
-        "gpuBytes": 32952,
+        "hash": "sha256:66e1d7da5b3516582438db4fca2511a4057f9b09e45bf46aed7b479df012055e",
+        "bytes": 29160,
+        "gzipBytes": 6301,
+        "triangles": 284,
+        "cpuBytes": 22152,
+        "gpuBytes": 22152,
         "errorMeters": 5,
-        "drawCalls": 4
+        "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:e4c51f32722e07ecc5faa9688a7f8cf4a2db4e2d15f3de5e1c613e95393cbab8",
-        "bytes": 232708,
-        "gzipBytes": 39325,
-        "triangles": 2936,
-        "cpuBytes": 226704,
-        "gpuBytes": 226704,
+        "hash": "sha256:c2d811427950954ea2a6a5a26cb69284dd6a030a343aeb2b2a95dd431d401747",
+        "bytes": 169420,
+        "gzipBytes": 36363,
+        "triangles": 2128,
+        "cpuBytes": 161160,
+        "gpuBytes": 161160,
         "errorMeters": 2,
-        "drawCalls": 5
+        "drawCalls": 7
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:b12cae762b1eb997a46ac4499f2316aab2259ff1eba5d080611352da33c4ed7b",
-        "bytes": 480652,
-        "gzipBytes": 106984,
-        "triangles": 7820,
-        "cpuBytes": 474664,
-        "gpuBytes": 474664,
+        "hash": "sha256:c7aded7f55a298f8746547a6d0e4d4ac7d92c7d87c97123743a971bcc0b29890",
+        "bytes": 834244,
+        "gzipBytes": 217099,
+        "triangles": 13802,
+        "cpuBytes": 826132,
+        "gpuBytes": 826132,
         "errorMeters": 0,
-        "drawCalls": 5
+        "drawCalls": 7
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:b12cae762b1eb997a46ac4499f2316aab2259ff1eba5d080611352da33c4ed7b",
-        "bytes": 480652,
-        "gzipBytes": 106984,
-        "triangles": 7820,
-        "cpuBytes": 474664,
-        "gpuBytes": 474664,
+        "hash": "sha256:c7aded7f55a298f8746547a6d0e4d4ac7d92c7d87c97123743a971bcc0b29890",
+        "bytes": 834244,
+        "gzipBytes": 217099,
+        "triangles": 13802,
+        "cpuBytes": 826132,
+        "gpuBytes": 826132,
         "errorMeters": 0,
-        "drawCalls": 5
+        "drawCalls": 7
       }
     ]
   }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.875_north_michigan_avenue",
-  "inputHash": "sha256:7d8dd5167a5d1442f9f6c535a28ae49bf94e395df112e18d4fc8f5bb8277a8c1",
-  "placementHash": "sha256:9013a443b52c0865703495f956676c1762d6269d54d0379860639bc30a2ab8b1",
+  "inputHash": "sha256:e5d3626b9cca711b0f0a115d09be1927ecb47c6abb439b9386cda4c21f9bda9c",
+  "sourceHash": "sha256:ea618eb614a170b48abc1825c9d6eebd15602665d1f0f63765fd936ef10b8cc5",
+  "runtimeHash": "sha256:b60315b6d1234dfb8d15cd3063f09dde5e235fb89e4a1dab985501a1bbd64ff7",
+  "placementHash": "sha256:eb69be544e2cb070a8efa7e458543a5358690039f1177b5db72387828fd69885",
   "entry": {
     "id": "875.north.michigan.avenue",
     "title": "875 North Michigan Avenue",
@@ -19,22 +21,146 @@
       "wikidata": "Q217727",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/31064573",
-    "note": "Fresh public OSM API on 2026-10-10 confirms the unchanged exact Q217727 outline 31064573 and eight independent roof/facade/penthouse/antenna ways. Native +X is almost east, slightly north; +Z is almost south, slightly east. Penthouse 1282265474 and west/east mast ways 279951771/279951772 fix the signed roof layout. TILT is on the native +Z south facade according to the operator. The original overall map frame is retained; minimum ground Y=0. Published 343.7 m architectural and 456.9 m highest tip supersede conflicting map height tags. Lower east mast 435 m is estimated from current architect photos, not surveyed. Terrain slope and exact door location unmeasured; accepted plan 2 m/1 degree, footprint replacement disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh public OSM API on 2026-10-10 confirms the unchanged exact Q217727 outline 31064573 and eight independent roof/facade/penthouse/antenna ways. Native +X is almost east, slightly north; +Z is almost south, slightly east. Penthouse 1282265474 and west/east mast ways 279951771/279951772 fix the signed roof layout. TILT is on the native +Z south facade according to the operator. The original overall map frame is retained; minimum ground Y=0. Published 343.7 m architectural and 456.9 m highest tip supersede conflicting map height tags. Lower east mast 435 m is estimated from current architect photos, not surveyed. Terrain slope and exact door location unmeasured; accepted plan 2 m/1 degree. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:deea6d876b99cc9fc0dcb3c4bb0f7b6a7f3991af6bf25cef4e47cf15e1700543",
-    "inputHash": "sha256:e5d3626b9cca711b0f0a115d09be1927ecb47c6abb439b9386cda4c21f9bda9c",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 59,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "875.north.michigan.avenue",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "875.north.michigan.avenue",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 1,
+    "baseElevation": 179.45,
+    "groundAtAnchor": 179.45,
+    "siteGrades": [],
+    "planM2": 4449,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.976,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/31064573",
+          "id": 35184403153405,
+          "areaM2": 4337,
+          "covered": 1
+        },
+        {
+          "osm": "way/232905283",
+          "id": 35184604994115,
+          "areaM2": 1512,
+          "covered": 1
+        },
+        {
+          "osm": "way/232905278",
+          "id": 35184604994110,
+          "areaM2": 734,
+          "covered": 1
+        },
+        {
+          "osm": "way/232914185",
+          "id": 35184605003017,
+          "areaM2": 709,
+          "covered": 1
+        },
+        {
+          "osm": "way/232905280",
+          "id": 35184604994112,
+          "areaM2": 697,
+          "covered": 1
+        },
+        {
+          "osm": "way/232906397",
+          "id": 35184604995229,
+          "areaM2": 688,
+          "covered": 1
+        },
+        {
+          "osm": "way/1282265474",
+          "id": 35185654354306,
+          "areaM2": 641,
+          "covered": 1
+        },
+        {
+          "osm": "way/279951771",
+          "id": 35184652040603,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/279951772",
+          "id": 35184652040604,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/1282293649",
+          "id": 35185654382481,
+          "areaM2": 96,
+          "covered": 0.07
+        },
+        {
+          "osm": "way/1282265437",
+          "id": 35185654354269,
+          "areaM2": 126,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184431509356,
+        "osm": "way/59420524",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35185654382494,
+        "osm": "way/1282293662",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 338
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.07,
+      "gapP95": 0.08,
+      "gapMax": 0.08,
+      "zeroMin": -0.07,
+      "zeroP50": 0.07,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 179.47,
+      "groundAtAnchor": 179.47,
+      "gapP50": 0.07,
+      "gapMax": 0.15,
+      "zeroMin": -0.03,
+      "zeroP50": 0.07,
+      "zeroMax": 0.15,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The base of the tower fills way 31064573 (4,337 m2, overlap 0.98, centers 0.1 m apart). The outline and its eight mapped roof and mast parts now go. Two mapped roofs beside it stay, a canopy strip on the west (way 1282293649) and one on the south (way 1282265437), because the model does not show them; so do the buildings to the north and the ramp to the east. The ground-level lines inside the plan are indoor corridors and entrance steps, and all streets stay clear. The ground is flat: within 0.08 m of the model's zero on the planet terrain and 0.15 m on the regional one. The model has no footing, so the wall ends just at the ground."
 }

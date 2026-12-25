@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.bceao_tower_bamako",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:df86bd4841e0f8437aa935eb76674b11a2c70b4855204045021fa0bb538b228e",
+  "sourceHash": "sha256:099cd543369ba7bfdf3cc7b6ccc99968771fee70bb65fe470fef76c7958c1b47",
+  "runtimeHash": "sha256:d4d7497758a99bd5093eb6a62d0044835aa5d1beb2f2d10417ea6303cf81d66e",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:842c105594df4091e217b33002bdbb24c1fda211f33c7dda06121f22268fe20f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-north-east-roof.png",
+      "shots/river-side-and-porch.png",
+      "shots/crown-and-horns.png",
+      "shots/ribs-from-the-forecourt.png"
+    ],
+    "notes": "The model reads like the open photographs from the hotel roof and from the bridge: an ochre tower that narrows upward between heavy corner piers, deep ribs with dark window strips between them, a plain panel with a small dark opening over the middle bays, dark parapet pieces beside the corner blocks, single horns and a horned cube on the roof. The brown podium with pale pilasters follows the mapped outline with all its steps. The turntable shows no holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:35554b79a75575c7a0b5a87f110feea3b0545eb9defb58a39ff5cad3d5a2b6ac",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-north-east-roof.png",
+      "shots/shared/river-side-and-porch.png",
+      "shots/shared/crown-and-horns.png",
+      "shots/shared/ribs-from-the-forecourt.png"
+    ],
+    "notes": "Ochre walls keep a fine plaster grain with the shared materials. The window strips stay dark between the ribs; from the forecourt some of them catch the bright sky, which is a reflection. Under the corner blocks a hairline of the pier top shows, a few centimetres wide."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:cd6368ed5c3bed2ce320ecae15c899f30465f12d58183fc5a30ace5064ae98ce",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-north-east-roof.png",
+      "medium-fi/river-side-and-porch.png",
+      "medium-fi/crown-and-horns.png",
+      "medium-fi/ribs-from-the-forecourt.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "From street and block distance the ribs, the taper and the crown carry the tower at noon and late in both modes. The skyline level keeps podium, taper, wide ribs and horned top and drops podium windows and pilasters. The transition frames keep the outline from level to level."
+  },
+  "captureReportHash": "sha256:842c105594df4091e217b33002bdbb24c1fda211f33c7dda06121f22268fe20f",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "BCEAO Tower: the 80 m tower and its mapped podium with the river porch, without the garden, the compound walls and the forecourt",
+    "notes": "Height 80 m is published. Width, place on the podium and the podium height come from one solved photograph and are good to about 3 m. Two sides are seen well enough to count bays; the other two repeat them. Porch and podium windows are generic."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One public-domain and two CC BY-SA photographs for the appearance, one published record for height and floors, OpenStreetMap for outline and heading."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:50b136b68cef23dc156af264a24170a95d24783dd2b99c26ed2c31e7de231b33",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:253b949fdaaf2f9c4961e9c55cbcc445acd041cfa3f46831390711ab2f4726d3",
+        "bytes": 29524,
+        "gzipBytes": 5328,
+        "triangles": 350,
+        "cpuBytes": 28128,
+        "gpuBytes": 28128,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:188801b0e42f1781e91d4c668fa40ac657be2150fa561cf490595518abf9f011",
+        "bytes": 123588,
+        "gzipBytes": 26860,
+        "triangles": 1491,
+        "cpuBytes": 118676,
+        "gpuBytes": 118676,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2c70b6c94e4752f0cfb53618adf16468f9baba45495b63edc7b6229321a740ba",
+        "bytes": 169236,
+        "gzipBytes": 38545,
+        "triangles": 1933,
+        "cpuBytes": 166656,
+        "gpuBytes": 166656,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2c70b6c94e4752f0cfb53618adf16468f9baba45495b63edc7b6229321a740ba",
+        "bytes": 169236,
+        "gzipBytes": 38545,
+        "triangles": 1933,
+        "cpuBytes": 166656,
+        "gpuBytes": 166656,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/crown-and-horns.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Needs a site grade at 324.5 m above sea level under the podium.",
+    "Size and place of the tower come from one photograph and are good to about 3 m.",
+    "Porch, podium windows and floor lines are generic."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:df86bd4841e0f8437aa935eb76674b11a2c70b4855204045021fa0bb538b228e",
+    "sourceHash": "sha256:099cd543369ba7bfdf3cc7b6ccc99968771fee70bb65fe470fef76c7958c1b47",
+    "runtimeHash": "sha256:d4d7497758a99bd5093eb6a62d0044835aa5d1beb2f2d10417ea6303cf81d66e",
+    "placementHash": "sha256:7ae12a4551137c0243b173c93328870e2f524b5c11f0f0634ccb4181860a2207",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "bceao.tower.bamako",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:bf8f93f4fa9e269331fead0baf3620ddda6f7c4e1f0b14d9f21202ee0d3efe5d",
+    "notes": "Needs a site grade. The outline agrees with the mapped building (overlap 0.97, middle 1 m off), no road crosses it and no generic building is left inside. The open terrain has a false hill under the tower: 332 m at the anchor and up to 337 m at its peak, while the streets on the west, north and east sides lie at about 323 to 325.5 m. The base stands at 324.5 m, so the podium is buried by 2 to 13 m until the ground under it, about 87 by 107 m, is graded to 324.5 m."
+  }
+}

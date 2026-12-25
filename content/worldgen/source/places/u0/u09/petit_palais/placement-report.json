@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.petit_palais",
   "inputHash": "sha256:ec02322772b330a045b73f9e999ede7fd9d15190957514c890bf1da7458236a6",
+  "sourceHash": "sha256:91f9b41fa1abbcf370043b0ead19e3e15ef5b70a0e0076977276521416dbc0a2",
+  "runtimeHash": "sha256:469c7ede8c32730dc3447d93c2921f261791f83f829524e047dfea395858192e",
   "placementHash": "sha256:87c0b033a88f7ef450bb1f52cbe59afe54781c536a0521ef4f546bf395b257a6",
   "entry": {
     "id": "petit.palais",
@@ -277,5 +279,82 @@
     "source": "https://www.openstreetmap.org",
     "note": "Replaces the mapped Petit Palais (52776560912102). The site is levelled at 39.2 m in terrain/site-grades.json, 0.1 m under the Grand Palais across the avenue: molen's ground varies 4 m across the plan, the real streets round it are level. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "petit.palais",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "petit.palais",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -94.5,
+    "baseElevation": 39.2,
+    "groundAtAnchor": 39.2,
+    "siteGrades": [
+      "petit_palais"
+    ],
+    "planM2": 9614,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.752,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "relation/2778854",
+          "id": 52776560912102,
+          "areaM2": 7229,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184438859909,
+        "osm": "way/66771077",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184446850299,
+        "osm": "way/74761467",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 36
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.02,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.5,
+      "gapP95": -2.5,
+      "gapMax": -2.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 39.2,
+      "groundAtAnchor": 39.2,
+      "gapP50": -2.5,
+      "gapMax": -2.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped outline, relation 2778854, is fully covered and nothing plain is left in it. The overlap of 0.752 is lower because the map fills in the garden court, which the model leaves open, and leaves out the front steps. The ground is level at 39.2 m under the whole building and the base ends 2.5 m below it, so no wall hangs over a slope. The avenue in front keeps free of the steps."
 }

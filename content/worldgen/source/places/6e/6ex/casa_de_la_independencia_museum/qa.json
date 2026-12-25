@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.casa_de_la_independencia_museum",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:bc1415a913fafb7d0af8b82f840ccce2a92d780c3d8060998e51f9ca1f076034",
@@ -247,188 +247,19 @@
     "notes": "The two historical originals and the January 2026 geotagged frontal image agree on the main six-bay D-W-D-W-W-D street rhythm from the 14 de Mayo corner, three stair approaches, the raised white apron with brick caps, the corner stair’s sloping cheek and continuous whitewash to the gable base. Both roof volumes and the documented open court are represented. Exact tread dimensions, rear-wing details, the restored stable property, interior and surveyed sidewalk elevations remain outside the reviewed scope."
   },
   "geographicReview": {
-    "status": "pending",
-    "inputHash": "sha256:d45f7f5840c615922c6d8a675d891ad1670712376c63c88dcfb4293db0ed943a",
+    "inputHash": "sha256:bc1415a913fafb7d0af8b82f840ccce2a92d780c3d8060998e51f9ca1f076034",
+    "sourceHash": "sha256:324194204057e72dc24bc7948bd29540746ee340b761d4a1ba5d153bebca4a0c",
+    "runtimeHash": "sha256:bf81d7370b25f0467f01e426b2b9a1b1622192c80c37d9edccde29f8a097cda3",
     "placementHash": "sha256:890020214eb0d86f649ae932fcc8ee6576189b055577264aac58e704ebf72eeb",
-    "mapGeometryHash": "sha256:12e8d5921ec7b991ab5373a88c4dd606db5f132bb372eab10150b5014324bcd1",
-    "groundContactVerified": false,
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "casa-de-la-independencia-museum",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Live OSM house way 390842545 v6, museum node 4379937704 v10 and independent alley way 390842546 v4 agree with the preserved fixed pose. The exact 2026-12-17 Protomaps tile carries both the museum building and historic alley. The add-only building cutout covers 99.940% of the duplicate and overlaps no other polygonal basemap building. Four matched native pairs show that exactly one generated building disappears while the alley and neighbors remain visible. The original Mapzen field was reproduced from the exact 4.32 m output samples. Along the Franco wall the archive drops from about +0.54 m near the east corner to −0.60 m near the far door. The native comparator buries the corner steps, and photographs show a shorter far stair than the mapped ground implies. Exact sidewalk grade and geographic approval remain pending.",
-    "footprintReview": {
-      "status": "passed",
-      "museumVersion": 10,
-      "houseVersion": 6,
-      "alleyVersion": 4,
-      "license": "ODbL-1.0",
-      "accessedOn": "2026-12-17",
-      "comparatorFileHash": "sha256:474a64cbc82ae419c0c8c04483d9d3e28d02d4709921d452097f14553d7a29c6",
-      "query": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-57.63678,-25.28092,-57.63594,-25.28018",
-      "museum": {
-        "id": 4379937704,
-        "coordinate": [
-          -57.6363622,
-          -25.2805344
-        ],
-        "tags": {
-          "addr:city": "Asunción",
-          "addr:postcode": "001013",
-          "addr:street": "14 de Mayo",
-          "category": "monumental",
-          "country": "PY",
-          "historic:status": "good",
-          "museum": "history",
-          "name": "Casa de la Independencia y Callejon Historico - Solar Martinez Saez",
-          "name:es": "Casa de la Independencia y Callejon Historico - Solar Martinez Saez",
-          "opening_hours": "Mo-Fr 07:30-16:30; Sa 08:00-13:00",
-          "operator": "Estado Paraguayo",
-          "operator:type": "government",
-          "tourism": "museum",
-          "wikidata": "Q3300187",
-          "wikipedia": "es:Museo Casa de la Independencia"
-        }
-      },
-      "ways": {
-        "390842545": {
-          "id": 390842545,
-          "version": 6,
-          "tags": {
-            "addr:city": "Asunción",
-            "addr:postcode": "001013",
-            "addr:street": "14 de Mayo",
-            "building": "house",
-            "layer": "1"
-          },
-          "nodes": [
-            3939807106,
-            3939807107,
-            3939807108,
-            3939807109,
-            12852931203,
-            3939807106
-          ],
-          "coordinates": [
-            [
-              -57.6361861,
-              -25.2805126
-            ],
-            [
-              -57.6363713,
-              -25.2803484
-            ],
-            [
-              -57.6366139,
-              -25.2805793
-            ],
-            [
-              -57.6364053,
-              -25.2807372
-            ],
-            [
-              -57.6363847,
-              -25.2807172
-            ],
-            [
-              -57.6361861,
-              -25.2805126
-            ]
-          ]
-        },
-        "390842546": {
-          "id": 390842546,
-          "version": 4,
-          "tags": {
-            "access": "no",
-            "foot": "permit",
-            "highway": "service",
-            "name": "Callejon Historico de la Casa de la Independencia",
-            "service": "alley",
-            "width": "17 m"
-          },
-          "nodes": [
-            3939807110,
-            12852931203,
-            3939807111
-          ],
-          "coordinates": [
-            [
-              -57.6363079,
-              -25.280767
-            ],
-            [
-              -57.6363847,
-              -25.2807172
-            ],
-            [
-              -57.636569,
-              -25.2805853
-            ]
-          ]
-        }
-      }
-    },
-    "basemapComparator": {
-      "archive": "https://build.protomaps.com/20261217.pmtiles",
-      "license": "ODbL-1.0 produced work from OpenStreetMap",
-      "tile": [
-        15,
-        11137,
-        18763
-      ],
-      "tileHash": "sha256:826a0c74767b8549b651f972f77d862da3f5bfd6131988630d056e2dc5b18b97",
-      "reportHash": "sha256:f6ccf96658dc409a903d1bd24110d0f47ff5943b78cdd12c8a8938a7ad734869",
-      "buildingId": 35184762931377,
-      "independentAlleyId": 35184762931378,
-      "duplicateReplacementVerified": true,
-      "targetCoverage": 0.9993998340180307,
-      "minimumCoverage": 0.94,
-      "otherBuildingsOverlapped": 0,
-      "nativeMaskVerificationHash": "sha256:b998b1d0e7fd13f6be8880a188d32dd746c626eb1cf19fc31e4b4528b552702b",
-      "beforeCapture": "sha256:010f75806dc783af4e456b314df63ef72ae8379273a6f0a5b84cce84c60c9e83",
-      "afterCapture": "sha256:adaacb3d8f4315e2f430b78c93413ae0f463f2eb475fde2d1ece8eaa8f6a1471",
-      "inspectedPairs": [
-        {
-          "name": "franco-intersection",
-          "priorImage": "sha256:7cecadbb463ae039fdf8a6b44d3ac86a8904e795459f8d8339646c5f64136d95",
-          "candidateImage": "sha256:3768c94a68b2c0ff78b8006226d6269e6b72300fe48c29d099a6193db4766d98",
-          "beforeCount": 1965,
-          "afterCount": 1964,
-          "terrainSampleAtCameraM": 89.75035557557533
-        },
-        {
-          "name": "all-three-franco-approaches",
-          "priorImage": "sha256:5f7cf82bff14c0486ef2cc3164ea8f22cd56a3ddbc561604fe166cc073997276",
-          "candidateImage": "sha256:91415706b555692836bd8628e7732f497906a0f7b0ddcf6bfc8ad91b155bec7b",
-          "beforeCount": 1965,
-          "afterCount": 1964,
-          "terrainSampleAtCameraM": 88.39621769033567
-        },
-        {
-          "name": "alley-and-back-wing",
-          "priorImage": "sha256:b56ba20f35b718de4b4714dee501cf2dc0f6d95d72bf165a1de0815e09715a93",
-          "candidateImage": "sha256:8b849b2528bc3aa2885b69277948c604417842fe80b1869d3b9f8014072a665c",
-          "beforeCount": 1965,
-          "afterCount": 1964,
-          "terrainSampleAtCameraM": 90.16059651505043
-        },
-        {
-          "name": "house-and-neighboring-buildings",
-          "priorImage": "sha256:c9b2e9886b8911942a7feae644d9e9d9f2be76214236dea6dbf68bc066cd7f5b",
-          "candidateImage": "sha256:10c241a489567a775036f4d814dd473e65bf63235a58241fc23b4337b1eba261",
-          "beforeCount": 1965,
-          "afterCount": 1964,
-          "terrainSampleAtCameraM": 90.37815663306776
-        }
-      ]
-    },
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:dfe2cce19d7f13519d4b906bd6926f227737383b9f81bfdf5c5a06c1528f1db0",
-      "descriptorHash": "sha256:c8aa5c89e59de46e62d1bb7fcb5e33f0241517b9cb931af76b67d952ce245640",
-      "heightfieldHash": "sha256:6fe097585fc577ffffaddcde13a4a50430e254baa5607085ad75ae60b35e82e2",
-      "contactVerified": false,
-      "sampleCount": 16641,
-      "maxNativeGridErrorM": 0.00004999617560486058
-    }
+    "report": "placement-report.json",
+    "reportHash": "sha256:3da2dce0feaddbe8fb512ff560bbc42fb5eecf4bd1ea5b1b55e31fe7c77a2988",
+    "notes": "Front wing and rear wing lie on the two ends of way 390842545 with a centre offset of 0.2 m. The overlap of 0.561 is low only because the map fills the open court between them. The street front lies along Presidente Franco in the north-east, and the south-east side runs along 14 de Mayo. The mapped alley (way 390842546) enters the outline for 24 m under the rear wing; the map draws the alley inside the building there. The ground stays within 0.9 m of the reference level, and the whole rim ends at least 0.46 m below it."
   },
   "sourceReview": {
     "status": "passed",

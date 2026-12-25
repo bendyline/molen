@@ -112,7 +112,7 @@ it('keeps the whole asymmetric parcel and290m crown and exposes three revolving 
   for (const level of ['skyline', 'district', 'street', 'closeup']) {
     const { g, triangles: ts } = decode(await readFile(`${runtime}/model.${level}.glb`));
     const ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBeCloseTo(-1.8, 5);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeCloseTo(290.1696, 3);
     expect(Math.min(...ps.map((a) => a.min[0]))).toBeLessThan(-39);
     expect(Math.max(...ps.map((a) => a.max[0]))).toBeGreaterThan(39);

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.king_hussein_bin_talal_mosque",
+  "inputHash": "sha256:6319b142c235d3bfeaf153ce02a74b90c09e3a0e34cd151cf25538f7dd082323",
+  "sourceHash": "sha256:1eb302373a50a092d650fe9bc5b0d09b9a8990cb1b1e4b900a7590d9414b2aa7",
+  "runtimeHash": "sha256:93bf99b936c19a6073c00c21940858654ddecb03302c662c0f42bbdcceba1866",
+  "placementHash": "sha256:7e7002b4f622359ecf3b754d80fbc79f83ef9153159198165a44424503afe741",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "king.hussein.bin.talal.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "king.hussein.bin.talal.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 198.9,
+    "baseElevation": 1018.1,
+    "groundAtAnchor": 1017.18,
+    "siteGrades": [],
+    "planM2": 6533,
+    "footprint": {
+      "mappedIdentity": "way/199813599",
+      "overlapIoU": 0.765,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 2.3,
+      "buildings": [
+        {
+          "osm": "way/199813599",
+          "id": 35184571902431,
+          "areaM2": 7781,
+          "covered": 0.8
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.04,
+      "gapP95": -0.54,
+      "gapMax": -0.25,
+      "zeroMin": 0.63,
+      "zeroP50": 1.75,
+      "zeroMax": 4.95,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1018.1,
+      "groundAtAnchor": 1017.68,
+      "gapP50": -2.94,
+      "gapMax": -1,
+      "zeroMin": 0.86,
+      "zeroP50": 1.97,
+      "zeroMax": 4.22,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls lie on the mapped outline at true size and the cutout removes the one generic building there; the overlap number of 0.77 counts the two open courts as uncovered. The entrance front looks north-northwest to the mapped footpath on its axis, the hall lies on the qibla side. No road runs through the model. The base ends below the terrain along the whole rim on both terrains, and the floor lies above the ground everywhere inside."
+}

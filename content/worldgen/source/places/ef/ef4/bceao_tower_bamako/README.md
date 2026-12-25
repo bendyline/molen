@@ -1,9 +1,9 @@
 # BCEAO Tower
 
-Ochre fins frame continuous recessed glazing. Two raised roof points, descending podium wings and a broad arched entrance establish the Bamako tower’s silhouette.
+An 80 m tower of ochre concrete in the Sudanese manner. It narrows upward between heavy corner piers. Deep vertical ribs part dark strips of windows, a plain panel closes each middle bay, and corner blocks, horns and a horned cube crown it. A wide brown podium with pale pilasters surrounds its foot.
 
-Top height follows the published architectural measurement. Rib dimensions, podium layout and colors use exterior estimates.
+The model covers the tower and the podium. The garden, the walls of the compound and the forecourt stay with the map.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/ef/ef4/bceao_tower_bamako/models/generate.mjs`

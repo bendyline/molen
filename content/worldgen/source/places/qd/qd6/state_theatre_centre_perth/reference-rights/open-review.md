@@ -30,4 +30,8 @@ Reseated the wall skirts, rear reveals and front door on the active viewer grade
 
 The street deck rises through the corner approach. The rear view also shows a narrow vertical face projecting into the lane. Inspect the transport geometry before approving this placement.
 
+Later on 2026-12-24 the wall skirts were taken down to one level, 1.48 m below the datum. On the open terrain tiles the ground under the south-east and east walls falls up to 0.75 m below the datum, and skirts that followed the viewer grades had stopped above it there.
+
+OpenStreetMap maps William Street as a bridge ([way 688820518](https://www.openstreetmap.org/way/688820518), layer 1). Its nearest mapped point is about 25 m from the glazed corner, so the raised street deck seen there belongs to the street, not to this building.
+
 See the [native placement report](../placement-report.json).

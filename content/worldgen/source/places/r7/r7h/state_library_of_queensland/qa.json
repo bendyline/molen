@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.state_library_of_queensland",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:f8f5151874f0851ca5ad501b5072eb1fc5390f7b4994b1910eb9b8e1c2e63484",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:1097cd1bc6ae1cb23d6ba5592e913ba2e0555b35d2dd929b1f591b041e2aba98",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:f3cff1f5e4722cf098b536220e493159430d9dfe724a371d7c6b2b740786d136",
-    "mapGeometryHash": "sha256:6d822a766964362fc732704e4a372fa7264b68a7b0de302dd937fc32d64abb6d",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:7d9e18886883991ddb5e2c768f1ae173d3b5f0bf4bda93cee17d056ad7954e69",
-      "descriptorHash": "sha256:1bc7d9f6ce19ff9b6dac78b0ac941f28eea0e673841f923eb4e7fb13c432f5de",
-      "heightfieldHash": "sha256:ee3a5cf1111990c9dd62684c88a57ea7007279bc9de84212f49b5042d47db845",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 25921,
-      "reviewHeightValues": 25921,
-      "independentSpanMeters": 320,
-      "rawTiles": 1,
-      "source": "Queensland Government QldDEM float32 numeric elevations",
-      "datumElevationMeters": 7.4047,
-      "absoluteHeightRangeMeters": [
-        -2.792,
-        11.0418
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:5ce409cb74f06923c6de7799b16cb6f6b1726b198656f8bb1152fea5c4841ae3",
+    "sourceHash": "sha256:92906f0adefd7097d88b429260401fffcadfeb80f1e6e67420e48bf1e5e96478",
+    "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
+    "placementHash": "sha256:c73f0e29baa79d9de2262573227c3f003672b843e982e731f1146a6bc8533255",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "state-library-of-queensland",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The current named outlines and the three mapped pedestrian ways establish the real buildings, walk and entrances on South Bank. The original Queensland DEM is sampled over a 320 metre square with no cutouts. Stairs, terraces and floor elevations are estimated."
+    "report": "placement-report.json",
+    "reportHash": "sha256:c1dac66c4c1b0c98271f36c16956e59bd7d5ff557407b7dd279560ed3ca17629",
+    "notes": "Library (way 146305691, 6,814 m2) and The Edge (way 34200092, 517 m2) go, and the model shows both on their outlines (IoU 0.96), with the open walk through the building and the two approaches. The gallery in the north-west and the river path stay. The floor of the river side stands above the bank on walls that reach the ground, as it should. The north-west corner has only 0.7 m of foundation and is 0.2 to 1.0 m free over 36 m on the planet terrain, 0.4 to 1.2 m on the regional one; the south corner is 0.4 to 0.9 m free over 16 m on the planet terrain only. The foundation should go about 1 m deeper there."
   },
   "fidelityReview": {
     "target": "medium-fi",

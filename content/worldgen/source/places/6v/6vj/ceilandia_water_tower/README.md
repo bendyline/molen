@@ -1,9 +1,9 @@
 # Reservatório Elevado de Ceilândia
 
-A 27 m modernist concrete reservatório with a slender circular stem and sharply flared ribbed tank supporting a flat circular rim.
+The water tower of Ceilândia, landmark of the town: a slim ribbed shaft that opens into a wide funnel with sixteen ribs and a low dome, painted beige, 27 m tall without the antennas.
 
-The model depicts the concrete envelope and first door only. Instrumentation, later equipment, fences and the service compound remain separate.
+Height, plan and position come from OpenStreetMap; shape and color come from open photographs.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+[Sources and estimates](reference-rights/open-review.md)
 
-`node content/worldgen/source/places/6v/6vj/ceilandia_water_tower/models/generate.mjs`
+Rebuild: `node content/worldgen/source/places/6v/6vj/ceilandia_water_tower/models/generate.mjs`

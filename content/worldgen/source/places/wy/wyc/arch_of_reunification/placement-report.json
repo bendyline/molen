@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.arch_of_reunification",
-  "inputHash": "sha256:049a050e288971bd57795f497b718956d8aec6efc45bbc353349068e3c309abd",
+  "inputHash": "sha256:d41abc526ea7c06fca18f7ce5c10806838256efb680778ccc59e551d718bd05d",
+  "sourceHash": "sha256:3d2eb69767b6a9d581238037408a726a1b619ef5b7cf3bb3910e845eb79f361c",
+  "runtimeHash": "sha256:32007b90ed799784483fa5aa3f59d1d3d188f8cb6d83d9cd444f7e09f10acd6b",
   "placementHash": "sha256:e69691b794ae6ae9154f574003d15abd30e1ed7b9dc82aec258e7bb6dd8c108b",
   "entry": {
     "id": "arch.of.reunification",
@@ -38,5 +40,73 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "The 61.5 m sculptural arch and 30 m crown follow published dimensions and photographs from both road approaches; the center and axis follow the pre-demolition OpenStreetMap outline of the monument (way 363733993, version 7). Facial profiles, garment folds, hand poses and the subordinate relief groups are reconstructed from photos. The bronze artwork is modeled as a sculptural impression. The historical view keeps the roads and terrain from current map data. The visible exterior represents the period before demolition in January 2024, and the supported dates end before the documented removal. Historical placement requires an explicit viewingDate within the recorded appearance interval; excluded from the default current world."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "arch.of.reunification",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arch.of.reunification",
+    "status": "historical",
+    "datum": "sea-level",
+    "heading": -14.8,
+    "baseElevation": 32.74,
+    "groundAtAnchor": 33.61,
+    "siteGrades": [],
+    "planM2": 563,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184904046676,
+        "osm": "way/531957844",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185090281909,
+        "osm": "way/718193077",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.96,
+      "gapP95": 18.59,
+      "gapMax": 19.93,
+      "zeroMin": -2.64,
+      "zeroP50": -0.87,
+      "zeroMax": 0.45,
+      "floatingRimShare": 0.16
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 32.74,
+      "groundAtAnchor": 32.76,
+      "gapP50": -1.41,
+      "gapMax": 20.78,
+      "zeroMin": -2.12,
+      "zeroP50": -0.14,
+      "zeroMax": 1.1,
+      "floatingRimShare": 0.16
+    }
+  },
+  "notes": "The arch was taken down in January 2024, so the map of today shows no outline; the record rightly limits it to 2001 to 2024. The last mapped outline (way 363733993, version 7 of May 2023), rebuilt from its history, is 63.2 m by 11.3 m and lies symmetric about the anchor at the heading of the record, -14.8 degrees. Both carriageways of the highway pass between the two plinths. The plinths are embedded, 1.4 m at the middle value on the regional terrain and 2.0 m on the finer one; the red rim, 16 percent and up to 20 m, is the span of the arch over the road."
 }

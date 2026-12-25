@@ -6,22 +6,24 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -13.684129,
-    "latitude": 9.533175
+    "longitude": -13.6841163,
+    "latitude": 9.5331351
   },
-  "visualBrief": "Warm ivory and ochre prayer hall with broad turquoise bands, very tall four corner minarets and a low dome group. Use the January 2025 aerial photos for colors and massing and keep the gardens, mausoleum and large outdoor plaza outside the model.",
+  "visualBrief": "Apricot hall stepped in four sizes, with a porch of five arched bays and an open court behind it at each end, turquoise tile canopies under a notched parapet, tall pointed window bays, a sage-green metal roof with one large and four smaller gold domes on black bands, and four square minarets with lattice strips, box balconies, tapering cream heads and turquoise bulbs. The plaza, gardens and small service buildings are not part of the model.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z represents the broad documented courtyard approach. The prayer-hall point within the larger mapped mosque site is used as an anchor. Rotated footprint, minaret positions, and courtyard grade need registration in the Earth viewer."
+    "origin": "Plaza level at the centre of the mapped outline",
+    "note": "+X runs along the short side, about 10 degrees north of east; +Z runs to the south end. The two ends have the same porch. Read from the outline of OpenStreetMap relation 6638722."
   },
   "sourceFacts": {
     "originalOpeningYear": 1982,
     "reopenedAfterRestoration": 2023,
-    "reportedGfaSquareMeters": 12000,
     "fourCornerMinarets": true,
-    "reportedDomes": 5
+    "reportedDomes": 5,
+    "minaretHeightMeters": 66.5,
+    "minaretHeightBasis": "measured from a camera fitted to an open aerial photograph",
+    "mainDomeTipMeters": 32
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
@@ -33,16 +35,16 @@
     "https://balci-groupe.com/fr/realisations/Restauration%20de%20la%20mosqu%C3%A9e%20Roi%20Fai%C3%A7al%20de%20Conakry%20%28Grande%20Mosqu%C3%A9e%20de%20la%20guin%C3%A9e%29"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -13.684129,
-      9.533175
+      -13.6841163,
+      9.5331351
     ],
-    "heading": 2.65,
+    "heading": 0.18136,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Grand_Mosque_of_Conakry",
+    "source": "https://www.openstreetmap.org/relation/6638722",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z represents the broad documented courtyard approach. The prayer-hall point within the larger mapped mosque site is used as an anchor. Rotated footprint, minaret positions, and courtyard grade need registration in the Earth viewer. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Anchor and heading come from the mapped mosque outline."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -65,21 +67,28 @@
       "ceramic": {
         "graph": "tile_glazed",
         "slot": "trim",
-        "roughness": 0.74,
+        "roughness": 0.6,
         "metallic": 0
       },
       "roof": {
         "graph": "metal_standing_seam",
         "slot": "roof",
-        "roughness": 0.78,
-        "metallic": 0.12
+        "roughness": 0.72,
+        "metallic": 0.1
+      },
+      "gold": {
+        "localRef": "palette:#ffffff",
+        "slot": "trim",
+        "roughness": 0.32,
+        "metallic": 0.55,
+        "name": "Polished gold dome sheets"
       },
       "window": {
         "localRef": "palette:#ffffff",
         "slot": "window",
-        "roughness": 0.51,
-        "metallic": 0.11,
-        "name": "Dark jade grille backing"
+        "roughness": 0.55,
+        "metallic": 0.08,
+        "name": "Dark lattice screens"
       }
     },
     "authoredLevels": {
@@ -102,21 +111,28 @@
           "ceramic": {
             "graph": "tile_glazed",
             "slot": "trim",
-            "roughness": 0.74,
+            "roughness": 0.6,
             "metallic": 0
           },
           "roof": {
             "graph": "metal_standing_seam",
             "slot": "roof",
-            "roughness": 0.78,
-            "metallic": 0.12
+            "roughness": 0.72,
+            "metallic": 0.1
+          },
+          "gold": {
+            "localRef": "palette:#ffffff",
+            "slot": "trim",
+            "roughness": 0.32,
+            "metallic": 0.55,
+            "name": "Polished gold dome sheets"
           },
           "window": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.51,
-            "metallic": 0.11,
-            "name": "Dark jade grille backing"
+            "roughness": 0.55,
+            "metallic": 0.08,
+            "name": "Dark lattice screens"
           }
         }
       }
@@ -125,68 +141,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Heights come from two cameras fitted to open aerial photographs, good to about half a meter.",
+    "The south porch and the west side repeat the photographed north porch and east side.",
+    "Lattice, tile fields and window grilles are simplified."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "north-porch",
       "position": [
-        123,
-        82,
-        156
-      ],
-      "lookAt": [
-        0,
-        23,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -118,
-        89,
+        34,
+        30,
         -128
       ],
       "lookAt": [
         0,
-        23,
+        15,
+        -20
+      ],
+      "fov": 45
+    },
+    {
+      "name": "south-east-aerial",
+      "position": [
+        128,
+        62,
+        128
+      ],
+      "lookAt": [
+        0,
+        20,
         0
       ],
       "fov": 45
     },
     {
-      "name": "close-detail",
+      "name": "east-wing-and-minarets",
       "position": [
-        32,
-        22,
-        73
+        112,
+        14,
+        -58
       ],
       "lookAt": [
-        0,
-        13,
-        26
+        30,
+        20,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "porch-detail",
+      "position": [
+        14,
+        6,
+        -88
+      ],
+      "lookAt": [
+        2,
+        7,
+        -58
       ],
       "fov": 45
     }
   ],
   "size": [
-    98,
-    57,
-    84.75
+    95.19999694824219,
+    71.062997341156,
+    128.8000030517578
   ],
   "actualBounds": {
     "min": [
-      -49,
-      0,
-      -40
+      -47.599998474121094,
+      -4.599999904632568,
+      -64.4000015258789
     ],
     "max": [
-      49,
-      57,
-      44.75
+      47.599998474121094,
+      66.46299743652344,
+      64.4000015258789
     ]
   },
   "sharedSurfaces": [
@@ -212,10 +243,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4087,
-    "vertices": 7535,
-    "materials": 5,
-    "bytes": 323492,
-    "sha256": "sha256:aad1a27416686f961c091ee305cc16846d3172f6d25011e794e605b63594d8f6"
+    "triangles": 10108,
+    "vertices": 19478,
+    "materials": 6,
+    "bytes": 826152,
+    "sha256": "sha256:b5ccf0f6cfa6bc4217a91122677a7e66f6cb712727ea1a42ae866a929a15a992"
   }
 }

@@ -1,0 +1,136 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hamburg_city_hall",
+  "inputHash": "sha256:d3fd8e51fd7de96490d2e53b319742ab6ff68dad152c0e2eb3a37cb89beadfd6",
+  "sourceHash": "sha256:f8d6f45992b3b78e0c60e425954832cab2864b5c232fa88edbc6f130a57eceb6",
+  "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
+  "placementHash": "sha256:4e59bc2c0e656eafbd629b36146a93c911f4d1919afdb89e48ac64509a137aa0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "hamburg-city-hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hamburg-city-hall",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -48.9,
+    "baseElevation": 12.39,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 12.9,
+    "siteGrades": [],
+    "planM2": 4887,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.945,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/142944431",
+          "id": 35184515033263,
+          "areaM2": 4616,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404484",
+          "id": 35184656493316,
+          "areaM2": 1190,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404496",
+          "id": 35184656493328,
+          "areaM2": 932,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404499",
+          "id": 35184656493331,
+          "areaM2": 554,
+          "covered": 1
+        },
+        {
+          "osm": "way/255885434",
+          "id": 35184627974266,
+          "areaM2": 536,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404497",
+          "id": 35184656493329,
+          "areaM2": 491,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404500",
+          "id": 35184656493332,
+          "areaM2": 449,
+          "covered": 1
+        },
+        {
+          "osm": "way/255885435",
+          "id": 35184627974267,
+          "areaM2": 381,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404498",
+          "id": 35184656493330,
+          "areaM2": 261,
+          "covered": 1
+        },
+        {
+          "osm": "way/284404483",
+          "id": 35184656493315,
+          "areaM2": 251,
+          "covered": 1
+        },
+        {
+          "osm": "way/255659996",
+          "id": 35184627748828,
+          "areaM2": 212,
+          "covered": 1
+        },
+        {
+          "osm": "way/255659997",
+          "id": 35184627748829,
+          "areaM2": 212,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.82,
+      "gapP95": -0.14,
+      "gapMax": 0.13,
+      "zeroMin": -3.92,
+      "zeroP50": -2.25,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.53,
+      "groundAtAnchor": 13.02,
+      "gapP50": -2.6,
+      "gapMax": -0.01,
+      "zeroMin": -3.79,
+      "zeroP50": -2.09,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Needs a site grade. The building lies on its mapped outline (overlap 0.95, 0.3 m offset) with the tower toward the Rathausmarkt, and all 22 mapped parts go. The front stands right on the square at 12.4 m. But the drawn terrain climbs behind it: 1.1 to 2.5 m over the base in the court and at the south wing and 2.5 to 3.9 m at the west wing, so the basement windows at the back are partly covered. The ground under the building and in its court should be level at about 12.4 m. No wall stands off the ground: the largest open edge is 0.13 m."
+}

@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_3_reactor_lower_building",
+  "inputHash": "sha256:cc4ad8c6084a3163c86cd7d6e0a300c3e4551bf28df7773316d3e1461b20f311",
+  "sourceHash": "sha256:f531db61b1aed863ddd418cbd29b1f114f932e733a900bcc5b485e1cf5e76214",
+  "runtimeHash": "sha256:f610ceb7037c9c0f6079f97a2bbeda079e8d83b78c0f61cda94dc1ac158e19f4",
+  "placementHash": "sha256:4c3a42e2124db5f72069c172c97610ef50ddcc06ab2de8ce285e22385bb84a05",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-3-reactor-lower-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-3-reactor-lower-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 10,
+    "groundAtAnchor": 10.49,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 1 to 4"
+    ],
+    "planM2": 2267,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.632,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 3.3,
+      "buildings": [
+        {
+          "osm": "way/743332913",
+          "id": 35185115421745,
+          "areaM2": 2818,
+          "covered": 0.7
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.71,
+      "gapP95": -1.54,
+      "gapMax": -1.54,
+      "zeroMin": -0.6,
+      "zeroP50": -0.51,
+      "zeroMax": -0.34,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10,
+      "groundAtAnchor": 10.49,
+      "gapP50": -1.71,
+      "gapMax": -1.54,
+      "zeroMin": -0.6,
+      "zeroP50": -0.51,
+      "zeroMax": -0.34,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Original explicit Unit3 GERS1a07336c-51b8-41a7-b3c5-dd22e664f80a/OSMw743332913@1 has13sourceenvelopecontrols,retained ascontext only. Independentlywritten47m lower/35.2m upperrectangles approximatelyregistered at [141.0327308,37.4210757] heading0 using northernupperroof Xspan/source6/10wholebodyNSextent. Originalcover/serviceprojections are not extruded asreactorbody. Lowerwestflushupper/east11.8mterrace inferred.8m horizontal/3degreeheading/3mheightuncertainty. Independent256m129x129field16641values/2rawtiles/datum14m frozen beforefloor.25/lower16.95/fourth22.35/deck29.97/damagesections. Personally inspected own original unmasked field: most lower foundation/entry thresholds are buried in the rising source DEM. Small pale footing edges and a narrow triangular exposure/gap appear near the front/right toe; the source field rises substantially beside the lower walls and may include adjacent building returns. No surveyed historic ground or vertical tie established. No field/frame/floor/main-section mask, flatten, refit or reframe. Update of 24 December 2026: the rising ground beside the walls was a fault of the elevation data. With the yard corrected from GSI DEM5A the building stands at 10.0 m, zero 0.34 to 0.6 m under the ground and the foundation 1.5 m or more in it; the triangular gap at the front is gone. The body covers the main part of way 743332913, which also includes the later cover and a strip to the east (overlap 0.63) and is replaced as a whole. The low east terrace runs under the service wing, whose roof is 0.1 m higher."
+}

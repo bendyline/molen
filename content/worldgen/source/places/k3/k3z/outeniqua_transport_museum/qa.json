@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.outeniqua_transport_museum",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:c881cbd0dd394988b67a866689f5fb5330efddb8388887747dc10d980a88d1e1",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:479c9c21af4ab74b5be4d12a386909b80a868a6a0cf1f2d3c4babe7e81dd5b2a",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:79d945ee0739c888653a5d4d7d43cff09ebcec42386d5c78f7b27195fad7e16c",
-    "mapGeometryHash": "sha256:3da577b18fc32675852b7095b113895b20aa45f1bba7375fd2d3e5d0e7c6a534",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:dd012a036459f2a78d02954b69ad0e05a3d17fcd9e844970d9a6cc57520d20eb",
-      "descriptorHash": "sha256:7eb981ce32826f42db6a906476d8c839d4b50f2f65cecf7fa097dc55fdf6b135",
-      "heightfieldHash": "sha256:2ada106d397bbbde9b789d1a555d1a6cf2ad7e56afd1ac97958efdafbf17da70",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 36481,
-      "reviewHeightValues": 36481,
-      "independentSpanMeters": 380,
-      "rawTiles": 2,
-      "source": "Original Terrarium RGB24 elevation data",
-      "datumElevationMeters": 231.3117,
-      "absoluteHeightRangeMeters": [
-        221.7416,
-        235.1771
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:c881cbd0dd394988b67a866689f5fb5330efddb8388887747dc10d980a88d1e1",
+    "sourceHash": "sha256:bc12d23a0dff5908e73a9b21ba77d64dadbfe4f025c59b7b4f1493a7f7af9c25",
+    "runtimeHash": "sha256:9d891f74e572beb01087745185f171dd512f1a13e2a6bd98db72eb86680a8bb0",
+    "placementHash": "sha256:e2e92f0373c45050086ae5324dfa1f0067f097d1f8b693cc4aca1f79728de1c2",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "outeniqua-transport-museum",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The named OSM polygon and two independent municipal footprints bind the 153.56 by 95.379 m main shed and east entrance/rail side relation. The original two-tile field was inspected without masking. Exact thresholds and finished floor are approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:4fcc18407a5a3d301a9a279640ea2d5d48f71ac234e86d60371a278e0dc54c36",
+    "notes": "The mapped goods shed (way 172467203, 15,355 m2) goes and the model covers the same outline with its western returns (IoU 0.98, 0.2 m off centre), clear of the tracks on both sides. The base height is read in the middle of the shed, 231.2 m, where both terrains have a hump of 1.4 m; the ground at the walls is lower, by 3 m along the whole east side, where the public entrance is, and by 4 m at the south-east corner. The floor therefore stands 3 m above the ground at the entrance on a bare foundation, and along 30 m of the south wall the foundation ends 0.2 to 0.5 m above the planet terrain. The ground at the east entrance reads about 228 m; that is the height the floor should have."
   },
   "fidelityReview": {
     "target": "medium-fi",

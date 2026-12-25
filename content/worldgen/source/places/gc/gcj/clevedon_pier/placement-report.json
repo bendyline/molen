@@ -1,0 +1,116 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.clevedon_pier",
+  "inputHash": "sha256:aa35b2e7c066152f0976387a7776f3e47c566c111adfc9e4f14ec0056403e28c",
+  "sourceHash": "sha256:83f38e5785d2cbc19a30b569ee8d19ca0805dbf74b253ae3be855087ff4a688d",
+  "runtimeHash": "sha256:e5e2f557208668b231b723c3e71bbdec30eed984c197e36bd8e274576f542c35",
+  "placementHash": "sha256:6f787651e032c4e057301b6205d723d2a22cc6d7595603d8729a757445b34020",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "clevedon-pier",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "clevedon-pier",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 156.1,
+    "baseElevation": 13.98,
+    "groundAtAnchor": -4.26,
+    "siteGrades": [],
+    "planM2": 1020,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.153,
+      "modelOutsideMapped": 0.85,
+      "centroidOffsetM": 21.2,
+      "buildings": [
+        {
+          "osm": "way/188444963",
+          "id": 35184560533795,
+          "areaM2": 60,
+          "covered": 1
+        },
+        {
+          "osm": "way/365848063",
+          "id": 35184737936895,
+          "areaM2": 49,
+          "covered": 1
+        },
+        {
+          "osm": "way/188444962",
+          "id": 35184560533794,
+          "areaM2": 25,
+          "covered": 1
+        },
+        {
+          "osm": "way/188445095",
+          "id": 35184560533927,
+          "areaM2": 23,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184399630786,
+        "osm": "way/27541954",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 523
+      },
+      {
+        "id": 35184399711640,
+        "osm": "way/27622808",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184560533928,
+        "osm": "way/188445096",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35185544135011,
+        "osm": "way/1172046179",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 28
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.84,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.31,
+      "gapP95": 9.4,
+      "gapMax": 10.38,
+      "zeroMin": -0.5,
+      "zeroP50": 18.71,
+      "zeroMax": 19.86,
+      "floatingRimShare": 0.39
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.21,
+      "groundAtAnchor": 0,
+      "gapP50": -3.72,
+      "gapMax": 5.73,
+      "zeroMin": -0.53,
+      "zeroP50": 15.21,
+      "zeroMax": 15.21,
+      "floatingRimShare": 0.44
+    }
+  },
+  "notes": "The three mapped shelters on the pier head (ways 188444962, 188444963 and 188445095) and the toll house at the shore (way/365848063) now go; the model covers all four. The low overlap (0.15) is the pier deck itself, which is not mapped as a building. The deck follows the mapped pier line from the shore road to the head. The long rows of red dots, 3 to 10 m high, are the open arched spans between the trestles, which are right; the trestle legs go down to 25 m below the deck level and stand in the sea bed. At the shore the entrance and the toll house lie 0.28 to 0.81 m below the ground of the planet terrain, so the first steps are a little buried but nothing floats there. The houses along the shore road stay."
+}

@@ -1,0 +1,133 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.torre_telefonica_santiago",
+  "inputHash": "sha256:1edd16e656a0f169bf4d0557401703039514efae34587cfd81318ec22b923036",
+  "sourceHash": "sha256:3ab4d907a9b9aadbb20c4f22d5fbd5c97ca16da77ec73ec5e43c186fe0f882cb",
+  "runtimeHash": "sha256:5b0e6ed51acbd9d0353368db14a8514cda7e3f46652211e5b46c902a435b3ed1",
+  "placementHash": "sha256:bd6b7666bc8ccc4cb3dd0d992d61603a88e611b1c797f00980e894db4820bac2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "santiago.torre.telefonica",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "santiago.torre.telefonica",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -157.8,
+    "baseElevation": 584.4,
+    "groundAtAnchor": 584.4,
+    "siteGrades": [
+      "Santiago between the Gabriela Mistral centre and Torre Telefónica"
+    ],
+    "planM2": 6541,
+    "footprint": {
+      "mappedIdentity": "way/39928382",
+      "overlapIoU": 0.966,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/39928382",
+          "id": 35184412017214,
+          "areaM2": 6319,
+          "covered": 1
+        },
+        {
+          "osm": "way/462866534",
+          "id": 35184834955366,
+          "areaM2": 2398,
+          "covered": 1
+        },
+        {
+          "osm": "way/895716206",
+          "id": 35185267805038,
+          "areaM2": 1819,
+          "covered": 1
+        },
+        {
+          "osm": "way/462866538",
+          "id": 35184834955370,
+          "areaM2": 1506,
+          "covered": 1
+        },
+        {
+          "osm": "way/895716207",
+          "id": 35185267805039,
+          "areaM2": 402,
+          "covered": 1
+        },
+        {
+          "osm": "way/895716210",
+          "id": 35185267805042,
+          "areaM2": 188,
+          "covered": 1
+        },
+        {
+          "osm": "way/462866536",
+          "id": 35184834955368,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/462866532",
+          "id": 35184834955364,
+          "areaM2": 76,
+          "covered": 1
+        },
+        {
+          "osm": "way/449487861",
+          "id": 35184821576693,
+          "areaM2": 198,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/552708789",
+          "id": 35184924797621,
+          "areaM2": 416,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184644789965,
+        "osm": "way/272701133",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 31
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.5,
+      "gapP95": -3.5,
+      "gapMax": -3.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 584.4,
+      "groundAtAnchor": 584.4,
+      "gapP50": -3.5,
+      "gapMax": -3.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped tower and wings, way 39928382, with an overlap of 0.97 and a centre offset of 0.5 m, front toward Avenida Providencia and Plaza Baquedano, clear of the streets; only a metro tunnel passes below and no generic building stays inside. The site grade removes the hill of roofs that stood at 618 m under the tower. On both terrains the ground is now level at 584.4 m under tower and wings, equal to model y 0, with the foundation 3.5 m deep all round, also as drawn at 65 points a tile. The avenue in front lies at about 583 to 584 m, the ground behind at 586 to 587 m."
+}

@@ -11,17 +11,17 @@
   },
   "sourceFacts": {
     "modelTopMeters": 29,
-    "baseMinMeters": -1.728,
+    "baseMinMeters": -4.2,
     "roofAreaSquareMetersApproximate": 10000,
     "retainedWay": 463946654
   },
-  "visualBrief": "An enclosed pale oval roof, white upper band and repeated yellow concrete radial supports, with recessed red entrances and sheltered concrete approach.",
+  "visualBrief": "A deep white drum with a strip of glass near its top stands on two open galleries behind terracotta pillars, with a peach band between them. A lower white crown sits back on the roof. Blue letters on the east side read Arena Guilherme Paraense.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the western venue forecourt; local +X points south.",
-    "origin": "Centre of the indoor arena at retained viewer terrain."
+    "front": "+Z faces west; local +X points south. The name on the drum faces east, toward the avenue.",
+    "origin": "Centre of the arena at forecourt level."
   },
-  "geometrySource": "Original deterministic exterior fitted to the retained indoor arena footprint and contractor elevations.",
+  "geometrySource": "Original deterministic exterior on the mapped outline; storey heights from two open photographs, total height from published text.",
   "referencePages": [
     "https://sh.com.br/wp-content/uploads/2025/12/Catalogo-2025-SH-Digital_V4-1_compressed-2.pdf#page=61",
     "https://www.agenciapara.com.br/noticia/64707/delegacao-do-volei-renata-chega-a-belem-para-partida-da-super-liga-no-mangueirinho",
@@ -37,7 +37,7 @@
       -1.38267595
     ],
     "heading": -1.5707963267948966,
-    "elevation": 12.850974931282622,
+    "elevation": 15.3,
     "datum": "sea-level",
     "status": "draft",
     "source": "https://www.openstreetmap.org/way/463946654",
@@ -58,12 +58,17 @@
             "graph": "concrete_plain",
             "roughness": 0.92
           },
-          "fascia": {
+          "drum": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.87
+            "roughness": 0.86
           },
-          "support": {
+          "gallery": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "pillar": {
             "slot": "trim",
             "graph": "concrete_plain",
             "roughness": 0.88
@@ -71,24 +76,19 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.69
+            "metallic": 0.2,
+            "roughness": 0.66
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "metallic": 0.14,
-            "roughness": 0.76
+            "roughness": 0.74
           },
-          "recessed": {
-            "slot": "wall",
-            "graph": "stucco",
-            "roughness": 0.93
-          },
-          "glazing": {
+          "plain": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.12,
+            "metallic": 0.08,
             "roughness": 0.5
           }
         }
@@ -102,12 +102,17 @@
             "graph": "concrete_plain",
             "roughness": 0.92
           },
-          "fascia": {
+          "drum": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.87
+            "roughness": 0.86
           },
-          "support": {
+          "gallery": {
+            "slot": "wall",
+            "graph": "stucco",
+            "roughness": 0.9
+          },
+          "pillar": {
             "slot": "trim",
             "graph": "concrete_plain",
             "roughness": 0.88
@@ -115,24 +120,19 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.22,
-            "roughness": 0.69
+            "metallic": 0.2,
+            "roughness": 0.66
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "metallic": 0.14,
-            "roughness": 0.76
+            "roughness": 0.74
           },
-          "recessed": {
-            "slot": "wall",
-            "graph": "stucco",
-            "roughness": 0.93
-          },
-          "glazing": {
+          "plain": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.12,
+            "metallic": 0.08,
             "roughness": 0.5
           }
         }
@@ -142,35 +142,49 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original medium-fi exterior of the indoor arena. The separately mapped football stadium, Olympic Park and their routes retain their own map geometry.",
-    "Roof underside, panel divisions, door positions and support profiles are approximated from contractor and current exterior references.",
-    "The foundation and entrance grades use retained interpolated terrain and approximate the venue’s public access levels."
+    "Storey heights come from one front photograph solved against the mapped outline, to about one metre. The total height of 29 m is a published figure.",
+    "The south, west and north sides are not shown by an open photograph; the pillar rhythm and bands continue around them.",
+    "Doors, windows in the ground wall and the roof slope are estimates. Gates, fences and the ramp outside the outline are left out."
   ],
   "qaCameras": [
     {
-      "name": "western-arrival",
+      "name": "avenue-arrival",
       "position": [
-        -74,
-        39,
-        137
+        88,
+        6,
+        -118
       ],
       "lookAt": [
         0,
         12,
-        0
+        -8
       ],
-      "fov": 45
+      "fov": 48
     },
     {
-      "name": "north-east-roof",
+      "name": "name-front",
       "position": [
-        -111,
-        73,
-        -158
+        -8,
+        9,
+        -125
       ],
       "lookAt": [
         0,
-        14,
+        12,
+        -20
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-roof",
+      "position": [
+        -111,
+        73,
+        150
+      ],
+      "lookAt": [
+        0,
+        12,
         0
       ],
       "fov": 44
@@ -180,20 +194,20 @@
     "optimize": false
   },
   "size": [
-    98.00759506225586,
-    30.728000044822693,
-    119.1592025756836
+    99.0457992553711,
+    33.19999980926514,
+    120.16017532348633
   ],
   "actualBounds": {
     "min": [
-      -47.365081787109375,
-      -1.7280000448226929,
-      -59.5796012878418
+      -48.224876403808594,
+      -4.199999809265137,
+      -60.09279251098633
     ],
     "max": [
-      50.642513275146484,
+      50.8209228515625,
       29,
-      59.5796012878418
+      60.0673828125
     ]
   },
   "sharedSurfaces": [
@@ -229,10 +243,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7779,
-    "vertices": 16163,
+    "triangles": 8354,
+    "vertices": 16776,
     "materials": 7,
-    "bytes": 679420,
-    "sha256": "sha256:e6c97641715f137d736fb0d330c32a7e394af55459a89efba948c27e95c47628"
+    "bytes": 708384,
+    "sha256": "sha256:3b13c638ddbabd1a7c108d1ff228ee2746acb171f46d0f3ea4e29ce591110ec0"
   }
 }

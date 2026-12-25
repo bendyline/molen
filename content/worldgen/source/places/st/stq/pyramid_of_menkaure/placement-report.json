@@ -1,44 +1,71 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "pyramid_of_menkaure",
+  "assetId": "molen.worldgen.structure.pyramid_of_menkaure",
+  "inputHash": "sha256:bfcc58e2e1e951e8323a47802ff3383d4b50a2cf545fea05376d5e9638095c56",
+  "sourceHash": "sha256:49f469bcc4c1694424271a369ddb12598f8fe9070a751e9b63c312ed1554663e",
+  "runtimeHash": "sha256:8b7e9bfea19dc151c6b5881221f7f74128b167365d0f0317177dd4421c6b568f",
+  "placementHash": "sha256:b1b3bb69a042d8f8e691b9377587db010e092a39e7faa41c97c3f8e970c15d87",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "pyramid-of-menkaure",
-  "placementHash": "sha256:e158757c37ccaab82ba45b7cad9b6e7efd8dd440245f99fb3a17d612b97dd6e4",
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "tile": {
-    "x": 19217,
-    "y": 13522,
-    "zoom": 15,
-    "hash": "sha256:dc911cabafb24fa077b707dbd8a6ae02607382f4b2cc3fe6c10cc5922076632a"
-  },
-  "anchor": [
-    31.12826071679592,
-    29.9725093469032
-  ],
-  "heading": 0,
-  "osmid": 4420398,
-  "namedPoi": [
-    31.128261387348175,
-    29.972555237102384
-  ],
-  "replaced": [
-    {
-      "id": 4420398,
-      "coverage": 1
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pyramid-of-menkaure",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 73.1,
+    "groundAtAnchor": 73.1,
+    "siteGrades": [
+      "Pyramid of Menkaure, base and the ground beside it"
+    ],
+    "planM2": 9181,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.974,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/4420398",
+          "id": 35184376509230,
+          "areaM2": 9429,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7,
+      "gapP95": -6.94,
+      "gapMax": -6.91,
+      "zeroMin": -0.09,
+      "zeroP50": 0,
+      "zeroMax": 0.09,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 73.1,
+      "groundAtAnchor": 73.1,
+      "gapP50": -7,
+      "gapMax": -6.91,
+      "zeroMin": -0.09,
+      "zeroP50": 0,
+      "zeroMax": 0.09,
+      "floatingRimShare": 0
     }
-  ],
-  "preservedTileBuildings": 16,
-  "independentPoiIds": [
-    25416060,
-    25416067,
-    25416093,
-    251168393,
-    7604503
-  ],
-  "terrain": {
-    "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/19217/13522.png",
-    "sha256": "sha256:0dddc7b2f62f57065a8cd96240b16bf15fa924bbcbcc49d0d26cbe81ba376e31",
-    "baseElevationMeters": 75,
-    "extent": 72
   },
-  "notes": "The named PMTiles shape establishes the four corners. The footprint cutout replaces the matched pyramid. The foundation height is approximate."
+  "notes": "The model fills the mapped pyramid way/4420398 (9,429 m2) with an outline agreement of 0.974, middle 0.1 m off, sides to the four compass points. The queens' pyramids on the south and the building on the north stay outside it, and the record replaces the mapped block, so no plain building is left inside. Ground: with the base at 75 m the rim lay between 3 m under and 4.5 m over the ground. The base moves to 73.1 m: Perring's levelling of 1837, printed by Vyse in 1840, puts it 41 ft 7 in above the base of the Great Pyramid, and Cole's levelling of 1925 gives 60.4 m for that one. A new site grade holds the base and a strip about 10 m wide round it at that height. Now the ground meets the model's ground line within 0.1 m all along the rim on both terrains, and the footing reaches 6.9 m into it. Beyond the strip the grade follows the mean of the two terrains: 40 m from the base the plan reads 70 to 77 m on the west, 71 to 72 m on the north, 72 to 73 m on the east and 69 m on the south. No open source gives the level of the ground beside this pyramid more closely than ICESat-2, whose points within 100 m lie at 72.5 to 76.3 m."
 }

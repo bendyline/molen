@@ -9,22 +9,22 @@
     "longitude": 77.63525340000001,
     "latitude": 12.9669025
   },
-  "visualBrief": "A long three-storey concrete colonnade frames the glazed Domlur frontage, timber doors and balconies beneath a raised solar terrace.",
+  "visualBrief": "A three-storey concrete frame of eleven equal bays stands before a glass front on 4th Main Road. The back and the ends are concrete above a brick ground storey, and a large solar roof shades the terrace.",
   "size": [
     69.60000228881836,
-    17.100000143051147,
-    25.449999809265137
+    16.33999991416931,
+    24.680368423461914
   ],
   "actualBounds": {
     "min": [
       -34.77000045776367,
       -1.2200000286102295,
-      -13.149999618530273
+      -13.230368614196777
     ],
     "max": [
       34.83000183105469,
-      15.880000114440918,
-      12.300000190734863
+      15.119999885559082,
+      11.449999809265137
     ]
   },
   "nativeAxes": {
@@ -35,10 +35,17 @@
   "sourceFacts": {
     "architect": "Hundredhands",
     "publishedProjectAreaSquareMeters": 4420,
+    "completed": 2019,
+    "storeys": 3,
     "threeStoreyPortals": true,
+    "solarRoofOverTerrace": true,
     "mappedFacadeLengthMeters": 68.41,
     "mainDoorMapNode": 9288431538,
-    "secondaryDoorMapNode": 9288431537
+    "secondaryDoorMapNode": 9288431537,
+    "liftMapNodes": [
+      10693248074,
+      10693248075
+    ]
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -63,11 +70,6 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
@@ -85,7 +87,7 @@
     "https://www.openstreetmap.org/way/696980297"
   ],
   "geographicProposal": {
-    "status": "preview",
+    "status": "draft",
     "anchor": [
       77.63525340000001,
       12.9669025
@@ -93,14 +95,14 @@
     "heading": 1.931545623614628,
     "groundModelY": 0,
     "source": "https://bangaloreinternationalcentre.org/about/contact/",
-    "orientationPolicy": "mapped-frontage",
+    "orientationPolicy": "approximate-visualization",
     "note": "The two mapped doorway nodes and architectural colonnade place the long facade toward 4th Main Road. The authored stone treads cover the end of the south entry footway. The transverse path, public road and park remain independently mapped."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "pending",
   "limitations": [
-    "The mapped shell and doorway locations control the horizontal fit. Roof and balcony heights are derived from proportions in the published architect section. Apron grades and risers are local estimates from retained terrain and daylight photographs.",
-    "The modeled scope covers the exterior solar canopy and two street-side doors."
+    "The outline, the two door positions and the lifts come from OpenStreetMap. The number and spacing of the bays, the storey height of 3.5 m, the height of the solar roof, the split between brick and concrete and the strip windows at the back are plain rules, not measurements.",
+    "No openly licensed photograph of the building was found, so the colors follow the materials the published texts name."
   ],
   "qaCameras": [
     {
@@ -173,11 +175,6 @@
         "roughness": 0.58,
         "metallic": 0.25
       },
-      "timber": {
-        "slot": "trim",
-        "graph": "wood_vertical",
-        "roughness": 0.72
-      },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
@@ -215,11 +212,6 @@
             "graph": "metal_painted",
             "roughness": 0.58,
             "metallic": 0.25
-          },
-          "timber": {
-            "slot": "trim",
-            "graph": "wood_vertical",
-            "roughness": 0.72
           },
           "roof": {
             "slot": "roof",
@@ -260,11 +252,6 @@
             "roughness": 0.58,
             "metallic": 0.25
           },
-          "timber": {
-            "slot": "trim",
-            "graph": "wood_vertical",
-            "roughness": 0.72
-          },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
@@ -286,10 +273,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4958,
-    "vertices": 9916,
-    "materials": 7,
-    "bytes": 420656,
-    "sha256": "sha256:09f721e8b0cad932034a5623658f31863d6ccd9f7b01b01ce1cba04df32cf784"
+    "triangles": 2986,
+    "vertices": 5972,
+    "materials": 6,
+    "bytes": 254540,
+    "sha256": "sha256:eca514ad40c79e03bfa41cffdc38634eaf2657b959a46de3e55445142a3bc3c0"
   }
 }

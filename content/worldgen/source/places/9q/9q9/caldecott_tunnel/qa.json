@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.caldecott_tunnel",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:8f199060571adafa40a0d0ea7eeca62207f1bf1a23d36c5cfa30c90676bcffdb",
@@ -38,24 +38,19 @@
   },
   "captureReportHash": "sha256:08c359c0fb5471ce7b05bc2eb6faeb55ff2063220ce374f42c41c6b8570310e1",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:e8c7567844e9ba7baee25f3cb5386f04d94c4c72f5649047b6b5d568e9fb7a1a",
-    "mapGeometryHash": "sha256:a8257afba7b697df6a98e44d4f5ef6e02593b05c31310dc5f57af09665a512d5",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:018bc2f5f77b746b366f6b5d9b444588d26a08be7f5c4319756a5e815a3a8a51",
-      "descriptorHash": "sha256:d3417c907aaba2275a2e01425b1c0b0cb3fc39746299bf3226ecc3cc20f4f31d",
-      "heightfieldHash": "sha256:2409f791fd5b9485b9e0ba7c8be2d65c0793f04385e60f1ea5cfaac93004ca75",
-      "providerDatumMeters": 228.4939,
-      "scopedRelativeRangeMeters": [
-        -13.5595,
-        217.2582
-      ],
-      "rangeBasis": "Independent1400mfield/141x141at10m/19881samples. Fixed west originalbore2frontapproach[20.27675980814147,528.1275532763736] and east[20.668721162807902,-578.6442379455807] chosen before terrain/geometry. Grid018bc2f5f77b746b366f6b5d9b444588d26a08be7f5c4319756a5e815a3a8a51 and heightPNG2409f791fd5b9485b9e0ba7c8be2d65c0793f04385e60f1ea5cfaac93004ca75 unchanged without flattening/resampling/fitting. East fixed provider approach274.9664m gives46.4725mrelative rise; common floor for each end is approximate, not a road/threshold/grade survey. Exact host terrain carving/contact remains unverified."
-    },
+    "inputHash": "sha256:8f199060571adafa40a0d0ea7eeca62207f1bf1a23d36c5cfa30c90676bcffdb",
+    "sourceHash": "sha256:fb4ba236d9da514f928cca8fc5f45e77157fb0aa7e9ea82e1ca6fb5c76fe9098",
+    "runtimeHash": "sha256:2470e2bee5d5c150f62c0476caa1c08cd9c9fdd730ef88998369232c3ce89f3c",
+    "placementHash": "sha256:9b9ecf6031dbaf68f173e91d588162f0ea88b4eb32dc929976806f2dae4e4586",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "caldecott-tunnel",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "All four original named Caldecott motorway ways9898614/782783447/782802221/782809091 retain22/21/14/14native vertices/eight actual endpoint mouths. Full bores3/4 native envelopes1011848635/1011848634 retained as width/identity controls. Both intrinsic west vent footprints471964237/105058294 and full native access bridge polygons1094966707/1094966708 retained at actual positions; their centerlines identify own deck support positions. Anchor[-122.2138829125,37.85822675], whole originalbore2axis heading-0.7368148829613466rad; individual end facade bearings follow native near-inside path. Exact1kmplan separation retained. No full-map eastern vent footprint was available, so hidden east subsidiary forms are photographic estimates rather than surveyed polygons. Active preview uses fixed west approach/replaceFootprint=false. Native paths do not certify thresholds/tunnel vertical grade/host carving; eastern rise is independent provider approximation."
+    "report": "placement-report.json",
+    "reportHash": "sha256:48c5eee29b2e6cdbf333193d6f9c7e2108cbf3775633f23cd0f92436adf6f914",
+    "notes": "The two mapped vent houses at the west end (way 471964237 over the first two bores, 405 m², and way 105058294 over the third, 391 m²) go and the model has both on the same outlines. Three small shapes over the mouths of the fourth bore go too (ways 471964197 and 471964196 at the west, 125 and 40 m², and way 1106712480 at the east, 178 m²); they stood across the open tunnel mouth, and the model has the portal walls and lining there but no house on top. The service building between the west portals and the east vent house over the first two bores have no part in the model and stay. The mouths lie on their mapped motorway lines. The floor of bores 1 to 3 meets the road in the west within about 1 m and in the east within 0.8 m. At the fourth bore the published ground falls from 231 m at the portal to 223 m within 45 m, so the wing wall hangs up to 3.1 m, and the curved service bridge stands 12 to 14 m over the road, with two pairs of piers that end 4 to 7.5 m above the ground. The approach of bores 3 and 4 needs a grade near 230 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

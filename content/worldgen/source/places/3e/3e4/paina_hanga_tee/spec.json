@@ -7,15 +7,16 @@
   "quality": "medium-fi-exterior",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -109.362,
-    "latitude": -27.166
+    "longitude": -109.3620571,
+    "latitude": -27.1656472
   },
-  "visualBrief": "An approximately ten-metre circle of low, dark volcanic stones with an open center. The portable model is a generic reconstruction of the Paina documented in front of Ahu Hanga Te’e at Vaihū.",
+  "visualBrief": "A circle about ten metres across of low, dark volcanic stones on the grass in front of Ahu Hanga Te’e. The stones stand close together, larger on the east side and smaller on the west, and a pair of stones marks the middle.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/3e/3e4/paina_hanga_tee/models/landmark.mjs",
     "export": "buildMaster"
   },
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Isla_de_Pascua,_Regi%C3%B3n_de_Valpara%C3%ADso,_Chile_-_panoramio_(3).jpg",
     "https://commons.wikimedia.org/wiki/File:Hanga_Te%27E_Moai_Alone_-_panoramio.jpg",
     "https://mauhenuarapanui.com/producto/vaihu/",
     "https://archaeologydataservice.ac.uk/archives/view/1004519/downloads.cfm?group=3593",
@@ -28,21 +29,29 @@
     "title": "Paina Stone Circle at Hanga Te’e",
     "asset": "molen.worldgen.structure.paina_hanga_tee",
     "anchor": [
-      -109.362,
-      -27.166
+      -109.3620571,
+      -27.1656472
     ],
     "heading": 0,
     "orientation": "fixed",
-    "datum": "sea-level",
-    "elevation": 4.086894,
+    "datum": "terrain",
+    "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -109.3620571,
+        -27.1656472
+      ],
+      "modelHeight": 0,
+      "basis": "The ground at the middle of the ring; the stones follow the planet terrain around it."
+    },
     "bounds": [
-      -109.3620757273189,
-      -27.16606737364631,
-      -109.3619242726811,
-      -27.16593262635369
+      -109.3621126,
+      -27.1656968,
+      -109.3620016,
+      -27.1655976
     ],
     "minLevel": 14,
-    "status": "draft",
+    "status": "preview",
     "replaceFootprint": false,
     "mapIdentity": {
       "names": [
@@ -53,10 +62,10 @@
       ],
       "maxDistance": 9
     },
-    "source": "https://mauhenuarapanui.com/producto/vaihu/",
-    "note": "The park operator documents the Paina ring and its approximately ten metre diameter; the model is a generic ring of that size. The contemporaneous coast and separate Ahu Hanga Te’e asset remain unaffected. Withdrawn on 2026-12-15: OpenStreetMap does not map this feature, and its earlier position was registered from commercial satellite imagery whose terms do not allow map data to be derived from it. The anchor is reduced to an approximate locality (rounded to 0.001°) and the placement is a draft until it is re-sourced from open data.",
+    "source": "https://commons.wikimedia.org/wiki/File:Isla_de_Pascua,_Regi%C3%B3n_de_Valpara%C3%ADso,_Chile_-_panoramio_(3).jpg",
+    "note": "OpenStreetMap does not map the ring. An open photograph of 18 October 2010 (Jorge Manriquez P., CC BY-SA 3.0) shows it from the road to the north-west, in front of the eight fallen moai. The eight moai are mapped (nodes 4797444529 to 4797444536); with the lens data in the picture they put the camera beside the mapped road, and the bearing of the ring together with its published diameter of about ten metres gives its middle, 28 m north of the mapped point of the platform. The place is good to about 7 m. The ring stands on the terrain. A ring has no front, so the heading is 0 (+X east, +Z south).",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:59703ccf47fcc3623dd5e00892e4d2f57c32a22018029dac3c9b602c07705b5e"
+    "mapGeometryHash": "sha256:2c7e459599898980765f3a52c51419f59596c7c74ae64f08b4f39343abac922d"
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -142,16 +151,44 @@
     {
       "name": "low-stone-rim",
       "position": [
-        -2.4,
+        8.6,
         0.95,
-        -6.5
+        -2.6
       ],
       "lookAt": [
-        0.5,
-        0.2,
-        -4.4
+        4.2,
+        0.1,
+        0.4
       ],
       "fov": 49
+    },
+    {
+      "name": "interior-stones",
+      "position": [
+        -1.6,
+        1.5,
+        -3.4
+      ],
+      "lookAt": [
+        0.1,
+        0.1,
+        -0.1
+      ],
+      "fov": 45
+    },
+    {
+      "name": "low-view-from-north-west",
+      "position": [
+        -13,
+        2.4,
+        -28
+      ],
+      "lookAt": [
+        0,
+        0.1,
+        0
+      ],
+      "fov": 20
     },
     {
       "name": "overhead-and-ground-fit",
@@ -169,37 +206,37 @@
     }
   ],
   "limitations": [
-    "The approximately 10 m ring follows the operator’s published diameter. Thirty-four nominal stones are distributed at equal angles with a small deterministic angle and radial variation. Their widths and exposed relief of approximately 0.14–0.28 m follow generic rules. The center stays clear because no open evidence establishes interior stones.",
-    "The muted dark gray-brown palette uses the licensed local field photograph. The individual stones are procedurally varied using the generic rules above.",
-    "The existing anchor marks the rounded Vaihū locality for review. The Paina’s center and orientation remain unverified, so its geographic review stays pending and the placement stays a draft.",
-    "Terrain and water reconstruct open context for the draft. The nearby Ahu, visitor rail, pathways and interpretive village are outside this model."
+    "The ring follows the published diameter of about 10 m. The open photograph shows it from 130 m, so number, size and place of the single stones follow a rule: 64 low stones in a close row, larger to the east, 0.06 to 0.26 m high.",
+    "The pair of stones in the middle is seen in the photograph; its height of about 0.34 m is measured there.",
+    "The position is solved from one photograph and eight mapped moai and is good to about 7 m.",
+    "The ground of the model follows the planet terrain, which falls about 0.3 m over the ring towards the sea. The nearby ahu, topknots, signs and paths are outside this model."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -5.048125267028809,
-      -0.20767468214035034,
-      -5.1965413093566895
+      -4.98640775680542,
+      -0.6411949992179871,
+      -5.07600212097168
     ],
     "max": [
-      5.065739154815674,
-      0.4918728172779083,
-      5.05241060256958
+      5.022375106811523,
+      0.3891308307647705,
+      5.058028697967529
     ]
   },
   "size": [
-    10.113864421844482,
-    0.6995474994182587,
-    10.24895191192627
+    10.008782863616943,
+    1.0303258299827576,
+    10.134030818939209
   ],
   "mesh": {
-    "triangles": 2142,
-    "vertices": 6426,
+    "triangles": 4158,
+    "vertices": 12474,
     "materials": 1,
-    "bytes": 258588,
-    "sha256": "sha256:e9a24f3eab61e321b443241df6e20946e749a7aa21d0ab569a82a5ef405666f1"
+    "bytes": 500512,
+    "sha256": "sha256:54e3e66d5903aebb97908f569bbe2d83dda3890fe01ba2771a9c176bb823e9b8"
   },
   "sharedSurfaces": [
     {

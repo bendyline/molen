@@ -1,5 +1,11 @@
 # Oriole Park at Camden Yards
 
-Original medium-fi model of the Baltimore baseball park and its eight-story B&O Warehouse. The field, open outfield, brick arches, green seating and Warehouse rhythm are modeled with distinct exterior surfaces. Both the stadium and Warehouse geographic centers inform the draft.
+Original medium-fi model of the Baltimore ballpark and the B&O Warehouse behind right field. The model has the sunken field, three decks of green seats, the brick arcade with its roofed stair towers, the entrance behind home plate, the scoreboard with its clock, the floodlight racks and the Warehouse along Eutaw Street.
 
-Exact perimeter, bearing and per-structure ground levels remain pending native placement review.
+- `models/geometry.mjs` holds the plan and all heights. Y = 0 is the street, 11.1 m above sea level. The field lies 5.7 m lower.
+- `OPENING` in the recipe is the ground opening. The same outline stands in `authoring.json` and in the placement record. Change all three together.
+- The Warehouse is part of this model. The placement removes its mapped block and the mapped ballpark.
+
+Run `node content/worldgen/source/places/dq/dqc/oriole_park_at_camden_yards/models/generate.mjs` to rebuild the master.
+
+Sources and estimates: [open-review.md](reference-rights/open-review.md).

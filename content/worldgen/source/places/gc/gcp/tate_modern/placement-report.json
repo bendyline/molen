@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tate_modern",
   "inputHash": "sha256:ea539a93ddc126535ac83be1b8679bde69cc39812c8452ef059049f144bfeae2",
+  "sourceHash": "sha256:93df0c2fe12dbecabd133e0f30e6457a5eee85889aaf86a7ef80836f7f56d0c9",
+  "runtimeHash": "sha256:9cc791cdfb4e3170c7e3404f1045730d713c1cd3b99c391a6fe0086ac70ab424",
   "placementHash": "sha256:6d287de5e003527a1e26419ef1c64b93c41483fa8b18a360be4880011dc1fbce",
   "entry": {
     "id": "tate.modern",
@@ -132,5 +134,148 @@
     "source": "https://www.openstreetmap.org/way/24642569",
     "note": "The outline takes in the museum (way 24642569) with its parts and the attached substation, as mapped in the 2026-11-27 tiles (footprint.json). The glass front of the west entrance stands 4 m outside it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tate.modern",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tate.modern",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -4.6,
+    "baseElevation": 5,
+    "groundAtAnchor": 5,
+    "siteGrades": [
+      "Tate Modern"
+    ],
+    "planM2": 14744,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.965,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/24642569",
+          "id": 35184396731401,
+          "areaM2": 13167,
+          "covered": 1
+        },
+        {
+          "osm": "way/123075369",
+          "id": 35184495164201,
+          "areaM2": 10641,
+          "covered": 1
+        },
+        {
+          "osm": "way/123075376",
+          "id": 35184495164208,
+          "areaM2": 2782,
+          "covered": 1
+        },
+        {
+          "osm": "way/447385309",
+          "id": 35184819474141,
+          "areaM2": 1057,
+          "covered": 1
+        },
+        {
+          "osm": "way/542122683",
+          "id": 35184914211515,
+          "areaM2": 824,
+          "covered": 1
+        },
+        {
+          "osm": "way/542122680",
+          "id": 35184914211512,
+          "areaM2": 429,
+          "covered": 1
+        },
+        {
+          "osm": "way/542122684",
+          "id": 35184914211516,
+          "areaM2": 350,
+          "covered": 1
+        },
+        {
+          "osm": "way/542122685",
+          "id": 35184914211517,
+          "areaM2": 327,
+          "covered": 1
+        },
+        {
+          "osm": "way/542253509",
+          "id": 35184914342341,
+          "areaM2": 322,
+          "covered": 1
+        },
+        {
+          "osm": "way/542122681",
+          "id": 35184914211513,
+          "areaM2": 145,
+          "covered": 1
+        },
+        {
+          "osm": "way/123075366",
+          "id": 35184495164198,
+          "areaM2": 133,
+          "covered": 1
+        },
+        {
+          "osm": "way/1391642134",
+          "id": 35185763730966,
+          "areaM2": 49,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376067954,
+        "osm": "way/3979122",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184452483106,
+        "osm": "way/80394274",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5,
+      "groundAtAnchor": 5,
+      "gapP50": -1.2,
+      "gapMax": -0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped museum and all its parts with an overlap of 0.965 and a centre offset of 0.8 m; the west entrance front stands 4 m outside it. No generic mapped block is left inside. The foundation reaches at least 0.4 m below the graded ground along the whole rim on both terrains. Only 7 m of a footway end and 4 m of a tunnel footway touch the plan, and the chimney faces the river and the Millennium Bridge as mapped."
 }

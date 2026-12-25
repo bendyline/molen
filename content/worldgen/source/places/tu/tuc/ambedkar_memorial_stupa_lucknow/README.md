@@ -1,9 +1,7 @@
 # Ambedkar Memorial Stupa
 
-A red sandstone memorial podium leads to four axial portals around the domed stupa, with lower domes giving the footprint a petal silhouette.
+The domed stupa in the Ambedkar Memorial Park in Gomti Nagar, Lucknow: four broad stairs climb a sandstone hill to a terrace with one large and four small domes.
 
-The source is the central stupa and the immediate plinth. The two newer separate large domes, museum, elephant avenue and rest of the park are excluded.
-
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The model covers the stupa and its paved square. The plan is the outline in OpenStreetMap; heights and colours come from open photographs. See the [open review](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/tu/tuc/ambedkar_memorial_stupa_lucknow/models/generate.mjs`

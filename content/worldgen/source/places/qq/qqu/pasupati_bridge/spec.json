@@ -6,35 +6,35 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 107.606,
-    "latitude": -6.899444
+    "longitude": 107.6059704,
+    "latitude": -6.8994836
   },
-  "visualBrief": "An asymmetric single octagonal pylon, short western harp and long eastern fan over a broad precast roadway and concrete end piers.",
+  "visualBrief": "The cable-stayed part of the Pasupati flyover: one tall concrete pylon in the median whose upper half is clad in red-brown blades with an open slot between them, nine white cables with red-brown sleeves fanning out to the east, five parallel pairs of gray cables to the west, and a broad deck with gray-green barriers on paired, flared piers.",
   "size": [
-    37.91999816894531,
-    58.57000017166138,
-    307.60000228881836
+    258.5,
+    58.600000858306885,
+    37.91999816894531
   ],
   "actualBounds": {
     "min": [
-      -18.959999084472656,
-      -5.570000171661377,
-      -57.29999923706055
+      -55,
+      -5.400000095367432,
+      -18.959999084472656
     ],
     "max": [
-      18.959999084472656,
-      53,
-      250.3000030517578
+      203.5,
+      53.20000076293945,
+      18.959999084472656
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z toward the long eastern cable span and east viaduct receivers",
-    "origin": "Approximate primary pylon at foot grade"
+    "front": "+X runs along the bridge to the east-northeast, toward the long span. +Z looks south-southeast",
+    "origin": "Foot of the pylon on the axis of the bridge"
   },
   "sourceFacts": [
-    "ITB’s as-built study identifies the 303 m unit W1–Pylon–E1–E4, typical 30.83 m deck, 53 m pylon, 17.71 m deck and 19 cable positions.",
-    "The signed 55 m west / 106 m east stayed spans account for the 161 m visually defining cable crossing."
+    "The study of the bridge from its as-built drawings names pier W1, the pylon and piers E1 to E4, spans of 55, 106, 53, 44.5 and 44.5 m, a typical deck width of 30.83 m, 37.92 m at the western end, a pylon of 53 m with the girder at 17.71 m, ten western cables in two planes and nine eastern cables.",
+    "The model covers W1 to E3, 258.5 m. The ramps fork off at both ends."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -61,63 +61,79 @@
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      107.606,
-      -6.899444
+      107.6059704,
+      -6.8994836
     ],
-    "heading": 2.022246,
+    "heading": 0.5149,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/List_of_bridges_in_Indonesia",
+    "source": "https://www.openstreetmap.org/way/416528157",
     "orientationPolicy": "approximate-visualization",
-    "note": "Public bridge reference and independent engineering corridor coordinate give a draft axis. Pylon-foot grade, exact pylon GPS, receivers and road joins remain pending."
+    "note": "The axis lies midway between the mapped roadways 416528156 and 416528157. The pylon stands in the gap between two mapped sports courts under the bridge, and the published spans then reach the mapped forks of the ramps at both ends."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The eastern receiver lengths, support footing grade and subtle road flare outside the documented key span are approximations.",
-    "The model stops at the 303 m structural study unit. The wider 2.45–2.8 km urban flyover approaches and adjacent roads are excluded."
+    "The height of the piers follows open terrain and the published pier height of 20.99 m at E1, not a survey.",
+    "The road is drawn level; its slight slope is not known.",
+    "Lamps, floodlight posts and road signs are left out.",
+    "The span E3 to E4 and the rest of the 2.8 km flyover are drawn from the map."
   ],
   "qaCameras": [
     {
-      "name": "two-cable-planes",
+      "name": "road-to-the-pylon",
       "position": [
-        272,
         104,
-        219
+        22.5,
+        9.5
       ],
       "lookAt": [
         0,
-        20,
-        97
+        33,
+        0
       ],
-      "fov": 49
+      "fov": 55
     },
     {
-      "name": "pylon-under-deck",
+      "name": "pylon-and-cables",
       "position": [
-        55,
-        4,
-        76
+        -70,
+        62,
+        -95
       ],
       "lookAt": [
-        0,
-        23,
-        12
+        14,
+        27,
+        0
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "west-harp-and-east-receivers",
+      "name": "from-the-river-park",
       "position": [
-        -191,
-        76,
-        -149
+        62,
+        3,
+        66
       ],
       "lookAt": [
-        0,
-        21,
-        52
+        8,
+        22,
+        0
       ],
-      "fov": 47
+      "fov": 58
+    },
+    {
+      "name": "whole-bridge",
+      "position": [
+        190,
+        75,
+        190
+      ],
+      "lookAt": [
+        70,
+        18,
+        0
+      ],
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -129,26 +145,28 @@
       "wall": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.87
+        "roughness": 0.87,
+        "metallic": 0
       },
       "surface": {
         "slot": "roof",
         "localRef": "palette:#ffffff",
-        "name": "Muted asphalt and pavement markings",
-        "roughness": 0.91
+        "name": "Asphalt and lane paint",
+        "roughness": 0.92,
+        "metallic": 0
       },
       "rail": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.55,
-        "metallic": 0.24
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "cable": {
         "slot": "trim",
         "localRef": "palette:#ffffff",
-        "name": "Wrapped stayed-bridge cables",
-        "roughness": 0.39,
-        "metallic": 0.19
+        "name": "White cable tubes and red-brown sleeves",
+        "roughness": 0.5,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -158,26 +176,28 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.87
+            "roughness": 0.87,
+            "metallic": 0
           },
           "surface": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Muted asphalt and pavement markings",
-            "roughness": 0.91
+            "name": "Asphalt and lane paint",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "rail": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.24
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "cable": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
-            "name": "Wrapped stayed-bridge cables",
-            "roughness": 0.39,
-            "metallic": 0.19
+            "name": "White cable tubes and red-brown sleeves",
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -188,26 +208,28 @@
           "wall": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.87
+            "roughness": 0.87,
+            "metallic": 0
           },
           "surface": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "Muted asphalt and pavement markings",
-            "roughness": 0.91
+            "name": "Asphalt and lane paint",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "rail": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.55,
-            "metallic": 0.24
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "cable": {
             "slot": "trim",
             "localRef": "palette:#ffffff",
-            "name": "Wrapped stayed-bridge cables",
-            "roughness": 0.39,
-            "metallic": 0.19
+            "name": "White cable tubes and red-brown sleeves",
+            "roughness": 0.5,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -218,10 +240,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2496,
-    "vertices": 5364,
+    "triangles": 4432,
+    "vertices": 8864,
     "materials": 4,
-    "bytes": 225748,
-    "sha256": "sha256:f71a921acbe2b201cdecae8ad21cd1e7dd8ecf62770c73978a1328c75c725d03"
+    "bytes": 374968,
+    "sha256": "sha256:d7ae2f334e57aa0f1e7048f840930d89d282e4ef7d4b7e387572c1274a46cf6d"
   }
 }

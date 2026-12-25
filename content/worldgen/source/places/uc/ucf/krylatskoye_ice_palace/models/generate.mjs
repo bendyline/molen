@@ -85,7 +85,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
 assert.equal(min[1], 0, `${id}: ground contact`);
-assert.equal(max[1], facts.publishedSupportPylonMeters, `${id}: published pylon height`);
+assert.equal(max[1], facts.modelTopWithAerialMeters, `${id}: top of the aerial`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');

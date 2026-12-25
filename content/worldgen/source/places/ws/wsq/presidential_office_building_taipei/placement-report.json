@@ -1,0 +1,166 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.presidential_office_building_taipei",
+  "inputHash": "sha256:2e6e79e2b2ac67a84e3b84f0cf6535003d14c99fe9f8ad02515010a7b7a703b8",
+  "sourceHash": "sha256:5641ebb17947f0e721b17ac603e340a4d02f7798d6d1ebf7bce4588a08f25edf",
+  "runtimeHash": "sha256:2ca4bf5dfbe34261c0e56180e074e7054a0ecadd37622ef35c00dfdfe151d70b",
+  "placementHash": "sha256:34023142a8c2769ac8682b35f33c8a994780f2251b90891e09480f57b7f3542d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "presidential-office-building-taipei",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "presidential-office-building-taipei",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 85.2,
+    "baseElevation": 12.1,
+    "groundAtAnchor": 12.1,
+    "siteGrades": [
+      "Presidential Office Building, Taipei, block and forecourt"
+    ],
+    "planM2": 8304,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.897,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "relation/206817",
+          "id": 52776558340065,
+          "areaM2": 7411,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19378990",
+          "id": 52776577512238,
+          "areaM2": 6319,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563951",
+          "id": 35185788652783,
+          "areaM2": 980,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563952",
+          "id": 35185788652784,
+          "areaM2": 306,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563942",
+          "id": 35185788652774,
+          "areaM2": 300,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563941",
+          "id": 35185788652773,
+          "areaM2": 190,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563947",
+          "id": 35185788652779,
+          "areaM2": 83,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563946",
+          "id": 35185788652778,
+          "areaM2": 82,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563948",
+          "id": 35185788652780,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563949",
+          "id": 35185788652781,
+          "areaM2": 80,
+          "covered": 1
+        },
+        {
+          "osm": "way/368582924",
+          "id": 35184740671756,
+          "areaM2": 51,
+          "covered": 1
+        },
+        {
+          "osm": "way/1416563938",
+          "id": 35185788652770,
+          "areaM2": 79,
+          "covered": 0.59
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184625252669,
+        "osm": "way/253163837",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184641877786,
+        "osm": "way/269788954",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184604767577,
+        "osm": "way/232678745",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35185026739655,
+        "osm": "way/654650823",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 316
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.35,
+      "gapP95": 1.5,
+      "gapMax": 1.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12.1,
+      "groundAtAnchor": 12.1,
+      "gapP50": -0.35,
+      "gapMax": 1.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "The setting takes away the mapped building (relations 206817 and 19378990 with towers, entrance roofs and the central hall, 60 m at the tallest), which stood inside the arcades. The model covers it with an overlap of 0.897 and a centre offset of 1.2 m, and both courts stay open. Two small porches go with it: the one in the west is a little rounder on the map than in the model, 33 m2 lie outside. The guard house before the eastern front and the service blocks in the south stay. The site grade makes block and forecourt level at 12.1 m, so the ground meets the base all round on both terrains. The red dots along the north wall are a facade layer that begins 1.5 m above the ground; the wall itself behind it reaches 2.9 m into it."
+}

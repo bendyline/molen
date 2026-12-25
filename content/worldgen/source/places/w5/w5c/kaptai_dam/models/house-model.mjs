@@ -1,4 +1,4 @@
-/** Entire Kaptai earthfill dam, sixteen radial gates and western five-unit powerhouse. */
+/** Entire Kaptai earthfill dam, sixteen radial gates and the two halls of the western power station. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -371,178 +371,142 @@ function spillway(o, lod) {
         );
   }
 }
-function pipe(o, a, b, r, n) {
-  const d = b.map((v, i) => v - a[i]),
-    l = Math.hypot(...d),
-    axis = d.map((v) => v / l),
-    U = [0, 0, 1],
-    V = [axis[1], -axis[0], 0],
-    ring = (c) =>
-      Array.from({ length: n }, (_, i) => {
-        const t = (i * 2 * Math.PI) / n;
-        return c.map((v, k) => v + r * (U[k] * Math.cos(t) + V[k] * Math.sin(t)));
-      }),
-    A = ring(a),
-    B = ring(b);
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n,
-      norm = A[i].map((v, k) => v - a[k]);
-    face(o, 'gate', [A[i], A[j], B[j], B[i]], norm);
-  }
-  face(
-    o,
-    'gate',
-    A,
-    axis.map((v) => -v),
-  );
-  face(o, 'gate', B, axis);
-}
-export const plantPoint = (u, v, y) => {
-  const H = P.powerhouse;
-  return [H.center[0] + H.U[0] * u + H.V[0] * v, y, H.center[1] + H.U[1] * u + H.V[1] * v];
-};
-function powerhouse(o, lod) {
-  const H = P.powerhouse,
+/** A point of a station block: `u` along it, `v` toward the river (or, for the intake, the lake). */
+const blockPoint = (H, u, v, y) => [
+  H.center[0] + H.U[0] * u + H.V[0] * v,
+  y,
+  H.center[1] + H.U[1] * u + H.V[1] * v,
+];
+function hall(o, H, lod) {
+  const T = P.powerhouse,
+    { floor, wallTop, ridge, deckDepth, deckTop } = T,
+    at = (u, v, y) => blockPoint(H, u, v, y),
     L = H.length / 2,
-    D = H.depth / 2;
-  block(o, 'concrete', H.center, H.U, H.V, H.length + 2, H.depth + 2, P.floor, H.floor);
-  block(o, 'concrete', H.center, H.U, H.V, H.length, H.depth, H.floor, H.wallTop);
-  for (const side of [-1, 1])
+    D = H.depth / 2,
+    bay = H.length / H.units,
+    out = (side) => [side * H.V[0], 0, side * H.V[1]];
+  block(o, 'concrete', H.center, H.U, H.V, H.length + 2, H.depth + 2, P.floor, floor);
+  block(o, 'concrete', H.center, H.U, H.V, H.length, H.depth, floor, wallTop);
+  for (const side of [-1, 1]) {
     face(
       o,
       'metal',
-      [
-        plantPoint(-L, 0, H.ridge),
-        plantPoint(L, 0, H.ridge),
-        plantPoint(L, side * D, H.wallTop),
-        plantPoint(-L, side * D, H.wallTop),
-      ],
+      [at(-L, 0, ridge), at(L, 0, ridge), at(L, side * D, wallTop), at(-L, side * D, wallTop)],
       [side * H.V[0], 1, side * H.V[1]],
       rgb('707d80'),
     );
-  for (const side of [-1, 1])
     face(
       o,
       'concrete',
-      [
-        plantPoint(side * L, -D, H.wallTop),
-        plantPoint(side * L, D, H.wallTop),
-        plantPoint(side * L, 0, H.ridge),
-      ],
+      [at(side * L, -D, wallTop), at(side * L, D, wallTop), at(side * L, 0, ridge)],
       [side * H.U[0], 0, side * H.U[1]],
     );
-  block(
-    o,
-    'concrete',
-    H.intakeCenter,
-    H.U,
-    H.V,
-    H.intakeLength,
-    H.intakeDepth,
-    H.intakeBottom,
-    H.intakeTop,
-  );
-  const bay = H.length / H.units;
+  }
+  // Deck over the draft tubes, on the river side of every hall.
+  const deck = at(0, D + 1 + deckDepth / 2, 0);
+  block(o, 'crown', [deck[0], deck[2]], H.U, H.V, H.length + 2, deckDepth, P.floor, deckTop);
   for (let i = 0; i < H.units; i++) {
     const u = -L + (i + 0.5) * bay,
-      z = H.center[1] + u;
-    pipe(
-      o,
-      [H.intakeCenter[0] - H.intakeDepth / 2, H.penstockTop, z],
-      [H.center[0] + D, H.penstockBottom, z],
-      H.penstockRadius,
-      [8, 12, 20, 32][lod],
-    );
-    for (const side of [-1, 1]) {
-      const n = [side * H.V[0], 0, side * H.V[1]],
-        p = (a, y) => plantPoint(a, side * (D + 0.025), y);
-      face(
-        o,
-        'window',
-        [
-          p(u - bay * 0.34, H.wallTop - 5.5),
-          p(u + bay * 0.34, H.wallTop - 5.5),
-          p(u + bay * 0.34, H.wallTop - 1.5),
-          p(u - bay * 0.34, H.wallTop - 1.5),
-        ],
-        n,
-      );
-      if (lod) {
-        for (const a of [u - bay * 0.34, u + bay * 0.34])
-          beam(o, 'concrete', p(a, H.floor), p(a, H.wallTop), 0.5, 0.5, colors.concrete);
-        for (let j = 1; j < [0, 2, 4, 6][lod]; j++)
-          beam(
-            o,
-            'metal',
-            p(u - bay * 0.34 + (bay * 0.68 * j) / [1, 2, 4, 6][lod], H.wallTop - 5.5),
-            p(u - bay * 0.34 + (bay * 0.68 * j) / [1, 2, 4, 6][lod], H.wallTop - 1.5),
-            0.09,
-            0.12,
-            colors.metal,
-          );
-      }
-    }
-    const outletX = H.center[0] - D - 0.03;
+      w = bay * 0.34,
+      gateFace = D + 1 + deckDepth + 0.05;
     face(
       o,
       'gate',
       [
-        [outletX, H.floor + 0.8, z - 4],
-        [outletX, H.floor + 0.8, z + 4],
-        [outletX, H.floor + 4.2, z + 4],
-        [outletX, H.floor + 4.2, z - 4],
+        at(u - 5, gateFace, deckTop - 4.6),
+        at(u + 5, gateFace, deckTop - 4.6),
+        at(u + 5, gateFace, deckTop - 0.8),
+        at(u - 5, gateFace, deckTop - 0.8),
       ],
-      [-1, 0, 0],
+      out(1),
       rgb('283d40'),
     );
-    if (lod > 1)
+    for (const side of [-1, 1]) {
+      const p = (a, y, off = 0.04) => at(a, side * (D + off), y);
+      face(
+        o,
+        'window',
+        [
+          p(u - w, wallTop - 5.5),
+          p(u + w, wallTop - 5.5),
+          p(u + w, wallTop - 1.5),
+          p(u - w, wallTop - 1.5),
+        ],
+        out(side),
+      );
+      if (!lod) continue;
+      for (const a of [u - w - 0.3, u + w + 0.3])
+        beam(o, 'concrete', p(a, floor, 0.1), p(a, wallTop - 0.05, 0.1), 0.5, 0.5, colors.concrete);
+      for (let k = 1; k < [0, 2, 4, 6][lod]; k++) {
+        const a = u - w + (w * 2 * k) / [1, 2, 4, 6][lod];
+        beam(o, 'metal', p(a, wallTop - 5.5), p(a, wallTop - 1.5), 0.09, 0.12, colors.metal);
+      }
+    }
+    if (lod) {
+      const q = (a, y) => at(u + a, D + 1 + deckDepth - 1.4, y);
+      beam(o, 'metal', q(-5, deckTop + 4), q(5, deckTop + 4), 0.3, 0.4, colors.metal);
+      for (const a of [-4.8, 4.8])
+        beam(o, 'metal', q(a, deckTop), q(a, deckTop + 4), 0.3, 0.3, colors.metal);
+    }
+  }
+  if (lod > 1)
+    for (const u of [
+      -L,
+      L,
+      ...Array.from({ length: H.units }, (_, i) => -L + (i + 0.5) * bay),
+    ])
       for (const side of [-1, 1])
         beam(
           o,
           'metal',
-          plantPoint(u, 0, H.ridge + 0.05),
-          plantPoint(u, side * D, H.wallTop + 0.05),
-          0.08,
-          0.12,
+          at(u, 0, ridge + 0.05),
+          at(u, side * D, wallTop + 0.05),
+          0.1,
+          0.14,
           colors.metal,
         );
+}
+/** The intake at the lake: five gated bays under one deck. The water runs on under the hill. */
+function intake(o, lod) {
+  const I = P.powerhouse.intake,
+    at = (u, v, y) => blockPoint(I, u, v, y),
+    bay = I.length / I.bays,
+    D = I.depth / 2;
+  block(o, 'concrete', I.center, I.U, I.V, I.length, I.depth, I.bottom, I.top);
+  for (let i = 0; i < I.bays; i++) {
+    const u = -I.length / 2 + (i + 0.5) * bay;
+    face(
+      o,
+      'gate',
+      [
+        at(u - 3.6, D + 0.05, I.bottom + 1),
+        at(u + 3.6, D + 0.05, I.bottom + 1),
+        at(u + 3.6, D + 0.05, I.top - 1.6),
+        at(u - 3.6, D + 0.05, I.top - 1.6),
+      ],
+      [I.V[0], 0, I.V[1]],
+      rgb('283d40'),
+    );
+    const c = at(u, D - 2.4, 0);
+    block(o, 'gate', [c[0], c[2]], I.U, I.V, 6, 2.6, I.top, I.top + 1.6);
     if (lod) {
-      const c = [H.intakeCenter[0], z];
-      block(o, 'gate', c, H.U, H.V, 7, 3, H.intakeTop + 0.1, H.intakeTop + 1.6);
+      const q = (a, y) => at(u + a, D - 2.4, y);
+      beam(o, 'metal', q(-4, I.top + 5), q(4, I.top + 5), 0.3, 0.4, colors.metal);
+      for (const a of [-3.8, 3.8])
+        beam(o, 'metal', q(a, I.top), q(a, I.top + 5), 0.3, 0.3, colors.metal);
+    }
+  }
+  if (lod)
+    for (const v of [-D + 0.2, D - 0.2])
       beam(
         o,
         'metal',
-        [c[0] - 3, H.intakeTop + 3, c[1] - 4],
-        [c[0] - 3, H.intakeTop + 3, c[1] + 4],
-        0.16,
-        0.22,
+        at(-I.length / 2, v, I.top + 1.05),
+        at(I.length / 2, v, I.top + 1.05),
+        0.07,
+        0.08,
         colors.metal,
       );
-      for (const q of [-4, 4])
-        beam(
-          o,
-          'metal',
-          [c[0] - 3, H.intakeTop, c[1] + q],
-          [c[0] - 3, H.intakeTop + 3, c[1] + q],
-          0.16,
-          0.2,
-          colors.metal,
-        );
-    }
-  }
-  if (lod > 1) {
-    for (const u of [-L, L])
-      for (const side of [-1, 1])
-        beam(
-          o,
-          'metal',
-          plantPoint(u, 0, H.ridge + 0.05),
-          plantPoint(u, side * D, H.wallTop + 0.05),
-          0.1,
-          0.16,
-          colors.metal,
-        );
-  }
 }
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
@@ -553,19 +517,19 @@ export function buildHouse(o, _f, lod = 3) {
   spillway(o, lod);
   componentEvidence.push('complete-original-leftbank-spillway-envelope-all-sixteen-radial-gates');
   componentEvidence.push('full-spillway-bridge-piers-hoists-downstream-chute-and-apron');
-  powerhouse(o, lod);
-  componentEvidence.push('whole-western-five-unit-powerhouse-all-walls-and-entire-roof');
-  componentEvidence.push('whole-five-bay-intake-all-five-penstocks-and-tailrace-outlets');
+  for (const H of P.powerhouse.halls) hall(o, H, lod);
+  componentEvidence.push('two-mapped-station-halls-with-five-unit-bays-and-draft-tube-decks');
+  intake(o, lod);
+  componentEvidence.push('five-bay-intake-on-the-nearest-lake-shore');
 }
 export const houseSkyline = (o, f) => buildHouse(o, f, 0),
   houseDistrict = (o, f) => buildHouse(o, f, 1),
   houseStreet = (o, f) => buildHouse(o, f, 2),
   houseCloseup = (o, f) => buildHouse(o, f, 3);
 const root = 'content/worldgen/source/places/w5/w5c/kaptai_dam',
-  camera = [1300, 850, 1380],
-  look = [230, -2, 75],
-  B = P.spillway.basis,
-  H = P.powerhouse;
+  camera = [1150, 900, 1500],
+  look = [-20, -2, 20],
+  B = P.spillway.basis;
 export const houseModel = {
   key: P.model,
   id: P.model,
@@ -606,9 +570,9 @@ export const houseModel = {
       lookAt: [B.center[0], -3, B.center[1] + 30],
     },
     {
-      name: 'whole-western-five-unit-powerhouse-and-intake',
-      position: [H.center[0] - 145, 95, H.center[1] + 170],
-      lookAt: [H.center[0] + 30, -9, H.center[1]],
+      name: 'western-station-two-halls-and-intake',
+      position: [-1130, 75, 90],
+      lookAt: [-880, -8, -100],
     },
     {
       name: 'complete-original-curved-main-embankment-crest',

@@ -2,6 +2,6 @@
 
 ![Javett Art Centre Bridge Gallery in World Explorer](preview.png)
 
-The Mapungubwe vault sits beside Museum Square. The perforated Bridge Gallery crosses Lynnwood Road to a pointed canopy and stair at the Hatfield Art Square.
+The Mapungubwe vault, a blunt block of raw board-marked concrete with leaning walls, sits beside Museum Square and a steel pergola. The perforated Bridge Gallery crosses Lynnwood Road to a pointed canopy and stair at the Hatfield Art Square.
 
-The [geometry review](geometry-review.md) describes the reconstruction and reference dimensions. The [native placement review](native-placement-review.json) records the road clearance, both campus approaches and the exact hashes.
+The [open review](reference-rights/open-review.md) lists the openly licensed photograph and what was not seen. The [geometry review](geometry-review.md) describes the reconstruction and reference dimensions. The [native placement review](native-placement-review.json) records the road clearance, both campus approaches and the exact hashes.

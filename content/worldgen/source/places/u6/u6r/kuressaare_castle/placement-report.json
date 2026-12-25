@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kuressaare_castle",
-  "inputHash": "sha256:ed23fd93dc9ea43578451a2d9db31f9598486435505ea91c18ed9bf6af04b6e4",
-  "placementHash": "sha256:4410a54c999a1a51459581bf75b892bfe3745a1295ed1f0087d197fdd26115f3",
+  "inputHash": "sha256:4380ca38c2e62080abd8671ef87ae26f74d0f3cbecb26f2444131072cfe047dd",
+  "sourceHash": "sha256:1062865644bd7a7cd9efc2959e7003b36993727591534b92379a4a66157eb6ab",
+  "runtimeHash": "sha256:f470f1d955f92518272ed3a0080be4cf74dda7b8b7d78aff409df038c16aa72d",
+  "placementHash": "sha256:e0bd4df7f18f068b581f3465c6741409de5770c010ad82023f89489b85306ce6",
   "entry": {
     "id": "kuressaare.castle",
     "title": "Kuressaare Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q1768091",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         22.479324007,
@@ -33,5 +35,80 @@
     "source": "https://www.openstreetmap.org/relation/414356",
     "note": "Two inspected aerial pictures confirm the square stone convent, open court, inward-sloping red roofs, massive Sturvolt and slender Tall Hermann. Standard viewer PMTiles and cached building outline set location and signed tower/gate orientation. The flat site varies by less than1m at sampled corners; a reconstructed0.6m working rise and bounded foundation skirts clear that coarse surface. Anchor 22.479324007,58.246897902; heading -0.563076620916; standard PMTiles datum 9.787413303227948m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kuressaare.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kuressaare.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -32.3,
+    "baseElevation": 9.82,
+    "groundAtAnchor": 9.82,
+    "siteGrades": [],
+    "planM2": 1754,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.927,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/414356",
+          "id": 52776558547604,
+          "areaM2": 1647,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184411953281,
+        "osm": "way/39864449",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184610067426,
+        "osm": "way/237978594",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.53,
+      "gapP95": -1.46,
+      "gapMax": -1.44,
+      "zeroMin": -0.55,
+      "zeroP50": 0.11,
+      "zeroMax": 0.65,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.77,
+      "groundAtAnchor": 9.77,
+      "gapP50": -1.52,
+      "gapMax": -1.47,
+      "zeroMin": -0.57,
+      "zeroP50": 0.08,
+      "zeroMax": 0.62,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The one mapped building, the convent house (relation/414356, 1647 m2), is now replaced; 99 % of it lies under the model and nothing stays inside. Outlines agree closely (overlap 0.93, centers 0.2 m apart), the four corners and the open court coincide. A footpath runs into the court through the gate passage, as mapped. Base stands on level ground (terrain 0.6 m below to 0.65 m above the zero level); the foundation ends 1.4 to 1.6 m under it on all sides."
 }

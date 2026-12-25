@@ -1,0 +1,135 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hospital_de_sant_pau",
+  "inputHash": "sha256:468fd79ce553385b22dedbf2d7263098ddf7e636c111131fccfcb9799b3cb834",
+  "sourceHash": "sha256:0b9c42c71b93c86d9147b3c304f55efe884a524515ae7f3888f55ca79c4c543d",
+  "runtimeHash": "sha256:624baf4fffc6db062b5a8f2f962204ad9d1606e3dcb41a8c68c7c1ab57049d66",
+  "placementHash": "sha256:528f95b98dd421b82e312be1fd99e6dc6d1d8f4d13bcee65ff453a66e7204292",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hospital-de-sant-pau",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hospital-de-sant-pau",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 70.45,
+    "groundAtAnchor": 70.45,
+    "siteGrades": [],
+    "planM2": 1326,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.825,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 1.8,
+      "buildings": [
+        {
+          "osm": "relation/7422829",
+          "id": 52776565556077,
+          "areaM2": 670,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/288931980",
+          "id": 35184661020812,
+          "areaM2": 472,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/644575961",
+          "id": 35185016664793,
+          "areaM2": 178,
+          "covered": 1
+        },
+        {
+          "osm": "way/644575960",
+          "id": 35185016664792,
+          "areaM2": 167,
+          "covered": 1
+        },
+        {
+          "osm": "way/644575957",
+          "id": 35185016664789,
+          "areaM2": 163,
+          "covered": 0.87
+        },
+        {
+          "osm": "way/644571041",
+          "id": 35185016659873,
+          "areaM2": 109,
+          "covered": 1
+        },
+        {
+          "osm": "way/644571044",
+          "id": 35185016659876,
+          "areaM2": 97,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/644571039",
+          "id": 35185016659871,
+          "areaM2": 95,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/951255382",
+          "id": 35185323344214,
+          "areaM2": 85,
+          "covered": 1
+        },
+        {
+          "osm": "way/644575962",
+          "id": 35185016664794,
+          "areaM2": 69,
+          "covered": 1
+        },
+        {
+          "osm": "way/644571094",
+          "id": 35185016659926,
+          "areaM2": 68,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/644571051",
+          "id": 35185016659883,
+          "areaM2": 17,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.33,
+      "gapP95": -0.67,
+      "gapMax": -0.38,
+      "zeroMin": -4.89,
+      "zeroP50": -0.87,
+      "zeroMax": 2.22,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 71.38,
+      "groundAtAnchor": 71.38,
+      "gapP50": -2.25,
+      "gapMax": -0.34,
+      "zeroMin": -4.65,
+      "zeroP50": -1.01,
+      "zeroMax": 2.26,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The two pavilions lie on their mapped outlines: Operations on way 288931980 (99 % covered) and Carme on relation 7422829 (96 %), both among the other mapped pavilions, which stay as they are. The overlap of 0.83 comes from the south side of the Carme ward, which the model draws up to about 3 m wider than the map. The Operations front with the porch faces south to the garden, and no road crosses either plan. The ground falls about 0.1 m per metre toward the east. The three porch columns of the Operations pavilion ended 0.45 to 0.79 m above it; they now stand on stone footings as deep as the walls beside them. After the rebuild every part of the rim is at least 0.34 m in the ground on both terrains, and the placed picture shows the footings meeting the slope."
+}

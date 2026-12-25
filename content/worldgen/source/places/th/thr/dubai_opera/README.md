@@ -1,5 +1,5 @@
 # Dubai Opera
 
-The pale roof and glazed bow follow the named mapped theater outline. The revised model preserves the bronze-colored mullions and layered stern.
+A theatre in the shape of a dhow. Dark glass runs around the whole building, leans outward and rakes toward the bow. Bronze louvers cover its upper part. The deep roof edge rises from the rounded stern to the bow, overhangs it far, and is pierced by one leaning fin.
 
-The placement aligns the glazed bow with the fountain promenade. The cutout follows the named footprint and the shared terrain reference keeps the tile pieces at one height. [Model review](geometry-review.md) · [Native placement review](native-placement-review.json)
+The cutout follows the mapped outline, and the shared terrain reference keeps the tile pieces at one height. [Open review](reference-rights/open-review.md) · [Earlier model review](geometry-review.md) · [Native placement review](native-placement-review.json)

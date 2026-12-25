@@ -38,31 +38,19 @@
   },
   "captureReportHash": "sha256:986a9a48cc3e30c49a0c9a2c7b14bbb7a6080ff75caf4fed462bb320a86db29a",
   "geographicReview": {
+    "inputHash": "sha256:aa10413af420debf3de5851071118cbaf6ea97dd6e2df9dbb8895d945af92aad",
+    "sourceHash": "sha256:e958402eff50d4a6807ed133337a8b35e52212b91544a961d0fd08a14a0f7340",
+    "runtimeHash": "sha256:003492e82aebf8d4602870972c09c3616d98329a05e74d170e32b5fa9b67a8fd",
+    "placementHash": "sha256:db06872e23f9622d8c37a03797321544096c0b2b354abdc55bf518017825723d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:7e547f98488933efea428a0eaef588f49adc679de8b710fc5e4f0776482ab34c",
-    "mapGeometryHash": "sha256:c4cec199b6e7979c12cd904ce0e61bd4cda8b15b4a1837656e653b0eeb56d26f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:3959647dd3bb946f7ccb129459866302303e99af25338401a7013b05a5baac80",
-      "descriptorHash": "sha256:e18afa76aada7d8860cfe09a137b63a4e688c08bcdd536c462e86ce91d0dd6fc",
-      "heightfieldHash": "sha256:f8b8ca6665fdffe05b8114dd4d5bc607d5971a0e5dd97e22edce908826002a03",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 11.8745,
-      "absoluteHeightRangeMeters": [
-        1.5876,
-        21.9319
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "artscience-museum",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The radial outer rim follows ten pairs of points from the named mapped upper outline. The entry pavilion follows the adjacent mapped perimeter. The original unmasked waterfront field was inspected. Pool level, promenade thresholds and exact height datum remain approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:6ce600338880be376ff04a4beea9e43fd881a74a0f9b0235e21b744e04836ee9",
+    "notes": "The museum lies on its mapped outlines (overlap 0.861, centres 2.4 m apart), no generic block is left inside, and the promenade 528509258 passes under the petals. The red dots, 77 percent of the rim and up to 46.95 m high, are the overhanging petals, not walls. The open terrain had a mound of 11.8 m here; a site grade now sets the promenade at 4.5 m, like the hotel next door, and the model's base stands at the same height. The lily pond round it has a floor 0.9 m lower, which is an estimate. The height is now fixed at 4.5 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0.9 m, largest gap 46.95 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -157,7 +145,7 @@
   "limitations": [
     "The model represents the Marina Bay waterfront museum exterior as photographed in February 2013, including its petals, open central oculus, support basket and entry pavilion. Interior galleries and neighboring Marina Bay Sands buildings are outside scope.",
     "The mapped outline fixes the petal rim positions and compass directions. The heights of individual petals, shell profiles, underside junctions and glass details are estimated from the bay view and published overall dimensions.",
-    "The original regional elevation field provides the surrounding waterfront grade. The reflecting pool and access thresholds are represented approximately."
+    "A site grade at the height of the open promenade provides the surrounding waterfront. The reflecting pool and access thresholds are represented approximately."
   ],
   "geographicReviewPending": {
     "status": "pending",

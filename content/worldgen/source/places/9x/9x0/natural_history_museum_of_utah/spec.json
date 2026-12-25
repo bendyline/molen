@@ -9,33 +9,33 @@
     "longitude": -111.82261348,
     "latitude": 40.76411053
   },
-  "visualBrief": "Low stepped copper galleries rise from the Wasatch foothill bench and frame the west-facing Canyon glass wall.",
+  "visualBrief": "A long copper-clad museum folded along a foothill terrace. Leaning fields of red-brown copper with loose grey courses overhang ribbed walls and open bays along a long diagonal edge. A pale concrete wall with a terrace and awning, a tall sky-mirroring lobby window and a jutting copper head close the south end, with the entrance below the terrace.",
   "size": [
-    151.41799926757812,
-    27.114001274108887,
-    96.18558120727539
+    153.10283660888672,
+    25.40000081062317,
+    100.84382629394531
   ],
   "actualBounds": {
     "min": [
-      -78.05699920654297,
-      -8.303000450134277,
-      -40.27058029174805
+      -78.92500305175781,
+      -3.200000047683716,
+      -40.707000732421875
     ],
     "max": [
-      73.36100006103516,
-      18.81100082397461,
-      55.915000915527344
+      74.1778335571289,
+      22.200000762939453,
+      60.13682556152344
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the western Canyon and valley",
-    "origin": "Retained museum anchor ground datum"
+    "origin": "Forecourt level before the entrance, below the museum anchor"
   },
   "sourceFacts": [
     "The Rio Tinto Center opened in 2011. The museum documents weathering copper panels laid in horizontal bands.",
-    "The west Canyon façade is a three-story glass wall above a public terrace.",
-    "The original site approach climbs from Wakara Way through footpaths, stairs and ramps."
+    "A public terrace lies along the west front, which faces the valley.",
+    "The site approach climbs from Wakara Way through footpaths, stairs and ramps."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -61,10 +61,14 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_of_Utah.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rio_Tinto_Building_4944.jpg",
+    "https://commons.wikimedia.org/wiki/File:Main_Entrance_4952_panorama.jpg",
+    "https://commons.wikimedia.org/wiki/File:Entrance_4955.jpg",
+    "https://commons.wikimedia.org/wiki/File:NHM_Rio_Tinto_Center_4134.jpg",
+    "https://commons.wikimedia.org/wiki/File:NHM_Rio_Tinto_Center_4135.jpg",
     "https://nhmu.utah.edu/about/our-building",
-    "https://nhmu.utah.edu/canyon-and-canyon-terrace",
     "https://nhmu.utah.edu/visit/directions",
-    "https://www.archdaily.com/201933/natural-history-museum-of-utah-ennead-architects/site-plan-666",
     "https://www.openstreetmap.org/way/154223785",
     "https://whc.unesco.org/en/statesparties/us"
   ],
@@ -78,52 +82,68 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/154223785",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named Rio Tinto Center way 154223785 anchors the copper galleries and Canyon wall. Stepped lower surfaces use original retained viewer relief. The adjacent trail, support building and site approaches remain native."
+    "note": "Way 154223785 fixes the outline and position of the building. The long west front faces the valley. Trails, the support building and the site approaches stay as mapped."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model fits the original named exterior footprint to retained terrain. Individual copper joints, roof elevations and doorway details are approximate. Trails, terrace approaches and the separate support building remain native."
+    "Heights come from photographs fitted to the mapped plan; their common level against the terrain may be off by about two meters.",
+    "No open photograph shows the hillside, the south-east end, the round building or the roofs; they are drawn plain.",
+    "The outer retaining walls, ramps, planting and the printed name are left out."
   ],
   "qaCameras": [
     {
-      "name": "west-canyon",
+      "name": "west-front",
       "position": [
-        34,
-        19,
-        117
+        2,
+        4,
+        116
       ],
       "lookAt": [
-        1,
-        5,
-        5
+        4,
+        6,
+        30
       ],
-      "fov": 48
+      "fov": 46
     },
     {
-      "name": "copper-and-terrace",
+      "name": "canyon-and-terrace",
       "position": [
-        -88,
-        43,
-        117
+        -8,
+        2.5,
+        78
       ],
       "lookAt": [
-        -5,
-        7,
-        0
+        17,
+        6,
+        30
       ],
       "fov": 50
+    },
+    {
+      "name": "north-gallery",
+      "position": [
+        -86,
+        16,
+        112
+      ],
+      "lookAt": [
+        -36,
+        9,
+        42
+      ],
+      "fov": 48
     },
     {
       "name": "hillside-roofs",
       "position": [
         -82,
-        52,
+        60,
         -108
       ],
       "lookAt": [
         0,
-        8,
+        9,
         0
       ],
       "fov": 48
@@ -236,10 +256,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1466,
-    "vertices": 3024,
+    "triangles": 3380,
+    "vertices": 9636,
     "materials": 5,
-    "bytes": 129732,
-    "sha256": "sha256:65a7e8dc685377f1c279e93cc2f31bc25e31f9cc974926f92e4ce9d9d79ee2fd"
+    "bytes": 390740,
+    "sha256": "sha256:8b322dbd5947424c5d7dbc6dd3c509168758c88f2039c1445d2dc78d02338e2c"
   }
 }

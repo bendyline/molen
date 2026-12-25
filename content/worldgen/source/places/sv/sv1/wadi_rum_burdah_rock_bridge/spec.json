@@ -11,7 +11,7 @@
     "longitude": 35.5000636,
     "latitude": 29.4735065
   },
-  "visualBrief": "Burdah’s sandstone bridge spans an open cleft in Jabal Burdah with eroded, layered shoulders joined to the native ridge.",
+  "visualBrief": "Burdah’s sandstone bridge: a level slab and a hanging block join two layered rock walls high over an open cleft, and both walls run into the ridge.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sv/sv1/wadi_rum_burdah_rock_bridge/models/burdah-arch.mjs",
     "export": "buildMaster"
@@ -22,8 +22,7 @@
     "https://www.openstreetmap.org/node/1192675426",
     "https://commons.wikimedia.org/wiki/File:Burdah_Rock_Bridge.jpg",
     "https://commons.wikimedia.org/wiki/File:Jo-wadirum-burdah-rock-bridge.jpg",
-    "https://commons.wikimedia.org/wiki/File:Burda_rock_bridge_Wadi_Rum_Jordan_20130202.jpg",
-    "https://www.openstreetmap.org/node/1192675426"
+    "https://commons.wikimedia.org/wiki/File:Burda_rock_bridge_Wadi_Rum_Jordan_20130202.jpg"
   ],
   "geographicProposal": {
     "id": "wadi-rum-burdah-rock-bridge",
@@ -229,12 +228,12 @@
   "mediumFiContext": {
     "groundY": -23,
     "scale": 0.91,
-    "cameraYaw": 2.02,
+    "cameraYaw": 3.77,
     "focus": {
       "center": [
-        -0.84,
-        -3,
-        -5.94
+        0.8,
+        -7,
+        -7
       ]
     },
     "terrain": {
@@ -244,64 +243,66 @@
   },
   "qaCameras": [
     {
-      "name": "arch-above-the-southern-cleft",
+      "name": "arch-from-the-western-saddle",
       "position": [
-        -45.39,
-        15,
-        -6.72
+        -40,
+        5,
+        -12
       ],
       "lookAt": [
-        -0.7,
-        -3,
-        -4.95
+        0,
+        0,
+        -7
       ],
-      "fov": 53
+      "fov": 45
     },
     {
-      "name": "sandstone-intrados-from-the-cleft",
+      "name": "hanging-block-from-the-east",
       "position": [
-        -13.04,
-        -10,
-        -7.25
+        26,
+        1,
+        0
       ],
       "lookAt": [
-        -0.84,
-        -2,
-        -5.94
+        0,
+        -1,
+        -6.5
+      ],
+      "fov": 50
+    },
+    {
+      "name": "opening-from-the-cleft-floor",
+      "position": [
+        -12.9,
+        -5,
+        -10.6
+      ],
+      "lookAt": [
+        0.8,
+        0.5,
+        -6
       ],
       "fov": 65
     },
     {
-      "name": "ridge-crest-and-mapped-approach",
+      "name": "rock-ridge-from-the-northwest",
       "position": [
-        31.85,
-        21,
-        -17.63
+        -45,
+        30,
+        -40
       ],
       "lookAt": [
-        0.57,
-        -2,
-        -3.11
+        0,
+        0,
+        -5
       ],
-      "fov": 52
-    },
-    {
-      "name": "eroded-shoulders-and-rock-span",
-      "position": [
-        -24.94,
-        15,
-        30.79
-      ],
-      "lookAt": [
-        -2.82,
-        -5,
-        -5.66
-      ],
-      "fov": 48
+      "fov": 45
     }
   ],
   "limitations": [
-    "The arch axis follows the Terrarium ridge crest at the OSM node (quadratic fit within 40 m). The span and cleft depth between the shoulders are photographic interpretations. The anchor matches the named map point. The adjoining terrain uses the host raster."
+    "The position is the mapped point. The line of the bridge follows the ridge crest of the open terrain at that point (quadratic fit within 40 m) and is approximate.",
+    "Span, thickness and height are read from two photographs by the people standing in them, so they are estimates good to about a fifth. That the higher rock wall is the southern one follows from the open terrain, which rises to the south.",
+    "The open terrain smooths the ridge and the gorge. The rock walls therefore stand higher over it, and the cleft is shallower outside the opening, than in reality."
   ],
   "importOptions": {
     "optimize": false
@@ -309,26 +310,26 @@
   "actualBounds": {
     "min": [
       -20.608610153198242,
-      -23.006437301635742,
-      -30.13916015625
+      -17.853504180908203,
+      -39.800045013427734
     ],
     "max": [
       18.598957061767578,
-      7.28000020980835,
-      21.10546112060547
+      10.952807426452637,
+      27.8128604888916
     ]
   },
   "size": [
     39.20756721496582,
-    30.286437511444092,
-    51.24462127685547
+    28.80631160736084,
+    67.61290550231934
   ],
   "mesh": {
-    "triangles": 7076,
-    "vertices": 21228,
+    "triangles": 15138,
+    "vertices": 45414,
     "materials": 3,
-    "bytes": 851504,
-    "sha256": "sha256:1cbe9d750ef315f9422eb88af2ec6f90837b716737652c3af4d134285bed5748"
+    "bytes": 1818956,
+    "sha256": "sha256:411871235a33a5ff9c9c49f48627086ef99f3f78833933071e0767c55c57e77a"
   },
   "sharedSurfaces": [
     {

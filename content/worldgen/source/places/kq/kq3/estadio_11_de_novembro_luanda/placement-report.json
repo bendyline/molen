@@ -1,0 +1,60 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.estadio_11_de_novembro_luanda",
+  "inputHash": "sha256:1ba8886eb50fc31cbf4b9151859b6de31c0f3c8832a03dbc74bca00f78292735",
+  "sourceHash": "sha256:b62e02f6b0731dba4c2ebc26f8b55ead2bf32bfbd99f05737cb892bd77eaf99e",
+  "runtimeHash": "sha256:a70bcaa41a7b33c3b3a916323826fb245e29c7b809e153378484abae93b81972",
+  "placementHash": "sha256:847fbfc40982d9c2064e03716546f8999ed2b7ec137c9784ff64036910d8e013",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "estadio.11.de.novembro.luanda",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "estadio.11.de.novembro.luanda",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 90.2,
+    "baseElevation": 83.35,
+    "groundAtAnchor": 79.33,
+    "siteGrades": [
+      "Luanda Estadio 11 de Novembro field and immediate granite apron"
+    ],
+    "planM2": 42917,
+    "footprint": {
+      "mappedIdentity": "relation/4559788",
+      "overlapIoU": 0.885,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/4559788",
+          "id": 52776562693036,
+          "areaM2": 38056,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.29,
+      "gapP95": 3.33,
+      "gapMax": 29.23,
+      "zeroMin": -0.61,
+      "zeroP50": -0.05,
+      "zeroMax": 0.14,
+      "floatingRimShare": 0.44
+    }
+  },
+  "notes": "The outer edge of the shell lies on the mapped ring; the overlap of 0.885 comes from the seats, which reach inside the mapped inner ring. Centre offset 0.6 m, no road or water inside, the mapped stadium is replaced and no generic building is left. The 44% of the rim that the fit marks as floating is the shell between its struts, ten meters above the forecourt as in the photographs. Struts, pads and hall walls go 1.3 m below the forecourt, at least 0.6 m below the ground at the rim, and the site grade holds the ground 0.3 m under the pitch."
+}

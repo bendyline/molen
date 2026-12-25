@@ -23,7 +23,8 @@ export const surfaces = {
 };
 
 const old = rgb('c9c0b3');
-const chalk = rgb('f4f0e6');
+const chalk = rgb('ece9e1');
+const infill = rgb('cfccc3');
 const roof = rgb('d8d7ce');
 const glazing = rgb('617372');
 const steel = rgb('838b86');
@@ -33,14 +34,17 @@ const upperEntry = 7.23;
 const eaves = 15.05;
 const top = 19.84;
 const canopyOutline = [
-  [-10.0, 11.4],
-  [10.8, 11.4],
-  [14.0, 13.7],
-  [16.0, 17.6],
-  [16.05, 21.4],
-  [14.05, 24.9],
+  [-8.6, 11.4],
+  [7.0, 11.4],
+  [7.5, 15.9],
+  [14.0, 15.9],
+  [16.1, 17.8],
+  [17.1, 19.6],
+  [17.0, 21.6],
+  [15.8, 24.1],
+  [13.3, 26.3],
   [10.8, 27.2],
-  [-10.0, 27.2],
+  [-8.6, 27.2],
 ];
 const monitors = [
   [-39.2, -31.0],
@@ -158,54 +162,90 @@ function lightPocket(out, x0, x1, side, detail) {
   }
 }
 
-function hall(out, detail) {
-  abox(out, 'base', [-53.5, -0.62, -13.2], [54.9, sill, 13.15], old);
-  abox(out, 'gray', [-53.3, sill, -12.55], [54.7, 7.4, 12.55], old);
-  abox(out, 'lime', [-53.55, 7.12, -12.58], [54.9, 14.96, 12.58], chalk);
-  abox(out, 'roof', [-53.63, 14.92, -12.7], [55.02, eaves, 12.77], roof);
-  for (const side of [-1, 1]) {
-    const z = side * 12.63;
-    if (detail !== 'skyline') {
-      for (const [x0, x1] of [
-        [-49.8, -43.5],
-        [-12.3, -7.2],
-        [8.8, 13.51],
-        [45.1, 53.4],
-      ])
-        windowWall(out, x0, x1, z, 1.11, 5.54, detail, side);
-      for (const x of [-38.8, -30.62, -22.4, 17.6, 25.75, 33.61]) porthole(out, x, z, side, detail);
-    }
-    for (let i = 1; i < bayEdges.length; i++) {
-      const width = bayEdges[i] - bayEdges[i - 1];
-      if (width > 10) continue;
-      lightPocket(out, bayEdges[i - 1] + 0.45, bayEdges[i] - 0.55, side, detail);
+function openEnd(out, side, wallX, outerX, detail) {
+  // Two deep openings, one over the other, in a thick end wall. The glass stands at the back.
+  const [z0, z1] = [-6.5, 4.2];
+  const x0 = Math.min(wallX, outerX),
+    x1 = Math.max(wallX, outerX);
+  abox(out, 'lime', [x0, sill, z1], [x1, 14.96, 12.55], chalk);
+  abox(out, 'lime', [x0, sill, -12.55], [x1, 14.96, z0], chalk);
+  abox(out, 'lime', [x0, 5.4, z0], [x1, 8.0, z1], chalk);
+  abox(out, 'lime', [x0, 12.2, z0], [x1, 14.96, z1], chalk);
+  for (const [low, high] of [
+    [sill, 5.4],
+    [8.0, 12.2],
+  ]) {
+    const x = wallX + side * 0.04;
+    const panes = [
+      [x, low, z1],
+      [x, low, z0],
+      [x, high, z0],
+      [x, high, z1],
+    ];
+    quad(out, 'glass', side === 1 ? panes : panes.toReversed(), glazing);
+    if (detail === 'skyline') continue;
+    const count = detail === 'district' ? 3 : 6;
+    for (let i = 1; i < count; i++) {
+      const z = z0 + ((z1 - z0) * i) / count;
+      const ahead = x + side * 0.05;
+      beam(out, 'trim', [ahead, low, z], [ahead, high, z], 0.085, 0.1, steel);
     }
   }
-  for (const x of [-53.62, 55.0]) {
-    const z0 = -7.1,
-      z1 = 7.9,
-      y0 = 6.45,
-      y1 = 12.9;
-    const panes = [
-      [x, y0, z0],
-      [x, y0, z1],
-      [x, y1, z1],
-      [x, y1, z0],
-    ];
-    quad(out, 'glass', x < 0 ? panes : panes.toReversed(), glazing);
-    if (detail === 'master')
-      for (let i = 1; i <= 7; i++) {
-        const z = z0 + ((z1 - z0) * i) / 8;
-        beam(
-          out,
-          'trim',
-          [x + Math.sign(x) * 0.05, y0, z],
-          [x + Math.sign(x) * 0.05, y1, z],
-          0.085,
-          0.1,
-          steel,
-        );
+}
+
+function hall(out, detail) {
+  // The hall runs further past the last light pocket at its northwest end.
+  const [southeast, northwest] = [-52.9, 61];
+  const reveal = 1.7;
+  abox(out, 'base', [southeast - 0.15, -0.62, -13.1], [northwest + 0.15, sill, 13.1], old);
+  abox(
+    out,
+    'lime',
+    [southeast + reveal, sill, -12.55],
+    [northwest - reveal, 14.96, 12.55],
+    chalk,
+  );
+  abox(
+    out,
+    'roof',
+    [southeast - 0.08, 14.96, -12.7],
+    [northwest + 0.08, eaves + 0.05, 12.7],
+    roof,
+  );
+  openEnd(out, -1, southeast + reveal, southeast, detail);
+  openEnd(out, 1, northwest - reveal, northwest, detail);
+  for (const side of [-1, 1]) {
+    const lobby = (x) => side === 1 && x > -9 && x < 8;
+    if (detail !== 'skyline')
+      for (const x of bayEdges)
+        if (!lobby(x))
+          abox(
+            out,
+            'lime',
+            [x - 0.48, sill, side === 1 ? 12.5 : -13.05],
+            [x + 0.48, 14.9, side === 1 ? 13.05 : -12.5],
+            chalk,
+          );
+    let bay = 0;
+    for (let i = 1; i < bayEdges.length; i++) {
+      const [x0, x1] = [bayEdges[i - 1], bayEdges[i]];
+      if (x1 - x0 > 10) continue;
+      lightPocket(out, x0 + 0.45, x1 - 0.55, side, detail);
+      // Glass doors and round windows take turns along each half, glass at both ends.
+      const round = bay++ % 5 % 2 === 1;
+      if (!round) windowWall(out, x0 + 0.5, x1 - 0.5, side * 12.6, 0.16, 6.1, detail, side);
+      else if (detail !== 'skyline') {
+        const z = side * 12.59;
+        const panel = [
+          [x0 + 0.48, sill, z],
+          [x1 - 0.48, sill, z],
+          [x1 - 0.48, 6.6, z],
+          [x0 + 0.48, 6.6, z],
+        ];
+        quad(out, 'lime', side === 1 ? panel : panel.toReversed(), infill);
+        porthole(out, (x0 + x1) / 2, side * 12.64, side, detail);
       }
+    }
   }
 }
 
@@ -263,19 +303,21 @@ function entry(out, detail) {
     const [a, b] = [canopyOutline[i], canopyOutline[i + 1]];
     if (i === canopyOutline.length - 2) continue;
     const wall = [
-      [a[0], sill, a[1]],
+      [a[0], -0.5, a[1]],
       [a[0], cap, a[1]],
       [b[0], cap, b[1]],
-      [b[0], sill, b[1]],
+      [b[0], -0.5, b[1]],
     ];
     quad(out, 'lime', wall, chalk);
   }
-  abox(out, 'lime', [-10.0, sill, 11.4], [-8.8, cap, 27.19], chalk);
-  abox(out, 'lime', [-10.02, cap - 0.36, 26.9], [10.82, cap, 27.37], chalk);
-  abox(out, 'base', [-9.91, -0.32, 11.6], [10.78, sill, 27.42], old);
-  abox(out, 'base', [-9.8, upperEntry - 0.44, 11.6], [10.74, upperEntry, 27.41], old);
-  windowWall(out, -8.7, 10.72, 27.22, sill, 6.88, detail);
-  windowWall(out, -8.7, 10.72, 27.23, upperEntry, 12.42, detail);
+  // The window bands of the front end below a deep concrete lintel.
+  const lintel = 11.3;
+  abox(out, 'lime', [-9.2, sill, 12.5], [-8.55, cap - 0.05, 27.3], chalk);
+  abox(out, 'lime', [-8.55, lintel, 26.9], [10.82, cap - 0.05, 27.37], chalk);
+  abox(out, 'base', [-9.15, -0.32, 11.6], [10.78, sill, 27.42], old);
+  abox(out, 'base', [-8.5, upperEntry - 0.44, 11.6], [10.74, upperEntry, 27.41], old);
+  windowWall(out, -8.5, 10.72, 27.22, sill, 6.79, detail);
+  windowWall(out, -8.5, 10.72, 27.22, upperEntry, lintel, detail);
   if (detail === 'master') {
     for (const y of [sill, upperEntry]) {
       for (const x of [-2.1, 1.82]) {

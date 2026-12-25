@@ -1,4 +1,4 @@
-/** Whole original named Unit6 turbine building; primary dimensions, estimated exterior detail. */
+/** Unit 6 turbine building: mapped outline, published dimensions, hall and lower roofs from open photos. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
@@ -10,17 +10,18 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
 export const surfaces = {
   wall: { slot: 'wall', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
-  upper: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.86, metallic: 0.18 },
   roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.85, metallic: 0.25 },
   foundation: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.95, metallic: 0 },
   steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.68, metallic: 0.35 },
 };
 const colors = {
-    wall: rgb('cfd2cf'),
-    upper: rgb('c7cfce'),
-    roof: rgb('9ca89f'),
+    wall: rgb('dfe0db'),
+    panel: rgb('a2aaae'),
+    roof: rgb('d2d6d2'),
     foundation: rgb('b3bcb2'),
-    steel: rgb('8d9c92'),
+    steel: rgb('aab3b0'),
+    rib: rgb('eaebe6'),
+    joint: rgb('c3c8c4'),
   },
   rect = (x0, x1, z0, z1) => [
     [x0, z0],
@@ -95,126 +96,165 @@ const box = (o, k, x, z, w, d, y0, y1, t) =>
     prism(o, k, rect(x - w / 2, x + w / 2, z - d / 2, z + d / 2), y0, y1, t),
   strut = (o, k, a, b, w = 0.07, t) => beam(o, k, a, b, w, w, t ?? colors[k]);
 
+/** West and east roof edge at one z, so that the seams stop at the notched corners. */
+function roofSpan(ring, z) {
+  const xs = ring.flatMap((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    return a[1] > z === b[1] > z ? [] : [a[0] + ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1])];
+  });
+  return [Math.min(...xs), Math.max(...xs)];
+}
+
+/** True where a wall runs north to south; those walls carry the ribs. */
+const isLongWall = (a, b) => Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]);
+
+/** Position along one wall of a ring, with distance d outside it. */
+function wallFrame(ring, i) {
+  const a = ring[i],
+    b = ring[(i + 1) % ring.length],
+    turn = Math.sign(
+      ring.reduce((s, p, j) => {
+        const q = ring[(j + 1) % ring.length];
+        return s + p[0] * q[1] - p[1] * q[0];
+      }, 0),
+    ),
+    length = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    u = [(b[0] - a[0]) / length, (b[1] - a[1]) / length],
+    n = [u[1] * turn, -u[0] * turn];
+  return {
+    a,
+    b,
+    length,
+    n,
+    at: (t, y, d) => [a[0] + u[0] * t + n[0] * d, y, a[1] + u[1] * t + n[1] * d],
+  };
+}
+
+function wallPatch(o, k, w, t0, t1, y0, y1, d, tint) {
+  face(
+    o,
+    k,
+    [w.at(t0, y0, d), w.at(t1, y0, d), w.at(t1, y1, d), w.at(t0, y1, d)],
+    [w.n[0], 0, w.n[1]],
+    tint,
+  );
+}
+
+/** Grey wall field with white ribs in front, as on the long sides of the hall. */
+function ribbedWall(o, w, y0, y1) {
+  if (w.length > 4) wallPatch(o, 'wall', w, 0.9, w.length - 0.9, y0, y1 - 1.1, 0.12, colors.panel);
+  const count = Math.max(1, Math.round(w.length / P.ribSpacing)),
+    half = 0.6,
+    out = 0.5;
+  let ribs = 0;
+  for (let j = 1; j < count; j++) {
+    const t = (w.length * j) / count;
+    wallPatch(o, 'wall', w, t - half, t + half, y0, y1 - 0.4, out, colors.rib);
+    for (const s of [-1, 1])
+      face(
+        o,
+        'wall',
+        [
+          w.at(t + s * half, y0, 0),
+          w.at(t + s * half, y0, out),
+          w.at(t + s * half, y1 - 0.4, out),
+          w.at(t + s * half, y1 - 0.4, 0),
+        ],
+        [(w.b[0] - w.a[0]) * s, 0, (w.b[1] - w.a[1]) * s],
+        colors.rib,
+      );
+    ribs++;
+  }
+  return ribs;
+}
+
+function doorway(o, w, lod) {
+  const t = w.length * 0.52,
+    half = w.length > 30 ? 1.75 : 0.85,
+    top = P.floor + (w.length > 30 ? 4.3 : 2.8);
+  wallPatch(o, 'steel', w, t - half, t + half, P.floor + 0.05, top, 0.14, rgb('566d64'));
+  if (lod < 1) return;
+  for (const s of [-1, 1])
+    strut(o, 'steel', w.at(t + s * half, P.floor, 0.17), w.at(t + s * half, top + 0.15, 0.17), 0.13);
+  strut(o, 'steel', w.at(t - half, top + 0.15, 0.17), w.at(t + half, top + 0.15, 0.17), 0.13);
+}
+
+/** Roof edge and faint joints of one outside wall. */
+function trim(o, w, y0, y1, lod, joints) {
+  if (lod >= 1) strut(o, 'steel', w.at(0, y1, 0.055), w.at(w.length, y1, 0.055), 0.16);
+  if (lod < 2 || !joints) return 0;
+  const count = Math.round(w.length / P.ribSpacing);
+  for (let j = 1; j < count; j++) {
+    const t = (w.length * j) / count;
+    strut(o, 'steel', w.at(t, y0 + 0.1, 0.055), w.at(t, y1 - 0.1, 0.055), 0.04, colors.joint);
+  }
+  return Math.max(0, count - 1);
+}
+
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
-  prism(o, 'foundation', P.nativeRing, P.foundationBottom, P.floor);
-  prism(o, 'wall', P.nativeRing, P.floor, P.lowerRoof);
-  cap(o, 'roof', P.nativeRing, P.lowerRoof + 0.025, 1);
-  prism(o, 'upper', P.mainRing, P.lowerRoof, P.mainRoof - 0.16);
-  prism(o, 'roof', P.mainRing, P.mainRoof - 0.16, P.mainRoof);
-  for (const [x, z] of P.ventCenters) {
-    box(o, 'steel', x, z, 2.4, 2.4, P.mainRoof, P.mainRoof + 1.2);
-    box(o, 'roof', x, z, 2.8, 2.8, P.mainRoof + 1.2, P.mainRoof + 1.35);
-    if (lod >= 2)
-      for (const side of [-1, 1])
-        for (let j = 0; j < 3; j++)
-          box(
-            o,
-            'steel',
-            x + side * 1.215,
-            z,
-            0.03,
-            2.1,
-            P.mainRoof + 0.2 + j * 0.28,
-            P.mainRoof + 0.28 + j * 0.28,
-            rgb('51665e'),
-          );
-  }
   let entries = 0,
-    panels = 0;
-  for (const [ring, y0, y1] of [
-    [P.nativeRing, P.floor, P.lowerRoof],
-    [P.mainRing, P.lowerRoof, P.mainRoof - 0.16],
+    panels = 0,
+    ribs = 0;
+  prism(o, 'foundation', P.nativeRing, P.foundationBottom, P.floor);
+  // The wall that a lower part shares with the hall is the last side of the west ring and the first of the east ring.
+  for (const [ring, top, shared] of [
+    [P.westRing, P.lowerRoof, P.westRing.length - 1],
+    [P.eastRing, P.eastRoof, 0],
   ]) {
-    const sg = Math.sign(
-      ring.reduce((s, a, i) => {
-        const b = ring[(i + 1) % ring.length];
-        return s + a[0] * b[1] - a[1] * b[0];
-      }, 0),
-    );
+    prism(o, 'wall', ring, P.floor, top - 0.16);
+    prism(o, 'roof', ring, top - 0.16, top);
     for (let i = 0; i < ring.length; i++) {
-      const a = ring[i],
-        b = ring[(i + 1) % ring.length],
-        L = Math.hypot(b[0] - a[0], b[1] - a[1]),
-        u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L],
-        n = [u[1] * sg, -u[0] * sg],
-        pt = (t, y, d = 0.055) => [a[0] + u[0] * t + n[0] * d, y, a[1] + u[1] * t + n[1] * d];
-      if (lod >= 1) {
-        strut(o, 'steel', pt(0, y0), pt(0, y1), 0.13);
-        strut(o, 'steel', pt(0, y1), pt(L, y1), 0.16);
-      }
-      if (lod >= 2 && L > 8) {
-        const count = Math.ceil(L / (lod === 3 ? 3 : 7));
-        for (let j = 1; j < count; j++) {
-          const t = (L * j) / count;
-          strut(o, 'steel', pt(t, y0 + 0.1), pt(t, y1 - 0.1), 0.04, rgb('b9c5ba'));
-          panels++;
-        }
-        if (lod === 3)
-          strut(o, 'steel', pt(0, (y0 + y1) / 2), pt(L, (y0 + y1) / 2), 0.035, rgb('c0cbbf'));
-      }
-      if (y0 === P.floor && L > 12) {
-        const t = L * 0.52,
-          w = L > 30 ? 3.5 : 1.7,
-          h = L > 30 ? 4.3 : 2.8;
-        face(
-          o,
-          'steel',
-          [
-            pt(t - w / 2, P.floor + 0.05, 0.14),
-            pt(t + w / 2, P.floor + 0.05, 0.14),
-            pt(t + w / 2, P.floor + h, 0.14),
-            pt(t - w / 2, P.floor + h, 0.14),
-          ],
-          [n[0], 0, n[1]],
-          rgb('566d64'),
-        );
-        if (lod >= 1) {
-          strut(
-            o,
-            'steel',
-            pt(t - w / 2, P.floor, 0.17),
-            pt(t - w / 2, P.floor + h + 0.15, 0.17),
-            0.13,
-          );
-          strut(
-            o,
-            'steel',
-            pt(t + w / 2, P.floor, 0.17),
-            pt(t + w / 2, P.floor + h + 0.15, 0.17),
-            0.13,
-          );
-          strut(
-            o,
-            'steel',
-            pt(t - w / 2, P.floor + h + 0.15, 0.17),
-            pt(t + w / 2, P.floor + h + 0.15, 0.17),
-            0.13,
-          );
-        }
+      if (i === shared) continue;
+      const w = wallFrame(ring, i);
+      panels += trim(o, w, P.floor, top, lod, true);
+      if (w.length > 12 && (ring === P.eastRing || !isLongWall(w.a, w.b))) {
+        doorway(o, w, lod);
         entries++;
       }
     }
   }
+  const middle = P.hallRing.reduce((s, p) => s + p[0], 0) / P.hallRing.length;
+  prism(o, 'wall', P.hallRing, P.floor, P.mainRoof - 0.16);
+  prism(o, 'roof', P.hallRing, P.mainRoof - 0.16, P.mainRoof);
+  for (let i = 0; i < P.hallRing.length; i++) {
+    const w = wallFrame(P.hallRing, i);
+    if (isLongWall(w.a, w.b)) {
+      const low = w.a[0] < middle ? P.lowerRoof : w.length > 20 ? P.eastRoof : P.floor;
+      ribs += ribbedWall(o, w, low, P.mainRoof);
+      trim(o, w, low, P.mainRoof, lod, false);
+    } else {
+      panels += trim(o, w, P.floor, P.mainRoof, lod, true);
+      // The other end stands against the neighbouring turbine building.
+      if (w.length > 12 && w.a[1] > 0 === (P.unit === 5)) {
+        doorway(o, w, lod);
+        entries++;
+      }
+    }
+  }
+  for (const [x, z] of P.ventCenters) {
+    box(o, 'steel', x, z, 2.2, 2.2, P.mainRoof, P.mainRoof + 0.6);
+    if (lod >= 2) box(o, 'roof', x, z, 2.5, 2.5, P.mainRoof + 0.6, P.mainRoof + 0.72);
+  }
   if (lod === 3) {
-    const x0 = Math.min(...P.mainRing.map((p) => p[0])) + 0.4,
-      x1 = Math.max(...P.mainRing.map((p) => p[0])) - 0.4,
-      z0 = Math.min(...P.mainRing.map((p) => p[1])),
-      z1 = Math.max(...P.mainRing.map((p) => p[1]));
-    for (let z = z0 + 3; z < z1 - 0.2; z += 3)
+    const z0 = Math.min(...P.hallRing.map((p) => p[1])),
+      z1 = Math.max(...P.hallRing.map((p) => p[1]));
+    for (let z = z0 + 5.4; z < z1 - 0.4; z += 5.4) {
+      const [x0, x1] = roofSpan(P.hallRing, z);
       strut(
         o,
         'roof',
-        [x0, P.mainRoof + 0.025, z],
-        [x1, P.mainRoof + 0.025, z],
-        0.025,
-        rgb('95a399'),
+        [x0 + 0.4, P.mainRoof + 0.025, z],
+        [x1 - 0.4, P.mainRoof + 0.025, z],
+        0.05,
+        rgb('b9bfbb'),
       );
+    }
   }
   componentEvidence.push({
     lod,
     nativeCorners: P.nativeRing.length,
-    mainControls: P.mainRing.length,
+    mainControls: P.hallRing.length,
     wholeBody: true,
     allWalls: true,
     fullClosedRoof: true,
@@ -223,6 +263,7 @@ export function buildHouse(o, _f, lod = 3) {
     mainHighHall: true,
     wholeLowerServiceVolumes: true,
     roofVentHousings: P.ventCenters.length,
+    hallRibs: ribs,
     facadePanelJoints: panels,
     notWholePlantProxy: true,
   });
@@ -248,17 +289,16 @@ export const houseModel = {
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief:
-    'Whole independent Unit6 turbine building: all11fullnativecorners, operator32.3mmaximumheightassigned3muncertainty, concretebody/steelupperhall/fullclosedroofs/lowerattachedservices/closedentries and2estimatedroofvents. Highhallpartition/finefinish/2019continuity explicit estimates; no appearance images used; reactor and otherunits separate.',
+  brief: P.brief,
   camera,
   lookAt: look,
-  portableGroundY: -1.23,
+  portableGroundY: -0.15,
   mediumFiContext: {
     scale: 1,
     groundY: 0,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
-  embeddedCanonicalGraphs: ['metal_corrugated', 'metal_painted', 'concrete_plain'],
+  embeddedCanonicalGraphs: ['metal_painted', 'concrete_plain'],
   qaCameras: [
     { name: 'whole-east-mainhall-and-service-volumes', position: [145, 85, 170], lookAt: look },
     { name: 'whole-west-service-volumes-and-rear', position: [-145, 85, -170], lookAt: look },
@@ -282,6 +322,6 @@ export const houseModel = {
     },
   },
   limitations: P.limitations,
-  sourceLicense:
-    'Original procedural geometry under repositorylicense. Original Overture/OpenStreetMap11corner outline ODbL-1.0 attributed; operator written/numerical building facts only, all source images unused. No photographic textures. Exact2019continuity, tiers and finefinish approximate.',
+  geographicNotes: P.geographicNotes,
+  sourceLicense: P.sourceLicense,
 };

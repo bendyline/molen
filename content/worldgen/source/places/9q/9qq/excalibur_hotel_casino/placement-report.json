@@ -1,410 +1,247 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.excalibur_hotel_casino",
-  "placementId": "excalibur.hotel.casino",
-  "placementHash": "sha256:911bee4f9b62350f7924e1a6f172a1106edf9a328f9787465de0d328cdaca84f",
   "inputHash": "sha256:bad03deb69d154d358eeddf5bf2dfe0ae5d0bd4da3ff9bba371a4d3a462a258b",
   "sourceHash": "sha256:6f3ee6f437aba53fb227e2a9e3d4a4ac5b8cb4f8b19ac9d81b46ab515200e4b3",
   "runtimeHash": "sha256:d440f3c62a64dfefba1002b699932685229c133b5d683c3411b49c76704c22f6",
+  "placementHash": "sha256:9f9fea90231d46c406153ac8a1e34d292da7867b8a388743e6c2c3e97397cdb0",
   "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
   "status": "passed",
-  "reviewScope": "Approximate medium-fidelity visualization of the casino exterior and its owned covered entry, connected bridge mouth and lower roadway-side public sidewalk.",
-  "notes": "The mapped castle podium, two hotel wings, courtyards and exterior casino approach retain their heading and elevation. All 310 checked original foundation points and 130 centre and corner controls on 26 corridor piers touch the underlying ground. Pier embedment is High 0.15–0.39 m and Economy 0.04–0.38 m. The casino-side bridge mouth stays at 652.675 m in High and 652.702 m in Economy. The lower sidewalk has 2.27 m and 2.15 m of game-world soffit clearance at the tested crossing. Fifteen independent mapped roofs, the external upper bridge, lower sidewalk and service route remain separate. The separate west-side covered sidewalk and blue-roof building still block some low travel sightlines. This review covers the casino exterior and corrected local crossing only.",
-  "independentWestApproachHolds": [
-    {
-      "id": "way/399352466",
-      "version": 2,
-      "purpose": "Independent blue-roof structure",
-      "stationMeters": -94.55
-    },
-    {
-      "id": "way/115664167",
-      "version": 5,
-      "purpose": "Independent far covered sidewalk and generated retaining fill",
-      "stationMetersByTier": {
-        "high": -110.17,
-        "economy": -109.74
-      }
-    }
-  ],
-  "sourceLicense": "OpenStreetMap contributors, ODbL 1.0",
-  "sources": [
-    {
-      "type": "relation",
-      "id": 8086330,
-      "version": 11,
-      "timestamp": "2025-11-23T12:55:41Z",
-      "url": "https://www.openstreetmap.org/relation/8086330/history/11"
-    },
-    {
-      "type": "way",
-      "id": 114857390,
-      "version": 7,
-      "timestamp": "2018-03-06T18:06:30Z",
-      "url": "https://www.openstreetmap.org/way/114857390/history/7"
-    },
-    {
-      "type": "way",
-      "id": 114859870,
-      "version": 6,
-      "timestamp": "2018-03-06T18:06:32Z",
-      "url": "https://www.openstreetmap.org/way/114859870/history/6"
-    },
-    {
-      "type": "way",
-      "id": 567108272,
-      "version": 5,
-      "timestamp": "2025-09-24T04:08:41Z",
-      "url": "https://www.openstreetmap.org/way/567108272/history/5"
-    },
-    {
-      "type": "way",
-      "id": 1485031781,
-      "version": 1,
-      "timestamp": "2026-03-03T17:42:09Z",
-      "url": "https://www.openstreetmap.org/way/1485031781/history/1"
-    },
-    {
-      "type": "way",
-      "id": 1485031783,
-      "version": 1,
-      "timestamp": "2026-03-03T17:42:09Z",
-      "url": "https://www.openstreetmap.org/way/1485031783/history/1"
-    },
-    {
-      "type": "way",
-      "id": 1436776864,
-      "version": 2,
-      "timestamp": "2026-03-03T17:42:09Z",
-      "url": "https://www.openstreetmap.org/way/1436776864/history/2"
-    },
-    {
-      "type": "way",
-      "id": 567108267,
-      "version": 5,
-      "timestamp": "2026-03-03T17:42:09Z",
-      "url": "https://www.openstreetmap.org/way/567108267/history/5"
-    },
-    {
-      "type": "way",
-      "id": 399352466,
-      "version": 2,
-      "timestamp": "2025-05-05T18:32:12Z",
-      "url": "https://www.openstreetmap.org/way/399352466/history/2"
-    },
-    {
-      "type": "way",
-      "id": 115664167,
-      "version": 5,
-      "timestamp": "2026-12-07T22:22:08Z",
-      "url": "https://www.openstreetmap.org/way/115664167/history/5"
-    }
-  ],
-  "pose": {
-    "anchor": [-115.17556, 36.09889],
-    "heading": 1.5707963267948966,
+  "placementId": "excalibur.hotel.casino",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "excalibur.hotel.casino",
+    "status": "preview",
     "datum": "sea-level",
-    "elevation": 652
-  },
-  "terrain": {
-    "archive": "sha256:ffd53b04a636f755a3aca09c4b32f95042ed7a61ca46ca980ad8a3d4d8a896d8",
-    "mpu": 0.8080104502385239,
-    "unchangedExternalBridge": 35184771457570,
-    "changedIndoorOnly": 35184401802420,
-    "replacedOwnedRoof": 35184939197104,
-    "tiles": [
+    "heading": 90,
+    "baseElevation": 652,
+    "groundAtAnchor": 653.36,
+    "siteGrades": [],
+    "planM2": 37051,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.93,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 5.5,
+      "buildings": [
+        {
+          "osm": "relation/8086330",
+          "id": 52776566219578,
+          "areaM2": 33944,
+          "covered": 1
+        },
+        {
+          "osm": "way/114859870",
+          "id": 35184486948702,
+          "areaM2": 4074,
+          "covered": 1
+        },
+        {
+          "osm": "way/114857390",
+          "id": 35184486946222,
+          "areaM2": 3856,
+          "covered": 1
+        },
+        {
+          "osm": "way/114870398",
+          "id": 35184486959230,
+          "areaM2": 1963,
+          "covered": 1
+        },
+        {
+          "osm": "way/114870395",
+          "id": 35184486959227,
+          "areaM2": 1937,
+          "covered": 1
+        },
+        {
+          "osm": "way/567108272",
+          "id": 35184939197104,
+          "areaM2": 2823,
+          "covered": 0.59
+        },
+        {
+          "osm": "way/114857387",
+          "id": 35184486946219,
+          "areaM2": 234,
+          "covered": 1
+        },
+        {
+          "osm": "way/114866101",
+          "id": 35184486954933,
+          "areaM2": 212,
+          "covered": 1
+        },
+        {
+          "osm": "way/114866546",
+          "id": 35184486955378,
+          "areaM2": 189,
+          "covered": 1
+        },
+        {
+          "osm": "way/114857406",
+          "id": 35184486946238,
+          "areaM2": 184,
+          "covered": 1
+        },
+        {
+          "osm": "way/114857405",
+          "id": 35184486946237,
+          "areaM2": 179,
+          "covered": 1
+        },
+        {
+          "osm": "way/114866100",
+          "id": 35184486954932,
+          "areaM2": 179,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
       {
-        "z": 15,
-        "x": 5899,
-        "y": 12855,
-        "original": "sha256:f3d90a3b76a34631097e83e2c667e6608c44fd9d560b2fc87695920116e4a1ff",
-        "retainedBuildings": 206,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 461,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 3
+        "osm": "way/114865283",
+        "areaM2": 14,
+        "coveredByModel": 1
       },
       {
-        "z": 15,
-        "x": 5899,
-        "y": 12856,
-        "original": "sha256:018c82c28156c2126aad62948d6aabaebc64e2605224e35227a42b7f216e7d2e",
-        "retainedBuildings": 152,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 604,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 4
-      },
-      {
-        "z": 15,
-        "x": 5899,
-        "y": 12857,
-        "original": "sha256:83071999e3173bdd8dac649b17f113efd75137ac20e74d052e2967f5ccf15ce8",
-        "retainedBuildings": 158,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 700,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 2
-      },
-      {
-        "z": 15,
-        "x": 5900,
-        "y": 12855,
-        "original": "sha256:48e1adf2c3ba13f33df3074a418b15a2765777d0fbdc9379b6504cdb67337aa2",
-        "retainedBuildings": 133,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 568,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 4
-      },
-      {
-        "z": 15,
-        "x": 5900,
-        "y": 12856,
-        "original": "sha256:01edebc980945d58e8dc08f9f34f38f70f3c3c9ab380f5fb4e7bec9b1aa76757",
-        "retainedBuildings": 128,
-        "beforeRoof": 1,
-        "afterRoof": 0,
-        "unchangedTransportRows": 537,
-        "beforeApproach": [
-          {
-            "id": 35184401802420,
-            "lines": [
-              [
-                [0.349365234375, 0.779052734375],
-                [0.43994140625, 0.778564453125],
-                [0.439453125, 0.908935546875],
-                [0.4111328125, 0.9375],
-                [0.4033203125, 0.94921875],
-                [0.403076171875, 0.982177734375],
-                [0.413330078125, 1.01123046875],
-                [0.413330078125, 1.015625]
-              ],
-              [[0.573974609375, 0.28857421875], [0.5458984375, 0.317138671875]],
-              [
-                [1.015625, -0.00537109375],
-                [0.9658203125, 0.0439453125],
-                [0.742431640625, 0.087158203125]
-              ]
-            ]
-          }
-        ],
-        "afterApproach": [
-          {
-            "id": 35184401802420,
-            "lines": [
-              [
-                [0.349365234375, 0.779052734375],
-                [0.43994140625, 0.778564453125],
-                [0.439453125, 0.908935546875],
-                [0.4111328125, 0.9375],
-                [0.4033203125, 0.94921875],
-                [0.403076171875, 0.982177734375],
-                [0.413330078125, 1.01123046875],
-                [0.413330078125, 1.015625]
-              ]
-            ],
-            "connections": [
-              {
-                "point": [0.5717842048989016, 0.29080271721698714],
-                "elevation": 652.385,
-                "radius": 20
-              },
-              {
-                "point": [0.5618311706614706, 0.30092884770202555],
-                "elevation": 652.1200000707724,
-                "radius": 20
-              }
-            ]
-          },
-          {
-            "id": 35184401802420,
-            "lines": [[[0.573974609375, 0.28857421875], [0.5717842048989016, 0.29080271721698714]]],
-            "connections": [
-              {
-                "point": [0.5717842048989016, 0.29080271721698714],
-                "elevation": 652.385,
-                "radius": 20
-              },
-              {
-                "point": [0.5618311706614706, 0.30092884770202555],
-                "elevation": 652.1200000707724,
-                "radius": 20
-              }
-            ]
-          },
-          {
-            "id": 35184401802420,
-            "lines": [[[0.5618311706614706, 0.30092884770202555], [0.5458984375, 0.317138671875]]],
-            "connections": [
-              {
-                "point": [0.5717842048989016, 0.29080271721698714],
-                "elevation": 652.385,
-                "radius": 20
-              },
-              {
-                "point": [0.5618311706614706, 0.30092884770202555],
-                "elevation": 652.1200000707724,
-                "radius": 20
-              }
-            ]
-          },
-          {
-            "id": 35184401802420,
-            "lines": [
-              [
-                [1.015625, -0.00537109375],
-                [0.9658203125, 0.0439453125],
-                [0.742431640625, 0.087158203125]
-              ]
-            ],
-            "connections": [
-              {
-                "point": [0.5717842048989016, 0.29080271721698714],
-                "elevation": 652.385,
-                "radius": 20
-              },
-              {
-                "point": [0.5618311706614706, 0.30092884770202555],
-                "elevation": 652.1200000707724,
-                "radius": 20
-              }
-            ]
-          }
-        ],
-        "waterRows": 5
-      },
-      {
-        "z": 15,
-        "x": 5900,
-        "y": 12857,
-        "original": "sha256:bab5210e681fb1003896c61ae929980b9b0dc718b8c31d4f038cc49f78f6fe74",
-        "retainedBuildings": 107,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 381,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 5
-      },
-      {
-        "z": 15,
-        "x": 5901,
-        "y": 12855,
-        "original": "sha256:38af1359eab05177f5a4ef1dd8b03251679fd81dd497a572b513351e48124e9a",
-        "retainedBuildings": 237,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 404,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 4
-      },
-      {
-        "z": 15,
-        "x": 5901,
-        "y": 12856,
-        "original": "sha256:417353f070f75b2c073aed60e66721ee30ac05b4326c970fa22ae2136424cf4d",
-        "retainedBuildings": 80,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 363,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 1
-      },
-      {
-        "z": 15,
-        "x": 5901,
-        "y": 12857,
-        "original": "sha256:9862213fc7be353d1bd2dff1ade7357e63ace8842273526b5241e241d7e2f546",
-        "retainedBuildings": 29,
-        "beforeRoof": 0,
-        "afterRoof": 0,
-        "unchangedTransportRows": 141,
-        "beforeApproach": [],
-        "afterApproach": [],
-        "waterRows": 0
+        "osm": "way/399352460",
+        "areaM2": 15,
+        "coveredByModel": 1
       }
     ],
-    "nativeEnvironment": {
-      "siteGrades": "sha256:2535c534196af58db85fbb97838509f85023f717a3fe7d463e7c75ebe13db92f",
-      "paving": "sha256:492d3381a6fd485429f67df053420ebc55b87796856f854163c2df730352c565",
-      "water": "sha256:95b36719cc89b4b91a2b415dadce2a1e3157af9888a2db90d3fc8b7d9dad8509"
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/567108272",
+        "areaM2": 2823,
+        "outsideModelM2": 1166
+      },
+      {
+        "osm": "way/114977810",
+        "areaM2": 827,
+        "outsideModelM2": 755
+      },
+      {
+        "osm": "way/114977805",
+        "areaM2": 443,
+        "outsideModelM2": 411
+      },
+      {
+        "osm": "relation/8086330",
+        "areaM2": 33944,
+        "outsideModelM2": 46
+      },
+      {
+        "osm": "way/114857385",
+        "areaM2": 178,
+        "outsideModelM2": 2
+      },
+      {
+        "osm": "way/114866543",
+        "areaM2": 110,
+        "outsideModelM2": 2
+      },
+      {
+        "osm": "way/399352454",
+        "areaM2": 4,
+        "outsideModelM2": 1
+      },
+      {
+        "osm": "way/399352455",
+        "areaM2": 5,
+        "outsideModelM2": 1
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184397554743,
+        "osm": "way/25465911",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 2
+      },
+      {
+        "id": 35184397554745,
+        "osm": "way/25465913",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184939197099,
+        "osm": "way/567108267",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 32
+      },
+      {
+        "id": 35184399717589,
+        "osm": "way/27628757",
+        "kind": "corridor",
+        "level": "bridge",
+        "insideM": 178
+      },
+      {
+        "id": 35184401802145,
+        "osm": "way/29713313",
+        "kind": "funicular",
+        "level": "bridge",
+        "insideM": 3
+      },
+      {
+        "id": 35184487752999,
+        "osm": "way/115664167",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 113
+      },
+      {
+        "id": 35184771457579,
+        "osm": "way/399368747",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184939197101,
+        "osm": "way/567108269",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.01,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.31,
+      "gapP95": 10.89,
+      "gapMax": 11.07,
+      "zeroMin": -2.79,
+      "zeroP50": -0.57,
+      "zeroMax": 2.65,
+      "floatingRimShare": 0.17
     },
-    "controlsHash": "sha256:903e88cc87c77b38ca0f0046a19e6a336ec1a3c4ff107c49a267f5f07c77421e"
-  },
-  "checkedFit": [
-    {
-      "quality": "high",
-      "originalFoundation": {
-        "count": 310,
-        "embedment": [0.6325116494390386, 1.729115507512006]
-      },
-      "pierControls": {
-        "count": 130,
-        "embedment": [0.15099454710665228, 0.3926193497824535]
-      },
-      "bridgeMouthDeckMeters": 652.6746203393922,
-      "lowerCrossingSoffitClearanceMeters": 2.2669598885421465,
-      "upperInteriorObstructionBefore": 20,
-      "upperInteriorObstructionAfter": 0,
-      "lowerSupportIntersectionsBefore": 26,
-      "lowerSupportIntersectionsAfter": 0,
-      "currentCaptureHash": "sha256:6d9304a2e4328f600cce0e15701717a0cf26dd32374f77bee2cb189dff6d08cf",
-      "corridorRunHash": "sha256:c2d1943f9d9dd21b22d059154bf49578b54ed92acc1ab21ea39b0319274b8ae5",
-      "nativeFrameHashes": [
-        {
-          "path": "native-high/pier-contact.png",
-          "hash": "sha256:91c7d79ff903250b09cdea0eec890ee55908ccdcbd0777dcbb3d2fece6673591"
-        }
-      ]
-    },
-    {
-      "quality": "economy",
-      "originalFoundation": {
-        "count": 310,
-        "embedment": [0.9439319964084234, 1.5027263439774288]
-      },
-      "pierControls": {
-        "count": 130,
-        "embedment": [0.044338378906136455, 0.3795043540788221]
-      },
-      "bridgeMouthDeckMeters": 652.7016269225962,
-      "lowerCrossingSoffitClearanceMeters": 2.145113830227274,
-      "upperInteriorObstructionBefore": 20,
-      "upperInteriorObstructionAfter": 0,
-      "lowerSupportIntersectionsBefore": 24,
-      "lowerSupportIntersectionsAfter": 0,
-      "currentCaptureHash": "sha256:3c10adbaeecab6a74bc8c7c749e8c5b507d6a9f31e9da3afb30bf32109f3f319",
-      "corridorRunHash": "sha256:a50ea858b503852783dd1707c86944d099ed70b4f42cddf44b23e2dc38d523b8",
-      "nativeFrameHashes": [
-        {
-          "path": "native-economy/pier-contact.png",
-          "hash": "sha256:bfb5031c98068c7b7fc82bbbb00ae067c07be222ffe96b8170fdffc7284a9153"
-        }
-      ]
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 652,
+      "groundAtAnchor": 653.35,
+      "gapP50": -1.29,
+      "gapMax": 11.15,
+      "zeroMin": -2.82,
+      "zeroP50": -0.55,
+      "zeroMax": 2.62,
+      "floatingRimShare": 0.17
     }
-  ],
-  "roofPlanCoverage": 0.9999238162551058,
-  "protectedNeighbors": [
-    35184487066637, 35184487066642, 35184771441284, 35184771441289, 35184771441292, 35184771441293,
-    35184771441294, 35184771441295, 35184771441296, 35184771441297, 35184771441298, 35184771441299,
-    35184771441301, 35184771441302, 35184771441303
-  ],
-  "archivedRouteGeometry": {
-    "sourceHash": "sha256:8684778d8476a93785d391465cbd717c59f89ce5a825797b348ec9689172ae40",
-    "runtimeHash": "sha256:d0045d22735496dbb9ea22a88029d6847f08227620a0bbe6abbd13313403b97b",
-    "completeness": "Native approach and ray checks from the first scoped corridor repair. The subsequent turret profile update retained exact surface triangles below local Y 13.5 in the master, skyline, street and close-up. District is a separately audited simplification.",
-    "proofHash": "sha256:bb7d38e027a9df5d2e5427a70a2d8668de93c1769c3869f13b2c4be10a8c23b3"
   },
-  "routeCrossingLimits": "No end-to-end access claim through separate west covered sidewalk or blue-roof building; no interior circulation or code compliance claim."
+  "notes": "Two hotel wings, castle and entry drive lie on the mapped outline, relation 8086330, IoU 0.93. The road outline is the 14 m mouth of the footbridge inside the castle gate. In the published tiles nothing is mapped inside it any more: way 29713597 exists there, but its pieces lie elsewhere, so nothing is removed and nothing doubles; the cut id stays for the regional package. The covered bridge, way 27628757, begins just outside the gate, and the lower sidewalk and the service tunnel pass under the castle as the record intends. The outer walls stand in the ground all round on both terrains; the red dots, up to 11.2 m, are the roofed footbridge on its piers and the roof edge of the tram station. Two generic roofs of 14 and 15 m2 are listed: way 399352460 is one of the islands the cutout keeps on purpose, and turret way 114865283 is covered 0.956 by the cutout, over its limit of 0.95, so it goes."
 }

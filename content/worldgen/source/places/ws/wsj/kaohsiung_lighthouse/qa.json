@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.kaohsiung_lighthouse",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:2957086228788a4697ebb20c5534c375419df72a54eed8e56daa461541dc068a",
@@ -38,28 +38,19 @@
   },
   "captureReportHash": "sha256:52e9b450ee10dcb82e91f8a40930aa9cf4664d51d7068ca83160ebc756d82ffe",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:e545cc1ce77e6c42492c619aa3acf174b2a403115ebf181d3a86e944a8a81d92",
-    "mapGeometryHash": "sha256:9e77d96093831481ff08a700a5a3a858b16f0e7bb7dfe7f591cc72481e2fbbb2",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:b29a66fe9ee72d8d3b1ff48d2980f3b6d12efe4e4b136daa17f11be9e0810098",
-      "descriptorHash": "sha256:ceee3b03da99658805ceb06b6678a0aeac43eb510a3ffbb9ac9c23cf991d3a6f",
-      "heightfieldHash": "sha256:b979453141ddf933d96e553f9053073575f7ed840fca21bab586f18e79bab96e",
-      "independentBeforeGeometry": true,
-      "samples": 16641,
-      "rawTileCount": 2,
-      "datumMetres": 40.3312,
-      "absoluteRangeMetres": [
-        -357.0477,
-        43.6849
-      ],
-      "gridHash": "sha256:b29a66fe9ee72d8d3b1ff48d2980f3b6d12efe4e4b136daa17f11be9e0810098",
-      "sourceLimitations": "Original independent256m field/two raw tiles frozen in isolated staging before geometry, exact fixed frame/contact verified at installation. Implausible coastal pits retained, not bathymetry/foundation controls. Provider datum and official light elevation/real hilltop grade not surveyed-compatible; no fit/flatten/reacquire."
-    },
+    "inputHash": "sha256:2957086228788a4697ebb20c5534c375419df72a54eed8e56daa461541dc068a",
+    "sourceHash": "sha256:3366619e6f06ff2208846f421a047acffa49624c9d2428a71493181667f36d2f",
+    "runtimeHash": "sha256:bc4bda99facec4674588bc14ce7c6c266c517112e7abad93b880cc1eb81bc132",
+    "placementHash": "sha256:5d54dc39b3cef2b3f479856d9e16bea8864a72e1ffef3219ade11149b4e86d14",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "kaohsiung-lighthouse-taiwan",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original whole6-vertex principal buildingway683896236 containing named seamark node3250130923/Q3847130; independent museum683896246/signal891000539 excluded. Native point is approximate identity anchor, not measured shaft. Original full station outline/collinear split points retained; photo-based shaftcentre[0,-3.45100279]projects from seaward facade while fixed native anchor120.2649722,22.6151667/heading-.7636958063 and fixed landward street contact remain unchanged. Official15.2m structural height separated from58.2m elevation of light and map50m landmark tag. All reserved structureCatalog candidate/member aliases/QID clear. Independent256m16641value/two raw tilefield frozen before geometry, grid/PNG/rawbytes unchanged. Provider40.3312m approach datum/implausible coastal pits-357.0477..43.6849m are not surveyed grade/bathymetry/foundation control. Ordinary native preview/replaceFootprint=false; actual steep hillside entry/ground contact unverified."
+    "report": "placement-report.json",
+    "reportHash": "sha256:31e21398e32f4a98c138100f87536e3f8dacec8e0a02074b0d1c26334f8fc306",
+    "notes": "The setting takes away way 683896236 (286 m2), the mapped station with the light tower, which the model covers completely with a centre offset of 0.6 m; the octagonal tower projects past the line on the seaward side, as the note says. The separate houses of the station to the west and north stay. Pending only for the planet terrain: it falls away too early at the edge of the hill, 4 to 6.7 m below the base under the tower and the eastern corner, which hang up to 6.6 m in the air, while the landward front stands level. On the regional terrain the base touches the ground everywhere (largest gap 0.04 m). The open Taiwan 20 m bare-ground model shows the hilltop at 43 to 45 m as far as 24 m east of the tower, so ground at the base height of 42.9 m is right all round."
   },
   "fidelityReview": {
     "target": "medium-fi",

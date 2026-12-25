@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.orange_county_convention_center_west",
+  "inputHash": "sha256:c5c8a9b757b7b9e1998c6fdbf2594399b09c0adb3ba804b3e1e90a4cdcfbcee2",
+  "sourceHash": "sha256:2d05a5b1ad145a8568b84838984dda0bbd29126ea0dc23b47a27acb7feb9bc2a",
+  "runtimeHash": "sha256:14d1da5d7824ba6018d0faa311b4d8bdfdcf07be1739ecb004db80ec7a949963",
+  "placementHash": "sha256:21f0f789d9058963c366e56eeef76f9811c88b97a8a11502c9ff58155d592261",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "orange.county.convention.center.west",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "orange.county.convention.center.west",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 138.9,
+    "baseElevation": 34.19,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 34.79,
+    "siteGrades": [],
+    "planM2": 207645,
+    "footprint": {
+      "mappedIdentity": "way/549089333",
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/331939009",
+          "id": 35184704027841,
+          "areaM2": 189227,
+          "covered": 1
+        },
+        {
+          "osm": "way/1019737376",
+          "id": 35185391826208,
+          "areaM2": 6799,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1019737375",
+          "id": 35185391826207,
+          "areaM2": 4179,
+          "covered": 0.9
+        },
+        {
+          "osm": "relation/13653993",
+          "id": 52776571787241,
+          "areaM2": 2703,
+          "covered": 1
+        },
+        {
+          "osm": "way/1019737372",
+          "id": 35185391826204,
+          "areaM2": 2034,
+          "covered": 1
+        },
+        {
+          "osm": "way/1019737371",
+          "id": 35185391826203,
+          "areaM2": 1842,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184704027848,
+        "osm": "way/331939016",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 9
+      },
+      {
+        "id": 35184772382316,
+        "osm": "way/400293484",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35184853618636,
+        "osm": "way/481529804",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 96
+      },
+      {
+        "id": 35185585353144,
+        "osm": "way/1213264312",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35184853618633,
+        "osm": "way/481529801",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 922
+      },
+      {
+        "id": 35184920064887,
+        "osm": "way/547976055",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.69,
+      "gapP95": 12.11,
+      "gapMax": 21.82,
+      "zeroMin": -2.51,
+      "zeroP50": -0.75,
+      "zeroMax": 5.73,
+      "floatingRimShare": 0.38
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 34.32,
+      "groundAtAnchor": 34.92,
+      "gapP50": -3.74,
+      "gapMax": 21.89,
+      "zeroMin": -2.41,
+      "zeroP50": -0.69,
+      "zeroMax": 5.86,
+      "floatingRimShare": 0.38
+    }
+  },
+  "notes": "The model covers its six mapped parts with an overlap of 0.98 and a center offset of 0.5 m; no generic building is left inside, and the viewer removes just these six. The truck road way/400293484 passes under the two bridges at the rear. The red dots are roofs in the air: the entrance canopy, both drop-off roofs and the bridges. The open terrain at the main entrance lies 2.3 m below the survey, so the whole model stands that much lower than in reality; along the northwest dock row the doors stand partly in the ground."
+}

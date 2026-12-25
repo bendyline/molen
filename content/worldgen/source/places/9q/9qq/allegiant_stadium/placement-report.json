@@ -1,493 +1,150 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.allegiant_stadium",
-  "reviewedOn": "2026-12-24",
-  "placementId": "allegiant.stadium",
-  "placementHash": "sha256:129a5b92c073ff403ca9db762d60b0455cd05a8816f2d129aa208a0e424ab9b2",
-  "inputHash": "sha256:bcde23c11a04d4ced930b0f3bc770986b804cded55d463c15bf566a9eb504325",
-  "sourceHash": "sha256:2e2aa5bcea8565cab3fcd6e0a53ca2855611a186eb9ebc073491b7e18f902734",
-  "runtimeHash": "sha256:c37a5291758b11b693d8bd91f1cc943cbeff8dd51e616d26cb51e80abca40f44",
-  "modelCheck": "6c6be73f866bb581",
-  "firstModelStamp": "30ca9b88194d6c01",
+  "inputHash": "sha256:b0cc02bf5bb6c8537d74f19a2e828d0872b4d4efe44bd45171aa0ffc0cb21c72",
+  "sourceHash": "sha256:21225c51ef12a84034ffa74395079f2d57edd806caa9bb25efd97c40cf7342cb",
+  "runtimeHash": "sha256:c22b00e420b7b512c944ff7635382dc81f4b9ef2dd1fd29b2dace157729637c3",
+  "placementHash": "sha256:81872867d511d860ea048e290c37756575f0637548861a1f38187580717afd92",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
   "status": "passed",
-  "notes": "The north glazing now reaches the sloping plaza at all 21 door centres in High and Economy. The roads, trees, freestanding building and stadium outline remain in place. One tree screens the western close view. All 54 base controls sit below the local surface. Exterior review only.",
-  "scope": "The lower north curtain wall and its closed door panels now extend below the plaza. The upper glazing, dark oval shell, silver bands and pale crown are unchanged. Street and block views retain the ribbon contrast. At skyline the narrow mullions drop away. The native close views show the panels against local grade.",
-  "method": "Sample the seven north bays at 22%, 50% and 78% of each span, 17 cm outside the wall. Use approximate local plaza levels rounded to decimetres as a guide for door heads about 3.4 m above the approach. Door panels extend to −2.02 m so ground can meet them directly as in Lund’s north view. The levels follow the rendered approach. USGS relief alone does not specify gate or stair geometry.",
-  "sources": [
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium,_Las_Vegas,_Nevada_(52259481401).jpg",
-      "license": "Creative Commons Attribution-Share Alike 2.0 Generic",
-      "facts": "Ken Lund, 2021-09-04. Lower glazed north entrance, continuous separating fascia and taller gridded lanai above.",
-      "accessedOn": "2026-12-23"
+  "placementId": "allegiant.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "allegiant.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 180,
+    "baseElevation": 666.8,
+    "groundAtAnchor": 667.12,
+    "siteGrades": [],
+    "planM2": 59302,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.959,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/691478555",
+          "id": 35185063567387,
+          "areaM2": 56863,
+          "covered": 1
+        },
+        {
+          "osm": "way/1249542290",
+          "id": 35185621631122,
+          "areaM2": 28662,
+          "covered": 1
+        },
+        {
+          "osm": "way/1252866577",
+          "id": 35185624955409,
+          "areaM2": 144,
+          "covered": 1
+        },
+        {
+          "osm": "way/1249878676",
+          "id": 35185621967508,
+          "areaM2": 140,
+          "covered": 1
+        },
+        {
+          "osm": "way/1249571745",
+          "id": 35185621660577,
+          "areaM2": 136,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17195516",
+          "id": 52776575328764,
+          "areaM2": 136,
+          "covered": 1
+        },
+        {
+          "osm": "way/1252866569",
+          "id": 35185624955401,
+          "areaM2": 134,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17242957",
+          "id": 52776575376205,
+          "areaM2": 130,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17195519",
+          "id": 52776575328767,
+          "areaM2": 119,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17242960",
+          "id": 52776575376208,
+          "areaM2": 119,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17195515",
+          "id": 52776575328763,
+          "areaM2": 101,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17242958",
+          "id": 52776575376206,
+          "areaM2": 101,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium.jpg",
-      "license": "Creative Commons Attribution-Share Alike 2.0 Generic",
-      "facts": "Tomás Del Coro, 2021-05-14. Graphite south elevation with a low sweep through the middle, diagonally rising silver outlines and a darker ribbon of glazing.",
-      "accessedOn": "2026-12-23"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
     },
-    {
-      "url": "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_Street_View_on_Super_Bowl_LVIII.jpg",
-      "license": "Public domain as a work of the U.S. federal government",
-      "facts": "U.S. Customs and Border Protection, 2024-02-10. Daylight appearance and relative contrast of graphite cladding and silver trim.",
-      "accessedOn": "2026-12-23"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185591564916,
+        "osm": "way/1219476084",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 39
+      },
+      {
+        "id": 35185618037090,
+        "osm": "way/1245948258",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 24.59,
+      "gapP95": 37.28,
+      "gapMax": 39.99,
+      "zeroMin": -2.36,
+      "zeroP50": -0.5,
+      "zeroMax": 1.89,
+      "floatingRimShare": 0.82
     },
-    {
-      "url": "https://www.openstreetmap.org/way/691478555/history/19",
-      "license": "OpenStreetMap contributors, ODbL 1.0"
-    },
-    {
-      "url": "https://www.openstreetmap.org/way/1249542290",
-      "license": "OpenStreetMap contributors, ODbL 1.0"
-    },
-    {
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "license": "Mapzen Terrarium, USGS public domain elevation"
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 666.8,
+      "groundAtAnchor": 667.14,
+      "gapP50": 24.53,
+      "gapMax": 39.99,
+      "zeroMin": -2.31,
+      "zeroP50": -0.58,
+      "zeroMax": 1.85,
+      "floatingRimShare": 0.82
     }
-  ],
-  "map": {
-    "tile": [
-      15,
-      5899,
-      12857
-    ],
-    "sourceHash": "sha256:83071999e3173bdd8dac649b17f113efd75137ac20e74d052e2967f5ccf15ce8",
-    "maskedHash": "sha256:acba91ac0323548910aa98bbe5840f478c2a92ecc84089bf3fa03279f4883192",
-    "coverage": 0.9860485060724894,
-    "components": [
-      691478555,
-      1249542290,
-      1249571723,
-      1249571724,
-      1249571727,
-      1249571728,
-      1249571730,
-      1249571731,
-      1249571733,
-      1249571734,
-      1249571735,
-      1249571736,
-      1249571737,
-      1249571739,
-      1249571741,
-      1249571742,
-      1249571743,
-      1249571744,
-      1249571745,
-      1249878676,
-      1249878677,
-      1252866554,
-      1252866556,
-      1252866558,
-      1252866560,
-      1252866562,
-      1252866564,
-      1252866565,
-      1252866566,
-      1252866567,
-      1252866568,
-      1252866569,
-      1252866570,
-      1252866571,
-      1252866572,
-      1252866573,
-      1252866574,
-      1252866575,
-      1252866576,
-      1252866577,
-      17195514,
-      17195515,
-      17195516,
-      17195517,
-      17195518,
-      17195519,
-      17242955,
-      17242956,
-      17242957,
-      17242958,
-      17242959,
-      17242960
-    ],
-    "notes": "The outline and roof follow the stadium and roof ways in the existing ODbL record. All 51 additional tile features match the registered stadium parts. No unrelated feature changed. The model first appears at z15."
   },
-  "tests": [
-    {
-      "mode": "high",
-      "foundationPoints": 54,
-      "cover": [
-        1.31104,
-        5.53797
-      ],
-      "doorCentres": 21,
-      "surfaceRelativeToOrigin": [
-        -1.53691,
-        -1.53592,
-        -1.53493,
-        -1.52088,
-        -1.497,
-        -1.46679,
-        -1.40605,
-        -1.33991,
-        -1.26933,
-        -1.15935,
-        -1.10003,
-        -1.02628,
-        -0.89781,
-        -0.80139,
-        -0.68348,
-        -0.51885,
-        -0.40719,
-        -0.33362,
-        -0.23717,
-        -0.16398,
-        -0.058
-      ],
-      "exposedHeight": [
-        3.23362,
-        3.79781
-      ]
-    },
-    {
-      "mode": "economy",
-      "foundationPoints": 54,
-      "cover": [
-        1.33659,
-        5.37607
-      ],
-      "doorCentres": 21,
-      "surfaceRelativeToOrigin": [
-        -1.52446,
-        -1.50639,
-        -1.48833,
-        -1.44475,
-        -1.39701,
-        -1.3493,
-        -1.27398,
-        -1.22624,
-        -1.18508,
-        -1.12017,
-        -1.07858,
-        -1.02346,
-        -0.92455,
-        -0.85778,
-        -0.79098,
-        -0.65096,
-        -0.53961,
-        -0.43479,
-        -0.28569,
-        -0.18475,
-        -0.08378
-      ],
-      "exposedHeight": [
-        3.2493,
-        3.82455
-      ]
-    }
-  ],
-  "frames": [
-    {
-      "mode": "high",
-      "view": "allegiant_stadium-north",
-      "location": [
-        -115.18321217114269,
-        36.09240980003581,
-        668.8
-      ],
-      "angles": [
-        1.3258176636680326,
-        0.2757497559194063
-      ],
-      "imageHash": "sha256:8a1856ce8878048fcf4a7048e8ce6597084d77e5e35ec73f65cc3e056ac2accf"
-    },
-    {
-      "mode": "high",
-      "view": "allegiant_stadium-bay1",
-      "location": [
-        -115.18259819745838,
-        36.091995224072384,
-        667
-      ],
-      "angles": [
-        2.011571483392648,
-        0.046
-      ],
-      "imageHash": "sha256:dced16bec2d47dc900ba724dbeec727330299382e1b3e530d0ea354546989fd8"
-    },
-    {
-      "mode": "high",
-      "view": "allegiant_stadium-bay10",
-      "location": [
-        -115.18305188346879,
-        36.092092163339444,
-        667.4
-      ],
-      "angles": [
-        1.6490323823853636,
-        0.046
-      ],
-      "imageHash": "sha256:6b678aea49766a4ec94095e2a199c13f330f5c9ad0b710f4319bf13b4a124181"
-    },
-    {
-      "mode": "high",
-      "view": "allegiant_stadium-bay19",
-      "location": [
-        -115.18360156212871,
-        36.09202264654216,
-        668.3
-      ],
-      "angles": [
-        1.2134596405743532,
-        0.046
-      ],
-      "imageHash": "sha256:3248828a5c6b0b80f7c71448ad0ec2f2c5fe20a12fa92d11b25e23b48e163f62"
-    },
-    {
-      "mode": "high",
-      "view": "allegiant-west-plaza-and-shell-z15",
-      "location": [
-        -115.18594257247139,
-        36.09167805352977,
-        672
-      ],
-      "angles": [
-        0.42019671360927524,
-        0.04658798662083508
-      ],
-      "imageHash": "sha256:316df9b091c7ba31f38579055478fbc6968bb7a0744a38566d0d3d22e56de3cf"
-    },
-    {
-      "mode": "high",
-      "view": "allegiant-interstate-side-z15",
-      "location": [
-        -115.18068442348911,
-        36.089746674744276,
-        671
-      ],
-      "angles": [
-        -2.708652113019049,
-        0.030502670775106978
-      ],
-      "imageHash": "sha256:9ab406cd0c52844614c0881b9d97d098544be2ae4cbf224d3dcf2a69e75ec079"
-    },
-    {
-      "mode": "economy",
-      "view": "allegiant_stadium-north",
-      "location": [
-        -115.18321217114269,
-        36.09240980003581,
-        668.8
-      ],
-      "angles": [
-        1.3258176636680326,
-        0.2757497559194063
-      ],
-      "imageHash": "sha256:5bb11cc10c913979d81013f5bd0d9837de91299aaff20b4e914416f277764c86"
-    },
-    {
-      "mode": "economy",
-      "view": "allegiant_stadium-bay1",
-      "location": [
-        -115.18259819745838,
-        36.091995224072384,
-        667
-      ],
-      "angles": [
-        2.011571483392648,
-        0.046
-      ],
-      "imageHash": "sha256:1576a75e7cdd314dd204ae2bb3f66cd60db5959f1e7820b50ed906c95028f127"
-    },
-    {
-      "mode": "economy",
-      "view": "allegiant_stadium-bay10",
-      "location": [
-        -115.18305188346879,
-        36.092092163339444,
-        667.4
-      ],
-      "angles": [
-        1.6490323823853636,
-        0.046
-      ],
-      "imageHash": "sha256:284161bab14af898bb641a89cd2f2cc6e69daf92180585913a98a18cff9191a4"
-    },
-    {
-      "mode": "economy",
-      "view": "allegiant_stadium-bay19",
-      "location": [
-        -115.18360156212871,
-        36.09202264654216,
-        668.3
-      ],
-      "angles": [
-        1.2134596405743532,
-        0.046
-      ],
-      "imageHash": "sha256:43b8390b450ecc24603e44fb555e318905062b88281d4e160e3a9ed5d7b0c03b"
-    },
-    {
-      "mode": "economy",
-      "view": "allegiant-west-plaza-and-shell-z15",
-      "location": [
-        -115.18594257247139,
-        36.09167805352977,
-        672
-      ],
-      "angles": [
-        0.42019671360927524,
-        0.04658798662083508
-      ],
-      "imageHash": "sha256:97d01fc07b07a06bb78e7643567bd235096e0705d506b2630ff2bd308846ffb5"
-    },
-    {
-      "mode": "economy",
-      "view": "allegiant-interstate-side-z15",
-      "location": [
-        -115.18068442348911,
-        36.089746674744276,
-        671
-      ],
-      "angles": [
-        -2.708652113019049,
-        0.030502670775106978
-      ],
-      "imageHash": "sha256:d2247eb8edb6f76d33ada4029999bd88ac3964ad3a089ddbfa847268400b5600"
-    }
-  ],
-  "visuals": [
-    {
-      "name": "capture",
-      "reportHash": "sha256:938233c187310c2a5c51cb890777d4ba836cc9e4775e56fa333f3a9955ffd667",
-      "frames": [
-        [
-          "preview.png",
-          "sha256:5ca4aa177097590c874c82c6f6268f52dd4edb9a8f6fe2754383e12c8a165059"
-        ],
-        [
-          "shots/turntable/angle_0.png",
-          "sha256:e27c529a3146ff54b2ce8a7ba3aeb23e4b04dc9cbf1efb54d257fb8634039f10"
-        ],
-        [
-          "shots/turntable/angle_1.png",
-          "sha256:36d550d1f0fef449b77f503b809909dbd81a7523202c8b7e2a756d4fd1545b2c"
-        ],
-        [
-          "shots/turntable/angle_2.png",
-          "sha256:c3eac28022c4fa10a092735b0a8cbde609cd9e8f62c9c88f68385665b9abb6fb"
-        ],
-        [
-          "shots/turntable/angle_3.png",
-          "sha256:d74447f130a9c8a09cb7aa2579ac1503243f6138be04e738e8290b8ca571653a"
-        ],
-        [
-          "shots/boulevard.png",
-          "sha256:f687b0a27bfe3dd86de662ad1f36a33b288b0c961b02385b526a46336278ec0b"
-        ]
-      ]
-    },
-    {
-      "name": "shared-capture",
-      "reportHash": "sha256:dfc495af1a00664ad0318afa6f3f7d4aeb5e15f44ee904a7a456d3e828c6373e",
-      "frames": [
-        [
-          "shots/shared/angle-0.png",
-          "sha256:49e0f7efd616a634060f4fb2b020d3d05ccf202551d1d32505f15a922ea8366d"
-        ],
-        [
-          "shots/shared/angle-1.png",
-          "sha256:cbc9d568c3e8ed077ff4cd270f8756964fd3f34ba870a18e61299b36fc24f479"
-        ],
-        [
-          "shots/shared/angle-2.png",
-          "sha256:037ba4d071f34f00492de5087b473e0a17b9124138ea52ff5dfc93d130942e01"
-        ],
-        [
-          "shots/shared/angle-3.png",
-          "sha256:0abe0713822c7a36315d11d4ba818a61d1f87dec7b660aacec430fc0f3678dd2"
-        ],
-        [
-          "shots/shared/boulevard.png",
-          "sha256:74d0c6b590d32a1391d44af9081eb167161215f193cf02a6d846304dd489b2cc"
-        ]
-      ]
-    },
-    {
-      "name": "medium-fi",
-      "reportHash": "sha256:d9244859a032b245408aedbe6d62e6799a0c92f40c7e7c24f50c32b6c764238a",
-      "frames": [
-        [
-          "medium-fi/street-noon-economy.png",
-          "sha256:ec54f6efc09bdc0abf80905a7e85839db582847a248ddcf951b280760cd1df05"
-        ],
-        [
-          "medium-fi/street-noon-high.png",
-          "sha256:6d7940fab8ce4973c8098019a3f330ad1eca2e0e3e5cf50d0f1f95cf48ec117d"
-        ],
-        [
-          "medium-fi/street-late-economy.png",
-          "sha256:af66fbeb4d69e1bf5af702674e873b2bc15dbde27adfb06d478f53b160ed68f0"
-        ],
-        [
-          "medium-fi/street-late-high.png",
-          "sha256:327a5f3abeae0dd9b05429d0632df8400900a04b02052bdff2de62ce7adf8bc5"
-        ],
-        [
-          "medium-fi/block-noon-economy.png",
-          "sha256:7a2baa609cf5c80f0058fa34a21be24385951f2b3cfd61541f27202699f121df"
-        ],
-        [
-          "medium-fi/block-noon-high.png",
-          "sha256:71409236cf375bc71281c558c3cd240120a47ecfa05962c0edcebb0d0ded994f"
-        ],
-        [
-          "medium-fi/block-late-economy.png",
-          "sha256:a084b0966b56dde53da64d61ca6b6cc08b7dd1ddf13a0b4bd1d1dcba5f4cb1c5"
-        ],
-        [
-          "medium-fi/block-late-high.png",
-          "sha256:186da0532cd59242bed3121f6cad0648a0aa103a2624849c5393b3831f76624c"
-        ],
-        [
-          "medium-fi/skyline-noon-economy.png",
-          "sha256:0c8c524bb4c88ec1d5f5b9bfaa093deea8321bbbadf865f2510ae16da9ef4e24"
-        ],
-        [
-          "medium-fi/skyline-noon-high.png",
-          "sha256:9a2d4cf33c7fbac87048e722a4794bc6b6bba2c9f2716e0983c20fdd850e30ab"
-        ],
-        [
-          "medium-fi/skyline-late-economy.png",
-          "sha256:000b7eaa0d0ae113c9fb0d609475e61407ab2370d95be86c5398f3f750647629"
-        ],
-        [
-          "medium-fi/skyline-late-high.png",
-          "sha256:a18157c507c23ea0674498da7d5d3f0cc1c4400ee6f7aa150de60b5f05fa92fa"
-        ],
-        [
-          "medium-fi/silhouette.png",
-          "sha256:d639f1dbfb9404d35d408b2d65fb5df9db3845c2fe323081034a71e4b3fd2abf"
-        ],
-        [
-          "medium-fi/boulevard.png",
-          "sha256:5447d16d6a0ed121c117bced360c0c0d29f4fbf888716f661a03c4bec4b7f40c"
-        ],
-        [
-          "medium-fi/transition-skyline.png",
-          "sha256:ccd6c952a6d4d6dc19b0a0ebf9d1ae1859e3022226e531197ecd21b167487680"
-        ],
-        [
-          "medium-fi/transition-district.png",
-          "sha256:71409236cf375bc71281c558c3cd240120a47ecfa05962c0edcebb0d0ded994f"
-        ],
-        [
-          "medium-fi/transition-street.png",
-          "sha256:0b19303308a8d4884aa05fe2b13985d1618341605535595a0d21d7c8ad4b5e31"
-        ],
-        [
-          "medium-fi/transition-closeup.png",
-          "sha256:f98c9b509b759f0d63f9801089951b916917162e8af92340624c672c17c0a59b"
-        ]
-      ]
-    }
-  ]
+  "notes": "The plan was opened over the planet map: the model covers the mapped stadium (overlap 0.959, the rest is the overhang of the surveyed top edge), it touches no other building, and the mapped stadium parts are cut out. The foot of the wall stands 3 to 12 m inside the top edge. Measured at 120 points along the foot, the base reaches 1.3 to 5.4 m into the ground on the planet and on the regional terrain, and the visible plinth follows the ground within 0.6 m. The check tool measures at the overhanging edge and therefore reports a gap of up to 40 m, which is the real overhang. One footway that runs round the stadium passes 39 m under it. The survey of 2022 has the plaza 0.5 to 2.8 m lower on the north, east and west sides, and up to 1 m higher on the south side, than the terrain of the viewer; the zero level of 666.8 m was kept. No walk test was made."
 }

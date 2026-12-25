@@ -1,725 +1,109 @@
 {
   "format": "molen/structure-placement-review@1",
-  "status": "passed",
-  "reviewedOn": "2026-12-24",
   "assetId": "molen.worldgen.structure.mcmahon_hall_seattle",
+  "inputHash": "sha256:75468ada45e20ebde0b879d52f75a2d5d0b1a086a3a10635351295448a1823d0",
   "sourceHash": "sha256:bcca0dbc0e3ca1a9fe00bd99587ba2f0fd865776c23ee7ebabd26ce1410ce5fd",
   "runtimeHash": "sha256:151cc4dbd4ec5fb5c0af53203b5d27821bc09f296941cd4c0906d56b00731fe8",
-  "inputHash": "sha256:75468ada45e20ebde0b879d52f75a2d5d0b1a086a3a10635351295448a1823d0",
+  "placementHash": "sha256:e15b426ef058e8c35cc0076ba6617b24a9294d99911a492b21ddac23c9c71f89",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "seattle.mcmahon-hall",
-  "placementHash": "sha256:ab2e04a39897793cc95543223cf13f655d3aa73650d7278af51841174f91f874",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "notes": "McMahon Hall keeps the mapped orientation and plan. Both covered walks climb from Little Canoe Channel Northeast to the third-floor gallery over a visible hillside. The model replaces the two mapped bridge lines and both pieces of the hall. The east loading door meets the service road below the patio. High and Economy walks reach the gallery at 49.15 m from both approaches.",
-  "limits": "Approximate exterior. The 1 m survey is registered to the local Seattle terrain. The driveway, landings and planting are simplified. Pavement overlaps the start of the southern slab by up to about 0.12 m vertically. Minor overlap occurs where the raised sidewalk meets the north walk. The walks end at the gallery outside the closed lobby. No interior circulation or accessibility certification.",
-  "method": "Compare six stations along each mapped access line with USGS bare earth. At each deck centerline sample the approach and span every half metre, supplemented by four probes at the abutment. Compare the model deck with the highest of drawn ground, drape and transport. Walk from 1.85 m west of the abutment along local positive X, checking the foot heights against the deck and the 49.15 m gallery. Count replaced building pieces and removed transport segments on both source tiles.",
-  "sources": {
-    "mapping": {
-      "attribution": "OpenStreetMap contributors, ODbL 1.0",
-      "ways": [
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "seattle.mcmahon-hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 1.3,
+    "baseElevation": 42.15,
+    "groundAtAnchor": 42.44,
+    "siteGrades": [
+      "McMahon Hall surveyed inner bridged hillside",
+      "McMahon Hall covered bridge approaches"
+    ],
+    "planM2": 4918,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.89,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 1.2,
+      "buildings": [
         {
-          "id": 30922162,
-          "version": 11,
-          "hash": "sha256:f43b148ac89773770969d72bc54c4d33cebf16481a8e2bdb0f41f799164c1121",
-          "url": "https://www.openstreetmap.org/way/30922162"
-        },
-        {
-          "id": 608469477,
-          "version": 1,
-          "hash": "sha256:29a4a2fbb5b728ff96970dcea42719679e2c88d8dbd034adae1e5943b75ebcfc",
-          "url": "https://www.openstreetmap.org/way/608469477"
-        },
-        {
-          "id": 608469478,
-          "version": 1,
-          "hash": "sha256:be4fd60a512a868df81185c3e88c931c9cbe12c7e26c112e5941851909a442af",
-          "url": "https://www.openstreetmap.org/way/608469478"
-        },
-        {
-          "id": 608469479,
-          "version": 1,
-          "hash": "sha256:be686ad5d4fcb8bd55a1a9b722526fb5f98539401df018eaddbb021ee127a1fc",
-          "url": "https://www.openstreetmap.org/way/608469479"
+          "osm": "way/30922162",
+          "id": 35184403010994,
+          "areaM2": 4376,
+          "covered": 1
         }
       ]
     },
-    "survey": {
-      "authority": "USGS 3DEP",
-      "product": "USGS 1 Meter 10 x55y528 WA_KingCounty_2021_B21",
-      "sourceId": "640825e2d34e76f5f75e421f",
-      "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WA_KingCounty_2021_B21/TIFF/USGS_1M_10_x55y528_WA_KingCounty_2021_B21.tif",
-      "metadata": "https://www.sciencebase.gov/catalog/item/640825e2d34e76f5f75e421f",
-      "licence": "US public domain",
-      "licenceURL": "https://data.usgs.gov/datacatalog/data/USGS:77ae0551-c61e-4979-aedd-d797abdcde0e",
-      "verticalDatum": "NAVD88 orthometric height in metres",
-      "horizontalCRS": "EPSG:26910",
-      "pixelSizeM": [
-        1,
-        1
-      ],
-      "sha256": "sha256:322d41af427ea4b2a2950ec4bd923ee4a959a91893f35c2e3405e9971d895813",
-      "requestedBounds": [
-        -122.3051,
-        47.6573,
-        -122.30265,
-        47.6591
-      ],
-      "rasterWindow": [
-        2182,
-        1358,
-        187,
-        203
-      ]
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    "photos": [
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "url": "https://commons.wikimedia.org/wiki/File:University_of_Washington_-_McMahon_Hall_02_-_perspective_corrected.jpg",
-        "creator": "Joe Mabel",
-        "license": "CC BY-SA 4.0",
-        "hash": "sha256:741e8ab94bee04ea635b17d9e922c2c233def8c375787c2be7bca4bfe89de8bd"
+        "id": 35184376797227,
+        "osm": "way/4708395",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 35
       },
       {
-        "url": "https://commons.wikimedia.org/wiki/File:University_of_Washington_-_McMahon_Hall_08.jpg",
-        "creator": "Joe Mabel",
-        "license": "CC BY-SA 4.0",
-        "hash": "sha256:a44afb36af4532ca49504d307f87cd0f7d404807be1d4e067cdd4af2e9c71abb"
+        "id": 35184615920931,
+        "osm": "way/243832099",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184979644058,
+        "osm": "way/607555226",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184376958129,
+        "osm": "way/4869297",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184486784185,
+        "osm": "way/114695353",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 6
       }
     ],
-    "archive": [
-      {
-        "path": "elevation.pmtiles",
-        "bytes": 50288467,
-        "sha256": "22c47858fb672a56d5ef09f45e244db8f054d97a34d6c84aa6196699446338f9"
-      },
-      {
-        "path": "world.pmtiles",
-        "bytes": 39329747,
-        "sha256": "039cb2ca7181560d5acc64f519a23f34fb3a6980105c5140f94ce5eda99c8cdd"
-      },
-      {
-        "path": "SOURCES.json",
-        "bytes": 4569,
-        "sha256": "9e200a726d8d8492587ea6aa1913b200f409d661d07d9bfbf006894206307fcd"
-      },
-      {
-        "path": "LICENSES.md",
-        "bytes": 3030,
-        "sha256": "9e2d2313815f5c3da364db8a43612a81d9091e2394abcb5215f1a999aaada662"
-      }
-    ]
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.69,
+      "gapP95": 6.65,
+      "gapMax": 8.44,
+      "zeroMin": -5.95,
+      "zeroP50": -0.21,
+      "zeroMax": 4.79,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 42.15,
+      "groundAtAnchor": 43.12,
+      "gapP50": -3.17,
+      "gapMax": 7.82,
+      "zeroMin": -6.57,
+      "zeroP50": -0.77,
+      "zeroMax": 3.91,
+      "floatingRimShare": 0.1
+    }
   },
-  "registration": {
-    "surveyMinusNative": 3.36625,
-    "sidewalkSurvey": [
-      51.447,
-      51.309
-    ],
-    "sidewalkOriginal": {
-      "high": [
-        48.386,
-        48.119
-      ],
-      "economy": [
-        47.818,
-        47.724
-      ]
-    },
-    "sites": [
-      {
-        "name": "McMahon Hall surveyed inner bridged hillside",
-        "hash": "sha256:368fe33d30ceb75bbe7366740f90b0da087aebf0047f55bc4c4beefe2ef18959"
-      },
-      {
-        "name": "McMahon Hall covered bridge approaches",
-        "hash": "sha256:fe445debf57c15681a7ec9a3c0e4b65ea1d7e1d57fbe2832fa1f4fe51309b20a"
-      }
-    ]
-  },
-  "mapCheck": [
-    {
-      "address": {
-        "level": 15,
-        "x": 5251,
-        "z": 11436
-      },
-      "removedBuildings": [
-        "35184403010994"
-      ],
-      "retainedBuildings": 418,
-      "affectedRoads": [
-        [
-          35184595569120,
-          [
-            0.600830078125,
-            0.97705078125
-          ],
-          [
-            0.61767578125,
-            0.9765625
-          ]
-        ],
-        [
-          35184595569120,
-          [
-            0.601318359375,
-            0.958740234375
-          ],
-          [
-            0.617431640625,
-            0.958251953125
-          ]
-        ]
-      ],
-      "retainedRoads": 715
-    },
-    {
-      "address": {
-        "level": 15,
-        "x": 5251,
-        "z": 11437
-      },
-      "removedBuildings": [
-        "35184403010994"
-      ],
-      "retainedBuildings": 147,
-      "affectedRoads": [],
-      "retainedRoads": 953
-    }
-  ],
-  "tiers": [
-    {
-      "mode": "high",
-      "checks": [
-        {
-          "name": "approach",
-          "surveyDrop": 7.152,
-          "before": -0.04243,
-          "after": 6.7106,
-          "toeAbovePaving": 0.07428,
-          "deckMinusPaving": [
-            -0.01678,
-            7.19349
-          ]
-        },
-        {
-          "name": "south",
-          "surveyDrop": 6.964,
-          "before": -0.01539,
-          "after": 7.10368,
-          "toeAbovePaving": -0.11787,
-          "deckMinusPaving": [
-            -0.11787,
-            8.04408
-          ]
-        }
-      ],
-      "paths": [
-        {
-          "name": "north",
-          "routeHash": "sha256:e0afb795ff76ca44aaac7757135605b2e673e9323fc3f1109c585304b767875e",
-          "sampleCount": 15,
-          "start": 48.4,
-          "finish": 49.15,
-          "range": [
-            48.4,
-            49.15
-          ],
-          "travel": 17.07856
-        },
-        {
-          "name": "south",
-          "routeHash": "sha256:f65282f240e616d09c9ce0aea932e0e1b6c34e26cfbe167b1c71be35f2f2771e",
-          "sampleCount": 15,
-          "start": 48.26,
-          "finish": 49.15,
-          "range": [
-            48.26,
-            49.15
-          ],
-          "travel": 17.04418
-        }
-      ],
-      "roadControls": {
-        "count": 668,
-        "delta": [
-          -0.3465,
-          0
-        ]
-      },
-      "nearbyControls": {
-        "count": 7,
-        "delta": [
-          0,
-          0
-        ]
-      },
-      "mappedRouteSamples": {
-        "count": 62,
-        "delta": [
-          -0.33968,
-          0
-        ]
-      }
-    },
-    {
-      "mode": "economy",
-      "checks": [
-        {
-          "name": "approach",
-          "surveyDrop": 7.152,
-          "before": 0.91069,
-          "after": 6.73299,
-          "toeAbovePaving": 0.07428,
-          "deckMinusPaving": [
-            -0.01678,
-            7.23828
-          ]
-        },
-        {
-          "name": "south",
-          "surveyDrop": 6.964,
-          "before": 0.84784,
-          "after": 7.10598,
-          "toeAbovePaving": -0.11787,
-          "deckMinusPaving": [
-            -0.11787,
-            8.04489
-          ]
-        }
-      ],
-      "paths": [
-        {
-          "name": "north",
-          "routeHash": "sha256:76fffb094e3c74f4b1653a94765b13664801442ea957edbcda1c4a4316d2c95e",
-          "sampleCount": 15,
-          "start": 48.4,
-          "finish": 49.15,
-          "range": [
-            48.4,
-            49.15
-          ],
-          "travel": 16.99016
-        },
-        {
-          "name": "south",
-          "routeHash": "sha256:0d3ce18d23484341deeb334290d314e8e020a8aaa805477f648ea88f892fe626",
-          "sampleCount": 15,
-          "start": 48.26,
-          "finish": 49.15,
-          "range": [
-            48.26,
-            49.15
-          ],
-          "travel": 16.99419
-        }
-      ],
-      "roadControls": {
-        "count": 668,
-        "delta": [
-          -0.3281,
-          0.3273
-        ]
-      },
-      "nearbyControls": {
-        "count": 7,
-        "delta": [
-          0,
-          0
-        ]
-      },
-      "mappedRouteSamples": {
-        "count": 62,
-        "delta": [
-          -0.18521,
-          0.31586
-        ]
-      }
-    }
-  ],
-  "frames": [
-    {
-      "mode": "high",
-      "name": "north",
-      "walk": true,
-      "location": [
-        -122.30421602598628,
-        47.658293640674984,
-        50
-      ],
-      "angles": [
-        -0.023422,
-        -0.035
-      ],
-      "imageHash": "sha256:cad102fbf63deb6292bd6e3e3367307969c9821bfe0071a0b7b3366940724722",
-      "triangles": [
-        2974,
-        7383
-      ],
-      "entryHash": "sha256:3aba0df5744f66028d72d5359a0b9c316fc4429fd6200445aed80126d1fba07a"
-    },
-    {
-      "mode": "high",
-      "name": "south",
-      "walk": true,
-      "location": [
-        -122.30421129708705,
-        47.65815767554875,
-        50
-      ],
-      "angles": [
-        -0.023422,
-        -0.035
-      ],
-      "imageHash": "sha256:fe6fcb9c38144799b1c268a5cc8b687453d1cc6fad068c1b8ea20d8fb15307d1",
-      "triangles": [
-        2974,
-        7383
-      ],
-      "entryHash": "sha256:b8d63700aa75cca0be57b806783aa67d1d7c0a40fb482e352bca571fd0990d10"
-    },
-    {
-      "mode": "high",
-      "name": "west-two-covered-entries",
-      "walk": false,
-      "location": [
-        -122.30441598343181,
-        47.6580304008146,
-        53
-      ],
-      "angles": [
-        -0.45004949311477793,
-        0.02
-      ],
-      "imageHash": "sha256:80cf9bdd73183c40c893b33303c52703ee7e05562e6e172618b1dfee52d3eb02",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "north-bridge-to-sidewalk",
-      "walk": false,
-      "location": [
-        -122.30434379195844,
-        47.658256181409435,
-        53
-      ],
-      "angles": [
-        -0.1787093668626796,
-        0.02
-      ],
-      "imageHash": "sha256:fed05d884e5941a038244644bf92df3a3f705a04cb28bb9d58c9bf696f4d789e",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "south-bridge-to-sidewalk",
-      "walk": false,
-      "location": [
-        -122.30433692022613,
-        47.65805860537298,
-        53
-      ],
-      "angles": [
-        -0.4284962838058153,
-        0.02
-      ],
-      "imageHash": "sha256:6873a6dd8184bf8e7ef62086c9fdec4a7232422e9ccbd536386f40ceb4039918",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "east-commons-and-footings",
-      "walk": false,
-      "location": [
-        -122.30277566574901,
-        47.65804729749209,
-        52
-      ],
-      "angles": [
-        -2.924168198346608,
-        0.02
-      ],
-      "imageHash": "sha256:a0d487eeb328954e1dbe3a9b538dc588395aba1c120685a2a3da14e03d84a3b0",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "below",
-      "walk": false,
-      "location": [
-        -122.30404726204767,
-        47.65819785379238,
-        46
-      ],
-      "angles": [
-        -1.5942183267948966,
-        0.08314123188844122
-      ],
-      "imageHash": "sha256:000ae800a12579eba3ed93ff0a5a60b10077d8744e3ba3de8015a77064665896",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "approach",
-      "walk": false,
-      "location": [
-        -122.30421004977994,
-        47.658293734972276,
-        50
-      ],
-      "angles": [
-        -0.023422000000000002,
-        0.01666512371394059
-      ],
-      "imageHash": "sha256:09374458738fba08d83a84b51a0e156c19960692aec1a58a36ccd19656d3c260",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "south",
-      "walk": false,
-      "location": [
-        -122.30421860133922,
-        47.65815756029618,
-        50
-      ],
-      "angles": [
-        -0.023422000000000002,
-        0.01666512371394059
-      ],
-      "imageHash": "sha256:56c7925986569b53ae24714746067f5b89e5596d025fadc5ed85e18161b8ae30",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "high",
-      "name": "context",
-      "walk": false,
-      "location": [
-        -122.30493995012485,
-        47.65864916564524,
-        78
-      ],
-      "angles": [
-        0.5508828301747017,
-        -0.1759527599258192
-      ],
-      "imageHash": "sha256:535641fac663b937b9e5e0c329cb06bdd11be7affd13e2052a2f36e4982f4f8f",
-      "triangles": [
-        2974,
-        7383
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "north",
-      "walk": true,
-      "location": [
-        -122.30421602598628,
-        47.658293640674984,
-        50
-      ],
-      "angles": [
-        -0.023422,
-        -0.035
-      ],
-      "imageHash": "sha256:02b4e68da9d59ddfd1d06f56ae46e3970afb6b1f5d6f1e2ef25b84f94c075ce0",
-      "triangles": [
-        7383,
-        2974
-      ],
-      "entryHash": "sha256:a0b85cb036f43d1ba965e05ec527126620c149a558bdc39a7543d33564d40576"
-    },
-    {
-      "mode": "economy",
-      "name": "south",
-      "walk": true,
-      "location": [
-        -122.30421129708705,
-        47.65815767554875,
-        50
-      ],
-      "angles": [
-        -0.023422,
-        -0.035
-      ],
-      "imageHash": "sha256:1151a638fd7913519f873c78ecde4990489e3e434f8c3ef256ac566ee0cc35b1",
-      "triangles": [
-        7383,
-        2974
-      ],
-      "entryHash": "sha256:8a1952464ff5af600c899ef94d4c4c28da5a94756568a2b5f0dcbea99fb5fd1b"
-    },
-    {
-      "mode": "economy",
-      "name": "west-two-covered-entries",
-      "walk": false,
-      "location": [
-        -122.30441598343181,
-        47.6580304008146,
-        53
-      ],
-      "angles": [
-        -0.45004949311477793,
-        0.02
-      ],
-      "imageHash": "sha256:f95772a89032d9ff9f2b9b6ddc82b924ffd1e0480a7d0a6348963e9f88d15ebd",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "north-bridge-to-sidewalk",
-      "walk": false,
-      "location": [
-        -122.30434379195844,
-        47.658256181409435,
-        53
-      ],
-      "angles": [
-        -0.1787093668626796,
-        0.02
-      ],
-      "imageHash": "sha256:99da32af918eab16125fc77e36e964adbe86dd61a59cfa90853067ba00f0cf92",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "south-bridge-to-sidewalk",
-      "walk": false,
-      "location": [
-        -122.30433692022613,
-        47.65805860537298,
-        53
-      ],
-      "angles": [
-        -0.4284962838058153,
-        0.02
-      ],
-      "imageHash": "sha256:16d887e4e54b1c8db4fd61e3a25bb62c2eae0730eb4fee974f85c4ae852d57d1",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "east-commons-and-footings",
-      "walk": false,
-      "location": [
-        -122.30277566574901,
-        47.65804729749209,
-        52
-      ],
-      "angles": [
-        -2.924168198346608,
-        0.02
-      ],
-      "imageHash": "sha256:96921e2df5698781882fe46aad4b01bd505740297026c676017bc057b895d9c5",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "below",
-      "walk": false,
-      "location": [
-        -122.30404726204767,
-        47.65819785379238,
-        46
-      ],
-      "angles": [
-        -1.5942183267948966,
-        0.08314123188844122
-      ],
-      "imageHash": "sha256:4021c1f7197cd9f3641c1d97444b26f031fa0da73d809098a7f42cb170dc6219",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "approach",
-      "walk": false,
-      "location": [
-        -122.30421004977994,
-        47.658293734972276,
-        50
-      ],
-      "angles": [
-        -0.023422000000000002,
-        0.01666512371394059
-      ],
-      "imageHash": "sha256:2cee7b5d47294cbe6260d8e9c44c68c49177df2e1a09ff6a660625bc730a682a",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "south",
-      "walk": false,
-      "location": [
-        -122.30421860133922,
-        47.65815756029618,
-        50
-      ],
-      "angles": [
-        -0.023422000000000002,
-        0.01666512371394059
-      ],
-      "imageHash": "sha256:6422589b7f9de705bb59ff406daad6f577a9ab42e1d9f1cf1ce6117f6d756f28",
-      "triangles": [
-        7383,
-        2974
-      ]
-    },
-    {
-      "mode": "economy",
-      "name": "context",
-      "walk": false,
-      "location": [
-        -122.30493995012485,
-        47.65864916564524,
-        78
-      ],
-      "angles": [
-        0.5508828301747017,
-        -0.1759527599258192
-      ],
-      "imageHash": "sha256:983d19e2111d69339bb0cbbc3c745741211b94d1ab3de062c2667ec511eb5ec2",
-      "triangles": [
-        7383,
-        2974
-      ]
-    }
-  ]
+  "notes": "The hall lies on way 30922162, IoU 0.89, and both covered walks reach the sidewalk of the street on the west. The added id 35184595569123 is the published way of the two walks: the clipping takes both bridge lines away, 27 m in tile pieces that overlap, from the sidewalk to the wall. The sidewalk, the street and the service road east of the building stay; the short footways listed inside the outline are indoor paths that the building hides. The outer walls run into the ground on both terrains on this steep site. The red dots, up to 8.4 m, are the balconies on the east side, whose lowest parts are 3.1 to 7.0 m above the floor, and the free spans of the two walks."
 }

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.church_of_our_lady_bruges",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:32ffed7f50b36a45dd7404aeb9814ab6bb26b49fbc905894b0039c9ad6c740ee",
+  "sourceHash": "sha256:15e4ab97d0b0961cf0ff68083a45595a151df18b9fd51ad04a52f8203217ea29",
+  "runtimeHash": "sha256:91bbe71e4b1b55efd7b5f18bfa9ce113cd51d7876c758fc609f39f8d669357c0",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ac3d53e8577feead48452e2b2b108bd50069f8a06ea5792429671bee0a018e1a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/southeast-above.png",
+      "shots/west-front.png",
+      "shots/choir.png",
+      "shots/spire.png"
+    ],
+    "notes": "Seen from the south-east as in the open aerial photograph of 2024: the stepped brick tower beside the nave, the red spire with stone crown and four pinnacles, the slate roof with its five-sided end, flying buttresses on both sides and round the choir, the long south range and the stepped chapels. Two open gaps in the roofs, 35 and 9 square metres, are closed with low lead roofs, and all lead is darker than before."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:74e1bcf0cd49c713cc074872fc43a360816f62e4e29c7dff9befe3826dab6685",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/southeast-above.png",
+      "shots/shared/west-front.png",
+      "shots/shared/choir.png",
+      "shots/shared/spire.png"
+    ],
+    "notes": "The shared brick stays tan beside the grey stone west front, the spire red against the slate, and the ambulatory roof now a dark blue-grey. Window tracery, red doors and shutters stay crisp in the choir and west frames; no torn or missing faces."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:238ffb81efaf1e5e692699d0a9b21028174d83dd71947929a3d7ca1de63bd05e",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/southeast-above.png",
+      "medium-fi/west-front.png",
+      "medium-fi/choir.png",
+      "medium-fi/spire.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Tower and spire dominate at every distance, noon and late, in both modes. The far levels keep the red spire, the grey roofs, the stepped south side and the round choir; buttresses and windows go only at the skyline level. The transitions keep outline and color."
+  },
+  "captureReportHash": "sha256:ac3d53e8577feead48452e2b2b108bd50069f8a06ea5792429671bee0a018e1a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Church of Our Lady in Bruges, exterior with tower, choir, chapels and sacristies",
+    "notes": "Tower height and plan are published in OpenStreetMap, roof heights measured from an open drone photograph. The order of roofs, buttresses, chapels and turrets matches that photograph; portals and sacristies are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "CC BY-SA, CC BY and CC0 photographs from Wikimedia Commons for appearance and heights, OpenStreetMap for outline and tower height."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:959823b17d0985f69299a6a2fa54a8b72457104af397b64b465a1d218515598e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:22deac7de7854964fb883750abfbd2a797c549f30eeea4c3d970368698682c9b",
+        "bytes": 78108,
+        "gzipBytes": 16967,
+        "triangles": 922,
+        "cpuBytes": 70804,
+        "gpuBytes": 70804,
+        "errorMeters": 1.4,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:92f192de8085caf0cdd40b0392672848bff41c117aad22e9eba413d9f3c5fc7c",
+        "bytes": 194752,
+        "gzipBytes": 43548,
+        "triangles": 2546,
+        "cpuBytes": 185240,
+        "gpuBytes": 185240,
+        "errorMeters": 0.7,
+        "drawCalls": 8
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:744dc81b87e88653fdbac7bdde6aa41d6ca44ce24307429fe7e726d3414909c1",
+        "bytes": 549240,
+        "gzipBytes": 127213,
+        "triangles": 7814,
+        "cpuBytes": 539692,
+        "gpuBytes": 539692,
+        "errorMeters": 0.3,
+        "drawCalls": 8
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:a0726157ee2787fdc8b88d933450ffbbc27d4a897530dd8e607d54daca4531ad",
+        "bytes": 1861404,
+        "gzipBytes": 421555,
+        "triangles": 24655,
+        "cpuBytes": 1851776,
+        "gpuBytes": 1851776,
+        "errorMeters": 0.05,
+        "drawCalls": 8
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/southeast-above.png, medium-fi/southeast-above.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Roof heights come from one drone photograph and may be off by about a metre.",
+    "Portal figures are left out and the low sacristies are schematic.",
+    "The two added link roofs take their height from their neighbors."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:32ffed7f50b36a45dd7404aeb9814ab6bb26b49fbc905894b0039c9ad6c740ee",
+    "sourceHash": "sha256:15e4ab97d0b0961cf0ff68083a45595a151df18b9fd51ad04a52f8203217ea29",
+    "runtimeHash": "sha256:91bbe71e4b1b55efd7b5f18bfa9ce113cd51d7876c758fc609f39f8d669357c0",
+    "placementHash": "sha256:0bcf25a4005612a69a14715a597c79a7f245a2d5bfc0bebfb77dbf6044a96868",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "church.of.our.lady.bruges",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:b98fd075a69c7b45185f4d515bb13bb0cb507bab36ede94ab3a1b14f5dca8aa9",
+    "notes": "The plan lies on the mapped church, way 92235134, and its tower, way 901606485, with an overlap of 0.93 and a centre offset of 0.3 m. The ground is graded level and the foundation ends 1.2 m or more below it everywhere. One footway touches the plan for 6 m beside the ambulatory; the canal, the streets and the Gruuthuse palace stay clear."
+  }
+}

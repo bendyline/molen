@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.carthage_amphitheatre",
+  "inputHash": "sha256:815ed1b05482d052dd18f4fcca20d6cbc24cb8d3b7c734b473bc644ec57e24c0",
+  "sourceHash": "sha256:bbce3fd43eec3dacd6976e236ce736067a0182e8bc8bca92a5051ba2efb2915b",
+  "runtimeHash": "sha256:9881c5ce188b16b192043abf2010eebd6abdf7e8e3274eca54cd3cad3a3a1a9c",
+  "placementHash": "sha256:195c32c673d27efbaca9459408c645e93d7aeda4be806fc3d8e1cd19c088db57",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "carthage-amphitheatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "carthage-amphitheatre",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 149.4,
+    "baseElevation": 13.74,
+    "groundAtAnchor": 14.4,
+    "siteGrades": [],
+    "planM2": 257,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.77,
+      "gapP95": -0.32,
+      "gapMax": -0.2,
+      "zeroMin": -2.34,
+      "zeroP50": 0.34,
+      "zeroMax": 1.76,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.24,
+      "groundAtAnchor": 13.34,
+      "gapP50": -1.84,
+      "gapMax": -0.8,
+      "zeroMin": -2.21,
+      "zeroP50": 0.2,
+      "zeroMax": 1.24,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The oval wall follows mapped way 153679512, the passage fills way 153679399 except its overgrown northwest limb, and the chapel block fills way 153679412. The mapped path passes through both entrances and no road runs through the model. All walls are at least 0.2 m in the ground on the planet terrain and 0.8 m on the regional one. The three ground openings were compared with the drawn terrain at three detail budgets. Beside the stair chamber the ground had covered the wall by up to 0.35 m and left a strip 0.4 m wide open; the walls now lie against the edge of the opening and rise above the grass, and no open cell remains. The points where the uncut ground is still higher than the model, up to 2.1 m, all lie on the edge that the passage shares with a side chamber. These are doorways: the ground is cut on both sides and the lower surface is the floor or the stair, so no earth covers anything. The running explorer was not used for this check."
+}

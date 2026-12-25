@@ -59,9 +59,9 @@ const WALL = rgb('eadbb4'),
   WORN = rgb('b9b0a0'),
   STRIPE = rgb('c2483f'),
   WHITE = rgb('f0ebe0');
-const TERRACOTTA = rgb('c2968a'),
-  TERRACOTTA2 = rgb('b5887a'),
-  TERRACOTTA3 = rgb('cba698'),
+const TERRACOTTA = rgb('a5694f'),
+  TERRACOTTA2 = rgb('985c46'),
+  TERRACOTTA3 = rgb('af7b60'),
   PAVE = rgb('cdbfa8');
 const GOLD = rgb('eec055'),
   GOLD2 = rgb('d9a33c'),
@@ -80,6 +80,8 @@ function chance(a, b, c = 0, d = 0) {
 }
 const pick = (colors, a, b, c, d) => colors[Math.floor(chance(a, b, c, d) * colors.length)];
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+/** Far levels lose the ledges that catch the sun and the gaps in shade: this keeps their mean color. */
+const tone = (c, f) => c.map((v, i) => Math.min(1, v * f[i]));
 const flat = (out, slot, F, a, b, y, Y, d, color) =>
   quad4(out, slot, F.P(a, y, d), F.P(b, y, d), F.P(b, Y, d), F.P(a, Y, d), color);
 
@@ -300,7 +302,7 @@ function storey(out, t, i, y, h, [l, w], [L, W], detail, seed) {
     shelf = y + h * 0.68,
     foot = i === 0 ? y : y - h * 0.42;
   if (detail === 0) {
-    const color = mix(mix(SKIN[1], CLOTH[1], i % 2 ? 0.6 : 0.3), BEHIND[2], 0.25);
+    const color = tone(mix(mix(SKIN[1], CLOTH[1], i % 2 ? 0.6 : 0.3), BEHIND[2], 0.25), [1.6, 1.8, 2]);
     for (let k = 0; k < 4; k++) {
       const { F, half } = side(t, k, l, w),
         next = side(t, k, L, W);
@@ -322,12 +324,12 @@ function storey(out, t, i, y, h, [l, w], [L, W], detail, seed) {
       const many = (width, fewest) => Math.max(fewest, Math.round((half * 2) / width));
       panels(detail === 2 ? many(3.1, 2) : t.tall && long ? 3 : 1, (a, b, j) => {
         const c = chance(seed, i, k * 40 + j, 1);
-        flat(out, 'paint', F, a, b, y, wallTop, 0, detail === 1 ? mix(pick(SKIN, seed, i, k, j), pick(BEHIND, seed, i, k, j + 50), 0.4 + 0.35 * c) : c < 0.5 ? pick(SKIN, seed, i, k, j) : c < 0.75 ? pick(CLOTH, seed, i, k, j) : pick(BEHIND, seed, i, k, j));
+        flat(out, 'paint', F, a, b, y, wallTop, 0, detail === 1 ? tone(mix(pick(SKIN, seed, i, k, j), pick(BEHIND, seed, i, k, j + 50), 0.4 + 0.35 * c), [0.85, 0.9, 0.9]) : c < 0.5 ? pick(SKIN, seed, i, k, j) : c < 0.75 ? pick(CLOTH, seed, i, k, j) : pick(BEHIND, seed, i, k, j));
       });
       panels(detail === 2 ? many(3.8, 2) : t.tall && long ? 2 : 1, (a, b, j) => {
         const A = (a * next.half) / half,
           B = (b * next.half) / half;
-        quad4(out, 'paint', F.P(a < 0.01 - half ? a - lean : a, wallTop, lean), F.P(b > half - 0.01 ? b + lean : b, wallTop, lean), next.F.P(B, y + h, 0), next.F.P(A, y + h, 0), mix(pick(SHRINE, seed, i, k, j + 9), SKIN[0], detail === 1 ? 0.15 : 0.1));
+        quad4(out, 'paint', F.P(a < 0.01 - half ? a - lean : a, wallTop, lean), F.P(b > half - 0.01 ? b + lean : b, wallTop, lean), next.F.P(B, y + h, 0), next.F.P(A, y + h, 0), detail === 1 ? tone(mix(pick(SHRINE, seed, i, k, j + 9), SKIN[0], 0.15), [0.6, 0.66, 0.66]) : tone(mix(pick(SHRINE, seed, i, k, j + 9), SKIN[0], 0.1), [0.75, 0.8, 0.8]));
       });
       if (detail === 2) {
         quad4(out, 'paint', F.P(half + lean, wallTop - 0.02, lean), F.P(-half - lean, wallTop - 0.02, lean), F.P(-half, wallTop - 0.02, 0), F.P(half, wallTop - 0.02, 0), CORNICE[(i + k) % 4]);

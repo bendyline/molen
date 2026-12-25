@@ -1,16 +1,7 @@
 # Geometry review
 
-The 98-point W1456279296 footprint registers the original 1972 arena and attached administration wing. The three exact retained building parts control the 12 m drum, 28 m scaled steel roof, and 31 m lantern. The glazed ring stands behind outward-sloping plaster columns. The shallow public threshold follows the retained plaza grade, and the forecourt fountain and nearby separate decorative tower remain clear. The service roads and courtyard entrances retain their circulation.
+The 98-point W1456279296 footprint registers the 1972 hall and the attached rear wings. The hall is a circle of 33.3 m radius on the mapped centre. Its heights were scaled from two open photographs over that radius: fascia top about 16 m and crown about 33 m over the forecourt. The map tags give 12, 28 and 31 m for the drum, the roof and the lantern; the photographs show a taller drum with three storeys below the fascia.
 
-The arena’s exterior, roof details and rear wall sections are medium-fi architectural interpretations. The shallow entrance stairs project up to 1.53 m into the approach apron. Smaller structure edges project up to 0.76 m over the retained map outline. Ground and entry grades are approximate regional level-13 elevation interpolations. Local decorative and façade dimensions are visual estimates.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 729 |
-| district | 2555 |
-| street | 6447 |
-| closeup | 10095 |
-
-Source sha256:056927ec2b50847b8c52b45b4076fedde758c0eec104c3e4be281cb2dc904ced. Runtime sha256:d6a27b4e36e1116ffc850e2b621b156a18e3c63ef56a8356518c1f3d3706a38b.
+Twenty bays between leaning columns, the balcony band, the recessed ground floor, the entrance mosaic, the scales of the roof, the striped neck and the crown follow the photographs. The rear wings keep the mapped outlines and tagged heights with generic window bands. The service roads and courtyard entrances stay open.
 
 [Native geographic placement review](native-placement-review.json)

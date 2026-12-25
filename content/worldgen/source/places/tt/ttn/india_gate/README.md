@@ -1,14 +1,9 @@
-# India Gate aerial silhouette
+# India Gate
 
-Brief: a small medium-fi landmark replacing the generic building in the Central Vista comparison.
-42 m tall, open semicircular passage, sandstone piers, red plinth, stepped cornice and shallow bowl.
-Other dimensions are photographic estimates, not surveyed measurements. No inscriptions or unique textures.
+The All India War Memorial in New Delhi by Edwin Lutyens, finished in 1931: a sandstone arch 42 m high on a low red foot. A great coffered arch of 30 ft span runs through it, and a lower arch opens in each short side above a blocked foot with a doorway and a carved stone. Broad piers with raised strips, panels and round shields flank the great arch. A frieze of rising suns and a deep bracketed cornice lie over them, and the attic steps in at both ends below a shallow bowl. INDIA stands on a panel over both great arches.
 
-Height and principal form: [Delhi Tourism](https://www.delhitourism.gov.in/tourist_place/india_gate.html).
-Visual reference: the credited CC BY 3.0 Central Vista photograph in the World Explorer
-[aerial reference manifest](../../../../../../../examples/world-explorer/aerial-comparison.reference.json).
-This is an original procedural reconstruction; no photographic pixels are embedded.
+Plan and position follow OpenStreetMap; the height and the span are published; the other heights are measured in the photographs named in the review. The canopy to the east, with the statue, is a separate mapped monument and is not part of the model.
 
-Rebuild: `node packages/worldgen/scripts/generate-india-gate.mjs`.
-Import through the registered worldgen project, then inspect and render with the Molen CLI.
-The normal generated source and runtime GLBs remain ignored build outputs.
+Rebuild with `node content/worldgen/source/places/tt/ttn/india_gate/models/generate.mjs`, or add `--check` for a byte comparison. `packages/worldgen/scripts/generate-india-gate.mjs` runs the same generator.
+
+[Exterior review](reference-rights/open-review.md) · [Observations](reference-observations.json) · [Earlier review of the first model](review.md)

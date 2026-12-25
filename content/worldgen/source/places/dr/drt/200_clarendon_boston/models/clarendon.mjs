@@ -43,6 +43,10 @@ const faceTones = [
   [0.44, 0.6, 0.67],
 ];
 const dark = [0.3, 0.34, 0.37];
+const joint = [0.13, 0.2, 0.25];
+/** One sheet of glass is about four and a half feet wide and one story high. */
+const PANE = 1.375;
+const ROOF = 239.6;
 const stone = [0.56, 0.55, 0.51];
 const ref = 'palette:#ffffff';
 
@@ -66,6 +70,22 @@ function tri(out, slot, p, color) {
 function mix(a, b, t, y, shrink = 1) {
   return [(a[0] + (b[0] - a[0]) * t) * shrink, y, (a[1] + (b[1] - a[1]) * t) * shrink];
 }
+/** The thin joints between the sheets of glass: the only relief the walls have. */
+function joints(out, a, b, span, rows) {
+  const along = [(b[0] - a[0]) / span, (b[1] - a[1]) / span];
+  // The outline runs clockwise from above, so the open air is on this side of the wall.
+  const away = [along[1] * 0.03, -along[0] * 0.03];
+  const at = (u, y) => [a[0] + along[0] * u + away[0], y, a[1] + along[1] * u + away[1]];
+  const sheets = 2 * Math.max(1, Math.round(span / (2 * PANE)));
+  for (let i = 1; i < sheets; i++) {
+    const u = (span * i) / sheets;
+    face(out, 'glass', [at(u + 0.045, 6.5), at(u - 0.045, 6.5), at(u - 0.045, 241), at(u + 0.045, 241)], joint);
+  }
+  for (let i = 1; i <= rows; i++) {
+    const y = 6.5 + ((238.6 - 6.5) * i) / rows;
+    face(out, 'glass', [at(span, y - 0.08), at(0, y - 0.08), at(0, y + 0.08), at(span, y + 0.08)], joint);
+  }
+}
 function section(out, edge, level) {
   const a = outline[edge],
     b = outline[(edge + 1) % outline.length];
@@ -73,7 +93,7 @@ function section(out, edge, level) {
   const span = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const columns =
     level === 'master'
-      ? Math.ceil(span / 3.25)
+      ? Math.max(1, Math.round(span / (2 * PANE)))
       : level === 'district'
         ? Math.ceil(span / 6.5)
         : Math.ceil(span / 27);
@@ -126,7 +146,21 @@ function section(out, edge, level) {
     [mix(a, b, 1, 238.6), mix(a, b, 0, 238.6), mix(a, b, 0, 241), mix(a, b, 1, 241)],
     tone.map((x) => x * 0.86),
   );
-  tri(out, 'roof', [[0, 241, 0], mix(a, b, 1, 241), mix(a, b, 0, 241)], [0.41, 0.46, 0.47]);
+  if (level === 'master') joints(out, a, b, span, levels);
+  // The roof lies behind a parapet of glass.
+  face(
+    out,
+    'trim',
+    [mix(a, b, 0, ROOF, 0.985), mix(a, b, 1, ROOF, 0.985), mix(a, b, 1, 241, 0.985), mix(a, b, 0, 241, 0.985)],
+    dark,
+  );
+  face(
+    out,
+    'trim',
+    [mix(a, b, 1, 241), mix(a, b, 0, 241), mix(a, b, 0, 241, 0.985), mix(a, b, 1, 241, 0.985)],
+    dark,
+  );
+  tri(out, 'roof', [[0, ROOF, 0], mix(a, b, 1, ROOF, 0.985), mix(a, b, 0, ROOF, 0.985)], [0.41, 0.46, 0.47]);
 }
 // Mapped metal canopy over the public Clarendon entrance. Its underside stays open.
 const canopyOutline = [

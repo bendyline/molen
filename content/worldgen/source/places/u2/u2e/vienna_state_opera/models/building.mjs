@@ -710,6 +710,8 @@ function ringFront(out, detail) {
   both(out, (half) => {
     const path = [[X1, 21.3], [45, 21.3], [45, 18.9], [52.8, 18.9], [52.8, end], [NOSE, end], [NOSE, 0]];
     wallRun(half, 'stone', path.slice(0, 5), -1.2, FRONT, STONE);
+    // Where the front block stands out beside the main block, its end shows over the roof of the low range.
+    flat(half, 'stone', facade([X1, HALF], [0, 1]), 0, 21.3 - HALF, LOW, FRONT, 0, STONE);
     const S = front(half, path[4], path[5], detail, { n: 1, m0: 0.6, m1: 0.6, top: FRONT, rows: 'GM', open: () => true, roses: true });
     belt(half, path.slice(3), B1, detail);
     // The great cornice on its brackets.

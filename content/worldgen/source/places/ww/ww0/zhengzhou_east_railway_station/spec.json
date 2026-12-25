@@ -6,52 +6,54 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 113.77306,
-    "latitude": 34.76001
+    "longitude": 113.7730474,
+    "latitude": 34.7601809
   },
-  "visualBrief": "A broad symmetrical city-gate station with a sweeping silver roof and projecting lip above the central glass concourse.",
+  "visualBrief": "A gold-brown roof like an upturned pyramid, cut by dark joints into bands, with a green glass gate in the middle of each front and four red characters on its edge. Four lower wings of the same shape stand at the corners. Pale stone piers and glass carry it over a long podium with small windows; folded canopies reach out over the platforms on both sides.",
   "size": [
-    450,
-    52.29999923706055,
-    502
+    450.79998779296875,
+    63.67599868774414,
+    511
   ],
   "actualBounds": {
     "min": [
-      -225,
-      0,
-      -251
+      -225.39999389648438,
+      -5,
+      -255.5
     ],
     "max": [
-      225,
-      52.29999923706055,
-      251
+      225.39999389648438,
+      58.67599868774414,
+      255.5
     ]
   },
   "nativeAxes": {
-    "up": "+Y up",
+    "up": "+Y",
     "longitudinal": "+X south across the West Square front",
-    "front": "+Z west toward West Square arrival",
-    "origin": "Grade beneath the mapped train-station building center"
+    "front": "+Z west toward the West Square",
+    "origin": "Level of the square at the middle of the station"
   },
   "sourceFacts": {
-    "address": "199 Xinyi Road, Zhengdong",
     "architect": "Central-South Architectural Design Institute",
     "openingYear": 2012,
-    "overallExtentsIncludingShedsMeters": [
-      502,
-      450,
-      52.3
+    "mainBuildingOuterWallsMeters": [
+      502.7,
+      245.2
     ],
+    "highestPointAboveSquareMeters": 52.3,
+    "platforms": 16,
+    "canopyAreaSquareMeters": 80000,
+    "storeysAboveGround": 3,
     "roofConcept": "city gate derived from regional bronze forms"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -61,7 +63,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -70,70 +72,113 @@
     "https://www.hncia.com.cn/web/info/920.html",
     "https://english.henan.gov.cn/2025/03-21/3139672.html",
     "https://www.kone.com/en/Images/9019_reference_book_2011_Final_lr_tcm17-72838.pdf#page=37",
-    "https://mapcarta.com/W353650869",
     "https://commons.wikimedia.org/wiki/File:20211221_Zhengzhoudong_Railway_Station.jpg",
-    "https://whc.unesco.org/en/list/1443/maps/"
+    "https://whc.unesco.org/en/list/1443/maps/",
+    "https://www.openstreetmap.org/way/353650869",
+    "https://commons.wikimedia.org/wiki/File:20190709_West_facade_of_Zhengzhoudong_Railway_Station.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      113.77306,
-      34.76001
+      113.7730474,
+      34.7601809
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.51023,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W353650869",
-    "note": "OSM way 353650869 identifies the station building, distinct from rail-stop and nearby alternate entries. +Z points west to the documented West Square, with +X south along the frontage. Exact curvature, boundary and approach elevations remain draft. Terrain tile 15/26739/13005 is absent locally."
+    "source": "https://www.openstreetmap.org/way/353650869",
+    "note": "Shape and heading come from the mapped station, OSM way 353650869 (郑州东站): heading is the mean of its long sides, +Z looks to the West Square and +X runs south. The middle line is that of the ground works around it, which lies 9 m north of the drawn high roof: the two drop-off roads (ways 723960143 and 723960156), the sixteen platforms, the square's paths and the published camera points of two frontal photographs agree on it within 7 m. The mapper traced a 52 m roof from the air, and high roofs lean in such pictures. Model y 0 is the square at 86.2 m, the middle of both open terrains there; platforms and tracks are the map's own."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Reported overall dimensions include the platform canopies. The main roof, outer glazing and train-shed areas are simplified exterior interpretations.",
-    "Model represents the railway station, thresholds and immediate platform sheds. Longer rail approaches, road loops and interior floors are outside the scope.",
-    "Native plaza contact, station axes and vertical fit await review."
+    "Both fronts are modelled alike, as the two open photographs show them. The long sides under the canopies and the hall over the tracks are plain, because no open photograph of them was read.",
+    "Heights between the square and the published 52.3 m are measured in two photographs and good to about 1.5 m. The canopies' columns are generic.",
+    "Platforms, tracks and the drop-off roads are left to the map. The metro station below is outside the scope."
   ],
   "qaCameras": [
     {
-      "name": "west-square-and-city-gate",
+      "name": "west-square-front",
       "position": [
-        3,
-        14,
-        331
+        0,
+        5,
+        440
       ],
       "lookAt": [
         0,
-        29,
-        202
+        26,
+        240
+      ],
+      "fov": 64
+    },
+    {
+      "name": "roof-from-the-air",
+      "position": [
+        4,
+        109,
+        580
+      ],
+      "lookAt": [
+        0,
+        30,
+        60
+      ],
+      "fov": 56
+    },
+    {
+      "name": "gate-and-name",
+      "position": [
+        34,
+        12,
+        310
+      ],
+      "lookAt": [
+        4,
+        27,
+        240
       ],
       "fov": 62
     },
     {
-      "name": "wide-roof-and-sheds",
+      "name": "south-wing-corner",
       "position": [
-        -295,
-        253,
-        -286
+        215,
+        16,
+        330
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        92,
+        26,
+        215
       ],
-      "fov": 63
+      "fov": 52
     },
     {
-      "name": "central-glazed-opening",
+      "name": "platform-canopies",
       "position": [
-        122,
-        24,
-        270
+        -420,
+        74,
+        310
       ],
       "lookAt": [
-        2,
-        29,
-        181
+        -110,
+        18,
+        60
       ],
-      "fov": 62
+      "fov": 48
+    },
+    {
+      "name": "drop-off-side",
+      "position": [
+        160,
+        15,
+        262
+      ],
+      "lookAt": [
+        96,
+        18,
+        180
+      ],
+      "fov": 60
     }
   ],
   "runtimeLodOverlay": {
@@ -142,43 +187,30 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "foundation": {
+      "stone": {
         "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "wall": {
-        "slot": "wall",
         "graph": "concrete_panel",
-        "roughness": 0.83,
-        "metallic": 0
+        "roughness": 0.86
+      },
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.82
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.62,
-        "metallic": 0.18
+        "graph": "metal_standing_seam",
+        "roughness": 0.8
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.6,
-        "metallic": 0.15
+        "roughness": 0.8
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#546973",
-        "name": "central concourse glazing",
-        "roughness": 0.26,
-        "metallic": 0.16
-      },
-      "concourse": {
-        "slot": "wall",
-        "localRef": "palette:#9a8f78",
-        "name": "champagne front spandrels",
-        "roughness": 0.75,
-        "metallic": 0.09
+        "localRef": "palette:#ffffff",
+        "roughness": 0.28
       }
     },
     "authoredLevels": {
@@ -186,43 +218,30 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "foundation": {
+          "stone": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "wall": {
-            "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.83,
-            "metallic": 0
+            "roughness": 0.86
+          },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.82
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.62,
-            "metallic": 0.18
+            "graph": "metal_standing_seam",
+            "roughness": 0.8
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.6,
-            "metallic": 0.15
+            "roughness": 0.8
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#546973",
-            "name": "central concourse glazing",
-            "roughness": 0.26,
-            "metallic": 0.16
-          },
-          "concourse": {
-            "slot": "wall",
-            "localRef": "palette:#9a8f78",
-            "name": "champagne front spandrels",
-            "roughness": 0.75,
-            "metallic": 0.09
+            "localRef": "palette:#ffffff",
+            "roughness": 0.28
           }
         }
       }
@@ -232,10 +251,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3296,
-    "vertices": 6592,
-    "materials": 6,
-    "bytes": 280460,
-    "sha256": "sha256:058177450960fbd50b87c4e9cfab3a102c9d7ca4ae5604fc6107ccb1d271f068"
+    "triangles": 5770,
+    "vertices": 11576,
+    "materials": 5,
+    "bytes": 489224,
+    "sha256": "sha256:4eccd49b5d6f92f60bf171536220e03103c281ddcdf271bf8c06a10bd33b72e6"
   }
 }

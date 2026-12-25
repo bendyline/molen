@@ -18,6 +18,6 @@ The raw native building polygon overlaps separately mapped reflectingpools and i
 
 Chamber radius12m, centre[-15,-1.95], top10.25m/arched lower void, tower curl5.2mdepth and hidden back/undercuts are photograph-based estimates. Bronze standing suit/raisedright hand/separatelegs recreated as bounded faceted sculptural geometry, fine likeness/hair/eyes/fingers simplified at distant levels.
 
-Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. Precise source grade/basement/monument foot and compatible live hostterrain contact remain unverified; preview placement only and replaceFootprint=false.
+Independent original256m129x129field/terrainPNG/raw tile retained unchanged. Dry western reference[-63,-3] fixed before geometry. The monument plinth top is 0.3m below the foot of the museum body, read from three openly licensed photographs(about 0.3-0.9m), not surveyed. Precise source grade and basement remain unverified; preview placement only and replaceFootprint=false.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=jk_memorial`. Add `--check` to verify exact regeneration. 24767 triangles; 5 materials; no embedded photographs.

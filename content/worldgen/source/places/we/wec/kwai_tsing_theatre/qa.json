@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:261ddabaca92b05a99eda11ea79f962b469ac4dd8890eb702b07be16f4b7ec12",
@@ -38,42 +38,19 @@
   },
   "captureReportHash": "sha256:5e9d3f167a35de9e9e10329db5ff37aa75ced9200727a2cfe4d23215cdce0107",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:fd888847602a2b508ee6185c9187aa2b2795e212295fb97e3a5f552cd8322a03",
-    "mapGeometryHash": "sha256:d70ab1b7e245808fe2daeb3ea5daee514d50ec8786741601ad32c8735e7227f9",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:4db238d726f4291c44087e4134252a2b57374c9ce43f5dd8295e6c9f9f747f0e",
-      "descriptorHash": "sha256:83fd472f4810a3d61eca44b83fbf7ab46d1c3ea36b96c55b933f5026f654f552",
-      "heightfieldHash": "sha256:6efdda69a28334e70fad50d94fcb4b36a1652f378efab6862ae22af5086fe8bf",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:4db238d726f4291c44087e4134252a2b57374c9ce43f5dd8295e6c9f9f747f0e",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-26771-14295.png",
-          "hash": "sha256:04bfface9b15ec2090607bb1002586be6b3262db4d98df98032626070d13e90c"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-26772-14295.png",
-          "hash": "sha256:ad730b1b47ed59edf49e766cb346bf6fa529b0a7b8146ee6775e6a810812956a"
-        }
-      ],
-      "extentMeters": 400,
-      "datum": -0.6065,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/kwai-tsing-theatre-source-terrain.png",
-        "hash": "sha256:e15e87c0ebda818223d42ce488a0cdd2b139cb16f299ab71b4c77e90ef94c2be",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Final unchanged source field has broad urban elevation artifacts burying/obscuring MOST of theatre, with only some small roof/rail fragments exposed. Geographic grade/contact fails and remains unresolved; no successful geographic exposure/site activation claimed. All16641 values/grid/PNG/two original raw tiles unchanged; no fit/flatten/reacquire/model raising/ground plate."
-      }
-    },
+    "inputHash": "sha256:261ddabaca92b05a99eda11ea79f962b469ac4dd8890eb702b07be16f4b7ec12",
+    "sourceHash": "sha256:ef3c658443298c4883b2ca01dffa9a0e9a10a1c7614ae18b5f253a16d4100fe3",
+    "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
+    "placementHash": "sha256:e46ceb19f24619ab162b54689be3efa79bd263fc5af2e22ee9dc0f1c53cf6021",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "kwai-tsing-theatre",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole theatre nativeway142662156/Q606350, not similarly named transport stops. All48 native ground controls retained at114.1261963,22.35686585, heading0, +Xeast/+Zsouth; internal construction axis follows original long back wall45-to44 without remapping perimeter. Native placement view inspected. Final unchanged independent400m129x129 source field personally inspected: broad urban elevation artifacts bury/obscure MOST of the theatre; only small roof/rail fragments remain exposed. Geographic grade/contact FAILS and remains unresolved. No whole-model exposure or successful site activation claimed. Floor0 follows fixed-.6065m SW datum freeze; all16641 grid values/PNG/two original tiles unchanged. No ground fit, flattening, reacquisition, model raising or ground plate. Regional individual placement compiler/check passed; placement remains preview/replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:dbe128fc961d18975db024c8a51202390a2bd0201840aa8a2a8ea640bcfcbb34",
+    "notes": "The setting takes away way 142662156 (7,312 m2), the mapped theatre, which the model covers completely with an overlap of 0.965; only the curved canopy at the south reaches past the line. The mall to the northeast and the towers across the railway stay. Pending because the building disappears in the ground: the record takes its height from a hollow of 1.7 m southwest of the theatre, and the drawn terrain, which contains the surrounding towers, stands 6 to 13 m over the base at the foyer and up to 40 m at the northwest corner. The curved restaurant is under ground up to its roof, and only parts of the stage tower come out. The official Hong Kong ground model shows the theatre and its plaza at 7 to 8 m above datum."
   },
   "fidelityReview": {
     "target": "medium-fi",

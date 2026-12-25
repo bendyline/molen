@@ -1,0 +1,111 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.100_liverpool_street_london",
+  "inputHash": "sha256:42241808dae15789373b96ec5173b20d670a60352fff5f2a8590b867ca8f1504",
+  "sourceHash": "sha256:bd9deafcf4e34355a2a348a7698c772a3e9c962c86a36dcdd71720d621bc2080",
+  "runtimeHash": "sha256:cdeaf6fbabc126f8b567260646d4a518089cbb649fd2edd3721aa97289678af2",
+  "placementHash": "sha256:7d7d2574dabe5e454e656f5e68781f8d6bf7ad22a8c2ec9801c383dda0cd1228",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "100.liverpool.street.london",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "100.liverpool.street.london",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -17.2,
+    "baseElevation": 13.75,
+    "groundAtAnchor": 14.05,
+    "siteGrades": [],
+    "planM2": 8100,
+    "footprint": {
+      "mappedIdentity": "way/30805758",
+      "overlapIoU": 0.83,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "way/30805758",
+          "id": 35184402894590,
+          "areaM2": 7151,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/420528328",
+          "id": 35184792617160,
+          "areaM2": 6755,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376652075,
+        "osm": "way/4563243",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 213
+      },
+      {
+        "id": 35184395196127,
+        "osm": "way/23107295",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35185254972525,
+        "osm": "way/882883693",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35185254972527,
+        "osm": "way/882883695",
+        "kind": "path",
+        "level": "bridge",
+        "insideM": 130
+      },
+      {
+        "id": 35184430863327,
+        "osm": "way/58774495",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 70
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.02,
+      "gapP95": -0.92,
+      "gapMax": -0.65,
+      "zeroMin": -0.49,
+      "zeroP50": 0.58,
+      "zeroMax": 1.95,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 13.75,
+      "groundAtAnchor": 13.73,
+      "gapP50": -2.9,
+      "gapMax": -0.17,
+      "zeroMin": -0.73,
+      "zeroP50": -0.3,
+      "zeroMax": 2.43,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The anchor was moved 7.9 m north and 1.8 m west, where 77 lidar roof readings fit the terraces best; the south and west edges now lie on the mapped outline, the north edge some metres beyond the simplified outline. No generic mapped block is left inside and the whole rim reaches below the ground on both terrains. The mapped public ways between Broadgate and the station and one service road run inside the plan, through the ground floor of the building. The nose faces south-west."
+}

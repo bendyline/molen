@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.busch_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:a75e27d85b33e52dffe46a54a25ce0f2b4a1c0d5e7a991b303beef20cdd4b033",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:6bed8bdfd612811317aaffe8941cc2fbcb4712475f2ad57c0b7525f5c3f9e2e6",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:edfe45d3da7649b76b51f9c6e42e9878a57a60e3acf15387ba23b58db5c58205",
-    "mapGeometryHash": "sha256:3ae90992a5a89a2d2a2cc89c295cef7e9b3689f02711a4d62e49d8d8cfb103e7",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:f7b9be25d26599afb72710f49be8086f3931ca3421e41bee9d398031f2369699",
-      "descriptorHash": "sha256:5a7fc280f3f54e0196de2a4642f3a10182021621b6e89931dbc1f6d648f7cde8",
-      "heightfieldHash": "sha256:03fcfaa51c8131224b3213ee904a7e00481ac97dcdf372fd0edbe1f89b76aaf1",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "reviewHeightValues": 66049,
-      "independentSpanMeters": 512,
-      "rawTiles": 1,
-      "source": "Terrarium",
-      "datumElevationMeters": 138.4563,
-      "absoluteHeightRangeMeters": [
-        130.0502,
-        145.3368
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "inputHash": "sha256:a75e27d85b33e52dffe46a54a25ce0f2b4a1c0d5e7a991b303beef20cdd4b033",
+    "sourceHash": "sha256:cbfa8a2702dcfd52066fd0694caafc766972f7fa9b2d0fd949d438a1ff11fae9",
+    "runtimeHash": "sha256:50b802429e7c087f177ede1801035769186970513880697e40076ed4034f21ef",
+    "placementHash": "sha256:eb681f520c1e0da8f5d0adfb09e34b5f26cf7867ccb6d7042a872b5dd53807de",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "busch-stadium",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The outer and inner OSM outlines, field, warning track and mound are registered to the mapped site. The original elevation preview shows coarse terrain crossing portions of low outfield seating. The active placement uses the mapped inner outline as its terrain cutout and leaves the source elevation grid unchanged."
+    "report": "placement-report.json",
+    "reportHash": "sha256:be0a3e47cf5a8f37f722451635cd1659ea048cda3ef0242a6fa9ff5e7f7ecbd3",
+    "notes": "The stands fill relation 2511955, and that whole outline now goes. The 5,700 m2 of it that the fit counts as outside are the lowest rows round the field, which the model has too. The viewer works on a coarser grid than the fit and also drops two small open roofs beside the walls, way 617745448 on the east (23 m2) and way 1301409955 on the south (29 m2), where the model has a gate roof and a gate pillar. The other small buildings along the street on the north-east and the blocks around stay. The outer walls end 2 m or more in the ground on the north-west, west and south. On the north-east the ground is 1.7 to 3.8 m above the model's zero and buries the foot of the low brick wall and its gates. The opening in the ground follows the inner edge of the stands and is too small for the planet terrain: on the east and south-east the ground covers 1,300 m2 of the lowest rows, by up to 2.9 m and as far as 16 m from the opening (150 m2 and 0.6 m on the regional terrain). The opening should reach 16 m further out there and 4 m on the south, and the north-east gates should stand about 3 m higher."
   },
   "fidelityReview": {
     "target": "medium-fi",

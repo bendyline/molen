@@ -1,9 +1,9 @@
 # Tour de l’Afrique
 
-Bamako’s tapered 46 m baobab-inspired monument with flared root buttresses, wrapping bands, a perforated crown vessel and an Africa outline finial.
+A 46 m tower like a baobab. A wide fluted foot carries two bright rings round a relief of joined limbs, then a blue-grey shaft where four pairs of arms rise and hold up a round, rust-coloured jar with black holes: the pierced jar of King Ghezo’s saying, which many hands together can close. An open outline of Africa stands above its wide lip.
 
-The heritage motifs are simplified in original geometry. Diameters, profiles, band positions and exterior colors use photographic estimates.
+The model covers the tower and the four earthen gateways round it. The roundabout, its planting and the flagpoles stay with the map.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/ef/ef4/tour_de_lafrique_bamako/models/generate.mjs`

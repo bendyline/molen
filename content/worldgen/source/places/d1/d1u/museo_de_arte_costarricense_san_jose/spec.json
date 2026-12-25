@@ -10,19 +10,19 @@
     "latitude": 9.93549463488175
   },
   "sourceFacts": {
-    "modelTopMeters": 17.82,
-    "baseMinMeters": -2.399,
+    "modelTopMeters": 18.298,
+    "baseMinMeters": -2.9,
     "retainedHeightMeters": 8,
     "museumOpened": 1978,
     "terminalOpened": 1940
   },
-  "visualBrief": "The former La Sabana terminal’s white neocolonial plaster, rounded ends, copper-red clay roofs, round arches, balconies, and restored airport tower.",
+  "visualBrief": "Former terminal of La Sabana airport in neocolonial style. White plaster and orange clay tiles; a two-storey corner block with paired arched windows and a small balcony; a wide dark glazed arch under a terrace with iron railing; a low hall with the museum's name under a hipped roof; a flat round-ended wing; the long tiled hall behind; and the control tower with two round corner turrets, a gallery and a lantern room.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the western park and sculpture garden, nearly normal to the long terminal façades.",
-    "origin": "Retained museum POI sampled against northern La Sabana terrain."
+    "front": "-Z faces the east car park and entrance, +Z the western park and sculpture garden.",
+    "origin": "Point of the museum in the map. y = 0 is 1,145.0 m above sea level."
   },
-  "geometrySource": "Original deterministic exterior fitted to the exact retained former airport terminal and its independent museum identity.",
+  "geometrySource": "Original deterministic exterior on the mapped outline of the former terminal. The east side is measured from two open photographs.",
   "referencePages": [
     "https://www.mac.go.cr/es/arte-arquitectura/historia-edificio",
     "https://www.mac.go.cr/es/informacion-institucional/perfil-museo/resena-historica",
@@ -89,7 +89,7 @@
           "casement": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.53
+            "roughness": 0.45
           }
         }
       },
@@ -131,7 +131,7 @@
           "casement": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.53
+            "roughness": 0.45
           }
         }
       }
@@ -140,11 +140,25 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Medium-fi exterior of the former terminal. The separate sculpture artworks, La Sabana park paths and adjacent buildings retain their own scope.",
-    "Tower height of 17.82 m and positions of individual ornaments and courtyard thresholds are visual estimates. The native source height tag of 8 m informs the low two-storey terminal roof.",
-    "Site grades follow ordinary retained viewer terrain. They approximate the entrance apron and local wall foundations."
+    "Exterior of the former terminal only. The sculptures, La Sabana park paths and adjacent buildings keep their own scope.",
+    "The east side follows open photographs of 2013 and 2019. The garden side, the north end and the south gable are not visible in them: their windows and doors are plain estimates.",
+    "The control tower is 18.7 m above the entrance floor in the model, measured from the two photographs. No published height was found."
   ],
   "qaCameras": [
+    {
+      "name": "museums-east-side",
+      "position": [
+        2,
+        7,
+        -56
+      ],
+      "lookAt": [
+        7,
+        6.5,
+        0
+      ],
+      "fov": 54
+    },
     {
       "name": "park-and-tower",
       "position": [
@@ -158,40 +172,26 @@
         3
       ],
       "fov": 47
-    },
-    {
-      "name": "museums-east-side",
-      "position": [
-        53,
-        22,
-        -57
-      ],
-      "lookAt": [
-        10,
-        8,
-        0
-      ],
-      "fov": 49
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    61.21430969238281,
-    20.21899962425232,
-    29.0310001373291
+    60.76579475402832,
+    21.197794437408447,
+    28.418448448181152
   ],
   "actualBounds": {
     "min": [
-      -22.99823760986328,
-      -2.3989999294281006,
-      -10.940999984741211
+      -22.6403751373291,
+      -2.9000000953674316,
+      -11.497307777404785
     ],
     "max": [
-      38.21607208251953,
-      17.81999969482422,
-      18.09000015258789
+      38.12541961669922,
+      18.297794342041016,
+      16.921140670776367
     ]
   },
   "sharedSurfaces": [
@@ -227,10 +227,10 @@
     }
   ],
   "mesh": {
-    "triangles": 13077,
-    "vertices": 26359,
+    "triangles": 11682,
+    "vertices": 23138,
     "materials": 7,
-    "bytes": 1110048,
-    "sha256": "sha256:69c9d66550bcdcde8e3e1b79f91577b81609b60f034cc1601945a467027c3abe"
+    "bytes": 977352,
+    "sha256": "sha256:179cedd1bdfd30011bb9dd760c186ffafb9470462e498783d5da577e1cfb8fc1"
   }
 }

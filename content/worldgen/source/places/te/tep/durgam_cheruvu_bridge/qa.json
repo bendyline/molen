@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.durgam_cheruvu_bridge",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:a43c947b1257c008aca642acdcac09cb1c217c567b060bf71b7214e1d72652d0",
+  "sourceHash": "sha256:ec73ed9bd998551b4bbf504c5562f7c29ffbfe5bf7d04c358d1d2fd1a85dda6b",
+  "runtimeHash": "sha256:1c2f552b6256e9ac467d61c182c7155e2453c95409fa32ea210f2f7fccdbaf23",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3564a2faafba099f604a0f29abca87d6c47d2e2c66b0d2efcf9a054086d836e7",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/lake-oblique.png",
+      "shots/span-aerial.png",
+      "shots/shore-pylon.png",
+      "shots/roadway-and-stays.png"
+    ],
+    "notes": "All portable and shared frames were opened. Each white pylon is a plain shaft with a central groove that opens into two arms and holds a pointed bud with level louvers, as in the aerial photograph; 13 stays a side leave its outer edges in one plane over the median, and the pale haunched girder carries two dark carriageways."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:fe8911b5c004b0f6fad7fe8b08761139ebf191f41523ce7169d01536133f4b0d",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/lake-oblique.png",
+      "shots/shared/span-aerial.png",
+      "shots/shared/shore-pylon.png",
+      "shots/shared/roadway-and-stays.png"
+    ],
+    "notes": "The shore-pylon frame with shared materials shows the tulip arms, the recessed bud and its louvers, stay sockets on the median and lane lines without flicker or gaps; in the four orbit angles the far pylons stay readable against the ground."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:48147d583ceaa2aad2e5acb71408b67b0a7bc49df0eca5293d843402e0293b4c",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/lake-oblique.png",
+      "medium-fi/span-aerial.png",
+      "medium-fi/shore-pylon.png",
+      "medium-fi/roadway-and-stays.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Roadway and shore frames keep the arms, louvers and stays crisp at noon. The four transition frames differ only in the number of stays, 13 down to five a fan; pylon outline, deck line and piers stay in place, and the silhouette frame shows both buds."
+  },
+  "captureReportHash": "sha256:3564a2faafba099f604a0f29abca87d6c47d2e2c66b0d2efcf9a054086d836e7",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The 427.5 m cable-stayed unit with its two pylons, deck, piers and end supports; the curved approach roads stay with the map.",
+    "notes": "Compared with one daylight aerial photograph and two at night. The arms are 28 m above the deck as published; the bud's top near 38 m is scaled from the photograph and may be a metre or two off. The patterned footpath railing and the lighting are missing."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Commons photographs by iMahesh and Kavali Chandrakanth KCK under CC BY-SA 4.0, Wikipedia's span, width and stay counts, OpenStreetMap carriageways."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:f067d30d0dd20e18c209069bbd3f0c1bad0236fc4e4f04e88158c4b7409e432d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:636845a43c3c27bda12a6be30f88a9f78f10d72c57503db09790855acea17884",
+        "bytes": 66244,
+        "gzipBytes": 17464,
+        "triangles": 932,
+        "cpuBytes": 62472,
+        "gpuBytes": 62472,
+        "errorMeters": 3.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:b1ee627ff553bd4caaa0533458d0fdc49cd31dee26775470dfbdd21ea21a6d04",
+        "bytes": 273624,
+        "gzipBytes": 53576,
+        "triangles": 3964,
+        "cpuBytes": 268728,
+        "gpuBytes": 268728,
+        "errorMeters": 2.5,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:86e866fe21b87048dfbc28726d8e5e45ee09809eb8e7a0c479623fd294810f2f",
+        "bytes": 498464,
+        "gzipBytes": 97490,
+        "triangles": 7212,
+        "cpuBytes": 493560,
+        "gpuBytes": 493560,
+        "errorMeters": 2.3,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:da687ae1dfc0aa63016dac5c097eeafd0da437537f6478786c5632b077f9d39b",
+        "bytes": 782392,
+        "gzipBytes": 139626,
+        "triangles": 11380,
+        "cpuBytes": 777480,
+        "gpuBytes": 777480,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/shore-pylon.png, medium-fi/roadway-and-stays.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Pylon heads are scaled from one aerial photograph.",
+    "Deck level at the two ends is fitted to terrain and mapped roads, not surveyed.",
+    "Railing pattern and lighting are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:a43c947b1257c008aca642acdcac09cb1c217c567b060bf71b7214e1d72652d0",
+    "sourceHash": "sha256:ec73ed9bd998551b4bbf504c5562f7c29ffbfe5bf7d04c358d1d2fd1a85dda6b",
+    "runtimeHash": "sha256:1c2f552b6256e9ac467d61c182c7155e2453c95409fa32ea210f2f7fccdbaf23",
+    "placementHash": "sha256:4bdaf72693d3366f67a61e01143a35f8c096192fa42b0601e171c7eed8e41a30",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "durgam.cheruvu.bridge",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f8d45ab3c223f28d48ddec86bd66374a427b17daa12826eb5e45145d01f2e666",
+    "notes": "The deck covers the two mapped lake carriageways from joint to joint, and the mapped approach curves go on from both ends. The rim that counts as floating is the open span, up to 21.6 m over lake and banks. Both pylon footings are at or below the terrain, the end supports go into the bank, and the listed ground-level service roads and the lake path pass under the deck clear of the piers."
+  }
+}

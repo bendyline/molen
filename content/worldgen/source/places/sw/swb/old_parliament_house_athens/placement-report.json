@@ -1,0 +1,66 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.old_parliament_house_athens",
+  "inputHash": "sha256:f5db8c7940312ac40af2012f2f9c6f385d1e8165d8bec73a4b79820c434456de",
+  "sourceHash": "sha256:4957c48936a76276ab936e0614134f819e4616ffe0bc3e07ed6243299b29d17d",
+  "runtimeHash": "sha256:31ed1762c525b88a238a8cfd14e68dc1f5460c56321fc1e25fd5df2a56094824",
+  "placementHash": "sha256:48f0f6a56a792204f9fad7c09f265baab99622f79cf0f3b47c1b6e56ef27951c",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "old-parliament-house-athens",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "old-parliament-house-athens",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 170.3,
+    "baseElevation": 104.64,
+    "groundAtAnchor": 103.04,
+    "siteGrades": [],
+    "planM2": 1982,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.942,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "relation/19040143",
+          "id": 52776577173391,
+          "areaM2": 1868,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184593029250,
+        "osm": "way/220940418",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.45,
+      "gapP95": -1.13,
+      "gapMax": -1.08,
+      "zeroMin": -2.8,
+      "zeroP50": 1.97,
+      "zeroMax": 2.34,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan follows the mapped outline of relation 19040143 corner by corner with an overlap of 0.942 and no offset; the rest is the two flights of steps. The front faces north to the court with the Kolokotronis statue, the second portico south to Kolokotroni Street, and both lie at the mapped entrances and steps. The south flight ends on the mapped sidewalk (way 800704558), about 0.1 m above open terrain, and the north flight reaches the court. The base goes at least 1.08 m into the ground."
+}

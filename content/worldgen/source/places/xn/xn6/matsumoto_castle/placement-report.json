@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.matsumoto_castle",
+  "inputHash": "sha256:28a66f97a129c7fe694e42910996fb6d3e06a06016c2a970b380e4e019a01c4e",
+  "sourceHash": "sha256:f0cd8267af8ac8c2e461449b0a74ba77cb9f5b51093ab4501fa289ed9b820e05",
+  "runtimeHash": "sha256:c0c286cc52e8e6fd2c6c3ed7dec7fb6c7df15e60092de51b0d6a94fbffc06a36",
+  "placementHash": "sha256:4b4ebe9ffb4857159bd81926981f02ee325c9fc41e9c66df46997c8b9fbfdc67",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "matsumoto-castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "matsumoto-castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 597.87,
+    "groundAtAnchor": 598.79,
+    "siteGrades": [],
+    "planM2": 773,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.761,
+      "modelOutsideMapped": 0.24,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/300077872",
+          "id": 35184672166704,
+          "areaM2": 589,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.43,
+      "gapP95": -2.66,
+      "gapMax": -2.55,
+      "zeroMin": -1.84,
+      "zeroP50": -0.43,
+      "zeroMax": 2.45,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 597.29,
+      "groundAtAnchor": 597.9,
+      "gapP50": -5.24,
+      "gapMax": -1.92,
+      "zeroMin": -2.02,
+      "zeroP50": -0.24,
+      "zeroMax": 3.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The setting takes away way 300077872 (589 m2), one mapped outline for all five connected towers, and the model fills it completely with a centre offset of 0.3 m: the main keep in the middle, the Inui tower in the north, the Tatsumi and moon-viewing wings in the southeast. The overlap of 0.761 comes from the foot of the sloping stone base, which reaches some 2 m beyond the mapped walls. No other building is near. Nothing hangs: the stone base goes down 5 m and stands at least 2.5 m deep in the ground everywhere. On the court side in the east and north the ground lies between 2.4 m under and 0.6 m over the court level, and the entrance is free. On the moat side the drawn ground is 1.3 to 1.8 m over the court level instead of 4 m under it, so most of the stone base is hidden there; the towers stand on it 3.9 m up and remain fully visible. The open terrain has a false mound under the castle, 597.9 m against 590.0 to 590.3 m in the GSI ground model."
+}

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.koktobe_television_tower_almaty",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:6495f7b8d7fc9a0b98f78a5f174d9963c5d9b2f04052914cb821f2890f886d05",
+  "sourceHash": "sha256:046eae53666356b1b6fefa915dad77f62da68174657cef57b1fdffe50a1b953a",
+  "runtimeHash": "sha256:a4b4b61eb202a1c3c0b26d488fc4da287cd6cff18793abb87b8e21037c89a695",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e8af5004f004d1825875fb822cc1e9df5fd8a3214333488353dea51e060df180",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/whole-tower.png",
+      "shots/decks-close.png",
+      "shots/entry-podium.png"
+    ],
+    "notes": "The old model had two plain drums on a smooth shaft, the lower one too low. The rebuilt tower shows the clad, seamed shaft that steps in twice near the foot, the wide lower deck and the narrower upper one with their cones, white fascias and strutted window bands, the ring platforms, and the red and white aerial. The low building has cream walls and dark red roofs. The turntable shows closed roofs and walls on all sides."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d69b56357133fdb0053979a481a454631e0ccae1742d06c7e055918a7cc51c73",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/whole-tower.png",
+      "shots/shared/decks-close.png",
+      "shots/shared/entry-podium.png"
+    ],
+    "notes": "With the shared materials the shaft stays pale grey with darker seams, the cones and platforms darker, the fascias white and the struts rust-colored. No torn faces or flicker in the four corner views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e5fe6a4de81b4474a6f6515fda908a7d0d81900405bf5e89443fb8000c77bb78",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/whole-tower.png",
+      "medium-fi/decks-close.png",
+      "medium-fi/entry-podium.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the foot, the two lower platforms and the red roofs are clear at noon and late and in both modes. The skyline level keeps the steps of the shaft and one lower platform and loses the building's windows. The switches keep heights and colors."
+  },
+  "captureReportHash": "sha256:e8af5004f004d1825875fb822cc1e9df5fd8a3214333488353dea51e060df180",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Koktobe television tower exterior: shaft, two service decks, ring platforms, aerial and low service building",
+    "notes": "Steps, decks and platforms use the heights of the mapped building parts, which agree with two distant photographs; deck shape, struts, seams and aerial follow near photographs. Published total height, aerial length and shaft widths are kept. Deck widths are scaled from a photograph."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from 2012 to 2023, published numbers, and OpenStreetMap for plan, part heights and colors."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d6a1a5ca77199439740278e5eabc1c58273e62c3b0b35b691ab3c6eff8641783",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e18cd8121d0d10c4ede9b229cba9da9e1e565a0f7bc55148abe4dfcc574e7fe9",
+        "bytes": 73304,
+        "gzipBytes": 14240,
+        "triangles": 990,
+        "cpuBytes": 67140,
+        "gpuBytes": 67140,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e60c7c6dea33b3c51bf998b6db91da3706650a95bc0c452c7a9423866650ad8c",
+        "bytes": 235984,
+        "gzipBytes": 38656,
+        "triangles": 3448,
+        "cpuBytes": 229776,
+        "gpuBytes": 229776,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:1b22b62c8ac61736b9bdfa9854a0a1832911075e134a9f168d537d1ee86dc288",
+        "bytes": 597100,
+        "gzipBytes": 93063,
+        "triangles": 8144,
+        "cpuBytes": 590880,
+        "gpuBytes": 590880,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:f56e26cfd34f545cd24501307879455f7a442e1ecce2167789838b70eec2b590",
+        "bytes": 706480,
+        "gzipBytes": 116287,
+        "triangles": 8784,
+        "cpuBytes": 703440,
+        "gpuBytes": 703440,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/decks-close.png, medium-fi/whole-tower.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The open terrain has a slope where the real hilltop is level, so the building's foot is partly buried on one side and exposed on the other.",
+    "The published deck heights differ from the mapped ones; the mapped ones agree with the photographs.",
+    "Deck radii, aerial band lengths, ladders and the building's windows are estimates."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:6495f7b8d7fc9a0b98f78a5f174d9963c5d9b2f04052914cb821f2890f886d05",
+    "sourceHash": "sha256:046eae53666356b1b6fefa915dad77f62da68174657cef57b1fdffe50a1b953a",
+    "runtimeHash": "sha256:a4b4b61eb202a1c3c0b26d488fc4da287cd6cff18793abb87b8e21037c89a695",
+    "placementHash": "sha256:9d1ccc2e909e13f7d57b50fd9000fce2e9be3d1e178ebd7062b8918f55e50cce",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "koktobe.television.tower.almaty",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1b2fa0bfd7f3ca84bdf77c3798bc9c601eafc7d01c08e7eb04e66ce9f50916c8",
+    "notes": "The low building lies on way 539144120 with an overlap of 0.96 and a centre offset of 0.9 m. The difference is the 9 m gap kept open for the mapped service road, which passes free. The open terrain rises about 12 m from the south-west to the north-east corner of the building, where the real hilltop is a level court. The foot reaches at least 4 m into the ground along the whole rim on both terrains. On the high side the ground covers up to 6 m of the 8 m walls and part of the windows; on the low side up to 6 m of plain concrete foot shows. No plain mapped building is left inside."
+  }
+}

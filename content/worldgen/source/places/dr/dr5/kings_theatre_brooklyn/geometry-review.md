@@ -1,16 +1,14 @@
 # Kings Theatre geometry review
 
-The glazed terra-cotta facade and three entrance bays face Flatbush Avenue. The marquee clears the retained sidewalk and street, and the diagonal auditorium remains separate from surrounding buildings. The rear stagehouse follows the mapped footprint beside East 22nd Street.
+The front is 14 m wide and 22.9 m high to its finial. Its heights come from two open photographs with the camera fitted to the mapped plan: attic 16.4 m, main cornice 19.3 m, arch centre 16.8 m. The doors stand back under the marquee, which hangs over the pavement and stays short of the mapped roadway. The diagonal auditorium and the stagehouse follow the mapped footprint.
 
-The terracotta ornament, marquee and service doors use representative exterior detail. Stagehouse height follows the city project section. The site uses retained Mapzen relief at its available source resolution.
+The marquee projects 5.3 m, an estimate. Relief and carving are simplified, and the rear walls are plain.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 580 |
-| district | 1090 |
-| street | 1654 |
-| closeup | 1654 |
+| skyline | 992 |
+| district | 3492 |
+| street | 8229 |
+| closeup | 8229 |
 
-Source sha256:0ff8e8e15ef6ed4261d92adeeb1866b4adf595935347a6a69513a7f66c71a006. Runtime sha256:3d7f58a1ddb50cf841420e5f107742b3a30acb7e001af3ee3f9d2cfbab4ad0fa.
-
-[Native geographic placement review](native-placement-review.json)
+[Placement report](placement-report.json)

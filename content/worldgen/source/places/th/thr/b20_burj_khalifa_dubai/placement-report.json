@@ -1,121 +1,135 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.b20_burj_khalifa_dubai",
+  "inputHash": "sha256:06603f0ee80b9a62680410dcb100f21d63ef45ed8f553ec4132d3c1a233feb9e",
+  "sourceHash": "sha256:38708ed87d1038d1ca7615e934b2e6960b3ce478b05d819c9083a5c3cce2d889",
+  "runtimeHash": "sha256:d63f6b754a9070eb1b1c5262ecb61c7ee01f2ff96eb88757f38e1c1b7d763b26",
+  "placementHash": "sha256:0c2a5044afb0d931f805034d51bb08d63aca44c49a50e9d8418be5b5ffc52271",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "b20-burj-khalifa-dubai",
-  "placementHash": "sha256:6e8aeb836c8959a5a3ebaddd6885ba69c69a036a1cec698aa50c2dda57bfd105",
-  "anchor": [
-    55.27415,
-    25.19721
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 3.869078,
-  "identity": "Q12495",
-  "runtimeShard": "structures/placements/cells/th.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 21414,
-      "y": 14012,
-      "hash": "sha256:625ab4095478a702737879bbc5b6932183687c8c894dc3a7708403720e9e28cb"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "b20-burj-khalifa-dubai",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 3.87,
+    "groundAtAnchor": 2.29,
+    "siteGrades": [],
+    "planM2": 3450,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.945,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/446646206",
+          "id": 35184818735038,
+          "areaM2": 7629,
+          "covered": 0.45
+        },
+        {
+          "osm": "way/137140348",
+          "id": 35184509229180,
+          "areaM2": 242,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140363",
+          "id": 35184509229195,
+          "areaM2": 241,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140361",
+          "id": 35184509229193,
+          "areaM2": 239,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140368",
+          "id": 35184509229200,
+          "areaM2": 222,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140371",
+          "id": 35184509229203,
+          "areaM2": 218,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140374",
+          "id": 35184509229206,
+          "areaM2": 218,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140340",
+          "id": 35184509229172,
+          "areaM2": 188,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140354",
+          "id": 35184509229186,
+          "areaM2": 185,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140355",
+          "id": 35184509229187,
+          "areaM2": 185,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140366",
+          "id": 35184509229198,
+          "areaM2": 178,
+          "covered": 1
+        },
+        {
+          "osm": "way/137140358",
+          "id": 35184509229190,
+          "areaM2": 176,
+          "covered": 1
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 21414,
-      "y": 14013,
-      "hash": "sha256:86231314df01406b57ffb4e080e3881e27a672c92aba695a62b62da4efae5686"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "zoom": 15,
-      "x": 21415,
-      "y": 14012,
-      "hash": "sha256:e08d6f6846d72944dda16d3be09595675f508556a8b257b15408446120d3549a"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.86,
+      "gapP95": -1.18,
+      "gapMax": -1.1,
+      "zeroMin": -4.1,
+      "zeroP50": -0.36,
+      "zeroMax": 3.4,
+      "floatingRimShare": 0
     },
-    {
-      "zoom": 15,
-      "x": 21415,
-      "y": 14013,
-      "hash": "sha256:d9cf3b8119d0b3a2604cc9f27a8854f7a68904ffdd138f54b94ff20091299b08"
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.87,
+      "groundAtAnchor": 3.85,
+      "gapP50": -4.37,
+      "gapMax": -0.95,
+      "zeroMin": -3.65,
+      "zeroP50": 0.13,
+      "zeroMax": 3.55,
+      "floatingRimShare": 0
     }
-  ],
-  "selectedBuildingFeatures": [
-    137140331,
-    137140334,
-    137140336,
-    137140340,
-    137140345,
-    137140348,
-    137140354,
-    137140355,
-    137140358,
-    137140361,
-    137140363,
-    137140366,
-    137140368,
-    137140371,
-    137140374,
-    137147712,
-    137147715,
-    137153127,
-    137153131,
-    137153135,
-    137153136,
-    137153137,
-    137153138,
-    137153139,
-    137153140,
-    137153141,
-    137153142,
-    137153143,
-    137153144,
-    446646206,
-    617912395,
-    1094648913,
-    1094648914,
-    1094648915,
-    1094648916,
-    1094648917
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21414,
-        "y": 14012
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21414/14012.png",
-      "sha256": "sha256:5adf76741aa47b4363e748c2868d92eb37e0493ef13ce3066a616414db3cdf23"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21414,
-        "y": 14013
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21414/14013.png",
-      "sha256": "sha256:733f3df5d1fbefcc3de2e42b4d9609569b441fb6d7eceb31323bfa4acbed6cc4"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21415,
-        "y": 14012
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21415/14012.png",
-      "sha256": "sha256:25efa69d6e02bfa50946ed35da80c41baadd58ceaf0c658c571b391e6dc8ca83"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21415,
-        "y": 14013
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21415/14013.png",
-      "sha256": "sha256:245c3db9f6d4742dfb2d3ffb603955297b3234251eadee6e6074f6c5c9e0c863"
-    }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "Verified plan alignment against the corresponding native OSM perimeter and Protomaps building features. Local vertical origin follows the sampled site datum."
+  },
+  "notes": "Plan opened: the three lobed wings lie on their mapped building parts, 94 percent overlap, with the core at the meeting point; 6 percent of the plan, where the round core shows between the wings, is outside a mapped part. The rings of road and the lake stay clear of it. The upper tiers hung up to 238 m over the ground and the south wing 3.4 m; both are repaired, and the plinth now enters the ground of both terrains by at least 0.95 m all round. The base stays at 3.87 m; the open terrain, disturbed by the tower itself, is 3.4 m lower at the south wing and up to 4.1 m higher in the northwest, where it covers the lowest storey. The cutout also removes the mapped podium, which the model does not show."
 }

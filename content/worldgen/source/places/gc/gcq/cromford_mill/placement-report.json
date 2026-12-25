@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cromford_mill",
+  "inputHash": "sha256:bfe460f8c9643f83ef1516b8a28dacde68f8bbd662ecb1d9448497803a31e3d4",
+  "sourceHash": "sha256:88c06d6c44d4ea0cf2815afe827311bf7ff4241c8c1a54aad83171e807fd1215",
+  "runtimeHash": "sha256:7a53cb6cb90de6fbc02fdd9fe309d976fdba050cf8a9423b2063d452e00479f9",
+  "placementHash": "sha256:08091cd147901fc9e6a2c61116d6975e5617c247fd7c4f364697c090ee106a47",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "cromford-first-mill-england",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cromford-first-mill-england",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 67.7,
+    "baseElevation": 85.74,
+    "groundAtAnchor": 86.25,
+    "siteGrades": [],
+    "planM2": 226,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/164246833",
+          "id": 35184536335665,
+          "areaM2": 1091,
+          "covered": 0.21
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.53,
+      "gapP95": -0.12,
+      "gapMax": -0.07,
+      "zeroMin": -1.9,
+      "zeroP50": -0.53,
+      "zeroMax": -0.07,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 85.35,
+      "groundAtAnchor": 85.3,
+      "gapP50": -0.09,
+      "gapMax": 0.2,
+      "zeroMin": -0.87,
+      "zeroP50": -0.09,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The published tiles draw the First Mill in one block of 1,105 m2 with Building 17 along the road, the western wing and two cottages (old way 164246833), and the anchor lies in it, so the simple setting would have taken all of them. A building cutout on the outline of the mill itself (way 1544681099 in today's map) removes only that part; the others stay with straight end walls and are not modelled. The model stands in the middle of the outline with the same direction, but it is 28.3 m long and 8 m wide, while the map gives 41.4 m by 11 m: 9 m stay empty at the north end and 5 m at the road. The model is meant to be the whole mill with all 15 bays, so either its length is that of the first building of 1771 without the extension, or the map is wrong; this has to be settled in the model. The ground is right: the foot is 0.1 to 1.9 m in the ground on the planet terrain and at most 0.2 m free on the regional one."
+}

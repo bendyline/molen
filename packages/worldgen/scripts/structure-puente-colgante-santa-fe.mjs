@@ -1,4 +1,15 @@
-/** Santa Fe's rebuilt red lattice-tower/cable/water-pipe crossing, in the actual mapped frame. */
+/**
+ * Santa Fe's Puente Colgante: a Gisclard cable bridge with red lattice towers and two water pipes.
+ *
+ * Plan from OpenStreetMap: the 309 m deck, the two river piers and the tower feet on them. Heights,
+ * cable points and the crown of the deck come from a camera fitted to one open photograph, with the
+ * mapped tower spacing as the scale (plan-controls.json, reference-rights/open-review.md).
+ *
+ * How the cables work, seen from the side: straight stays run from each tower head to points about
+ * 15 m apart, a few metres above the deck; ties join those points; short hangers carry the deck from
+ * them. Both towers hold the point at mid-span. The thin cable from head to head only carries the
+ * droppers that keep the long stays from sagging.
+ */
 import './install-deterministic-math.mjs';
 import fs from 'node:fs';
 import earcut from 'earcut';
@@ -12,14 +23,12 @@ const dir = new URL(
   ),
   p = JSON.parse(fs.readFileSync(new URL('plan-controls.json', dir))),
   A = p.parameters,
-  H = A.length / 2,
-  D = A.deckY,
   ref = 'palette:#ffffff',
   C = {
-    steel: rgb('963e2e'),
-    cable: rgb('66716b'),
-    road: rgb('565b59'),
-    pier: rgb('b2af9f'),
+    steel: rgb('95493c'),
+    cable: rgb('565c58'),
+    road: rgb('5d5f5c'),
+    pier: rgb('b2aa95'),
     accent: rgb('d9d8c7'),
   },
   surfaces = {
@@ -29,12 +38,18 @@ const dir = new URL(
     pier: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.96, metallic: 0 },
     accent: { slot: 'door', localRef: 'palette:#fffffe', roughness: 0.8, metallic: 0 },
   };
+const [WEST, EAST] = A.deckEnds,
+  MID = (A.towerX[0] + A.towerX[1]) / 2,
+  // Cable planes and tower posts stand this far from the middle of the road.
+  PLANE = A.cablePlaneZ,
+  EDGE = 4.72;
 const tint = (c, s) => c.map((v) => Math.min(1, v * s)),
   add = (a, b) => a.map((x, k) => x + b[k]),
   sub = (a, b) => a.map((x, k) => x - b[k]),
   scale = (a, s) => a.map((x) => x * s),
   unit = (a) => scale(a, 1 / Math.hypot(...a)),
-  deck = (x) => D + 0.16 * (1 - Math.pow(x / H, 2));
+  // Road level: two gentle slopes that round over at mid-span.
+  deck = (x) => A.deckCrownY - A.deckSlope * (Math.sqrt((x - MID) ** 2 + 625) - 25);
 function T(o, s, q, n, col = C[s]) {
   q = q.map((v) => v.map(Math.fround));
   const cr = cross(sub(q[1], q[0]), sub(q[2], q[0]));
@@ -108,389 +123,532 @@ function rod(o, s, a, b, r, d, col = C[s], shape) {
     T(o, s, [bb[0], bb[i], bb[i + 1]], v, col);
   }
 }
-function profile(o, P, z, depth) {
-  const ids = earcut(P.flat()),
-    V = (q, zz) => [q[0], q[1], zz];
+/** A flat plate across the bridge: `poly` in (z, y), from `x0` to `x1`. */
+function plate(o, s, poly, x0, x1, col = C[s]) {
+  const ids = earcut(poly.flat()),
+    V = ([z, y], x) => [x, y, z];
   for (let i = 0; i < ids.length; i += 3) {
-    const a = ids.slice(i, i + 3).map((k) => P[k]);
+    const a = ids.slice(i, i + 3).map((k) => poly[k]);
     T(
       o,
-      'steel',
-      a.map((q) => V(q, z)),
-      [0, 0, -1],
+      s,
+      a.map((q) => V(q, x0)),
+      [-1, 0, 0],
+      col,
     );
     T(
       o,
-      'steel',
-      a.toReversed().map((q) => V(q, z + depth)),
-      [0, 0, 1],
+      s,
+      a.map((q) => V(q, x1)),
+      [1, 0, 0],
+      col,
     );
   }
-  for (let i = 0; i < P.length; i++) {
-    const j = (i + 1) % P.length;
-    Q(o, 'steel', [V(P[i], z), V(P[j], z), V(P[j], z + depth), V(P[i], z + depth)], null);
-  }
+  let area = 0;
+  poly.forEach(([z, y], i) => {
+    const [zz, yy] = poly[(i + 1) % poly.length];
+    area += z * yy - zz * y;
+  });
+  poly.forEach((a, i) => {
+    const b = poly[(i + 1) % poly.length],
+      turn = area > 0 ? 1 : -1;
+    Q(
+      o,
+      s,
+      [V(a, x0), V(b, x0), V(b, x1), V(a, x1)],
+      [0, (a[0] - b[0]) * turn, (b[1] - a[1]) * turn],
+      col,
+    );
+  });
 }
-function concretePier(o, x, z, d) {
-  const shape = (w, l) => [
-      [-w + 0.65, -l],
-      [w - 0.65, -l],
-      [w, -l + 0.65],
-      [w, l - 0.65],
-      [w - 0.65, l],
-      [-w + 0.65, l],
-      [-w, l - 0.65],
-      [-w, -l + 0.65],
+/** A flat bar on a face that looks along the bridge. */
+function strip(o, x, [z0, y0], [z1, y1], w, facing) {
+  const l = Math.hypot(z1 - z0, y1 - y0),
+    dz = ((y1 - y0) / l) * (w / 2),
+    dy = ((z1 - z0) / l) * (w / 2);
+  Q(
+    o,
+    'steel',
+    [
+      [x, y0 + dy, z0 - dz],
+      [x, y1 + dy, z1 - dz],
+      [x, y1 - dy, z1 + dz],
+      [x, y0 - dy, z0 + dz],
     ],
-    a = shape(4.0, 7.5).map(([u, v]) => [x + u, A.pierBaseY, z + v]),
-    b = shape(3.5, 7.0).map(([u, v]) => [x + u, A.pierCapY, z + v]);
-  for (let i = 0; i < 8; i++) {
-    const j = (i + 1) % 8;
-    Q(o, 'pier', [a[i], a[j], b[j], b[i]], [a[j][2] - a[i][2], 0, a[i][0] - a[j][0]]);
-  }
-  for (let i = 1; i < 7; i++) T(o, 'pier', [b[0], b[i], b[i + 1]], [0, 1, 0]);
-  if (d > 0) box(o, 'pier', x, A.pierCapY - 0.22, z, 7.2, 0.22, 14.2);
+    [facing, 0, 0],
+  );
 }
-function towers(o, d) {
-  for (const [cx, cz] of A.pylonCentres) {
-    concretePier(o, cx, cz, d);
-    for (const side of [-1, 1]) {
-      const z = cz + side * 5.05,
-        x = cx,
-        w = 0.72,
-        l = 1.45,
-        y = A.pierCapY,
-        top = A.pylonTopY;
-      if (d < 2) box(o, 'steel', x, y, z, w, top - y, l);
-      else
-        for (const u of [-w / 2, w / 2])
-          for (const v of [-l / 2, l / 2]) box(o, 'steel', x + u, y, z + v, 0.13, top - y, 0.13);
-      if (d > 0) {
-        const M = [0, 4, 8, 12][d];
-        for (let k = 0; k < M; k++) {
-          const a = y + ((top - y) * k) / M,
-            b = y + ((top - y) * (k + 1)) / M;
-          for (const f of d === 1 ? [-1, 1] : [-1, 1, 2, 3]) {
-            let P, Qq, R, S;
-            if (Math.abs(f) === 1) {
-              P = [x + (f * w) / 2, a, z - l / 2];
-              Qq = [x + (f * w) / 2, b, z + l / 2];
-              R = [x + (f * w) / 2, a, z + l / 2];
-              S = [x + (f * w) / 2, b, z - l / 2];
-            } else {
-              const zz = z + (f === 2 ? -l / 2 : l / 2);
-              P = [x - w / 2, a, zz];
-              Qq = [x + w / 2, b, zz];
-              R = [x + w / 2, a, zz];
-              S = [x - w / 2, b, zz];
-            }
-            rod(o, 'steel', P, Qq, 0.055, d);
-            rod(o, 'steel', R, S, 0.055, d);
-          }
+function crosses(o, x, z0, z1, y0, y1, cells, along, w, facing) {
+  for (let i = 0; i < cells; i++) {
+    const [a, b, c, e] =
+      along === 'y'
+        ? [z0, z1, y0 + ((y1 - y0) * i) / cells, y0 + ((y1 - y0) * (i + 1)) / cells]
+        : [z0 + ((z1 - z0) * i) / cells, z0 + ((z1 - z0) * (i + 1)) / cells, y0, y1];
+    strip(o, x, [a, c], [b, e], w, facing);
+    strip(o, x + facing * 0.012, [b, c], [a, e], w, facing);
+  }
+}
+/** River pier: the mapped oval with a lip, narrowing upward. */
+function pier(o, cx, cz, d) {
+  const N = [3, 5, 9, 14][d],
+    oval = (grow) => {
+      const r = A.pierHalfWidth + grow,
+        straight = A.pierHalfLength - A.pierHalfWidth,
+        out = [];
+      for (const end of [1, -1])
+        for (let i = 0; i <= N; i++) {
+          const t = (Math.PI * i) / N;
+          out.push([cx + end * r * Math.cos(t), cz + end * (straight + r * Math.sin(t))]);
         }
-      }
-      if (d > 1)
-        for (const yy of [y + 0.25, deck(cx) - 0.6, A.pylonTopY - 0.5])
-          box(o, 'steel', x, yy, z, 1.05, 0.35, 1.8);
-    }
-    // Each real tower is transverse to the road; three arched crossbeam openings.
-    for (const yy of [D + 6.8, D + 14.2, A.pylonTopY - 0.6]) {
-      if (d === 0) box(o, 'steel', cx - 0.65, yy, cz, 1.3, 0.7, 10.8);
-      else {
-        const N = d === 1 ? 4 : d === 2 ? 10 : 16,
-          poly = [
-            [-5.5, yy + 0.6],
-            [5.5, yy + 0.6],
-            [5.5, yy - 1.55],
+      return out;
+    },
+    rings =
+      d === 0
+        ? [
+            [A.pierBaseY, 0.35],
+            [A.pierCapY, -0.25],
+          ]
+        : [
+            [A.pierBaseY, 0.45],
+            [A.pierCapY - 0.6, -0.45],
+            [A.pierCapY - 0.55, -0.1],
+            [A.pierCapY - 0.12, -0.1],
+            [A.pierCapY, -0.3],
           ];
-        for (let k = 0; k <= N; k++) {
-          const t = (k * Math.PI) / N;
-          poly.push([4.75 * Math.cos(t), yy - 1.55 + 1.5 * Math.sin(t)]);
-        }
-        poly.push([-5.5, yy - 1.55]);
-        const proxy = {
-          addTriangle(s, _r, vs, n, _uv, col) {
-            const q = vs.map((v) => [cx + v[2], v[1], cz + v[0]]);
-            T(o, s, q, [n[2], n[1], n[0]], col);
-          },
-        };
-        profile(proxy, poly, -0.7, 1.4);
-        if (d > 1)
-          for (let k = 0; k < 6; k++) {
-            const z0 = cz - 4.8 + k * 1.6,
-              z1 = z0 + 1.6;
-            rod(o, 'steel', [cx - 0.74, yy - 0.05, z0], [cx - 0.74, yy + 0.5, z1], 0.055, d);
-            rod(o, 'steel', [cx + 0.74, yy + 0.5, z0], [cx + 0.74, yy - 0.05, z1], 0.055, d);
-          }
-      }
-    }
-  }
+  const levels = rings.map(([y, grow]) => oval(grow).map(([x, z]) => [x, y, z]));
+  for (let k = 0; k + 1 < levels.length; k++)
+    levels[k].forEach((a, i) => {
+      const j = (i + 1) % levels[k].length,
+        b = levels[k][j],
+        out = [(a[0] + b[0]) / 2 - cx, 0, (a[2] + b[2]) / 2 - cz];
+      Q(o, 'pier', [a, b, levels[k + 1][j], levels[k + 1][i]], out);
+    });
+  const cap = levels.at(-1);
+  for (let i = 1; i + 1 < cap.length; i++)
+    T(o, 'pier', [cap[0], cap[i], cap[i + 1]], [0, 1, 0], tint(C.pier, 1.06));
 }
-function roadAndPipes(o, d) {
-  const N = d === 0 ? 2 : d === 1 ? 4 : 12;
-  for (let i = 0; i < N; i++) {
-    const x = -H + (i * A.length) / N,
-      xx = -H + ((i + 1) * A.length) / N,
-      y = deck(x),
-      yy = deck(xx);
-    Q(
-      o,
-      'road',
-      [
-        [x, y, -3.25],
-        [xx, yy, -3.25],
-        [xx, yy, 3.25],
-        [x, y, 3.25],
-      ],
-      [0, 1, 0],
-    );
-    for (const side of [-1, 1]) {
-      const z = side * 4.25;
-      Q(
-        o,
-        'pier',
-        [
-          [x, y + 0.13, z - side],
-          [xx, yy + 0.13, z - side],
-          [xx, yy + 0.13, z + side],
-          [x, y + 0.13, z + side],
-        ],
-        [0, 1, 0],
-      );
-      box(o, 'steel', (x + xx) / 2, (y + yy) / 2 - 0.48, side * 4.8, xx - x, 0.4, 0.26);
-      rod(
-        o,
-        'steel',
-        [x, y - 0.77, side * 5.4],
-        [xx, yy - 0.77, side * 5.4],
-        A.waterPipeDiameterEstimate / 2,
-        d,
-        C.steel,
-        d === 0 ? 4 : d === 1 ? 6 : d === 2 ? 8 : 12,
-      );
-    }
-    Q(
-      o,
-      'steel',
-      [
-        [x, y - 0.6, -4.9],
-        [x, y - 0.6, 4.9],
-        [xx, yy - 0.6, 4.9],
-        [xx, yy - 0.6, -4.9],
-      ],
-      [0, -1, 0],
-    );
+/** One tower post: plates on its river and road sides, laced faces along the bridge. */
+function post(o, cx, z, d) {
+  const foot = A.pierCapY + 1.1,
+    neck = A.pylonTopY - 2.8,
+    road = deck(cx) + 0.16,
+    door = road + 3.2,
+    half = 0.875;
+  if (d === 0) {
+    box(o, 'steel', cx, A.pierCapY, z, 1.5, A.pylonTopY - A.pierCapY, 1.5, tint(C.steel, 0.9));
+    return;
   }
   for (const side of [-1, 1]) {
-    const N = d === 0 ? 1 : d === 1 ? 3 : 12;
-    for (let i = 0; i < N; i++) {
-      const x = -H + (i * A.length) / N,
-        xx = -H + ((i + 1) * A.length) / N;
+    box(o, 'steel', cx, foot, z + side * 0.82, half * 2, neck - foot, 0.16);
+    box(o, 'steel', cx, A.pierCapY, z + side * 0.6, 0.95, 1.1, 0.5, tint(C.steel, 0.8));
+    if (d > 1) box(o, 'steel', cx, A.pierCapY, z + side * 0.6, 1.5, 0.22, 0.74);
+  }
+  for (const face of [-1, 1]) {
+    const x = cx + face * (half - 0.04);
+    for (const side of [-1, 1])
+      if (d > 1) box(o, 'steel', x, foot, z + side * 0.63, 0.08, neck - foot, 0.22);
+    const edge = d > 1 ? 0.52 : 0.74,
+      cells = [0, 6, 16, 16][d];
+    crosses(
+      o,
+      x - face * 0.02,
+      z - edge,
+      z + edge,
+      door,
+      neck,
+      cells,
+      'y',
+      [0, 0.24, 0.13, 0.13][d],
+      face,
+    );
+    crosses(
+      o,
+      x - face * 0.02,
+      z - edge,
+      z + edge,
+      foot,
+      deck(cx) - 0.7,
+      d === 1 ? 1 : 3,
+      'y',
+      0.14,
+      face,
+    );
+    if (d === 3)
+      for (let k = 0; k <= cells; k++) {
+        const y = door + ((neck - door) * k) / cells;
+        strip(o, x - face * 0.035, [z - edge, y], [z + edge, y], 0.16, face);
+      }
+    // The sidewalk runs through the post under a small arch.
+    const N = d === 3 ? 10 : 5,
+      poly = [
+        [z - edge, door + 0.1],
+        [z + edge, door + 0.1],
+      ];
+    for (let k = 0; k <= N; k++) {
+      const t = (Math.PI * k) / N;
+      poly.push([z + edge * Math.cos(t), road + 1.95 + 0.5 * Math.sin(t)]);
+    }
+    if (d > 1) plate(o, 'steel', poly, x - 0.03, x + 0.03);
+  }
+  box(o, 'steel', cx, neck, z, half * 2, 2.8, 1.8);
+  // Cable ends clustered round the saddles.
+  for (const face of [-1, 1])
+    box(o, 'cable', cx + face * 1.2, A.pylonTopY - 2.1, z, 0.66, 1.85, d > 1 ? 1.35 : 1.5);
+}
+/** A laced beam between the posts, its lower edge curving down into them. */
+function crossbeam(o, cx, cz, [lo, hi], d, haunch = 1.25) {
+  const reach = PLANE - 0.9;
+  if (d === 0) {
+    box(o, 'steel', cx, lo - 0.1, cz, 1.2, hi - lo, reach * 2);
+    return;
+  }
+  box(o, 'steel', cx, hi - 0.3, cz, 1.3, 0.3, reach * 2);
+  const N = [0, 2, 5, 8][d],
+    low = [
+      [cz - reach, lo + 0.3],
+      [cz + reach, lo + 0.3],
+    ];
+  if (haunch)
+    for (const side of [1, -1])
+      for (let k = 0; k <= N; k++) {
+        const t = ((side > 0 ? k : N - k) * Math.PI) / 2 / N;
+        low.push([
+          cz + side * (reach - haunch + haunch * Math.cos(t)),
+          lo - haunch + haunch * Math.sin(t),
+        ]);
+      }
+  else low.push([cz + reach, lo], [cz - reach, lo]);
+  plate(o, 'steel', low, cx - 0.65, cx + 0.65);
+  for (const face of [-1, 1])
+    crosses(
+      o,
+      cx + face * 0.6,
+      cz - reach,
+      cz + reach,
+      lo + 0.28,
+      hi - 0.28,
+      d === 1 ? 3 : 5,
+      'z',
+      d === 1 ? 0.24 : 0.16,
+      face,
+    );
+}
+function towers(o, d) {
+  A.pylonCentres.forEach(([cx, cz]) => {
+    pier(o, cx, cz, d);
+    for (const side of [-1, 1]) post(o, cx, cz + side * PLANE, d);
+    for (const beam of A.crossbeams) crossbeam(o, cx, cz, beam, d);
+    crossbeam(o, cx, cz, A.lowerBeam, d, 0);
+  });
+}
+/** Stations along the deck, so that every level follows its crown. */
+const stations = (n) => Array.from({ length: n + 1 }, (_, i) => WEST + ((EAST - WEST) * i) / n);
+function roadAndPipes(o, d) {
+  const xs = stations([4, 10, 24, 44][d]);
+  for (let i = 0; i + 1 < xs.length; i++) {
+    const [x, xx] = [xs[i], xs[i + 1]],
+      [y, yy] = [deck(x), deck(xx)],
+      run = (s, [z, dy], [zz, dyy], n, col) =>
+        Q(
+          o,
+          s,
+          [
+            [x, y + dy, z],
+            [xx, yy + dy, z],
+            [xx, yy + dyy, zz],
+            [x, y + dyy, zz],
+          ],
+          n,
+          col,
+        );
+    run('road', [-3, 0], [3, 0], [0, 1, 0]);
+    run('steel', [-EDGE, -0.62], [EDGE, -0.62], [0, -1, 0], tint(C.steel, 0.7));
+    for (const side of [-1, 1]) {
+      run('pier', [side * 3, 0], [side * 3, 0.16], [0, 0, -side]);
+      run('pier', [side * 3, 0.16], [side * EDGE, 0.16], [0, 1, 0]);
+      run('steel', [side * EDGE, -0.62], [side * EDGE, 0.16], [0, 0, side]);
       rod(
         o,
         'steel',
-        [x, deck(x) + 1.25, side * 5.12],
-        [xx, deck(xx) + 1.25, side * 5.12],
-        0.065,
+        [x, y - 1.22, side * 4.15],
+        [xx, yy - 1.22, side * 4.15],
+        A.waterPipeRadius,
         d,
+        tint(C.steel, 0.78),
+        [4, 6, 8, 12][d],
       );
-      if (d > 0)
+    }
+  }
+  const length = EAST - WEST;
+  for (const side of [-1, 1]) {
+    // Pipe joints.
+    const joints = Math.round(length / [1e9, 1e9, 5.2, 2.6][d]);
+    for (let i = 1; i < joints; i++) {
+      const x = WEST + (length * i) / joints,
+        y = deck(x) - 1.22;
+      rod(
+        o,
+        'steel',
+        [x - 0.07, y, side * 4.15],
+        [x + 0.07, y, side * 4.15],
+        A.waterPipeRadius + 0.08,
+        d,
+        C.steel,
+        d === 3 ? 12 : 6,
+      );
+    }
+    // Railing.
+    const z = side * (EDGE - 0.1),
+      top = 1.2;
+    for (let i = 0; i + 1 < xs.length; i++)
+      for (const [h, r] of [
+        [
+          [top, 0.05],
+          [top, 0.05],
+          [top, 0.05],
+          [top, 0.045],
+        ][d],
+        ...(d > 1
+          ? [
+              [0.98, 0.025],
+              [0.3, 0.03],
+            ]
+          : []),
+      ])
         rod(
           o,
           'steel',
-          [x, deck(x) + 0.62, side * 5.12],
-          [xx, deck(xx) + 0.62, side * 5.12],
-          0.045,
+          [xs[i], deck(xs[i]) + h, z],
+          [xs[i + 1], deck(xs[i + 1]) + h, z],
+          r,
           d,
+          C.steel,
+          [0, 3, 3, 4][d],
         );
-    }
-    if (d > 0) {
-      const K = Math.round(A.length / (d === 1 ? 5 : d === 2 ? 2 : 1.25));
-      for (let i = 0; i <= K; i++) {
-        const x = -H + (i * A.length) / K,
-          y = deck(x) + 0.15,
-          z = side * 5.12;
-        if (d < 3)
-          Q(
-            o,
-            'steel',
-            [
-              [x - 0.04, y, z],
-              [x + 0.04, y, z],
-              [x + 0.04, y + 1.1, z],
-              [x - 0.04, y + 1.1, z],
-            ],
-            [0, 0, side],
-          );
-        else box(o, 'steel', x, y, z, 0.075, 1.1, 0.075);
-      }
-    }
-    if (d > 0)
-      for (let x = -H + 3; x < H - 1; x += d === 1 ? 24 : d === 2 ? 12 : 6) {
-        const y = deck(x) - 0.77,
-          z = side * 5.4;
-        rod(
-          o,
-          'steel',
-          [x - 0.06, y, z],
-          [x + 0.06, y, z],
-          0.48,
-          d,
-          tint(C.steel, 0.83),
-          d === 3 ? 12 : 4,
-        );
-      }
-  }
-  if (d > 1) {
-    const K = Math.ceil(A.length / 8);
-    for (let i = 0; i < K; i++) {
-      const x = -H + (i * A.length) / K,
-        xx = -H + ((i + 1) * A.length) / K;
-      rod(o, 'steel', [x, deck(x) - 0.5, -4.7], [xx, deck(xx) - 0.5, 4.7], 0.07, d);
-      rod(o, 'steel', [x, deck(x) - 0.5, 4.7], [xx, deck(xx) - 0.5, -4.7], 0.07, d);
+    const bars = Math.round(length / [1e9, 7.7, 1.3, 0.43][d]);
+    for (let i = 0; bars && i <= bars; i++) {
+      const x = WEST + 0.1 + ((length - 0.2) * i) / bars,
+        main = d < 3 ? d === 1 || i % 2 === 0 : i % 6 === 0,
+        w = main ? 0.05 : 0.018;
+      Q(
+        o,
+        'steel',
+        [
+          [x - w, deck(x) + 0.16, z],
+          [x + w, deck(x) + 0.16, z],
+          [x + w, deck(x) + top, z],
+          [x - w, deck(x) + top, z],
+        ],
+        [0, 0, side],
+      );
     }
   }
+  if (d > 1)
+    for (let i = 1, n = d === 3 ? 60 : 30; i < n; i++) {
+      const x = WEST + (length * i) / n;
+      if (A.towerX.some((t) => Math.abs(t - x) < 1.4)) continue;
+      box(o, 'steel', x, deck(x) - 1.02, 0, 0.24, 0.42, 7.1, tint(C.steel, 0.75));
+    }
   if (d > 0)
-    for (let x = -H + 4; x < H - 3; x += 9)
+    for (let x = WEST + 4; x < EAST - 5; x += 9)
       Q(
         o,
         'accent',
         [
-          [x, deck(x) + 0.012, -0.06],
-          [x + 3, deck(x + 3) + 0.012, -0.06],
-          [x + 3, deck(x + 3) + 0.012, 0.06],
-          [x, deck(x) + 0.012, 0.06],
+          [x, deck(x) + 0.035, -0.07],
+          [x + 3, deck(x + 3) + 0.035, -0.07],
+          [x + 3, deck(x + 3) + 0.035, 0.07],
+          [x, deck(x) + 0.035, 0.07],
         ],
         [0, 1, 0],
       );
-  for (const x of [-H, H]) {
-    box(o, 'pier', x, -3.5, 0, 4.0, D + 3.0, 13.2);
-    box(o, 'pier', x, D - 0.5, 0, 4.8, 0.5, 13.8);
-    if (d > 0)
-      for (const side of [-1, 1]) {
-        box(o, 'pier', x + Math.sign(x) * 1.5, D - 0.5, side * 5.4, 4.0, 1.4, 2.0);
-        box(o, 'steel', x, D + 0.05, side * 4.7, 0.45, 0.35, 0.9);
-      }
-  }
 }
-function cableSystem(o, d) {
-  const xs = [-H, ...A.towerX, H],
-    zs = [-4.62, 4.62],
-    M = [4, 10, 23, 48][d],
-    curve = (i, t) => {
-      const a = xs[i],
-        b = xs[i + 1],
-        y0 = i === 0 ? D + 0.45 : A.pylonTopY,
-        y1 = i === 2 ? D + 0.45 : A.pylonTopY,
-        sag = i === 1 ? A.cableSagEstimate : 2.4;
-      return [a + (b - a) * t, y0 + (y1 - y0) * t - 4 * sag * t * (1 - t)];
-    };
-  for (const z of zs) {
-    for (let i = 0; i < 3; i++)
-      for (const offset of [-0.16, 0.16])
-        for (let j = 0; j < M; j++) {
-          const a = curve(i, j / M),
-            b = curve(i, (j + 1) / M);
-          rod(
-            o,
-            'cable',
-            [a[0], a[1] + offset, z],
-            [b[0], b[1] + offset, z],
-            d === 0 ? 0.105 : 0.07,
-            d,
-          );
+/** Bank piers, wing walls with pale posts, and the small steel portal over each end. */
+function ends(o, d) {
+  for (const [x, out] of [
+    [WEST, -1],
+    [EAST, 1],
+  ]) {
+    const y = deck(x),
+      base = A.abutmentBaseY;
+    box(o, 'pier', x - out * 0.85, base, 0, 1.5, y - 0.64 - base, 11.6);
+    for (const side of [-1, 1]) {
+      box(o, 'pier', x + out * 1.5, base, side * 5.45, 6.2, y + 0.75 - base, 0.7);
+      if (d > 0) {
+        for (const at of [-1.2, 4.2]) {
+          box(o, 'accent', x + out * at, y + 0.7, side * 5.45, 0.95, 0.95, 0.95);
+          box(o, 'accent', x + out * at, y + 1.65, side * 5.45, 1.2, 0.2, 1.2);
         }
-    // Intrinsic fan stays from each tower toward its side span and half central span.
-    const K = [4, 7, 10, 12][d];
-    for (let k = 0; k < 2; k++)
-      for (const sign of [-1, 1]) {
-        const x = A.towerX[k],
-          end =
-            sign < 0
-              ? k === 0
-                ? -H
-                : (A.towerX[0] + A.towerX[1]) / 2
-              : k === 1
-                ? H
-                : (A.towerX[0] + A.towerX[1]) / 2;
-        for (let j = 1; j <= K; j++) {
-          const xx = x + ((end - x) * j) / K;
-          rod(
-            o,
-            'cable',
-            [x, A.pylonTopY - 0.25, z],
-            [xx, deck(xx) + 0.55, z],
-            d === 0 ? 0.11 : 0.065,
-            d,
-          );
-        }
+        box(o, 'accent', x + out * 1.5, y + 0.75, side * 5.45, 4.4, 0.55, 0.32);
       }
-    for (let i = 0; i < 3; i++) {
-      const K = d === 0 ? 4 : d === 1 ? 7 : d === 2 ? 12 : 20;
-      for (let j = 1; j < K; j++) {
-        const a = curve(i, j / K);
-        rod(
-          o,
-          'cable',
-          [a[0], a[1] - 0.16, z],
-          [a[0], deck(a[0]) + 0.3, z],
-          d === 0 ? 0.09 : 0.04,
-          d,
-        );
-        if (d > 1) {
-          rod(o, 'cable', [a[0] - 0.35, a[1], z], [a[0] + 0.35, a[1], z], 0.055, d);
-          if (d === 3) box(o, 'cable', a[0], a[1] - 0.25, z, 0.18, 0.5, 0.2);
-        }
+      box(o, 'steel', x - out * 1.4, y - 0.6, side * PLANE, 0.6, A.portalTopY - y + 0.6, 0.6);
+    }
+    if (d === 0) box(o, 'steel', x - out * 1.4, A.portalTopY - 1, 0, 0.6, 0.6, PLANE * 2);
+    else {
+      const N = d === 1 ? 2 : 6,
+        w = PLANE - 0.3,
+        top = A.portalTopY - 0.15,
+        poly = [
+          [-w, top],
+          [w, top],
+          [w, top - 1.7],
+        ];
+      for (let k = 0; k <= N; k++) {
+        const t = (Math.PI / 2) * (k / N);
+        poly.push([w - 1 + Math.cos(t), top - 1.7 + 0.9 * Math.sin(t)]);
       }
+      for (let k = N; k >= 0; k--) {
+        const t = (Math.PI / 2) * (k / N);
+        poly.push([-(w - 1 + Math.cos(t)), top - 1.7 + 0.9 * Math.sin(t)]);
+      }
+      poly.push([-w, top - 1.7]);
+      const at = x - out * 1.4;
+      plate(o, 'steel', poly.slice(0, 2).concat(poly.slice(3, -1)), at - 0.25, at + 0.25);
     }
   }
 }
+/** A bundle of parallel wires from `a` to `b`: `across` of them side by side, `deep` one above another. */
+function bundle(o, a, b, across, deep, d, r = 0.05) {
+  if (d < 2) {
+    rod(o, 'cable', a, b, (d === 0 ? 0.13 : 0.11) + 0.012 * across * deep, 0);
+    return;
+  }
+  const [n, m] = d === 2 ? [2, Math.min(deep, across * deep > 4 ? 2 : 1)] : [across, deep];
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < m; j++) {
+      const shift = [0, (j - (m - 1) / 2) * 0.24, (i - (n - 1) / 2) * (n > 2 ? 0.26 : 0.42)];
+      rod(o, 'cable', add(a, shift), add(b, shift), d === 2 ? r * 1.35 : r, d, C.cable, 3);
+    }
+}
+function cableSystem(o, d) {
+  // Cable points: [x, y] from each tower head outward; the last of a main-span half is mid-span.
+  const [w, e] = A.towerX,
+    fan = [];
+  for (const [tower, inward] of [
+    [w, 1],
+    [e, -1],
+  ]) {
+    fan.push({ tower, dir: inward, points: A.mainPoints.map(([u, y]) => [tower + inward * u, y]) });
+    const end = inward > 0 ? WEST + 1.4 : EAST - 1.4,
+      span = Math.abs(end - tower);
+    fan.push({
+      tower,
+      dir: -inward,
+      points: [
+        ...A.sidePoints.filter(([u]) => u < span - 9).map(([u, y]) => [tower - inward * u, y]),
+        [end, A.portalTopY],
+      ],
+      end: true,
+    });
+  }
+  const sizes = [
+    [2, 2],
+    [2, 2],
+    [2, 2],
+    [3, 2],
+    [3, 2],
+    [3, 2],
+  ];
+  const sag = (x) => {
+    const t = (x - w) / (e - w);
+    return A.pylonTopY - 0.35 - A.headCableSag * 4 * t * (1 - t);
+  };
+  for (const side of [-1, 1]) {
+    const z = side * PLANE;
+    for (const { tower, dir: way, points, end } of fan) {
+      points.forEach(([x, y], i) => {
+        const last = i === points.length - 1,
+          [across, deep] = last ? [3, 2] : sizes[i],
+          head = [tower + way * 1.45, A.pylonTopY - 0.55 - 0.32 * (points.length - 1 - i), z];
+        bundle(o, head, [x, y, z], across, deep, d);
+        const next = points[i + 1];
+        if (next) bundle(o, [x, y - 0.05, z], [next[0], next[1] - 0.05, z], 2, i ? 1 : 2, d);
+        const midspan = last && !end;
+        if (!(last && end) && (!midspan || way > 0)) {
+          // Clamp and hangers down to the edge of the deck.
+          if (d > 0) box(o, 'cable', x, y - 0.4, z, d === 1 ? 1.3 : 1.5, 0.72, 0.9);
+          for (const u of [[], [0], [-0.32, 0.32], [-0.32, 0.32]][d]) {
+            rod(
+              o,
+              'cable',
+              [x + u, y - 0.35, z],
+              [x + u, deck(x) + 0.14, z],
+              d > 1 ? 0.035 : 0.07,
+              d < 2 ? 0 : d,
+              C.cable,
+              d < 2 ? 0 : 3,
+            );
+            if (d > 1) box(o, 'cable', x + u, y - 1.35, z, 0.15, 1.0, 0.15);
+          }
+        }
+        // Droppers and spacer bars where the stays pass above this point.
+        if (d > 1 && !last) {
+          const crossings = points.slice(i + 1).map(([px, py], k) => {
+            const j = i + 1 + k,
+              hx = tower + way * 1.45,
+              hy = A.pylonTopY - 0.55 - 0.32 * (points.length - 1 - j);
+            return hy + ((py - hy) * (x - hx)) / (px - hx);
+          });
+          if (!end) crossings.push(sag(x));
+          for (const y1 of crossings) {
+            box(o, 'accent', x, y1 - 0.2, z, 0.07, 0.07, 1.15);
+            if (d === 3) box(o, 'accent', x + 0.34, y1 - 0.2, z, 0.07, 0.07, 1.15);
+          }
+          if (d === 3)
+            for (const u of [-0.5, 0.5])
+              rod(
+                o,
+                'cable',
+                [x, y + 0.3, z + u],
+                [x, Math.max(...crossings) - 0.15, z + u],
+                0.014,
+                3,
+                C.cable,
+                3,
+              );
+        }
+        if (last && end)
+          bundle(o, [x, y - 0.1, z], [x + way * 4.6, deck(x) + 0.6, side * 5.45], 3, 2, d);
+      });
+    }
+    const xs = [w + 1, ...stationsOnHead(d), e - 1];
+    for (let i = 0; i + 1 < xs.length; i++)
+      bundle(o, [xs[i], sag(xs[i]), z], [xs[i + 1], sag(xs[i + 1]), z], 2, 1, d, 0.04);
+  }
+}
+/** Bends of the head-to-head cable: at the droppers, fewer from afar. */
+function stationsOnHead(d) {
+  const all = [
+    ...A.mainPoints.map(([u]) => A.towerX[0] + u),
+    ...A.mainPoints
+      .slice(0, -1)
+      .map(([u]) => A.towerX[1] - u)
+      .reverse(),
+  ];
+  return d === 0 ? [all[1], all[4], all[7]] : all;
+}
 function lamps(o, d) {
-  const K = [4, 7, 18, 25][d];
+  const xs = [-139, -108, -39.5, -9, 22, 54, 107, 138];
   for (const side of [-1, 1])
-    for (let i = 0; i < K; i++) {
-      const x = -H + ((i + 0.5) * A.length) / K,
-        z = side * 4.62,
-        y = deck(x) + 0.12,
-        points = [
-          [x, y, z],
-          [x, y + 4.4, z],
-          [x, y + 4.9, z - side * 0.35],
-          [x, y + 4.95, z - side * 0.95],
-        ];
-      if (d === 0) {
-        rod(o, 'cable', points[0], points.at(-1), 0.06, 0);
-        Q(
-          o,
-          'accent',
-          [
-            [x - 0.12, y + 4.85, z - side * 1.0],
-            [x + 0.12, y + 4.85, z - side * 1.0],
-            [x + 0.12, y + 4.85, z - side * 0.6],
-            [x - 0.12, y + 4.85, z - side * 0.6],
-          ],
-          [0, 1, 0],
-        );
-        continue;
-      }
-      const N = d === 1 ? 1 : d === 2 ? 2 : 3;
-      for (let j = 0; j < N; j++) {
-        const a = points[Math.floor((j * 3) / N)],
-          b = points[Math.floor(((j + 1) * 3) / N)];
-        rod(o, 'cable', a, b, 0.045, d);
-      }
-      box(o, 'accent', x, y + 4.87, z - side * 0.95, 0.2, 0.12, 0.55);
+    for (const x of xs) {
+      if (d < 2) continue;
+      const z = side * 4.45,
+        y = deck(x) + 0.16;
+      rod(o, 'cable', [x, y, z], [x, y + 4.7, z], 0.06, d, C.cable, 4);
+      rod(o, 'cable', [x, y + 4.7, z], [x, y + 5, z - side * 1.3], 0.045, d, C.cable, 4);
+      box(o, 'accent', x, y + 4.93, z - side * 1.5, 0.24, 0.13, 0.7);
     }
 }
 function build(o, _frame, d = 3) {
   towers(o, d);
   roadAndPipes(o, d);
+  ends(o, d);
   cableSystem(o, d);
   lamps(o, d);
 }
 export function santaFeSuspensionCounts(d) {
   const c = {};
-  for (const fn of [towers, roadAndPipes, cableSystem, lamps]) {
+  for (const fn of [towers, roadAndPipes, ends, cableSystem, lamps]) {
     let n = 0;
     fn(
       {
@@ -522,7 +680,7 @@ export const santaFeSuspensionModel = {
   build: outward(build, { grade: -6 }),
   surfaces,
   brief: p.authoringDirection,
-  camera: [225, 100, 230],
+  camera: [-150, 26, -175],
   lookAt: [0, 8, 0],
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
@@ -531,41 +689,32 @@ export const santaFeSuspensionModel = {
   mediumFiContext: { scale: 2.4 },
   qaCameras: [
     {
-      name: 'whole-three-span-red-towers-cables-water-pipes-and-abutments',
-      position: [225, 100, 230],
-      lookAt: [0, 8, 0],
+      name: 'whole-bridge-from-the-north',
+      position: [7, 45, -260],
+      lookAt: [7, 8, 0],
       reviewLod: 'skyline',
     },
+    // The standpoint the plan was fitted from.
+    { name: 'from-the-west-bank', position: [-119, 0, -103], lookAt: [-35, 12, 0], fov: 60 },
     {
-      name: 'south-elevation-two-native-pylons-fan-and-sagging-cable-system',
-      position: [10, 15, 210],
-      lookAt: [10, 10, 0],
+      name: 'west-tower-and-pier',
+      position: [-104, 3, -28],
+      lookAt: [A.towerX[0], 14, 0],
+      fov: 62,
     },
     {
-      name: 'eastern-red-lattice-tower-three-arched-openings-and-concrete-pier',
-      position: [A.towerX[1] + 24, 12, 30],
-      lookAt: [A.towerX[1], 10, 0],
+      name: 'on-the-road-toward-the-tower',
+      position: [A.towerX[0] - 32, 6, 1.5],
+      lookAt: [A.towerX[0], 13, 0],
+      fov: 58,
     },
     {
-      name: 'road-through-western-tower-open-portals-sidewalks-and-rails',
-      position: [A.towerX[0] - 25, D + 2, 0],
-      lookAt: [A.towerX[0] + 30, D + 3, 0],
+      name: 'pipes-railing-and-hangers',
+      position: [A.towerX[1] - 42, 1.4, -17],
+      lookAt: [A.towerX[1] - 18, 5, -4],
+      fov: 55,
     },
-    {
-      name: 'main-cable-clamps-suspenders-and-fan-stays',
-      position: [25, 20, 19],
-      lookAt: [25, 14, 4.6],
-    },
-    {
-      name: 'large-water-pipes-underdeck-cross-girders-and-iron-railings',
-      position: [A.towerX[1] - 20, 2, 18],
-      lookAt: [A.towerX[1] - 30, D - 0.7, 4.5],
-    },
-    {
-      name: 'western-abutment-cable-anchors-and-full-side-span',
-      position: [-H - 20, 15, 29],
-      lookAt: [-H + 23, 7, 0],
-    },
+    { name: 'east-end-portal', position: [EAST - 34, 10, -26], lookAt: [EAST, 4, 0], fov: 48 },
   ],
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-puente-colgante-santa-fe.mjs',
@@ -582,10 +731,8 @@ export const santaFeSuspensionModel = {
   limitations: [
     p.geometryBasis,
     p.baseDecision,
-    'Whole current mapped crossing/both explicit native pylon positions, paired red lattice columns/three stacked arched crossbeams/concrete piers, full side and middle spans/fan+sagging cable/suspender system, large longitudinal water pipes, two-lane road/sidewalks/open rails/lamps/bounded end abutments and anchors. Separate parallel concrete bridge, shore promenades/city/water/boats/people/cars/signs/holiday stars and light strings excluded.',
-    'One exact cleared native2006 Alegsa original individually inspected with named own/PD-self release, current rebuilt2002 bridge; no doubtful assumed-author night image or unknown-author historic photographs used, no source media/article repair, generated bitmap or borrowed mesh. Current exact lighting installation/fine maintenance details not reproduced from old photographs.',
-    'Gisclard-type fan/sagging cable arrangement follows the clear reference, with bounded interpreted wire/cross-clamp/suspender/lattice/lamp census. It is recognizable exterior geometry, not engineering force design. Native current pylon centres and full mapped bridge-road extent retained, including short western connectors; width/height/cable/anchor/underwater sections remain estimated.',
-    'Five actual canonical slots/three shared graphs plus one local pale accent for lamp/road markings: red painted steel, gray cable metal, coarse asphalt-like gravel roadway, concrete piers/sidewalks and pale marks. No active illumination/water rendering/physics, flag/holiday strings or parallel road-deck substitution. Skyline preserves full bridge/towers/cable families/water pipes; near levels add real four-face column lacing/arch knee plates/underdeck cross girders/pipe joints/rail posts/clamps.',
-    'Independent16641value512m source field/raw tile/PNG frozen before geometry and unchanged. Approximate shared water/deck/pier/shore datum chosen beforehand; provider field not bathymetry or surveyed water stage. Foundations partly embedded and abutment contact approximate; geographic preview/replacementfalse, no flattening/fitting/source-field alteration.',
+    'Tower heights, crossbeams, deck crown and cable points come from one photograph with a fitted camera and are good to a few percent. The number of wires in a bundle, the lacing pattern, railing, lamps and the underside are simplified.',
+    'The side-span cable points beyond the second from each tower are partly hidden in the photographs and follow the pattern of the main span. The backstays end on the wing walls; the real ones run further into the bank.',
+    'The parallel road bridge, the water, banners and decorative lighting are not modelled.',
   ],
 };

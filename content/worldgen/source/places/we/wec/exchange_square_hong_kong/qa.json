@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.exchange_square_hong_kong",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-21",
   "reviewedBy": "Codex",
   "inputHash": "sha256:1af56cb503bf3a36d30d5076a71aaca0d6cbb8e0f8abd4df87898d9e3452db64",
@@ -69,28 +69,19 @@
   },
   "captureReportHash": "sha256:3226d0ae1742bca444ce22aca3588d65397cd75ba819e57ac321dfbfca372217",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:ea1bde26b2cca2e18f54ce54a4ddc454ac5ed4814a8ea0b6142a530e2eca4585",
-    "mapGeometryHash": "sha256:61fe2c29498199aec54c31d26a5a997b95666ce6dea54f2ff2a08e50b5c6fdb3",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:d9c231139846ca1f9ef74c3f942f86bb5daf796b158a447ab177291d24dc2275",
-      "descriptorHash": "sha256:03074dd3455c2c1828beffd00b8456b1d6d2bf52aeea6a51ba6e7ebbe3f2f1c4",
-      "heightfieldHash": "sha256:62a739078816520da4f301b7500a7c0e2c8742a7e322ad3db0528b424bfa47d3",
-      "independentBeforeGeometry": true,
-      "samples": 16641,
-      "rawTileCount": 2,
-      "datumMetres": 31.0923,
-      "absoluteRangeMetres": [
-        -458.8139,
-        100.4691
-      ],
-      "gridHash": "sha256:d9c231139846ca1f9ef74c3f942f86bb5daf796b158a447ab177291d24dc2275",
-      "sourceLimitations": "Implausible coastal composite pits retained unchanged, not bathymetry/foundation control. Provider-relative street datum and true urban threshold/host grade agreement unverified."
-    },
+    "inputHash": "sha256:ea544fedfe48dea9aaf1a116b8818bd430cc1cdcbc443786f86772ca56761fd7",
+    "sourceHash": "sha256:9472f35df9f3e2f54eac3331fb65a2ac4b6be4dc2f378cf94af6e53aac738609",
+    "runtimeHash": "sha256:c6c38e2d5eaa0a28cf2d92062d20a9b0874de73abc2ad54035ccb0f591cd900b",
+    "placementHash": "sha256:10f74993e3b607198dd177bfdb84c915b7b87d0dbceae6a81d7be9ba178bc6f9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "exchange-square-hong-kong",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole mapped connected podiumway26434739/Q3061837/all22vertices; One32530560/all43,Two148554953/all49,Three148554950/all14 and currentForum32530568/all6 retained. Institution relation18850116/Q496672 is identity only; wider story/owner complex covers all connected components. Fixed anchor114.1581688045,22.2840021136/heading-.5608226891 and street approach6m outboard of original foremost podium vertex set before independent512m field/geometry. All structureCatalog candidate/member aliases and complex/institution QIDs clear. Original16641values/two raw tiles/PNG unchanged. Provider street31.0923m and coastal pits down to-458.8139m unverified artifacts, not bathymetry/foundation control. Native preview/replaceFootprint=false; real urban grade/threshold/live host contact unverified."
+    "report": "placement-report.json",
+    "reportHash": "sha256:6f6bca33c3a4a299a1572e074e750c2ad77dc0397d71d5498d0c4826546d4875",
+    "notes": "The setting takes away the mapped podium (way 26434739, 13,588 m2), the three office towers, the Forum and their small crown parts. Podium and towers lie on their outlines with an overlap of 0.948 and a centre offset of 0.7 m, and the two mapped canopies at the edge (ways 1229261636 and 1229261637) belong to the same block. IFC mall and the houses across Connaught Road stay. The ways through the plan are the bus terminus and the walkways, for which the model has open bays. Pending because of the ground: the record takes its height at the southwest corner, where the terrain contains the towers of Central and stands at 32 m, while it falls to 9 to 12 m along the harbour side, so the podium hangs up to 23 m over it there. The real street is flat and near the harbour; the terrain shows 3 to 6 m on the waterfront to the north."
   },
   "fidelityReview": {
     "target": "medium-fi",

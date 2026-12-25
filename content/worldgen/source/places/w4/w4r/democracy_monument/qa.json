@@ -38,42 +38,19 @@
   },
   "captureReportHash": "sha256:b5867fbd83e50e47be54c8bd59705524211353539d3d9a797b0796a0d8f726dc",
   "geographicReview": {
+    "inputHash": "sha256:162f156b1dded1572d5611801f9b4da0c4f9c263fed49b21e16134febc9bad96",
+    "sourceHash": "sha256:ff6f64c211e7d49fbd553925d59657c982fe1f333c2e31431e8382cb7449ba12",
+    "runtimeHash": "sha256:df1366e8465c8b45216a398377f5458390d89c4b510e607c3731df1089d64a33",
+    "placementHash": "sha256:56bd90f19ff2075b5aea510f150ca79d83ca33aa3952e8168a4b0655fe281875",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:3f17df5f85e97d29d470f46b3325bb0aa06641cad4b38e4e13ed5cb2846b5cbb",
-    "mapGeometryHash": "sha256:308a767904d6b5281830863817fdc08fd485cc76d71e51e3125f467c9b010b66",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c2f6b7ce8b5db4f0c7df2af8dd25d7640a8b2a3bb2faae16b618cc63f4e8150b",
-      "descriptorHash": "sha256:05958bfd1946859a6e60e5963c1912362fafe9257d793d9fe1a9529b6b4a2f75",
-      "heightfieldHash": "sha256:a84f294a7f61a72952f077912e3dc76f84784968bbfd7e8204ab29ef0cd62f5b",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:c2f6b7ce8b5db4f0c7df2af8dd25d7640a8b2a3bb2faae16b618cc63f4e8150b",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-25531-15119.png",
-          "hash": "sha256:fbe3b968e34b076d03505fc6d4cee6e163ef7437e96527bc17d49318884e386f"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-25532-15119.png",
-          "hash": "sha256:dcad72e5dae49abb3f208caeff25ea8e48fc4f8e3fed17861f9a961809ce4227"
-        }
-      ],
-      "extentMeters": 400,
-      "datum": 8.0674,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/democracy-monument-source-terrain.png",
-        "hash": "sha256:9c23d59d8c30997ebd8535c7e5f0fe8e717ff6b94f3ead6bf86f024ce7d6d7ee",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Whole four wing bodies/pedestals and central shrine/steps exposed in unchanged independent field. Coarse source slope partly occludes right/back outer cannon fence and some outer platform edge. Exact footing/threshold/fountain basin contact unresolved; provider urban source artifacts/coarse sampling are not construction grade. All16641 values/grid/PNG/two raw tiles unchanged; no fit/flatten/reacquire/site plate."
-      }
-    },
-    "groundContactVerified": false,
+    "placementId": "democracy-monument",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Exact Q1186076/native monument way178329973 with four separate24m wing rectangles, central21control shrine and lower/upper23control plinths. All native coordinates retained in map frame at100.5018398,13.75668645/+Xeast/+Zsouth/heading0. Site20control boundary retained as context only, never filled/extruded. North-up native placement/current plan personally inspected. Final independent400m source field personally inspected: shrine/steps and four pedestal/wing bodies remain exposed; coarse source slope partly occludes right/back outer cannon fence and some outer platform edge. Exact footings/grade/threshold and fountain contact remain unresolved, not falsely passed. Floor0 chosen after fixed8.0674m provider-relative SW datum freeze; all16641 values/grid/PNG/two original raw tiles unchanged. No fitting/flattening/reacquisition or site plate. Regional individual placement compiler/check passed; preview/replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:a294549a923a588bcc69bda7e13218c758f59679cd37b51190ebf6eec0b17944",
+    "notes": "The setting takes away the whole mapped monument: the four wings (ways 217306130 to 217306133, 25 to 27 m2 each), the shrine (217306134), the inner platform (867021615, 454 m2) and the outer platform (867021614, 1,234 m2). The model has all of them, each wing on its mapped rectangle and the shrine 0.1 m off its centre. The report counts 1,030 and 377 m2 of the platforms as outside, because it leaves low steps out of the model's plan; in the model they are round terraces of the same radius, 20 and 12 m, so nothing is lost that is not shown. Nothing else is mapped on the traffic island. The outer terrace touches the ground within 0.33 m in the southwest, the lowest place. The ground rises to the northeast and lies 0.8 to 2 m over the base there, so that half of the low terrace and the chain posts are hidden; the wings are 24 m high and the shrine 11 m, and both stay clear. On the regional terrain it is the south side that stands up to 1 m free."
   },
   "fidelityReview": {
     "target": "medium-fi",

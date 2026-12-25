@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.riddarholmen_church",
-  "inputHash": "sha256:f5b674ff66d1af884a72a6f4c5562d1fe75a824db5aca7342a6ea2bc348adc03",
+  "inputHash": "sha256:252f11705bafe1c39c9233e40793ccdf1c1b5e28556002a82bbd7b5503d7bb4b",
+  "sourceHash": "sha256:db895f0674aa5f72426b7b682623be89a702d8da0bfeced867f0d41713030cae",
+  "runtimeHash": "sha256:59e1e4b66cd15e84772c6228eca4158167dde9da1edd959336deba83a8048a98",
   "placementHash": "sha256:8ac0d8ff2b79a932c3e751cd1e834efabd89266c987abad3b46e2ff4ed3e10bb",
   "entry": {
     "id": "riddarholmen.church",
@@ -109,5 +111,73 @@
     "source": "https://www.openstreetmap.org/?mlat=59.324722&mlon=18.064722",
     "note": "The site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "riddarholmen.church",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "riddarholmen.church",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 14.4,
+    "baseElevation": 17.4,
+    "groundAtAnchor": 17.4,
+    "siteGrades": [
+      "Riddarholmen Church site"
+    ],
+    "planM2": 1712,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.905,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/23841420",
+          "id": 35184395930252,
+          "areaM2": 1568,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/665692721",
+          "id": 35185037781553,
+          "areaM2": 99,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 17.4,
+      "groundAtAnchor": 17.4,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 23841420 by 0.99 and the tower way 665692721 in full, overlap 0.905, centre offset 0.5 m, with the tower at the west end and the mausoleum on the north side as mapped. No street, path or water crosses the model and no generic building is left in it. The site is graded level at 17.4 m, and the foundation goes 1.2 m below it along the whole rim."
 }

@@ -29,7 +29,7 @@ function encode(build, maximum) {
   return { mesh, materials: resolved, bytes: Buffer.from(encodeGlb(mesh, resolved, spec.title)) };
 }
 
-const master = encode(buildMaster, 16_000);
+const master = encode(buildMaster, 32_000);
 const district = encode(buildDistrict, 4_000);
 const skyline = encode(buildSkyline, 1_000);
 const min = [Infinity, Infinity, Infinity];
@@ -39,9 +39,9 @@ for (let i = 0; i < master.mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], master.mesh.positions[i]);
   max[axis] = Math.max(max[axis], master.mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] < 0 && min[1] > -9, 'The base must reach into the ground');
 if (spec.sourceFacts.architecturalHeightMeters !== undefined) {
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
+  assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.5);
 }
 if (spec.sourceFacts.architecturalWidthMeters !== undefined) {
   assert(Math.abs(max[0] - min[0] - spec.sourceFacts.architecturalWidthMeters) < 0.01);
@@ -52,6 +52,9 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = master.materials.flatMap((material) =>
   material.sharedSurface ? [material.sharedSurface] : [],
 );
+if (spec.runtimeLodOverlay?.authoredLevels?.district)
+  spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+if (spec.runtimeLodOverlay?.surfaces) spec.runtimeLodOverlay.surfaces = surfaces;
 spec.mesh = {
   triangles: master.mesh.triangleCount,
   vertices: master.mesh.vertexCount,

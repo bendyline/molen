@@ -1,4 +1,4 @@
-/** The tapered nave, folded concrete shell and columned eastern entrance of María Reina. */
+/** The tapered nave, seven-kite glazed screen, glass pyramid and columned east porch of María Reina. */
 import {
   beam,
   normalFor,
@@ -16,35 +16,31 @@ export const surfaces = {
   doors: { slot: 'door', graph: 'wood_vertical', roughness: 0.75, metallic: 0 },
   glass: {
     slot: 'window',
-    localRef: 'palette:#d7e3df',
-    name: 'Abstract colored cathedral glass',
+    localRef: 'palette:#ffffff',
+    name: 'Dark leaded cathedral glass',
     roughness: 0.27,
     metallic: 0.12,
   },
 };
 const tone = {
-  white: rgb('e0dbca'),
-  concrete: rgb('d0c8b6'),
-  face: rgb('ece7d7'),
-  dark: rgb('887f71'),
-  stone: rgb('a8a192'),
+  white: rgb('f2f0e8'),
+  cream: rgb('dccfae'),
+  concrete: rgb('cfc6b2'),
+  fascia: rgb('c9ba96'),
+  travertine: rgb('ab9671'),
+  column: rgb('b8a580'),
+  stone: rgb('978e7e'),
+  tread: rgb('b0a897'),
   roof: rgb('929b96'),
+  joint: rgb('b3a688'),
+  glass: rgb('41454a'),
+  sideGlass: rgb('4c5154'),
+  lattice: rgb('a39d90'),
   metal: rgb('6c695c'),
-  wood: rgb('726451'),
-  doorDark: rgb('564b43'),
+  rail: rgb('e4e1d8'),
+  wood: rgb('5f4634'),
+  doorDark: rgb('3a2c22'),
 };
-const panes = [
-  rgb('809c9e'),
-  rgb('42545b'),
-  rgb('588187'),
-  rgb('94786a'),
-  rgb('c3b58c'),
-  rgb('6d7d61'),
-  rgb('a5afb2'),
-  rgb('426779'),
-  rgb('768e80'),
-  rgb('b6925c'),
-];
 const { left, right } = site.facade;
 const middle = (left + right) * 0.5;
 const ref = 'palette:#ffffff';
@@ -104,14 +100,14 @@ function wallPanel(out, slot, edge, a, b, lo, hi, depth, color) {
   );
 }
 
-/** A shallow parabolic saddle in each concrete roof bay, rising toward the main façade. */
+/** A shallow parabolic saddle in each concrete roof bay, rising toward the façade screen that hides it. */
 function roofHeight(u, z) {
   const first = site.roofRows[0][0];
   const v = (z - first) / (site.front - first);
   const phase = (u * 7) % 1;
-  const saddle = (1 - Math.abs(2 * phase - 1)) * (0.37 + 1.86 * v);
-  const crown = (1 - Math.abs(2 * u - 1)) * 2.48 * v;
-  return 15.8 + 14.5 * v + 2.24 * v * v + saddle + crown;
+  const saddle = (1 - Math.abs(2 * phase - 1)) * (0.37 + 1.1 * v);
+  const crown = (1 - Math.abs(2 * u - 1)) * 0.8 * v;
+  return 15 + 10.6 * v + 1.3 * v * v + saddle + crown;
 }
 
 function hallRoof(out, detail) {
@@ -163,7 +159,7 @@ function blankWall(out, detail) {
         'wall',
         [edge.point(x, site.deck), edge.point(y, site.deck), top(y), top(x)],
         edge.normal,
-        tone.white,
+        tone.cream,
       );
     }
     if (
@@ -200,7 +196,7 @@ function blankWall(out, detail) {
         low,
         apex,
         z + 0.012,
-        panes[(j + 4) % panes.length],
+        tone.sideGlass,
       );
       if (detail < 1) continue;
       for (let k = 1; k < 10; k++) {
@@ -223,218 +219,321 @@ function blankWall(out, detail) {
   }
 }
 
-function patternedGlass(out, a, b, c, detail, shift) {
-  const count = detail < 0 ? 1 : detail === 0 ? 4 : detail === 1 ? 8 : 12;
-  const at = (row, column) => {
-    const t = row / count,
-      s = column / count;
-    return a.map((n, i) => n + (b[i] - n) * s + (c[i] - n) * t);
-  };
-  for (let i = 0; i < count; i++) {
-    for (let j = 0; j < count - i; j++) {
-      const q = at(i, j),
-        r = at(i, j + 1),
-        s = at(i + 1, j);
-      const color = panes[(shift + 2 * i + j * 3) % panes.length];
-      face(out, 'glass', [q, r, s], [0, 0, 1], color);
-      if (j < count - i - 1)
-        face(
-          out,
-          'glass',
-          [r, at(i + 1, j + 1), s],
-          [0, 0, 1],
-          panes[(shift + i + 3 * j + 2) % panes.length],
-        );
-    }
+/** Facade x for a fraction of the screen width, read from the plaza photograph. */
+const across = (u) => lerp(left, right, u);
+const bays = [0.118, 0.22, 0.329, 0.45, 0.575, 0.693, 0.798, 0.893];
+const tips = [0.132, 0.248, 0.374, 0.51, 0.647, 0.77, 0.871];
+const shoulder = 22.8;
+const tipY = site.balcony + 2.25;
+const screen = 0.95;
+const glassZ = site.front - 0.42;
+const parapet = (u) => 29.5 + (1 - Math.abs(2 * u - 1) ** 1.6) * 0.95;
+const peak = (k) => 24.55 + 0.32 * (3 - Math.abs(k - 3)) * 0.6;
+
+function strip(out, slot, a, b, width, z, color) {
+  const dx = b[0] - a[0],
+    dy = b[1] - a[1],
+    n = Math.hypot(dx, dy),
+    [u, v] = [(-dy / n) * (width / 2), (dx / n) * (width / 2)];
+  face(
+    out,
+    slot,
+    [
+      [a[0] - u, a[1] - v, z],
+      [b[0] - u, b[1] - v, z],
+      [b[0] + u, b[1] + v, z],
+      [a[0] + u, a[1] + v, z],
+    ],
+    [0, 0, 1],
+    color,
+  );
+}
+
+/** One kite: a low peak between two shoulders, tapering to a point above the balcony. */
+function kite(out, k, detail) {
+  const a = [across(bays[k]), shoulder],
+    b = [across(bays[k + 1]), shoulder],
+    top = [across((bays[k] + bays[k + 1]) / 2), peak(k)],
+    tip = [across(tips[k]), tipY];
+  const at = ([x, y], z = glassZ) => [x, y, z];
+  face(out, 'glass', [at(tip), at(b), at(top), at(a)], [0, 0, 1], tone.glass);
+  // The cream wall stands in front of the glass: its soffit closes the zigzag opening.
+  for (const [p, q] of [
+    [a, top],
+    [top, b],
+  ])
+    face(
+      out,
+      'wall',
+      [at(p), at(q), at(q, site.front), at(p, site.front)],
+      [0, -1, 0],
+      tone.joint,
+    );
+  const lines = [0, 4, 7, 10][detail + 1];
+  const onTop = (t) =>
+    t < 0.5
+      ? [lerp(a[0], top[0], 2 * t), lerp(a[1], top[1], 2 * t)]
+      : [lerp(top[0], b[0], 2 * t - 1), lerp(top[1], b[1], 2 * t - 1)];
+  const width = [0, 0.2, 0.12, 0.09][detail + 1];
+  for (let i = 1; i < lines; i++) {
+    const t = i / lines,
+      head = onTop(t);
+    strip(
+      out,
+      'trim',
+      head,
+      [lerp(tip[0], b[0], t), lerp(tip[1], b[1], t)],
+      width,
+      glassZ + 0.035,
+      tone.lattice,
+    );
+    strip(
+      out,
+      'trim',
+      head,
+      [lerp(tip[0], a[0], 1 - t), lerp(tip[1], a[1], 1 - t)],
+      width,
+      glassZ + 0.07,
+      tone.lattice,
+    );
   }
-  if (detail < 1) return;
-  for (let i = 1; i < count; i++) {
-    for (const [p, q] of [
-      [at(i, 0), at(i, count - i)],
-      [at(0, i), at(count - i, i)],
-      [at(i, 0), at(0, i)],
-    ]) {
-      p[2] += 0.011;
-      q[2] += 0.011;
-      beam(out, 'trim', p, q, 0.022, 0.032, tone.metal);
+}
+
+/** The white folded spikes between the kites: each fold leans out over the balcony. */
+function spikes(out) {
+  const base = site.balcony,
+    fold = 2.5;
+  for (let k = 0; k <= 7; k++) {
+    const x = across(bays[k]),
+      apex = [x, shoulder, glassZ];
+    const foot = [x, base, k === 0 || k === 7 ? glassZ : glassZ + fold];
+    for (const side of [k - 1, k]) {
+      if (side < 0 || side > 6) continue;
+      const tx = across(tips[side]),
+        tip = [tx, tipY, glassZ],
+        low = [tx, base, glassZ];
+      face(out, 'wall', [apex, tip, foot], [0, 0, 1], tone.white);
+      face(out, 'wall', [tip, low, foot], [0, 0, 1], tone.white);
     }
   }
 }
 
 function gableFace(out, detail) {
   const z = site.front,
-    bottom = site.balcony;
-  const p = (x, y) => [x, y, z];
+    base = site.balcony,
+    first = bays[0],
+    last = bays[7];
+  const p = (u, y, d = 0) => [across(u), y, z - d];
+  const cream = (points) => face(out, 'wall', points, [0, 0, 1], tone.cream);
+  for (const [a, b] of [
+    [0, first],
+    [last, 1],
+  ]) {
+    cream([p(a, base), p(b, base), p(b, parapet(b)), p(a, parapet(a))]);
+    // Reveal between the cream wall and the recessed kites.
+    const u = a === 0 ? first : last;
+    face(
+      out,
+      'wall',
+      [p(u, base), p(u, shoulder), [across(u), shoulder, glassZ], [across(u), base, glassZ]],
+      [a === 0 ? 1 : -1, 0, 0],
+      tone.cream,
+    );
+  }
   for (let k = 0; k < 7; k++) {
-    const a = k / 7,
-      b = (k + 1) / 7,
-      m = (a + b) / 2,
-      lo = lerp(left, right, a),
-      hi = lerp(left, right, b),
-      c = lerp(left, right, m);
-    const roofA = roofHeight(a, z),
-      roofB = roofHeight(b, z),
-      roofM = roofHeight(m, z);
-    const low = 10.22 + 0.23 * Math.abs(k - 3),
-      high = roofM - 1.96,
-      edge = 0.59;
-    const glassA = [lo + edge, low + 0.24, z - 0.135],
-      glassB = [hi - edge, low + 0.24, z - 0.135],
-      glassC = [c, high - 0.42, z - 0.135];
-    const skirt = [p(lo, bottom), p(hi, bottom), p(hi, low), p(lo, low)];
-    face(out, 'wall', skirt, [0, 0, 1], tone.face);
-    face(out, 'wall', [p(lo, low), p(lo + edge, low), p(c, high)], [0, 0, 1], tone.white);
-    face(out, 'wall', [p(lo, low), p(c, high), p(c, roofM), p(lo, roofA)], [0, 0, 1], tone.white);
-    face(out, 'wall', [p(c, high), p(hi - edge, low), p(hi, low)], [0, 0, 1], tone.white);
-    face(out, 'wall', [p(c, high), p(hi, low), p(hi, roofB), p(c, roofM)], [0, 0, 1], tone.white);
-    const opening = [p(lo + edge, low), p(hi - edge, low), p(c, high)];
-    for (let j = 0; j < 3; j++) {
-      const end = (j + 1) % 3;
-      face(
-        out,
-        'wall',
-        [opening[j], opening[end], [glassA, glassB, glassC][end], [glassA, glassB, glassC][j]],
-        [0, 0, 1],
-        tone.dark,
-      );
-    }
-    patternedGlass(out, glassA, glassB, glassC, detail, k + 2);
-    if (detail < 1) continue;
-    for (const [a, b] of [
-      [opening[0], opening[2]],
-      [opening[1], opening[2]],
-    ])
-      beam(out, 'wall', a, b, 0.31, 0.43, tone.face);
+    const a = bays[k],
+      b = bays[k + 1],
+      m = (a + b) / 2;
+    cream([p(a, shoulder), p(m, peak(k)), p(m, parapet(m)), p(a, parapet(a))]);
+    cream([p(m, peak(k)), p(b, shoulder), p(b, parapet(b)), p(m, parapet(m))]);
+    kite(out, k, detail);
+  }
+  spikes(out);
+  // Back, top and ends of the free-standing screen above the roof.
+  const cuts = [0, first, 0.33, 0.5, 0.67, last, 1];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const [a, b] = [cuts[i], cuts[i + 1]];
+    const [ya, yb] = [parapet(a), parapet(b)];
+    face(
+      out,
+      'wall',
+      [p(b, 22, screen), p(a, 22, screen), p(a, ya, screen), p(b, yb, screen)],
+      [0, 0, -1],
+      tone.concrete,
+    );
+  }
+  const crest = [0, ...bays.slice(0, 7).flatMap((a, k) => [a, (a + bays[k + 1]) / 2]), last, 1];
+  for (let i = 0; i < crest.length - 1; i++) {
+    const [a, b] = [crest[i], crest[i + 1]];
+    face(
+      out,
+      'wall',
+      [p(a, parapet(a)), p(b, parapet(b)), p(b, parapet(b), screen), p(a, parapet(a), screen)],
+      [0, 1, 0],
+      tone.concrete,
+    );
+  }
+  for (const u of [0, 1])
+    face(
+      out,
+      'wall',
+      [p(u, site.deck), p(u, parapet(u)), p(u, parapet(u), screen), p(u, site.deck, screen)],
+      [u ? 1 : -1, 0, 0],
+      tone.cream,
+    );
+  if (detail < 1) return;
+  for (const u of [first, last])
+    strip(
+      out,
+      'wall',
+      [across(u), shoulder + 0.05],
+      [across(u), parapet(u) - 0.1],
+      0.16,
+      z + 0.03,
+      tone.joint,
+    );
+  for (const u of [0.057, 0.958]) {
+    const x = across(u);
+    box(out, 'doors', [x - 0.75, base, z - 0.1], [x + 0.75, base + 2.2, z + 0.06], tone.wood);
   }
 }
 
+/** The half pyramid of leaded glass that rises directly behind the screen. */
 function skylight(out, detail) {
-  const x = middle,
-    z = site.front;
-  const tip = [x, 38, z - 1.62];
+  const x = across(0.51),
+    z = site.front - screen - 0.2;
+  const tip = [x, 38, z - 1.2];
+  const seat = (u, d) => roofHeight(u, site.front - d) - 0.5;
   const ring = [
-    [x - 7.52, 33.08, z - 1.3],
-    [x + 7.53, 33.08, z - 1.3],
-    [x + 5.28, 34.92, z - 11.41],
-    [x - 5.28, 34.92, z - 11.41],
+    [x - 11, 28.6, z],
+    [x + 11, 28.6, z],
+    [x + 5.6, seat(0.6, 15), z - 14],
+    [x - 5.6, seat(0.4, 15), z - 14],
   ];
+  const lines = [0, 4, 7, 9][detail + 1];
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length];
-    const outward = [(a[0] + b[0]) * 0.5 - x, 1, (a[2] + b[2]) * 0.5 - tip[2]];
-    face(out, 'glass', [a, b, tip], outward, panes[(i + 3) % panes.length]);
-    if (detail >= 0) beam(out, 'trim', a, tip, 0.105, 0.117, tone.metal);
+    const outward = [
+      [0, 0.2, 1],
+      [1, 0.6, 0],
+      [0, 0.6, -1],
+      [-1, 0.6, 0],
+    ][i];
+    face(out, 'glass', [a, b, tip], outward, tone.glass);
+    if (detail >= 0) beam(out, 'trim', a, tip, 0.2, 0.2, tone.lattice);
+    if (detail < 1 || i === 2) continue;
+    const on = (p, q, t) => p.map((v, k) => lerp(v, q[k], t));
+    for (let j = 1; j < lines; j++) {
+      const foot = on(a, b, j / lines);
+      beam(out, 'trim', foot, on(b, tip, 1 - j / lines), 0.09, 0.09, tone.lattice);
+      beam(out, 'trim', foot, on(a, tip, j / lines), 0.09, 0.09, tone.lattice);
+    }
   }
+  if (detail >= 0)
+    beam(out, 'trim', [x, 28.6, z + 0.02], [x, 38, tip[2] + 0.02], 0.2, 0.2, tone.lattice);
 }
+
+/** Front edge of the porch at x, from the mapped outline. */
+function porchEdge(x) {
+  const line = [0, 5, 4, 3].map((i) => site.porch[i]);
+  const j = line.findIndex((p, i) => i > 0 && x <= p[0]);
+  const [a, b] = j < 1 ? [line[0], line[1]] : [line[j - 1], line[j]];
+  return lerp(a[1], b[1], (x - a[0]) / (b[0] - a[0]));
+}
+// Offsets of the ten pillars from the middle, wider toward the main door, from the photograph.
+const pillars = [-25.1, -20.3, -15.2, -9.1, -3, 3.6, 10.2, 15.3, 20.3, 24.9];
 
 function platform(out, detail) {
   const y = site.balcony,
-    z = site.front;
-  slab(out, 'wall', site.porch, y, 1, tone.white);
-  slab(out, 'wall', site.porch, y - 0.47, -1, tone.concrete);
+    z = site.front,
+    deck = site.deck,
+    thick = 0.95;
+  slab(out, 'wall', site.porch, y, 1, tone.concrete);
+  slab(out, 'wall', site.porch, y - thick, -1, tone.fascia);
+  slab(out, 'footing', site.porch, deck, 1, tone.tread);
   for (const edge of wallEdges(site.porch)) {
-    wallPanel(out, 'wall', edge, 0, 1, y - 0.47, y, 0, tone.white);
-    if (detail < 0 || edge.size < 5 || Math.abs(edge.point(0.5, 0)[2] - z) < 0.06) continue;
-    wallPanel(out, 'wall', edge, 0, 1, y, y + 0.78, -0.104, tone.concrete);
-  }
-  for (const [x, z] of site.columns) {
-    const r = detail < 0 ? 0.53 : 0.595;
-    box(out, 'wall', [x - r, site.footing, z - r], [x + r, y - 0.47, z + r], tone.white);
-    if (detail > 1)
-      box(
+    if (Math.abs(edge.point(0.5, 0)[2] - z) < 0.06) continue;
+    wallPanel(out, 'wall', edge, 0, 1, y - thick, y, 0, tone.fascia);
+    wallPanel(out, 'footing', edge, 0, 1, site.footing, deck, 0, tone.stone);
+    if (detail < 1) continue;
+    const rails = detail > 1 ? [0.36, 0.7, 1.05] : [1.05];
+    for (const h of rails)
+      beam(out, 'trim', edge.point(0, y + h, -0.15), edge.point(1, y + h, -0.15), 0.07, 0.07, tone.rail);
+    const posts = Math.max(2, Math.round(edge.size / (detail > 1 ? 2.1 : 4.2)));
+    for (let i = 0; i <= posts; i++)
+      beam(
         out,
-        'wall',
-        [x - r - 0.11, y - 0.71, z - r - 0.1],
-        [x + r + 0.11, y - 0.45, z + r + 0.1],
-        tone.face,
+        'trim',
+        edge.point(i / posts, y, -0.15),
+        edge.point(i / posts, y + 1.05, -0.15),
+        0.07,
+        0.07,
+        tone.rail,
       );
   }
-  const deck = site.deck;
-  box(
-    out,
-    'footing',
-    [left + 0.17, site.footing, z - 0.01],
-    [right - 0.17, deck, z + 3.04],
-    tone.stone,
-  );
-  const doorCount = 3;
-  for (let i = 0; i < doorCount; i++) {
-    const cx = middle + 8.42 * (i - 1);
-    const fill = [left, ...[cx - 2.58, cx + 2.58], right];
-    const ranges =
-      i === 0
-        ? [
-            [left, fill[1]],
-            [fill[2], cx + 5.83],
-          ]
-        : i === 1
-          ? [
-              [cx - 5.83, fill[1]],
-              [fill[2], cx + 5.83],
-            ]
-          : [
-              [cx - 5.83, fill[1]],
-              [fill[2], right],
-            ];
-    for (const [a, b] of ranges)
-      face(
-        out,
-        'wall',
-        [
-          [a, deck, z],
-          [b, deck, z],
-          [b, y - 0.46, z],
-          [a, y - 0.46, z],
-        ],
-        [0, 0, 1],
-        tone.white,
-      );
-    box(
-      out,
-      'doors',
-      [fill[1] - 0.1, deck, z - 0.125],
-      [fill[2] + 0.1, deck + 3.68, z + 0.077],
-      tone.doorDark,
-    );
+  for (const offset of pillars) {
+    const x = middle + offset,
+      r = 0.5,
+      cz = porchEdge(x) - 1.1;
+    box(out, 'wall', [x - r, deck - 0.05, cz - r], [x + r, y - thick, cz + r], tone.column);
+  }
+  // Three portals in the travertine wall under the balcony.
+  const doors = [
+    [-17.8, 1.2, 3.9],
+    [0.2, 1.9, 4.5],
+    [17.8, 1.2, 3.9],
+  ].map(([d, half, high]) => [middle + d - half, middle + d + half, deck + high]);
+  const ceiling = y - thick;
+  const wall = (a, b, lo, hi) =>
     face(
       out,
       'wall',
       [
-        [fill[1], deck + 3.74, z],
-        [fill[2], deck + 3.74, z],
-        [fill[2], y - 0.46, z],
-        [fill[1], y - 0.46, z],
+        [a, lo, z],
+        [b, lo, z],
+        [b, hi, z],
+        [a, hi, z],
       ],
       [0, 0, 1],
-      tone.white,
+      tone.travertine,
     );
-    if (detail < 1) continue;
-    for (const d of [-1.38, 0, 1.38])
-      box(
-        out,
-        'doors',
-        [cx + d - 0.038, deck + 0.08, z + 0.075],
-        [cx + d + 0.038, deck + 3.62, z + 0.125],
-        tone.wood,
-      );
-    for (const d of [-0.19, 0.19])
-      box(
-        out,
-        'trim',
-        [cx + d - 0.047, deck + 1.16, z + 0.12],
-        [cx + d + 0.047, deck + 1.41, z + 0.178],
-        tone.metal,
-      );
+  let from = left;
+  for (const [a, b, top] of doors) {
+    wall(from, a, deck, ceiling);
+    wall(a, b, top, ceiling);
+    box(out, 'doors', [a - 0.1, deck, z - 0.3], [b + 0.1, top + 0.05, z - 0.2], tone.doorDark);
+    if (detail >= 0) {
+      box(out, 'wall', [a - 0.42, deck, z - 0.25], [a, top + 0.42, z + 0.16], tone.column);
+      box(out, 'wall', [b, deck, z - 0.25], [b + 0.42, top + 0.42, z + 0.16], tone.column);
+      box(out, 'wall', [a, top, z - 0.25], [b, top + 0.42, z + 0.16], tone.column);
+    }
+    if (detail > 0)
+      for (const t of [1 / 4, 2 / 4, 3 / 4])
+        box(
+          out,
+          'doors',
+          [lerp(a, b, t) - 0.04, deck + 0.05, z - 0.21],
+          [lerp(a, b, t) + 0.04, top, z - 0.14],
+          tone.wood,
+        );
+    from = b;
   }
+  wall(from, right, deck, ceiling);
 }
 
 function steps(out, detail) {
   const line = site.stairThresholds.filter((_, i) => detail >= 0 || i % 2 === 0);
   const rows = detail < 0 ? 4 : detail === 0 ? 8 : 14;
+  // The flight starts 4.4 m in front of the mapped porch edge, below the forecourt, and lands on it.
   const at = (point, row, isNear) => {
     const t = row / rows,
       n = (row + Number(isNear)) / rows;
-    return [point[0], lerp(point[1], site.deck, t), lerp(point[2], site.front + 2.87, n)];
+    return [
+      point[0],
+      lerp(point[1] - 0.9, site.deck, t),
+      lerp(point[2] + 4.4, porchEdge(point[0]) - 0.15, n),
+    ];
   };
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < line.length - 1; i++) {
@@ -445,7 +544,7 @@ function steps(out, detail) {
         'footing',
         [at(a, j, false), at(b, j, false), at(b, j, true), at(a, j, true)],
         [0, 1, 0],
-        tone.concrete,
+        tone.tread,
       );
       face(
         out,

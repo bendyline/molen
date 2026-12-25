@@ -83,26 +83,30 @@ const paleGlass = rgb('a0afb0'),
   roofColor = rgb('636c65');
 const terraceStone = rgb('949487');
 
-// [x,z,baseY,crestY] for each vertical arris. The two diagonally folded
-// wings taper separately in elevation around the silver service towers.
+// [x,z,baseY,crestY] for each vertical arris. The glass skirt of each wing hangs
+// low at the shoulder masts and rises to the outer prow, which carries no mast.
 const north = [
-  [-10.8, -5.8, 8.9, 200.6],
-  [-19.2, -14.7, 26.9, 191.9],
-  [-1.7, -34.55, 12.2, 153.8],
-  [0.55, -34.4, 11.8, 153.8],
-  [20.42, -16.55, 28.4, 196.8],
-  [11.49, -6.6, 8.8, 200.3],
+  [-10.8, -5.8, 6, 200.6],
+  [-19.2, -14.7, 6, 191.9],
+  [-1.7, -34.55, 35.5, 170],
+  [0.55, -34.4, 35.5, 170],
+  [20.42, -16.55, 6, 192.5],
+  [11.49, -6.6, 6, 200.3],
 ];
 const south = [
-  [-9.5, 5.77, 8.3, 176.8],
-  [12.76, 4.95, 9.2, 177.3],
-  [21.36, 12.62, 25.6, 161.2],
-  [21.37, 13.79, 26.3, 159.9],
-  [4.01, 33.31, 14.7, 130.1],
-  [1.43, 33.39, 14.6, 129.7],
-  [-17.79, 16.5, 26.3, 158.3],
-  [-17.86, 15.24, 26.1, 160.1],
+  [-9.5, 5.77, 6, 176.8],
+  [12.76, 4.95, 6, 177.3],
+  [21.36, 12.62, 6, 161.2],
+  [21.37, 13.79, 6, 159.9],
+  [4.01, 33.31, 35.5, 139],
+  [1.43, 33.39, 35.5, 139],
+  [-17.79, 16.5, 6, 158.3],
+  [-17.86, 15.24, 6, 160.1],
 ];
+// The west service shaft stops far below the crown; the east one and the core
+// behind it carry on to the top.
+const westShaftTop = 138,
+  coreTop = 199.6;
 const canopyNorth = [
   [-25.9, -24.1],
   [-27.1, -49.9],
@@ -222,7 +226,7 @@ function miteredWall(out, tier, a, b, slot, tint) {
 function wing(out, tier, outline) {
   const center = [
     outline.reduce((t, p) => t + p[0] / outline.length, 0),
-    15.8,
+    11,
     outline.reduce((t, p) => t + p[1] / outline.length, 0),
   ];
   for (let i = 0; i < outline.length; i++) {
@@ -309,7 +313,7 @@ function frame(out, tier) {
     [13.05, 5.12, 177.5],
   ];
   for (const [i, [x, z, y]] of masts.entries()) {
-    if (tier === 'skyline' && i >= 8) continue;
+    if (i === 1 || i === 4 || (tier === 'skyline' && i >= 8)) continue;
     tube(out, 'steel', [x, -0.35, z], [x, y, z], 0.8, steel, tier === 'master' ? 8 : 4);
     const levels =
       tier === 'skyline'
@@ -340,14 +344,6 @@ function frame(out, tier) {
         beam(out, 'brace', vec(a, y), vec(b, next), 0.56, 0.6, rust);
       }
     }
-    const x = sign * 9.87;
-    const crownPairs = { master: 3, district: 1, skyline: 0 }[tier];
-    for (let i = 0; i < crownPairs; i++) {
-      const low = 148.15 + i * 9.4,
-        high = low + 9.4;
-      beam(out, 'brace', [x, low, 0], [x + sign * 2.7, high, 10.8 + i * 1.1], 0.58, 0.56, rust);
-      beam(out, 'brace', [x, low, 0], [x + sign * 2.7, high, -10.8 - i * 1.1], 0.58, 0.56, rust);
-    }
   }
   for (const [wingOutline, side] of [
     [north, -1],
@@ -364,6 +360,39 @@ function frame(out, tier) {
     const n = wingOutline[side < 0 ? 1 : 6],
       e = wingOutline[side < 0 ? 2 : 5];
     beam(out, 'brace', vec(n, n[3] - 0.1), vec(e, e[3] - 0.1), 0.31, 0.36, rust);
+    prow(out, tier, wingOutline, side);
+  }
+}
+function prow(out, tier, outline, side) {
+  // An orange fin runs up the west edge of the blunt prow. Two columns a third of
+  // the way back stand under the raised skirt and end in orange collars.
+  const [west, east] = side < 0 ? [outline[2], outline[3]] : [outline[5], outline[4]];
+  const [westShoulder, eastShoulder] = side < 0 ? [outline[1], outline[4]] : [outline[6], outline[3]];
+  const z = side * 0.12;
+  beam(
+    out,
+    'brace',
+    [west[0], west[2], west[1] + z],
+    [west[0], west[3], west[1] + z],
+    0.8,
+    0.6,
+    rust,
+  );
+  if (tier === 'skyline') return;
+  for (const [tip, shoulder] of [
+    [west, westShoulder],
+    [east, eastShoulder],
+  ]) {
+    const [x, edge, y] = mix(
+      [tip[0], tip[1], tip[2]],
+      [shoulder[0], shoulder[1], shoulder[2]],
+      0.36,
+    );
+    const at = [x * 0.93, edge - side * 0.9],
+      top = y - 0.4;
+    const sides = tier === 'master' ? 8 : 4;
+    tube(out, 'steel', [at[0], -0.35, at[1]], [at[0], top - 3.2, at[1]], 0.8, steel, sides);
+    tube(out, 'brace', [at[0], top - 3.2, at[1]], [at[0], top, at[1]], 0.87, rust, sides);
   }
 }
 function roofClip(outline, station, low) {
@@ -450,7 +479,8 @@ function shelter(out, tier, vertices, posts, roofY) {
   for (let i = 0; i < vertices.length; i++) {
     const a = vertices[i],
       b = vertices[(i + 1) % vertices.length];
-    beam(out, 'mullion', vec(a, roofY - 0.16), vec(b, roofY - 0.16), 0.24, 0.32, trim);
+    // The rim stands 3 cm above the glass; flush with it, the two flickered.
+    beam(out, 'mullion', vec(a, roofY - 0.13), vec(b, roofY - 0.13), 0.24, 0.32, trim);
   }
   for (const [x, z] of posts) {
     tube(out, 'steel', [x, -0.3, z], [x, roofY - 1.52, z], 0.31, steel, tier === 'master' ? 7 : 4);
@@ -494,7 +524,7 @@ function lobbyBox(out, tier, x0, x1, z0, z1, top) {
     out,
     'wall',
     [(x0 + x1) / 2 - 1.4, 0.08, z0 + 1.02],
-    [(x0 + x1) / 2 + 1.4, top, z1 - 1.02],
+    [(x0 + x1) / 2 + 1.4, top - 0.3, z1 - 1.02],
     shadow,
   );
   const outline = [
@@ -506,7 +536,7 @@ function lobbyBox(out, tier, x0, x1, z0, z1, top) {
   for (let i = 0; i < outline.length; i++) {
     const a = outline[i],
       b = outline[(i + 1) % outline.length];
-    face(out, 'lobby', [vec(a, 0.18), vec(a, top), vec(b, top), vec(b, 0.18)], lobbyGlass);
+    face(out, 'lobby', [vec(a, 0.18), vec(a, top - 0.24), vec(b, top - 0.24), vec(b, 0.18)], lobbyGlass);
     if (tier === 'skyline') continue;
     const span = Math.hypot(b[0] - a[0], b[1] - a[1]),
       parts = Math.ceil(span / (tier === 'district' ? 4.8 : 2.6));
@@ -585,7 +615,8 @@ function rails(out, points, y) {
 }
 function grounds(out, tier) {
   const ground = ([x, z]) => -0.04 + 0.014 * Math.max(0, x - 12) + 0.003 * Math.max(0, z - 24);
-  deck(out, 'base', frontage, ground, stone, 0.3);
+  // The plaza's edge goes down to the lower open terrain around it.
+  deck(out, 'base', frontage, ground, stone, 7.4);
   lobbyBox(out, tier, -10.6, 10.6, -22.3, 18.9, 6.6);
   if (tier !== 'skyline') {
     lobbyBox(out, tier, -24.3, -13.7, -24.95, -17.1, 4.15);
@@ -610,16 +641,20 @@ function grounds(out, tier) {
     [18.75, 0.24],
   ]) {
     if (tier === 'skyline' && h !== 4.27) continue;
-    const profile = firstFloor.map((q) => q.map((n) => n * (1 - shrink)));
+    // Upper floors stay behind the glass of the recesses beside the shafts.
+    const profile = firstFloor.map(([x, z]) => [
+      x * (h > 5 ? 0.6 : 1) * (1 - shrink),
+      z * (1 - shrink),
+    ]);
     deck(out, 'timber', profile, () => h, timber, 0.54);
     if (tier === 'master') {
       rails(out, [profile[0], profile[1], profile[2], profile[3]], h);
       rails(out, [profile[4], profile[5], profile[6], profile[7]], h);
     }
   }
-  entrySteps(out, tier, -4.83, -1.42, 31.55, 19.8, 4.27);
-  entrySteps(out, tier, -0.4, 3.14, 31.55, 19.8, 4.27);
-  entrySteps(out, tier, -4.83, 0.15, -37.84, -26.12, 4.27);
+  entrySteps(out, tier, -4.83, -1.42, 31.55, 19.8, 4.2);
+  entrySteps(out, tier, -0.4, 3.14, 31.55, 19.8, 4.2);
+  entrySteps(out, tier, -4.83, 0.15, -37.84, -26.12, 4.2);
   shelter(
     out,
     tier,
@@ -662,15 +697,15 @@ function grounds(out, tier) {
     ],
   ];
   for (const link of links) {
-    deck(out, 'base', link, () => 4.27, stone, 0.44);
+    deck(out, 'base', link, () => 4.2, stone, 0.44);
     if (tier === 'master') rails(out, [link[0], link[1], link[2], link[3]], 4.27);
   }
   for (const [x, z, length] of [
-    [24.5, 37.6, 14],
+    [16.6, 37.6, 13],
     [12.8, 44.17, 14],
-    [10.0, 57.8, 6.7],
-    [-13.8, 52.84, 10],
-    [34.9, 9.34, 10],
+    [10.0, 50.6, 6.7],
+    [-13.8, 49.6, 10],
+    [30.2, 9.34, 10],
   ]) {
     const grade = ground([x, z]);
     box(out, 'base', [x - 0.72, grade, z], [x + 0.72, grade + 0.28, z + length], stone);
@@ -687,21 +722,45 @@ function tower(out, tier) {
   grounds(out, tier);
   wing(out, tier, north);
   wing(out, tier, south);
-  shaft(out, tier, -14.42, -10.77, 187.8);
-  shaft(out, tier, 11.64, 15.38, 189.77);
+  shaft(out, tier, -14.42, -10.77, westShaftTop);
+  shaft(out, tier, 11.64, 15.38, coreTop);
   deck(
     out,
     'roof',
     [
-      [-10.83, -5.7],
-      [11.45, -6.5],
-      [12.85, 4.95],
-      [-9.55, 5.68],
+      [-14.42, -5.58],
+      [0.2, -5.58],
+      [0.2, 5.25],
+      [-14.42, 5.25],
     ],
-    () => 169.7,
+    () => westShaftTop + 0.3,
     roofColor,
-    0.57,
+    0.36,
   );
+  // The core behind the east shaft shows its ribbed west side and its framed south
+  // side above the lower wing.
+  box(out, 'wall', [0, westShaftTop - 1, -5.58], [11.7, coreTop, 5.25], solid);
+  const panel = (x0, x1, slot, color) =>
+    face(
+      out,
+      slot,
+      [
+        [x0, 160, 5.32],
+        [x1, 160, 5.32],
+        [x1, coreTop - 0.3, 5.32],
+        [x0, coreTop - 0.3, 5.32],
+      ],
+      color,
+    );
+  panel(0, 3, 'steel', steel);
+  panel(3, 12.3, 'glass', curtain[1]);
+  panel(12.3, 15.38, 'steel', steel);
+  if (tier !== 'skyline')
+    for (let i = 1; i < 10; i++) {
+      const y = westShaftTop + i * 6.2;
+      beam(out, 'steel', [-0.04, y, -5.5], [-0.04, y, 5.2], 0.07, 0.09, steel);
+      if (y > 176) beam(out, 'mullion', [0.1, y, 5.36], [15.3, y, 5.36], 0.09, 0.07, trim);
+    }
   terracedRoof(
     out,
     tier,

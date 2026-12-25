@@ -91,16 +91,17 @@ function hallSlab(out, slot, low, high, color, topSlot = slot, topColor = color)
   }
 }
 
+// Every upper block stands inside the mapped hall outline, so that no wall hangs beside the hall.
 const hallBlocks = [
-  { bounds: [-81, -133, -24, 145], y: 41.4, color: panels },
+  { bounds: [-73.9, -133, -26.7, 141.2], y: 41.4, color: panels },
   { bounds: [-65, -73, 36.7, 2.3], y: hallRoofHeightEstimate, color: lightPanels },
-  { bounds: [-65, 33, 35.1, 108], y: hallRoofHeightEstimate - 2.3, color: panels },
+  { bounds: [-65, 34, 34.3, 108], y: hallRoofHeightEstimate - 2.3, color: panels },
   { bounds: [-79.1, 112, -38.4, 143], y: 27.1, color: lightPanels },
 ];
 
 function generatingHall(out, lod) {
   hallSlab(out, 'base', foundation, 2.1, baseColor);
-  hallSlab(out, 'wall', 1.93, 18.65, panels, 'roof', roofColor);
+  hallSlab(out, 'wall', 2.1, 18.65, panels, 'roof', roofColor);
   for (const { bounds, y, color } of hallBlocks) {
     rectangular(out, 'wall', bounds, 17.96, y, color);
     const [x0, z0, x1, z1] = bounds;
@@ -309,7 +310,7 @@ function coolingTower(out, control, lod) {
   const radius =
     outline.reduce((sum, [x, z]) => sum + Math.hypot(x - center[0], z - center[1]), 0) /
     outline.length;
-  const rungs = [4, 12, 17, 23][lod];
+  const rungs = [4, 7, 17, 23][lod];
   const sides = [9, 18, 36, 54][lod];
   const spring = lod === 0 ? 0.025 : 0.077;
   const thickness = 0.76;
@@ -318,7 +319,8 @@ function coolingTower(out, control, lod) {
     const f = spring + ((1 - spring) * i) / rungs;
     return [base + f * height, towerOuterRadius(radius, f)];
   });
-  const innerFrom = Math.max(0, rungs - (lod >= 2 ? 5 : 2));
+  // The district level sees the inside through the ring of legs, so its lining goes all the way down.
+  const innerFrom = lod === 1 ? 0 : Math.max(0, rungs - (lod >= 2 ? 5 : 2));
   skin(out, 'shell', center, shell, sides, [concrete]);
   skin(
     out,

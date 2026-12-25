@@ -1,5 +1,5 @@
 # Teatro Teresa Carreño
 
-Original medium-fi exterior of the Los Caobos theatre and stepped public terraces. The model holds the west approach, main and small halls, concrete contours and exterior glazing.
+The Brutalist theatre complex of 1983 beside Parque Los Caobos in Caracas: a high stage house with leaning concrete walls, a concrete shaft with a sloped head and a dark glazed stair on each side of it, stacked parapets along the lobbies, and three stepped roof slabs on flared columns over the entrance.
 
-See [source references](reference-rights/sources.json), [placement basis](site-reference.json) and [review](geometry-review.md).
+Local +Z faces the entrance stair in the north-west; the stage house stands at local +X. See [the open sources of the 2026 review](reference-rights/open-review.md), [earlier source references](reference-rights/sources.json) and [placement basis](site-reference.json).

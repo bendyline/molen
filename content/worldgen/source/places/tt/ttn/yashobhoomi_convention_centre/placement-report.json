@@ -1,0 +1,80 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.yashobhoomi_convention_centre",
+  "inputHash": "sha256:f963197956b9efe85fb4d8c7775d451a7ad27206a878c691047de0093d299ea8",
+  "sourceHash": "sha256:ca5e264de6b688a14606225a9ae8db1fb2812cb7f8fe3f6e29f5c1b90736fd28",
+  "runtimeHash": "sha256:fef352f23fe90a0ef8d76e1b856432e975bb08a3d9c8bc699a4e5732b4457e41",
+  "placementHash": "sha256:b439e6a43c690161387faa0c25eaa40d1d5c3e9a50ed79b5261d812eb31663c4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "delhi.yashobhoomi.convention.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "delhi.yashobhoomi.convention.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 52.8,
+    "baseElevation": 214,
+    "groundAtAnchor": 214.1,
+    "siteGrades": [
+      "Yashobhoomi Convention Centre hall, drop-off canopy and plaza",
+      "Yashobhoomi Convention Centre stepped forecourt"
+    ],
+    "planM2": 21372,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/1163433900",
+          "id": 35185535522732,
+          "areaM2": 65417,
+          "covered": 0.25
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185491048227,
+        "osm": "way/1118959395",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 79
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.57,
+      "gapP95": 36.85,
+      "gapMax": 38.72,
+      "zeroMin": -0.32,
+      "zeroP50": -0.1,
+      "zeroMax": -0.07,
+      "floatingRimShare": 0.39
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 214,
+      "groundAtAnchor": 214.1,
+      "gapP50": -3.57,
+      "gapMax": 38.72,
+      "zeroMin": -0.32,
+      "zeroP50": -0.1,
+      "zeroMax": -0.07,
+      "floatingRimShare": 0.39
+    }
+  },
+  "notes": "The hall lies on the southeast wing of the mapped complex, 174 by 92 m, with its front towards the plaza; the overlap number is 0 because the map draws hall, foyer and both exhibition halls as one outline. The mapped foyer and halls stay as generic blocks on purpose and touch the hall at the back. A second site grade now sets hall, drop-off and plaza level at 214.1 m, where the elevation data rose to 218 m in the northeast and buried the ramp by up to 1.5 m; the ground lies 0.1 m over the model's zero level, and the foundation reaches 3.5 m below it. The 39 percent of the rim marked as floating are the wide roof edge in the southwest, the outer edge of the slanted canopy, and the end of the ramp, which rises to the terrace on supports. The mapped drop-off road runs 79 m under the canopy, as in the photograph. The cutout is 0.6 m wider than the wing on its free sides, so that no thin wall of the mapped block stays."
+}

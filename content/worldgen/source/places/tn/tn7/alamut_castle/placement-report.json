@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.alamut_castle",
-  "inputHash": "sha256:68b1756f1d2fa44cb27e51d2601ed11b5e4a0645585e7584466f1f4a3417ad7b",
-  "placementHash": "sha256:f7fe860c410345b2074f4c63725b983c2402ce4c9e17ed1cdb169a455e41adca",
+  "inputHash": "sha256:3dbe4b76f7de32ead66371dbb150a4e7e484337a5edff2c364cc8600369b94e4",
+  "sourceHash": "sha256:95d3e22eb0f33e1af63b25a59bfd35a5f8ddfc2eccceff412b6554c6521cdbc5",
+  "runtimeHash": "sha256:fab20b0cbcbee4eb585f520604a7d6e87d9606196756ee8ec8391204313322e1",
+  "placementHash": "sha256:22f25b0e943865c165009dfbe50ef9edbe46bbe115e52e4f1b688e1ab8621f4d",
   "entry": {
     "id": "alamut.castle",
     "title": "Alamut Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q4706020",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         50.586098381,
@@ -33,5 +35,147 @@
     "source": "https://www.openstreetmap.org/way/590499418",
     "note": "Fresh exact-Q4706020 way 590499418 v3 and all retained component/stair/ruin coordinates match within 0.662 mm. Native +X points southeast at 135.629 degrees and +Z southwest at 225.629 degrees. Northwest cistern/cell ridge, southeast excavation/gate and approach plus Willey north arrow sign the direction. Retained public Terrarium numeric heights form a 16641-value 4 m native grid over a 512 m window. Y0 is decoded 2098.7457 m anchor working datum, not a surveyed regional/ellipsoidal datum. Architectural bodies receive one rigid -25.47 m shift; retained sloping plateau intercept becomes 12.53 m above anchor. This translation is constrained by retained terrain at ruin bases, cut-reservoir floors and interpreted incoming stair route with 0.25 m allowance. It is not an archaeological elevation survey. Local cliff shell and occupied ledge feet extend 4 m below sampled terrain; all five reservoir floors remain above the retained host ground. No whole-precinct terrain cutout/replacement. The host supplies the rest of the mountain. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "alamut.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "alamut.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -45.6,
+    "baseElevation": 2099,
+    "groundAtAnchor": 2099,
+    "siteGrades": [],
+    "planM2": 7463,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.143,
+      "modelOutsideMapped": 0.86,
+      "centroidOffsetM": 5.1,
+      "buildings": [
+        {
+          "osm": "way/327113832",
+          "id": 35184699202664,
+          "areaM2": 421,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499424",
+          "id": 35184962588256,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/590525649",
+          "id": 35184962614481,
+          "areaM2": 74,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499421",
+          "id": 35184962588253,
+          "areaM2": 59,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499427",
+          "id": 35184962588259,
+          "areaM2": 58,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499420",
+          "id": 35184962588252,
+          "areaM2": 57,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499431",
+          "id": 35184962588263,
+          "areaM2": 55,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499429",
+          "id": 35184962588261,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499423",
+          "id": 35184962588255,
+          "areaM2": 37,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499426",
+          "id": 35184962588258,
+          "areaM2": 33,
+          "covered": 1
+        },
+        {
+          "osm": "way/590499425",
+          "id": 35184962588257,
+          "areaM2": 31,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184962588265,
+        "osm": "way/590499433",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 250
+      },
+      {
+        "id": 35184962588267,
+        "osm": "way/590499435",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 6
+      },
+      {
+        "id": 35184962588272,
+        "osm": "way/590499440",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.09,
+      "gapP95": 2.8,
+      "gapMax": 5.51,
+      "zeroMin": 1.67,
+      "zeroP50": 12.39,
+      "zeroMax": 45.78,
+      "floatingRimShare": 0.08
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2098.66,
+      "groundAtAnchor": 2098.66,
+      "gapP50": -4.7,
+      "gapMax": -3.1,
+      "zeroMin": 1.48,
+      "zeroP50": 11.62,
+      "zeroMax": 43.33,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All eleven mapped ruins on the ridge (ways 327113832, 590525649 and 590499420 to 590499431) now go. The model covers each of them fully and has its own ruins in their places, so the overlap of 0.14 only says that the model also carries the whole rock ridge, 7,463 m2, which the map does not draw as a building. Nothing else is mapped within the plan; the mapped footpath runs over the ridge as it should. The foot of the rock body reaches 0.5 to 9 m into the published slope nearly all round, but along 35 m of its north-east edge, 46 to 72 m east of the anchor, it ends above the ground, mostly 3.3 m and up to 5.5 m. On the finer regional terrain the same edge is at least 3.1 m in the ground. The rock foot there should go about 6 m deeper."
 }

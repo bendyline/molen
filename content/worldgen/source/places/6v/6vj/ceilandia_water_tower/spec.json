@@ -9,27 +9,34 @@
     "longitude": -48.10525,
     "latitude": -15.81709
   },
-  "visualBrief": "A 27 m modernist concrete reservatório with a slender circular stem and sharply flared ribbed tank supporting a flat circular rim.",
+  "visualBrief": "Slender water tower, beige all over, 27 m tall without its antennas: a round ribbed shaft opens into a wide funnel. Sixteen thin ribs climb the shaft, fan out below the funnel, turn over the round shoulder and end in free points above a low dome. Two lattice masts with red feet, dishes, and a few thin rods stand on the dome.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local Y is up. Local +Z faces the interpreted small stem entrance. The tower silhouette is radially symmetric.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Round in plan. +Z faces south, +X east; the ribs are turned as on the map.",
+    "origin": "Ground level in the middle of the shaft"
   },
   "sourceFacts": {
     "architect": "Gerhard Leo Linzmeyer",
-    "architecturalHeightMeters": 27,
-    "officialDesignation": "DF Decree 34.845 of 18 November 2013"
+    "publishedHeightMeters": 27,
+    "capacityLiters": 500000,
+    "ribs": 16,
+    "osmNode": 1385503082,
+    "osmShaftWay": 1499501511,
+    "osmTankWay": 1499501512
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original recipe after mapped building parts and open photographs of 2015 and 2018.",
   "referencePages": [
-    "https://www.sinj.df.gov.br/sinj/Norma/75458/Decreto_34845_18_11_2013.html",
-    "https://agenciabrasilia.df.gov.br/w/caixa-dagua-de-ceilandia-ganha-projecao-especial-para-o-natal",
-    "https://commons.wikimedia.org/wiki/Category:Reservat%C3%B3rio_Elevado_de_Ceil%C3%A2ndia",
-    "https://mapcarta.com/pt/N1385503082",
-    "https://whc.unesco.org/en/list/445/maps/"
+    "https://www.openstreetmap.org/node/1385503082",
+    "https://commons.wikimedia.org/wiki/File:Ceil%C3%A2ndia_conta_com_programa%C3%A7%C3%A3o_especial_para_celebrar_47_anos_(26135147687).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bras%C3%ADlia-Reservat%C3%B3rio-Elevado-de-Ceil%C3%A2ndia-4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bras%C3%ADlia-Reservat%C3%B3rio-Elevado-de-Ceil%C3%A2ndia-7.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bras%C3%ADlia-Reservat%C3%B3rio-Elevado-de-Ceil%C3%A2ndia-8.jpg",
+    "https://commons.wikimedia.org/wiki/File:Caixa_d%27%C3%81gua_de_Ceil%C3%A2ndia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Campanha_nacional_Maio_Amarelo_%C3%A9_lan%C3%A7ada_em_Bras%C3%ADlia_(16694098884).jpg",
+    "https://pt.wikipedia.org/wiki/Reservat%C3%B3rio_Elevado_de_Ceil%C3%A2ndia"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -48.10525,
       -15.81709
@@ -38,7 +45,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/1385503082",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap names the separate tower inside the legally described QNM 2 Conjunto A lot. The Wikimedia exact object coordinate differs by roughly one metre. Ground contact, access-side bearing and neighboring vegetation need native review."
+    "note": "OpenStreetMap node 1385503082 (height 27 m) with the building parts way 1499501511 (shaft) and way 1499501512 (ribbed tank) fixes the center and the turn of the sixteen ribs."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,10 +60,10 @@
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.95
+            "roughness": 0.93
           },
-          "seams": {
-            "slot": "trim",
+          "ribs": {
+            "slot": "wall",
             "graph": "concrete_plain",
             "roughness": 0.92
           },
@@ -68,12 +75,8 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.82
-          },
-          "shade": {
-            "slot": "wall",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.95
+            "roughness": 0.6,
+            "metalness": 0.2
           }
         }
       }
@@ -82,85 +85,72 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model depicts the concrete envelope and first door only. Instrumentation, later equipment, fences and the service compound remain separate.",
-    "Tank diameter, rib count and entry position are visual estimates. Exact grade is unresolved."
+    "The antennas are fewer and simpler than in reality. Their places on the dome follow two photographs of 5 August 2018 from opposite sides, whose compass directions were judged from the sunlight.",
+    "The tower was green and white in an undated photograph, pale gray in March 2018 and beige in August 2018. The model shows the beige coat. Whether it has been painted again since is not known.",
+    "The small white cabin and the pipes beside the foot, the yard and its fence are left out."
   ],
   "qaCameras": [
     {
-      "name": "full-height-tower",
+      "name": "from-the-street",
       "position": [
-        25,
-        14,
-        51
+        6,
+        1.7,
+        62
       ],
       "lookAt": [
         0,
-        13,
+        17.5,
         0
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "flared-tank-underside",
+      "name": "below-the-funnel",
       "position": [
-        -13,
-        5,
-        24
+        9,
+        1.7,
+        13
       ],
       "lookAt": [
         0,
-        16,
-        0
-      ],
-      "fov": 63
-    },
-    {
-      "name": "rim-and-shaft",
-      "position": [
-        37,
-        35,
-        24
-      ],
-      "lookAt": [
-        0,
-        16,
-        0
-      ],
-      "fov": 51
-    },
-    {
-      "name": "opposite-side",
-      "position": [
-        -28,
         17,
-        -43
+        0
+      ],
+      "fov": 74
+    },
+    {
+      "name": "dome-and-antennas",
+      "position": [
+        20,
+        37,
+        30
       ],
       "lookAt": [
         0,
-        13,
+        28,
         0
       ],
-      "fov": 51
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    14.619999885559082,
-    27,
-    14.619999885559082
+    20.51311492919922,
+    38.79999852180481,
+    20.51311492919922
   ],
   "actualBounds": {
     "min": [
-      -7.309999942779541,
-      0,
-      -7.309999942779541
+      -10.25655746459961,
+      -1.2000000476837158,
+      -10.25655746459961
     ],
     "max": [
-      7.309999942779541,
-      27,
-      7.309999942779541
+      10.25655746459961,
+      37.599998474121094,
+      10.25655746459961
     ]
   },
   "sharedSurfaces": [
@@ -175,21 +165,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2260,
-    "vertices": 4464,
-    "materials": 5,
-    "bytes": 191064,
-    "sha256": "sha256:f4450cd5e9f5773519cfda5a042faba134d8155afbdbfad4a085d3aece658515"
+    "triangles": 3724,
+    "vertices": 7456,
+    "materials": 3,
+    "bytes": 315556,
+    "sha256": "sha256:401c24ec7a8b7eed2e7fed1eb739e29b689210533a44b596abbdad390227087f"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.7,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments"
   }
 }

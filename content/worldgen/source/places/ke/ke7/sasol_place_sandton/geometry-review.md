@@ -1,16 +1,14 @@
 # Sasol Place geometry review
 
-The 47 m glass office wings follow the contoured upper footprint and the slate podium follows the retained slope. The front steps meet grade at the glazed entrance near the published public visitor point. Katherine Street, neighboring buildings and the mapped crossing remain separate.
-
-The glazed panel rhythm, roof deck slopes and steps use medium-fi exterior proportions. The podium fit follows elevation at the retained viewer resolution.
+The office blocks stand on the mapped outline of the upper building part and the terrace on the mapped building outline. Both were drawn anew on 2026-12-24 from openly licensed photographs, see [reference-rights/open-review.md](reference-rights/open-review.md). The terrace is now level, as photographed; before, it followed the slope. The front steps that reached seven metres past the outline are gone: no open photograph shows them, and the terrace wall is some 13 m high there.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 997 |
-| district | 3033 |
-| street | 6979 |
-| closeup | 6979 |
+| skyline | 835 |
+| district | 2465 |
+| street | 7983 |
+| closeup | 7983 |
 
-Source sha256:5294357892c132b80524f3c66b3ea9adaae721989025d1b257e40e30ecd2e0b7. Runtime sha256:a1bdccc4f1f12b3f5463cba5d05174448ea3f7e64b06df44d3ee73cfb4ddbd8a.
+The skyline level has straight glass bands. The district level keeps the stepped bands, louvre fields, rails and screen, and leaves out the joints.
 
-[Native geographic placement review](native-placement-review.json)
+Katherine Street, neighboring buildings and the mapped crossing stay in the viewer map: [native placement review](native-placement-review.json).

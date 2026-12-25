@@ -15,7 +15,7 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 import { abox, facade, fan, fbox, lathe, quad4, rgb, roundArch, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.95 },
+  stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.95 },
   trim: { slot: 'trim', graph: 'stone_limestone_raw', roughness: 0.93 },
   roof: { slot: 'roof', graph: 'tile_flat', roughness: 0.9 },
   wood: { slot: 'door', graph: 'wood_plain', roughness: 0.9 },
@@ -23,11 +23,13 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.45 },
 };
 
-const PALE = rgb('d9d0b9'),
-  STONE = rgb('cdc1a5'),
-  WARM = rgb('c3b496'),
+const PALE = rgb('e6decb'),
+  STONE = rgb('dfd7c2'),
+  WARM = rgb('cfc3a8'),
   AGED = rgb('a79c84'),
   LIME = rgb('ece8dd'),
+  LIME_OLD = rgb('f1ede3'), // the south wall's limewash
+  FOOT = rgb('dcd4bf'),
   ROCK = rgb('8a8576'),
   ROCK_DARK = rgb('6d6a5f'),
   COURT = rgb('a8a192'),
@@ -638,12 +640,12 @@ function southWall(out, detail) {
   const y = 16.7,
     W = [wallOf(K1, K2), wallOf(K2, K3)];
   const back = [[39.6, 17.6], [43.1, 15.1], [52.2, -3.6]];
-  mass(out, [[...K1, y], [...K2, y], [...K3, y], [52.2, -3.6, 18.5], [43.1, 15.1, 18.5], [39.6, 17.6, 18.5]], PALE);
+  mass(out, [[...K1, y], [...K2, y], [...K3, y], [52.2, -3.6, 18.5], [43.1, 15.1, 18.5], [39.6, 17.6, 18.5]], LIME_OLD);
   const inset = detail ? 0.55 : 0;
   const E = [W[0].P(0, 0, inset), W[1].P(0, 0, inset), W[1].P(W[1].length, 0, inset)].map((p) => [p[0], p[2], y]);
   roof(out, TILE_NEW, [E[0], E[1], [...back[1], 18.5], [...back[0], 18.5]], [E[1], E[2], [...back[2], 18.5], [...back[1], 18.5]]);
-  crown(out, detail, K1, K2, 14.6, y, PALE, { ends: false });
-  crown(out, detail, K2, K3, 14.6, y, PALE, { ends: false });
+  crown(out, detail, K1, K2, 14.6, y, LIME_OLD, { ends: false });
+  crown(out, detail, K2, K3, 14.6, y, LIME_OLD, { ends: false });
   // From the turret back to the clock tower.
   const K4 = [46.2, -7.6];
   mass(out, [[...K3, y], [...K4, y], [46.6, -5.2, 18.2], [52.6, -3, 18.2]], STONE);
@@ -674,7 +676,7 @@ function southWall(out, detail) {
   brick(out, 'stone', [F.P(3.2, FLOOR, 0), F.P(6.2, FLOOR, 0), F.P(6.2, FLOOR, 2.3), F.P(3.2, FLOOR, 2.3), F.P(3.4, 9, -0.1), F.P(6, 9, -0.1), F.P(6, 8.4, 0.4), F.P(3.4, 8.4, 0.4)], AGED);
   const T = [54.7, -3.9],
     n = pick(detail, 6, 8, 10, 16);
-  lathe(out, 'trim', T, [[13.2, 0.3, 0.3], [14.9, 1.35, 1.35], [19.6, 1.35, 1.35]], n, PALE, { capTop: false });
+  lathe(out, 'trim', T, [[13.2, 0.3, 0.3], [14.9, 1.35, 1.35], [19.6, 1.35, 1.35]], n, LIME_OLD, { capTop: false });
   lathe(out, 'roof', T, [[19.45, 1.75, 1.75], [20.6, 1.1, 1.1], [23.6, 0, 0]], n, RED, { capBottom: true });
   beam(out, 'wood', [T[0], 23.3, T[1]], [T[0], 25.4, T[1]], 0.12, 0.12, LEAD);
   if (detail > 2) for (const a of [0.2, 1.4, -1.1]) win(out, detail, facade([T[0] + Math.cos(a) * 1.33, T[1] + Math.sin(a) * 1.33], [Math.sin(a), -Math.cos(a)]), 0, 17.6, 0.3, 0.6, 'slit');
@@ -965,7 +967,7 @@ function rock(out, detail) {
     n = pick(detail, 1, 1, 2, 4);
   // Battered foot of the lake wall, dark at the waterline.
   if (detail) {
-    sweep(out, 'stone', wall, [[0.55, 1.4], [0, 6.5]], () => 0, 1, STONE);
+    sweep(out, 'stone', wall, [[0.55, 1.4], [0, 6.5]], () => 0, 1, FOOT);
     sweep(out, 'stone', wall, [[1.2, FLOOR], [0.55, 1.4]], () => 0, 1, detail > 1 ? AGED : STONE);
   }
   const edge = [[-59, 1], [-56, 9], [-50.5, 15.5], [-43, 21.6], [-34, 26], [-25.5, 30], [-13, 32.2], [-4, 32], [4.5, 31], [16, 28.6], [27, 26.2], [35, 24.6], [44, 19.6], [49.5, 15.6]];

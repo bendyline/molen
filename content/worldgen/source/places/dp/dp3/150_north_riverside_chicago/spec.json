@@ -7,44 +7,44 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -87.63846,
-    "latitude": 41.88528
+    "longitude": -87.6384546,
+    "latitude": 41.8852805
   },
   "visualBrief": [
-    "Glazed 54-storey upper rectangle with fluted vertical mullions",
-    "Dramatically narrowed 39-foot support at river level",
-    "Stepped transfer floors splaying outward above the base"
+    "Dark blue glass slab, 54 floors, about twice as long as it is wide",
+    "Straight sloping undersides that bring the 38 m wide tower down to a base 12 m wide",
+    "Flat ends that run to the plaza with a grey panel in the lower middle",
+    "Fluted mullions on the long walls and a crown stepped in three"
   ],
   "sourceFacts": {
     "heightMeters": 229.2,
-    "architecturalHeightAlternativeMeters": 220.8,
     "floorCount": 54,
     "coreWidthMeters": 11.8872,
-    "upperWidthMeters": 36.576,
-    "baseLongSideMeters": 49,
-    "floorPlateAreaTypicalSquareFeet": 28000
+    "publishedUpperWidthMeters": 36.576,
+    "mappedWidthMeters": 37.9,
+    "mappedLengthMeters": 73.8
   },
   "actualBounds": {
     "min": [
-      -35.834999084472656,
-      0,
-      -18.94999885559082
+      -37.900001525878906,
+      -2.059999942779541,
+      -19.529993057250977
     ],
     "max": [
-      35.834999084472656,
+      37.900001525878906,
       229.1999969482422,
-      18.94999885559082
+      19.529993057250977
     ]
   },
   "size": [
-    71.66999816894531,
-    229.1999969482422,
-    37.89999771118164
+    75.80000305175781,
+    231.25999689102173,
+    39.05998611450195
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces the river; +X runs north along the tower",
+    "origin": "Plaza level at the middle of the tower"
   },
   "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
@@ -71,24 +71,24 @@
     }
   ],
   "referencePages": [
-    "https://www.gpchicago.com/architecture/150-north-riverside/",
-    "https://www.gpchicago.com/news/150-north-riverside-office-tower-debuts-chicago/",
+    "https://www.openstreetmap.org/way/330879260",
+    "https://commons.wikimedia.org/wiki/File:150_N_RiversidePlaza_8_26_16.jpg",
+    "https://commons.wikimedia.org/wiki/File:150_North_Riverside_Plaza_(48056845302).jpg",
+    "https://commons.wikimedia.org/wiki/File:150NRiversidePlaza2_22_16.JPG",
     "https://www.architecture.org/online-resources/buildings-of-chicago/150-north-riverside",
     "https://www.architectmagazine.com/project-gallery/150-north-riverside/",
-    "https://www.skyscrapercenter.com/building/id/15587",
-    "https://www.constructionspecifier.com/transforming-chicagos-riverfront/",
-    "https://mapcarta.com/W330879260"
+    "https://www.skyscrapercenter.com/building/id/15587"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -87.63846,
-      41.88528
+      -87.6384546,
+      41.8852805
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.5953,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/330879260",
-    "note": "Named building way and architect scope place the broad facade toward the river east of the parcel. Draft +Z east and +X north. Verify the center and angle against the narrow native core."
+    "note": "Middle of the mapped tower outline way/330879260. Its long walls run 1.4 degrees west of north; +X follows them and +Z faces the river."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -241,76 +241,94 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model follows the designer's published 752-foot height from local Y=0. The Skyscraper Center reports 724 feet, with the source height datum difference unresolved.",
-    "External transfer geometry, regular facade pattern and roof dimensions are estimates based on published descriptions and exterior photographs.",
-    "Adjacent riverwalk, restaurant deck, Lake Street Bridge and station infrastructure are outside the bundle."
+    "Published: height, floors, base width. Mapped: outline and direction. Shape of the slopes, ends and crown from open photographs.",
+    "Estimates: the height where the slopes begin (40.7 m) and end (15.1 m), roof heights of the three crown strips, mullion spacing.",
+    "The rail lines under the plaza, the park, the Lake Street bridge and the restaurant pavilion are not part of the model."
   ],
   "qaCameras": [
     {
       "name": "river-corner",
       "position": [
-        186,
-        132,
-        233
+        200,
+        60,
+        230
       ],
       "lookAt": [
         0,
-        112,
+        108,
         0
       ],
       "fov": 52
     },
     {
-      "name": "rail-and-shoulder",
+      "name": "rail-side",
       "position": [
-        202,
-        79,
-        -189
+        150,
+        70,
+        -260
       ],
       "lookAt": [
         0,
-        100,
-        0
-      ],
-      "fov": 57
-    },
-    {
-      "name": "transfer-levels",
-      "position": [
-        89,
-        20,
-        62
-      ],
-      "lookAt": [
-        0,
-        29,
+        108,
         0
       ],
       "fov": 50
     },
     {
-      "name": "facade-crown",
+      "name": "north-end-and-slope",
       "position": [
-        71,
-        244,
-        77
+        118,
+        14,
+        62
+      ],
+      "lookAt": [
+        10,
+        30,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "south-end",
+      "position": [
+        -240,
+        90,
+        60
       ],
       "lookAt": [
         0,
-        209,
+        105,
         0
       ],
-      "fov": 53
+      "fov": 54
+    },
+    {
+      "name": "stepped-crown",
+      "position": [
+        95,
+        232,
+        75
+      ],
+      "lookAt": [
+        5,
+        212,
+        0
+      ],
+      "fov": 50
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 2.4
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 13620,
-    "vertices": 27240,
+    "triangles": 10598,
+    "vertices": 21200,
     "materials": 5,
-    "bytes": 1147328,
-    "sha256": "sha256:aa953e5408fdc9cb11d741346d036a1f4d92e8a054b6731cb43b6afa1e713403"
+    "bytes": 893644,
+    "sha256": "sha256:f1d982d2cc46762570d6af49474aa57ee081e3fad70c1a0af70af3388b148b74"
   }
 }

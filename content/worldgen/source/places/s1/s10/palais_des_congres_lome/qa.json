@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.palais_des_congres_lome",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:411b7bd701cd5118b2f3aefb6dd8f2d6c724a60c5a6d50ce12114c51bc106034",
+  "sourceHash": "sha256:7277fa1af0ddb15919a7181aa8350949087c636068cadb4d197a39b670a25a93",
+  "runtimeHash": "sha256:ca53738cf77f6ed2ac4b446906894097c52ad66f73c9dc613827b876ab2dd476",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:cc18bc5df6384c97346e7d1059c77a35396ba3191e952f9a7c2b7eee4571b412",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-overview.png",
+      "shots/roof-and-plan.png",
+      "shots/front-entrance.png",
+      "shots/rear-overview.png"
+    ],
+    "notes": "The new model reads like the photographs at first sight: a long curved blue glass floor between two pale marble bands on free columns, the hall with its zigzag roof above the middle, and the pointed canopy that rises through a round slab in front of the entrance. The four turntable views show no open face. Seams of the marble bands run on without gaps."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3f023d859d73e5e9acae2ac87f225e3cd671a9b62985013888946d1890c120d8",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-overview.png",
+      "shots/shared/roof-and-plan.png",
+      "shots/shared/front-entrance.png",
+      "shots/shared/rear-overview.png"
+    ],
+    "notes": "Marble, blue glass, pink stone and the grey folded roof stay clearly apart in the shared materials, in sun and in shade. The canopy is now plain concrete and shows no stray joint lines, and mullions, columns and flagpoles lie clean in the near frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e58d9b8141a541147292ca50c085c46aa802654777d38c58ee9a826b7800f789",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-overview.png",
+      "medium-fi/roof-and-plan.png",
+      "medium-fi/front-entrance.png",
+      "medium-fi/rear-overview.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The three curved arms, the blue band and the folded roof name the building at street and block distance, at noon and late, in both modes. The skyline level keeps columns, bands, hall and canopy, and the four transition frames show the same outline."
+  },
+  "captureReportHash": "sha256:cc18bc5df6384c97346e7d1059c77a35396ba3191e952f9a7c2b7eee4571b412",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Palais des congres de Lome exterior: three curved arms on columns, blue glazed floor between marble bands, pink relief stone at the arm ends, assembly hall with folded roof, stage tower, flagpoles and the horned entrance canopy",
+    "notes": "Heights, bands, columns, hall, roof folds and canopy were solved from four open photographs against the mapped outline. The top of the hall roof, the back of the stage tower and the east arm end are assumed, the hall roof height is good to about 1.5 m, and the reliefs are only suggested. Lettering is left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs of 2025 from Wikimedia Commons for shape and color, OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:5126f3b48167cd907e22122e0195477820193315ea196b341870f6ecd6ce621d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:3c79b7ab0769034d6dba02bb272b0bbff067f12deeaba1af80b7749445fd9ea8",
+        "bytes": 87032,
+        "gzipBytes": 17959,
+        "triangles": 1000,
+        "cpuBytes": 85596,
+        "gpuBytes": 85596,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:130a0cef99b155f823ae719b208973cfec72e90a66f0b380d4487ad7b62db57a",
+        "bytes": 214804,
+        "gzipBytes": 59114,
+        "triangles": 2634,
+        "cpuBytes": 208588,
+        "gpuBytes": 208588,
+        "errorMeters": 2.5,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ea2d3431cdf1161fbd06a415a0a49de08699a21a0834ca5f9888d35ff3550121",
+        "bytes": 579464,
+        "gzipBytes": 141620,
+        "triangles": 6451,
+        "cpuBytes": 576408,
+        "gpuBytes": 576408,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ea2d3431cdf1161fbd06a415a0a49de08699a21a0834ca5f9888d35ff3550121",
+        "bytes": 579464,
+        "gzipBytes": 141620,
+        "triangles": 6451,
+        "cpuBytes": 576408,
+        "gpuBytes": 576408,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/front-entrance.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The top of the hall roof, the back of the stage tower and the east arm end are assumed.",
+    "The pink stone reliefs are only suggested, and lettering is left out.",
+    "The open terrain hides part of the ground floor until the site gets a grade."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:411b7bd701cd5118b2f3aefb6dd8f2d6c724a60c5a6d50ce12114c51bc106034",
+    "sourceHash": "sha256:7277fa1af0ddb15919a7181aa8350949087c636068cadb4d197a39b670a25a93",
+    "runtimeHash": "sha256:ca53738cf77f6ed2ac4b446906894097c52ad66f73c9dc613827b876ab2dd476",
+    "placementHash": "sha256:0942323cb24baa03bab159a20dadbbee38c87cd803ebec8225a9884763396ad3",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "lome.palais-des-congres",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:33b9d32c487561411b6adc8955c6c4c0625064037cd275bc16cbe35d659c4cf1",
+    "notes": "The plan lies on the mapped outline of way 112412981 with an overlap of 0.956 and a centre offset of 0.7 m; the canopy side looks west on the forecourt and the square. A site grade now gives the hall, its forecourt and the independence square level ground, as the photographs show, where the open terrain ran from 17 m over the north arm to 3 m beside the south arm. The ground floor was lifted with it from 7.5 to 10.85 m and stands 1.35 m above the ground along the whole rim, the height of the three steps under the canopy; the plinth reaches 4.05 m into the ground on both terrains. The mapped service road Rue des Congrès runs 10 m inside the line under the canopy, where the photographs show paving; it is no wall and stays."
+  }
+}

@@ -52,7 +52,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] >= -2.56 && min[1] < -2.35, 'Retain the lower garden deck beside the museum floor');
+assert(min[1] >= -3.05 && min[1] < -2.8, 'Retain the lower garden deck beside the museum floor');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 const oldMaster = await read(sourceModel.path).catch((error) => {

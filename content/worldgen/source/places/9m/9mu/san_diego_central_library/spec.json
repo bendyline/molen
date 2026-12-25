@@ -9,7 +9,7 @@
     "longitude": -117.15419549201266,
     "latitude": 32.70889760375174
   },
-  "visualBrief": "An open steel dome of eight sail bays crowns offset glazed wings and horizontal sunshades.",
+  "visualBrief": "A tall round dome of louvred steel sails hangs on eight trussed ribs over a glass core. Below it stand a slatted block on a high arcade with a rust-red drum on its roof, a slatted corner tower over the canopy with the red letters, a thin concrete slab and a low concrete wing.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,7 +19,8 @@
   "sourceFacts": {
     "architecturalHeightMeters": 77.724,
     "domeDiameterMeters": 43.5864,
-    "domeRibs": 8
+    "domeRibs": 8,
+    "heightBasis": "The City's 2013 construction report gives a dome rising 255 ft above grade; the City gives a 143 ft dome diameter and eight ribs."
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
@@ -58,23 +59,13 @@
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.88
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_granite",
+            "graph": "concrete_plain",
             "roughness": 0.88
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.77
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.82
           },
           "membrane": {
             "slot": "roof",
@@ -98,37 +89,37 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The west side, the back of the reading room and the block behind the north-east corner are not on an open photograph.",
+    "Heights below the dome are read from one photograph whose vertical scale was set by the published total height."
   ],
   "qaCameras": [
     {
       "name": "arrival-and-silhouette",
       "position": [
-        64.67999999999999,
-        55.96128,
-        109.33999999999999
+        -66,
+        9,
+        88
       ],
       "lookAt": [
-        0,
-        32.64408,
-        0
+        -4,
+        34,
+        6
       ],
-      "fov": 49
+      "fov": 60
     },
     {
       "name": "street-and-envelope",
       "position": [
-        -47.74,
-        24.094440000000002,
-        80.08
+        82,
+        8,
+        70
       ],
       "lookAt": [
-        0,
-        31.089600000000004,
-        0
+        22,
+        24,
+        14
       ],
-      "fov": 55
+      "fov": 58
     },
     {
       "name": "opposing-elevation",
@@ -149,30 +140,30 @@
     "optimize": false
   },
   "size": [
-    93.15105819702148,
+    95.20000076293945,
     82.12399911880493,
-    69.06802368164062
+    73.4000015258789
   ],
   "actualBounds": {
     "min": [
-      -47.985111236572266,
+      -48.70000076293945,
       -4.400000095367432,
-      -35.71802520751953
+      -39.20000076293945
     ],
     "max": [
-      45.16594696044922,
+      46.5,
       77.7239990234375,
-      33.349998474121094
+      34.20000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -188,10 +179,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5060,
-    "vertices": 11436,
-    "materials": 5,
-    "bytes": 475700,
-    "sha256": "sha256:5a52e91b4c19f6cbf0df9cd23108d739f1137151124256dc4867a88698e449ed"
+    "triangles": 17018,
+    "vertices": 44690,
+    "materials": 6,
+    "bytes": 1816680,
+    "sha256": "sha256:868f08226873bc840a64cc6c7dd87de83736071eda22097f84263c6cdc8096db"
   }
 }

@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tehran_international_tower",
+  "inputHash": "sha256:d67963d2da5ef0bb3396430b13664764afc2e0554bdeb470155ee4edd2a8c152",
+  "sourceHash": "sha256:f4742292773d7f317ebe60c64f49c8b5c011cb2a9f056cf0deca165cee64aaea",
+  "runtimeHash": "sha256:48f7c69730cdee6229b52d53ff28b4a05f4da485824c95320a32d0e78d7f2e0c",
+  "placementHash": "sha256:ede39d7f1dc247a5ced2828a28d8fafe03230ede1b705379fdc3f3ee099f42a8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tehran.international.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tehran.international.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 88,
+    "baseElevation": 1402.72,
+    "groundAtAnchor": 1401.37,
+    "siteGrades": [
+      "Tehran International Tower circular podium terrain"
+    ],
+    "planM2": 7494,
+    "footprint": {
+      "mappedIdentity": "way/608428442",
+      "overlapIoU": 0.39,
+      "modelOutsideMapped": 0.61,
+      "centroidOffsetM": 6.6,
+      "buildings": [
+        {
+          "osm": "way/608428442",
+          "id": 35184980517274,
+          "areaM2": 2928,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184773539648,
+        "osm": "way/401450816",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 163
+      },
+      {
+        "id": 35185075545928,
+        "osm": "way/703457096",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 100
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 4.8,
+      "gapP95": 9.92,
+      "gapMax": 10.18,
+      "zeroMin": -2.24,
+      "zeroP50": 1.31,
+      "zeroMax": 5.42,
+      "floatingRimShare": 0.65
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1402.72,
+      "groundAtAnchor": 1401.37,
+      "gapP50": 4.8,
+      "gapMax": 10.18,
+      "zeroMin": -2.24,
+      "zeroP50": 1.31,
+      "zeroMax": 5.42,
+      "floatingRimShare": 0.65
+    }
+  },
+  "notes": "The three wings lie exactly on the mapped outline; the low overlap of 0.39 only means that the round walk and courts reach past the tower. The rim marked as floating is the edge of the ring roof, which stands on posts; posts and walls go 13.8 m down, and the ground lies at most 5.4 m below the model's zero. The mapped drive enters through the open northeast side as in the photograph, and the mapped tunnel runs under the western court. The generic mapped block is removed."
+}

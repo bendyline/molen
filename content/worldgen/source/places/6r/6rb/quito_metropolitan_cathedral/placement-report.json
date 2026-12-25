@@ -1,0 +1,128 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.quito_metropolitan_cathedral",
+  "inputHash": "sha256:adec4a8ca83b9cfe00bc0888557a92f628c11d75a633e067f4d431d800f8faad",
+  "sourceHash": "sha256:fd7ad65e45563396315cd29ff2177752c9f6608aec132731ff5fd871293d316c",
+  "runtimeHash": "sha256:4b4643443efa5b1f474f16d9be60ea08a17bb8662ea32d69b0faf1da12fbcfd4",
+  "placementHash": "sha256:8c13d8bfb5ae7ec4c12941dc762887d46d57018ca6acd342863c4f625d32e1d4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "quito-metropolitan-cathedral",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "quito-metropolitan-cathedral",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 2823.3,
+    "groundAtAnchor": 2824.04,
+    "siteGrades": [
+      "La Compañía de Jesús, Quito, church block between García Moreno and Benalcázar"
+    ],
+    "planM2": 2421,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.876,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/253234080",
+          "id": 35184625322912,
+          "areaM2": 2119,
+          "covered": 1
+        },
+        {
+          "osm": "way/673325427",
+          "id": 35185045414259,
+          "areaM2": 1996,
+          "covered": 1
+        },
+        {
+          "osm": "way/673325420",
+          "id": 35185045414252,
+          "areaM2": 87,
+          "covered": 1
+        },
+        {
+          "osm": "way/673325421",
+          "id": 35185045414253,
+          "areaM2": 85,
+          "covered": 1
+        },
+        {
+          "osm": "way/673325424",
+          "id": 35185045414256,
+          "areaM2": 75,
+          "covered": 1
+        },
+        {
+          "osm": "way/673325429",
+          "id": 35185045414261,
+          "areaM2": 50,
+          "covered": 1
+        },
+        {
+          "osm": "way/159408376",
+          "id": 35184531497208,
+          "areaM2": 1690,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/704076413",
+          "id": 35185076165245,
+          "areaM2": 504,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184572812920,
+        "osm": "way/200724088",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 27
+      },
+      {
+        "id": 35184396804134,
+        "osm": "way/24715302",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.86,
+      "gapP95": 2.24,
+      "gapMax": 2.6,
+      "zeroMin": -3.37,
+      "zeroP50": -0.49,
+      "zeroMax": 3.1,
+      "floatingRimShare": 0.22
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2823.73,
+      "groundAtAnchor": 2824.89,
+      "gapP50": -1.35,
+      "gapMax": 2.08,
+      "zeroMin": -4.41,
+      "zeroP50": -0.99,
+      "zeroMax": 2.58,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The mapped cathedral (way 253234080, 2119 m²) goes with its five mapped parts; the model has nave, dome, bell tower and side portico in their places, overlap 0.876, and what reaches past the outline are the round steps toward the plaza. El Sagrario church and the other neighbors keep their mapped blocks. A plaza path ends on the steps. The ground is level with the portico, but falls to the southeast: the apse end stands up to 2.6 m above the published terrain and 2.1 m above the regional one, over 22 % of the rim, and at the west end the ground covers the wall by up to 3.4 m. Both terrains agree on the slope, so the foundation at the southeast end should go about 3 m deeper."
+}

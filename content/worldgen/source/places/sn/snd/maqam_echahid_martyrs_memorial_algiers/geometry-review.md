@@ -1,9 +1,7 @@
 # Maqam Echahid geometry review
 
-The national reference records three stylized concrete palms rising to a 92 m monument above a broad esplanade. The model preserves the independent palm feet, uprising curves, elevated circular chamber and upper cap.
+Rebuilt on 24 December 2026. The earlier model showed three upright blades on a ring. The monument is three folded palms with long tails, so the shape was solved again from two open photographs that look straight through the gaps and from the mapped outline.
 
-Front, rear and ground-level views verify the three curving palm sections, open central space and platform contact at y=0 in the studio. The skyline retains the three-foot silhouette and upper crown.
+Checked against the photographs: the six points at 92 m, the narrow waist at about 50 m, the flare of the tails to 41 m from the middle, the low arches under the palms, the turret with its windows and pierced screens, and the soldiers.
 
-Three master viewpoints and all four runtime variants were inspected. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:d16d00a99d8897a56b9ac9ed4891b295a2d3bef8dfa90fd19c184139a20f70a8`. Shared bindings use the existing world material catalog.
-
-The proposed placement remains a draft. Recover the marker's exact surrounding plaza and all three monument footing outlines. Determine clear plaza approaches and separate exposed-level threshold grade from the underground museum levels.
+The placement stands on the mapped outline. The open terrain falls and rises by 12 m under the monument, so the site needs a levelled ground at about 124.2 m.

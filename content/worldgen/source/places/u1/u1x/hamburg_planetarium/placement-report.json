@@ -1,0 +1,151 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hamburg_planetarium",
+  "inputHash": "sha256:11e8563ea47e63759dde6580198f3cee538aaee9be4b51835f8b4c1190d94238",
+  "sourceHash": "sha256:091bdbf68e29c2c585dc3f69d80d4625bb159138be710fc8883933f60dde2cb5",
+  "runtimeHash": "sha256:d88a63f00f26725e813ea81426d78c5e21e11e430d8d1601facdfbc30820f5ca",
+  "placementHash": "sha256:6560a06996adf6650671400da80853c295e81172f5ea9e15ebf0952b4cbc8ff0",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hamburg.planetarium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hamburg.planetarium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 67.5,
+    "baseElevation": 28.95,
+    "groundAtAnchor": 28.83,
+    "siteGrades": [],
+    "planM2": 2140,
+    "footprint": {
+      "mappedIdentity": "way/316456276",
+      "overlapIoU": 0.926,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/316456276",
+          "id": 35184688545108,
+          "areaM2": 2039,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/316456274",
+          "id": 35184688545106,
+          "areaM2": 1733,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456245",
+          "id": 35184688545077,
+          "areaM2": 774,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456248",
+          "id": 35184688545080,
+          "areaM2": 662,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456272",
+          "id": 35184688545104,
+          "areaM2": 590,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456273",
+          "id": 35184688545105,
+          "areaM2": 553,
+          "covered": 1
+        },
+        {
+          "osm": "way/825390694",
+          "id": 35185197479526,
+          "areaM2": 235,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456275",
+          "id": 35184688545107,
+          "areaM2": 210,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456247",
+          "id": 35184688545079,
+          "areaM2": 37,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/316456244",
+          "id": 35184688545076,
+          "areaM2": 26,
+          "covered": 1
+        },
+        {
+          "osm": "way/316456249",
+          "id": 35184688545081,
+          "areaM2": 27,
+          "covered": 0.17
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184377233469,
+        "osm": "way/5144637",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184376176676,
+        "osm": "way/4087844",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 109
+      },
+      {
+        "id": 35184395645059,
+        "osm": "way/23556227",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 15
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.73,
+      "gapP95": -0.47,
+      "gapMax": -0.42,
+      "zeroMin": -0.75,
+      "zeroP50": -0.23,
+      "zeroMax": 1.08,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 28.95,
+      "groundAtAnchor": 28.57,
+      "gapP50": -1.5,
+      "gapMax": -0.19,
+      "zeroMin": -0.46,
+      "zeroP50": 0,
+      "zeroMax": 1.31,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped plinth, tower and foyer ring with an overlap of 0.926 and a centre offset of 0.2 m; only the two stairs and the basin steps reach past the outline, as mapped. The bow looks east-southeast to the basin and the park meadow. The whole rim goes at least 0.4 m into the ground. The mapped footways and steps inside the outline are the paths on the plinth and the two stairs that the model shows."
+}

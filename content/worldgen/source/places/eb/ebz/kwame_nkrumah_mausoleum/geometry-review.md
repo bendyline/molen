@@ -1,16 +1,7 @@
 # Kwame Nkrumah Mausoleum geometry review
 
-The four marble blades and black star stand on the dry island within the exact mausoleum footprint. The front faces the High Street reflecting-pool axis. The existing footbridge approaches, water and museum-side building retain their separate map features.
+2026-12-24: the recipe was rewritten. The former model showed four corner legs under a slab, 21 m high, which the building does not have. The photographs show free marble fins on all four sides, 14.4 m high above the paving.
 
-The slab, marble courses and arch proportions use a medium-fi exterior approximation. World Explorer supplies the footbridge decks and parapets from the retained map routes.
+All levels share one curve and one set of heights. The skyline level leaves out the arches and stars; the district level draws them with few segments.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 642 |
-| district | 1662 |
-| street | 2430 |
-| closeup | 2502 |
-
-Source sha256:32fc96f715bd742d4fbbfac0a3ecfd70fa8b4cae030a03b888c2d8763817e660. Runtime sha256:5915ab332626056b88bee9594b0f15f64144373c7c1e7104f18d5cde828978b1.
-
-[Native geographic placement review](native-placement-review.json)
+[Sources](reference-rights/open-review.md)

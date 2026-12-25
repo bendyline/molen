@@ -1,143 +1,58 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "askhab_iwans_and_tombs",
   "assetId": "molen.worldgen.structure.askhab_iwans_and_tombs",
+  "inputHash": "sha256:1cd4fac85717c84d274d72bc978053446b012e47cf8dcb6cb85f41f19c54fdd0",
+  "sourceHash": "sha256:97bb2c8e18f258f9590fd31b87ae7961a0ac726d0d3bfec2ecc8c0102a9ec959",
+  "runtimeHash": "sha256:aca94360297497717dc776dfe43196ff7f2a665dd69c626ec422a9440a48468d",
+  "placementHash": "sha256:7ac4ca240caa4c53383dfd96e7d066a7cbd76ac8ec038e6d97ad37611e0e880f",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "askhab-iwans-and-tombs",
-  "placementHash": "sha256:0f2347e71dca1d4dd467161c4c3a113869de8fb461210d5cca6eef775c88b796",
-  "anchor": [
-    62.1715428,
-    37.65329185
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 233.847,
-  "identity": "way/301782700",
-  "mapFeatureId": "way/301782700",
-  "runtimeShard": "structures/placements/cells/tq.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 22042,
-      "y": 12679,
-      "hash": "sha256:181e7f949974f1007a27775e98aeb7c36de9528a972bf77e91da10149b062e03"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "askhab-iwans-and-tombs",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 233.85,
+    "groundAtAnchor": 233.86,
+    "siteGrades": [],
+    "planM2": 127,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/301782700",
+          "id": 35184673871532,
+          "areaM2": 310,
+          "covered": 0.41
+        }
+      ]
     },
-    {
-      "zoom": 15,
-      "x": 22043,
-      "y": 12679,
-      "hash": "sha256:6f689979eea5d830bbe026c9d25587c5dc6aae288e4a7279a32172e2e9484ae2"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.69,
+      "gapP95": -0.22,
+      "gapMax": -0.21,
+      "zeroMin": -0.17,
+      "zeroP50": -0.03,
+      "zeroMax": 0.5,
+      "floatingRimShare": 0
     }
-  ],
-  "selectedBuildingFeatures": [
-    35184673871532
-  ],
-  "retainedMapFeatures": [
-    35184682564560,
-    35184682564561,
-    35184673871530,
-    17595164269817,
-    35184683395673,
-    35185805867130,
-    35184673871520,
-    35184682564559,
-    35184682564560,
-    35184682564561,
-    35184673871530,
-    17595164269817,
-    35185805867130,
-    35184673871520
-  ],
-  "mapCoverage": {
-    "unescoProperty": 886,
-    "unescoComponentId": "886-008",
-    "nativeWay": 301782700,
-    "archiveNamedBuilding": 35184673871532,
-    "archiveAnchor": [
-      62.1715428,
-      37.65329185
-    ],
-    "anchor": [
-      62.1715428,
-      37.65329185
-    ],
-    "adoptedFacing": 173.14818067142278,
-    "terrainDatum": 233.847,
-    "scope": "The two standing pointed iwans and two low domed tomb chambers. Reusable brick, blue tile, and metal surfaces. Original geometric ornament follows the photographed tone, scale and placement.",
-    "archiveReplacementCoverage": 0.9966226993542944,
-    "adoptedOffsetMeters": {
-      "west": 0,
-      "north": 0
-    },
-    "retainedArchaeologicalWay": 301782698,
-    "observedPortalToTombGapsMeters": [
-      1.605,
-      1.605
-    ],
-    "nearestSampledRoadMeters": 6.495257946512693,
-    "nearestSampledOtherBuildingMeters": 94.6484801137271,
-    "preservedContext": "The adjacent archaeological boundary, paved plaza, paths and the surrounding terrain remain host-provided. The exact named single archive building is suppressed by its native outline.",
-    "fitLimits": "The model origin is the centroid of the registered native rectangle. The two portal and two chamber subpositions follow a generic symmetric rule inside it and are estimates. The registered native rectangle also controls replacement.",
-    "openingProbes": [
-      {
-        "level": "Skyline",
-        "triangles": 590,
-        "groups": 6,
-        "maximumProjectionMeters": 0.20000016719262526,
-        "probes": 114,
-        "passed": 114
-      },
-      {
-        "level": "District",
-        "triangles": 1906,
-        "groups": 7,
-        "maximumProjectionMeters": 0.20000024025385965,
-        "probes": 114,
-        "passed": 114
-      },
-      {
-        "level": "Street",
-        "triangles": 7512,
-        "groups": 7,
-        "maximumProjectionMeters": 0.20000024025385965,
-        "probes": 114,
-        "passed": 114
-      },
-      {
-        "level": "Closeup",
-        "triangles": 8568,
-        "groups": 7,
-        "maximumProjectionMeters": 0.20000024025385965,
-        "probes": 114,
-        "passed": 114
-      }
-    ]
   },
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22042,
-        "y": 12679,
-        "hash": "sha256:e351818a94e184a401b43ebdee08afcb02539364f2c98ac0bd975cd25026e547"
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22042/12679.png"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 22043,
-        "y": 12679,
-        "hash": "sha256:4036a5d5a26b58401fe3ffdefa5fc4728aab975757bae0e863298139f00533c1"
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/22043/12679.png"
-    }
-  ],
-  "groundOpeningLifecycle": {
-    "applicable": false,
-    "unchanged": true
-  },
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "notes": "The exact native OSM way overlaps 99.662% of the named archive building and supplies an independent replacement outline. The model origin is the archive center (the centroid of OSM way 301782700). The four standing substructures follow a generic symmetric rule inside the mapped rectangle: each iwan and tomb pair is centred on a quarter point of the long axis, iwan mouths stand 1 m behind the long centreline and tomb chambers are centred on the front half, leaving 1.605 m between each portal and its tomb chamber. The nearest sampled archived road was 6.495 metres from the earlier origin. The protected site boundary, plaza and access paths remain with the host. Commercial imagery references were removed on 2026-12-15; the origin moved 6.58 m to the mapped centroid and the components were re-laid by the generic rule."
+  "notes": "The two tall portals stand side by side on the north and the two small tombs in front of them on the south, all inside the mapped rectangle of way 301782700, and the visitor paths arrive from the south. The model is four separate parts of 127 m2 in a larger mapped block, so the overlap reads 0; the cutout is that rectangle and removes the generic block. The ground is flat: the model base is within 0.5 m of it, and every part is founded at least 0.21 m below open terrain."
 }

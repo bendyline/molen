@@ -1,0 +1,104 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.taj_mahal_palace_hotel",
+  "inputHash": "sha256:607dbf3f2aed991ab3dc45599a8404a2f4b9ffe1ed52b648c29769de571903fb",
+  "sourceHash": "sha256:2775f32cc4e92c999ef7db135018773283cb132f2c605b1502e99633b5c8ef62",
+  "runtimeHash": "sha256:23835d685ecd84aec7149060e06e0499566810a053638a7112fb7d46b87dbe70",
+  "placementHash": "sha256:8a679f6adbd943361483a1945f1be39259f4867b419ccf7b329bddfe6bd788d3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "taj-mahal-palace-hotel",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "taj-mahal-palace-hotel",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 66.5,
+    "baseElevation": 21.36,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 17.2,
+    "siteGrades": [],
+    "planM2": 6282,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.626,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 23.2,
+      "buildings": [
+        {
+          "osm": "way/28846517",
+          "id": 35184400935349,
+          "areaM2": 7433,
+          "covered": 0.71
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/28846517",
+        "areaM2": 7433,
+        "coveredByModel": 0.71
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/28846517",
+        "areaM2": 7433,
+        "outsideModelM2": 2154
+      },
+      {
+        "osm": "way/1447947852",
+        "areaM2": 1060,
+        "outsideModelM2": 1060
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184607960883,
+        "osm": "way/235872051",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184807001254,
+        "osm": "way/434912422",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 7.02,
+      "gapP95": 18.86,
+      "gapMax": 22.77,
+      "zeroMin": -0.68,
+      "zeroP50": 7.67,
+      "zeroMax": 23.42,
+      "floatingRimShare": 0.88
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.74,
+      "groundAtAnchor": 14.84,
+      "gapP50": 4.47,
+      "gapMax": 17.14,
+      "zeroMin": -2.87,
+      "zeroP50": 5.12,
+      "zeroMax": 17.79,
+      "floatingRimShare": 0.85
+    }
+  },
+  "notes": "A cutout takes away the old palace part of the mapped hotel (way/28846517, 5270 of 7433 m²), on which the model stands exactly with its two side wings and the round corner towers. The plain setting would also have removed the modern tower (way/1447947852, 76 m high) and the block that links it to the palace, which the model does not show; both stay. The ground is wrong. The terrain carries the city blocks, so the floor, taken before the middle of the sea front, is at 21.4 m, while the ground falls to 5 m at the south end of the front and below sea level beside the north-east corner, and the lanes behind lie at 12 to 15 m. Nearly the whole base hangs in the air, 4 to 8 m at the back and up to 23 m at the north-east corner (88 % of the rim). The owner accepted this model on 2026-10-19 with known gaps at the ground; they are still there. A level site grade near 5 m would settle it: the quay at the Gateway of India, 150 m away, lies at 4 to 5 m."
+}

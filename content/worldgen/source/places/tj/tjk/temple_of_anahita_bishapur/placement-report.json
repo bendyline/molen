@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.temple_of_anahita_bishapur",
+  "inputHash": "sha256:22cb85c2d83e3522ba5f80c4be9674750478762bf7389b8759aa0c6d5c6da71b",
+  "sourceHash": "sha256:4f8ad502d2afe925bb7223b81c8e358ec673f6ae918f3c51deb88cf34c071748",
+  "runtimeHash": "sha256:8e820e11b3b1e91804bf77b5296d6ba5e5a856fee2d6149e01ca63216430ca25",
+  "placementHash": "sha256:cd5ec81d6934866600abd5f5d1e331a8efaf1ec18ee5d02db7b98257d900132c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "temple-of-anahita-bishapur",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "temple-of-anahita-bishapur",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 35.9,
+    "baseElevation": 812.49,
+    "groundAtAnchor": 812.2,
+    "siteGrades": [],
+    "planM2": 3,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.44,
+      "gapP95": -4.55,
+      "gapMax": -4.48,
+      "zeroMin": -0.44,
+      "zeroP50": 0.51,
+      "zeroMax": 1.47,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 812.63,
+      "groundAtAnchor": 811.87,
+      "gapP50": -5.02,
+      "gapMax": -3.9,
+      "zeroMin": -0.23,
+      "zeroP50": 0.93,
+      "zeroMax": 2.05,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The ruined walls fill the band between the two mapped outlines of the temple, outer way 591894142 and court way 591894141; the outer edge follows the mapped one at a heading of 35.9 degrees, and the axis points southeast to the mapped footpath that ends there. The overlap reads 0 only because nothing in the model rises 1.2 m above its zero level, so the tool counts it as ground work and not as a building. The cutout removes the mapped building; no road runs through. The ground opening follows the mapped court and shows the sunken floor. The wall tops lay in the terrain before: the planet ground covered half of their area, by up to 0.5 m. The record now lifts the model 0.5 m, and no part of the walls is covered on either terrain; the tops stand about 0.5 m above the planet ground and 0.9 m above the regional ground (medians). The foundation goes at least 4.48 m into the planet and 3.9 m into the regional terrain, so nothing hangs. The height of the walls above the ground outside is an estimate, as the record says. The status changed from historical to preview, which is right: the excavated ruin stands today."
+}

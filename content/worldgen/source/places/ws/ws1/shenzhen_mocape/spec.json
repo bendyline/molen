@@ -10,36 +10,36 @@
     "longitude": 114.05673,
     "latitude": 22.54852
   },
-  "visualBrief": "Raised entry stair under a swept central canopy, low blue-glass west wing, faceted pale eastern hall and a chrome Cloud glimpse through the lobby glazing.",
+  "visualBrief": "One skin of pale stone panels over two museums: a leaning slab in the northwest, a canopy that swells out of the west side over broad stairs and lands on one foot, a wall that leans out to the southwest corner, dark lattice glass below the stone on the other sides and a glazed field in the roof.",
   "sourceFacts": {
     "heightMeters": 40,
-    "widthMeters": 140,
-    "lengthMeters": 160,
+    "widthMeters": 149,
+    "lengthMeters": 154,
     "mainLevelMeters": 10
   },
   "actualBounds": {
     "min": [
-      -74.41999816894531,
-      -15.5,
-      -76.19999694824219
+      -74.79590606689453,
+      -8,
+      -76.46263885498047
     ],
     "max": [
-      70.19999694824219,
-      40.10983657836914,
-      84
+      74.06719970703125,
+      40.13640213012695,
+      77.16651153564453
     ]
   },
   "size": [
-    144.6199951171875,
-    55.60983657836914,
-    160.1999969482422
+    148.86310577392578,
+    48.13640213012695,
+    153.629150390625
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
+    "front": "+Z faces south; the entrance canopy opens to -X, the west",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on the architect dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior from the mapped outline, the published height and open photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -48,7 +48,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -82,7 +82,7 @@
     "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/456331569",
-    "note": "The Fuzhong Road approach sets +Z approximately south and +X approximately east. The signed front and public steps follow the built entrance photos and site context."
+    "note": "The outline stands square to the map, so heading 0 fits: +X is east and +Z is south. The entrance canopy opens to -X, the west: photographs show it between the leaning slab and the southwest corner, and the map puts the main entrance at that side."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -102,9 +102,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.75,
-            "metallic": 0.17
+            "graph": "stone_granite",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "deck": {
             "slot": "foundation",
@@ -112,37 +112,17 @@
             "roughness": 0.92,
             "metallic": 0
           },
-          "mullion": {
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.54,
-            "metallic": 0.14
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.22,
-            "metallic": 0.22
-          },
-          "atrium": {
-            "slot": "window",
-            "localRef": "palette:#edf6fb",
-            "roughness": 0.24,
-            "metallic": 0.12,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.4
-            ],
-            "doubleSided": true
-          },
-          "cloud": {
-            "slot": "trim",
-            "localRef": "palette:#ecf4f5",
-            "roughness": 0.16,
-            "metallic": 0.82
+            "roughness": 0.3,
+            "metallic": 0.15
           }
         }
       },
@@ -158,9 +138,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.75,
-            "metallic": 0.17
+            "graph": "stone_granite",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "deck": {
             "slot": "foundation",
@@ -168,37 +148,17 @@
             "roughness": 0.92,
             "metallic": 0
           },
-          "mullion": {
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.54,
-            "metallic": 0.14
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.22,
-            "metallic": 0.22
-          },
-          "atrium": {
-            "slot": "window",
-            "localRef": "palette:#edf6fb",
-            "roughness": 0.24,
-            "metallic": 0.12,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.4
-            ],
-            "doubleSided": true
-          },
-          "cloud": {
-            "slot": "trim",
-            "localRef": "palette:#ecf4f5",
-            "roughness": 0.16,
-            "metallic": 0.82
+            "roughness": 0.3,
+            "metallic": 0.15
           }
         }
       },
@@ -214,9 +174,9 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.75,
-            "metallic": 0.17
+            "graph": "stone_granite",
+            "roughness": 0.85,
+            "metallic": 0
           },
           "deck": {
             "slot": "foundation",
@@ -224,37 +184,17 @@
             "roughness": 0.92,
             "metallic": 0
           },
-          "mullion": {
+          "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.54,
-            "metallic": 0.14
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.22,
-            "metallic": 0.22
-          },
-          "atrium": {
-            "slot": "window",
-            "localRef": "palette:#edf6fb",
-            "roughness": 0.24,
-            "metallic": 0.12,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.4
-            ],
-            "doubleSided": true
-          },
-          "cloud": {
-            "slot": "trim",
-            "localRef": "palette:#ecf4f5",
-            "roughness": 0.16,
-            "metallic": 0.82
+            "roughness": 0.3,
+            "metallic": 0.15
           }
         }
       }
@@ -263,75 +203,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Curved roof sections, pale louver density, public steps and the atrium Cloud are visual estimates. Interior geometry is confined to the forms visible at the central lobby.",
-    "The 160 m envelope includes the approach. Exact footprint overlaps and individual stair and foundation elevations require the live map review."
+    "The west side follows open photographs; heights along the roof edge are judged from them under the published 40 m. The north, east and south sides are an estimate from one close photograph and views from inside.",
+    "The glazed roof field is estimated from photographs taken inside the hall. The mirrored Cloud and the rest of the interior are left out.",
+    "Stone panels are drawn 4 to 6 m wide, coarser than the real cladding; escalators are one dark ramp, and the plaza, pool and sculptures are left out."
   ],
   "qaCameras": [
     {
-      "name": "entry-overview",
+      "name": "west-front",
       "position": [
-        103,
-        68,
-        174
+        -140,
+        8,
+        -92
       ],
       "lookAt": [
-        0,
-        13,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "west-glass",
-      "position": [
-        -146,
-        42,
-        91
-      ],
-      "lookAt": [
-        -14,
+        -50,
         16,
-        9
+        -28
       ],
-      "fov": 48
+      "fov": 52
     },
     {
-      "name": "roof-and-stone",
+      "name": "west-plaza",
       "position": [
-        142,
-        118,
-        -141
+        -128,
+        5,
+        66
       ],
       "lookAt": [
-        0,
+        -52,
         15,
         2
       ],
-      "fov": 45
+      "fov": 52
     },
     {
-      "name": "front-stairs",
+      "name": "southwest-corner",
       "position": [
-        1,
-        12,
-        108
+        -112,
+        5,
+        34
       ],
       "lookAt": [
-        2,
-        17,
-        24
+        -42,
+        16,
+        58
       ],
-      "fov": 67
+      "fov": 56
+    },
+    {
+      "name": "roof-and-glass",
+      "position": [
+        142,
+        112,
+        141
+      ],
+      "lookAt": [
+        4,
+        14,
+        0
+      ],
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 7416,
-    "vertices": 16884,
-    "materials": 7,
-    "bytes": 700852,
-    "sha256": "sha256:1cfb408fe2f6e42b4f004a5a3e9c411b36c91e147d28d5f277c73a061da0f801"
+    "triangles": 12867,
+    "vertices": 28509,
+    "materials": 5,
+    "bytes": 1184032,
+    "sha256": "sha256:ef4268743809fec6452d8649d78e5c8a4b650c60a651ed3a6268cb497db8e293"
   }
 }

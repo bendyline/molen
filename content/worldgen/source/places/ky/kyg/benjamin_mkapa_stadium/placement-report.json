@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.benjamin_mkapa_stadium",
+  "inputHash": "sha256:b32ce8075026f33308a943d2462d9cdbd8ee749c36d8ff741f4bb1899ba15a71",
+  "sourceHash": "sha256:a129e7f3307e5ab6dbbb1d24dd5ad85486e7165ac7476c57c8523cdcaf4f1f03",
+  "runtimeHash": "sha256:abf1b8720eccec7e8e03aa7ad03c70853475c89b4728f2f292a75a22296b5ba1",
+  "placementHash": "sha256:d2348d326e31d19bf76c4682a93cf9f4945b74e520bea37ee4510fd85e942781",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "benjamin.mkapa.stadium",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "benjamin.mkapa.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 27.5,
+    "groundAtAnchor": 23.45,
+    "siteGrades": [],
+    "planM2": 42526,
+    "footprint": {
+      "mappedIdentity": "way/665368011",
+      "overlapIoU": 0.84,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 8.1,
+      "buildings": [
+        {
+          "osm": "relation/2280626",
+          "id": 52776560413874,
+          "areaM2": 36724,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184402739332,
+        "osm": "way/30650500",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.86,
+      "gapP95": 20.07,
+      "gapMax": 37.1,
+      "zeroMin": -29.46,
+      "zeroP50": -2.55,
+      "zeroMax": 9.12,
+      "floatingRimShare": 0.53
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 27.5,
+      "groundAtAnchor": 23.5,
+      "gapP50": 0.94,
+      "gapMax": 37.76,
+      "zeroMin": -28.38,
+      "zeroP50": -2.48,
+      "zeroMax": 9.62,
+      "floatingRimShare": 0.53
+    }
+  },
+  "notes": "Needs a site grade. Outline, direction and ramps fit the map (overlap 0.84, the mapped building covered to 99%, only that building replaced). Both open terrain sets are wrong inside the grounds: they run from about 15 m to 55 m across a stadium whose yards are level in the photograph of 2016, so more than half of the rim floats or is buried. The middle values of the rings from 115 m to 300 m from the center lie between 27.1 m and 28.0 m, which supports level ground at 27.5 m, the height in the record."
+}

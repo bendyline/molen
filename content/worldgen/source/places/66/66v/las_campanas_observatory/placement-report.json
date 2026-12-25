@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.las_campanas_observatory",
+  "inputHash": "sha256:df97a92d282e2414bea67c1bc2ed8bbb2d1210a932cad08218f08adccdcd369e",
+  "sourceHash": "sha256:1deafb287ef7d470fb0c726e82f19b705f837cb4f588e04c9c28d0eae595d540",
+  "runtimeHash": "sha256:70d2fa05e55475528d97bc4827a93d7fee2e171aa2ab0100e421f475b675a36b",
+  "placementHash": "sha256:49814a3080ed1cff71b945b107f1dfc4b6ea1bfdc072826558b0349e09e6113b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "las-campanas-observatory",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "las-campanas-observatory",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 2393.92,
+    "groundAtAnchor": 2275.56,
+    "siteGrades": [],
+    "planM2": 2037,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.738,
+      "modelOutsideMapped": 0.26,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/136126240",
+          "id": 35184508215072,
+          "areaM2": 1503,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.8,
+      "gapP95": 0.24,
+      "gapMax": 2.2,
+      "zeroMin": -6.1,
+      "zeroP50": 49.69,
+      "zeroMax": 119.62,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2394.83,
+      "groundAtAnchor": 2277.96,
+      "gapP50": -1.82,
+      "gapMax": 0.73,
+      "zeroMin": -5.14,
+      "zeroP50": 49.99,
+      "zeroMax": 121.65,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "All 38 mapped buildings of the ridge go, from the twin Magellan building (way 136126240, 1503 m²) to the small huts, and the model covers each of them fully; the viewer's coarse footprint cells (26 m) reach no building that the model lacks. Roads keep their course between the buildings. The base of each building was set on the finer regional terrain, where no rim floats above 0.56 m. On the published terrain five buildings on the steep edge hang free on their downhill side: at way 136126266 up to 2.0 m, 136126245 1.6 m, 136126276 1.6 m, 136126259 1.5 m and 136126238 0.8 m. Their foundations should go about 2.5 m deeper; the Magellan building meets the ground on both terrains."
+}

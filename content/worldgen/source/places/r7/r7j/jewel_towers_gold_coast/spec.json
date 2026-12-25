@@ -9,11 +9,11 @@
     "longitude": 153.4324918599,
     "latitude": -28.0156358209
   },
-  "visualBrief": "Three dark faceted crystalline towers above a connected coastal podium. Pale diagonal frame members cut across reflective smoky-glass façades and angled crowns.",
+  "visualBrief": "Three cut-crystal towers in a row along the beach, the middle one highest · Every fold drawn with a white line, triangles from foot to crown · Plain blue glass, dark balcony bands and upright pale fins side by side · Red-brown folded podium",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z is the beach-facing side, along the northeast coastal front. The accepted transform retains the modeled offsets between the three mapped towers.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z faces the beach, east-north-east; +X points to the north tower.",
+    "origin": "Street level at the middle of the podium"
   },
   "sourceFacts": {
     "osmWay": 1107911347,
@@ -29,9 +29,9 @@
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Jewel,_Gold_Coast",
     "https://www.dbi.com.au/project/jewel",
     "https://www.openstreetmap.org/way/1107911347",
-    "https://whc.unesco.org/en/statesparties/AU/",
     "https://www.skyscrapercenter.com/complex/1641",
     "https://www.multiplex.global/projects/jewel/",
     "https://www.openstreetmap.org/way/1107911349",
@@ -39,7 +39,7 @@
     "https://www.openstreetmap.org/way/1107911348"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       153.4324918599,
       -28.0156358209
@@ -48,15 +48,7 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/1107911347",
-    "terrainReference": {
-      "anchor": [
-        153.4324918599,
-        -28.0156358209
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "Podium W1107911347 and the six-corner footprints of Jewel North W1107911349, Central W1014007604 and South W1107911348 are separate mapped building shapes. The draft retains all three exact tower-base polygons. The source building is geometrically keyed to those base centers."
+    "note": "Position and heading come from the mapped podium, OpenStreetMap way 1107911347, and the three mapped tower outlines, ways 1107911349 (north), 1014007604 (central) and 1107911348 (south). Model y 0 is the street at 6.2 m above mean sea level: the Queensland 2014 lidar ground lies between 5.4 and 7.2 m along the whole podium."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,28 +61,28 @@
         "errorMeters": 2.5,
         "surfaces": {
           "podium": {
-            "graph": "stone_limestone",
+            "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.88,
-            "metallic": 0
+            "roughness": 0.72,
+            "metallic": 0.05
           },
           "deck": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.86,
+            "roughness": 0.88,
             "metallic": 0
           },
           "metal": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.67,
-            "metallic": 0.28
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.33,
-            "metallic": 0.2
+            "roughness": 0.3,
+            "metallic": 0.15
           }
         }
       }
@@ -99,89 +91,105 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Three operating towers and shared podium masonry envelope. South tower’s height and sky-profile breaks are photo-based estimates. Landscape furniture, private pool furniture, roofs’ detailed services and branding are excluded."
+    "The facet corners on the west side are measured; on the beach side they were read from two photographs without a solved camera, and three facets between the towers are assumed.",
+    "Balconies, fins and curtain wall panes are flat color strips, one or two per floor.",
+    "The podium follows the mapped outline with a folded screen of regular height; its glazing, pools and planting are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "west-from-the-hotel",
       "position": [
-        166,
-        135,
-        218
+        -38.7,
+        69.2,
+        -315.9
       ],
       "lookAt": [
-        0,
-        75,
-        0
+        -6,
+        72,
+        -27
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "street-front",
+      "name": "beach-from-the-north",
       "position": [
-        0,
-        33,
-        237
+        330,
+        10,
+        170
       ],
       "lookAt": [
         0,
-        75,
+        76,
         0
       ],
-      "fov": 48
+      "fov": 42
     },
     {
-      "name": "rear-quarter",
+      "name": "beach-from-the-south",
       "position": [
-        -161,
-        129,
-        -194
+        -330,
+        10,
+        100
       ],
       "lookAt": [
-        0,
-        75,
+        -10,
+        76,
         0
       ],
-      "fov": 48
+      "fov": 42
+    },
+    {
+      "name": "podium-and-tower-feet",
+      "position": [
+        70,
+        34,
+        150
+      ],
+      "lookAt": [
+        -4,
+        26,
+        0
+      ],
+      "fov": 52
     },
     {
       "name": "roof-and-plan",
       "position": [
-        75,
-        332,
-        52
+        40,
+        360,
+        60
       ],
       "lookAt": [
         0,
-        75,
+        60,
         0
       ],
-      "fov": 48
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    153.89999389648438,
-    170,
-    105.05999755859375
+    153.7974395751953,
+    174.5,
+    104.84478378295898
   ],
   "actualBounds": {
     "min": [
-      -76.94999694824219,
-      0,
-      -52.529998779296875
+      -76.97339630126953,
+      -4.5,
+      -52.42097091674805
     ],
     "max": [
-      76.94999694824219,
+      76.82404327392578,
       170,
-      52.529998779296875
+      52.42381286621094
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -197,10 +205,10 @@
     }
   ],
   "mesh": {
-    "triangles": 12060,
-    "vertices": 24216,
+    "triangles": 7411,
+    "vertices": 19509,
     "materials": 4,
-    "bytes": 1019280,
-    "sha256": "sha256:9c8d13a663f59617c6d25fd5624e61a607f73da29be29967805ac38220bfc3a9"
+    "bytes": 794036,
+    "sha256": "sha256:d0144d521fc8a7e675737384c4255ff38d1c22355d510a1d212da66ea1e84b29"
   }
 }

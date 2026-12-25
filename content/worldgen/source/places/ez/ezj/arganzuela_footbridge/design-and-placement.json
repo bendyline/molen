@@ -4,22 +4,120 @@
   "wikidataId": "Q6091341",
   "module": "arganzuela-footbridge.mjs",
   "placementId": "madrid.arganzuela.footbridge",
-  "mapIdentity": { "wikidata": "Q6091341", "names": ["Puente Monumental de Arganzuela", "Puente de Arganzuela", "Pasarela Monumental de Arganzuela"] },
-  "axis": "+X runs from the Manzanares section through the offset meeting platform toward the Yeserías section",
-  "anchor": [-3.711788, 40.397671],
-  "heading": 0.8403792418832275,
-  "headingBasis": "The bridge engineer publishes [-3.711788, 40.397671] as its project point, corroborated independently by Wikidata Q6091341. The public Yeserías entry marker [-3.71106, 40.39829] signs the +X direction northeast at about compass 41.85 degrees. An upstream named bridge reference independently supports the Manzanares perpendicular as approximately northeast. Portal stations and the offset north bearing remain approximate.",
-  "brief": "Two irregularly aligned conical steel walkways with open helical metal screens, warm plank decks and an offset meeting terrace.",
-  "facts": { "heightMeters": 17, "southSectionMeters": 150, "southMainSpanMeters": 115, "northSectionMeters": 128, "northMainSpanMeters": 96, "tubeDiameterRangeMeters": [5, 12], "walkwayBreadthRangeMeters": [4.5, 7.35] },
-  "limits": ["Lengths, overall diameter range, offset junction and the contrasting spiral geometry are sourced. The site-reference origin, elevation, portal angles and precise spiral progression are exterior working estimates.", "The meeting terrace includes only the adjacent slope. The broader artificial hill, independent park paths, roads and exact shoreline are outside the model."],
+  "mapIdentity": {
+    "wikidata": "Q6091341",
+    "names": [
+      "Puente Monumental de Arganzuela",
+      "Puente de Arganzuela",
+      "Pasarela Monumental de Arganzuela"
+    ]
+  },
+  "axis": "+X runs north-northeast from the Antonio López bank to the Paseo de Yeserías",
+  "anchor": [
+    -3.711788,
+    40.397671
+  ],
+  "heading": 0.9865,
+  "headingBasis": "Axis of the southern body in OpenStreetMap relation 18372183. The northern body stands about 13 to 18 m to the side of that axis.",
+  "brief": "Two steel lattice tubes that widen toward each other and end, out of line, on a grassed hill in the park. One broad spiral of grey metal mesh winds around each tube, once in about 16 m, and leaves the other half open to the crossing pale diagonals, the four straight chords and rows of flat blades. Both ends of each tube are cut along the diagonals and point forward at an upper chord. Plank decks with lamps and benches run inside; short leaning plates carry the ends.",
+  "facts": {
+    "heightMeters": 14.8,
+    "southSectionMeters": 150,
+    "southMainSpanMeters": 115,
+    "northSectionMeters": 128,
+    "northMainSpanMeters": 96,
+    "tubeDiameterRangeMeters": [
+      6,
+      12
+    ],
+    "walkwayBreadthRangeMeters": [
+      4.5,
+      7.35
+    ]
+  },
+  "limits": [
+    "The heights are read from the national terrain model, which gives full meters, and from the slopes in two photographs; they are good to about half a meter.",
+    "The feet of the legs near the hill are hidden in the open photographs. Their places follow from the published spans and from one leg seen at 21 m from the southern portal on the hill.",
+    "The hill between the bodies is a simple mound with a paved top. Its steps, paths and planting are left out.",
+    "The mesh is a plain sheet, while the real one lets some light through: its wires are finer than a pixel at walking distance."
+  ],
   "cameras": [
-    { "name": "paired-cones-and-offset-meeting", "position": [-105, 105, 246], "lookAt": [-8, 7, 6], "fov": 52 },
-    { "name": "north-approach-and-long-roof", "position": [154, 75, -179], "lookAt": [-14, 7, 4], "fov": 54 },
-    { "name": "silver-helices-and-meeting-terrace", "position": [47, 28, 47], "lookAt": [-1, 8.4, 6], "fov": 61 },
-    { "name": "wood-deck-and-south-portal", "position": [-159, 6.1, -0.55], "lookAt": [-73, 8.2, 0.1], "fov": 57 }
+    {
+      "name": "both-tubes-from-the-northwest",
+      "position": [
+        20,
+        13,
+        -130
+      ],
+      "lookAt": [
+        36,
+        6,
+        0
+      ],
+      "fov": 56
+    },
+    {
+      "name": "open-half-of-the-southern-tube",
+      "position": [
+        2,
+        5,
+        -44
+      ],
+      "lookAt": [
+        22,
+        6,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "landing-between-the-tubes",
+      "position": [
+        84,
+        17,
+        -44
+      ],
+      "lookAt": [
+        68,
+        8,
+        8
+      ],
+      "fov": 56
+    },
+    {
+      "name": "northern-portal",
+      "position": [
+        205.5,
+        3.7,
+        14.4
+      ],
+      "lookAt": [
+        183,
+        3.2,
+        20
+      ],
+      "fov": 54
+    },
+    {
+      "name": "inside-the-southern-tube",
+      "position": [
+        52,
+        7.7,
+        2.4
+      ],
+      "lookAt": [
+        20,
+        7,
+        1.4
+      ],
+      "fov": 64
+    }
   ],
   "reviewGround": 326,
-  "terrain": { "source": "Standard Terrarium z15/16046/12357", "limit": "No exact local terrain or verified footbridge path geometry retained. Placement still needs surveyed portal ties, central grade, minor skew and river corridor fit." },
-  "mapSource": "https://www.mc2.es/proyecto/puente-monumental-de-la-arganzuela/",
-  "state": "draft"
+  "terrain": {
+    "source": "MDT05 terrain model of the Spanish National Geographic Institute (CC BY 4.0 scne.es); Terrarium zoom 14 and the published planet terrain, 2026-12-24",
+    "limit": "The national model gives 578 m at the south portal, 570 m in the river, 583 m on the hill, 575 to 577 m in the park and 578 m at the north end. The open terrain of the viewer has no hill and rises to 588 m at the north end."
+  },
+  "mapSource": "https://www.openstreetmap.org/relation/18372183",
+  "state": "placed"
 }

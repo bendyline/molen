@@ -1,0 +1,95 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.atrio_north_tower_bogota",
+  "inputHash": "sha256:8e9c3e11eb8f1991e256bff88d30cd3f507ba022a7418eabcbd2610662643368",
+  "sourceHash": "sha256:83a0fd23a55defde278ee315628f169940772a7099eca2f40535f7c9322c1bdd",
+  "runtimeHash": "sha256:85626f91b6f51ec792a1cd5e62b0b414ed611dc40856654b794650df2b227a7a",
+  "placementHash": "sha256:dcb86cdc7b46793f7bc4b5ba1ada65dc1c4206a15d2193a16aa8b98c331fbb60",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "atrio.north.tower.bogota",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "atrio.north.tower.bogota",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -29,
+    "baseElevation": 2588.35,
+    "groundAtAnchor": 2588,
+    "siteGrades": [
+      "ATRIO North Tower Calle 28 canopy",
+      "ATRIO North Tower main plaza",
+      "ATRIO North Tower east pavilion frontage",
+      "ATRIO North Tower south entrance"
+    ],
+    "planM2": 3331,
+    "footprint": {
+      "mappedIdentity": "way/1202611166",
+      "overlapIoU": 0.71,
+      "modelOutsideMapped": 0.28,
+      "centroidOffsetM": 2.4,
+      "buildings": [
+        {
+          "osm": "way/936823176",
+          "id": 35185308912008,
+          "areaM2": 8849,
+          "covered": 0.38
+        },
+        {
+          "osm": "way/1202611166",
+          "id": 35185574699998,
+          "areaM2": 1730,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17597279",
+          "id": 52776575730527,
+          "areaM2": 3374,
+          "covered": 0.22
+        },
+        {
+          "osm": "way/1283296840",
+          "id": 35185655385672,
+          "areaM2": 421,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1283296841",
+          "id": 35185655385673,
+          "areaM2": 205,
+          "covered": 1
+        },
+        {
+          "osm": "way/1283296849",
+          "id": 35185655385681,
+          "areaM2": 124,
+          "covered": 0.5
+        }
+      ]
+    },
+    "roadsThroughModel": [
+      {
+        "id": 35184396340750,
+        "osm": "way/24251918",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 60
+      }
+    ],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.56,
+      "gapP95": -0.69,
+      "gapMax": -0.18,
+      "zeroMin": -0.78,
+      "zeroP50": 2.82,
+      "zeroMax": 6.78,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower's plan lies on way 1202611166, corner by corner, with the same notches at the shafts. The two canopies cover ways 1283296840 and 1283296841, and the east pavilion about half of way 1283296849. The overlap figure of 0.71 counts the canopies and stairs, which reach past the mapped pieces. The plaza had hung up to 6.65 m over the open terrain along Avenida Caracas and the east edge; its edge now goes 7.4 m down and ends below the ground along the whole rim, and four planters that stood outside the paving are on it. One mapped footway crosses the open plaza; no street does."
+}

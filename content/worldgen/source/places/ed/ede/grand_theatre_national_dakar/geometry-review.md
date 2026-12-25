@@ -1,7 +1,7 @@
-# Grand Théâtre National geometry review
+# Grand Théâtre National Doudou Ndiaye Coumba Rose geometry review
 
-The forecourt and approach views show the broad limestone-colored colonnade, striping, green entrance entablature, glazed frontage and raised auditorium block. The building fits its published 110 × 70 m design envelope. Roof elevations, pilaster rhythm and side details are photo-proportioned.
+The first version faced south-west and put twelve square columns, a green band and a rear tower on a front that no open photograph shows. An open photograph from the west corner shows the real walls, and the mapped entrance lies on the short south-east side. The walls, cornices, slots, portico and stage tower are now measured in that photograph, with the mapped outline as scale.
 
-The deterministic master reproduced and four runtime levels passed geometry, SHA-256 and shared-material reference checks. The standalone scene ran 30 ticks. The fallback previews were inspected from the large forecourt and above the roof. The browser appearance and grade remain pending.
+The foundation goes 5.2 m down, because the open terrain falls to the west corner.
 
-The draft follows the exact named OSM building centroid and long outline axis. The front is provisionally southwest. The entrance stair, forecourt fit, surrounding geometry and ground contact need native review.
+The current review, its pictures and its open points are in [qa.json](qa.json), [placement-report.json](placement-report.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

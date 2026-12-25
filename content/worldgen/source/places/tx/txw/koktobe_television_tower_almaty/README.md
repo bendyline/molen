@@ -1,5 +1,5 @@
 # Koktobe Television Tower
 
-The authored exterior follows published heights and shaft diameters. The low podium and shared-material surfaces support four runtime detail levels.
+The stepped steel shaft, the two flaring decks, the ring platforms and the red and white aerial follow open photographs and the heights of the mapped building parts. Four runtime detail levels share the materials.
 
-[Design record](design.json) · [Map frame](map-frame.json)
+[Design record](design.json) · [Map frame](map-frame.json) · [Open review](reference-rights/open-review.md)

@@ -14,4 +14,4 @@ The roof tiers, wall palette and battered stonework come from two cleared photog
 
 The summit terrain was kept unchanged. Part of the stone wall follows mapped survey controls, with the remaining faces and height approximated from the photographed forecourt.
 
-Build: `node content/worldgen/source/places/wy/wyn/matsuyama_castle_iyo/models/generate-matsuyama-castle-iyo.mjs`. Add `--check` to verify exact regeneration. 8305 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/wy/wyn/matsuyama_castle_iyo/models/generate-matsuyama-castle-iyo.mjs`. Add `--check` to verify exact regeneration. 10505 triangles; 5 materials; no embedded photographs.

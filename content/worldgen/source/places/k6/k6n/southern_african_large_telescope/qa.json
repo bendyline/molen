@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.southern_african_large_telescope",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-23",
   "reviewedBy": "Codex",
   "inputHash": "sha256:a36c53a087fd9324ef250294bcb9422d82bd76ce08cbc94466891e496ff9a5e4",
@@ -72,43 +72,19 @@
   },
   "captureReportHash": "sha256:bf760f67a23dbe87de06ad39946d4f99cc60ffbe6a1cc63c48660ad5f6c7b120",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:d4922c4666393760fee05211900bcfae3f406d237c444165e4f29d4cf22e138a",
-    "mapGeometryHash": "sha256:ec4b709a92c2d8db618098f893cfd12a1a33f2d88d956749a7c698080e93230a",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:ab56700d2befe5c0dfd0ba58dac49b1a515c9554846cadfa0c1b449ab39109e1",
-      "descriptorHash": "sha256:4f4966c963adb03bd8c7f0951f628fb243104db17ff84421c9da32d78b998d49",
-      "heightfieldHash": "sha256:4c3825d11581d07d5f166de3dea6a568b9388ba93517f3ce6026ee31bbb255af",
-      "gridHash": "sha256:ab56700d2befe5c0dfd0ba58dac49b1a515c9554846cadfa0c1b449ab39109e1",
-      "rawSources": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/18278/19501.png",
-          "sha256": "sha256:761853c077bfd322f77032144bf77b024af501104971161b6ba687af0e4c08c5",
-          "zoom": 15,
-          "x": 18278,
-          "y": 19501,
-          "path": "terrain-sources/terrarium-15-18278-19501.png"
-        }
-      ],
-      "independentSamples": 16641,
-      "modelDatumElevationMeters": 1753.5394,
-      "immutable": true,
-      "frozenBeforeGeometry": true,
-      "datum": 1753.5394,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/salt-source-terrain.png",
-        "hash": "sha256:b405bbf17a10da0a04aa1876f03c07ad57d3f4c746f977523527a59a9f021a2e",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "The full telescope remains exposed on the coarse original hill. The lower footing/annex may be slightly embedded at this unsurveyed provider-relative grade. Exact threshold/stair/foundation contact is unresolved; the grid, PNG and raw tile remain unchanged."
-      }
-    },
+    "inputHash": "sha256:de335d9a45e9a4706da8fc9fc008a32f7567519bca63db69e16f0e6789cb5e50",
+    "sourceHash": "sha256:fa3914b86218dadf7485f320c23aa7304814b72ee07d94798a2088945c06503e",
+    "runtimeHash": "sha256:ec3516e4e61b829d6657526138d2cf71e8ca9f4e07b1bca733dff514c8469337",
+    "placementHash": "sha256:2aa343339dbe1963f32db86d9cfab7a7406b8f34b5e83c81e33d27f92a7c2e27",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "southern-african-large-telescope",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The actual named SALT telescope building is way1234094999/Q833639, distinct from the surrounding SAAO campus. All 29 native outer controls are retained at every LOD. Current mapped placement view and the unchanged independent source-ground shot were individually inspected. The building remains exposed on the coarse hill; minor footing/threshold embedding is plausible but cannot certify exact contact. The fixed SW provider-relative datum is1753.5394m, with floor0; it is not the story1837m survey datum. Independent ground bytes have not been flattened, fitted or reacquired. Geographic preview and replacementfalse remain explicit."
+    "report": "placement-report.json",
+    "reportHash": "sha256:3acbf1dd724596776b6cf93c4eb8464455c585447cfb5b7b49c699d312204fb6",
+    "notes": "The mapped telescope building (way 1234094999, 550 m2) goes and the round building with its ventilation tower stands on the same outline (IoU 0.88, 0.7 m off centre; the model adds the square foot of the tower and the stairs in the west). Nothing else is mapped near it. The model has no foundation below its floor, and the hill falls to the north-west: the south and east sides are 0.2 to 0.9 m in the ground, but from the north over the west to the south-west the wall floats, 0.5 to 2.0 m on the planet terrain and up to 2.2 m on the regional one, 48% of the rim. It needs a base about 2.5 m deep."
   },
   "fidelityReview": {
     "target": "medium-fi",

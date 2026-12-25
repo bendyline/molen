@@ -129,6 +129,9 @@ function panel(out, a, b, low, high, normal, slot, tint) {
 }
 
 const podiumOutline = outline.filter((_, i) => i !== 6 && i !== 7);
+// The published planet terrain falls up to 4.3 m lower along the north and west walls than the
+// recorded elevation field, so the podium walls reach that much deeper into the hillside.
+const podiumDepth = 4.8;
 function podium(out, lod) {
   slab(out, podiumOutline, court, 'pavement', c.pavement);
   const orientation = Math.sign(crossArea(podiumOutline));
@@ -149,7 +152,7 @@ function podium(out, lod) {
         v = (j + 1) / count;
       const foot = (t) => {
         const [x, , z] = p(t, 0);
-        return p(t, Math.min(court - 0.24, grade(x, z) - 0.3));
+        return p(t, Math.min(court - 0.24, grade(x, z) - podiumDepth));
       };
       directed(
         out,
@@ -232,7 +235,12 @@ function stairs(out, x, z0, z1, w, base, top, steps, lod, podiumEdge) {
     directed(
       out,
       'stone',
-      [[p[0], y - dy, a], [q[0], y - dy, a], q, p],
+      [
+        [p[0], i ? y - dy : base - 0.7, a],
+        [q[0], i ? y - dy : base - 0.7, a],
+        q,
+        p,
+      ],
       [0, 0, Math.sign(z0 - z1)],
       c.base,
     );
@@ -241,7 +249,7 @@ function stairs(out, x, z0, z1, w, base, top, steps, lod, podiumEdge) {
       [q, r, 1],
     ]) {
       if (front[2] === back[2]) continue;
-      const foot = ([x, , z]) => [x, Math.min(base - 0.23, grade(x, z) - 0.22), z];
+      const foot = ([x, , z]) => [x, Math.min(base - 0.7, grade(x, z) - 0.22), z];
       directed(out, 'stone', [foot(front), foot(back), back, front], [side, 0, 0], c.base);
     }
   }

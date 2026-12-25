@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-    "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951"
+    "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0"
   },
-  "sourceHash": "sha256:1988e0eb2e1d564c8a1ac1acabd101e2a6bd81a53a097a777e743e70b6468336",
-  "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:4f915c13ae829b9a0b27e95d5e21c506c3c49aa24606273e9ee9ba0d8cc24a78",
+  "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
-      "bytes": 58272,
-      "gzipBytes": 19138,
-      "triangles": 886,
-      "cpuBytes": 56724,
-      "gpuBytes": 56724,
+      "hash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
+      "bytes": 64528,
+      "gzipBytes": 20696,
+      "triangles": 984,
+      "cpuBytes": 63000,
+      "gpuBytes": 63000,
       "errorMeters": 1.1,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:a7a10ede28da8d7d476d11287b2104b9d3e6e97236292869037cf9af16e40cf2",
-      "bytes": 180452,
-      "gzipBytes": 55085,
-      "triangles": 2728,
-      "cpuBytes": 177720,
-      "gpuBytes": 177720,
+      "hash": "sha256:43915cd487c573d8bc7d5cc77cd0d7e31aab47d4e5e95086c1658ad36c585e3e",
+      "bytes": 168024,
+      "gzipBytes": 49461,
+      "triangles": 2586,
+      "cpuBytes": 165312,
+      "gpuBytes": 165312,
       "errorMeters": 0.28,
       "drawCalls": 2
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:d71aedd25bbe52059cf36ae1eb4b10d0beb86ecea3f6ea35e6f17b023c094c96",
-      "bytes": 362396,
-      "gzipBytes": 96806,
-      "triangles": 5336,
-      "cpuBytes": 358464,
-      "gpuBytes": 358464,
+      "hash": "sha256:d77dea1a461a721e47ec8e86fd4a6a3b8c2325f3beb3a5286a0f1930a64e0a1c",
+      "bytes": 350148,
+      "gzipBytes": 93907,
+      "triangles": 5176,
+      "cpuBytes": 346236,
+      "gpuBytes": 346236,
       "errorMeters": 0.092,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
-      "bytes": 504140,
-      "gzipBytes": 130865,
-      "triangles": 7420,
-      "cpuBytes": 500208,
-      "gpuBytes": 500208,
+      "hash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
+      "bytes": 495648,
+      "gzipBytes": 128627,
+      "triangles": 7310,
+      "cpuBytes": 491736,
+      "gpuBytes": 491736,
       "errorMeters": 0.031,
       "drawCalls": 3
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d500cf296c8fc99f0d933a2a6f610b8b2a15e6ae3e732aa26bd5df8c059938c5",
+      "hash": "sha256:5a010f36d3bd59cdef67f3b9128acb7a9c7b99138e33ea4e1685e743124d30a3",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -138,7 +145,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -161,7 +168,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -169,17 +176,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:21242ce085bbac76f9cd924c7f51e112ddbb166c1af4fe628f97a50c749d3209",
+      "hash": "sha256:3b2d516130619f101e7a96590b8a9d1c9f8176031b2582d9c5bd00a775da014d",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -199,7 +206,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -222,7 +229,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -230,17 +237,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:37fa3cebc68913e22cbea154e697eca22d7c97b0708895edc1b0331017f411ad",
+      "hash": "sha256:068a3753e433007c0f222930a078ca639f0c3c53917062577f2c964b2e27766a",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -260,7 +267,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -283,7 +290,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -291,17 +298,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:08f7542b6c17e5c1e2d20251fa374f9be41720eef493c2aedd495b9bd0cb2374",
+      "hash": "sha256:733a8754d9bcf1aade07319fb7e01e7543b6ef6a11331acd73a9876a119bf388",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -321,7 +328,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -344,7 +351,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -352,17 +359,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d0b3f2253e2ae9c742cc113bae847bbb75a61de74bd3da7ab94f390f395955c4",
+      "hash": "sha256:08a543bb16173cccbec17a4c15c1d9d432729a554115b04348b867d53d673178",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:a7a10ede28da8d7d476d11287b2104b9d3e6e97236292869037cf9af16e40cf2",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:43915cd487c573d8bc7d5cc77cd0d7e31aab47d4e5e95086c1658ad36c585e3e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 16299,
+        "triangles": 16625,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -382,7 +389,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -405,7 +412,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -413,17 +420,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b37a77ce6546e0c590400a925e8d7519b7f9c8eda9edfa4f37e5f75194c7a04b",
+      "hash": "sha256:95ab467957414b24d60930ccb40ec0ccda9d16857354261c82c5b2c58530422f",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:a7a10ede28da8d7d476d11287b2104b9d3e6e97236292869037cf9af16e40cf2",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:43915cd487c573d8bc7d5cc77cd0d7e31aab47d4e5e95086c1658ad36c585e3e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16299,
+        "triangles": 16625,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -443,7 +450,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -466,7 +473,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -474,17 +481,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:cd5993bb5bfb8e9bb5a6140b0024ef4149e20b21929029d2dfcd461708e5255a",
+      "hash": "sha256:d6915f228e6104ce93539b138998cc9e5ea64e3b5233f0dbec32d035ca7ea2d6",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:a7a10ede28da8d7d476d11287b2104b9d3e6e97236292869037cf9af16e40cf2",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:43915cd487c573d8bc7d5cc77cd0d7e31aab47d4e5e95086c1658ad36c585e3e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 16299,
+        "triangles": 16625,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -504,7 +511,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -527,7 +534,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -535,17 +542,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c883d4c1f5c88f9d5dc5e068b362feda1a19141eb47319cfc3226aa9141cc842",
+      "hash": "sha256:52c61a79ebfd8e53c4d732bfcbdac966b310e4dbfe3460b5b1d904da3e623b85",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:a7a10ede28da8d7d476d11287b2104b9d3e6e97236292869037cf9af16e40cf2",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:43915cd487c573d8bc7d5cc77cd0d7e31aab47d4e5e95086c1658ad36c585e3e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16299,
+        "triangles": 16625,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -565,7 +572,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -588,7 +595,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -596,17 +603,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6d64510b87f4fb0f554c23308d99c87adb8322af96c214d546c3b6412729cfbd",
+      "hash": "sha256:06a4ebc098cf925ed86f519721c92e571d16fd1f981c8578b8eeaa4d9790959d",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 14457,
+        "triangles": 15023,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -626,7 +633,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -649,7 +656,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -657,17 +664,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:4f3d80a6950fd0c8907333b9a35e539637f475323e49d2265ebdb5d4e625da78",
+      "hash": "sha256:694efa5b171252fe1f03fe7f1d3e504db269cbdfffe8cc00a93c3b110de31516",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 14457,
+        "triangles": 15023,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -687,7 +694,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -710,7 +717,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -718,17 +725,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9a92cd3f0b20b3b93f8cc0b12a2b043247f83bf71e87cf7009f937c8ab27cd93",
+      "hash": "sha256:355f2c3233d32144557d27ec5bdef39025eadba414c938eaf20dfd0e07320404",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 14457,
+        "triangles": 15023,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -748,7 +755,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -771,7 +778,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -779,17 +786,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:4343c88a5c3d1db263d6f6c6f3ecf1f095da7eda1e19b5d0d89545bf1fb58286",
+      "hash": "sha256:030146a2a5b775dfda8712ddd27483ab9c1c2486449895b5fa7a67f2bb4c5e21",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 14457,
+        "triangles": 15023,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -809,7 +816,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -832,7 +839,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -840,17 +847,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0213390a945d69f8b5fd8bb59fc92350d92fc5feabd4b793931ab1f34ace2d70",
+      "hash": "sha256:5b7fb8b0395d46e8ce141d80d27faa60c803e15c94695e45f54d71402dc02515",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 8217,
+        "triangles": 8783,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -870,7 +877,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -893,7 +900,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -901,17 +908,17 @@
     },
     {
       "path": "medium-fi/bridge-overview.png",
-      "hash": "sha256:66327c8cadb5dec7c50d7ededf3660f081ec54c340965b3a3e737098aa19ed4f",
+      "hash": "sha256:7cfacddd0af78057bb2390fe2963b9ccb0bc222ffbe73a7f8fa51b17a6c39888",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -931,7 +938,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -954,7 +961,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -962,17 +969,17 @@
     },
     {
       "path": "medium-fi/open-spans.png",
-      "hash": "sha256:2dc1e05c9c0e7e39011ccca443e00c52733483e320dc4751b43c86a6fb34ec9a",
+      "hash": "sha256:71700ea06223bfda4888d92d7121499f9dc94d17b70fd758de64425b6413345b",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -992,7 +999,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -1015,7 +1022,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1023,17 +1030,17 @@
     },
     {
       "path": "medium-fi/deck-and-parapets.png",
-      "hash": "sha256:a80e93bc8467fce80b231f2c8497106ea16164a5687d079fdad394eba6609f92",
+      "hash": "sha256:6700b60353eb467ba10c0faca262a7dd699ece2a9556d003f5a835c76f67b643",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -1053,7 +1060,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -1076,7 +1083,68 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
+        },
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/small-arch-in-the-calstock-abutment.png",
+      "hash": "sha256:f982ebe19216deff8e7798bfebf51cad90eebec78d85eaf4e1a2ca695523f4f6",
+      "state": {
+        "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 21349,
+        "groundY": -100,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.height.png"
+        },
+        "position": [
+          72,
+          30.5,
+          -108
+        ],
+        "lookAt": [
+          42.5,
+          28.5,
+          -122
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_vertical": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          -1.041826,
+          25.500346,
+          -8.70111
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": {
+          "path": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/native-water.json",
+          "layers": 1,
+          "elevations": [
+            -0.714654
+          ],
+          "polygons": 1,
+          "holes": 0,
+          "triangles": 32,
+          "shorelineCutouts": true,
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1084,17 +1152,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:d19c6b5cbe53f7c783c2d0fad5ecdf97f44f8ad2c453f21b4c1470b50c062120",
+      "hash": "sha256:8815a2657c686265d6ca0db0c77af36a4f320c1e2a56ac20a2d8c4eb8edf5db5",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:e6228cc3e628bd709b2db3d4dfef192f22966bcc59184886bf11ba01d4d20466",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:ed269adfc419a2f5ec6fcf2f9761412cc8c89f70dd30b368564f11dc33880aef",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 14457,
+        "triangles": 15023,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -1114,7 +1182,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -1137,7 +1205,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1145,17 +1213,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b37a77ce6546e0c590400a925e8d7519b7f9c8eda9edfa4f37e5f75194c7a04b",
+      "hash": "sha256:95ab467957414b24d60930ccb40ec0ccda9d16857354261c82c5b2c58530422f",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:a7a10ede28da8d7d476d11287b2104b9d3e6e97236292869037cf9af16e40cf2",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:43915cd487c573d8bc7d5cc77cd0d7e31aab47d4e5e95086c1658ad36c585e3e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 16299,
+        "triangles": 16625,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -1175,7 +1243,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -1198,7 +1266,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1206,17 +1274,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:0473bf767b1c75b0cd10661c34797e6886ef452d4cf5cf33d0e0d77938fe6e7e",
+      "hash": "sha256:015453cdf756c2e1ace50b5a6b4a93792a307959bcb40a7cdeac635b8dd423fa",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:d71aedd25bbe52059cf36ae1eb4b10d0beb86ecea3f6ea35e6f17b023c094c96",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:d77dea1a461a721e47ec8e86fd4a6a3b8c2325f3beb3a5286a0f1930a64e0a1c",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 18907,
+        "triangles": 19215,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -1236,7 +1304,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -1259,7 +1327,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1267,17 +1335,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:458cb349f48971afee9e32512df52aaee90e8d072c38f49cabbe9631c49fea9f",
+      "hash": "sha256:7e31f8565aba75ef2b8221ac9adb3f089f17553420ea2abc0ebd8cf0cb923d1a",
       "state": {
         "assetId": "molen.worldgen.structure.calstock_viaduct_tamar",
-        "runtimeHash": "sha256:4078188e30c2436a14b65f65f4493b64a58a12f278239d2b7191affe0028b951",
-        "lodHash": "sha256:34f522e713d15181977a843cae7282f8086f171c861bcb396c64485551c22718",
+        "runtimeHash": "sha256:4d8308e5069c3b12c5c0c337a9581f1b35638cf95c96fc5a4991775d47b58df0",
+        "lodHash": "sha256:c97eb56596ef2fc5a3595c01961a61d9b2739516bc7793c0062c55a52c94a5ce",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 20991,
+        "triangles": 21349,
         "groundY": -100,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gb/gbv/calstock_viaduct_tamar/terrain-review.terrain.json",
@@ -1297,7 +1365,7 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.wood_vertical": 1
         },
@@ -1320,7 +1388,7 @@
           "holes": 0,
           "triangles": 32,
           "shorelineCutouts": true,
-          "bankTriangles": 180
+          "bankTriangles": 962
         },
         "cameraYaw": 0,
         "reflections": "none"

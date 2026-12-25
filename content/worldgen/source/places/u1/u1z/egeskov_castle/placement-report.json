@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.egeskov_castle",
-  "inputHash": "sha256:3ddd7491a87e6ec5bcdc785f375ce4795bcdedb560187cdaf27b37dfbbc9b476",
-  "placementHash": "sha256:d229309861bac5ff9b9d86f601dec26dc2e6b3a4f36490a0d9a691d6d1e05a89",
+  "inputHash": "sha256:7a24ff7e713560060404b1be6076a5b7e303dd37d160870b2f4f187260411fac",
+  "sourceHash": "sha256:a09619d2fe2fd345978838c671278e9dcebc295e7cfcf3a6f0e60884217552c4",
+  "runtimeHash": "sha256:a1f7c1e7c7c49dbc46fea2b70856f2740740b3efa2491b14b1d8a84ca3aaca7b",
+  "placementHash": "sha256:7ff4931e956b87ece80f5e9409c31319f79ec714bc3ca72253b803cbef61911b",
   "entry": {
     "id": "egeskov.castle",
     "title": "Egeskov Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q857504",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         10.49020274,
@@ -33,5 +35,113 @@
     "source": "https://www.openstreetmap.org/way/96858366",
     "note": "The inspected aerial picture supports twin steep tiled roofs, elaborate stepped brick gables, copper-capped circular corner towers, separate gatehouse and bridges. Retained east/south mapped coordinates set approximate footprint and orientation. Standard viewer PMTiles supply coarse placement ground; reconstructed foundation and access paths are raised1m with toes extending below it, and the east bridge slopes toward its sampled shore endpoint. Actual lake waterline is supplied by host water data and is not surveyed here. Anchor 10.49020274,55.176204696; heading 0; standard PMTiles datum 63.09605669230223m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "egeskov.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "egeskov.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 63.1,
+    "groundAtAnchor": 63.1,
+    "siteGrades": [],
+    "planM2": 1539,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.77,
+      "modelOutsideMapped": 0.23,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/96858366",
+          "id": 35184468947198,
+          "areaM2": 926,
+          "covered": 1
+        },
+        {
+          "osm": "way/96858391",
+          "id": 35184468947223,
+          "areaM2": 237,
+          "covered": 1
+        },
+        {
+          "osm": "way/238475800",
+          "id": 35184610564632,
+          "areaM2": 22,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184468947201,
+        "osm": "way/96858369",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35184610564642,
+        "osm": "way/238475810",
+        "kind": "track",
+        "level": "tunnel",
+        "insideM": 9
+      },
+      {
+        "id": 35184468947204,
+        "osm": "way/96858372",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35184610564643,
+        "osm": "way/238475811",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 28
+      },
+      {
+        "id": 35184740889052,
+        "osm": "way/368800220",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 26
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.11,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.4,
+      "gapP95": 3.6,
+      "gapMax": 3.6,
+      "zeroMin": -0.65,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.21
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 63.08,
+      "groundAtAnchor": 63.08,
+      "gapP50": -0.4,
+      "gapMax": 3.57,
+      "zeroMin": -0.23,
+      "zeroP50": -0.01,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0.21
+    }
+  },
+  "notes": "The three mapped buildings now go: the twin house with its two round towers (way 96858366, 926 m2), the gate wing (way 96858391, 237 m2) and the little tower at its west end (way 238475800). The model has them in place, centers 0.3 m apart; the overlap of 0.77 comes from the approaches, which are paths in the map. The castle stands in the lake as mapped, and the farm buildings stay. Castle and gate wing are 0.4 m in the flat ground and water. The eastern footbridge is open below, as it should be. The western approach is not right: from the gate wing to the bend it is a thin slab that hangs 3.6 m over the island for about 20 m without anything under it, where the map shows a track on the ground. It needs to become a solid causeway like its last piece before the door, or to lie lower."
 }

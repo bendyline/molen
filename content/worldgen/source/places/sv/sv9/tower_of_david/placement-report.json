@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tower_of_david",
+  "inputHash": "sha256:b4628b8cea6c62c3a1eaa330ef21d4f84a2859689572f8b3c16f5b82aaa2d2a0",
+  "sourceHash": "sha256:5f5da57d2e14ff445ce99e7aff954f455ffa79243f6832f5956d48fc3e713eaa",
+  "runtimeHash": "sha256:1cfb04940ae99ddfef135ae5925c6e9ad964803f63f60e1882dca19b66c248aa",
+  "placementHash": "sha256:42b4f66c4a1da2b1ba75c47d54c265f455adc07759c33b55cc774535cef04c6d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "tower-of-david-jerusalem-citadel",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tower-of-david-jerusalem-citadel",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 769.37,
+    "groundAtAnchor": 776.39,
+    "siteGrades": [],
+    "planM2": 4233,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.75,
+      "modelOutsideMapped": 0.25,
+      "centroidOffsetM": 1.6,
+      "buildings": [
+        {
+          "osm": "relation/136164",
+          "id": 52776558269412,
+          "areaM2": 3174,
+          "covered": 1
+        },
+        {
+          "osm": "way/1392276721",
+          "id": 35185764365553,
+          "areaM2": 75,
+          "covered": 0.3
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.78,
+      "gapP95": -1.36,
+      "gapMax": 2.87,
+      "zeroMin": -9.98,
+      "zeroP50": -6.78,
+      "zeroMax": 1.19,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 768.74,
+      "groundAtAnchor": 775.57,
+      "gapP50": -7.14,
+      "gapMax": 3.44,
+      "zeroMin": -10.28,
+      "zeroP50": -7.18,
+      "zeroMax": 1.88,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The mapped citadel (relation/136164, 3174 m²) goes by a cutout that leaves its courtyard out, because the plain setting would also have removed a mapped building of 75 m² in the courtyard (way/1392276721) that the model does not show; it stays, with one modelled ruin wall running through it. The model follows the outer outline and the open courtyard, and is wider only by the sloping wall feet (overlap 75 %, centres 1.6 m apart). The buildings to the south and east stay. The height is wrong: the floor is set to 769.4 m, the height of the road below the west wall, but the terrain under the citadel is 775 to 779 m. All round, the walls start 1.4 to 10 m below the ground, 7 m in the middle, so more than half of the 12 m curtain walls and the whole courtyard are buried; the regional terrain says the same. Only the south-west corner stands clear, by up to 1.2 m. The model should stand about 6 to 7 m higher, near 776 m."
+}

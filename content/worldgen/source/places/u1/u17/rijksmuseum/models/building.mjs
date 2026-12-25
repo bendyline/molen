@@ -638,6 +638,11 @@ function southWing(out, s, L) {
     [p, q] = s > 0 ? [20.9, 49.8] : [-49.8, -20.9];
   range(out, F, p, q, 10.4, 19, 27, L);
   tiled(out, F, p, q, 5, 19, 27, 5.2, L);
+  if (L === 0) return;
+  // The roof runs on to the ridge of the side wing, where the two slopes meet in valleys.
+  const [u0, u1] = s > 0 ? [q, 55.9] : [-55.9, p];
+  quad4(out, 'slate', F.P(u0, 19, 0), F.P(u1, 19, 0), F.P(u1, 27, -5.2), F.P(u0, 27, -5.2), SLATE);
+  quad4(out, 'slate', F.P(u1, 19, -10.4), F.P(u0, 19, -10.4), F.P(u0, 27, -5.2), F.P(u1, 27, -5.2), SLATE);
 }
 
 function squareTower(out, [x, z], a, b, L, base = 0) {

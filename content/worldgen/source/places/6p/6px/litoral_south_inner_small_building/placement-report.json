@@ -1,443 +1,64 @@
 {
-  "format": "molen/native-placement-review@1",
-  "status": "passed",
-  "asset": "molen.worldgen.structure.litoral_south_inner_small_building",
-  "placement": "litoral-south-inner-small-building",
-  "placementHash": "sha256:7b6a9016d65b89ee02b34d21ab135798c2d9f5c13edc8dabb33b0a73825cb00a",
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_south_inner_small_building",
+  "inputHash": "sha256:1adbec01e224939b5f05af7a989753639a0dabd7cceea2c28147a5a34013f2e2",
   "sourceHash": "sha256:7e26c632053d009ba0d04637e0f1171be4b39c59d13d086e2b1292adc7660db7",
   "runtimeHash": "sha256:8af5ff65bb44f41313e6e507fa726b9d154c75dad87328d3aef6dab411b13803",
-  "firstModelCheck": "39c1d4c3fc3add1e",
-  "modelCheck": "9183dceb27b3fd42",
-  "reviewedOn": "2026-12-23",
-  "reviewedBy": "Codex",
-  "notes": "The taller dark block has a closed door beneath a grey hood. All nine estimated treads show in High with the bottom meeting the slope at 41–194 mm. Economy ground covers most of the flight, leaving a small part of the upper step at the lower side. Plants no longer cross the treads.",
-  "archivedOriginalGeographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:246b0dabbf3decc63dd4eda25e75c96c3e7ddd3ce4ac243f90cf6195dd892b05",
-    "mapGeometryHash": "sha256:0d2f603955a899caa9e8a00d3b7c3fab2ec7432009cd1677256c216ee839b985",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:a26d960c7f99962141bccd04c7f2ed49ef691726db9bd976eb4b2f55f1f39623",
-      "descriptorHash": "sha256:2addca7ccba51b94167d10a2743b48ab7d3ff4848931bdf02b2ba1feb789f0a0",
-      "heightfieldHash": "sha256:9396060b08ff754e3e5db6cb524abe2fead28c72ad7a674cc4769800396424f7",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "finalFloorsAndMainSectionsUnchangedSinceFirstRender": true,
-      "unacceptedNumericInterfaceRepair": null,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 8.4077,
-      "absoluteHeightRangeMeters": [
-        4.0551,
-        18.6522
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.00012243041992476833,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "initialFloorInterfaceEstimate": false,
-      "initialOwnFieldPlinthEstimate": true,
-      "observedSourceGrade": "Own original unmasked256m129x129 field personally inspected. Roofs and upper walls/openings remain visible; lower foundation portions meet or enter coarse grade approximately. Original frame/field unchanged; final floors/mainsections frozen before this first render pass, with no masking, flattening, cutout, render-based fitted heights or relocation. Initial local0.25m plinth selected after own original source field and before geometry. No measured floor or neighboring absolute-floor transfer is claimed. Exact historic vertical tie, grade and physical seams remain unsurveyed."
-    },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "Original full-precision Google 6792W3W4+FFM9 and complete exact difference against bound accepted roof controls. All source and mask coordinates retained. Original automatic source rank below0.780tile ranking threshold: 0.6661 is not an accuracy probability. Approximate nominal 15m horizontal allowance; exact boundaries, vertical interfaces and 2023 continuity unverified. Own original unmasked256m129x129 field personally inspected. Roofs and upper walls/openings remain visible; lower foundation portions meet or enter coarse grade approximately. Original frame/field unchanged; final floors/mainsections frozen before this first render pass, with no masking, flattening, cutout, render-based fitted heights or relocation. Initial local0.25m plinth selected after own original source field and before geometry. No measured floor or neighboring absolute-floor transfer is claimed. Exact historic vertical tie, grade and physical seams remain unsurveyed."
-  },
-  "previousQaHash": "sha256:6fab0189a3943358b3158e21edc37759c36ef47e5835b0cda950e6fa34a35788",
-  "originalNumericalRecord": "sha256:9141bf7c8ddcb5cef6a84d1d7c6a5e41d1f61d5f827bd5f4a85fbeef82878bfa",
-  "referenceHash": "sha256:d595bf3aac15c1c481814722254c6edaeb3cfb633c9ce14d94c2eff95592b60f",
-  "plan": {
-    "vertices": 4,
-    "observedAreaSquareMetres": 42.0916819242218,
-    "observedSourceOutlineErrorMetres": 0.0029534396873534593,
-    "entryStation": "0-mid",
-    "entryCenterMetres": 3.2570493298801857,
-    "entryLocalPosition": [
-      0.009833241572516194,
-      -3.230813933855547
+  "placementHash": "sha256:3edce75a0b83e7b793af2f40d8f4336104c61f6f8126530d2ce295655f875a0c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-south-inner-small-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-south-inner-small-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 13.6,
+    "baseElevation": 10.07,
+    "groundAtAnchor": 10.07,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
     ],
-    "modeledWidthMetres": 1.6,
-    "parapetClearance": null,
-    "approachChecks": 2,
-    "neighborMeshHits": 0,
-    "dedicatedSourceRoofIntersections": "sha256:f49a14f7c5ea3cdce069311e0d154d7a5a6e9a82841b194e1f74fee31ca36f95",
-    "independentNeighborControls": [
-      {
-        "id": "litoral_southern_boundary_building",
-        "path": "content/earth/source/placements/6p/6px/litoral-southern-boundary-building.json",
-        "hash": "sha256:d063429c7f708eb93df1a3ec13715a32e6eacb6ab6e4ac69f707e3046554cef6",
-        "control": "content/worldgen/source/places/6p/6px/litoral_southern_boundary_building/plan-controls.json",
-        "controlHash": "sha256:d488bb3df0d93f2db8a3f6e2bb7b673a8fa6a158b60a75a22ff7971d07e4a4fa"
-      },
-      {
-        "id": "litoral_southern_central_small_building",
-        "path": "content/earth/source/placements/6p/6px/litoral-southern-central-small-building.json",
-        "hash": "sha256:f9313576ca589c73729c25a7fb8dd5efc153d357e2454c1fedee8979d69509e3",
-        "control": "content/worldgen/source/places/6p/6px/litoral_southern_central_small_building/plan-controls.json",
-        "controlHash": "sha256:fa5a59c2accd0b548fed0ec20dbde05d33621ecf656cf8aac82d4eb63668dcef"
-      }
-    ],
-    "renderedRoofJoin": null,
-    "maximumTestedClearApproachMetres": 3.4
-  },
-  "elevation": 2.774,
-  "foundationBottom": -3.75,
-  "treads": {
-    "count": 9,
-    "rise": 0.2,
-    "run": 0.29
-  },
-  "environment": {
-    "siteGrades": "sha256:23b35a16d54a8b4586b8a56b05422b74b4d30b439ab2a8465a760323694e4e96",
-    "paving": "sha256:e82607c8ebf8247962609bfe2c3d2a0f830cfacef0713571c241f8292cc01ecc",
-    "water": "sha256:4616dbc4ef30a72f145ebe40b890a44b49c3b04e7e3e4cdff664969cd7da9b13"
-  },
-  "vegetationExclusions": [
-    {
-      "id": "litoral_south_inner_small_building_entrance",
-      "depth": 2.94,
-      "width": 2.24,
-      "areaSquareMetres": 8.332799999999907,
-      "checkedRoofs": 172,
-      "checkedCover": 371,
-      "collisions": []
-    }
-  ],
-  "terrain": [
-    {
-      "z": 15,
-      "x": 9107,
-      "y": 16570,
-      "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16570.png",
-      "terrainSha256": "0707423bf56f02562c30ecfb2c0153a52a1a3f731096f410c54e0b0d67be0954",
-      "mapSha256": "863171052c330d5fc176d951051897ab268eea529e8c1a7e9de093f0c633ad43"
+    "planM2": 46,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "z": 15,
-      "x": 9107,
-      "y": 16571,
-      "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16571.png",
-      "terrainSha256": "5563326804c70fc7b9448cf52785689177a79e95a314977108602155b59714a7",
-      "mapSha256": "f9442aeb7353bf4911c58680353be56786e147d928c93cbd6f6c50edd23a622e"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
     },
-    {
-      "z": 14,
-      "x": 4553,
-      "y": 8285,
-      "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4553/8285.png",
-      "terrainSha256": "c5c123b9a2bf696dcd6a026a04312748686f06d632636f1083022a7010195257",
-      "mapSha256": "8f58b5ef8c52e87a226e45ec3c4ba028d1580d2bee305a599f7daa2f936e8db0"
-    }
-  ],
-  "observations": [
-    {
-      "level": 14,
-      "datum": 11.738655773614141,
-      "perimeterSamples": 96,
-      "terrainDelta": 0.000008225983940235437,
-      "embed": [
-        0.25067,
-        1.88977
-      ],
-      "sill": [
-        0.01652,
-        0.23527
-      ],
-      "approach": [
-        0.04559,
-        0.2544
-      ],
-      "eaveClearance": 8.084936003168327,
-      "treads": [
-        {
-          "number": 1,
-          "distance": 0.145,
-          "expected": 11.788655773614142,
-          "exactHits": 5,
-          "visible": [
-            -0.16627,
-            0.04254
-          ]
-        },
-        {
-          "number": 2,
-          "distance": 0.43499999999999994,
-          "expected": 11.588655773614141,
-          "exactHits": 5,
-          "visible": [
-            -0.34408,
-            -0.13527
-          ]
-        },
-        {
-          "number": 3,
-          "distance": 0.725,
-          "expected": 11.388655773614142,
-          "exactHits": 5,
-          "visible": [
-            -0.52188,
-            -0.31308
-          ]
-        },
-        {
-          "number": 4,
-          "distance": 1.015,
-          "expected": 11.18865577361414,
-          "exactHits": 5,
-          "visible": [
-            -0.69969,
-            -0.49089
-          ]
-        },
-        {
-          "number": 5,
-          "distance": 1.305,
-          "expected": 10.988655773614141,
-          "exactHits": 5,
-          "visible": [
-            -0.8775,
-            -0.66869
-          ]
-        },
-        {
-          "number": 6,
-          "distance": 1.595,
-          "expected": 10.788655773614142,
-          "exactHits": 5,
-          "visible": [
-            -1.05531,
-            -0.8465
-          ]
-        },
-        {
-          "number": 7,
-          "distance": 1.8849999999999998,
-          "expected": 10.588655773614141,
-          "exactHits": 5,
-          "visible": [
-            -1.23312,
-            -1.02431
-          ]
-        },
-        {
-          "number": 8,
-          "distance": 2.175,
-          "expected": 10.388655773614142,
-          "exactHits": 5,
-          "visible": [
-            -1.41093,
-            -1.20211
-          ]
-        },
-        {
-          "number": 9,
-          "distance": 2.465,
-          "expected": 10.18865577361414,
-          "exactHits": 5,
-          "visible": [
-            -1.58873,
-            -1.37992
-          ]
-        }
-      ],
-      "outer": [
-        -1.57458,
-        -1.36576
-      ],
-      "genericHits": 0,
-      "testedApproachMetres": 3.4,
-      "clean": true,
-      "clips": [
-        {
-          "elevation": 11.738655773614141,
-          "bounds": [
-            [
-              -203.85626523010433,
-              7.9886555671691895,
-              582.0033152339165
-            ],
-            [
-              -196.02618710510433,
-              21.208656311035156,
-              591.8114207026665
-            ]
-          ],
-          "triangles": 182
-        }
-      ],
-      "capture": "sha256:8ddd91161646c2e789de045f7cb1dead7fbd529008b36650eff6faad0cb6b3da",
-      "baselineCapture": "sha256:47407aa9b60571bcb2038d9a487340a9a8fffd52918509639976acb9f22dfa22",
-      "relatedFrames": [
-        {
-          "frame": "alt14/south_inner_small_building-door.png",
-          "hash": "sha256:55530e7917b9d68ae8add627f37e3e62c826ef9cc31c4e035d696695c9bc94a2"
-        },
-        {
-          "frame": "alt14/south_inner_small_building-context.png",
-          "hash": "sha256:4b8e4e0b097fd1c387bec37a056f171826eb289b007bd426da9b115cbf101fda"
-        },
-        {
-          "frame": "alt14/south_inner_small_building-rear.png",
-          "hash": "sha256:e81d5b4f8cf2b9bf989cff16db0fe16a8ffa3f1d269a33eccd44869265533a9e"
-        }
-      ],
-      "baselineFrame": "sha256:8bf440a1477b05cf9de1581263d81cf3dd816f7cbae19f465cff7ef3dc55d647"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.75,
+      "gapP95": -3.73,
+      "gapMax": -3.73,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0
     },
-    {
-      "level": 15,
-      "datum": 11.196745182376048,
-      "perimeterSamples": 96,
-      "terrainDelta": 0.000006441330317130678,
-      "embed": [
-        0.98528,
-        2.01887
-      ],
-      "sill": [
-        1.74964,
-        1.8895
-      ],
-      "approach": [
-        1.76238,
-        1.89788
-      ],
-      "eaveClearance": 10.205124107142403,
-      "treads": [
-        {
-          "number": 1,
-          "distance": 0.145,
-          "expected": 11.24674518237605,
-          "exactHits": 5,
-          "visible": [
-            1.55718,
-            1.69268
-          ]
-        },
-        {
-          "number": 2,
-          "distance": 0.43499999999999994,
-          "expected": 11.046745182376048,
-          "exactHits": 5,
-          "visible": [
-            1.36691,
-            1.50241
-          ]
-        },
-        {
-          "number": 3,
-          "distance": 0.725,
-          "expected": 10.846745182376049,
-          "exactHits": 5,
-          "visible": [
-            1.17664,
-            1.31214
-          ]
-        },
-        {
-          "number": 4,
-          "distance": 1.015,
-          "expected": 10.646745182376048,
-          "exactHits": 5,
-          "visible": [
-            0.98637,
-            1.12187
-          ]
-        },
-        {
-          "number": 5,
-          "distance": 1.305,
-          "expected": 10.446745182376048,
-          "exactHits": 5,
-          "visible": [
-            0.7961,
-            0.93159
-          ]
-        },
-        {
-          "number": 6,
-          "distance": 1.595,
-          "expected": 10.24674518237605,
-          "exactHits": 5,
-          "visible": [
-            0.60582,
-            0.74132
-          ]
-        },
-        {
-          "number": 7,
-          "distance": 1.8849999999999998,
-          "expected": 10.046745182376048,
-          "exactHits": 5,
-          "visible": [
-            0.41555,
-            0.55105
-          ]
-        },
-        {
-          "number": 8,
-          "distance": 2.175,
-          "expected": 9.846745182376049,
-          "exactHits": 5,
-          "visible": [
-            0.22528,
-            0.36447
-          ]
-        },
-        {
-          "number": 9,
-          "distance": 2.465,
-          "expected": 9.646745182376048,
-          "exactHits": 5,
-          "visible": [
-            0.03501,
-            0.18254
-          ]
-        }
-      ],
-      "outer": [
-        0.04121,
-        0.19407
-      ],
-      "genericHits": 0,
-      "testedApproachMetres": 3.4,
-      "clean": true,
-      "clips": [
-        {
-          "elevation": 11.196745182376048,
-          "bounds": [
-            [
-              101.69574941508472,
-              7.4467453956604,
-              276.45132294940413
-            ],
-            [
-              109.5257970225066,
-              20.666746139526367,
-              286.25942841815413
-            ]
-          ],
-          "triangles": 182
-        }
-      ],
-      "capture": "sha256:c30b5199ce66fd3974c146548ca9231e4c024490d22de6f6b0940c5bcb028883",
-      "baselineCapture": "sha256:72c418725689e54fa0a34db7b1d8c051efbacaa27d8db9b148d06617da36b9c9",
-      "relatedFrames": [
-        {
-          "frame": "alt15/south_inner_small_building-door.png",
-          "hash": "sha256:51c25785974d43d19d65d10fe0b344e198884a1aae42aec7042b16f614255b6e"
-        },
-        {
-          "frame": "alt15/south_inner_small_building-context.png",
-          "hash": "sha256:0c4401cd986f3bef1e817271ddff9c5de71916169b511c67c17f2b407b224df2"
-        },
-        {
-          "frame": "alt15/south_inner_small_building-rear.png",
-          "hash": "sha256:821c15e1ec580895ae0eb52baa0e9e5e2988ded7f76d440b41bae57ece86b0f5"
-        }
-      ],
-      "baselineFrame": "sha256:e040c66e5f6b14092d58e0c8ab3a14f321bb467ea5b02cd95b5f4e17b364cd76"
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.07,
+      "groundAtAnchor": 10.07,
+      "gapP50": -3.75,
+      "gapMax": -3.73,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0
     }
-  ]
+  },
+  "notes": "The outline of 42 m2 matches its recorded roof between the southern road, 8 m to the north, and the southern boundary building, 1.5 m to the south. Nothing mapped lies inside. The foundation, once deepened for the old terrain, reaches 3.73 to 3.75 m into the ground at 10.07 m on both terrains; floor 0.23 to 0.27 m above it, and all but the top one of its nine old steps lie in the ground. The height is now fixed at 10.07 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.02 to 0.02 m, largest gap -3.73 m)."
 }

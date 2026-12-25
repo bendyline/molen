@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.hanoi_museum",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:481f6eb7433789adb9d7badba986ce6e1c58229d75678124c7a2adf25ec203af",
+  "sourceHash": "sha256:49db9006b0ddfa44bace94e15379d49a7d07f99ba8e73633bc48840f39f96f40",
+  "runtimeHash": "sha256:1326b53adfb49dfe2870bc39a91ece3c7e673993a65a1efbd0307780cd53db68",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3cc4c5b972cf4e9881916dba71836dd306699f4f49c43abc8abb3cbe4c94a596",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/inverted-gallery-tiers.png",
+      "shots/deep-shaded-entrance.png",
+      "shots/pinwheel-roof-skylights.png",
+      "shots/stepped-cantilevers.png"
+    ],
+    "notes": "The old model showed bands of teal glass between cream slabs and a solid slab roof. The photographs show closed white lattice panels, a recessed ground floor and an open metal brim, so the building was drawn anew. The renders now show 7, 9 and 11 panels on the three storeys, the four portal columns, the flat undersides and sky between the louvers. No holes in the turntable; the sky shows only through the brim."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:08d358890ce09f947ee65af9457fe9b9e18e376023884ddc852b9f8a74504a56",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/inverted-gallery-tiers.png",
+      "shots/shared/deep-shaded-entrance.png",
+      "shots/shared/pinwheel-roof-skylights.png",
+      "shots/shared/stepped-cantilevers.png"
+    ],
+    "notes": "With shared materials the lattice stays white against its grey ground on all four sides, the slots between panels stay dark and the brim reads as grey metal. The roof is a calm grey, a little darker than the panels, and the ground floor glass is the darkest part, as in the photographs."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8c35823526ed19aa2f080f954c51fbad4bb95b9effc75e24163301ee5eb50fb8",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/inverted-gallery-tiers.png",
+      "medium-fi/deep-shaded-entrance.png",
+      "medium-fi/pinwheel-roof-skylights.png",
+      "medium-fi/stepped-cantilevers.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The inverted steps and the thin brim make the outline clear at street, block and skyline distance. High mode adds the striped shadow of the brim on the top storey; Economy keeps the white panels readable. The lattice becomes plain panels of the same tone from the district level, and the roof keeps its tone down to the skyline level."
+  },
+  "captureReportHash": "sha256:3cc4c5b972cf4e9881916dba71836dd306699f4f49c43abc8abb3cbe4c94a596",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Hanoi Museum exterior: ground floor, three galleries, louvered brim, roof lights and stairs",
+    "notes": "Panel counts, the four equal steps, the brim, the portal and the colors follow three open photographs of 2010; the squares come from the map and the height from published text. The roof lights rest on a written description and the back sides repeat the front."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC BY-SA 3.0 panorama and two public-domain photographs for the appearance, published text for height and floor count, OpenStreetMap for the four nested outlines."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:85108f9f39cf47bc305c492ac0b32cde8eeb81aefcdf4edad0b7af8ec7372e29",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:394fdfe27c60a61ced468608b05b52c3678703fbcae289a2652f900eab2445aa",
+        "bytes": 69900,
+        "gzipBytes": 13805,
+        "triangles": 876,
+        "cpuBytes": 68472,
+        "gpuBytes": 68472,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:bf9e00a5962c9b531160247295e3177f9b8435da33c20b8cb1869691d4a83b0a",
+        "bytes": 234580,
+        "gzipBytes": 59106,
+        "triangles": 3022,
+        "cpuBytes": 228480,
+        "gpuBytes": 228480,
+        "errorMeters": 3,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2688a7e7c43ae68ba1c65e90a47873719c86a26b621c015acd06c25499c48998",
+        "bytes": 924984,
+        "gzipBytes": 253854,
+        "triangles": 10974,
+        "cpuBytes": 921960,
+        "gpuBytes": 921960,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2688a7e7c43ae68ba1c65e90a47873719c86a26b621c015acd06c25499c48998",
+        "bytes": 924984,
+        "gzipBytes": 253854,
+        "triangles": 10974,
+        "cpuBytes": 921960,
+        "gpuBytes": 921960,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/stepped-cantilevers.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The photographs show the front and one corner; the other sides repeat them.",
+    "Roof lights follow a written description, not a picture.",
+    "The recessed ground floor and the storey heights are scaled from photographs; the lattice is coarser than the real one."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:481f6eb7433789adb9d7badba986ce6e1c58229d75678124c7a2adf25ec203af",
+    "sourceHash": "sha256:49db9006b0ddfa44bace94e15379d49a7d07f99ba8e73633bc48840f39f96f40",
+    "runtimeHash": "sha256:1326b53adfb49dfe2870bc39a91ece3c7e673993a65a1efbd0307780cd53db68",
+    "placementHash": "sha256:6e7da5f0281692223873cd8ecbb058bcb138444c35fd77cc95781c7ca29e2ed3",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "hanoi.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:819ab8f7dd0c214cc9d0ccdff8249cfb12760a43206afc311f06d7a62762c463",
+    "notes": "The brim covers the largest mapped square and the galleries the three smaller ones of way 208255133, with an overlap of 0.985. The whole rim counts as floating because it is the brim, 28 to 33 m above the ground; the plinth underneath goes 4.7 m below the datum, deeper than the lowest sampled ground at 2.1 m, and each flight of stairs ends below the terrain. No road crosses the model; the south corner of the brim hangs over the edge of the mapped pond."
+  }
+}

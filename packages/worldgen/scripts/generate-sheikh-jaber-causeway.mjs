@@ -82,6 +82,23 @@ const selected = process.argv
   ?.slice(6)
   .split(',');
 const buildAll = !selected || selected.includes(collection);
+// Heights are absolute. Review pictures of pieces that stand inland put their test ground at the
+// level of the graded site (site-grades.json); the other pieces stand in the sea or on the shore.
+const reviewGround = {
+  doha_01: 5,
+  doha_02: 2.4,
+  main_01: 4,
+  main_24: 2.6,
+  main_25: 33,
+  ramp_12: 3.6,
+  ramp_13: 4.5,
+  ramp_14: 4.5,
+};
+// The review cameras stand near sea level: lift them too where the ground is higher than they are.
+const reviewContext = (groundY) => ({
+  groundY,
+  ...(groundY > 20 ? { focus: { center: [0, groundY, 0] } } : {}),
+});
 const levels = { skyline: 1.7, district: 0.45, street: 0.27, closeup: 0 };
 const levelExport = (level) => `build${level[0].toUpperCase()}${level.slice(1)}`;
 const references = await readOptionalJson(resolve(parent, 'reference-observations.json'));
@@ -219,6 +236,9 @@ for (const section of layout.sections) {
           ]),
       ),
     },
+    ...(id.slice(collection.length + 1) in reviewGround
+      ? { mediumFiContext: reviewContext(reviewGround[id.slice(collection.length + 1)]) }
+      : {}),
     fidelityTarget: 'medium-fi',
     fidelityStatus: 'pending',
     reviewStatus: 'Current visual and placement acceptance is recorded separately.',

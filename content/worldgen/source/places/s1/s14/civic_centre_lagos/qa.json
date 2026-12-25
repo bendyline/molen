@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.civic_centre_lagos",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:80406e1348a4a4df2b80b5025c3b70441a58b6cf70bf2bbe99933f8b8afd262a",
+  "sourceHash": "sha256:12df983e59bdcd981e16ff5efd719886fa3cd0b87737eaa129589695700ca3ab",
+  "runtimeHash": "sha256:038775dd48805143e50a0c6f5a2d076b47146d0a8740ca7baac5d4fdff972f56",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:03b3bdd8015d3b469a61bd4fd26094dbc862c86acc06800c6acd7b9e5885f92e",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/avenue-corner.png",
+      "shots/lagoon-front.png",
+      "shots/glazed-bay-between-giants.png",
+      "shots/triple-arch.png"
+    ],
+    "notes": "The hall steps outwards storey by storey between leaning slate blue fins, the paired giant fins with their curved tips stand at both ends, and the white arch spans the roof from end to end. That is what the photographs show and what the former model missed. No face is open in the four turntable views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ce02354f686004492ab0826775e7cf81570c2f1df21355a0f94a88259bd27e79",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/avenue-corner.png",
+      "shots/shared/lagoon-front.png",
+      "shots/shared/glazed-bay-between-giants.png",
+      "shots/shared/triple-arch.png"
+    ],
+    "notes": "Pale concrete, slate blue fins with dark joints, white tubes and dark glass stay clearly apart in the shared materials. Joints, window frames and the bars of the glazed bays lie clean on their faces in the near frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d5a07e57c0e814cf5694fee2784fa69a99802c469c38293ebfded59776cd4282",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/avenue-corner.png",
+      "medium-fi/lagoon-front.png",
+      "medium-fi/glazed-bay-between-giants.png",
+      "medium-fi/triple-arch.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Fins, stepped storeys and arch name the building at street and block distance, at noon and late, in both modes. The skyline level keeps all fins and the arch; the joints and bars are gone there, which is not visible at that distance."
+  },
+  "captureReportHash": "sha256:03b3bdd8015d3b469a61bd4fd26094dbc862c86acc06800c6acd7b9e5885f92e",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The Civic Centre exterior: four stepped storeys that grow upwards, leaning slate blue fins on the long sides, end fins and two pairs of giant fins, glazed bays between them, slit windows, wide creek windows, curved roof and white three-chord arch",
+    "notes": "Storey heights, fins and arch were solved from an open street photograph against the four mapped storey outlines, and the solved heights agree with the mapped ones within about 0.5 m. The ENE end repeats the documented WSW end. Ground floor doors and the curved roof are approximate, and the lettering is left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two open photographs from Wikimedia Commons (CC BY-SA 4.0) for shape and color, OpenStreetMap for the four storey outlines, heights and direction."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:3ee53f0d58fe1697dce9cfdc69288b30af50185d57d2ed9b09528361b7899de4",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:b65ef25c5ef11a7cd662ba67978bb0a784ee4c35e15c425708863cb9dc703638",
+        "bytes": 72492,
+        "gzipBytes": 16393,
+        "triangles": 882,
+        "cpuBytes": 66420,
+        "gpuBytes": 66420,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:80cffc9d6ebae692cebd919573e1b2983a43fce332c79053d4c45d9d6538909b",
+        "bytes": 129196,
+        "gzipBytes": 29223,
+        "triangles": 1630,
+        "cpuBytes": 123108,
+        "gpuBytes": 123108,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:47e3f5e9b05fc4108b86488fd3de846be80948be22458864cd34a50c5092e5d5",
+        "bytes": 339400,
+        "gzipBytes": 72913,
+        "triangles": 4358,
+        "cpuBytes": 333300,
+        "gpuBytes": 333300,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:1c45c61c90e48af3b589444f5551ba0b5bb60a0fc09ac776ea3774a5c9996097",
+        "bytes": 375044,
+        "gzipBytes": 76105,
+        "triangles": 4358,
+        "cpuBytes": 372048,
+        "gpuBytes": 372048,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/triple-arch.png, medium-fi/glazed-bay-between-giants.png, medium-fi/lagoon-front.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Only the WSW end is documented well; the ENE end repeats it.",
+    "Ground floor doors and the curved roof under the arch are approximate.",
+    "Lettering, fences and the forecourt are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:80406e1348a4a4df2b80b5025c3b70441a58b6cf70bf2bbe99933f8b8afd262a",
+    "sourceHash": "sha256:12df983e59bdcd981e16ff5efd719886fa3cd0b87737eaa129589695700ca3ab",
+    "runtimeHash": "sha256:038775dd48805143e50a0c6f5a2d076b47146d0a8740ca7baac5d4fdff972f56",
+    "placementHash": "sha256:41e2f1c2764851201a3b8138facf62f6faf75e1c45fbf9cb649ce1bcf2126598",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "civic.centre.lagos",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:9d15fd70300d92754eb9ac5d84672779738ecb58d5c090d8bb349858b308fb45",
+    "notes": "The four storeys stand on the four mapped outlines, all covered completely, overlap 0.92, centre offset zero. The rim that the plan marks as floating is the overhang of the upper storeys, the fin tips and the arch ends, which hang free in the photographs too. The ground floor stands between 0.7 m under and 1.2 m over the open terrain, and its walls run 1.6 m below the floor. A service way at the west passes under the tips of the giant fins, high above the ground."
+  }
+}

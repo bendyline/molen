@@ -1,17 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.hhhr_tower",
-  "inputHash": "sha256:b7c368406c1a1b16bb1b4c69af935a558bf04e520f6ad60332f81ca260f8132e",
-  "sourceHash": "sha256:7867c7885f1206b124cd28d86c40212bb22daffeac8d78ae676b365c1c4beb5e",
-  "runtimeHash": "sha256:27dc5d0f6bb75c9c7a6f05398d7a33e0d24b457b5397d376d36e731e19a7cd76",
-  "reviewGroundY": 14.811347000000001,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "inputHash": "sha256:8e12459d14bdb3a94e85260fb6fd3d7c721bab1cb04b22bdd845793cf3926593",
+  "sourceHash": "sha256:a6ce2907585491007285a3eba567cd35e0a6bcf0c321f8ab15e1522c0b4e5c3d",
+  "runtimeHash": "sha256:b0846f7a81197fd059e2f019f24f978131330ef666c23ca1cd349102f6897be1",
+  "reviewGroundY": -3.539009,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:c1bb734a1c486d3393fe19f03e93a1cdaafa66ab5d967cae2d1a4d388fd73a54",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:58981d317bd239c71bf6a3d1f6a271a85c7b8f0c5385890d254d83693c341781",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:92f2bee1703c123efeb84e9557b1dde708552966fa59a06f3bea8b08255865e6",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.concrete_panel": {
       "path": "materials/concrete_panel.matgraph.json",
@@ -21,9 +19,9 @@
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
-    "matgraph:molen.worldgen.material.metal_stainless": {
-      "path": "materials/metal_stainless.matgraph.json",
-      "hash": "sha256:6804ba9953e040491f85ca3df60c3bbd8fa467d732f00a28612b60e0e04a88f3"
+    "matgraph:molen.worldgen.material.metal_painted": {
+      "path": "materials/metal_painted.matgraph.json",
+      "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
     },
     "matgraph:molen.worldgen.material.window_grid": {
       "path": "materials/window_grid.matgraph.json",
@@ -33,80 +31,54 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:26514ffe3670f4dca98947a07611b5ffd0e1184c2259be90204e8078015ee9c6",
+      "hash": "sha256:fded670f2cf4d5335b6822c6b2cb33c52f66902873ccaf02a390446e8cb59ab6",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
@@ -115,80 +87,54 @@
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:d1bb399d7f8d6d8dc70bd403753929c618b6e127a0f87f622708308460b467fa",
+      "hash": "sha256:8f1f659d2c5142aa4d0d572ac22e4124b628506f245e0ee6f9e5026e4fcb1d5b",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
@@ -197,80 +143,54 @@
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:15850fdc611413160bc980a30f69d38d696af9515229f54b91b19bc88247af9e",
+      "hash": "sha256:cb1a78ff5dc7d5d64c041980a087af3673b350a16c0c6f72fd93598ac5906837",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
@@ -279,80 +199,54 @@
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:93c0c84e05af47e6c4dfaf3c9a66f1a6285054f047cc0aa6e3bbac625a9be90c",
+      "hash": "sha256:eab6b9b03dd4be9532e60715ac401c4c34522e97900373d1bc03516e24e99a12",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
@@ -361,7 +255,7 @@
     },
     {
       "path": "shots/shared/tower-massing-and-crown.png",
-      "hash": "sha256:9e195bc5cdc09ed3aabf7b04ef5c32656ac8273ce237727cdfb3d99a324ba0b3",
+      "hash": "sha256:8018d4c5ba45d39e56b84f4debf79fa160b5f247ce0f2011f10019a681804104",
       "camera": {
         "name": "tower-massing-and-crown",
         "position": [
@@ -378,73 +272,47 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
@@ -453,7 +321,7 @@
     },
     {
       "path": "shots/shared/glazing-and-curved-corners.png",
-      "hash": "sha256:abc3895ea2d834b60a7ca84f33cd98b1d000124e2db885c6a4d740760f2f5b91",
+      "hash": "sha256:96f581b3b28c4ed9f3a87c1d08287fed7c733b6aa57e2b65d5b7fbaecc209c56",
       "camera": {
         "name": "glazing-and-curved-corners",
         "position": [
@@ -470,73 +338,47 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
@@ -545,175 +387,67 @@
     },
     {
       "path": "shots/shared/street-level-entrance-and-materials.png",
-      "hash": "sha256:46a3488aa5adf6c7dd0dd7edab683eb415f836e65fb09275a57e59fae54772c1",
+      "hash": "sha256:6cea319fdb69d8de306593d460db8cf876bd5698edf370d36581f97d26243c4f",
       "camera": {
         "name": "street-level-entrance-and-materials",
         "position": [
           -80.107544,
-          11.460991,
+          -1.83901,
           14.774291
         ],
         "lookAt": [
           0.004028,
-          16.460991,
+          14.460991,
           -0.028951
         ],
         "fov": 68
       },
       "state": {
         "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -84.67521400097758,
           0,
-          -77.47524343896657
+          0,
+          0
         ],
         "heading": 0,
         "meshes": 4,
         "triangles": 1458,
         "bounds": {
           "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -54.96605682373047,
-            14.161346810394289,
+            -4.189009189605713,
             -41.199405670166016
           ],
           "max": [
             13.78326416015625,
-            331.8113545351562,
+            313.46099853515625,
             14.424424171447754
           ]
         },
-        "reviewGroundY": 14.811347000000001,
+        "reviewGroundY": -3.539009,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "83e5c20b-333d-4579-8b0d-64acf8c2adb4",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "9690a162-0176-4c3d-a788-af8c7c3e174f",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "d41fec09-8d8f-4272-b787-3cd188957425",
+          "worldgen:matgraph:molen.worldgen.material.window_grid": "045f4ada-23ef-4e6c-84cb-f017bf25c7bd"
         },
         "loads": [
           "molen.worldgen.structure.hhhr_tower"
         ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
+          "molen.worldgen.material.metal_painted": 1,
           "molen.worldgen.material.window_grid": 1
         },
         "draws": 5,
-        "renderedTriangles": 1460
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:457e9beb87c923598771b87c96b5f26369a351ea10d2b79589b4c9aaa40b44dd",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.hhhr_tower",
-        "mode": "geographic-flat-terrain",
-        "placementId": "hhhr-tower",
-        "position": [
-          -84.67521400097758,
-          0,
-          -77.47524343896657
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 1458,
-        "bounds": {
-          "min": [
-            -54.96605605725199,
-            14.161346435546875,
-            -41.199406494386494
-          ],
-          "max": [
-            13.783266833983362,
-            331.81134033203125,
-            14.424422393552959
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -54.96605682373047,
-            14.161346810394289,
-            -41.199405670166016
-          ],
-          "max": [
-            13.78326416015625,
-            331.8113545351562,
-            14.424424171447754
-          ]
-        },
-        "reviewGroundY": 14.811347000000001,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "4b388469-b854-4af7-b7c3-036c7ffa9a1f",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "cb025a73-2b99-41b1-a077-c83a329d7f1f",
-          "worldgen:matgraph:molen.worldgen.material.metal_stainless": "3a3cfd34-553b-4413-b792-85b94e09597e",
-          "worldgen:matgraph:molen.worldgen.material.window_grid": "aa616efa-eb55-49e9-8422-932cc14b231a"
-        },
-        "loads": [
-          "molen.worldgen.structure.hhhr_tower"
-        ],
-        "selectionBounds": [
-          55.28002019508948,
-          25.220766127542795,
-          55.28129120490997,
-          25.221915969962232
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "hhhr-tower"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_travertine": 1,
-          "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.concrete_panel": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_stainless": 1,
-          "molen.worldgen.material.window_grid": 1
-        },
-        "draws": 6,
         "renderedTriangles": 1460
       }
     }

@@ -16,6 +16,8 @@ export const surfaces = {
 const tones = ['a09579', 'a09886', '968e75', 'ab9d80'].map(rgb);
 const pale = rgb('ab9f8a'),
   dark = rgb('8e846f');
+/** Meters the walls go on into the ground, with the same batter, for ground lower than the sampled one. */
+const footing = 1.8;
 const average = ([x, z], [a, b]) => [(x + a) * 0.5, (z + b) * 0.5];
 const unit = ([x, z]) => {
   const n = Math.hypot(x, z);
@@ -42,9 +44,10 @@ function wall(out, raw, width, letter, detail, gate, closed) {
       ),
     );
     const w = width * 0.5;
+    const spread = footing / (cap - base);
     return [
-      plane(p, n, w, base),
-      plane(p, n, -w, base),
+      plane(p, n, w * (1 + 0.31 * spread), base - footing),
+      plane(p, n, -w * (1 + 0.24 * spread), base - footing),
       plane(p, n, w * 0.69, cap),
       plane(p, n, -w * 0.76, cap),
     ];
@@ -58,10 +61,10 @@ function wall(out, raw, width, letter, detail, gate, closed) {
         center = f.length * gate[1];
       const l = center - 0.54,
         r = center + 0.54,
-        base = (a[1] + c[1]) * 0.5,
+        base = (path[i][2] + path[i + 1][2]) * 0.5,
         H = (A[1] + C[1]) * 0.5;
-      fbox(out, 'rubble', f, 0, l, base - 0.21, H, -width * 0.5, width * 0.5, tone);
-      fbox(out, 'rubble', f, r, f.length, base - 0.21, H, -width * 0.5, width * 0.5, tone);
+      fbox(out, 'rubble', f, 0, l, base - footing, H, -width * 0.5, width * 0.5, tone);
+      fbox(out, 'rubble', f, r, f.length, base - footing, H, -width * 0.5, width * 0.5, tone);
       fbox(
         out,
         'crest',
@@ -81,7 +84,7 @@ function wall(out, raw, width, letter, detail, gate, closed) {
           f,
           u - 0.57,
           u + 0.57,
-          base - 0.18,
+          base - footing,
           base + 0.74,
           width * 0.48,
           width * 0.74,
@@ -100,7 +103,7 @@ function wall(out, raw, width, letter, detail, gate, closed) {
       const k = Math.floor(f.length / 2.65);
       for (let j = 0; j < k; j++) {
         const u = (f.length * (j + 0.56)) / k;
-        const mid = a[1] + ((c[1] - a[1]) * u) / f.length;
+        const mid = path[i][2] + ((path[i + 1][2] - path[i][2]) * u) / f.length;
         const M = Math.min(0.65 + (i % 3) * 0.13, (f.length / k) * 0.39);
         fbox(
           out,
@@ -108,7 +111,7 @@ function wall(out, raw, width, letter, detail, gate, closed) {
           f,
           u - M,
           u + M,
-          mid - 0.12,
+          mid - 0.7,
           mid + 0.35 + (i % 3) * 0.087,
           width * 0.41,
           width * 0.67,
@@ -125,9 +128,18 @@ function wall(out, raw, width, letter, detail, gate, closed) {
   }
 }
 
+/** Two mapped ways follow one wall point for point: draw it once, from the longer way. */
+const drawnTwice = (g) =>
+  site.groups.some(
+    (other) =>
+      other.outer.length > g.outer.length &&
+      g.outer.every(([x, z]) => other.outer.some(([u, v]) => u === x && v === z)),
+  );
+
 function build(mesh, detail) {
   const out = withFootprintCaps(mesh);
   for (const [i, g] of site.groups.entries()) {
+    if (drawnTwice(g)) continue;
     wall(out, g.outer, g.width, i, detail, g.gate, g.closed !== false);
     for (const [j, r] of g.rooms.entries()) {
       if (detail || j === 0)

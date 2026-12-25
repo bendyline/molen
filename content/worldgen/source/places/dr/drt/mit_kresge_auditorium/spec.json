@@ -9,7 +9,7 @@
     "longitude": -71.09507,
     "latitude": 42.35818
   },
-  "visualBrief": "Three-point thin-shell roof over the central auditorium. Copper cladding on the curve of the restored roof. Tall glazed entrance under the concrete rim facing the MIT Chapel.",
+  "visualBrief": "An eighth of a sphere on three points: a green copper roof with standing seams that run up to three ridges, a pale edge beam with gray flashing, and dark glass walls with fine light bars set back under the three arches.",
   "nativeAxes": {
     "up": "+Y",
     "front": "The entrance on the east side toward Saarinen’s chapel",
@@ -66,83 +66,90 @@
             "localRef": "palette:#ffffff",
             "name": "auditorium curtain wall",
             "slot": "window",
-            "alphaMode": "BLEND",
-            "doubleSided": true,
-            "baseColorFactor": [
-              0.59,
-              0.71,
-              0.71,
-              0.66
-            ],
-            "roughness": 0.23,
-            "metallic": 0.04
+            "roughness": 0.2,
+            "metallic": 0.1
           }
         }
       }
     }
   },
   "limitations": [
-    "Shell outline and site slab dimensions are approximate pending the exact mapped footprint. Internal acoustic rigging, seating and chapel are excluded."
+    "Bays and bars of the glass walls are counted on photographs of the front; the two rear walls repeat them without doors.",
+    "The brick terrace round the building, its steps and the interior are left out."
   ],
   "qaCameras": [
     {
-      "name": "east entrance under the concrete shell",
+      "name": "from-the-kresge-oval",
       "position": [
-        43,
-        23,
-        57
+        0,
+        1.8,
+        72
       ],
       "lookAt": [
         0,
-        6,
+        5.5,
         0
       ],
-      "fov": 49
+      "fov": 44
     },
     {
-      "name": "three-point copper roof",
+      "name": "corner-and-ridge",
       "position": [
-        -47,
-        39,
-        -40
+        -42,
+        1.8,
+        28
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -6,
+        6,
+        8
       ],
-      "fov": 49
+      "fov": 58
     },
     {
-      "name": "glass façade and ribs",
+      "name": "entrance-side",
       "position": [
-        0,
-        15,
-        58
+        30,
+        1.8,
+        38
+      ],
+      "lookAt": [
+        13,
+        5,
+        12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "copper-roof",
+      "position": [
+        -34,
+        46,
+        44
       ],
       "lookAt": [
         0,
-        6,
+        5,
         0
       ],
-      "fov": 51
+      "fov": 50
     }
   ],
   "size": [
-    50.6483039855957,
-    15.709999769926071,
-    50.69560241699219
+    51.0904426574707,
+    15.799999922513962,
+    49.03000068664551
   ],
   "actualBounds": {
     "min": [
-      -25.32415199279785,
+      -25.54522132873535,
       -0.4699999988079071,
-      -29.142086029052734
+      -29.139123916625977
     ],
     "max": [
-      25.32415199279785,
-      15.239999771118164,
-      21.553516387939453
+      25.54522132873535,
+      15.329999923706055,
+      19.89087677001953
     ]
   },
   "sharedSurfaces": [
@@ -168,10 +175,10 @@
     }
   ],
   "mesh": {
-    "triangles": 5811,
-    "vertices": 17001,
+    "triangles": 7980,
+    "vertices": 16026,
     "materials": 5,
-    "bytes": 685036,
-    "sha256": "sha256:8217ca58b3b89744376395b9e2dae6ad271938fe1c9a917f5924ed90450061e4"
+    "bytes": 675952,
+    "sha256": "sha256:2501775883b5b32e08d55d7579faa268bf73ee0ee9e49b1edfcd5980e4536fa5"
   }
 }

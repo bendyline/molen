@@ -1,0 +1,165 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rogers_centre_toronto",
+  "inputHash": "sha256:be66806ead529ea7781fb9cd914a4e4edd981a2197ae3c3952820a15acd437aa",
+  "sourceHash": "sha256:69c9e0ef4dbf7ba99454e2541becabb32734b0b5b995ca6c5f826fe78386c484",
+  "runtimeHash": "sha256:03ac524006219bdd8a34b9ee0b35b824fa78e3c2302b99f10175d62f8ae5621d",
+  "placementHash": "sha256:2b59dd37bbbef76f48d20bc6c0fe580c7451b3fcda9623619c76bbdf7d87f8fe",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "toronto.rogers.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "toronto.rogers.centre",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -164.5,
+    "baseElevation": 82.12,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 87.28,
+    "siteGrades": [],
+    "planM2": 44457,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.965,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/7969701",
+          "id": 35184380058533,
+          "areaM2": 41627,
+          "covered": 1
+        },
+        {
+          "osm": "way/1104122006",
+          "id": 35185476210838,
+          "areaM2": 32381,
+          "covered": 1
+        },
+        {
+          "osm": "way/1104121991",
+          "id": 35185476210823,
+          "areaM2": 1734,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1104121997",
+          "id": 35185476210829,
+          "areaM2": 1119,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1104122003",
+          "id": 35185476210835,
+          "areaM2": 909,
+          "covered": 1
+        },
+        {
+          "osm": "way/1104121992",
+          "id": 35185476210824,
+          "areaM2": 877,
+          "covered": 1
+        },
+        {
+          "osm": "way/1104121995",
+          "id": 35185476210827,
+          "areaM2": 801,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1104122005",
+          "id": 35185476210837,
+          "areaM2": 803,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1103701207",
+          "id": 35185475790039,
+          "areaM2": 829,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/1103701208",
+          "id": 35185475790040,
+          "areaM2": 734,
+          "covered": 1
+        },
+        {
+          "osm": "way/1104121999",
+          "id": 35185476210831,
+          "areaM2": 709,
+          "covered": 1
+        },
+        {
+          "osm": "way/1104121994",
+          "id": 35185476210826,
+          "areaM2": 355,
+          "covered": 0.97
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184407533011,
+        "osm": "way/35444179",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184380058012,
+        "osm": "way/7969180",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 68
+      },
+      {
+        "id": 35185476210834,
+        "osm": "way/1104122002",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 23
+      },
+      {
+        "id": 35184406170399,
+        "osm": "way/34081567",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 41
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.35,
+      "gapP95": 8.32,
+      "gapMax": 37.57,
+      "zeroMin": -8.63,
+      "zeroP50": -5.78,
+      "zeroMax": 2.43,
+      "floatingRimShare": 0.34
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 82.67,
+      "groundAtAnchor": 87.56,
+      "gapP50": -8.2,
+      "gapMax": 37.76,
+      "zeroMin": -8.29,
+      "zeroP50": -4.62,
+      "zeroMax": 2.11,
+      "floatingRimShare": 0.34
+    }
+  },
+  "notes": "Plan overlap with mapped way 7969701 is 0.965 and the centres lie 0.6 m apart. The model takes the place of the mapped building and covers all its parts. The CN Tower with its base stands about 50 m east of the wall, so the two do not touch. Model zero is tied to the southern paving; the terrain rises to the northern decks as in the survey, and the foundation reaches down to 4.2 m below zero. The parts without ground contact are canopies and projecting fin heads. The mapped paths inside the plan pass under the canopies."
+}

@@ -373,7 +373,11 @@ function lightsAndRibs(out, section, lane, d, medianSide) {
   const small = lane.halfWidth < 5,
     step = d === 2 ? 96 : 47;
   const offset = (lane.halfWidth - 0.19) * medianSide;
+  // A pole stands on the parapet: none where the parapet is open for a joining deck.
+  const open = (s) =>
+    lane.barrierOpenings?.some(([side, a, b]) => side === medianSide && s >= a && s <= b);
   for (let s = Math.ceil(lane.from / step) * step + 3; s < lane.to - 0.5; s += step) {
+    if (open(s)) continue;
     const row = at(lane, s),
       dir = Math.sign(offset);
     const toe = point(row, offset, 0.69),

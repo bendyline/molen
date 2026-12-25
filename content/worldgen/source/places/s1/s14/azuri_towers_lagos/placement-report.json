@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.azuri_towers_lagos",
+  "inputHash": "sha256:fc19c726ffa42687562e8c992619a2559d7848ef372e58d5617270136ebf9cd6",
+  "sourceHash": "sha256:d69a886807c8ba3fa681a126420ed042077e855ff5d8443070caf13d7b77a3d6",
+  "runtimeHash": "sha256:b5ce1af2a84892c9cb799dccfa6171529f4aad1b61982d82c72f589aa54ba55e",
+  "placementHash": "sha256:be138867822e103e2c309951a62669364a3b7612725a2688e6044a5b3eb9ffa6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "azuri.towers.lagos",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "azuri.towers.lagos",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 25.8,
+    "baseElevation": 0.36,
+    "groundAtAnchor": -0.08,
+    "siteGrades": [],
+    "planM2": 10360,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.319,
+      "modelOutsideMapped": 0.68,
+      "centroidOffsetM": 3.7,
+      "buildings": [
+        {
+          "osm": "way/743462617",
+          "id": 35185115551449,
+          "areaM2": 1204,
+          "covered": 1
+        },
+        {
+          "osm": "way/743462616",
+          "id": 35185115551448,
+          "areaM2": 1192,
+          "covered": 1
+        },
+        {
+          "osm": "way/743462618",
+          "id": 35185115551450,
+          "areaM2": 910,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.87,
+      "gapP95": -0.76,
+      "gapMax": -0.76,
+      "zeroMin": 0.28,
+      "zeroP50": 0.33,
+      "zeroMax": 0.44,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0.36,
+      "groundAtAnchor": 0,
+      "gapP50": -0.84,
+      "gapMax": -0.84,
+      "zeroMin": 0.34,
+      "zeroP50": 0.36,
+      "zeroMax": 0.36,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The three towers stand on their three mapped outlines, all covered completely. The overlap is only 0.32 because the map has no outline for the podium that joins them. The podium stays inside the mapped parcel, about 14 m from the road in the east, and no road or generic building lies inside. The ground floor stands 0.3 to 0.4 m over the open terrain and the walls run at least 0.76 m into the ground on both terrains."
+}

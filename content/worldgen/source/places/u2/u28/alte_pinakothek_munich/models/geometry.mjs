@@ -17,10 +17,14 @@ const c={
  seam:[.887,.674,.531],sand:[.567,.582,.518],darkSand:[.487,.506,.452],trim:[.756,.749,.656],
  copper:[.299,.371,.354],cap:[.367,.429,.407],iron:[.293,.317,.3],glass:[.385,.438,.464],
  lowGlass:[.315,.355,.367],glassSky:[.513,.652,.68],rail:[.413,.432,.435],door:[.46,.346,.274],
- steps:[.72,.697,.647],
+ steps:[.72,.697,.647],joint:[.36,.376,.33],southDoor:[.17,.21,.2],portal:[.2,.33,.36],
 };
 const {shell,entry}=fit;
 const {ring,eave}=shell;
+// Top of the stone foot, level with the sills of the lower windows (photograph of the east front, 2018).
+const foot=1.72;
+// The pale repair of the south front covers bays 11 to 19 of 25, from the ground to the eaves (photograph of 2018).
+const repaired=[47.3,90.9];
 const next=(r,i)=>r[(i+1)%r.length];
 const on=([x,z],h)=>[x,h,z];
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
@@ -67,14 +71,17 @@ function windowArch(out,f,x,w,lo,sp,detail,plain=false){
   if(!plain)rect(out,'cornice',f,x-w-.192,x+w+.192,lo-.166,lo-.055,c.trim,.126);
  }
 }
-function shellWalls(out){
+function shellWalls(out,detail){
  for(const [i,a] of ring.entries()){
   const b=next(ring,i);
-  wall(out,'stone',a,b,shell.base,3.45,c.darkSand);
-  wall(out,'brick',a,b,3.45,eave, i===8?c.original:i===2?c.north:c.west);
+  wall(out,'stone',a,b,shell.base,foot,c.darkSand);
+  wall(out,'brick',a,b,foot,eave, i===8?c.original:i===2?c.north:c.west);
   const f=frame(b,a);
-  for(const [lo,hi,col] of [[3.39,3.60,c.sand],[9.08,9.30,c.trim],[17.49,17.64,c.trim],[18.33,18.67,c.sand]])
-   rect(out,'cornice',f.at,0,f.len,lo,hi,col,.034);
+  for(const [lo,hi,col] of [[foot-.1,foot+.12,c.sand],[9.08,9.30,c.trim],[17.49,17.64,c.trim],[18.33,18.67,c.sand]])
+   rect(out,'cornice',f.at,0,f.len,lo,hi,col,.07);
+  // Courses of the stone foot; the repair of the south front has none.
+  const spans=i===8?[[0,repaired[0]+1.7],[repaired[1]+.7,f.len]]:[[0,f.len]];
+  if(detail>1)for(const h of [-.72,.5])for(const [u,v] of spans)rect(out,'stone',f.at,u,v,h-.04,h+.04,c.joint,.03);
  }
  for(let i=0;i<shell.triangles.length;i+=3){
   const points=shell.triangles.slice(i,i+3).map(j=>on(ring[j],eave));
@@ -86,7 +93,7 @@ function repair(out,f,w,detail,strong){
  const points=[
   [x-22.6*w,eave-.33],[x-22.05*w,15.98],[x-20.81*w,14.69],
   [x-17.82*w,12.6],[x-16.09*w,10.69],[x-13.74*w,8.05],
-  [x-10.02*w,6.12],[x-8.01*w,3.62],[x+7.11*w,3.62],
+  [x-10.02*w,6.12],[x-8.01*w,1.95],[x+7.11*w,1.95],
   [x+11.86*w,5.99],[x+13.25*w,6.18],[x+15.9*w,9.91],
   [x+19.1*w,11.76],[x+18.83*w,13.06],[x+21.45*w,15.14],[x+22.3*w,eave-.34],
  ];
@@ -99,6 +106,19 @@ function repair(out,f,w,detail,strong){
    rect(out,'brick',f.at,u-.55,u+.65,13.94+(j%3)*.41,14.22+(j%3)*.41,c.seam,.052);
   }
  }
+}
+function southRepair(out,f,detail){
+ const [a,b]=repaired;
+ rect(out,'brick',f.at,a,b,9.2,eave-.34,c.repair,.037);
+ rect(out,'brick',f.at,a+1.7,b+.7,-2.6,9.2,c.repair,.037);
+ if(detail>1)for(let j=0;j<8;j++){
+  const u=a+3.1+j*5.1;
+  rect(out,'brick',f.at,u-.55,u+.65,8.1+(j%3)*.2,8.6+(j%3)*.2,c.seam,.052);
+ }
+ // Tall plain door in the middle bay.
+ const m=f.len/2;
+ rect(out,'iron',f.at,m-1.55,m+1.55,-2.2,5.6,c.southDoor,.13);
+ if(detail>1)for(const u of [-.52,.52])rect(out,'iron',f.at,m+u-.05,m+u+.05,-2.2,5.6,c.iron,.16);
 }
 function pilaster(out,p,u,lo,hi,detail,plain){
  if(plain){
@@ -115,33 +135,20 @@ function pilaster(out,p,u,lo,hi,detail,plain){
 function mainFacades(out,detail){
  const north=frame(ring[3],ring[2]);
  const south=frame(ring[9],ring[8]);
- repair(out,south,1,detail,true);
+ southRepair(out,south,detail);
  repair(out,north,.52,detail,false);
  const n=detail===0?12:25;
  for(const [f,front] of [[north,true],[south,false]]){
   for(let i=0;i<n;i++){
    const u=(i+.5)*f.len/n;
    const near=Math.abs(u-f.len/2);
-   const patch=near<(front?11.3:22.1);
-   if(!front||near>5.3){
-    windowArch(out,f.at,u,front?.78:.83,4.19,6.49,detail,patch);
+   const patch=front?near<11.3:u>repaired[0]&&u<repaired[1];
+   if(front?near>5.3:near>2){
+    windowArch(out,f.at,u,front?.78:.83,1.84,4.78,detail,patch);
     if(front&&detail>0)rect(out,'glazing',f.at,u-.57,u+.57,9.65,10.15,c.lowGlass,.092);
    }
    windowArch(out,f.at,u,front?.88:1.28,front?11.8:10.05,front?14.94:15.13,detail,patch);
-   if(!front && i<n-1)pilaster(out,f.at,(i+1)*f.len/n,9.63,17.22,detail,patch);
-  }
- }
-}
-function boxedRoof(out,span,roof,detail){
- const [a,b,c1,d]=span;
- const north=mix(a,b,.5),south=mix(d,c1,.5);
- face(out,'copper',[on(a,eave+.015),on(north,roof),on(south,roof),on(d,eave+.015)],c.copper,true);
- face(out,'copper',[on(north,roof),on(b,eave+.015),on(c1,eave+.015),on(south,roof)],c.cap,true);
- face(out,'brick',[on(b,eave),on(a,eave),on(north,roof)],c.north);
- face(out,'brick',[on(d,eave),on(c1,eave),on(south,roof)],c.west);
- if(detail>0){
-  for(const [p,q,y] of [[a,north,roof],[b,north,roof],[d,south,roof],[c1,south,roof]]){
-   tube(out,'cornice',on(p,eave+.035),on(q,y+.025),.083,c.trim,5);
+   if(!front && i<n-1)pilaster(out,f.at,(i+1)*f.len/n,patch?.4:9.63,17.22,detail,patch);
   }
  }
 }
@@ -150,77 +157,96 @@ function deckStrip(out,name,row,between,col){
  const [X,Z,H]=between;
  face(out,name,[[x[0],h,z],[x[1],h,z],[X[1],H,Z],[X[0],H,Z]],col,true);
 }
+// Roof steps above the eaves, taken from the open LoD2 building model: the outer strips rise 0.8 m to a brick attic,
+// the attic is 3.9 m high, and the glazed ridge stands 7.6 m above the eaves. The end blocks repeat the same steps.
+const attic={foot:eave+.8,top:eave+4.7,glass:eave+6.1,ridge:eave+7.6,north:6.4,south:-7.3};
+/** A hipped slab from one rectangle to a smaller one above it. */
+function hips(out,name,[x0,x1,z0,z1],low,[X0,X1,Z0,Z1],high,col){
+ const A=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],B=[[X0,Z0],[X1,Z0],[X1,Z1],[X0,Z1]];
+ for(let i=0;i<4;i++){
+  const j=(i+1)%4;
+  const p=[on(A[i],low),on(A[j],low),on(B[j],high),on(B[i],high)].filter((v,k,all)=>all.findIndex(q=>q.every((n,m)=>Math.abs(n-v[m])<1e-6))===k);
+  face(out,name,p,i%2?c.copper:col,true);
+ }
+}
+function flat(out,name,[x0,x1,z0,z1],y,col){face(out,name,[on([x0,z0],y),on([x1,z0],y),on([x1,z1],y),on([x0,z1],y)],col,true);}
+function endBlock(out,x0,x1,north,south,detail){
+ const z1=attic.north+6.8,z0=attic.south-6.9,m=(x0+x1)/2;
+ for(const [lo,hi] of [[z1,north],[south,z0]]){
+  const mz=(lo+hi)/2,hole=[m-2.9,m+2.9,mz-2.9,mz+2.9];
+  hips(out,'copper',[x0,x1,lo,hi],eave+.02,hole,eave+1.3,c.cap);
+  flat(out,'sky',hole,eave+1.3,c.glassSky);
+ }
+ for(const [a,b] of [[[x0,z0],[x1,z0]],[[x1,z0],[x1,z1]],[[x1,z1],[x0,z1]],[[x0,z1],[x0,z0]]]){
+  wall(out,'brick',a,b,eave,attic.top,c.west);
+  if(detail>0)wall(out,'cornice',a.map((v,i)=>v+(i?Math.sign(v)*.05:Math.sign(v-m)*.05)),b.map((v,i)=>v+(i?Math.sign(v)*.05:Math.sign(v-m)*.05)),attic.top-.55,attic.top,c.trim);
+ }
+ const inner=[x0+4,x1-4,z0+4,z1-4],ridge=[m,m,z0+7.7,z1-7.3];
+ hips(out,'copper',[x0-.3,x1+.3,z0-.3,z1+.3],attic.top,inner,attic.glass,c.cap);
+ hips(out,'sky',inner,attic.glass,ridge,attic.ridge,c.glassSky);
+}
 function roofs(out,detail){
- boxedRoof(out,ring.slice(4,8),22.24,detail);
- boxedRoof(out,[ring[0],ring[1],ring[10],ring[11]],22.12,detail);
- const x=[-60.25,59.15];
- const lower=[x,14.234,eave+.021],ridge=[x,5.79,22.42];
- deckStrip(out,'copper',lower,ridge,c.cap);
- deckStrip(out,'copper',[x,-14.427,eave+.008],[x,-5.79,22.42],c.copper);
- deckStrip(out,'copper',ridge,[x,-5.79,22.42],c.copper);
- const n=11;
- for(let i=0;i<n;i++){
-  const m=-51.93+i*10.36,z=.13,d=2.55,w=3.96;
-  const at=(u,h,v)=>[m+u,h,z+v];
-  const zones=[
-   [at(-w,22.36,d),at(w,22.36,d),at(w,24.24,d),at(-w,24.24,d)],
-   [at(w,22.36,-d),at(-w,22.36,-d),at(-w,24.24,-d),at(w,24.24,-d)],
-   [at(-w,24.24,d),at(w,24.24,d),at(w,25,0),at(-w,25,0)],
-   [at(w,24.24,-d),at(-w,24.24,-d),at(-w,25,0),at(w,25,0)],
-  ];
-  zones.slice(0,2).forEach(q=>face(out,'sky',q,c.glassSky));
-  zones.slice(2).forEach(q=>face(out,'sky',q,c.glassSky,true));
-  for(const s of [-1,1]){
-   const panel=[at(s*w,22.36,-d),at(s*w,22.36,d),at(s*w,24.24,d),at(s*w,24.24,-d)];
-   face(out,'copper',s<0?panel:panel.toReversed(),c.cap);
-   const pt=[at(s*w,24.24,-d),at(s*w,24.24,d),at(s*w,25,0)];
-   face(out,'copper',s<0?pt:pt.toReversed(),c.cap);
-  }
-  if(detail>0){
-   tube(out,'iron',at(-w,24.983,0),at(w,24.983,0),.017,c.rail,5);
-   for(const t of detail>1?[-2.64,-1.32,0,1.32,2.64]:[-2.14,0,2.14]){
-    for(const s of [-1,1])tube(out,'iron',at(t,24.979,0),at(t,24.233,s*d),.021,c.rail,4);
-   }
-  }
+ endBlock(out,59.4,75.25,26.6,-26.5,detail);
+ endBlock(out,-76.05,-60.35,26.05,-27,detail);
+ const x=[-60.4,59.45],mid=(attic.north+attic.south)/2;
+ deckStrip(out,'copper',[x,14.25,eave+.02],[x,attic.north,attic.foot],c.cap);
+ deckStrip(out,'copper',[x,-14.47,eave+.02],[x,attic.south,attic.foot],c.copper);
+ for(const [z,s,col] of [[attic.north,1,c.north],[attic.south,-1,c.original]]){
+  const a=[x[0],z],b=[x[1],z];
+  if(s>0)wall(out,'brick',b,a,attic.foot-.05,attic.top,col);else wall(out,'brick',a,b,attic.foot-.05,attic.top,col);
+  // The light repair brick of the south front continues in the attic above it.
+  if(s<0)wall(out,'brick',[-31.9,z-.05],[11.7,z-.05],attic.foot,attic.top-.6,c.repair);
+  if(detail>0){const q=z+s*.07;if(s>0)wall(out,'cornice',[x[1],q],[x[0],q],attic.top-.5,attic.top,c.trim);else wall(out,'cornice',[x[0],q],[x[1],q],attic.top-.5,attic.top,c.trim);}
+  deckStrip(out,'copper',[x,z+s*.3,attic.top],[x,mid+s*2.9,attic.glass],s>0?c.cap:c.copper);
+  deckStrip(out,'copper',[x,mid+s*2.9,attic.glass],[x,mid,attic.ridge],s>0?c.cap:c.copper);
+ }
+ // Seven glazed sections lie along the ridge; the ends and widths are read from the 2024 orthophoto.
+ for(const [a,b] of [[45.5,59],[27.7,43.3],[13,24.1],[-11.9,9.4],[-26.8,-15],[-46,-29.5],[-60,-50]]){
+  for(const s of [1,-1])deckStrip(out,'sky',[[a,b],mid+s*2.75,attic.glass+.13],[[a,b],mid+s*.12,attic.ridge+.0],c.glassSky);
+  if(detail<2)continue;
+  const n=Math.max(3,Math.round((b-a)/2.6));
+  for(let i=0;i<=n;i++)for(const s of [1,-1])
+   tube(out,'iron',[a+(b-a)*i/n,attic.glass+.15,mid+s*2.75],[a+(b-a)*i/n,attic.ridge+.03,mid+s*.12],.04,c.rail,4);
  }
 }
 function ends(out,detail){
  for(const [a,b,side] of [[ring[6],ring[5],-1],[ring[0],ring[11],1]]){
   const f=frame(a,b),m=f.len*.5;
-  for(const u of [m-21.3,m-15.14,m-9.12,m+8.93,m+15.04,m+21.23]){
-   if(side<0)windowArch(out,f.at,u,1.09,-.58,2.01,detail);
-   else windowArch(out,f.at,u,.86,4.33,6.88,detail);
-   windowArch(out,f.at,u,1.03,11.58,14.36,detail);
-   if(detail>0)pilaster(out,f.at,u+2.19,9.57,17.37,detail,false);
+  // The 2018 photograph of the east front fixes these bays: five tall arches in the middle, of which only the outer two
+  // are glazed, one bricked arch in each wing, and five lunettes in the attic above.
+  for(const u of [-20.3,-11.2,-5.4,5.4,10.9,20.3])windowArch(out,f.at,m+u,1.02,1.8,4.78,detail);
+  for(const u of [-19.6,-5.15,0,5.15,19.6]){
+   if(detail>0)arch(out,f.at,m+u,1.78,10.05,14.45,detail,'cornice',c.trim,.044);
+   arch(out,f.at,m+u,1.58,10.2,14.45,detail,'brick',c.repair,.086);
   }
-  arch(out,f.at,m,4.57,11.55,11.72,detail,'cornice',c.trim,.074);
-  arch(out,f.at,m,4.25,11.72,11.81,detail,'glazing',c.glass,.131);
-  if(detail>0){
-   for(const x of [-2.34,-1.18,0,1.18,2.34])rect(out,'iron',f.at,m+x-.05,m+x+.05,11.72,15.06,c.iron,.144);
+  for(const u of [-10.3,10.3])windowArch(out,f.at,m+u,1.58,10.2,14.45,detail);
+  for(const u of [-10.3,-5.15,0,5.15,10.3]){
+   if(detail>0)arch(out,f.at,m+u,1.86,eave+1.1,eave+1.2,detail,'cornice',c.trim,.12);
+   arch(out,f.at,m+u,1.62,eave+1.24,eave+1.26,detail,'glazing',c.glass,.17);
   }
-  const y=side<0?entry.east.threshold:1.3;
-  arch(out,f.at,m,2.43,y,3.28,detail,'cornice',c.trim,.16);
-  arch(out,f.at,m,2.02,y+.026,3.23,detail,side<0?'glazing':'oak',side<0?c.glass:c.door,.195);
-  if(side<0){
-   // The extant Klenze portal has divided blue glazing, a pale pediment and a banded plinth.
-   face(out,'cornice',[[m-2.96,5.23],[m+2.96,5.23],[m,6.02]].map(([u,h])=>f.at(u,h,.153)),c.trim);
-   if(detail>1){
-    for(const [lo,hi] of [[-2.48,-2.39],[-1.71,-1.62],[-.95,-.86]]){
-     for(const [left,right] of [[.18,m-2.64],[m+2.64,f.len-.18]])
-      rect(out,'cornice',f.at,left,right,lo,hi,c.sand,.077);
-    }
-    for(const q of [-1.16,0,1.16])rect(out,'iron',f.at,m+q-.045,m+q+.045,y+.08,3.05,c.iron,.217);
-    for(const h of [-1.41,-.36,.71,1.78,2.91])rect(out,'iron',f.at,m-1.98,m+1.98,h-.024,h+.024,c.iron,.211);
-   }
+  if(detail>0)for(const u of [-7.7,-2.6,2.6,7.7])pilaster(out,f.at,m+u,9.57,17.37,detail,false);
+  if(side>0){
+   // The ground runs level along the west front, without steps to a door.
+   windowArch(out,f.at,m,1.02,1.8,4.78,detail);
+   continue;
   }
-  if(detail>0)pilaster(out,f.at,m-2.86,y,8.4,detail,false);
-  if(detail>0)pilaster(out,f.at,m+2.86,y,8.4,detail,false);
+  // The Klenze portal: a 3 m wide double door with a fan light, a pale surround and a pediment.
+  const y=entry.east.threshold;
+  arch(out,f.at,m,1.95,y,4.6,detail,'cornice',c.trim,.16);
+  arch(out,f.at,m,1.5,y+.026,4.6,detail,'glazing',c.portal,.195);
+  face(out,'cornice',[[m-2.96,6.62],[m+2.96,6.62],[m,7.5]].map(([u,h])=>f.at(u,h,.153)),c.trim);
+  if(detail>1){
+   for(const q of [-1.42,0,1.42])rect(out,'iron',f.at,m+q-.045,m+q+.045,y+.08,4.6,c.iron,.217);
+   for(const h of [1.2,1.88,2.56,3.24,3.92,4.6])rect(out,'iron',f.at,m-1.48,m+1.48,h-.024,h+.024,c.iron,.211);
+  }
+  if(detail>0)pilaster(out,f.at,m-2.2,y,6.6,detail,false);
+  if(detail>0)pilaster(out,f.at,m+2.2,y,6.6,detail,false);
  }
  for(const [a,b] of [[ring[5],ring[4]],[ring[7],ring[6]],[ring[1],ring[0]],[ring[11],ring[10]]]){
   const f=frame(a,b);
   for(const t of [.25,.50,.75]){
    const u=f.len*t;
-   windowArch(out,f.at,u,.84,4.17,6.44,detail);
+   windowArch(out,f.at,u,.84,1.84,4.78,detail);
    windowArch(out,f.at,u,1.15,10.97,14.37,detail);
   }
  }
@@ -267,9 +293,20 @@ function northStairs(out,detail){
  swept(out,start,middle,detail,detail===0?1:3,true);
  swept(out,middle,foot,detail,1);
  swept(out,foot,toe,detail,detail===0?3:7,true);
+ for(let j=1;j<toe.length;j++){
+  const a=toe[j-1],b=toe[j];
+  face(out,'stone',[[a[0],toe[0][1]-1.1,a[2]],[b[0],toe[0][1]-1.1,b[2]],b,a],c.sand);
+ }
  for(const idx of [0,2]){
   const p=upper[idx],q=toe[idx],s=start[idx];
   const off=idx===0?-.15:.15;
+  // Close the sides under the treads, down into the lawn.
+  const sill=toe[idx][1]-1.1,side=[p,s,middle[idx],foot[idx],q];
+  for(let k=1;k<side.length;k++){
+   const a=side[k-1],b=side[k],under=k===2||k===4?.2:.01;
+   const cheek=[[a[0],sill,a[2]],[b[0],sill,b[2]],[b[0],b[1]-.01,b[2]],[a[0],a[1]-under,a[2]]];
+   face(out,'stone',idx===0?cheek:cheek.toReversed(),c.sand);
+  }
   face(out,'cornice',[[p[0]+off,p[1]-.48,p[2]],[p[0]+off,p[1]-.48,s[2]],[p[0]+off,p[1]+.063,s[2]],[p[0]+off,p[1]+.063,p[2]]],c.sand);
   if(detail>0){
    const high=[s[0],s[1]+.925,s[2]],low=[q[0],q[1]+.888,q[2]-.11];
@@ -292,7 +329,10 @@ function ramp(out,detail){
  face(out,'cornice',[start[0],start[2],S,W],c.steps,true);
  face(out,'cornice',[W,S,E,N],c.steps,true);
  face(out,'cornice',[N,[X,q.threshold,Z-w],[X,q.threshold,Z+w],S],c.steps,true);
- const skirt=(a,b)=>face(out,'stone',[[a[0],a[1]-.58,a[2]],[b[0],b[1]-.58,b[2]],b,a],c.sand);
+ // The skirts go down into the lawn.
+ const drop=1.6;
+ const skirt=(a,b)=>face(out,'stone',[[a[0],a[1]-drop,a[2]],[b[0],b[1]-drop,b[2]],b,a],c.sand);
+ skirt(start[2],start[0]);
  skirt(start[0],W);
  skirt(S,start[2]);
  skirt(W,N);
@@ -316,10 +356,22 @@ function eastStairs(out,detail){
  const landing=start.map(([x,y,z])=>[x-.76,y,z]);
  const toe=e.toe.map(([x,z,y])=>[x,y+.035,z]);
  swept(out,start,landing,detail,1);
- swept(out,landing,toe,detail,detail===0?2:6);
+ swept(out,landing,toe,detail,detail===0?3:12);
+ // Close the sides and the front of the flight, down into the lawn.
+ for(const i of [0,2]){
+  const [p,q,t]=[start[i],landing[i],toe[i]],low=t[1]-1.1;
+  for(const [a,b] of [[p,q],[q,t]]){
+   const cheek=[[a[0],low,a[2]],[b[0],low,b[2]],[b[0],b[1]-.01,b[2]],[a[0],a[1]-(b===t?.18:.01),a[2]]];
+   face(out,'stone',i===0?cheek:cheek.toReversed(),c.sand);
+  }
+ }
+ for(let i=1;i<toe.length;i++){
+  const [a,b]=[toe[i-1],toe[i]];
+  face(out,'stone',[[a[0],a[1]-1.1,a[2]],[b[0],b[1]-1.1,b[2]],b,a],c.sand);
+ }
 }
 function gallery(out,detail){
- shellWalls(out);
+ shellWalls(out,detail);
  roofs(out,detail);
  mainFacades(out,detail);
  ends(out,detail);

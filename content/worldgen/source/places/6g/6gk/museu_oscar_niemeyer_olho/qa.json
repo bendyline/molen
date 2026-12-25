@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.museu_oscar_niemeyer_olho",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d742786328661ebf269579ca9573eb48a8bc7cbef48132fc3718a8d3373bb03c",
+  "sourceHash": "sha256:28489c42add13b4f81744627771cff19d154969aaa6893751d0a3cbc2c00d2d7",
+  "runtimeHash": "sha256:3b0f9923d1902ee52ac0133487b90298079864be7f46ea70e54aabe6a466cc8e",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d1c3cfa80948014588f552b498fd1a11e2d2498ab7c9c4f94798e617a310dc70",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/street-side-with-ramp.png",
+      "shots/yellow-block-and-drawing.png",
+      "shots/roof-shell-from-above.png",
+      "shots/curved-ramp.png"
+    ],
+    "notes": "The old model was a shallow lens on a block turned the wrong way, with an invented square basin. The rebuilt eye has the high upper lid, the shallow lower lid, the thin white edge and the dark net of the street photographs, and it balances on the yellow block with the black strokes on its end walls. Two white ramps part near the street, as in the photograph and the museum's scale model. No holes or torn faces on the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:157f2110d6de106a2996e9354cf7ecdeb41dcf333cb12bfdb30f436ac83e4790",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/street-side-with-ramp.png",
+      "shots/shared/yellow-block-and-drawing.png",
+      "shots/shared/roof-shell-from-above.png",
+      "shots/shared/curved-ramp.png"
+    ],
+    "notes": "With the shared materials the glass stays nearly black behind a clean white edge, and the roof shows faint panel joints. The yellow block shows a small tile grid that is stronger than in the photographs. The strokes of the drawing stay sharp."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:bd0ac8805d3c4ce327e0f9e31f3cf443d500b008071b98822de8fd3d6d2a1e9d",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/street-side-with-ramp.png",
+      "medium-fi/yellow-block-and-drawing.png",
+      "medium-fi/roof-shell-from-above.png",
+      "medium-fi/curved-ramp.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Eye, yellow block and ramps read at street, block and skyline distance, at noon and late, in both modes. The skyline level drops the net and the drawing but keeps outline and colors, and the four transitions keep the shape."
+  },
+  "captureReportHash": "sha256:d1c3cfa80948014588f552b498fd1a11e2d2498ab7c9c4f94798e617a310dc70",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the Olho gallery with its support and ramps",
+    "notes": "Length, depth and support size follow the map and the engineers; the outline matches two street photographs of 2025. The heights are read from photographs, and the drawing is reduced to a few strokes."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five CC BY and CC BY-SA photographs, published sizes, OpenStreetMap for the outline and the footbridges."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:a319d717f809a05fe9b2cb73d7ab8091748c32c7279fefc9ebbf2622f70a27f5",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:bc686c78883b3a6b454df9778b583d15e05bb409770a150b6784d9d67f9deeb2",
+        "bytes": 54304,
+        "gzipBytes": 11158,
+        "triangles": 676,
+        "cpuBytes": 52872,
+        "gpuBytes": 52872,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a4ed3016b12ea9a78f44f3c64ac4a54aa9bac0ad3349e77a979ff316a96dd1ac",
+        "bytes": 95224,
+        "gzipBytes": 24200,
+        "triangles": 1212,
+        "cpuBytes": 87948,
+        "gpuBytes": 87948,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:5f19b08e9bf14e5b852bc17dc964f7c401d680e92a91c30b5b79f7dd0d4aca9a",
+        "bytes": 224504,
+        "gzipBytes": 57293,
+        "triangles": 2629,
+        "cpuBytes": 221088,
+        "gpuBytes": 221088,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5f19b08e9bf14e5b852bc17dc964f7c401d680e92a91c30b5b79f7dd0d4aca9a",
+        "bytes": 224504,
+        "gzipBytes": 57293,
+        "triangles": 2629,
+        "cpuBytes": 221088,
+        "gpuBytes": 221088,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/street-side-with-ramp.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Shell heights are read from photographs and may be off by 1 to 2 m.",
+    "The ramp heights and the door in the block are estimates; a parapet crosses the short branch to that door.",
+    "Ground heights come from open terrain tiles, not a survey."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d742786328661ebf269579ca9573eb48a8bc7cbef48132fc3718a8d3373bb03c",
+    "sourceHash": "sha256:28489c42add13b4f81744627771cff19d154969aaa6893751d0a3cbc2c00d2d7",
+    "runtimeHash": "sha256:3b0f9923d1902ee52ac0133487b90298079864be7f46ea70e54aabe6a466cc8e",
+    "placementHash": "sha256:8b5875675d68a11a8dd88812594661dfc3591b330be0e2f6bf0652636a07f35e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "museu.oscar.niemeyer.olho",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:75eb0d4ab96a037cfc27c8aeca143320adfd8ef60e10dd14b326b4a9526d5902",
+    "notes": "The eye covers way 171653980; the overlap of 0.829 comes from the ramps, which run outside the building on the mapped footbridges. The generic building and the footbridge 172090936 are replaced, and no other path crosses the model. The red rim, up to 17.5 m high, is the overhanging shell. The yellow block stands in ground between 0.8 m below and 1.7 m above the basin level and reaches 3.4 m down. The ramp meets the street at its mapped end, and the outer ramp comes down to the mapped path beside the old museum."
+  }
+}

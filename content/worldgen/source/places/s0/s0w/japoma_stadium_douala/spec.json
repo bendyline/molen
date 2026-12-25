@@ -6,36 +6,36 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 9.82514,
-    "latitude": 4.00531
+    "longitude": 9.8251442,
+    "latitude": 4.0053067
   },
-  "visualBrief": "Open football and athletics bowl · Light translucent basket-weave roof and shell · Colored detached-looking concession pods",
+  "visualBrief": "Ring of 44 bulging membrane bays with slim lens-shaped openings between them · White arched canopies on columns all round the esplanade · Two tiers of red, green, yellow and beige seats over a red running track · Rows of lamps on the edge of the roof opening",
   "size": [
-    265.5091552734375,
-    47.80000019073486,
-    225.52227783203125
+    222.90048217773438,
+    52.75,
+    284.30120849609375
   ],
   "actualBounds": {
     "min": [
-      -132.75457763671875,
-      -4.300000190734863,
-      -112.76113891601562
+      -111.45024108886719,
+      -12.5,
+      -142.15060424804688
     ],
     "max": [
-      132.75457763671875,
-      43.5,
-      112.76113891601562
+      111.45024108886719,
+      40.25,
+      142.15060424804688
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal west toward the mapped sports-complex facilities",
-    "origin": "Building center at assumed grade"
+    "front": "+X east, +Z south; the long axis runs north to south",
+    "origin": "Middle of the mapped roof ring at esplanade level, 10.5 m above the pitch"
   },
   "sourceFacts": [
     "AECOM describes the 50,000-seat main arena and repeated precast structure with a porous basket-inspired envelope.",
-    "The architect describes beadwork-inspired concession pods and a translucent wire envelope. The contractor and government identify the main crowd venue separately from adjacent courts, training, aquatics and other facilities.",
-    "The steel construction case study reports westward site fall of 7 m, exposed diamonds and a membrane roof."
+    "The contractor and the government identify the main crowd venue separately from the adjacent courts, training, aquatics and other facilities.",
+    "Open photographs from 2021 to 2024 show the inside with two tiers, a running track, a membrane roof on girders and the arched canopies at the esplanade."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -45,7 +45,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -53,77 +53,103 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
     "https://aecom.com/projects/japoma-stadium-douala-cameroon/",
     "https://cisp.cachefly.net/assets/articles/attachments/78334_japoma.pdf#page=2",
     "https://www.spm.gov.cm/site/?q=fr%2Fnode%2F593",
-    "https://mapcarta.com/W533192151",
-    "https://whc.unesco.org/en/statesparties/cm/",
-    "https://www.promozioneacciaio.it/realizzazioni/japoma-stadium-complex/"
+    "https://www.promozioneacciaio.it/realizzazioni/japoma-stadium-complex/",
+    "https://commons.wikimedia.org/wiki/Category:Japoma_Stadium",
+    "https://www.openstreetmap.org/relation/7660121"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      9.82514,
-      4.00531
+      9.8251442,
+      4.0053067
     ],
-    "heading": -1.5707963267948966,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W533192151",
+    "source": "https://www.openstreetmap.org/relation/7660121",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named stadium way anchors the standalone main structure. Its exact signed perimeter and playing field axis remain pending."
+    "note": "Position and direction come from the mapped stadium, OpenStreetMap relation 7660121 with outer way 533192151 and inner way 1019555949; its long axis runs north to south within half a degree. Model y 0 is the public esplanade at the middle level."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Width, height, exact steel envelope and pod sections are medium-fidelity estimates. The model covers the stadium and its attached outer pods. Adjacent separate sporting facilities remain host context."
+    "No open photograph shows the whole outside. The outer face between the canopies and the roof edge follows one close view from the esplanade and views from the concourse; its upward curve is assumed.",
+    "The number of bays was solved from one photograph as 44 to 46; 44 is used. Heights come from the same solution and may be off by two or three metres.",
+    "The lower storeys that show on the west side, where the ground is lower, are a plain wall.",
+    "Seats are color blocks and not single seats."
   ],
   "qaCameras": [
     {
-      "name": "wide-basket-envelope-and-bowl",
+      "name": "track-and-roof",
       "position": [
-        242,
-        190,
-        273
+        -32.2,
+        -8.4,
+        79
       ],
       "lookAt": [
-        0,
-        15,
-        0
+        -15.4,
+        -1.5,
+        -8.1
       ],
-      "fov": 46
+      "fov": 55
     },
     {
-      "name": "porous-screen-and-concessions",
+      "name": "esplanade-canopies",
       "position": [
-        40,
-        19,
-        160
+        -6,
+        2.2,
+        187
       ],
       "lookAt": [
-        0,
-        16,
-        98
+        -3,
+        9,
+        140
       ],
-      "fov": 46
+      "fov": 50
     },
     {
-      "name": "rear-and-pitch",
+      "name": "whole-from-the-south-east",
       "position": [
-        -255,
-        203,
-        -258
+        250,
+        125,
+        280
       ],
       "lookAt": [
         0,
-        12,
+        4,
         0
       ],
-      "fov": 46
+      "fov": 44
+    },
+    {
+      "name": "upper-tier-and-seats",
+      "position": [
+        -60,
+        14,
+        -20
+      ],
+      "lookAt": [
+        60,
+        8,
+        50
+      ],
+      "fov": 60
     }
   ],
+  "mediumFiContext": {
+    "scale": 9,
+    "groundY": -10.9
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s0/s0w/japoma_stadium_douala/models/geometry.mjs",
@@ -138,35 +164,23 @@
       "walls": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.83
+        "roughness": 0.85
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.75
+        "graph": "metal_painted",
+        "roughness": 0.8
       },
       "frame": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.64
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#76898b",
-        "name": "Recessed stadium screens",
-        "roughness": 0.49
+        "roughness": 0.6
       },
       "seats": {
         "slot": "trim",
-        "localRef": "palette:#778555",
-        "name": "Seat-band colors",
-        "roughness": 0.86
-      },
-      "field": {
-        "slot": "wall",
-        "localRef": "palette:#708650",
-        "name": "Football pitch",
-        "roughness": 0.94
+        "localRef": "palette:#ffffff",
+        "name": "Seats, track and turf",
+        "roughness": 0.88
       }
     },
     "authoredLevels": {
@@ -181,35 +195,23 @@
           "walls": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.75
+            "graph": "metal_painted",
+            "roughness": 0.8
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.64
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#76898b",
-            "name": "Recessed stadium screens",
-            "roughness": 0.49
+            "roughness": 0.6
           },
           "seats": {
             "slot": "trim",
-            "localRef": "palette:#778555",
-            "name": "Seat-band colors",
-            "roughness": 0.86
-          },
-          "field": {
-            "slot": "wall",
-            "localRef": "palette:#708650",
-            "name": "Football pitch",
-            "roughness": 0.94
+            "localRef": "palette:#ffffff",
+            "name": "Seats, track and turf",
+            "roughness": 0.88
           }
         },
         "errorMeters": 2.2
@@ -225,35 +227,23 @@
           "walls": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.85
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.75
+            "graph": "metal_painted",
+            "roughness": 0.8
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.64
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#76898b",
-            "name": "Recessed stadium screens",
-            "roughness": 0.49
+            "roughness": 0.6
           },
           "seats": {
             "slot": "trim",
-            "localRef": "palette:#778555",
-            "name": "Seat-band colors",
-            "roughness": 0.86
-          },
-          "field": {
-            "slot": "wall",
-            "localRef": "palette:#708650",
-            "name": "Football pitch",
-            "roughness": 0.94
+            "localRef": "palette:#ffffff",
+            "name": "Seats, track and turf",
+            "roughness": 0.88
           }
         },
         "errorMeters": 1.2
@@ -264,10 +254,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 17908,
-    "vertices": 35200,
-    "materials": 6,
-    "bytes": 1485584,
-    "sha256": "sha256:01e1d042853a35fdb67c405e80b2aee79a58488fd183709c90a4af34e2c090ed"
+    "triangles": 62216,
+    "vertices": 186648,
+    "materials": 5,
+    "bytes": 7469180,
+    "sha256": "sha256:9e51b1b5d1e6aa43de730c41e8dcc9e49cd0120c0c8d8bde87ac0cdf30f61967"
   }
 }

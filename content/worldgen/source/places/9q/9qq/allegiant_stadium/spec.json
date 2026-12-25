@@ -9,22 +9,22 @@
     "longitude": -115.183331706961,
     "latitude": 36.09073344642924
   },
-  "visualBrief": "Low graphite ovoid shell · Pale translucent roof crown · North lanai glazing and silver side ribbons",
+  "visualBrief": "Dark shell leaning outward to its top edge · Pale ribbed clear roof · White lines in long diagonals · Tall north glazing",
   "size": [
-    253.48699951171875,
-    71.90000295639038,
-    284.9214782714844
+    259.13255310058594,
+    63.15982961654663,
+    290.9508056640625
   ],
   "actualBounds": {
     "min": [
-      -126.87999725341797,
+      -130.500732421875,
       -3.0999999046325684,
-      -142.2830047607422
+      -145.5012969970703
     ],
     "max": [
-      126.60700225830078,
-      68.80000305175781,
-      142.6384735107422
+      128.63182067871094,
+      60.05982971191406,
+      145.4495086669922
     ]
   },
   "nativeAxes": {
@@ -32,14 +32,9 @@
     "front": "+Z",
     "origin": "Ground at the architectural reference anchor"
   },
-  "geometrySource": "Original deterministic geometry from the recorded architectural and geographic references.",
+  "geometrySource": "Original deterministic geometry. Plan and heights follow smooth curves through the public-domain USGS lidar survey of 2022.",
   "materialMethod": "Shared Molen stucco, limestone, brick, metal, membrane and concrete where applicable. Glazing uses an untextured vertex-color surface.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
@@ -64,7 +59,8 @@
     "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium.jpg",
     "https://commons.wikimedia.org/wiki/File:Allegiant_Stadium_Street_View_on_Super_Bowl_LVIII.jpg",
     "https://www.openstreetmap.org/way/691478555",
-    "https://www.openstreetmap.org/way/1249542290"
+    "https://www.openstreetmap.org/way/1249542290",
+    "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NV_ClarkCounty_B22/"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -74,7 +70,7 @@
     ],
     "heading": 3.141592653589793,
     "groundModelY": 0,
-    "mappedFootprint": "Retained named W691478555 stadium envelope and W1249542290 roof control.",
+    "mappedFootprint": "The mapped stadium outline (way 691478555) lies one to five metres inside the surveyed top edge; the model follows the survey.",
     "terrainElevation": 666.8,
     "terrainBasis": "Standard retained World Explorer terrain with effective location-specific zoom-13 relief.",
     "note": "Regional preview anchor and orientation. Live Earth registration requires geographic fit review."
@@ -88,8 +84,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Architectural visualization of the exteriors. Dimensions and exterior groupings without a published basis are approximate. No interiors, signs, lettering or logos.",
-    "The ETFE roof profile, northern lanai and exterior ribbons are approximate. Gate buildings, plazas, paths and streets retain native map coverage."
+    "Architectural visualization of the exterior. No interiors, signs, lettering or logos; the large screen on the east side is plain dark glass.",
+    "The white lines on the south and east sides are traced from one photograph. The rest of the east side is mirrored from them, and the west side is an estimate because no open photograph shows it.",
+    "Glazing bars and doors are generic. The entrance canopies, the thin rods on the roof edge, plazas and paths are left out."
   ],
   "qaCameras": [
     {
@@ -105,16 +102,30 @@
         137
       ],
       "fov": 48
+    },
+    {
+      "name": "southeast",
+      "position": [
+        -75,
+        5,
+        -330
+      ],
+      "lookAt": [
+        -6,
+        20,
+        -60
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 1356,
-    "vertices": 2764,
-    "materials": 5,
-    "bytes": 119024,
-    "sha256": "sha256:2e2aa5bcea8565cab3fcd6e0a53ca2855611a186eb9ebc073491b7e18f902734"
+    "triangles": 3655,
+    "vertices": 7311,
+    "materials": 4,
+    "bytes": 309844,
+    "sha256": "sha256:21225c51ef12a84034ffa74395079f2d57edd806caa9bb25efd97c40cf7342cb"
   }
 }

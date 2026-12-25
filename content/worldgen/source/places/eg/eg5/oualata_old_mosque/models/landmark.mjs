@@ -20,6 +20,9 @@ export const surfaces = {
 
 const { axis, front, shape } = site;
 const { hall, tower } = shape;
+// The walls go this far below their own ground line, so that they still reach the
+// ground where the terrain falls away more steeply than the surveyed grade.
+const FOOTING = 2.45;
 const clay = rgb('a45737');
 const blush = rgb('b66c48');
 const dark = rgb('765139');
@@ -141,8 +144,8 @@ function hallWalls(out, tier) {
         F,
         a,
         b,
-        g0 - 0.73,
-        g1 - 0.73,
+        g0 - FOOTING,
+        g1 - FOOTING,
         Math.max(g0, g1) + 0.24,
         -0.006,
         tint(worn, -0.021),
@@ -178,7 +181,23 @@ function hallWalls(out, tier) {
         top = low + h;
       segment(cursor, a);
       facePanel(out, 'plaster', F, a, b, top, top, roof, 0, tone);
-      facePanel(out, 'earthenBase', F, a, b, groundY - 0.729, groundY - 0.732, low, 0, worn);
+      // Below an opening the wall is the same as beside it: a worn foot, then plaster.
+      const g0 = ground(F, a),
+        g1 = ground(F, b),
+        foot = Math.min(low, Math.max(g0, g1) + 0.24);
+      facePanel(
+        out,
+        'earthenBase',
+        F,
+        a,
+        b,
+        g0 - FOOTING,
+        g1 - FOOTING,
+        foot,
+        -0.006,
+        tint(worn, -0.021),
+      );
+      if (low > foot) facePanel(out, 'plaster', F, a, b, g0 + 0.08, g1 + 0.08, low, 0, tone);
       recess(out, F, a, b, low, top, wood ? 0.31 : 0.26, wood, tier);
       cursor = b;
     }
@@ -257,6 +276,7 @@ function minaret(out, tier) {
     { ring: upper, start: base + shoulder - 0.06, end: base + height, upper: true },
   ];
   for (const { ring, start, end, upper } of courses) {
+    const foot = upper ? start : base - FOOTING;
     for (const [i, p] of ring.entries()) {
       const F = wallFace(p, ring[(i + 1) % ring.length]);
       const tone = tint(clay, (((i * 7) % 9) - 4) * 0.015 + (upper ? 0.041 : 0.005));
@@ -264,8 +284,8 @@ function minaret(out, tier) {
       const openings =
         tier && publicFace
           ? upper
-            ? [[0.66, 0.48, 0.45, 1.24, true]]
-            : [[0.68, 0.59, 3.74, 1.07, true]]
+            ? [[0.77, 0.58, 0.45, 1.2, true]]
+            : [[0.65, 0.65, 4.38, 1.12, true]]
           : [];
       let cursor = 0;
       for (const [f, w, h, rise, wood] of openings) {
@@ -274,18 +294,19 @@ function minaret(out, tier) {
           b = center + w / 2,
           y = start + h,
           top = y + rise;
-        facePanel(out, 'plaster', F, cursor, a, start, start, end, 0, tone);
-        facePanel(out, 'plaster', F, a, b, start, start, y, 0, tone);
+        facePanel(out, 'plaster', F, cursor, a, foot, foot, end, 0, tone);
+        facePanel(out, 'plaster', F, a, b, foot, foot, y, 0, tone);
         facePanel(out, 'plaster', F, a, b, top, top, end, 0, tone);
         recess(out, F, a, b, y, top, 0.213, wood, tier);
         cursor = b;
       }
-      facePanel(out, 'plaster', F, cursor, F.length, start, start, end, 0, tone);
+      facePanel(out, 'plaster', F, cursor, F.length, foot, foot, end, 0, tone);
       if (tier > 1 && !upper) {
         for (const [f, h] of [
-          [0.255, 3.68],
-          [0.235, 5.3],
-          [0.737, 5.77],
+          [0.16, 4.94],
+          [0.18, 6.4],
+          [0.84, 6.28],
+          [0.88, 4.86],
         ]) {
           const x = F.length * f,
             y = start + h;
@@ -304,6 +325,16 @@ function minaret(out, tier) {
         }
       }
     }
+  }
+  if (tier > 1) {
+    // Two bare poles stand out of the walls, one on each side of the front.
+    const F = wallFace(X([u - r, v + r]), X([u + r, v + r]));
+    fbox(out, 'poles', F, 2 * r, 2 * r + 0.62, base + 5.9, base + 5.97, -0.62, -0.55, timber, {
+      bottom: true,
+    });
+    fbox(out, 'poles', F, -0.42, 0.29, base + height - 0.62, base + height - 0.55, -0.7, -0.63, timber, {
+      bottom: true,
+    });
   }
   extrude(
     out,

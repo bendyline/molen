@@ -14,11 +14,11 @@ export const surfaces = {
   deck: { slot: 'trim', graph: 'wood_plain', roughness: 0.92, metallic: 0 },
 };
 
-const steel = rgb('a4a18e');
-const coolSteel = rgb('939d92');
-const timber = rgb('ab8864');
-const pale = rgb('c1c0af');
-const blued = rgb('637f77');
+const steel = rgb('a3a8ab');
+const coolSteel = rgb('8b9296');
+const timber = rgb('b6a294');
+const pale = rgb('c1c2be');
+const blued = rgb('7f888c');
 const spans = [
   [-162.6, 30.2, 5.3, 0.8],
   [-141, 28.6, 4.7, 0.5],
@@ -40,8 +40,9 @@ const spans = [
 ];
 const start = spans[0][0];
 const finish = spans.at(-1)[0];
-const low = 9.4;
-const high = 15.55;
+// The valley floor beside the piers is near y = 0; the decks stand high above it.
+const low = 28.4;
+const high = 34.55;
 export const deckStations = spans.map(([x, z, , grade]) => [x, high + grade + 0.25, z]);
 export const parkLandings = [
   [-168.1, low + 1.05, 34.9],
@@ -50,11 +51,16 @@ export const parkLandings = [
   [118.5, low + 2, 18.5],
   [129.9, high + 0.63, 8.6],
 ];
+// The ground at each column, from the open terrain; the eastern one stands up on the hillside.
 const piers = [
-  { x: -117, bottom: -19.3, crown: -10.4 },
-  { x: -47.2, bottom: -18.8, crown: -11.2 },
-  { x: 43.2, bottom: -15.45, crown: -1.8 },
-];
+  { x: -117, bottom: 1 },
+  { x: -47.2, bottom: 1.9 },
+  { x: 43.2, bottom: 14 },
+].map((pier) => {
+  const height = low + frame(pier.x)[3] - 2.2 - pier.bottom;
+  const foot = 2.5 + (height - 11) * 0.08;
+  return { ...pier, height, foot, neck: foot * 0.72, reach: height * 0.55 };
+});
 
 function frame(x) {
   const index = spans.findIndex(([station]) => x <= station);
@@ -70,6 +76,43 @@ function point(x, y, side = 0) {
   const [, center, half, grade] = frame(x);
   const bend = Math.max(0, (x - 94) / (finish - 94));
   return [x - bend * side * 4.15, y + grade, center + side * half];
+}
+
+/** Bottom chord of the truss: it dips where the truss grows out of a tree column. */
+function lowerChord(x, side) {
+  let dip = 0;
+  for (const pier of piers) dip = Math.max(dip, 1 - Math.abs(x - pier.x) / (pier.reach + 9));
+  return point(x, low - 0.34 - 1.9 * dip * dip, side);
+}
+
+/**
+ * Tree column: a ring of straight tubes leans in to a collar at half height, then every tube
+ * branches out to the truss.
+ */
+function treeColumn(out, { x, bottom, foot: wide, neck, reach: spread }, detail) {
+  const [, z] = frame(x);
+  const tubes = [4, 8, 10][detail];
+  const girth = [0.8, 0.58, 0.52][detail];
+  const underside = lowerChord(x, 0)[1];
+  const waist = bottom + (underside - bottom) * 0.5;
+  B(out, 'concrete', x, bottom - 4.6, z, wide * 2 + 2.6, 4.9, wide * 2 + 2.6, pale);
+  const collar = [];
+  for (let i = 0; i < tubes; i++) {
+    const a = ((i + 0.5) / tubes) * Math.PI * 2;
+    const c = Math.cos(a),
+      s = Math.sin(a);
+    const foot = [x + c * wide, bottom, z + s * wide];
+    const knee = [x + c * neck, waist, z + s * neck];
+    collar.push(knee);
+    beam(out, 'steel', foot, knee, girth, girth, coolSteel);
+    const reach = Math.max(-0.97, Math.min(0.97, s * 1.35));
+    beam(out, 'steel', knee, lowerChord(x + c * spread, reach), girth, girth, steel);
+    if (detail === 2) {
+      const inner = lowerChord(x + c * spread * 0.48, reach * 0.72);
+      beam(out, 'steel', knee, inner, 0.4, 0.4, coolSteel);
+    }
+  }
+  if (detail) beamPath(out, 'steel', collar, 0.34, 0.5, steel, true);
 }
 
 function deck(out, upper, seg, detail) {
@@ -140,13 +183,13 @@ function deck(out, upper, seg, detail) {
   }
 }
 function structure(out, detail, low, high) {
-  const seg = [8, 17, 29][detail];
+  const seg = [7, 15, 54][detail];
   const nodes = Array.from({ length: seg + 1 }, (_, i) => start + (i * (finish - start)) / seg);
   for (const side of [-1, 1]) {
     beamPath(
       out,
       'steel',
-      nodes.map((x) => point(x, low - 0.34, side)),
+      nodes.map((x) => lowerChord(x, side)),
       0.38,
       0.39,
       steel,
@@ -162,47 +205,25 @@ function structure(out, detail, low, high) {
     for (let i = 1; i < nodes.length; i++) {
       const a = nodes[i - 1],
         b = nodes[i];
-      const y0 = i % 2 ? low : high;
-      const y1 = i % 2 ? high : low;
-      beam(out, 'steel', point(a, y0, side), point(b, y1, side), 0.32, 0.36, steel);
+      const foot = lowerChord(i % 2 ? a : b, side);
+      const head = point(i % 2 ? b : a, high - 0.35, side);
+      beam(out, 'steel', foot, head, 0.34, 0.38, steel);
       if (detail === 2)
         beam(
           out,
           'steel',
-          point((a + b) / 2, low, side),
-          point(b, high, side),
-          0.19,
-          0.21,
+          lowerChord((a + b) / 2, side),
+          point(i % 2 ? a : b, high - 0.35, side),
+          0.24,
+          0.26,
           coolSteel,
         );
     }
   }
-  for (const { x, bottom, crown } of piers) {
-    const [, z, half] = frame(x);
-    B(out, 'concrete', x, bottom - 2.5, z, 5.1, 2.8, 4.7, pale);
-    beam(out, 'steel', [x, bottom, z], [x, crown, z], 1.52, 1.54, coolSteel);
-    for (const sx of [-1, 1])
-      for (const side of [-1, 1]) {
-        beam(
-          out,
-          'steel',
-          [x, crown - 0.28, z],
-          point(x + sx * 13, low + 0.2, side * 0.88),
-          1.08,
-          1.38,
-          steel,
-        );
-        if (detail)
-          beam(
-            out,
-            'steel',
-            [x + sx * 0.65, crown + 0.4, z + side * 0.7],
-            point(x + sx * 8, high - 0.27, side * 0.96),
-            0.76,
-            0.84,
-            coolSteel,
-          );
-      }
+  for (const pier of piers) {
+    const { x } = pier;
+    const [, , half] = frame(x);
+    treeColumn(out, pier, detail);
     if (detail && x > -60) {
       beam(
         out,
@@ -222,16 +243,38 @@ function structure(out, detail, low, high) {
         0.26,
         timber,
       );
-      for (const side of [-1, 1])
+      for (const side of [-1, 1]) {
         beam(
           out,
           'trim',
-          point(x - 7, high + 3.71, side * 0.72),
-          point(x + 7, high + 3.71, side * 0.72),
+          point(x - 7, high + 3.71, side * 0.66),
+          point(x + 7, high + 3.71, side * 0.66),
           0.12,
           0.12,
           pale,
         );
+        // Struts carry the overlook; short posts carry its rail.
+        for (const along of [-5.6, 5.6])
+          beam(
+            out,
+            'steel',
+            point(x + along * 0.8, high + 0.2, side * 0.5),
+            point(x + along, high + 2.5, side * 0.56),
+            0.26,
+            0.26,
+            coolSteel,
+          );
+        for (const along of detail === 2 ? [-6.9, -2.3, 2.3, 6.9] : [])
+          beam(
+            out,
+            'trim',
+            point(x + along, high + 2.8, side * 0.66),
+            point(x + along, high + 3.7, side * 0.66),
+            0.08,
+            0.08,
+            blued,
+          );
+      }
     }
   }
 }
@@ -265,7 +308,7 @@ function abutments(out) {
 }
 
 function build(out, detail) {
-  const steps = [7, 17, 35][detail];
+  const steps = [6, 16, 35][detail];
   deck(out, false, steps, detail);
   deck(out, true, steps, detail);
   structure(out, detail, low, high);

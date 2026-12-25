@@ -1,12 +1,12 @@
 # Seattle Center Monorail Station — seattle_center_monorail_station
 
-The Seattle Center terminal of the 1962 Alweg monorail, raised over the south end of Next 50 Plaza between the Armory and MoPOP: three platforms in the Spanish solution (side platforms north and south of the two guideway beams, a centre platform between them) whose edges follow the mapped tracks to their buffer stops, joined across the west end by a concourse at platform level; a white folded-plate canopy on thin round steel columns over the mapped station; a broad three-flight stair and a glass lift from the plaza to the concourse; open concrete bents under the platforms that carry the beams on their cross girders; clear glass guards, yellow edge strips, benches, a ticket booth at the stair foot and a red SEATTLE CENTER sign over the stair head.
+The Seattle Center terminal of the 1962 Alweg monorail, between the Armory and MoPOP: three raised platforms along the two guideway beams, which end here at buffer stops. Black steel frames with curved arms carry a low roof of light corrugated metal, and a clear barrel vault with white ribs runs over each track. White mesh guards line the platforms, with a round white and blue ticket booth on the concourse and globe lamps past the roof. The red letters ALWEG MONORAIL stand on the south edge near the west corner. A broad stair and a glass lift lead up from the plaza to the concourse, and open concrete bents carry the platforms and the beams.
 
 ![Molen preview](preview.png)
 
 Built by `content/worldgen/source/places/c2/c22/seattle_center_monorail_station/models/generate-seattle-center-monorail-station.mjs` with the shared emitter
-`packages/worldgen/scripts/place-master-emitter.mjs`: 3050 triangles,
-7 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.seattle_center_monorail_station`; its runtime
+`packages/worldgen/scripts/place-master-emitter.mjs`: 8351 triangles,
+8 materials, no embedded bitmaps. The runtime asset is `molen.worldgen.structure.seattle_center_monorail_station`; its runtime
 levels come from the landmark LOD generator after import.
 
 ## Frame
@@ -25,9 +25,9 @@ ground there (40.13 m). The placement in
 
 ## Limitations
 
-- The station is a medium-fi rendition, not a survey: the folded-plate canopy, its column grid, the concourse depth, the stair (three flights of 14 leaning risers from the plaza on the station axis), the glass lift at the north-west corner and the ticket booth are designed to the mapped outline and the shared monorail contract rather than taken from drawings or photographs.
+- Roof, frames, vaults, guards, booth, lamps and sign follow open photographs of 2013 to 2026; their sizes are estimated from the mapped track spacing. The stair, the glass lift and the bents are designed to the shared monorail contract, which sets the platforms 6.62 m above the plaza. A photograph from the east shows the real platforms about 5 m above the yard; here it is 8 m.
 - Platform edges follow the mapped track lines at 1.60 m, not the mapped platform polygons, which stand about 2 m off the tracks; the centre platform tapers from 6.9 m at the concourse to 3.3 m at its east end, as the mapped tracks converge.
-- The maintenance base under the real platforms is left as an open structure of bents; the 2027 renovation (accessible entrance, platform screen doors, extended roof) is not shown.
+- Left out: the three stairs at the east end, the fare gates of the concourse, the fences and gates along the tracks (the platforms stay open for boarding), the screens, and the walls and doors of the maintenance base under the platforms. The renovation of 2027 is not shown.
 - Columns run 3 m below the origin so they meet the drawn ground anywhere under the station; the stair foot ends in a ramped toe 0.65 m deep to meet the plaza within that tolerance.
 - Original deterministic geometry from mapped footprints, published dimensions and general knowledge of the building; not a survey, photogrammetric reconstruction or replica of any third-party model. No photographs or generated bitmaps are embedded.
 

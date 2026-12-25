@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.arena_ciudad_de_mexico",
+  "inputHash": "sha256:9ca48e5e22dad4db0b39cc98ed8d00aeb3b9f57bafd10cae97435c014c5d3e05",
+  "sourceHash": "sha256:07380dd4a5f65c1b0ada58b389a10450bb73a077431767a985c0646474a0f33b",
+  "runtimeHash": "sha256:edf8913b503b87e0393cea62f9cf5e78d28567e4229af7c3df09455c02a5ec61",
+  "placementHash": "sha256:1a42f0eb9a168ba190be73f56f0ffda14842c17f1aa424a87fbd0677c59be806",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "arena.ciudad.de.mexico",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arena.ciudad.de.mexico",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 110.5,
+    "baseElevation": 2243,
+    "groundAtAnchor": 2243,
+    "siteGrades": [
+      "Arena Ciudad de México Granjas public forecourt",
+      "Arena Ciudad de México, arena and streets round it"
+    ],
+    "planM2": 28141,
+    "footprint": {
+      "mappedIdentity": "way/284698840",
+      "overlapIoU": 0.959,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/284698840",
+          "id": 35184656787672,
+          "areaM2": 26996,
+          "covered": 1
+        },
+        {
+          "osm": "way/1293749913",
+          "id": 35185665838745,
+          "areaM2": 482,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 10.66,
+      "gapP95": 18.46,
+      "gapMax": 19.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.65
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2243,
+      "groundAtAnchor": 2243,
+      "gapP50": 10.66,
+      "gapMax": 19.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.65
+    }
+  },
+  "notes": "The plan covers way 284698840 with an overlap of 0.959 and its centre 1.4 m from the mapped one; the screen faces Avenida de las Granjas in the east, no road crosses the model and no generic building stays inside. The site grade holds the ground level at 2,243.0 m under the arena and on the streets round it, so the glass base, both stairs and the terrace stand on it on both terrain sources, with the foundation 4.8 m deep. The gap of 10 to 19 m along 65 percent of the rim is the box itself, which hangs over the set-back glass on both long sides, the rear and the front corners, as in the photographs. The rear wall touches 3 percent of a long narrow annex, way 1293749913, which stays."
+}

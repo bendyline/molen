@@ -45,14 +45,15 @@ export const surfaces = {
     metallic: 0,
   },
 };
-const concrete = [0.66, 0.625, 0.57],
-  darker = [0.47, 0.445, 0.405],
-  red = [0.53, 0.116, 0.09],
+const concrete = [0.37, 0.345, 0.295],
+  darker = [0.25, 0.235, 0.205],
+  red = [0.53, 0.07, 0.05],
   glass = [0.119, 0.147, 0.145];
-const brick = [0.56, 0.342, 0.241],
-  clay = [0.68, 0.375, 0.237],
-  wood = [0.43, 0.345, 0.25],
-  basalt = [0.54, 0.53, 0.5];
+const brick = [0.46, 0.235, 0.145],
+  clay = [0.5, 0.18, 0.11],
+  wood = [0.34, 0.26, 0.18],
+  basalt = [0.2, 0.19, 0.18],
+  verge = [0.62, 0.62, 0.6];
 const mix = (a, b, t) => a + (b - a) * t;
 const at = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 const scale = (rgb, n) => rgb.map((v) => v * n);
@@ -135,7 +136,8 @@ function opening(out, view, bounds, hole, accent) {
       c = map(...hole[j], -0.65),
       d = map(...hole[i], -0.65);
     face(out, 'wall', [map(...perimeter[i]), map(...perimeter[j]), b, a], concrete, normal);
-    face(out, 'wall', [a, b, c, d], darker);
+    // The view frame is left-handed: this order turns the reveal towards the opening.
+    face(out, 'wall', [b, a, d, c], darker);
     face(
       out,
       accent ? 'metal' : 'window',
@@ -237,6 +239,37 @@ function sportsBridgeFacade(out, view) {
   }
 }
 
+/** Red ventilation horns in pairs, one pair under each walkway and one above the highest. */
+function horns(out, view) {
+  const { map } = view;
+  const middle = view.station([-3.2, 0]);
+  for (const y of [...plan.bridges.slice(1).map(({ height }) => height - 1.25), 41.4])
+    for (const u of [middle - 0.62, middle + 0.62]) {
+      const ring = (d, r, drop) =>
+        Array.from({ length: 10 }, (_, k) => {
+          const a = (2 * Math.PI * k) / 10;
+          return map(u + r * Math.cos(a), y - drop + r * Math.sin(a), d);
+        });
+      const [neck, bend, mouth] = [ring(-0.05, 0.36, 0), ring(0.42, 0.4, 0.04), ring(1.05, 0.58, 0.32)];
+      const heart = map(u, y - 0.12, 0.5);
+      for (const [near, far] of [[neck, bend], [bend, mouth]])
+        for (let k = 0; k < 10; k++) {
+          const n = (k + 1) % 10;
+          const points = [near[k], near[n], far[n], far[k]];
+          const normal = normalFor(...points.slice(0, 3));
+          const away = [0, 1, 2].reduce((sum, i) => sum + normal[i] * (near[k][i] - heart[i]), 0);
+          face(out, 'metal', away < 0 ? points.reverse() : points, red);
+        }
+      const centre = map(u, y - 0.3, 0.9);
+      for (let k = 0; k < 10; k++) {
+        const points = [centre, mouth[k], mouth[(k + 1) % 10]];
+        const normal = normalFor(...points);
+        const outside = normal.reduce((sum, v, i) => sum + v * view.normal[i], 0) > 0;
+        face(out, 'metal', outside ? points : points.reverse(), scale(red, 0.22));
+      }
+    }
+}
+
 function serviceFacade(out, view, side, detail) {
   const count = Math.max(1, Math.round(view.width / (detail === 1 ? 6.4 : 5.2)));
   const width = view.width / count;
@@ -281,6 +314,21 @@ function serviceFacade(out, view, side, detail) {
   }
 }
 
+/** Concrete waterspouts under the roof edge of the utility tower. */
+function spouts(out, view) {
+  if (view.width < 7) return;
+  for (const t of [0.22, 0.78])
+    beam(
+      out,
+      'wall',
+      view.map(view.width * t, 47.7, -0.04),
+      view.map(view.width * t, 47.5, 1.5),
+      0.36,
+      0.42,
+      concrete,
+    );
+}
+
 function shellRoof(out, outline, y, tint) {
   for (const triangle of triangulate(outline))
     face(
@@ -299,10 +347,14 @@ function triangulate(ring) {
   );
 }
 
+// The open terrain falls towards Avenida Pompeia, past the edge of the graded court.
+const utilityFooting = -4.8;
+const deckFooting = -3.9;
+
 function towerShell(out, tower, detail, service = false) {
   const outline = loop(tower.outline);
   if (detail === 0) {
-    prism(out, 'wall', outline, -3.2, tower.height, concrete, {
+    prism(out, 'wall', outline, service ? utilityFooting : -3.2, tower.height, concrete, {
       bottom: false,
     });
     return;
@@ -310,8 +362,15 @@ function towerShell(out, tower, detail, service = false) {
   shellRoof(out, outline, tower.height, scale(concrete, 1.08));
   for (const [[a, b], side] of edge(outline).map((pair, index) => [pair, index])) {
     const view = frame(a, b);
-    if (service) serviceFacade(out, view, side, detail);
-    else if (view.normal[2] < -0.8) sportsBridgeFacade(out, view);
+    if (service) {
+      wallBand(out, view, 0, view.width, utilityFooting, -2.3);
+      serviceFacade(out, view, side, detail);
+      if (detail > 1) spouts(out, view);
+    }
+    else if (view.normal[2] < -0.8) {
+      sportsBridgeFacade(out, view);
+      if (detail > 1) horns(out, view);
+    }
     else sportFacade(out, view, side, detail);
   }
 }
@@ -325,19 +384,20 @@ function towers(out, detail) {
   box(
     out,
     'wall',
-    [Math.min(...x) + 6.15, 3.6, Math.max(...z) - 4.7],
+    [Math.min(...x) + 6.15, -3.2, Math.max(...z) - 4.7],
     [Math.min(...x) + 16.85, 44.9, Math.max(...z) - 0.32],
     concrete,
   );
   const [tankX, tankZ] = water.center;
-  const segments = detail === 0 ? 12 : detail === 1 ? 18 : 26;
+  const segments = detail === 0 ? 12 : detail === 1 ? 18 : 20;
   const top = 0.07 + water.height;
   const ring = (y, r) => radialRing(y, r, r, segments, water.center, Math.PI / segments);
-  const bands = detail === 0 ? 7 : detail === 1 ? 12 : 34;
+  const bands = detail === 0 ? 7 : detail === 1 ? 12 : 56;
+  const lip = detail > 1 ? 0.09 : 0.023;
   for (let i = 0; i < bands; i++) {
     const y = mix(-3, top, i / bands),
       high = mix(-3, top, (i + 1) / bands);
-    const lowRing = ring(y, water.radius + 0.023),
+    const lowRing = ring(y, water.radius + lip),
       topRing = ring(high, water.radius - 0.018);
     for (let j = 0; j < segments; j++) {
       const k = (j + 1) % segments;
@@ -345,7 +405,13 @@ function towers(out, detail) {
         b = lowRing[k],
         c = topRing[k],
         d = topRing[j];
-      face(out, 'wall', [a, b, c, d], scale(concrete, i % 4 === 1 ? 0.965 : 1));
+      face(out, 'wall', [a, b, c, d], scale(concrete, i % 4 === 1 ? 1.08 : 1.12));
+    }
+    if (detail < 2 || i === 0) continue;
+    const under = ring(y, water.radius - 0.018);
+    for (let j = 0; j < segments; j++) {
+      const k = (j + 1) % segments;
+      face(out, 'wall', [under[j], under[k], lowRing[k], lowRing[j]], darker);
     }
   }
   const outside = ring(top, water.radius - 0.018),
@@ -426,6 +492,28 @@ function bridges(out, detail) {
   }
 }
 
+/** Concrete string courses and posts that divide the brick walls. */
+function concreteFrame(out, view, [ya, yb], panes, upper) {
+  const strip = (u, v, low, high) => {
+    const point = (at, h) => view.map(at, mix(ya, yb, at / view.width) + h, 0.04);
+    face(
+      out,
+      'wall',
+      [point(u, low), point(v, low), point(v, high), point(u, high)],
+      concrete,
+      view.normal,
+    );
+  };
+  strip(0, view.width, 0.9, 1.15);
+  if (upper < 5) return;
+  strip(0, view.width, 4.3, 4.62);
+  for (let n = 0; n < panes; n++) {
+    const u = ((n + 0.45) * view.width) / panes;
+    strip(u, u + 0.26, 1.15, 4.3);
+    strip(u, u + 0.26, -0.4, 0.9);
+  }
+}
+
 function factory(out, detail) {
   for (const { id, outline, height } of plan.footprints.slice(2)) {
     if (id === 35184891876261) continue;
@@ -462,6 +550,7 @@ function factory(out, detail) {
           view.normal,
         );
       }
+      if (detail > 1) concreteFrame(out, view, [ya, yb], panes, upper);
     }
     for (const tri of triangulate(body))
       face(
@@ -505,6 +594,13 @@ function factory(out, detail) {
       [-1, 0, 0],
     );
     face(out, 'brick', [p(end, z1, eave), p(end, z0, eave), p(end, mid, ridge)], brick, [1, 0, 0]);
+    if (detail < 2) continue;
+    for (const x of [start + 0.12, end - 0.12])
+      for (const [from, to] of [
+        [p(x, z0, eave), p(x, mid, ridge)],
+        [p(x, mid, ridge), p(x, z1, eave)],
+      ])
+        beam(out, 'metal', from, to, 0.3, 0.16, verge);
   }
   for (const { outline, roofAboveLane } of plan.coveredLane) {
     const ring = loop(outline);
@@ -566,6 +662,14 @@ function court(out) {
       wood,
       frame(a, b).normal,
     );
+    if (Math.min(a[0], b[0]) < -8)
+      face(
+        out,
+        'wall',
+        [yAt(a, p - 0.34), yAt(b, q - 0.34), yAt(b, deckFooting), yAt(a, deckFooting)],
+        concrete,
+        frame(a, b).normal,
+      );
   }
 }
 

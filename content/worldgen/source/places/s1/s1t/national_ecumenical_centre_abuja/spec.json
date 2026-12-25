@@ -9,22 +9,22 @@
     "longitude": 7.494858,
     "latitude": 9.051425
   },
-  "visualBrief": "Modern pointed concrete church with a copper-colored folded roof, repeated flying buttresses, colored glass and a separate tall cross bell tower.",
+  "visualBrief": "Modern pointed church with an ochre folded roof, a steep brown-edged entrance gable with a deep pointed porch, cream fins and arches along both sides, a gray pyramid lantern under a tall dark cross, and a separate bell tower with a cross on every face.",
   "size": [
-    97.5099983215332,
-    58.40000009536743,
-    138.79000091552734
+    99.89999771118164,
+    102.00000286102295,
+    140.0999984741211
   ],
   "actualBounds": {
     "min": [
-      -58.189998626708984,
-      -3.4000000953674316,
-      -59.75
+      -59.79999923706055,
+      -4.199999809265137,
+      -59.650001525878906
     ],
     "max": [
-      39.31999969482422,
-      55,
-      79.04000091552734
+      40.099998474121094,
+      97.80000305175781,
+      80.44999694824219
     ]
   },
   "nativeAxes": {
@@ -35,7 +35,8 @@
   "sourceFacts": [
     "The Christian Association of Nigeria identifies the National Christian Centre and National Ecumenical Centre as the same church.",
     "Published architectural documentation describes pointed concrete arches, stained glass and copper roofing.",
-    "The retained map records the main envelope at 25 m and the separate cross-shaped bell tower at 55 m."
+    "Photographs of July 2026 show the roof painted golden ochre; in November 2019 it was gray and brown tile.",
+    "The plan follows the mapped outline of the church and the mapped square of the lantern."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -55,7 +56,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -83,50 +84,80 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior uses the exact retained site outline with simplified folded roof heights, stained glazing and bell tower detailing. Interior and inscriptions are outside scope."
+    "No published height was found. Heights come from seven openly licensed photographs fitted together over the mapped plan and may be 10 percent out; they put the bell tower near 90 m, not at the 55 m that the map records.",
+    "The rear gable and the round foot of the tower have no clear open photograph; the east side repeats the west side.",
+    "Leaded glass is simplified to plain tinted panes. Planting, drives and fences are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "northwest-forecourt",
+      "name": "west-road-2026",
       "position": [
-        -108,
-        42,
-        155
+        178,
+        -1,
+        252
       ],
       "lookAt": [
-        -3,
-        15,
-        22
+        -10,
+        43,
+        40
       ],
-      "fov": 51
+      "fov": 25
     },
     {
-      "name": "long-elevation",
+      "name": "entrance-gable",
       "position": [
-        112,
-        31,
-        33
+        46,
+        3,
+        122
       ],
       "lookAt": [
-        1,
-        12,
-        13
+        -10,
+        24,
+        60
       ],
-      "fov": 52
+      "fov": 56
     },
     {
-      "name": "roof-and-detached-tower",
+      "name": "side-drive-2019",
       "position": [
-        93,
+        -43.5,
+        4.2,
+        54
+      ],
+      "lookAt": [
+        -34,
+        8.5,
+        -10
+      ],
+      "fov": 53
+    },
+    {
+      "name": "roof-and-lantern",
+      "position": [
         100,
-        -142
+        78,
+        -96
       ],
       "lookAt": [
-        -7,
-        11,
-        18
+        -4,
+        20,
+        5
       ],
       "fov": 46
+    },
+    {
+      "name": "bell-tower-crosses",
+      "position": [
+        12,
+        40,
+        152
+      ],
+      "lookAt": [
+        -52,
+        75,
+        73
+      ],
+      "fov": 27
     }
   ],
   "runtimeLodOverlay": {
@@ -137,13 +168,13 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.9
+        "graph": "stone_ashlar",
+        "roughness": 0.88
       },
       "concrete": {
         "slot": "wall",
         "graph": "concrete_plain",
-        "roughness": 0.83
+        "roughness": 0.84
       },
       "trim": {
         "slot": "trim",
@@ -153,12 +184,12 @@
       "copper": {
         "slot": "roof",
         "graph": "metal_painted",
-        "roughness": 0.64
+        "roughness": 0.66
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#587875",
-        "roughness": 0.5
+        "localRef": "palette:#3c4a4a",
+        "roughness": 0.42
       }
     },
     "authoredLevels": {
@@ -167,13 +198,13 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.9
+            "graph": "stone_ashlar",
+            "roughness": 0.88
           },
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.84
           },
           "trim": {
             "slot": "trim",
@@ -183,12 +214,12 @@
           "copper": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.64
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#587875",
-            "roughness": 0.5
+            "localRef": "palette:#3c4a4a",
+            "roughness": 0.42
           }
         },
         "errorMeters": 2.2
@@ -198,13 +229,13 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.9
+            "graph": "stone_ashlar",
+            "roughness": 0.88
           },
           "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.83
+            "roughness": 0.84
           },
           "trim": {
             "slot": "trim",
@@ -214,12 +245,12 @@
           "copper": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.64
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#587875",
-            "roughness": 0.5
+            "localRef": "palette:#3c4a4a",
+            "roughness": 0.42
           }
         },
         "errorMeters": 1.2
@@ -230,10 +261,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1664,
-    "vertices": 4100,
+    "triangles": 10226,
+    "vertices": 25854,
     "materials": 5,
-    "bytes": 170816,
-    "sha256": "sha256:3820b6ae51cc1f790b08b518939110ce6ca8fa5dfd99551cfafd4873adbb53cc"
+    "bytes": 1056744,
+    "sha256": "sha256:00c3d55e077d4f2c473f19e52e53fdfb5372d9362a550d69e6ab228a472c3e12"
   }
 }

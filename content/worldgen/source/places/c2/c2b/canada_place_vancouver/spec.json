@@ -9,36 +9,46 @@
     "longitude": -123.11114,
     "latitude": 49.28854
   },
-  "visualBrief": "Five white tensioned sail groups cover the long convention pier with a low glazed base and exposed masts above the harbor.",
+  "visualBrief": "Pier of 1986 like a ship at its berth: a wharf on piles, a long two-storey white terminal with a promenade round it, and over the convention hall five white tent sails between ten masts. A round hall and a low lounge lead to the rounded bow. At the city end a white and glass hotel steps up on round columns to a tower with a glass dome.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local X follows the modeled pier length. Survey waterline, pier axis, ship-apron limits and grade transitions before activating."
+    "origin": "Middle of the pier below the second sail, at sea level",
+    "note": "Local +X runs along the pier to its bow (east-northeast). +Z is the southeast side, +Y is up."
   },
   "sourceFacts": {
-    "sailGroups": 5,
-    "modelScope": "five-sail Canada Place pier precinct"
+    "mastTopMeters": 55,
+    "sailPeakMeters": 50,
+    "promenadeDeckMeters": 16,
+    "wharfMeters": 4,
+    "hotelRoofMeters": 95,
+    "hotelDomeTopMeters": 107,
+    "modelScope": "Canada Place pier with wharf, cruise terminal, convention hall, sails, bow lounge, gangway towers and the Pan Pacific hotel"
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.canada.ca/en/news/archive/2010/07/canada-place-begins-work-replace-iconic-sails-549719.html",
-    "https://www.seabc.ca/wordpress/files/notable_structures/Vancouver_Notable_Structures_IABSE_SEABC_2017.pdf#page=8",
-    "https://exploremetrovan.ca/see/canada-place",
-    "https://mapcarta.com/28406026",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/223635729",
+    "https://canelevation-lidar-point-clouds.s3.ca-central-1.amazonaws.com/pointclouds_nuagespoints/BC/Lower_Mainland_2016/bc_092g025_3_4_4_xyes_8_utm10_2018.copc.laz",
+    "https://www.flickr.com/photos/gageskidmore/55082136141",
+    "https://www.flickr.com/photos/gageskidmore/55081235657",
+    "https://www.flickr.com/photos/gageskidmore/55082334008",
+    "https://www.flickr.com/photos/keepitsurreal/30955234534",
+    "https://www.flickr.com/photos/fran001/6157930938",
+    "https://www.flickr.com/photos/bods/5989835055",
+    "https://www.flickr.com/photos/jamesz_flickr/223463656",
+    "https://www.flickr.com/photos/uli_harder/1294380311"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -123.11114,
       49.28854
     ],
-    "heading": 0,
+    "heading": 0.4974,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/28406026",
+    "source": "https://www.openstreetmap.org/way/223635729",
     "sourceDocument": "site-reference.json",
-    "note": "Published geographic reference names the intended sails and main pier on Vancouver's waterfront. West Convention Centre and the surrounding hotels are separate structures."
+    "note": "OpenStreetMap way 223635729 names Canada Place and gives the outline of the promenade deck; the model takes that outline in this frame. Local +X runs along the pier to its bow in the east-northeast. The West building of the convention center is a different structure."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,35 +60,35 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "sail": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.9
-          },
-          "mast": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.83
-          },
-          "deck": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.94
-          },
-          "wall": {
+          "panel": {
             "slot": "wall",
             "graph": "concrete_panel",
-            "roughness": 0.91
+            "roughness": 0.82
           },
-          "apron": {
+          "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.94
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
+          },
+          "cloth": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.72
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23
+            "roughness": 0.2
           }
         }
       }
@@ -87,71 +97,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The five gangway towers on the south wharf are reduced to frames with an arched truss; ships, cars, flags, trees and lamps are left out.",
+    "The city side of the hotel and the forecourt are simplified, because open photographs show them only from a distance.",
+    "Window spacing of the terminal follows the measured columns on the northwest side and repeats it on the bow and the southeast side."
   ],
   "qaCameras": [
     {
-      "name": "five-sail-pier",
+      "name": "sails-from-the-harbor",
       "position": [
-        233,
-        79,
-        219
+        -169,
+        12,
+        -172
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        2,
+        24,
+        -20
       ],
-      "fov": 46
+      "fov": 44
     },
     {
-      "name": "sheltered-sail-edge",
+      "name": "southeast-side",
       "position": [
-        39,
-        9,
-        83
+        -133,
+        24,
+        165
       ],
       "lookAt": [
-        0,
-        17,
-        9
+        -2,
+        24,
+        5
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "pier-and-sail-masts",
+      "name": "hotel-and-terminal",
       "position": [
-        -176,
-        109,
-        -174
+        -262,
+        20,
+        -160
       ],
       "lookAt": [
-        0,
-        15,
-        0
+        -150,
+        45,
+        -20
       ],
-      "fov": 46
+      "fov": 52
+    },
+    {
+      "name": "bow-from-above",
+      "position": [
+        330,
+        95,
+        170
+      ],
+      "lookAt": [
+        110,
+        18,
+        -5
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    229.3699951171875,
-    36.03281021118164,
-    63.61000061035156
+    599.5,
+    113.80000305175781,
+    119.0999984741211
   ],
   "actualBounds": {
     "min": [
-      -114.0999984741211,
-      0,
-      -31.200000762939453
+      -249.5,
+      -7,
+      -70
     ],
     "max": [
-      115.2699966430664,
-      36.03281021118164,
-      32.40999984741211
+      350,
+      106.80000305175781,
+      49.099998474121094
     ]
   },
   "sharedSurfaces": [
@@ -174,18 +199,13 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 6440,
-    "vertices": 16480,
+    "triangles": 14382,
+    "vertices": 29370,
     "materials": 6,
-    "bytes": 674260,
-    "sha256": "sha256:06ddc768caea925e5f8b2900bc4535bf242d8bbc4c77fc71cbb4ba36790e2af8"
+    "bytes": 1233472,
+    "sha256": "sha256:b07966327407fc8631deb10652a7c43bba587ca3d469f4e6fd1b4fb0e64479f6"
   }
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.montelbaanstoren",
   "inputHash": "sha256:4358556727a482e4dcbb1192e04ebaf7aad2c851269b99ded2101f4f6f4ece04",
-  "placementHash": "sha256:f0354a8aa3d2cf8eaf4a05909882782a6d096ef1ce2611e9c81090a0b9356963",
+  "sourceHash": "sha256:1eb429f2bd4f2dfae67a400e9ffcbd96a9d3f664b2c819e0228260ab2122db85",
+  "runtimeHash": "sha256:9ee669aba7c71252f295d302c1c70c1e675ee322b229a781aaee5db61959c21c",
+  "placementHash": "sha256:388317fdcd21598518d1274af5c05904f4bdc2f992f9cd5d070be246d9497590",
   "entry": {
     "id": "montelbaanstoren",
     "title": "Montelbaanstoren",
@@ -19,11 +21,95 @@
       "wikidata": "Q1946061",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/57864086",
-    "note": "OSM way57864086 (address Oudeschans2) with the mapped Oudeschans street west/northwest and canal water east/southeast fixes the land and water sides; by rule the pavement-level entrance and the stone-cross window above it face the street (land) side. Inspected2016southwest and2017northeast canal photographs confirm the paired canal windows. The mapped west straight edge defines heading1.407879250402rad: native-Z land entrance, native+Z canal facade. Approximately20degree facade reconstruction uncertainty covers round-facade angular placements/clock alignment; not a surveyed clock-plane azimuth. Reviewed static medium-fi exterior derived from the municipal measured section and actual2015/2016/2017 facade photographs. The original123692-triangle draft is preserved unchanged. The42.05m section-derived working height is retained; the historical48m description and AHN4 approximate surface/ground context remain conflicting/non-survey evidence. Repair maps the asymmetric foot, paired canal windows and stone crosses, filled upper brick niches and complete open lanterns. Window placements, repair brickwork, lead seams, scrolls and crown details are approximate original reconstructions. Static10:10 clocks; hidden timber frame, mechanisms, buried foundations, quay, moored boats and vegetation are excluded. Terrain-contact base needs local host pavement fitting; footprint replacement disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Commercial imagery references were removed on 2026-12-15; the entrance side now rests on the OSM street/canal rule."
+    "note": "OSM way57864086 (address Oudeschans2) with the mapped Oudeschans street west/northwest and canal water east/southeast fixes the land and water sides; by rule the pavement-level entrance and the stone-cross window above it face the street (land) side. Inspected2016southwest and2017northeast canal photographs confirm the paired canal windows. The mapped west straight edge defines heading1.407879250402rad: native-Z land entrance, native+Z canal facade. Approximately20degree facade reconstruction uncertainty covers round-facade angular placements/clock alignment; not a surveyed clock-plane azimuth. Reviewed static medium-fi exterior derived from the municipal measured section and actual2015/2016/2017 facade photographs. The original123692-triangle draft is preserved unchanged. The42.05m section-derived working height is retained; the historical48m description and AHN4 approximate surface/ground context remain conflicting/non-survey evidence. Repair maps the asymmetric foot, paired canal windows and stone crosses, filled upper brick niches and complete open lanterns. Window placements, repair brickwork, lead seams, scrolls and crown details are approximate original reconstructions. Static10:10 clocks; hidden timber frame, mechanisms, buried foundations, quay, moored boats and vegetation are excluded. Terrain-contact base needs local host pavement fitting. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "montelbaanstoren",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "montelbaanstoren",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 80.7,
+    "baseElevation": 2.98,
+    "groundAtAnchor": 2.98,
+    "siteGrades": [],
+    "planM2": 74,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.722,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/57864086",
+          "id": 35184429952918,
+          "areaM2": 101,
+          "covered": 0.73
+        },
+        {
+          "osm": "way/751647820",
+          "id": 35185123736652,
+          "areaM2": 80,
+          "covered": 0.87
+        },
+        {
+          "osm": "way/751647819",
+          "id": 35185123736651,
+          "areaM2": 36,
+          "covered": 1
+        },
+        {
+          "osm": "way/751647818",
+          "id": 35185123736650,
+          "areaM2": 19,
+          "covered": 1
+        },
+        {
+          "osm": "way/751647817",
+          "id": 35185123736649,
+          "areaM2": 5,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0,
+      "gapMax": 0,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.01,
+      "groundAtAnchor": 3.01,
+      "gapP50": 0,
+      "gapMax": 0.03,
+      "zeroMin": -0.04,
+      "zeroP50": 0,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped tower, way 57864086 (101 m2), and its four stacked parts (ways 751647817 to 751647820) now go. The model has a round tower with a stair block on the land side; the paved foot around it, drawn yellow-green, fills the rest of the mapped outline, which is why the overlap is 0.72 although nothing is out of place (centers 0.3 m apart). The street and the quay houses to the west and the boat in the canal are not touched. The quay is flat at 2.98 m on the published terrain, and the base stands exactly on it, with no gap but without a foundation either; on the regional terrain the difference is 0.03 m. That the entrance faces the street and not the canal is a rule of the record, not a survey."
 }

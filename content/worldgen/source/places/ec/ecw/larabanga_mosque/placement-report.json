@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.larabanga_mosque",
+  "inputHash": "sha256:a29ed080df0954cbdb9f1db3ff013c33876c3329799da4fbab83b534e03bf039",
+  "sourceHash": "sha256:b33f3e3124a965452c42a3b0881201b21aec32f837f3c06709f0e7df232ff71a",
+  "runtimeHash": "sha256:78494426938b6f3bc4193693342fba4641d887d39f18a6d07244d347733df62d",
+  "placementHash": "sha256:137890c731920ad3da2dbc9ef86147eb83c3a7f8fc844d780d3244c210b4d292",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "larabanga-mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "larabanga-mosque",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -1.4,
+    "baseElevation": 198.12,
+    "groundAtAnchor": 198.12,
+    "siteGrades": [],
+    "planM2": 73,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.594,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/709927303",
+          "id": 35185082016135,
+          "areaM2": 122,
+          "covered": 0.59
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.22,
+      "gapP95": -0.04,
+      "gapMax": -0.02,
+      "zeroMin": -0.28,
+      "zeroP50": 0,
+      "zeroMax": 0.2,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 197.93,
+      "groundAtAnchor": 197.93,
+      "gapP50": -0.24,
+      "gapMax": -0.22,
+      "zeroMin": -0.08,
+      "zeroP50": -0.02,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The square body sits in the middle of the mapped mosque envelope, OSM way 709927303, with its centre 0.1 m from the centre of that outline and turned with its sides (heading -1.4 degrees). The overlap is only 0.59 because the model has the 8 m body given by the monuments board, while the map draws an 11 m envelope of 122 square metres around it; no part of the model reaches outside the envelope. The mapped block is cut out, and no road or neighbouring building touches the plan. The lowest edge lies 0.02 m or more below the planet terrain all round, 0.22 m on the regional terrain, and the ground at the site varies by less than half a metre. The entrance front looks south, as the record says, and the larger tower stands to its right, on the east side, as in the open photograph of the grille entrance (Commons, Danieljatuat, 2025) and in the English Wikipedia article, which puts the tower of the prayer niche on the east front. The same article puts the minaret in the north-east corner, while the model has its smaller tower in the north-west one; no photograph with a known direction was found to settle that corner."
+}

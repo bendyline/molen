@@ -1,0 +1,150 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.seattle_center_monorail_station",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:33492f761a2b3ac38c95300efe7240fef139812a5430375f528f7eee4e8b9646",
+  "sourceHash": "sha256:33d59fec6e7b84d41465673f0a2732a152932485ea087675003a38a3c9d749f3",
+  "runtimeHash": "sha256:151b3d0211ee6183660190231a041bccd226a160d48866457a5836ff23ccc4a3",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:da74e60aae61a87df42cc5e3f864cf78cbba60c9b3db37298803004ab70e2dd2",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The lit preview shows a light, low roof with a black rim that dips over the middle platform, two clear ribbed vaults over the tracks and the red letters ALWEG MONORAIL above a curved white strip, as in the photographs of 2013 to 2019 from outside and of 2022 from the platform. Stair, lift and concrete columns are complete. Turntable frame 0 is complete; in frames 1 to 3 solid parts look pale or are missing, while the shared views from the same four sides show them all, so this is a fault of that capture with see-through material."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:30dd55b1627a6f0e39db3da3c890852e703ecf2ec48797c7448ebff62f527e77",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "The four views with shared materials are closed on every side: pale metal roof, black frames and rim, white guards that let the platforms show through, gray concrete with fine panel joints, a yellow line along the platform edges. The booth stands on the concourse behind the sign. In the plan view the roof covers the mapped outline, the platforms reach beyond it to the east and the stair to the west."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0b56849b514fbf5567d1fe6b51032ab4d63443d2008a852b8c716aa6ca7afc76",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance ribs, guards, lamps and lettering can be told apart, at noon and late, in both modes. At block distance the two vaults and the red sign remain. The far level turns the sign into a red panel and the vaults into solid ridges, and its roof is somewhat whiter than the near one. The columns keep their rhythm, and no surface breaks up between the frames."
+  },
+  "captureReportHash": "sha256:da74e60aae61a87df42cc5e3f864cf78cbba60c9b3db37298803004ab70e2dd2",
+  "fidelityReview": {
+    "target": "maximum",
+    "status": "passed",
+    "scope": "Raised terminal with roof, three platforms, concourse, plaza stair, lift and bents; not the trains, the beams or the maintenance base",
+    "notes": "Frames with two arms in the middle and one at the edges, roof slopes, vaults and mesh guards follow photographs; heights over the platform are scaled from the track spacing. The platforms stand about 3 m higher over the eastern yard than in the photograph from the east, because the playable monorail line fixes their height. The open concrete bents replace the closed maintenance base."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Fifteen Wikimedia Commons photographs of 2013 to 2026 under CC BY 2.0, CC BY 4.0, CC BY-SA 3.0 and CC BY-SA 4.0, English Wikipedia, and OpenStreetMap way 161609433 with its tracks and platforms."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:6735d451b2769e5dcf692fe61ee708f021cd5b6ca4d37d202d98966b584a50d7",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c2f3dd5d6ed4e2c8971396622f601eacf61c582568893fc44a2c8c1e03e7e040",
+        "bytes": 45996,
+        "gzipBytes": 7408,
+        "triangles": 553,
+        "cpuBytes": 44576,
+        "gpuBytes": 44576,
+        "errorMeters": 3,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:1fa6d025025da0a96e877e27fb82df69371cffab8871b8578c1b5c7e995c7b52",
+        "bytes": 242896,
+        "gzipBytes": 50970,
+        "triangles": 3054,
+        "cpuBytes": 234544,
+        "gpuBytes": 234544,
+        "errorMeters": 0.8,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:3b3bf0860963f746c82012f138b652b20bc94625e36fd2bc90b3ed03abb1fc0e",
+        "bytes": 657436,
+        "gzipBytes": 161904,
+        "triangles": 8351,
+        "cpuBytes": 647964,
+        "gpuBytes": 647964,
+        "errorMeters": 0.3,
+        "drawCalls": 8
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:00aaaaff21187a7008b48e6be9c6fe32f0fd946af89266b9503be32357d0e061",
+        "bytes": 1006072,
+        "gzipBytes": 233085,
+        "triangles": 8351,
+        "cpuBytes": 1002120,
+        "gpuBytes": 1002120,
+        "errorMeters": 0,
+        "drawCalls": 8
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: preview.png, medium-fi/street-noon-high.png, medium-fi/street-late-high.png, shots/shared/angle-3.png",
+    "currentFramesInspected": 27
+  },
+  "limitations": [
+    "Platform height, plaza stair, glass lift and open bents belong to the playable monorail line and differ from the real station.",
+    "Stairs at the east end, fare gates, fences along the tracks and the maintenance base are left out.",
+    "The renovation now under way, due to finish in late 2027, is not shown.",
+    "The turntable frames 1 to 3 do not draw all solid parts; judge the four sides by the shared-material views."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:33492f761a2b3ac38c95300efe7240fef139812a5430375f528f7eee4e8b9646",
+    "sourceHash": "sha256:33d59fec6e7b84d41465673f0a2732a152932485ea087675003a38a3c9d749f3",
+    "runtimeHash": "sha256:151b3d0211ee6183660190231a041bccd226a160d48866457a5836ff23ccc4a3",
+    "placementHash": "sha256:4fb2069d4fca3375bba2c41989ec21fc08594f259f5dd27016d134008e23f6ef",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "seattle.monorail-seattle-center",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f04c9265817bf60e64176670158f74b448c5939d08dd1dd1b8c70c5ed3fc602e",
+    "notes": "The roof lies on mapped way 161609433, which it covers fully, with the centre 0.3 m off. The overlap of 0.767 is right, because the platforms run 7 m past the roof to the east, as mapped, and the plaza stair 16 m to the west. The mapped tracks run through the two gaps between the platforms. The red dots are roof and platform edges, which hang free up to 7.6 m above the ground; the columns go 3 m below the model's zero, and the terrain under the station lies between 0.95 m above and 1.79 m below it. Footpaths pass under the raised platforms."
+  }
+}

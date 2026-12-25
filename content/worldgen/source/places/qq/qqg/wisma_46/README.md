@@ -1,9 +1,7 @@
 # Wisma 46
 
-Original procedural exterior of the 261.9 m Jakarta tower. Its pale punched-window piers frame curved blue glass, with a tapering glazed shoulder and bright fountain-pen spire. The model includes the South Lobby canopy, low podium and attached nine-level parking wing.
+Original procedural exterior of the 261.9 m Jakarta tower of 1996. Two pale concrete walls with small square windows stand along the north and south sides, with a blue glass volume between them. The glass comes out as a round bow to the west, rises above the walls, rounds down to the east and carries an open steel nib, like the tip of a fountain pen. The model includes the South Lobby canopy, the low podium and the attached nine-level parking wing.
 
 Run `node content/worldgen/source/places/qq/qqg/wisma_46/models/generate.mjs` to reproduce the source geometry and metadata. Use `--check` to compare with generated files.
 
-The model uses metres with +Y up and +Z toward the east face. Its lower and upper shaft profiles follow the mapped building parts. The South Lobby faces the service loop on the south. [Geometry review](geometry-review.md) · [References and rights](reference-rights/sources.json)
-
-The geographic placement passed its native preview review after the podium, garage footing and north-site grade fixes. [Native placement review](native-placement-review.json)
+The model uses metres with +Y up and +Z toward the east face. Its plan follows the mapped building parts. [Geometry review](geometry-review.md) · [Open review](reference-rights/open-review.md) · [References and rights](reference-rights/sources.json)

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.westminster_abbey",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:f4c9c46c20cb7f34837f83eb89631f442b2fc6c91e7d7cb0788e6f677ce27f84",
+  "sourceHash": "sha256:949714b8ce5fcb4596b95a49a161e3f6e8e455700ba07c3e08c293c752ecc256",
+  "runtimeHash": "sha256:d8adb223e4efcc2dfde20c364c9f695c60a7417a671a8ae9d7cecc2e8a54f499",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e626f1bdfcbd86d89000de905634965524805b075d89c7ad8569712d2c9cfd34",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-front.png",
+      "shots/north-transept.png",
+      "shots/southeast.png",
+      "shots/southwest-air.png"
+    ],
+    "notes": "The two pale west towers with clock and roundel, the long nave with pinnacles, the north transept with rose, spires and three gabled portals, the flying buttresses of the chevet and the browner Henry VII chapel all read at first sight. No holes, detached parts or flicker in the turntable and the named views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:424c74c5ae7534eb6ba2921a9b384a303dfbfce8b3a2ff5ccdbad8537c9fe593",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-front.png",
+      "shots/shared/north-transept.png",
+      "shots/shared/southeast.png",
+      "shots/shared/southwest-air.png"
+    ],
+    "notes": "With shared materials the towers are a pale grey stone, the older body a warmer buff ashlar, the chapel browner and the roofs a blue-grey ribbed lead. Dark leaded windows with pale tracery stand out clearly on every side."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9299153385d31752460e0f18bbeaf9cd21ec79a40377b50100052479629bae7a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-front.png",
+      "medium-fi/north-transept.png",
+      "medium-fi/southeast.png",
+      "medium-fi/southwest-air.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street, block and skyline views at noon and late are complete in both modes. The district level keeps towers, buttresses, chapter house roof and window rows; the skyline level keeps the twin towers, cross roofs and the lower chapel. Tracery and small pinnacles fade out without a jump of the outline."
+  },
+  "captureReportHash": "sha256:e626f1bdfcbd86d89000de905634965524805b075d89c7ad8569712d2c9cfd34",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Westminster Abbey exterior: west towers, nave, transepts, chevet, Henry VII chapel, chapter house and cloister",
+    "notes": "Three window storeys of the nave with a buttress between every bay, the great west window with ten statues below, the clock on the north tower and the chapter house on free buttresses match three open photographs; plan and heights follow the mapped parts."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three open photographs of 2017, 2018 and 2026 were looked at, the building parts of OpenStreetMap give plan and heights, and the open encyclopedia article gives the vault height and the stones."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:bebd53b7a1ed29b2030b388b9010f861529807636593d6fa450714d1694e861e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c53c45b1aaeeb28e0aab970b910bbd455d16c59ceb7131676802781dc5ca609c",
+        "bytes": 73492,
+        "gzipBytes": 16620,
+        "triangles": 810,
+        "cpuBytes": 67432,
+        "gpuBytes": 67432,
+        "errorMeters": 2.4,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:472a9be536390c4b2107b6d67ad61ec038fd43d37795baed4f78f214b709756d",
+        "bytes": 316904,
+        "gzipBytes": 70020,
+        "triangles": 4000,
+        "cpuBytes": 309664,
+        "gpuBytes": 309664,
+        "errorMeters": 0.9,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:809588e481e61140f246a7c62a8f1b887d31b8f07e68da908bc4aac673a5a191",
+        "bytes": 1150544,
+        "gzipBytes": 272789,
+        "triangles": 15861,
+        "cpuBytes": 1143308,
+        "gpuBytes": 1143308,
+        "errorMeters": 0.25,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:dc56185b3c3527d661c786021a785b8dab98c82cfb80b7a02bb7bcdc3ff78a8e",
+        "bytes": 4301448,
+        "gzipBytes": 986269,
+        "triangles": 55919,
+        "cpuBytes": 4294160,
+        "gpuBytes": 4294160,
+        "errorMeters": 0.05,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/north-transept.png, shots/shared/west-front.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Tracery, statues and pinnacles are simplified, and the chevet chapels share one flat roof.",
+    "The new sacristy between nave and north transept, still being built, is left out and shows as lawn; a narrow mapped strip between the dormitory range and the chapter house is also open.",
+    "The outer walls of the cloister are plain; the Deanery and the school houses are left to the map."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:f4c9c46c20cb7f34837f83eb89631f442b2fc6c91e7d7cb0788e6f677ce27f84",
+    "sourceHash": "sha256:949714b8ce5fcb4596b95a49a161e3f6e8e455700ba07c3e08c293c752ecc256",
+    "runtimeHash": "sha256:d8adb223e4efcc2dfde20c364c9f695c60a7417a671a8ae9d7cecc2e8a54f499",
+    "placementHash": "sha256:f9caaa651e25439ebebf01e2466bff9306725a58587b05110955fceffecebb28",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "westminster.abbey",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:27a0e554852bbf783b3a7c8569bc5cd92ded1d59099e0f5cef7c24f9954abcce",
+    "notes": "The plan lies on the mapped church with an overlap of 0.889 and an offset of 0.7 m; towers, buttresses and chapter house fall on their mapped lines. No generic mapped block is left inside. The base stands on the leveled ground at 4.4 m with a foundation of 1.2 m below it. Eleven metres of a mapped footway touch the edge of the plan. The front of the towers faces west."
+  }
+}

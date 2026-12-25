@@ -1,14 +1,7 @@
-# Amanora Gateway Towers geometry review
+# Amanora Gateway Towers review
 
-Reviewed offline on 2026-12-01. The overview shows two residential towers of unequal height with stepped upper terraces and an elevated link between them. Close views show rounded balcony bands, intervening glass and the shared podium, which contacts local Y=0.
+2026-12-24: the towers of the first draft had 30 and 28 floors and were 101 and 93 m high. Published figures give 43 floors and 148 m for one tower and 45 floors and 145 m for the other, so both were raised, and the bridge moved to floor 23. The street level now has all floors.
 
-| Level | Triangles | Observed detail |
-| --- | ---: | --- |
-| Skyline | 756 | Two distinct tower profiles, several balcony courses and connecting link |
-| District | 2,452 | Additional projecting balcony floors and stepped shoulders |
-| Street | 3,292 | Finer balcony rhythm and railings along the link |
-| Closeup | 13,036 | Full estimated floor rhythm, glazing divisions and roof setbacks |
+The shape itself has no open source. The developer writes that the two towers differ in shape and form an arch at the entrance of the township; the model shows two similar slabs with stepped tops. The model therefore stays pending.
 
-The master regenerates byte-for-byte. The master and four tiers passed import and hash verification. The isolated scene validates and runs for 30 ticks. Concrete, granite, membrane and painted metal use shared surface graphs. Runtime material evaluation is pending.
-
-The signed draft concerns the original built Towers 98 and 99 under registration P52100000321. It uses the registration point and the provisional south pool approach from the published layout. Tower heights, link elevation, podium outline, true geographic center and native ground contact remain unverified.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

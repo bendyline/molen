@@ -9,12 +9,12 @@
     "longitude": 114.24855,
     "latitude": 30.56394
   },
-  "visualBrief": "Silver and white-gravel terrace roof with four round courts, looping public paths and planted slopes above the fair-faced concrete galleries on Moon Lake.",
+  "visualBrief": "A low hill of silver-gray contour terraces, planted toward Moon Lake, with a smooth concrete edge that swings from a wave over the west gallery to the ground, four round openings, looping walks, and tall glass bays between pale concrete walls in the north.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
     "origin": "Main gallery floor at 24.85 m in the World Explorer frame.",
-    "note": "The named museum model sits on the surveyed December 8 Protomaps footprint (OSM relation 20264455) and its mapped roof walks, paired with architectural plans. Local +Z faces Moon Lake, public entry is west, and the southern lake garden path lies below the main museum floor."
+    "note": "The museum stands on its OpenStreetMap outline (relation 20264455, edited in February 2026) with the mapped planted beds, tree court and roof walks. Local +Z faces Moon Lake, the mapped main entrance is in the west, and the lake garden lies below the main floor."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 23.55,
@@ -22,8 +22,10 @@
     "exteriorAboveGroundFloors": 2,
     "completed": 2022
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model: OpenStreetMap plan, two photographs of the north front and one from the southwest corner fitted to that plan, and the published height.",
   "referencePages": [
+    "https://www.openstreetmap.org/relation/20264455",
+    "https://commons.wikimedia.org/wiki/File:Wuhan_Art_Museum_(Qintai)_2026_04_10.jpg",
     "https://www.archdaily.com/980063/qintai-art-museum-atelier-deshaus",
     "https://www.archiposition.com/items/dbe98ca62a",
     "https://design.citic/portal/article/project_detail/id/3418/cid/22.html",
@@ -44,9 +46,9 @@
     ],
     "heading": -0.06563329337496557,
     "groundModelY": 0,
-    "source": "https://www.archdaily.com/980063/qintai-art-museum-atelier-deshaus",
+    "source": "https://www.openstreetmap.org/relation/20264455",
     "sourceDocument": "site-reference.json",
-    "note": "The named museum model sits on the surveyed December 8 Protomaps footprint (OSM relation 20264455) and its mapped roof walks, paired with architectural plans. Local +Z faces Moon Lake, public entry is west, and the southern lake garden path lies below the main museum floor."
+    "note": "The museum stands on its OpenStreetMap outline (relation 20264455, edited in February 2026) with the mapped planted beds, tree court and roof walks. Local +Z faces Moon Lake, the mapped main entrance is in the west, and the lake garden lies below the main floor."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -73,7 +75,7 @@
           "riser": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.25,
+            "metallic": 0.12,
             "roughness": 0.57
           },
           "garden": {
@@ -116,7 +118,7 @@
       "riser": {
         "graph": "metal_painted",
         "slot": "wall",
-        "metallic": 0.25,
+        "metallic": 0.12,
         "roughness": 0.57
       },
       "garden": {
@@ -145,11 +147,54 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "approved-preview",
   "limitations": [
-    "Exterior medium-fi dimensions, roof walk gradients, individual openings and architectural colors use public designs and completed photography.",
-    "The relevant open bare-earth survey is regional. The exterior thresholds and shoreline shoulders are approximate visual grades.",
-    "The review covers the museum and its adjacent landscaped paths. Some ground beyond the local lake bank correction retains the native DEM slope."
+    "North front, west side and the hill seen from the southwest follow openly licensed photographs fitted to the mapped plan, to about 1.5 m. The east side, the western half of the north front, the lake shore edge and the northern skylight are estimates.",
+    "Terraces are about one meter high; the real steps are lower and closer. Railings carry one bar instead of mesh.",
+    "The paved forecourt, the name stone, the steel sculpture on the north lawn and the garden walls are not modeled.",
+    "The lakeside ground follows a regional elevation model and lies up to about 1.5 m lower than the southwest photograph suggests, so more of the concrete edge shows there."
   ],
   "qaCameras": [
+    {
+      "name": "north-front",
+      "position": [
+        50,
+        1.7,
+        -106
+      ],
+      "lookAt": [
+        11,
+        4,
+        -50
+      ],
+      "fov": 62
+    },
+    {
+      "name": "southwest-corner",
+      "position": [
+        -86,
+        1.9,
+        81
+      ],
+      "lookAt": [
+        -33,
+        6.5,
+        54
+      ],
+      "fov": 70
+    },
+    {
+      "name": "west-gallery",
+      "position": [
+        -96,
+        2.6,
+        -48
+      ],
+      "lookAt": [
+        -54,
+        4.5,
+        -6
+      ],
+      "fov": 58
+    },
     {
       "name": "terraces-at-moon-lake",
       "position": [
@@ -163,34 +208,6 @@
         22
       ],
       "fov": 48
-    },
-    {
-      "name": "plaza-entry",
-      "position": [
-        -88,
-        1.97,
-        -23
-      ],
-      "lookAt": [
-        -52,
-        2.95,
-        -20
-      ],
-      "fov": 57
-    },
-    {
-      "name": "north-dropoff",
-      "position": [
-        -37,
-        2.3,
-        -90
-      ],
-      "lookAt": [
-        -10,
-        4.15,
-        -66
-      ],
-      "fov": 55
     },
     {
       "name": "roof-courts-and-walks",
@@ -211,20 +228,20 @@
     "optimize": false
   },
   "size": [
-    131.81000137329102,
-    26.059999227523804,
-    196.11986541748047
+    131.9000015258789,
+    26.549999237060547,
+    196.05037689208984
   ],
   "actualBounds": {
     "min": [
-      -73.36000061035156,
-      -2.509999990463257,
-      -77.89058685302734
+      -73.4000015258789,
+      -3,
+      -78.21072387695312
     ],
     "max": [
-      58.45000076293945,
+      58.5,
       23.549999237060547,
-      118.22927856445312
+      117.83965301513672
     ]
   },
   "sharedSurfaces": [
@@ -245,10 +262,10 @@
     }
   ],
   "mesh": {
-    "triangles": 16000,
-    "vertices": 41316,
+    "triangles": 15855,
+    "vertices": 42827,
     "materials": 6,
-    "bytes": 1682888,
-    "sha256": "sha256:ad1331d6159ad18c6fd6444e4f7aa7e24cf52396fb196f1584743dd4306eac10"
+    "bytes": 1735516,
+    "sha256": "sha256:df216ec791558d67dac8b00af7a2c0b07499db7910ac50b72e735916405f2852"
   }
 }

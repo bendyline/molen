@@ -1,0 +1,149 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.westlake_monorail_station",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:e00755314a5489f0126f4b8bc59d9b4a1c875f1faa511a851dfbe25cb536c45f",
+  "sourceHash": "sha256:4fa339738ded2d198cf426c5f09ad0b51e98cd769b909395337e66b791d7a34d",
+  "runtimeHash": "sha256:ea88ea93caed5ccb1ec3f68848cb02fe168bea34b4b263faf45bcea37cc185a9",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a09133f904d29ea4d6a567f6843be6870ed58162bc6287df82a3fb20b2f161d9",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The old model showed a glass box with an arched roof and WESTLAKE CENTER lettering that no photograph has. The new one shows the gray pylon with its octagonal head, two round lamps, the round blue and black MONORAIL sign and upright blue letters, and the white ribbed canopy on trusses over an open track. The first turntable frame is complete. In the other three the glazed parts look pale and partly missing; the shared-material frames of the same sides are complete, so this is taken as a fault of the capture with see-through glass."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:68a8dfe19c60bae9f9c67ad98b3715ba4936f09adcdadadc37332a98d7aa5e2f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png"
+    ],
+    "notes": "All four shared-material frames are complete: gray pylon, white canopy ribs and trusses, dark windows between pale piers and the clear stair tower keep apart on every side. The sign and the letters stay readable on the street side."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:522a4bee0a3d42d84e9fbe3b7a4ec9cda02a5779f02a4f6fa2ab86ed2088bbf4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the pylon with the round sign and the curved white canopy remain the first things seen, at noon and late and in both modes. The far level keeps the canopy, pylon and mall front as plain shapes, and the transitions keep the outline."
+  },
+  "captureReportHash": "sha256:a09133f904d29ea4d6a567f6843be6870ed58162bc6287df82a3fb20b2f161d9",
+  "fidelityReview": {
+    "target": "maximum",
+    "status": "passed",
+    "scope": "Westlake Center monorail terminal exterior: pylon, sign, canopy, platform and the mall front behind them",
+    "notes": "The view from Fifth Avenue matches the open photographs of 2009 and 2022 in its parts, order and colors. Sizes are scaled from the train and the track spacing. The stair and lift tower and the narrow walkway outside the outer beam are additions for access."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two street photographs (CC BY-SA 4.0 and CC BY 2.0) for the appearance, Wikipedia for train size and floor, OpenStreetMap for the position."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:06a26190d5f4cbd99f014cc3ebb2a76f19df8230cde95af9cb06f631515da95c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:6a56d108e04173c00da93aef800d13aa5868917218c74ade963b6daa1a6eef79",
+        "bytes": 35388,
+        "gzipBytes": 12850,
+        "triangles": 996,
+        "cpuBytes": 34328,
+        "gpuBytes": 34328,
+        "errorMeters": 0.4645142326944678,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:7b50fd547c35be8885241cfc91512022ef7661357f8e43ac7d2b195ffa213ce1",
+        "bytes": 363536,
+        "gzipBytes": 60815,
+        "triangles": 3997,
+        "cpuBytes": 354004,
+        "gpuBytes": 354004,
+        "errorMeters": 0.10545343707486016,
+        "drawCalls": 8
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:80ac8ca44ec0e2afc96043584d6e46e408474ea7d6cd373660ce45ba3f39fd8a",
+        "bytes": 521576,
+        "gzipBytes": 91292,
+        "triangles": 4313,
+        "cpuBytes": 517560,
+        "gpuBytes": 517560,
+        "errorMeters": 0,
+        "drawCalls": 8
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:80ac8ca44ec0e2afc96043584d6e46e408474ea7d6cd373660ce45ba3f39fd8a",
+        "bytes": 521576,
+        "gzipBytes": 91292,
+        "triangles": 4313,
+        "cpuBytes": 517560,
+        "gpuBytes": 517560,
+        "errorMeters": 0,
+        "drawCalls": 8
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/angle-0.png, shots/shared/angle-3.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 26
+  },
+  "limitations": [
+    "The stair and lift tower and the 1.4 m walkway outside the outer beam are not in the photographs; they let visitors reach the trains.",
+    "Sizes of the pylon, sign and canopy are scaled from photographs, not published.",
+    "The mall itself stays a plain mapped block behind the station front.",
+    "Three of the four turntable frames show the see-through glass pale or missing."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:e00755314a5489f0126f4b8bc59d9b4a1c875f1faa511a851dfbe25cb536c45f",
+    "sourceHash": "sha256:4fa339738ded2d198cf426c5f09ad0b51e98cd769b909395337e66b791d7a34d",
+    "runtimeHash": "sha256:ea88ea93caed5ccb1ec3f68848cb02fe168bea34b4b263faf45bcea37cc185a9",
+    "placementHash": "sha256:d206ed0417dd57e481583f89f564d616561abca3a1230e18cf600f9c50515bf6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "seattle.monorail-westlake",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:573d5363e0c647e532e771493812d50e642b5875e44bc5491ca5ad9654fc20ad",
+    "notes": "The model covers the whole mapped station strip, way 333355312, and stands over the Fifth Avenue sidewalk where the two mapped tracks end. The overlap with buildings is only 0.2 because the site is a strip beside the mall, not one mapped building. The sidewalk and the monorail track run through it by design. The mall front, the pylon and the piers reach into the ground on both terrains; the third of the rim that shows as floating is the canopy, the walkway and the platform, which hang over the sidewalk. The mall behind the front is cut back in the record."
+  }
+}

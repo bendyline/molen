@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.golden_gate_bridge_san_francisco",
-  "inputHash": "sha256:0dd0fe0d38a8c9fd507b8ee28a84729ce7a1275d8291ec6cda0d1c13c96b0ee7",
-  "placementHash": "sha256:60dfddda49a7d82209d45c978c8fdd098032cbbf1dc11684788def80828abb6e",
+  "inputHash": "sha256:475f6273bab8ecb8edbb4f7919278ea7e3c4d586a86652c380bcae6c72b5b001",
+  "sourceHash": "sha256:96b4b2efc6b1f6a321f7eb6b0de895a9b8d1403dc3494a2b0ea4eccbb404acc3",
+  "runtimeHash": "sha256:f27a8f03039243eb5f9e0221a5b12518d7f0335ddb90f3b11267609e9b4f7183",
+  "placementHash": "sha256:d8df0506260d4c5f00aa3e3a8e207509be9e4a69639ee1bafd0a0cf22ab4507c",
   "entry": {
     "id": "golden.gate.bridge.san.francisco",
     "title": "Golden Gate Bridge",
@@ -1025,7 +1027,8 @@
         35185932098986,
         1560010154,
         35184794359310,
-        422270478
+        422270478,
+        35185182458976
       ],
       "pavingAreaIds": [
         35184742761539
@@ -1036,5 +1039,229 @@
     "source": "https://www.openstreetmap.org/way/537838948",
     "note": "Origin at midspan, +X to Marin. replaceRoads takes the map's carriageways, walks and the footbridge off between the two road ends and hands their heights to the roads beyond. Fort Point stands under the arch and stays the map's own. The older study molen.worldgen.structure.golden_gate_bridge is a different asset and is not placed. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "golden.gate.bridge.san.francisco",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "golden.gate.bridge.san.francisco",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 95.3,
+    "baseElevation": 0,
+    "groundAtAnchor": -94.64,
+    "siteGrades": [
+      "Golden Gate Bridge north road end, east walk",
+      "Golden Gate Bridge north road end",
+      "Golden Gate Bridge north road end, east lanes",
+      "Golden Gate Bridge south road end"
+    ],
+    "planM2": 102706,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.015,
+      "modelOutsideMapped": 0.98,
+      "centroidOffsetM": 35.3,
+      "buildings": [
+        {
+          "osm": "relation/5504536",
+          "id": 52776563637784,
+          "areaM2": 2547,
+          "covered": 0.37
+        },
+        {
+          "osm": "way/1330832666",
+          "id": 35185702921498,
+          "areaM2": 737,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330832681",
+          "id": 35185702921513,
+          "areaM2": 737,
+          "covered": 1
+        },
+        {
+          "osm": "way/1329971884",
+          "id": 35185702060716,
+          "areaM2": 737,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330586852",
+          "id": 35185702675684,
+          "areaM2": 737,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330832683",
+          "id": 35185702921515,
+          "areaM2": 335,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330827276",
+          "id": 35185702916108,
+          "areaM2": 335,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330832668",
+          "id": 35185702921500,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330832690",
+          "id": 35185702921522,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/1275410144",
+          "id": 35185647498976,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330827277",
+          "id": 35185702916109,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/1330832667",
+          "id": 35185702921499,
+          "areaM2": 134,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184399635151,
+        "osm": "way/27546319",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184424810690,
+        "osm": "way/52721858",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184424810692,
+        "osm": "way/52721860",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185031395389,
+        "osm": "way/659306557",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185469357869,
+        "osm": "way/1097269037",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 36
+      },
+      {
+        "id": 35184463896773,
+        "osm": "way/91807941",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184424810687,
+        "osm": "way/52721855",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 51
+      },
+      {
+        "id": 35184727808041,
+        "osm": "way/355719209",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 114
+      },
+      {
+        "id": 35184794359312,
+        "osm": "way/422270480",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184399057189,
+        "osm": "way/26968357",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35185292737516,
+        "osm": "way/920648684",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35184381004154,
+        "osm": "way/8915322",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184399054457,
+        "osm": "way/26965625",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 14,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.56,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 66.12,
+      "gapP95": 169.5,
+      "gapMax": 172.14,
+      "zeroMin": -73.99,
+      "zeroP50": 8.6,
+      "zeroMax": 100.25,
+      "floatingRimShare": 0.77
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 61.63,
+      "gapMax": 73.43,
+      "zeroMin": -73.99,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.73
+    }
+  },
+  "notes": "The deck follows the mapped carriageways from bank to bank and the towers, pylons and anchorages cover their mapped blocks; the low overlap is right because the bridge is not one mapped building, and the rim is high above the water because it is a deck. Checked on the published planet tiles at zoom 15: with the record's road ids the viewer's own clipping leaves no mapped bridge road inside the outline, so the deck is not doubled; only paths, service roads and a tunnel under the bridge remain. The San Francisco anchorage, the pylon beside the arch and one viaduct footing ended up to 2.3 m above the ground on one of the two terrains and now reach into it on both. The tower piers end 8 m under the water surface."
 }

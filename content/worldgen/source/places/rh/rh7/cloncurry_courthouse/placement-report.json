@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cloncurry_courthouse",
+  "inputHash": "sha256:7e469f159413f6b01a766e8f9e13412decf3c5e750c2164cd08008934953501c",
+  "sourceHash": "sha256:9c4d9eee47e252e6c46d956b19ab45c0c5b8c8ae8158026af17f61eb90699429",
+  "runtimeHash": "sha256:e5568c3a98ceb6cef3038c46b643774bfe2d1685d555a944c6aefec59b63a31e",
+  "placementHash": "sha256:b4cea3349e6aeaff6790b00f8bdb36aadf3e473128998452447d749f8ee19898",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "cloncurry-courthouse",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cloncurry-courthouse",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -0.3,
+    "baseElevation": 194.06,
+    "groundAtAnchor": 192.95,
+    "siteGrades": [],
+    "planM2": 902,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.955,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/924071838",
+          "id": 35185296160670,
+          "areaM2": 872,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.81,
+      "gapP95": 1.83,
+      "gapMax": 1.83,
+      "zeroMin": -0.02,
+      "zeroP50": 1.11,
+      "zeroMax": 1.11,
+      "floatingRimShare": 0.75
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 193.6,
+      "groundAtAnchor": 193.3,
+      "gapP50": 0.28,
+      "gapMax": 1.49,
+      "zeroMin": -0.45,
+      "zeroP50": 0.54,
+      "zeroMax": 0.77,
+      "floatingRimShare": 0.24
+    }
+  },
+  "notes": "The mapped courthouse (way 924071838, 872 m2) goes and the model covers it with the court room in the west and the three rear ranges (IoU 0.96, 0.1 m off centre); the houses behind stay. The model stands on low stumps. The height is read on the street side at 194.1 m, but on the planet terrain the ground under the building lies at 193.0 m, so the stumps end 0.8 m above it along the north, east and south sides, 75% of the rim, and the floor edge is 1.8 m up. On the regional terrain (base 193.6 m) the stumps are in the ground or up to 0.5 m free. The base should be about 193.2 m."
+}

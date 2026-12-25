@@ -9,41 +9,47 @@
     "longitude": -84.38585,
     "latitude": 33.78955
   },
-  "visualBrief": "Richard Meier's original white panel-clad museum, curved atrium and diagonal pedestrian ramp toward Peachtree Street.",
+  "visualBrief": "The white enamel museum of 1983 with a quarter-circle glass atrium, a round-topped auditorium, a free-standing portal and a diagonal ramp to Peachtree Street, and the aluminum blocks of 2005 around a small square, with pointed sails along the eaves and rows of roof scoops.",
   "sourceFacts": {
-    "heightMeters": 24.6,
-    "publishedAtriumHeightFeet": 67,
+    "heightMeters": 24.9,
     "openedYear": 1983,
-    "originalBuildingSquareFeet": 135000
+    "expansionOpenedYear": 2005,
+    "originalBuildingSquareFeet": 136000,
+    "mappedFootprintSquareMeters": 6438
   },
   "actualBounds": {
     "min": [
-      -30.5,
-      0,
-      -29.799999237060547
+      -69.3852310180664,
+      -4.199999809265137,
+      -70.58999633789062
     ],
     "max": [
-      28.299999237060547,
-      24.600000381469727,
-      53.39316940307617
+      94.52069854736328,
+      24.899999618530273,
+      64.78998565673828
     ]
   },
   "size": [
-    58.79999923706055,
-    24.600000381469727,
-    83.19316864013672
+    163.9059295654297,
+    29.09999942779541,
+    135.3799819946289
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the Peachtree Street approach and ramp",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+X faces Peachtree Street, +Z faces the Woodruff Arts Center",
+    "origin": "Lawn at the foot of the ramp, below the middle of the mapped museum"
   },
   "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -52,29 +58,31 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://www.openstreetmap.org/way/28961738",
+    "https://commons.wikimedia.org/wiki/File:High_Museum_of_Art,_Meier_Building.jpg",
+    "https://commons.wikimedia.org/wiki/File:%22The_Shade%22_(Rodin)_and_the_High_Museum_of_Art.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rodin%27s_%22The_Shade%22_at_the_High_Museum_of_Art_with_the_High%27s_Renzo_Piano_wing_in_the_background.jpg",
     "https://meierarchitects.us/project/high-museum-of-art",
-    "https://high.org/about-us/",
-    "https://www.georgiaencyclopedia.org/articles/arts-culture/modern-and-postmodern-architecture-overview/",
-    "https://architecture-history.org/architects/architects/MEIER/OBJ/1980-1983%2CHigh%20Museum%20of%20Art%2C%20Atlanta%2C%20USA.html",
-    "https://mapcarta.com/W28961738",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.georgiaencyclopedia.org/articles/arts-culture/high-museum-of-art/",
+    "https://sah-archipedia.org/buildings/GA-01-121-0092",
+    "https://www.fondazionerenzopiano.org/en/project/high-museum-of-art-expansion"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -84.38585,
       33.78955
     ],
-    "heading": 1.5707963267948966,
+    "heading": 0.5096,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W28961738",
-    "note": "The published mapped High Museum way is the initial reference point. The architect describes the original ramp reaching toward Peachtree Street on the east. A due-east approximation signs +Z; exact Stent-only polygon and ramp endpoint remain to be confirmed."
+    "source": "https://www.openstreetmap.org/way/28961738",
+    "note": "The model frame follows the straight walls of the mapped museum way/28961738 and its parts, which run 29.2 degrees north of east; +X looks to Peachtree Street, +Z to the Woodruff Arts Center. All blocks are drawn on their mapped outlines."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -84,27 +92,33 @@
     "surfaces": {
       "panel": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.84,
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.05
+      },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.86,
         "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.71,
-        "metallic": 0.16
+        "roughness": 0.66,
+        "metallic": 0.1
       },
-      "paving": {
-        "slot": "foundation",
+      "roof": {
+        "slot": "roof",
         "graph": "concrete_plain",
-        "roughness": 0.9,
+        "roughness": 0.92,
         "metallic": 0
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.33,
-        "metallic": 0.12
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -114,27 +128,33 @@
         "surfaces": {
           "panel": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.84,
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71,
-            "metallic": 0.16
+            "roughness": 0.66,
+            "metallic": 0.1
           },
-          "paving": {
-            "slot": "foundation",
+          "roof": {
+            "slot": "roof",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.33,
-            "metallic": 0.12
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       },
@@ -144,27 +164,33 @@
         "surfaces": {
           "panel": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.84,
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71,
-            "metallic": 0.16
+            "roughness": 0.66,
+            "metallic": 0.1
           },
-          "paving": {
-            "slot": "foundation",
+          "roof": {
+            "slot": "roof",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.33,
-            "metallic": 0.12
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       },
@@ -174,27 +200,33 @@
         "surfaces": {
           "panel": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.84,
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86,
             "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.71,
-            "metallic": 0.16
+            "roughness": 0.66,
+            "metallic": 0.1
           },
-          "paving": {
-            "slot": "foundation",
+          "roof": {
+            "slot": "roof",
             "graph": "concrete_plain",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.33,
-            "metallic": 0.12
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       }
@@ -203,74 +235,94 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The atrium height is published. Exact exterior block sizes, grading and approach geometry are photo estimates. The Stent Family Wing is represented without the rest of the Woodruff campus or Piano expansion."
+    "Mapped: plan of every block. Published: four quadrants with one carved out for a four-story atrium under skylights, white porcelain enamel panels, three new buildings of 2005.",
+    "Estimates: heights, read from open photographs of 2015, 2016 and 2017 by fitting a camera to the mapped corners; number of scoops; shape of the skylight.",
+    "The sides toward the railway station and 16th Street are drawn as plain panel walls, because no open photograph shows them."
   ],
   "qaCameras": [
     {
-      "name": "peachtree-ramp-and-white-curve",
+      "name": "peachtree-front",
       "position": [
-        57,
-        48,
-        108
+        108,
+        3.2,
+        22
       ],
       "lookAt": [
-        1,
-        11,
-        12
+        52,
+        9,
+        -22
       ],
-      "fov": 48
+      "fov": 46
     },
     {
-      "name": "roof-of-the-original-wing",
+      "name": "atrium-and-portal",
       "position": [
-        -66,
-        101,
-        -51
+        96,
+        4,
+        -12
       ],
       "lookAt": [
-        0,
+        60,
         9,
-        10
+        -32
       ],
       "fov": 50
     },
     {
-      "name": "ramp-and-curved-atrium-glazing",
+      "name": "inner-square",
       "position": [
-        18,
-        5.5,
-        64
+        24,
+        4.2,
+        8
       ],
       "lookAt": [
-        2,
-        13,
-        21
+        -22,
+        11,
+        -8
       ],
-      "fov": 66
+      "fov": 62
     },
     {
-      "name": "west-gallery-grid",
+      "name": "roof-scoops",
       "position": [
-        -74,
-        31,
-        13
+        52,
+        62,
+        -118
       ],
       "lookAt": [
-        -1,
-        13,
-        3
+        -8,
+        14,
+        -34
       ],
-      "fov": 55
+      "fov": 40
+    },
+    {
+      "name": "whole-museum",
+      "position": [
+        128,
+        72,
+        66
+      ],
+      "lookAt": [
+        4,
+        6,
+        -14
+      ],
+      "fov": 42
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.4
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 4448,
-    "vertices": 8844,
-    "materials": 4,
-    "bytes": 374564,
-    "sha256": "sha256:0b30256dfec0bc21080b888d5fc9357641621e6c5800abd17d987722c52be4f7"
+    "triangles": 28012,
+    "vertices": 57634,
+    "materials": 5,
+    "bytes": 2414272,
+    "sha256": "sha256:719f3ed795b82dcc9a45dc7f2d7280ea1bd97891401b9c150ba03ceeea8702e3"
   }
 }

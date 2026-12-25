@@ -532,14 +532,16 @@ function crossingTower(out, detail) {
       for (const u of [-5.6, -0.22, 0.22, 5.6]) flat(out, 'trim', F, u - 0.14, u + 0.14, 51, 63.4, 0.18, TRIM);
     if (detail > 0) {
       parapet(out, F, -w, w, 71.2, 73, 0.3, detail, { teeth: 1.05 });
-      quad4(out, 'trim', F.P(-w, 46.6, 0.55), F.P(w, 46.6, 0.55), F.P(w, 50.6, 0), F.P(-w, 50.6, 0), rgb('b6a67c'));
+      quad4(out, 'trim', F.P(-w, 46.6, 0.55), F.P(w, 46.6, 0.55), F.P(w, 50.6, 0), F.P(-w, 50.6, 0), rgb('b39d62'));
     }
     const L = facade([F.origin[0] + F.normal[0] * 0.5, F.origin[1] + F.normal[1] * 0.5], F.along);
     if (detail > 0) arcade(out, L, [-w, w], [38, 45.6], detail === 1 ? 3 : 5, detail, { color: TOWER, deep: 0.34, head: 0.3 });
     if (detail > 1) {
       course(out, L, -w, w, 46.4, detail);
       course(out, L, -w, w, 37.4, detail);
-      for (const u of [-5.04, -2.52, 0, 2.52, 5.04]) if (detail === 3) light(out, L, u, 38.6, 0.32, 41, 2, { rise: 0.6, frame: 0.14 });
+      // A slit of light stands in the foot of each recess, 4 cm in front of the recess's own back.
+      const slit = facade([L.origin[0] + L.normal[0] * 0.05, L.origin[1] + L.normal[1] * 0.05], L.along);
+      for (const u of [-5.04, -2.52, 0, 2.52, 5.04]) if (detail === 3) light(out, slit, u, 38.6, 0.32, 41, 2, { rise: 0.6, frame: 0.14 });
       for (const s of [-1, 1]) arcade(out, L, s < 0 ? [-w, -2.6] : [2.6, w], [30.5, 36.9], 2, detail, { color: TOWER });
     }
   }

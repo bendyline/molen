@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.stonecutters_market_isfahan",
+  "inputHash": "sha256:0904ac7073748f7b97241747ad575ff9c22453cde1a57fab0d0bc773bd23aa97",
+  "sourceHash": "sha256:04e77ea1601adae606872464f8631bc6d68d173f6c746a8c4c9f3ba40ebc3ea1",
+  "runtimeHash": "sha256:9a6572d7c7c761de1d0e5163587a95154374bfe4265f17663c93fa40b6abb573",
+  "placementHash": "sha256:139aa0e9cbeb0242f7227b241c48a42fcf98e92174088e9922e82e53131a4a43",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "stonecutters-market-isfahan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "stonecutters-market-isfahan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -131.9,
+    "baseElevation": 1571.63,
+    "groundAtAnchor": 1571.33,
+    "siteGrades": [
+      "Jameh Mosque of Isfahan and the end of Stonecutters Market",
+      "Darbagh and Stonecutters lanes of the bazaar, Isfahan"
+    ],
+    "planM2": 5449,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "relation/5730508",
+          "id": 52776563863756,
+          "areaM2": 8433,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184407181262,
+        "osm": "way/35092430",
+        "kind": "primary",
+        "level": "tunnel",
+        "insideM": 34
+      },
+      {
+        "id": 35184840769795,
+        "osm": "way/468680963",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184914667916,
+        "osm": "way/542579084",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184540769434,
+        "osm": "way/168680602",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 324
+      },
+      {
+        "id": 35184757230783,
+        "osm": "way/385141951",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184757230785,
+        "osm": "way/385141953",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 26
+      },
+      {
+        "id": 35184407181262,
+        "osm": "way/35092430",
+        "kind": "primary",
+        "level": "tunnel",
+        "insideM": 35
+      },
+      {
+        "id": 35184684354855,
+        "osm": "way/312266023",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184540769434,
+        "osm": "way/168680602",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 158
+      },
+      {
+        "id": 35184757230786,
+        "osm": "way/385141954",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 6
+      },
+      {
+        "id": 35184757230788,
+        "osm": "way/385141956",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 7
+      },
+      {
+        "id": 35184757230800,
+        "osm": "way/385141968",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.55,
+      "gapP95": -0.52,
+      "gapMax": -0.49,
+      "zeroMin": -0.21,
+      "zeroP50": 0.3,
+      "zeroMax": 1.08,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1571.63,
+      "groundAtAnchor": 1571.33,
+      "gapP50": -0.55,
+      "gapMax": -0.49,
+      "zeroMin": -0.21,
+      "zeroP50": 0.3,
+      "zeroMax": 1.08,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The course is right: the hall follows the mapped way 168680602 with all bends, and nothing mapped stays inside. The ground of the last 130 m before the Jameh Mosque was corrected with the site grade of the mosque, and the floor came down with it by 5 m. Along the whole lane the floor now lies 0.22 to 0.33 m above the graded ground on both elevation sets, at the walls and in the middle, also at the side openings near the mosque, and it ends level with the floor of the mosque at 1570.8 m. All walls end 0.49 m or more below the ground. The joint with the Darbagh lane is as it was. The radar ground under the rest of the lane may stand up to about 1 m too high."
+}

@@ -7,17 +7,46 @@
     29.37027778
   ],
   "heading": 0.9519465962597954,
-  "datum": "terrain",
-  "elevation": 0,
+  "datum": "sea-level",
+  "elevation": 4.26,
   "orientation": "fixed",
   "replaceFootprint": false,
-  "terrainReference": {
-    "anchor": [
-      47.96416667,
-      29.37027778
+  "buildingCutout": {
+    "outline": [
+      [
+        -72,
+        67.6
+      ],
+      [
+        79.58,
+        67.6
+      ],
+      [
+        79.58,
+        -63.28
+      ],
+      [
+        45.06,
+        -63.28
+      ],
+      [
+        45.06,
+        -112.28
+      ],
+      [
+        -45.66,
+        -112.28
+      ],
+      [
+        -45.66,
+        -63.28
+      ],
+      [
+        -72,
+        -63.28
+      ]
     ],
-    "modelHeight": 0,
-    "basis": "Original building-centre source datum at model zero, selected before independent field and all floors/main sections; approximate historical foundation contact."
+    "basis": "Plan outline of the modeled core and seaward canopy. Mapped way 154717742 also covers the later southwest extension, which is not modeled and keeps its mapped block outside this outline."
   },
   "bounds": [
     47.963424489283746,
@@ -46,5 +75,5 @@
     "scope": "Whole original Utzon National Assembly, approximate2021: orthogonal courtyard office compound, complete assembly and conference volumes, seaward public shell canopy, covered central street and photographed entrance. Native154717742 merges original and later southwest curved construction; original rectangular core/junction is an explicit estimate around the exact building/story coordinate. Retain the five native seaward canopy/NE boundary controls and eastern rear edge; exclude curved southwest HOK Members extension, separate Information Centre, northeast National Museum and all neighbors. No single entrance-only substitute."
   },
   "source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=47.96016667,29.366277779999997,47.968166669999995,29.37427778",
-  "note": "Independent1024m129-square field (16641heights,4rawzoom15tiles,datum15.9095m) and rotated native/story frame frozen before all floors and main sections. Now fixed floor+1m/foundation-1.8m/officeheight10.8m, originalcore151.58x130.879m, six estimated patios, whole43x42mconference block,82x35massembly shell, native roughly91x47mseaward public canopy,130.879x10mcentral undulating covered street. Public roof20m seaward/13m rear/7m sag, assembly18/12m/4msag,11roofbays, hollowtaperedcolumn sections/census explicit estimates. No later field/floor/roof/main-section refit."
+  "note": "Independent1024m129-square field (16641heights,4rawzoom15tiles,datum15.9095m) and rotated native/story frame frozen before all floors and main sections. Now fixed floor+1m/foundation-1.8m/officeheight10.8m, originalcore151.58x130.879m, six estimated patios, whole43x42mconference block,82x35massembly shell, native roughly91x47mseaward public canopy,130.879x10mcentral undulating covered street. Public roof20m seaward/13m rear/7m sag, assembly18/12m/4msag,11roofbays, hollowtaperedcolumn sections/census explicit estimates. No later field/floor/roof/main-section refit. The site grade of 2026-12-24 lays the ground level at 5.2 m; the elevation of -0.94 m puts the floor of the building and of the open hall, modeled 1 m above zero, 0.06 m above that ground. Height fixed at 4.26 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Kuwait National Assembly Building and streets round it\" changes the ground here. Reference point 47.9641667, 29.3702778, model height 0 m. Original building-centre source datum at model zero, selected before independent field and all floors/main sections; approximate historical foundation contact."
 }

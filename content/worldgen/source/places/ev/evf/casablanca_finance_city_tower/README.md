@@ -1,5 +1,7 @@
 # Casablanca Finance City Tower
 
-A tall glass shaft encased by a pale diagonal exoskeleton, with a fractured base and sharp asymmetrical roof shoulders.
+The first tower of the Casablanca Finance City district, 122 m high: a shaft with a pale lattice of small openings, a dark recessed storey, and a folded upper part with white fins that ends in two pointed screens.
 
-Local +Z shows the tower's split chevron face above the formal entrance. Yaw is provisional until the parcel and facade are matched in Earth. Pending native viewer footprint, terrain contact and overlap review.
+The model follows an openly licensed photograph of 2023, whose camera was solved against mapped buildings, and the outline that OpenStreetMap gives. Sources and estimates: [open-review.md](reference-rights/open-review.md). The placement is explained in [site-reference.json](site-reference.json).
+
+`node content/worldgen/source/places/ev/evf/casablanca_finance_city_tower/models/generate.mjs`

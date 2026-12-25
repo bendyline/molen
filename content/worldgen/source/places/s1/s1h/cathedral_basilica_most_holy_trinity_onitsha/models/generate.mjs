@@ -214,7 +214,7 @@ await json('source.json', {
   kind: 'static-structure',
   title,
   files: {
-    definitions: ['spec.json', 'scene.json', 'design-and-placement.json', 'models/site-controls.json'],
+    definitions: ['spec.json', 'scene.json', 'design-and-placement.json'],
     models: [
       {
         path: master,
@@ -237,6 +237,7 @@ await json('source.json', {
         'reference-rights/sources.json',
         'preview.png',
         'review.md',
+        'reference-rights/open-review.md',
         ...(previous?.files.documents ?? []),
       ]),
     ],

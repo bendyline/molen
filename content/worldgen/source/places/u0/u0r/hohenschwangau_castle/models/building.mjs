@@ -47,6 +47,7 @@ const OCHRE = rgb('e8cc8c'),
   LEAD = rgb('4a4f55'),
   ZINC = rgb('8f979b'),
   FRAME = rgb('a5774c'),
+  FRAME_PALE = rgb('d9c08a'), // casements of the timber galleries
   HOOD = rgb('96503a'),
   STONE = rgb('c9bda4'),
   TIMBER = rgb('5f4c3f'),
@@ -81,19 +82,19 @@ function mass(out, polys, base, { roof = TILE, slot = 'tile', wall = OCHRE, wall
 }
 
 /** Window with a segmental hood: glass, timber frame, sill and brown hood mould. */
-function win(out, F, u, y, w, h, detail, { hood = true, sash = GLASS, lancet = false } = {}) {
+function win(out, F, u, y, w, h, detail, { hood = true, sash = GLASS, lancet = false, frame = FRAME } = {}) {
   const d = pick(detail, 0.12, 0.14, 0.12, 0.1);
   if (detail < 2) return flat(out, 'glass', F, u - w / 2, u + w / 2, y, y + h, d, GLASS);
   const rise = lancet ? w * 0.9 : w * 0.16;
   const head = lancet ? pointedArch(w / 2, rise, 2) : [[-w / 2, 0], [0, rise], [w / 2, 0]];
   const ring = [[u - w / 2, y], [u + w / 2, y], ...head.slice().reverse().map(([a, b]) => [u + a, y + h - rise + b])];
   const grow = 0.16;
-  fan(out, 'trim', ring.map(([a, b]) => F.P(u + (a - u) * (1 + (2 * grow) / w), b <= y ? y - 0.05 : b + grow, 0.05)), lancet ? STONE : FRAME);
+  fan(out, 'trim', ring.map(([a, b]) => F.P(u + (a - u) * (1 + (2 * grow) / w), b <= y ? y - 0.05 : b + grow, 0.05)), lancet ? STONE : frame);
   fan(out, 'glass', ring.map(([a, b]) => F.P(a, b, d)), sash);
   flat(out, 'trim', F, u - w / 2 - 0.3, u + w / 2 + 0.3, y - 0.28, y - 0.02, 0.12, LEAD);
   if (detail < 3) return;
-  fbox(out, 'trim', F, u - 0.05, u + 0.05, y, y + h - rise * 0.6, d, d + 0.06, FRAME, { bottom: true });
-  fbox(out, 'trim', F, u - w / 2, u + w / 2, y + h * 0.62, y + h * 0.62 + 0.09, d, d + 0.06, FRAME, { bottom: true });
+  fbox(out, 'trim', F, u - 0.05, u + 0.05, y, y + h - rise * 0.6, d, d + 0.06, frame, { bottom: true });
+  fbox(out, 'trim', F, u - w / 2, u + w / 2, y + h * 0.62, y + h * 0.62 + 0.09, d, d + 0.06, frame, { bottom: true });
   if (!hood) return;
   const W = w / 2 + 0.42,
     top = y + h + 0.3;
@@ -588,7 +589,9 @@ function sheds(out, detail) {
   mass(out, [[[31.2, -10.8, -1.4], [42.6, 3.6, -1.4], [48.7, -1.2, -1.4], [37.5, -15.9, -1.4]]], -12, { roof: OCHRE_DARK, slot: 'wall', wall: OCHRE_DARK });
   if (detail === 0) return;
   mass(out, [[[20.5, -28.4, 1.6], [22.8, -19.5, 3], [31.3, -11.4, 3.2], [30.4, -24.6, 1.6]]], -11, { ...o, roof: LEAD });
-  mass(out, [[[43, 3.6, 3.2], [55, 18.2, 1.8], [60.4, 16.6, 0.2], [48.2, -0.6, 1.8]]], -10, { ...o, roof: LEAD });
+  // The long gallery: timber with a row of casements over a masonry foot.
+  mass(out, [[[43, 3.6, 3.2], [55, 18.2, 1.8], [60.4, 16.6, 0.2], [48.2, -0.6, 1.8]]], -2.9, { ...o, roof: LEAD });
+  mass(out, [[[42.9, 3.6, -2.9], [55, 18.35, -2.9], [60.6, 16.65, -2.9], [48.25, -0.75, -2.9]]], -10, { roof: OCHRE_DARK, slot: 'wall', wall: OCHRE_DARK });
   // Eight-sided pavilion and the roofed stair down to the Kavaliersbau's door.
   lathe(out, 'wood', [58.2, 20.6], [[-13, 3.5, 3.5], [-0.8, 3.5, 3.5]], 8, TIMBER, { rotation: Math.PI / 8 });
   lathe(out, 'slate', [58.2, 20.6], [[-1, 4.1, 4.1], [2.6, 0.2, 0.2]], 8, LEAD, { rotation: Math.PI / 8, capBottom: true });
@@ -597,10 +600,17 @@ function sheds(out, detail) {
   const s = ringAt([58.2, 20.6], 3.5, 8, Math.PI / 8);
   for (let i = 0; i < 8; i++) {
     const F = wallFace(s[i], s[(i + 1) % 8]);
-    if (F.normal[0] > -0.2) for (let k = 0; k < 4; k++) win(out, F, F.length * (0.17 + k * 0.22), -3.4, 0.42, 1.9, 2, { hood: false });
+    if (F.normal[0] > -0.2) for (let k = 0; k < 4; k++) win(out, F, F.length * (0.17 + k * 0.22), -3.4, 0.42, 1.9, 2, { hood: false, frame: FRAME_PALE });
   }
   const F = wallFace([48.6, -1.2], [37.5, -15.8]);
-  for (let i = 0; i < 5; i++) win(out, F, 2.4 + i * 3.4, 0, 1.4, 1.2, 2, { hood: false });
+  for (let i = 0; i < 5; i++) win(out, F, 2.4 + i * 3.4, 0, 1.4, 1.2, 2, { hood: false, frame: FRAME_PALE });
+  const small = (f, u, y, w, h) => win(out, f, u, y, w, h, detail, { hood: false, frame: FRAME_PALE });
+  const G = wallFace([60.4, 16.6], [48.2, -0.6]);
+  for (let i = 0; i < 6; i++) small(G, 3.6 + i * 2.9, (0.2 + (1.6 * (3.6 + i * 2.9)) / G.length) - 2.1, 0.85, 1.6);
+  const E = wallFace([31.3, -11.4], [30.4, -24.6]);
+  for (const u of [8.2, 9.3, 11.9]) small(E, u, -0.4, u > 10 ? 0.6 : 0.85, u > 10 ? 0.8 : 1.3);
+  const T = wallFace([66.6, 32.2], [60.2, 24.7]);
+  for (const u of [5.6, 6.7, 7.8]) small(T, u, -5.6 + (5 * u) / T.length - 2.3, 0.75, 1.6);
 }
 
 function build(out, detail) {

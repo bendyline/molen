@@ -1,5 +1,11 @@
 # National Assembly building of Angola geometry review
 
+## Rebuild, 2026-12-24
+
+The rotunda was far too low: 53 m to the top, with a squat drum and two stages. A camera fit of an open photograph of 2013 to the mapped plan gives three stages and about 70 m. The rebuilt rotunda has nine tall columns with round-headed doorways, a set-back gallery with sixteen slender columns, an attic with small columns all round, a cream ring, and the dome with its published rise of 23 m and an open lantern. Walls and dome changed from dark red to salmon pink. The wings got their two broad cream bands, a roof parapet and corner strips, and the foundation goes 7 m down.
+
+Skyline, district, street and closeup use 986, 3,880, 13,808 and 35,624 triangles. The sections below describe earlier versions.
+
 ## Native review, 2026-12-11
 
 The rebuilt original seat was checked in three settled World Explorer views using the retained Luanda terrain and map. The mapped outline follows the asymmetric wings around both open courts. The west approach shows the shallow curved stair seated on the graded stone apron. The separate 2021 offices retain their mapped footprint.

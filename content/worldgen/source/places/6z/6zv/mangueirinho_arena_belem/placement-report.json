@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mangueirinho_arena_belem",
+  "inputHash": "sha256:5d555324a05213c73457ab5f015fca20e7a70b31bf6dfee0dbc028a166c54a72",
+  "sourceHash": "sha256:3b13c638ddbabd1a7c108d1ff228ee2746acb171f46d0f3ea4e29ce591110ec0",
+  "runtimeHash": "sha256:93422ed6d4fe7a3284a07cf29358e921fc6bbb53c2bba87937af48c0c4be23c8",
+  "placementHash": "sha256:fe0147cf24518b5aaa61d7960556679f02d651d67b802b39a14a033a5913dc7f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mangueirinho.arena.belem",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mangueirinho.arena.belem",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -90,
+    "baseElevation": 15.3,
+    "groundAtAnchor": 15.3,
+    "siteGrades": [
+      "Arena Guilherme Paraense, Belém, arena and forecourt"
+    ],
+    "planM2": 10506,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.971,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/463946654",
+          "id": 35184836035486,
+          "areaM2": 10197,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.2,
+      "gapP95": -4.2,
+      "gapMax": -4.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.3,
+      "groundAtAnchor": 15.3,
+      "gapP50": -4.2,
+      "gapMax": -4.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The arena covers way 463946654 completely, with an overlap of 0.971 and its centre 0.2 m from the mapped one; the name on the drum faces the avenue in the east, and no road or generic building lies inside. The site grade holds the ground level at 15.3 m under the arena and on the forecourt around it, where the elevation data ran from 11.3 to 18.3 m. All pillars and the ground wall now meet the ground on both terrain sources, and the foundation reaches 4.2 m below it. The height is that of the open bare-earth model plus the small offset of the streets nearby, 0.8 m above the first estimate of 14.5 m."
+}

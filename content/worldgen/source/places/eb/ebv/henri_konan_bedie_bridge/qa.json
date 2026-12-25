@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.henri_konan_bedie_bridge",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b673998d9a8d4c77aada59ab6cd1757d182387c5dcd3668a4ac26a6126e0f332",
+  "sourceHash": "sha256:27c285bbb1ef2a2b53dfaad845184660eed0de2febfdbc973059f29f1517894d",
+  "runtimeHash": "sha256:21f6d1fd90bfa50e9e2d2387d96ee265ea33795037b12b6725f8db496f169cff",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:eb45ed3630681c26d995889e1428cf0c9112bb9cbc5735bdcd821bf04336dc51",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/northbound-carriageway.png",
+      "shots/piers-and-walkway-side.png",
+      "shots/marcory-landing.png",
+      "shots/across-ebrie-lagoon.png"
+    ],
+    "notes": "The bridge runs straight and low over the water, as in the open street photographs taken on it. Two carriageways with dashed lanes stand between beige concrete barriers, a line of double-armed lamps runs down the middle and a green fence parts the eastern carriageway from the walkway. From the side each pier is a broad crosshead on two round piles under a thin-edged box girder. Both ends are closed abutments. No holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:379247208fee2bb79745a5f0e80def74e753e3e009f70f0fd4c1d0c980d93bcb",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/northbound-carriageway.png",
+      "shots/shared/piers-and-walkway-side.png",
+      "shots/shared/marcory-landing.png",
+      "shots/shared/across-ebrie-lagoon.png"
+    ],
+    "notes": "With the shared materials the barriers, girders and piers stay beige concrete and the road stays grey. The fence reads dark green and the lamps pale steel. The underside of the walkway cantilever is dark but not black."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8a69d06c079ec7288627de46f5d98e28ba43633fbdc5e1b29428836b6e402395",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/northbound-carriageway.png",
+      "medium-fi/piers-and-walkway-side.png",
+      "medium-fi/marcory-landing.png",
+      "medium-fi/across-ebrie-lagoon.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the lamp line, the barriers and the regular crossheads read at noon and late in both modes. The skyline level drops the lamps and the fence and keeps the long flat line with its piers. The four transition frames keep the same outline."
+  },
+  "captureReportHash": "sha256:eb45ed3630681c26d995889e1428cf0c9112bb9cbc5735bdcd821bf04336dc51",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Henri Konan Bédié Bridge: the 1,538 m mapped as the bridge, without the toll plaza, the approach roads and the Marcory interchange",
+    "notes": "Span number and length, width, girders and piles follow published numbers; lanes, barriers, fence and lamps follow the open photographs. The height of the deck over the water, the box section and the crosshead size are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap for outline, axis and carriageways; CC BY-SA 4.0 street photographs on Panoramax and two CC BY 2.0 photographs for the appearance; published engineering texts for the numbers."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4c8a503e92e7a053ab28b3309baa799946255c98c01bead56f0b7a59e7757c67",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:0089e92789c1b655f75b6b97c2c626a837619344696c81dd0f9b227b42e86b29",
+        "bytes": 78452,
+        "gzipBytes": 12086,
+        "triangles": 988,
+        "cpuBytes": 77064,
+        "gpuBytes": 77064,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:11e0ca615d1a328b36b2b97558f1f6176f14f1997e689dabaccfdfef147bdfd9",
+        "bytes": 295028,
+        "gzipBytes": 58860,
+        "triangles": 3860,
+        "cpuBytes": 290208,
+        "gpuBytes": 290208,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7c174f538c76984607c6aaf800a8d938e301793d030263dd559a08e620164e14",
+        "bytes": 1296108,
+        "gzipBytes": 227525,
+        "triangles": 15400,
+        "cpuBytes": 1293600,
+        "gpuBytes": 1293600,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:7c174f538c76984607c6aaf800a8d938e301793d030263dd559a08e620164e14",
+        "bytes": 1296108,
+        "gzipBytes": 227525,
+        "triangles": 15400,
+        "cpuBytes": 1293600,
+        "gpuBytes": 1293600,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/marcory-landing.png, medium-fi/piers-and-walkway-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The open terrain has a false hill under the deck at the Marcory shore; a site grade is needed before the bridge can be shown there.",
+    "The level of the deck over the water is judged; only its shallow curve is taken from the heights stored with the photographs.",
+    "The last 290 m at each bank fall faster than the real road so that they meet the mapped roads.",
+    "Toll plaza, approach roads and the interchange are outside the model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b673998d9a8d4c77aada59ab6cd1757d182387c5dcd3668a4ac26a6126e0f332",
+    "sourceHash": "sha256:27c285bbb1ef2a2b53dfaad845184660eed0de2febfdbc973059f29f1517894d",
+    "runtimeHash": "sha256:21f6d1fd90bfa50e9e2d2387d96ee265ea33795037b12b6725f8db496f169cff",
+    "placementHash": "sha256:92a5126c20711d8bbfe587df654efca8106b8e59400e1d0f986120f5a5250eb7",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "henri.konan.bedie.bridge",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1e26c4eacffefd3e1267487e52f7e507fccf5d5475258b980ddd0015dea127c0",
+    "notes": "Anchor, heading and length come from the mapped bridge outline, and the two carriageways and the walkway lie on the model's decks. The two ends stand on the ground and the piles go down to 6 m below sea level; the red dots along the rim are the open spans over the lagoon. What keeps this pending is the open terrain at the Marcory shore: it has a false hill about 40 m high under the deck, some 570 to 660 m south of the middle, which would swallow the bridge. The site needs a site grade at about 2.6 m there."
+  }
+}

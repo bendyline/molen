@@ -89,7 +89,7 @@ function guardRails(out, detail) {
 }
 
 function apron(out, detail) {
-  box(out, 'paving', [-2.46, -0.21, -1.93], [2.46, -0.021, 1.93], pavement);
+  box(out, 'paving', [-2.46, -0.8, -1.93], [2.46, -0.021, 1.93], pavement);
   if (detail < 2) {
     box(out, 'stone', [-2.46, -0.023, -1.93], [2.46, 0, 1.93], pavement);
     return;

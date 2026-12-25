@@ -370,8 +370,14 @@ function buildNative(out, mapped) {
     { name: 'north', plan: rect(-3.08, -30.432, 43.996, -16.2), top: levels.north },
     { name: 'south', plan: rect(-3.08, 16.2, 43.996, 30.432), top: levels.south },
   ];
-  mappedCap(out, 'foundation', base, 0, [0.39, 0.4, 0.39], [], true);
+  // The doors on Greenwich Street stand at zero; the pavement falls by half a meter along that wall,
+  // so a low footing goes on under the glass.
+  const footing = -0.9;
+  if (!out.detail.skyline) mappedCap(out, 'foundation', base, footing, [0.39, 0.4, 0.39], [], true);
   for (const edge of edges(base)) {
+    const at = ([x, z], y) => [x - edge.n[0] * 0.04, y, z - edge.n[2] * 0.04];
+    const wall = [at(edge.a, footing), at(edge.b, footing), at(edge.b, 0), at(edge.a, 0)];
+    face(out, 'foundation', wall, [0.39, 0.4, 0.39]);
     facade(out, edge, 0, 18.288, 3.048, 3.048);
     louvers(out, edge, 18.288, 32.004);
     facade(out, edge, 32.004, levels.podium, 6.096, 3.048);

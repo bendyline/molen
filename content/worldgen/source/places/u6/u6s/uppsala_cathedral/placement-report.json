@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.uppsala_cathedral",
-  "inputHash": "sha256:0a8acab0dc97869050c9bb77e33c96821ff9c02fc95bb784f04e65bbeb39afdb",
+  "inputHash": "sha256:3c9ddf12c7991dc30fdc6def9f12c89690d98098f21512fcb1feda886d57ace8",
+  "sourceHash": "sha256:e5db3520762e0199df44a834a97d28fdcb7aa8ba95e6ba1894732894e70bdc7d",
+  "runtimeHash": "sha256:d537da260ef6cd5533d87109feae77bee8f61a239cd41257dbd353c5c9797f02",
   "placementHash": "sha256:913691e55a3251982aa1a3b2786b7858d619ac04605ff1ae922009eb857e5a82",
   "entry": {
     "id": "uppsala.cathedral",
@@ -109,5 +111,141 @@
     "source": "https://www.openstreetmap.org/?mlat=59.85815&mlon=17.63366",
     "note": "The crossing stands at the anchor; the heading runs along the mapped nave. Towers, transept, choir chapels and buttresses follow the mapped parts (footprint.json). The site is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "uppsala.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "uppsala.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -0.2,
+    "baseElevation": 24.3,
+    "groundAtAnchor": 24.3,
+    "siteGrades": [
+      "Uppsala Cathedral"
+    ],
+    "planM2": 4746,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.933,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/769941546",
+          "id": 35185142030378,
+          "areaM2": 4483,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/769986432",
+          "id": 35185142075264,
+          "areaM2": 1356,
+          "covered": 1
+        },
+        {
+          "osm": "way/770342932",
+          "id": 35185142431764,
+          "areaM2": 495,
+          "covered": 1
+        },
+        {
+          "osm": "way/769986436",
+          "id": 35185142075268,
+          "areaM2": 444,
+          "covered": 1
+        },
+        {
+          "osm": "way/771393747",
+          "id": 35185143482579,
+          "areaM2": 391,
+          "covered": 1
+        },
+        {
+          "osm": "way/770342928",
+          "id": 35185142431760,
+          "areaM2": 379,
+          "covered": 1
+        },
+        {
+          "osm": "way/770342929",
+          "id": 35185142431761,
+          "areaM2": 358,
+          "covered": 1
+        },
+        {
+          "osm": "way/770342934",
+          "id": 35185142431766,
+          "areaM2": 265,
+          "covered": 1
+        },
+        {
+          "osm": "way/769986435",
+          "id": 35185142075267,
+          "areaM2": 232,
+          "covered": 1
+        },
+        {
+          "osm": "way/769986431",
+          "id": 35185142075263,
+          "areaM2": 228,
+          "covered": 1
+        },
+        {
+          "osm": "way/770342931",
+          "id": 35185142431763,
+          "areaM2": 213,
+          "covered": 1
+        },
+        {
+          "osm": "way/770342933",
+          "id": 35185142431765,
+          "areaM2": 210,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395710552,
+        "osm": "way/23621720",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 24.3,
+      "groundAtAnchor": 24.3,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 769941546 by 0.99 and all its mapped parts in full, overlap 0.933, centre offset 0.2 m, with the towers at the west end and the choir to the east as mapped. No street or water crosses the model; footway 23621720 ends 4 m inside at the west portal. No generic building is left in it. The site is graded level at 24.3 m, and the foundation goes 1.2 m below it along the whole rim."
 }

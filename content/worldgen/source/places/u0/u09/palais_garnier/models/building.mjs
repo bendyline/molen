@@ -686,14 +686,16 @@ function dormer(out, F, detail) {
   const o = arch(0, 1.3, 25.4, 29.3, steps),
     back = o.map(([u, y]) => [u * 0.9, y]);
   pane(out, 'trim', F, o, 0.75, PALE);
-  reveal(out, 'trim', F, o, back, 0.75, -1.6, WARM);
+  // Seen from outside, so the strip runs from the shell to the front.
+  reveal(out, 'trim', F, back, o, -1.6, 0.75, WARM);
   const d = 0.76;
   oculus(out, F, 0, 28.5, 0.62, 0.95, detail, { d, wide: 0.28, sides: 8 });
   if (detail < 3) return;
   const O = arch(0, 1.62, 28.6, 29.3, 6),
     i = arch(0, 1.3, 28.6, 29.3, 6);
   reveal(out, 'trim', F, O, i, 1, 1, PALE);
-  reveal(out, 'lead', F, O, O, 1, -0.6, SEAM);
+  reveal(out, 'lead', F, O, O, -1.75, 1, SEAM);
+  for (const [a, b] of [[-1.62, -1.3], [1.3, 1.62]]) quad4(out, 'lead', F.P(a, 28.6, -0.7), F.P(b, 28.6, -0.7), F.P(b, 28.6, 1), F.P(a, 28.6, 1), SEAM);
   for (const k of [-1, 1]) stud(out, 'trim', F, k * 1.45 - 0.3, k * 1.45 + 0.3, 25.3, 27.4, 0, 1, WARM, { bottom: false });
   lathe(out, 'trim', [F.P(0, 0, 0.6)[0], F.P(0, 0, 0.6)[2]], [[30.7, 0.26, 0.26], [31.5, 0.42, 0.42], [32.2, 0.05, 0.05]], 5, PALE);
 }

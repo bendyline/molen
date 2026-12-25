@@ -250,8 +250,8 @@ function wallStrip(out, a, b, width, level, material = 'ashlar') {
       out,
       material,
       [
-        at(a, (sign * width) / 2, -2.0),
-        at(b, (sign * width) / 2, -2.0),
+        at(a, (sign * width) / 2, -3.5),
+        at(b, (sign * width) / 2, -3.5),
         at(b, (sign * width) / 2, 2.3),
         at(a, (sign * width) / 2, 2.3),
       ],
@@ -312,7 +312,7 @@ function barbican(out, b, level) {
         face(
           out,
           'granite',
-          [n(p, -0.52), n(q, -0.52), n(q, h), n(p, h)],
+          [n(p, -2.1), n(q, -2.1), n(q, h), n(p, h)],
           [(p[0] - cx) * sign, 0, (p[2] - cz) * sign],
           stone,
         );
@@ -411,7 +411,7 @@ function tower(out, b, level) {
     face(
       p,
       'granite',
-      [pt(a, -1.27, 1.04), pt(c, -1.27, 1.04), pt(c, 1.75, 1.01), pt(a, 1.75, 1.01)],
+      [pt(a, -2.2, 1.04), pt(c, -2.2, 1.04), pt(c, 1.75, 1.01), pt(a, 1.75, 1.01)],
       normal,
       stone,
     );

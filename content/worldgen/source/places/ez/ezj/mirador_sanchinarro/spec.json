@@ -10,29 +10,31 @@
     "longitude": -3.65487,
     "latitude": 40.4876
   },
-  "visualBrief": "An irregular group of dark, cream and light gray apartment clusters around a large open sky plaza and red exterior circulation.",
+  "visualBrief": "A 63 m apartment block made of ten differently clad blocks, white, silver, gray, dark and slate, with red stair slots between them and a sky plaza cut through its middle.",
   "sourceFacts": {
     "heightMeters": 63.4,
-    "skyPlazaBaseMeters": 36.85,
-    "approximateSkyPlazaAreaSquareMeters": 580,
-    "architectPortalHeightMeters": 40
+    "storeys": 21,
+    "skyPlazaFloorMeters": 35.3,
+    "skyPlazaOpeningHeightMeters": 13.9,
+    "skyPlazaOpeningLengthMeters": 39.1,
+    "publishedPlazaHeightAboveStreetMeters": 36.8
   },
   "actualBounds": {
     "min": [
-      -36.03608322143555,
+      -35.77000045776367,
       -2.799999952316284,
-      -7.08922815322876
+      -8.899999618530273
     ],
     "max": [
-      36.004844665527344,
+      37.20000076293945,
       63.400001525878906,
-      9.350000381469727
+      8.75
     ]
   },
   "size": [
-    72.04092788696289,
+    72.97000122070312,
     66.20000147819519,
-    16.439228534698486
+    17.649999618530273
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -48,7 +50,17 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_basalt_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -83,7 +95,7 @@
     "heading": 0.8831688612631615,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/890595914",
-    "note": "The measured southeast circulation elevation follows the four-point retained Mirador envelope. The foundation seats on the retained graded plaza at Princesa de Éboli. The semi-public sky plaza remains open through both façades."
+    "note": "The long side with the stair slots faces Calle Princesa de Éboli to the southeast and follows the mapped outline. The foundation reaches below the sloping street. The sky plaza is open through both long sides."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -97,10 +109,22 @@
         "roughness": 0.84,
         "metallic": 0
       },
-      "ceramic": {
+      "concrete": {
         "slot": "wall",
-        "graph": "tile_ceramic",
-        "roughness": 0.79,
+        "graph": "concrete_plain",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "slate": {
+        "slot": "wall",
+        "graph": "stone_basalt_raw",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "mosaic": {
+        "slot": "wall",
+        "graph": "tile_mosaic",
+        "roughness": 0.62,
         "metallic": 0
       },
       "red": {
@@ -120,12 +144,6 @@
         "localRef": "palette:#ffffff",
         "roughness": 0.35,
         "metallic": 0.12
-      },
-      "plant": {
-        "slot": "trim",
-        "localRef": "palette:#ffffff",
-        "roughness": 1,
-        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -139,10 +157,22 @@
             "roughness": 0.84,
             "metallic": 0
           },
-          "ceramic": {
+          "concrete": {
             "slot": "wall",
-            "graph": "tile_ceramic",
-            "roughness": 0.79,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "slate": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.62,
             "metallic": 0
           },
           "red": {
@@ -162,12 +192,6 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.35,
             "metallic": 0.12
-          },
-          "plant": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 1,
-            "metallic": 0
           }
         }
       },
@@ -181,10 +205,22 @@
             "roughness": 0.84,
             "metallic": 0
           },
-          "ceramic": {
+          "concrete": {
             "slot": "wall",
-            "graph": "tile_ceramic",
-            "roughness": 0.79,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "slate": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.62,
             "metallic": 0
           },
           "red": {
@@ -204,12 +240,6 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.35,
             "metallic": 0.12
-          },
-          "plant": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 1,
-            "metallic": 0
           }
         }
       },
@@ -223,10 +253,22 @@
             "roughness": 0.84,
             "metallic": 0
           },
-          "ceramic": {
+          "concrete": {
             "slot": "wall",
-            "graph": "tile_ceramic",
-            "roughness": 0.79,
+            "graph": "concrete_plain",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "slate": {
+            "slot": "wall",
+            "graph": "stone_basalt_raw",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "mosaic": {
+            "slot": "wall",
+            "graph": "tile_mosaic",
+            "roughness": 0.62,
             "metallic": 0
           },
           "red": {
@@ -246,12 +288,6 @@
             "localRef": "palette:#ffffff",
             "roughness": 0.35,
             "metallic": 0.12
-          },
-          "plant": {
-            "slot": "trim",
-            "localRef": "palette:#ffffff",
-            "roughness": 1,
-            "metallic": 0
           }
         }
       }
@@ -260,74 +296,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The open sky plaza and red circulation follow the architectural references. Window modules and the exterior threshold use representative detail."
+    "Windows follow the rows and rhythm of each block in photographs; single openings are not placed one by one.",
+    "The faces of the two narrow ends are drawn from two photographs each and carry fewer openings than the building may have.",
+    "Street furniture, planting and the stair in front of the northwest corner are simplified or left out."
   ],
   "qaCameras": [
     {
       "name": "southeast-sky-plaza",
       "position": [
-        77,
-        61,
-        111
+        62,
+        20,
+        104
       ],
       "lookAt": [
         0,
         31,
         1
       ],
-      "fov": 43
+      "fov": 45
     },
     {
       "name": "opposite-apartment-patches",
       "position": [
-        -74,
-        60,
-        -105
+        -60,
+        20,
+        -104
       ],
       "lookAt": [
         0,
         31,
         0
       ],
-      "fov": 43
+      "fov": 45
     },
     {
       "name": "lift-path-and-sky-plaza",
       "position": [
         16,
-        11,
-        65
+        3,
+        62
       ],
       "lookAt": [
         -1,
-        37,
+        33,
         -2
       ],
-      "fov": 59
+      "fov": 62
     },
     {
       "name": "narrow-end-and-roof",
       "position": [
-        112,
-        98,
-        -32
+        96,
+        84,
+        -44
       ],
       "lookAt": [
-        0,
+        4,
         34,
         0
       ],
-      "fov": 49
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 21950,
-    "vertices": 43900,
-    "materials": 6,
-    "bytes": 1847444,
-    "sha256": "sha256:7c92ac65300da00cd6ef514149561c96a99577ee83cd788af89a53bcfcaa3d0a"
+    "triangles": 5212,
+    "vertices": 10424,
+    "materials": 7,
+    "bytes": 441992,
+    "sha256": "sha256:029b61d87061097cd2e5d8e5b0f13ce4c1593639e724c4ba6ebf2a1c07528dd1"
   }
 }

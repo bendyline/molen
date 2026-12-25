@@ -1,7 +1,7 @@
 # Guthrie Theater
 
-Large dark blue industrial theatre masses with a cylindrical roof housing and a prominent cantilevered viewing bridge.
+The theater of 2006 on the Minneapolis riverfront, by Jean Nouvel: a round and a square stage house in midnight-blue metal, a tower with an amber glass box, and the endless bridge that stands out over the river parkway.
 
-Project architect documents the tall blue halls, glass atrium, and outward viewing bridge. Dimensions are interpreted from photographs and plans.
+The plan and heights follow USGS lidar and OpenStreetMap, and openly licensed photographs, measured with fitted cameras, give windows, slots and louvers. Run `node models/generate.mjs` to rebuild and add `--check` to verify.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

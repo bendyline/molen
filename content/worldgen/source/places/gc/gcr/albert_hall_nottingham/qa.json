@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.albert_hall_nottingham",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-20",
   "reviewedBy": "Codex",
   "inputHash": "sha256:b274d1d5e0d76f9d8f81b8c04c47a5c39e7f15e568fa16c72d7f80f8800e62e9",
@@ -66,24 +66,19 @@
   },
   "captureReportHash": "sha256:71f1563a8cf6f3a60b0a28ac480d610a28230892fe9dabca40b63833c2c10cf0",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:303de113da98fcc382b19567dc1876645db76366a99ae70b17f6333be3f5ed1d",
-    "mapGeometryHash": "sha256:00ccc879c80d2816b329aef157e6a054020841a1d81624c0742fdacf15d8aaeb",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:15995ba2546a1b2593d679f8245daac030fd55c4ec12d63f055ca5d170113fad",
-      "descriptorHash": "sha256:8447656254bb3ed764cafcd3fac0877ffda0096467975520849f5d7d09942554",
-      "heightfieldHash": "sha256:edff6965c927c7de91c651ddc759178550864b4e7961ace48befd7dc0c36cb1b",
-      "providerDatumMeters": 54.4264,
-      "scopedRelativeRangeMeters": [
-        -3.2945,
-        0.1802
-      ],
-      "rangeBasis": "Unmodified source grid samples in local X[-16,16], Z[-44,5], bounding Hall and fixed external pavement contact. Full 160m grid relative range[-6.7624,5.5466]. Raw provider heights are not a surveyed threshold; no flattening or fitting."
-    },
+    "inputHash": "sha256:6884b66607ffec0809e4569f661ce2c5122d832b6433992cbc4fdebda50b6e65",
+    "sourceHash": "sha256:330f80ed9d34cfbad57189627a13a9ff0f15c30fa86a48c821e3f9ebcd434ce1",
+    "runtimeHash": "sha256:d9163d718e000a30e9fc33615b247cc41f3818147da1eaffcd275eb721c7fdd0",
+    "placementHash": "sha256:5a60b9b108bc6212ded8726b4c01e24084f52295086c9d4ad0fe89135b4c1c37",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "albert-hall-nottingham",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Exact original 17-vertex way40324301/Q4710403/NHLE1270608 Hall parent retained, separate Nottingham Playhouse excluded. Native front midpoint anchor[-1.156528,52.954385], heading-2.0283967984613556; +X along front toward right tower and +Z outward. Fixed external pavement contact[0,4]/Y0 chosen before raw terrain acquisition. Active preview replaceFootprint:false. Heights, roof partitions, hidden returns/threshold levels and host contact remain photographic medium-fi estimates."
+    "report": "placement-report.json",
+    "reportHash": "sha256:1f383b5f195cce4baec68eeab88b77cacb00b6b515e1a4e25ee060389de9ecb1",
+    "notes": "The mapped hall (way 40324301, 1,210 m2) goes and the model takes its place on the same outline (IoU 0.94, 0.4 m off centre), front to the west-north-west; the attached neighbors north and south stay. The front meets the ground (base 0.6 to 0.9 m in the ground at the west wall), but the street falls 2.5 m toward the back and the model's base does not follow: from the middle of both side walls to the whole east wall the rim floats, 0.6 to 1.9 m on the planet terrain and up to 2.2 m on the regional one, half of the rim in all. The foundation has to go about 2.5 m deeper at the back."
   },
   "fidelityReview": {
     "target": "medium-fi",

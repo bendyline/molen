@@ -6,37 +6,41 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -7.61231,
-    "latitude": 33.59938
+    "longitude": -7.6126961,
+    "latitude": 33.5994864
   },
-  "visualBrief": "Broad low square-grid canopy over a glazed passenger hall, with fine bronze screen on the west and branches springing from slender pale columns.",
+  "visualBrief": "A wide, thin roof of 51 m by 107 m over a grid of slender columns, each with eight branches that carry a square skylight. The underside is dark timber in folded planes. Below it stand a clear glass hall on the forecourt side, a long patterned concrete screen on the city side and white louvres in front of the shops.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z is the southwestern plaza and passenger entrance direction described by the architect. The station POI does not establish hall or platform footprint."
+    "front": "Local +Z is the southwest front on the forecourt.",
+    "origin": "Center of the mapped station outline at floor level"
   },
   "sourceFacts": {
     "completed": 2014,
-    "reportedTotalFloorSquareMeters": 33500
+    "mappedOutlineMeters": [
+      117,
+      51
+    ],
+    "columnBranches": 8
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, the OpenStreetMap outline and the published description.",
   "referencePages": [
-    "https://the.akdn/en/akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/casa-port-new-railway-station",
-    "https://s3.amazonaws.com/media.archnet.org/system/publications/contents/10711/original/DTP103096.pdf?1475591131=",
-    "https://mapcarta.com/N2429582026"
+    "https://commons.wikimedia.org/wiki/File:Gare_Casa_Port_-_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:Complexe_de_la_gare_Casablanca.jpg",
+    "https://www.openstreetmap.org/way/306143892",
+    "https://the.akdn/en/akdn/en/how-we-work/our-agencies/aga-khan-trust-culture/akaa/casa-port-new-railway-station"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -7.61231,
-      33.59938
+      -7.6126961,
+      33.5994864
     ],
-    "heading": -0.78,
+    "heading": -0.7709,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N2429582026",
+    "source": "https://www.openstreetmap.org/way/306143892",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z is the southwestern plaza and passenger entrance direction described by the architect. The station POI does not establish hall or platform footprint. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap way 306143892 (building: train station) fixes place and heading: the anchor is the center of its outline of 117 m by 51 m, and local +Z looks along its long axis to the southwest, to the forecourt on the Boulevard des Almohades. The published text describes the same arrangement. The tracks (ways 459971378 to 459971385) end at the southeast side."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -44,36 +48,57 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "grade": {
-        "graph": "stone_limestone",
+      "concrete": {
         "slot": "foundation",
-        "metallic": 0,
-        "roughness": 0.9
+        "graph": "concrete_plain",
+        "roughness": 0.9,
+        "metallic": 0
       },
-      "fascia": {
+      "wood": {
+        "slot": "wall",
         "graph": "wood_plain",
-        "slot": "roof",
-        "metallic": 0,
-        "roughness": 0.78
-      },
-      "structure": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "metallic": 0.12,
-        "roughness": 0.68
+        "roughness": 0.82,
+        "metallic": 0
       },
       "screen": {
-        "graph": "metal_bronze_cast",
         "slot": "wall",
-        "metallic": 0.25,
-        "roughness": 0.63
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.08
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84,
+        "metallic": 0
       },
       "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "cool station glazing",
+        "localRef": "palette:#7f9299",
+        "name": "clear hall glazing",
         "slot": "window",
-        "metallic": 0.2,
-        "roughness": 0.26
+        "roughness": 0.16,
+        "metallic": 0.05,
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          0.42,
+          0.52,
+          0.56,
+          0.36
+        ]
+      },
+      "pane": {
+        "localRef": "palette:#ffffff",
+        "name": "opaque glazing and skylights",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -81,116 +106,157 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "grade": {
-            "graph": "stone_limestone",
+          "concrete": {
             "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.9
+            "graph": "concrete_plain",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "fascia": {
+          "wood": {
+            "slot": "wall",
             "graph": "wood_plain",
-            "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.78
-          },
-          "structure": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.12,
-            "roughness": 0.68
+            "roughness": 0.82,
+            "metallic": 0
           },
           "screen": {
-            "graph": "metal_bronze_cast",
             "slot": "wall",
-            "metallic": 0.25,
-            "roughness": 0.63
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.08
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "cool station glazing",
+            "localRef": "palette:#7f9299",
+            "name": "clear hall glazing",
             "slot": "window",
-            "metallic": 0.2,
-            "roughness": 0.26
+            "roughness": 0.16,
+            "metallic": 0.05,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.42,
+              0.52,
+              0.56,
+              0.36
+            ]
+          },
+          "pane": {
+            "localRef": "palette:#ffffff",
+            "name": "opaque glazing and skylights",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The northeast end and the platform side are simplified; no open photograph shows them square on.",
+    "The platforms with their fabric canopies and the office building beside the hall are not part of the model.",
+    "The star pattern of the screen is simpler than the real one."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "corner-from-the-boulevard",
       "position": [
-        97,
-        43,
-        118
+        -35.4,
+        1.6,
+        76.9
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        -13,
+        7,
+        42
       ],
-      "fov": 45
+      "fov": 58
     },
     {
-      "name": "reverse-overview",
+      "name": "forecourt-and-branches",
       "position": [
-        -95,
-        50,
-        -113
+        4,
+        2,
+        72
       ],
       "lookAt": [
-        0,
-        10,
-        0
+        -6,
+        7,
+        40
       ],
-      "fov": 45
+      "fov": 58
     },
     {
-      "name": "close-detail",
+      "name": "patterned-screen",
       "position": [
-        31,
-        6.5,
-        54
+        -44,
+        3,
+        26
+      ],
+      "lookAt": [
+        -16,
+        5,
+        4
+      ],
+      "fov": 54
+    },
+    {
+      "name": "roof-from-the-tracks",
+      "position": [
+        92,
+        52,
+        -70
       ],
       "lookAt": [
         0,
-        8,
-        14
+        3,
+        0
       ],
-      "fov": 45
+      "fov": 42
     }
   ],
   "size": [
-    125,
-    16.479999542236328,
-    62
+    51.11587142944336,
+    14.850000143051147,
+    117.04000091552734
   ],
   "actualBounds": {
     "min": [
-      -50,
-      0,
-      -30
+      -25.55793571472168,
+      -3.799999952316284,
+      -58.5
     ],
     "max": [
-      75,
-      16.479999542236328,
-      32
+      25.55793571472168,
+      11.050000190734863,
+      58.540000915527344
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -200,16 +266,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 7820,
-    "vertices": 15592,
-    "materials": 5,
-    "bytes": 658356,
-    "sha256": "sha256:15f9a71c00a8b7115fad77390fed2c44635ff8f6f891d70afb14e4f1b6cd6b03"
+    "triangles": 13802,
+    "vertices": 27686,
+    "materials": 7,
+    "bytes": 1166408,
+    "sha256": "sha256:389363b0f7fc4502ddaf94a5dafbac1a053b4b003e64e97e6897d76b3002f29e"
   }
 }

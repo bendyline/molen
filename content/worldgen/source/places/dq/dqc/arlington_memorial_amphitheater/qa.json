@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.arlington_memorial_amphitheater",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:725f5c20f21923e7e12689c477ef42b8f8eb0c98ecbf11950a45cf4b2f06cdc3",
@@ -38,24 +38,19 @@
   },
   "captureReportHash": "sha256:9a4c621f045d83605530d03bc1a18c248bc7aabe2fe8fdbc3acacc438bad513f",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:cc84be2d857c17dd151ecdfa161b07387a0e3ea4f63fa6e39b10922fdcc88a40",
-    "mapGeometryHash": "sha256:0d72ddc86689df05d50f4c53680c9fd4cd26cf2cb0a1828680de529675d26b5b",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:647d8f7e3c6089569868e11811998773fedf6b0b62ca03c39ad2283f9f378a4d",
-      "descriptorHash": "sha256:5d7546c952ef9dc9ba473b02eb8f26c94b3fc82e56d2e23539298f9f6d2a79d9",
-      "heightfieldHash": "sha256:bf72db66c37beff0d036669c27b29e8d7cdd111bb051041be816ac48abee02ef",
-      "providerDatumMeters": 55.6399,
-      "scopedRelativeRangeMeters": [
-        -6.0681,
-        1.6617
-      ],
-      "rangeBasis": "Independent 160m Terrarium field: 25921 samples at 1m, one original raw tile. Fixed south end front approach [-19,61.5] preceded terrain and geometry and avoids the separate Tomb. Original grid and height PNG hashes remain unchanged, without flattening, resampling or fitting. Exact terrace, arena floor, stair/sill heights and host contact remain estimates."
-    },
+    "inputHash": "sha256:725f5c20f21923e7e12689c477ef42b8f8eb0c98ecbf11950a45cf4b2f06cdc3",
+    "sourceHash": "sha256:c724079eb55a2d94a059e99a35539492d299db3cbef8edd35b1d0dedc1afb050",
+    "runtimeHash": "sha256:663a568e83b34aad8f19b6d7973ecb02b6cde2821a1599806fa62daa17715f7b",
+    "placementHash": "sha256:e8f053f3d91f8208d170d7c1cdd60a9a78b505945ae6210661078c3aa3f83ac9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "arlington-memorial-amphitheater",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Named full building relation15311889/Q4792362 at400MemorialDrive: original47vertex outer way38457132 and70vertex open-arena way1065498813 retained. Anchor[-77.07300415,38.87642955]; actual east front edge fixes heading1.5129608715914962rad. The separate Tomb/Q3531107 lies at local[-1.028,65.352] and is excluded; own east stairs stop before it. Active preview uses fixed south end front terrain reference and replaceFootprint=false. Roof partition, heights, fine profiles, exact bay census and host/threshold contact remain bounded estimates."
+    "report": "placement-report.json",
+    "reportHash": "sha256:178828f40b956b5bbdf8eaf5aa3e89a21753eb0998116e8b9ddbd9f8a45da284",
+    "notes": "The oval colonnade, the open arena and the hall on the east lie on relation 15311889 with its part way 1065498812; both now go, and nothing else is mapped near. The overlap is 0.48 because the map leaves the arena open and the model has its floor and benches; the mapped paths inside the plan are the aisles and the walk round. The height is wrong on the planet terrain: the reference point on the east side reads 54.35 m there and 56.05 m on the regional terrain. So the model sits 0.3 to 2.2 m deep in the planet ground, and the ground covers 18% of the plan, the arena floor and lower benches, by up to 1.3 m. On the regional terrain it fits, with small gaps of up to 0.9 m by the hall. Both terrains have the middle of the arena at 55.8 m. It needs level ground at about 56.0 m, including the reference point."
   },
   "fidelityReview": {
     "target": "medium-fi",

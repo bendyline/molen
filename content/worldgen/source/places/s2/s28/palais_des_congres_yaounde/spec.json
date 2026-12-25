@@ -6,35 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 11.5007,
-    "latitude": 3.89115
+    "longitude": 11.50070681,
+    "latitude": 3.89115319
   },
-  "visualBrief": "Three connected pavilions with wide ribbed facades. Large central auditorium beneath shallow flat roof levels. Stone-colored hilltop arrival terrace and front steps.",
+  "visualBrief": "A long pale congress centre on a hilltop. The south side has a glazed foyer of fourteen tall bays between white piers below a deep blank fascia. At its east end stands a higher hall block with close vertical fins, its own fascia and a flat canopy on thin posts. A blank stage tower with a row of small openings rises at the west end above a low wing with paired windows. A dark stone wall carries the terrace.",
   "size": [
-    150.3000030517578,
-    25.209999233484268,
-    118.19590759277344
+    150.5999984741211,
+    41.10000038146973,
+    94
   ],
   "actualBounds": {
     "min": [
-      -75.1500015258789,
-      -0.4099999964237213,
-      -55.04999923706055
+      -75.5,
+      -11.5,
+      -44.20000076293945
     ],
     "max": [
-      75.1500015258789,
-      24.799999237060547,
-      63.14590835571289
+      75.0999984741211,
+      29.600000381469727,
+      49.79999923706055
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal public approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z the long glazed side (south)",
+    "origin": "Centre of the mapped outline at the level of the south terrace"
   },
   "sourceFacts": [
-    "The conference operator identifies three pavilions, the principal auditorium and two additional large halls. It dates inauguration to 1982.",
-    "The AidData construction and rehabilitation record independently identifies the complex at the Nkol-Nyada summit. Published aerial views show the flat terraced pavilion roofs."
+    "The congress centre opened in May 1982 and was renovated from 2015. It stands on the Nkol-Nyada hill.",
+    "It has a main hall with foyers, meeting rooms and offices on six levels."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -54,84 +54,101 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://palaisdescongres.cm/en/about-us/",
-    "https://china.aiddata.org/projects/30251/",
-    "https://osidimbea-ministeres.jimdofree.com/chine/",
-    "https://mapcarta.com/W37757299",
-    "https://whc.unesco.org/en/statesparties/cm/"
+    "https://commons.wikimedia.org/wiki/File:Yaound%C3%A9_Palais_des_Congr%C3%A8s.jpg",
+    "https://fr.wikipedia.org/wiki/Palais_des_congr%C3%A8s_de_Yaound%C3%A9",
+    "https://www.openstreetmap.org/way/37757299",
+    "https://www.openstreetmap.org/relation/2890977",
+    "https://www.openstreetmap.org/way/678388321"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      11.5007,
-      3.89115
+      11.50070681,
+      3.89115319
     ],
-    "heading": 0.7,
+    "heading": 0.0097,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W37757299",
+    "source": "https://www.openstreetmap.org/way/37757299",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 37757299 identifies the conference venue way. Recover actual building perimeters inside the named venue, confirm north-south grade, terrace entrances and clearance from summit paths."
+    "note": "Position and bearing come from the mapped outline of the congress centre. The long glazed side looks south over the city, as an open photograph with the mosque of Tsinga in front of it shows. The foundation reaches down the slope on the south and west sides."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Building dimensions and level changes are visual estimates. Terrace extensions and surrounding hillside require a native profile."
+    "One open photograph shows the south and west sides from a distance. The north and east sides follow the mapped outline with a plain window rhythm.",
+    "The photograph dates from 2006, before the renovation.",
+    "The colourful sculpture before the foyer, the tents, the gate and the gardens are left out.",
+    "The canopy is cut at the southeast corner, where the mapped ring road passes."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "south-side-from-the-city",
       "position": [
-        83.22,
-        23.311999999999998,
-        135.78
+        -190,
+        -4,
+        330
       ],
       "lookAt": [
-        0,
-        10.664,
-        0
+        -12,
+        9,
+        20
       ],
-      "fov": 53
+      "fov": 27
     },
     {
-      "name": "facade-detail",
+      "name": "foyer-and-fins",
       "position": [
-        -45.26,
-        15.376,
-        106.58
+        62,
+        7,
+        104
       ],
       "lookAt": [
-        0,
-        10.168,
-        0
+        4,
+        10,
+        40
       ],
-      "fov": 52
+      "fov": 54
     },
     {
-      "name": "rear-and-roof",
+      "name": "stage-tower-and-west-wing",
       "position": [
-        -100.74,
-        37.2,
-        -137.23999999999998
+        -142,
+        20,
+        86
       ],
       "lookAt": [
-        0,
-        10.168,
-        0
+        -58,
+        8,
+        12
       ],
-      "fov": 52
+      "fov": 46
+    },
+    {
+      "name": "north-entrance-and-roofs",
+      "position": [
+        -70,
+        44,
+        -122
+      ],
+      "lookAt": [
+        -2,
+        4,
+        -14
+      ],
+      "fov": 50
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": "1",
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/s2/s28/palais_des_congres_yaounde/models/geometry.mjs",
@@ -140,34 +157,34 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.88
+        "graph": "stone_granite",
+        "roughness": 0.95,
+        "metallic": 0
       },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.85
+        "roughness": 0.88,
+        "metallic": 0
       },
       "trim": {
         "slot": "trim",
         "graph": "concrete_plain",
-        "roughness": 0.85
+        "roughness": 0.88,
+        "metallic": 0
       },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.82
-      },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.76
+        "roughness": 0.9,
+        "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6e8580",
-        "name": "Conference pavilion glazing and roof panels",
-        "roughness": 0.56
+        "localRef": "palette:#ffffff",
+        "name": "Foyer glass, windows and the shade behind the fins",
+        "roughness": 0.35,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -176,34 +193,34 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_granite",
+            "roughness": 0.95,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.85
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.88,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.82
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.76
+            "roughness": 0.9,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8580",
-            "name": "Conference pavilion glazing and roof panels",
-            "roughness": 0.56
+            "localRef": "palette:#ffffff",
+            "name": "Foyer glass, windows and the shade behind the fins",
+            "roughness": 0.35,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -213,34 +230,34 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_granite",
+            "roughness": 0.95,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.85
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
             "slot": "trim",
             "graph": "concrete_plain",
-            "roughness": 0.85
+            "roughness": 0.88,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.82
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.76
+            "roughness": 0.9,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6e8580",
-            "name": "Conference pavilion glazing and roof panels",
-            "roughness": 0.56
+            "localRef": "palette:#ffffff",
+            "name": "Foyer glass, windows and the shade behind the fins",
+            "roughness": 0.35,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -251,10 +268,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2336,
-    "vertices": 4664,
-    "materials": 6,
-    "bytes": 199672,
-    "sha256": "sha256:e49c56d5ee8d3666b7462fa93d6020f876350e002b69731898542a5e690d367b"
+    "triangles": 14612,
+    "vertices": 29110,
+    "materials": 5,
+    "bytes": 1226572,
+    "sha256": "sha256:ae354c9f6a67d8a583a789b86e459e96c333dcea7047918013f546df236edad3"
   }
 }

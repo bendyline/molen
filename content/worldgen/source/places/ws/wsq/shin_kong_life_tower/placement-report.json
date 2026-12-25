@@ -1,1138 +1,137 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.shin_kong_life_tower",
-  "status": "passed",
-  "reviewedOn": "2026-12-24",
-  "reviewedBy": "Codex",
-  "placementId": "shin-kong-life-tower",
-  "placementHash": "sha256:12ca2c9321eb56ec1fd158e5a432bfc2c375fccc58993afdc53723531dcbafa6",
   "inputHash": "sha256:153223587cc0a0dea4c12a52d874e8d78b844a09b41d2c7f658dc61fc8e34cc9",
   "sourceHash": "sha256:235f80db4ccf6fb7af7c8bfc35f23c1079b4b6be485faface668c4617b7ec661",
   "runtimeHash": "sha256:a728f2211078d05f71ed5b9495880338fef3873677c346004a1dbf69c6a33a5a",
-  "mapGeometryHash": "sha256:242d944ec9fa71370d21c62abc1a05073a548136ad8f94a3e440fbc4afd07c84",
+  "placementHash": "sha256:5ee21bbdca8025cd0ded1ef24e230b610163370dd15175005e20bc5692ce66bf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shin-kong-life-tower",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "notes": "The mapped tower and four entry points agree with the footprint. A continuous forecourt replaces the terrain opening. The west entrance and skyline are clear after clipping the tower’s own generalized polygons. The rose panels, deep teal bands, podium and small crown remain legible. The door frames are estimates. Sampled nearby roof positions fall by as much as 44.24 m with the terrain correction. The surrounding street slopes remain approximate.",
-  "firstModelCheck": "29639dc074a2cd55",
-  "modelCheck": "c344d3c58090f8b6",
-  "referenceFile": "reference-rights/taipei-placement.md",
-  "evidence": {
-    "mapping": {
-      "vertices": 63,
-      "mapped": 64,
-      "delta": 0.00008538458496332169,
-      "controls": [
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shin-kong-life-tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.5,
+    "baseElevation": 4.33,
+    "groundAtAnchor": 4.15,
+    "siteGrades": [
+      "Taipei Yanping and Shin Kong approaches"
+    ],
+    "planM2": 3281,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
         {
-          "id": "3519646293",
-          "version": "7",
-          "name": "Central office lobby",
-          "local": [
-            0.21779946707159087,
-            -48.27941449645389
-          ],
-          "distance": 0.00008538370548522801
+          "osm": "way/204711206",
+          "id": 35184576800038,
+          "areaM2": 3210,
+          "covered": 1
         },
         {
-          "id": "5644385148",
-          "version": "3",
-          "name": "Northeast store door",
-          "local": [
-            11.855118691849496,
-            -42.70495929169056
-          ],
-          "distance": 0.00006714567566000372
+          "osm": "way/644774181",
+          "id": 35185016863013,
+          "areaM2": 1198,
+          "covered": 1
         },
         {
-          "id": "5644385151",
-          "version": "4",
-          "name": "Northwest store door",
-          "local": [
-            -11.19187513590602,
-            -42.563425209931864
-          ],
-          "distance": 0.00006603331787429859
+          "osm": "way/644774201",
+          "id": 35185016863033,
+          "areaM2": 1130,
+          "covered": 1
         },
         {
-          "id": "4462652055",
-          "version": "5",
-          "name": "West department store access",
-          "local": [
-            -20.02812492297672,
-            -0.20884606232962888
-          ],
-          "distance": 2.0040956726270872e-9
+          "osm": "way/644774173",
+          "id": 35185016863005,
+          "areaM2": 517,
+          "covered": 1
         },
         {
-          "id": "5813479931",
-          "version": "5",
-          "name": "Metro stair exit",
-          "local": [
-            -11.296505434700679,
-            -61.645461291711996
-          ],
-          "distance": 16.23922450615222
-        }
-      ],
-      "reverse": 0.00008538458496332169
-    },
-    "mask": {
-      "areaAdded": 63.926866869820515,
-      "other": 0,
-      "miss": 3.701927653310122e-12,
-      "owned": [
-        {
-          "id": 204711206,
-          "role": "outline",
-          "version": 19
+          "osm": "way/644774185",
+          "id": 35185016863017,
+          "areaM2": 192,
+          "covered": 1
         },
         {
-          "id": 616097083,
-          "role": "part",
-          "version": 4
+          "osm": "way/644774171",
+          "id": 35185016863003,
+          "areaM2": 180,
+          "covered": 1
         },
         {
-          "id": 644774171,
-          "role": "part",
-          "version": 1
+          "osm": "way/644774192",
+          "id": 35185016863024,
+          "areaM2": 105,
+          "covered": 1
         },
         {
-          "id": 644774173,
-          "role": "part",
-          "version": 1
+          "osm": "way/644774202",
+          "id": 35185016863034,
+          "areaM2": 102,
+          "covered": 1
         },
         {
-          "id": 644774176,
-          "role": "part",
-          "version": 3
+          "osm": "way/644774197",
+          "id": 35185016863029,
+          "areaM2": 100,
+          "covered": 1
         },
         {
-          "id": 644774178,
-          "role": "part",
-          "version": 4
+          "osm": "way/644774180",
+          "id": 35185016863012,
+          "areaM2": 64,
+          "covered": 1
         },
         {
-          "id": 644774180,
-          "role": "part",
-          "version": 1
+          "osm": "way/644774176",
+          "id": 35185016863008,
+          "areaM2": 44,
+          "covered": 1
         },
         {
-          "id": 644774181,
-          "role": "part",
-          "version": 3
-        },
-        {
-          "id": 644774184,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774185,
-          "role": "part",
-          "version": 4
-        },
-        {
-          "id": 644774187,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774188,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774189,
-          "role": "part",
-          "version": 3
-        },
-        {
-          "id": 644774191,
-          "role": "part",
-          "version": 3
-        },
-        {
-          "id": 644774192,
-          "role": "part",
-          "version": 3
-        },
-        {
-          "id": 644774193,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774194,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774195,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774196,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774197,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774198,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774199,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774200,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774201,
-          "role": "part",
-          "version": 4
-        },
-        {
-          "id": 644774202,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774203,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774205,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774208,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774210,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774211,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774212,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774213,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774214,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774215,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774216,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774217,
-          "role": "part",
-          "version": 1
-        },
-        {
-          "id": 644774218,
-          "role": "part",
-          "version": 1
+          "osm": "way/644774178",
+          "id": 35185016863010,
+          "areaM2": 41,
+          "covered": 1
         }
       ]
     },
-    "daylight": "sha256:1ce089ba5411551a69d38e355888f400dc929d5159a7de89ba6f17e35fed04c6"
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.17,
+      "gapP95": -0.17,
+      "gapMax": -0.17,
+      "zeroMin": 0.18,
+      "zeroP50": 0.18,
+      "zeroMax": 0.18,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.33,
+      "groundAtAnchor": 4.15,
+      "gapP50": -1.17,
+      "gapMax": -0.17,
+      "zeroMin": 0.18,
+      "zeroP50": 0.18,
+      "zeroMax": 0.18,
+      "floatingRimShare": 0
+    }
   },
-  "terrainGradeHash": "sha256:05cdd04c94dfc23a246e5ba024006427dc92fae799f1f48a93398c770f844b2c",
-  "terrainArchive": [
-    {
-      "path": "elevation.pmtiles",
-      "sha256": "dd44f9031605c53f64b8925f32e7cbe620e25c91a418def13e931f40e85eb328"
-    },
-    {
-      "path": "world.pmtiles",
-      "sha256": "727b7c9211975359947bcc50da983388b4d45011579435f5fe57226033e00eb4"
-    },
-    {
-      "path": "SOURCES.json",
-      "sha256": "50876378ec58056f086c7e9109adeafc2fedbfb3964a3996e79e4d18b865100f"
-    },
-    {
-      "path": "LICENSES.md",
-      "sha256": "936f86fbf3716cef547e7899cb821dd681cc2d51039b6a79bcff88c090134ff4"
-    }
-  ],
-  "surveyHash": "sha256:f05912e2233b40497c1b9d7f469893f668823f72005a949e9634ce69303d0e3f",
-  "tiers": [
-    {
-      "level": 14,
-      "quality": "Economy",
-      "baseline": {
-        "session": "base14",
-        "captureHash": "sha256:42d46a399943bd4dcb69afe4eb2b4a235c87addfe9bedffd4f49b8e0766b52a6",
-        "placementHash": "sha256:7ee974110beed48b1a2c2a778a696225bc5e5947af2a11511a4e0a59bde10e22",
-        "frames": [
-          {
-            "name": "north-main",
-            "camera": {
-              "x": 12255009.556410238,
-              "y": 22.37,
-              "z": -2610507.206171616,
-              "yaw": 1.8832311913000814,
-              "pitch": 0.03161224199677206
-            },
-            "hash": "sha256:14546113479ebdf8a4be2626ded47d74388e42d1a9d9f51dda3d039de4f2f9fb"
-          },
-          {
-            "name": "podium-context",
-            "camera": {
-              "x": 12254928.982317075,
-              "y": 48,
-              "z": -2610568.458236977,
-              "yaw": 0.9691769845958642,
-              "pitch": 0
-            },
-            "hash": "sha256:61dea9fc3880c04b7e6c999abcfe72712564686961aa004bdefe25a7e14553a6"
-          }
-        ]
-      },
-      "final": {
-        "session": "clear14",
-        "captureHash": "sha256:3caf3fba014732c012fa34ee1412fefce8bcb1bd0a1fc883d12653432b1c60d6",
-        "placementHash": "sha256:12ca2c9321eb56ec1fd158e5a432bfc2c375fccc58993afdc53723531dcbafa6",
-        "frames": [
-          {
-            "name": "north-main",
-            "camera": {
-              "x": 12255009.556410238,
-              "y": 6.02,
-              "z": -2610507.206171616,
-              "yaw": 1.8832311913000814,
-              "pitch": 0.03161224199677206
-            },
-            "hash": "sha256:89b760d5de5486b7b14a4762cef2273cac40b07c7e2c2800d6f6d281d4fdfe44"
-          },
-          {
-            "name": "podium-context",
-            "camera": {
-              "x": 12254928.982317075,
-              "y": 33,
-              "z": -2610568.458236977,
-              "yaw": 0.9691769845958642,
-              "pitch": 0
-            },
-            "hash": "sha256:9399108131e6eb4870a52354526288816e44f88507ec59fe4cf6460beebb09ff"
-          },
-          {
-            "name": "north-lobby",
-            "camera": {
-              "x": 12255002.00579425,
-              "y": 6.05,
-              "z": -2610491.1348785004,
-              "yaw": 1.5989630735733469,
-              "pitch": -0.053660682697531825
-            },
-            "hash": "sha256:e46dc8ac9e4cedff3b92539b8fd82ba8c941a5437e25244560e83f5491062597"
-          },
-          {
-            "name": "east-store",
-            "camera": {
-              "x": 12255013.714548275,
-              "y": 6.05,
-              "z": -2610490.2439179863,
-              "yaw": 1.5614806368816851,
-              "pitch": -0.03921066171440936
-            },
-            "hash": "sha256:900bf5fba9046c81cedde218aa4cf1cb8af9e4e321759eb4f147109e4dcd4edb"
-          },
-          {
-            "name": "west-entry",
-            "camera": {
-              "x": 12254974.226864805,
-              "y": 6.05,
-              "z": -2610435.0839268854,
-              "yaw": -0.009315689913211465,
-              "pitch": 0.012499349019361745
-            },
-            "hash": "sha256:d1f253f39745d833f80a8dfd0657d3a6472f32aba901c1804e91b0ed27e75004"
-          },
-          {
-            "name": "west-store",
-            "camera": {
-              "x": 12254990.524977162,
-              "y": 6.05,
-              "z": -2610489.0278460914,
-              "yaw": 1.5614806368816851,
-              "pitch": 0.0365055140925183
-            },
-            "hash": "sha256:d3eabfe79ef0fad9eef03dc6c09cf8d7ffc7f6078972abfb717266ea060dba1c"
-          },
-          {
-            "name": "north-skyline",
-            "camera": {
-              "x": 12254866.04795484,
-              "y": 151,
-              "z": -2610775.879395466,
-              "yaw": 1.1905893480690228,
-              "pitch": -0.0977928126801269
-            },
-            "hash": "sha256:a0391f54c8ad1b835914862b2d3020b47b495d6acf1d4b62e603e470a6cf9f62"
-          }
-        ]
-      },
-      "comparison": {
-        "before": {
-          "height": [
-            248,
-            [
-              12.9292,
-              46.0645
-            ]
-          ],
-          "surfaceHeight": [
-            248,
-            [
-              13.5875,
-              42.9728
-            ]
-          ],
-          "renderedDrape": [
-            130,
-            [
-              14.0175,
-              42.126
-            ]
-          ],
-          "renderedGenericBuilding": [
-            0,
-            null
-          ],
-          "renderedModel": [
-            118,
-            [
-              23.9813,
-              37.9213
-            ]
-          ],
-          "renderedStep": [
-            15,
-            [
-              23.9813,
-              23.9813
-            ]
-          ]
-        },
-        "after": {
-          "height": [
-            248,
-            [
-              4.15,
-              4.1668
-            ]
-          ],
-          "surfaceHeight": [
-            248,
-            [
-              4.15,
-              4.2057
-            ]
-          ],
-          "renderedDrape": [
-            248,
-            [
-              4.33,
-              4.6337
-            ]
-          ],
-          "renderedGenericBuilding": [
-            0,
-            null
-          ],
-          "renderedModel": [
-            118,
-            [
-              4.29,
-              18.23
-            ]
-          ],
-          "renderedStep": [
-            118,
-            [
-              4.29,
-              4.29
-            ]
-          ]
-        },
-        "approach": {
-          "height": [
-            120,
-            [
-              4.15,
-              4.15
-            ]
-          ],
-          "surfaceHeight": [
-            120,
-            [
-              4.15,
-              4.15
-            ]
-          ],
-          "renderedDrape": [
-            120,
-            [
-              4.33,
-              4.58
-            ]
-          ],
-          "renderedGenericBuilding": [
-            0,
-            null
-          ],
-          "renderedModel": [
-            36,
-            [
-              10.88,
-              18.23
-            ]
-          ],
-          "renderedStep": [
-            36,
-            [
-              4.29,
-              4.29
-            ]
-          ]
-        },
-        "probes": 248,
-        "neighbors": 100,
-        "beforeNeighborCount": 22,
-        "afterNeighborCount": 22,
-        "changed": [],
-        "shift": [
-          -32.863,
-          -13.3942
-        ],
-        "mapped": [
-          [
-            "Central office lobby",
-            4.578000068664551,
-            null
-          ],
-          [
-            "Northeast store door",
-            4.329999923706055,
-            null
-          ],
-          [
-            "Northwest store door",
-            4.575999736785889,
-            null
-          ],
-          [
-            "West department store access",
-            4.573999881744385,
-            null
-          ],
-          [
-            "Metro stair exit",
-            4.329999923706051,
-            null
-          ]
-        ],
-        "retainedSouthRoof": {
-          "coordinate": [
-            121.5154948290419,
-            25.04541650493729
-          ],
-          "height": 12.58539,
-          "rayStartAboveTerrain": 340
-        },
-        "scope": "The matched 30 m comparison uses the original mask and corrected grade before door detailing. The final 340 m probe exceeds the height of the tower. It also recovers southern sample 525 above the original 30 m reach in High."
-      },
-      "terrain": {
-        "stationLandingSamples": 20,
-        "maximumStationSurfaceChange": 0.00045,
-        "kikumoto": [
-          0,
-          0
-        ],
-        "meanAbsoluteDifference": [
-          15.9447,
-          0.3219
-        ],
-        "transportSamples": 25898,
-        "improved": 5892,
-        "worse": 578
-      },
-      "walk": {
-        "session": "lobby14",
-        "captureHash": "sha256:375957506ff19f1d158deb6ce6a75bf53fa53c275a5fd93e96257c2c82238351",
-        "placementHash": "sha256:ad79a7b7dbe2d2057733adef052b094af38fc3b9ad090253788fa27b6e87f58a",
-        "frames": [
-          {
-            "name": "lobby14",
-            "camera": {
-              "x": 12255002.039609773,
-              "y": 6.276009736785889,
-              "z": -2610483.8225068646,
-              "yaw": 1.5614806368816851,
-              "pitch": 0
-            },
-            "hash": "sha256:1d56529e7bb0135bd20f893013a06105daac33d6885839a8668a96b80d520427"
-          }
-        ],
-        "routeHash": "sha256:4f64ceabb932305556008f6f202f8d6c57fe0c6e177f243c55c8548837a901b6",
-        "startFeet": 4.58,
-        "endFeet": 4.58,
-        "travel": 10.81235,
-        "scope": "North office doors before the final map-only mask extension. Same model, paving, pose and terrain."
-      }
-    },
-    {
-      "level": 15,
-      "quality": "High",
-      "baseline": {
-        "session": "base15",
-        "captureHash": "sha256:2a4c8ac5cf68d9bf0f4644d2567ae958ca1fbad746d3a6faed399059d248458b",
-        "placementHash": "sha256:7ee974110beed48b1a2c2a778a696225bc5e5947af2a11511a4e0a59bde10e22",
-        "frames": [
-          {
-            "name": "north-main",
-            "camera": {
-              "x": 12255009.556410238,
-              "y": 22.37,
-              "z": -2610507.206171616,
-              "yaw": 1.8832311913000814,
-              "pitch": 0.03161224199677206
-            },
-            "hash": "sha256:bd23a821ee81fe89446e52b095c8e69612616d35c2ba3f07ce399f6e9cd0a8ba"
-          },
-          {
-            "name": "podium-context",
-            "camera": {
-              "x": 12254928.982317075,
-              "y": 48,
-              "z": -2610568.458236977,
-              "yaw": 0.9691769845958642,
-              "pitch": 0
-            },
-            "hash": "sha256:65d4bd6c2d6a000fe80711b8035ff2e6a7026e1abba53cfe390b8e9f53b89e32"
-          }
-        ]
-      },
-      "final": {
-        "session": "clear15",
-        "captureHash": "sha256:7ab497c57cabcf495ba01dccaae5aeab47616f0d4764886169af3b41ca7be098",
-        "placementHash": "sha256:12ca2c9321eb56ec1fd158e5a432bfc2c375fccc58993afdc53723531dcbafa6",
-        "frames": [
-          {
-            "name": "north-main",
-            "camera": {
-              "x": 12255009.556410238,
-              "y": 6.02,
-              "z": -2610507.206171616,
-              "yaw": 1.8832311913000814,
-              "pitch": 0.03161224199677206
-            },
-            "hash": "sha256:065f5e30dc105d0ddfe339b9573e831e14415191dfc239307595fdd8f25c6933"
-          },
-          {
-            "name": "podium-context",
-            "camera": {
-              "x": 12254928.982317075,
-              "y": 33,
-              "z": -2610568.458236977,
-              "yaw": 0.9691769845958642,
-              "pitch": 0
-            },
-            "hash": "sha256:56e1091abc4b492449ddd35b6161d33dd92cb780a7f765954ea337a68d37ac74"
-          },
-          {
-            "name": "north-lobby",
-            "camera": {
-              "x": 12255002.00579425,
-              "y": 6.05,
-              "z": -2610491.1348785004,
-              "yaw": 1.5989630735733469,
-              "pitch": -0.053660682697531825
-            },
-            "hash": "sha256:273a0144a8579f4de52381711ec6f740a30df77e5be8b2ecf733ff4e7167bdf4"
-          },
-          {
-            "name": "east-store",
-            "camera": {
-              "x": 12255013.714548275,
-              "y": 6.05,
-              "z": -2610490.2439179863,
-              "yaw": 1.5614806368816851,
-              "pitch": -0.03921066171440936
-            },
-            "hash": "sha256:b7633c8f4811d332da1f5affe59a364130da118de93f4e59e3f3c42b2f51fcb9"
-          },
-          {
-            "name": "west-entry",
-            "camera": {
-              "x": 12254974.226864805,
-              "y": 6.05,
-              "z": -2610435.0839268854,
-              "yaw": -0.009315689913211465,
-              "pitch": 0.012499349019361745
-            },
-            "hash": "sha256:c5782d6dc6afcec5d7fefafbdcb6de3b2c5b56caa8f96d7d70f289a3288331b5"
-          },
-          {
-            "name": "west-store",
-            "camera": {
-              "x": 12254990.524977162,
-              "y": 6.05,
-              "z": -2610489.0278460914,
-              "yaw": 1.5614806368816851,
-              "pitch": 0.0365055140925183
-            },
-            "hash": "sha256:7585d1788d002d2520c2402ef555fe6e21a76cd37aac86770f2d476bf7d472b0"
-          },
-          {
-            "name": "north-skyline",
-            "camera": {
-              "x": 12254866.04795484,
-              "y": 151,
-              "z": -2610775.879395466,
-              "yaw": 1.1905893480690228,
-              "pitch": -0.0977928126801269
-            },
-            "hash": "sha256:5bafcf5a8f68783c2c3369808025476f441bf2b5deab6fa7c28960543c26b893"
-          }
-        ]
-      },
-      "comparison": {
-        "before": {
-          "height": [
-            248,
-            [
-              9.5724,
-              44.8829
-            ]
-          ],
-          "surfaceHeight": [
-            248,
-            [
-              9.6814,
-              44.3508
-            ]
-          ],
-          "renderedDrape": [
-            130,
-            [
-              10.1114,
-              44.1463
-            ]
-          ],
-          "renderedGenericBuilding": [
-            0,
-            null
-          ],
-          "renderedModel": [
-            118,
-            [
-              23.0578,
-              36.9978
-            ]
-          ],
-          "renderedStep": [
-            14,
-            [
-              23.0578,
-              23.0578
-            ]
-          ]
-        },
-        "after": {
-          "height": [
-            248,
-            [
-              4.15,
-              4.15
-            ]
-          ],
-          "surfaceHeight": [
-            248,
-            [
-              4.15,
-              4.1779
-            ]
-          ],
-          "renderedDrape": [
-            248,
-            [
-              4.33,
-              4.6079
-            ]
-          ],
-          "renderedGenericBuilding": [
-            0,
-            null
-          ],
-          "renderedModel": [
-            118,
-            [
-              4.29,
-              18.23
-            ]
-          ],
-          "renderedStep": [
-            118,
-            [
-              4.29,
-              4.29
-            ]
-          ]
-        },
-        "approach": {
-          "height": [
-            120,
-            [
-              4.15,
-              4.15
-            ]
-          ],
-          "surfaceHeight": [
-            120,
-            [
-              4.15,
-              4.1522
-            ]
-          ],
-          "renderedDrape": [
-            120,
-            [
-              4.33,
-              4.58
-            ]
-          ],
-          "renderedGenericBuilding": [
-            0,
-            null
-          ],
-          "renderedModel": [
-            36,
-            [
-              10.88,
-              18.23
-            ]
-          ],
-          "renderedStep": [
-            36,
-            [
-              4.29,
-              4.29
-            ]
-          ]
-        },
-        "probes": 248,
-        "neighbors": 100,
-        "beforeNeighborCount": 23,
-        "afterNeighborCount": 22,
-        "changed": [
-          525
-        ],
-        "shift": [
-          -44.2342,
-          -9.7813
-        ],
-        "mapped": [
-          [
-            "Central office lobby",
-            4.578000068664551,
-            null
-          ],
-          [
-            "Northeast store door",
-            4.329999923706058,
-            null
-          ],
-          [
-            "Northwest store door",
-            4.575999736785889,
-            null
-          ],
-          [
-            "West department store access",
-            4.575999736785885,
-            null
-          ],
-          [
-            "Metro stair exit",
-            4.579999923706055,
-            null
-          ]
-        ],
-        "retainedSouthRoof": {
-          "coordinate": [
-            121.5154948290419,
-            25.04541650493729
-          ],
-          "height": 36.8835,
-          "rayStartAboveTerrain": 340
-        },
-        "scope": "The matched 30 m comparison uses the original mask and corrected grade before door detailing. The final 340 m probe exceeds the height of the tower. It also recovers southern sample 525 above the original 30 m reach in High."
-      },
-      "terrain": {
-        "stationLandingSamples": 20,
-        "maximumStationSurfaceChange": 0,
-        "kikumoto": [
-          0,
-          0
-        ],
-        "meanAbsoluteDifference": [
-          15.5243,
-          0.3254
-        ],
-        "transportSamples": 21000,
-        "improved": 4244,
-        "worse": 568
-      },
-      "walk": {
-        "session": "lobby15",
-        "captureHash": "sha256:2d25419af5c46ada7333822b5bb90dfd9bb960441b7a26c920ff2b83eccb4f76",
-        "placementHash": "sha256:ad79a7b7dbe2d2057733adef052b094af38fc3b9ad090253788fa27b6e87f58a",
-        "frames": [
-          {
-            "name": "lobby15",
-            "camera": {
-              "x": 12255002.018046066,
-              "y": 6.2760097367858885,
-              "z": -2610483.823439921,
-              "yaw": 1.5614806368816851,
-              "pitch": 0
-            },
-            "hash": "sha256:8802dac7b4f002e2b3334e3f2a6e01c1217a12e21a15c9cb5114cdd5fbd50a4e"
-          }
-        ],
-        "routeHash": "sha256:f74cd11e39244ee41f93a8279129bc8bb77277c62291d741f0ef8af691f07347",
-        "startFeet": 4.58,
-        "endFeet": 4.58,
-        "travel": 10.81122,
-        "scope": "North office doors before the final map-only mask extension. Same model, paving, pose and terrain."
-      }
-    }
-  ],
-  "supplementalFrames": [
-    {
-      "report": "capture-report.json",
-      "hash": "sha256:a59951ae2f52504cc830a94db6c23d5cb52098f2b4e499be572c40c3f9e59af2",
-      "frames": [
-        {
-          "file": "preview.png",
-          "hash": "sha256:30e03dbc756181b580c16f83ddc248e8a9a5d9c2ebb3d53b6b265943b1d88b4f"
-        },
-        {
-          "file": "shots/turntable/angle_0.png",
-          "hash": "sha256:4757aa9fef39792c3e56cd53a2aec290f35100d18a6710a825a1151a564debc9"
-        },
-        {
-          "file": "shots/turntable/angle_1.png",
-          "hash": "sha256:f183cc9277b5a0970e005414591f959cfd4cecd0d8e667346d5a7396de564823"
-        },
-        {
-          "file": "shots/turntable/angle_2.png",
-          "hash": "sha256:ebd2231cfb86e62a8979d1710a271dda8f73346e4337bb600cb65e5d952ea314"
-        },
-        {
-          "file": "shots/turntable/angle_3.png",
-          "hash": "sha256:1ab96c2cf697280f416fa40412c7c5d92bb6591db49c72691a184548e4a93fef"
-        },
-        {
-          "file": "shots/southwest-photo-elevation.png",
-          "hash": "sha256:60104a6b4b9d4dc0e78cf20e8cd40bf9a05180da97ce897786640fac85ccd3d1"
-        },
-        {
-          "file": "shots/stepped-crown-and-pyramid.png",
-          "hash": "sha256:c3b92aac5c177292fdbdde2a1f233038222de6c9b598f86a576a043b300544c6"
-        },
-        {
-          "file": "shots/north-office-doors.png",
-          "hash": "sha256:b8a6fc3b39650d219c0c310fb0a4d00d5ce8ad81538ff219dca690b250cf4564"
-        },
-        {
-          "file": "shots/north-retail-base-and-entrances.png",
-          "hash": "sha256:6f656da88073cdca17baeff7b38d5d5c08f5da6554562ef436ebf2c90b90d8dc"
-        }
-      ]
-    },
-    {
-      "report": "shared-capture-report.json",
-      "hash": "sha256:ecf0226bfd0a41d6b6228ed6ab387db0b279f7769887afaf7a709f04594035f0",
-      "frames": [
-        {
-          "file": "shots/shared/angle-0.png",
-          "hash": "sha256:776dec79325883554ccc5e5940b2a7ee7facb4baaeafbb70a06061701101b08a"
-        },
-        {
-          "file": "shots/shared/angle-1.png",
-          "hash": "sha256:7df1f59db56de9f043e28cbc866d1b07e4dd93278b3419699375e1907b84a31b"
-        },
-        {
-          "file": "shots/shared/angle-2.png",
-          "hash": "sha256:2371197f6849efb4cbdd463d4ef14f01b612a13f6a49bc7d62645786c79056b0"
-        },
-        {
-          "file": "shots/shared/angle-3.png",
-          "hash": "sha256:885919980d80357bd2b8aa82a5bdafc1f1d4f9e7e21aa0755d5c3299aea29abe"
-        },
-        {
-          "file": "shots/shared/southwest-photo-elevation.png",
-          "hash": "sha256:bd920cf64b64601a57a79ac7608bd8d600a67e181ec5518a3c54755a96669bce"
-        },
-        {
-          "file": "shots/shared/stepped-crown-and-pyramid.png",
-          "hash": "sha256:d84be63670e80e6718c8ebe88702a8214bd48e5924ada3fdc3c0ccfc23a68dde"
-        },
-        {
-          "file": "shots/shared/north-office-doors.png",
-          "hash": "sha256:5cca4db9bf982a9a72418116050515076f69730012c49ee50df3b1fc22dfe47e"
-        },
-        {
-          "file": "shots/shared/north-retail-base-and-entrances.png",
-          "hash": "sha256:4547e143160bb567035a6f7c61737ef82ce0d18c3db9e9dca727be38b1f618a6"
-        },
-        {
-          "file": "shots/shared/placement.png",
-          "hash": "sha256:ac7a8ab77762f5edd6a2080c440cd7097a0855ade410007f0bfb7b74b1eb56f9"
-        }
-      ]
-    },
-    {
-      "report": "medium-fi-report.json",
-      "hash": "sha256:0d2a09007046cd50081a17e907583faa42fe06bfb34cbf7ce9e6aaa4ac2130ee",
-      "frames": [
-        {
-          "file": "medium-fi/street-noon-economy.png",
-          "hash": "sha256:acdb33c518c6cce34fc90560ec0a981cfed1d0dcb3c5dc2d63bbd09f9e565ef4"
-        },
-        {
-          "file": "medium-fi/street-noon-high.png",
-          "hash": "sha256:091e399224eb0611145d7eae09ba9141d369a8ce09aad3338d51a98fb86fc549"
-        },
-        {
-          "file": "medium-fi/street-late-economy.png",
-          "hash": "sha256:fcc597ba6ac81d824a819b17ebf11f759090d022fb6fbd8290e655604c94f8a3"
-        },
-        {
-          "file": "medium-fi/street-late-high.png",
-          "hash": "sha256:6e3dc0f17c0dfa73c26d36f780c62e7416d30cf84834d799f79192b9fd21e8ec"
-        },
-        {
-          "file": "medium-fi/block-noon-economy.png",
-          "hash": "sha256:fbf746430dbd9c1213b1cfc679bbfe5d3102528c38a6d1ed1788d54dfed82b2a"
-        },
-        {
-          "file": "medium-fi/block-noon-high.png",
-          "hash": "sha256:c7627977591da36c085cba0f621c967ed423625a295607ce62a2c09cfe2ebfe0"
-        },
-        {
-          "file": "medium-fi/block-late-economy.png",
-          "hash": "sha256:3fca3bcca5c0ba92429c92bd85db14bdffe4ad94b5c0ccd3ad31b1a8d3359b1c"
-        },
-        {
-          "file": "medium-fi/block-late-high.png",
-          "hash": "sha256:d0ac1ae63d3fe293d6e62752072bad0ccf4ba71ff90d752d9b14807fc6fafd66"
-        },
-        {
-          "file": "medium-fi/skyline-noon-economy.png",
-          "hash": "sha256:c716a43f1b187399bc4b08a6f2e8956067187e005e71de52890eae8ae4df023a"
-        },
-        {
-          "file": "medium-fi/skyline-noon-high.png",
-          "hash": "sha256:21e6717d83bd41dcef52e629baeb0fe8e206e44801b1f604bd168242c61aa523"
-        },
-        {
-          "file": "medium-fi/skyline-late-economy.png",
-          "hash": "sha256:5e46f4d1663437ed69589b3d0c277aaad7d4ca7ccc8b51560b787bac66f0456a"
-        },
-        {
-          "file": "medium-fi/skyline-late-high.png",
-          "hash": "sha256:24ff3c6310ea88ea3d6809008d26fe011a8ebdfe8f721557e216ad83edb3b3ea"
-        },
-        {
-          "file": "medium-fi/silhouette.png",
-          "hash": "sha256:6b4074ca42bfe3f8f6ba5710abe92d631e3dcff692034b3f4e8af2a225262d3a"
-        },
-        {
-          "file": "medium-fi/southwest-photo-elevation.png",
-          "hash": "sha256:96f762d782c90e2023632684e2bddd770455ff83f7babe8ff561f7209f0f55cd"
-        },
-        {
-          "file": "medium-fi/stepped-crown-and-pyramid.png",
-          "hash": "sha256:52155ec51c5224df8daca01096630d7412d13f58534bb6b3bfaa9484bebf3b32"
-        },
-        {
-          "file": "medium-fi/north-office-doors.png",
-          "hash": "sha256:0743927d142932697a8de5f15757e8bcdd7d4bd73d81a0acafe7986a8dcbbc58"
-        },
-        {
-          "file": "medium-fi/north-retail-base-and-entrances.png",
-          "hash": "sha256:99272e94133aa4be86123493b63901070c8951c4de802c5601a55d8bdfe7b2d6"
-        },
-        {
-          "file": "medium-fi/whole-taipei-tower-skyline.png",
-          "hash": "sha256:68e8c7e04fc5c465dc12b1d2a9622b3692be12ab9c1ede8be4093a70cddb44eb"
-        },
-        {
-          "file": "medium-fi/whole-taipei-tower-district.png",
-          "hash": "sha256:b5b44f59b819cc06231306eb81f5e6be83c760c4cb70c501cbcbae37acfc2a4c"
-        },
-        {
-          "file": "medium-fi/whole-taipei-tower-street.png",
-          "hash": "sha256:d69fc0976f677903ca3528c3e951e1d95d957bf47ab03dea64425ee7018de192"
-        },
-        {
-          "file": "medium-fi/whole-taipei-tower-closeup.png",
-          "hash": "sha256:b63a36c68150eeb17d549f23d0025339da427e1d9358f6b1a89fa04e7fb5e04b"
-        },
-        {
-          "file": "medium-fi/transition-skyline.png",
-          "hash": "sha256:f13cbaff87913a6b57ffe1372f394f2f2584693bb13967f1efc66ac675a994f5"
-        },
-        {
-          "file": "medium-fi/transition-district.png",
-          "hash": "sha256:c7627977591da36c085cba0f621c967ed423625a295607ce62a2c09cfe2ebfe0"
-        },
-        {
-          "file": "medium-fi/transition-street.png",
-          "hash": "sha256:ea7c57b0efc5bf5c2075ded25bf04206eee41961ee381959a19d8c417d16b505"
-        },
-        {
-          "file": "medium-fi/transition-closeup.png",
-          "hash": "sha256:897ebe24457f4a3b13e49959309bf53c02128fd91d89ba805a0a45b987203c44"
-        }
-      ]
-    }
-  ]
+  "notes": "Tower and podium fill their mapped outline (way 204711206, 3,210 m2) with an overlap of 0.981 and no centre offset; the cutout takes away this building with all its 37 mapped pieces, and the large block beside it in the east and the buildings across Guanqian Road and Xuchang Street stay untouched. No road or path crosses the plan. The end with the rounded bays points north toward Zhongxiao West Road, exactly as the map draws it. The ground is level here since the site grade for the Yanping and Shin Kong approaches: the base at 4.33 m stands 0.18 m above ground of 4.15 m on every side, on both terrains, and the foundation reaches at least 0.17 m into the ground everywhere. On the ground as the viewer draws it the closest point of the rim is also 0.17 m deep. Nothing floats and nothing is covered."
 }

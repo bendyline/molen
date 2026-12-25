@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rady_shell_san_diego",
+  "inputHash": "sha256:0d5fc937293bf770ce3cbe76a3e3fa7847c79fc4a0a471392dfc3246e130a23b",
+  "sourceHash": "sha256:ca7acc801e6a876abfb5e83bf779e513f45fd98fb7a36acf16b755766620a633",
+  "runtimeHash": "sha256:38cf4db2f878020e71beae50bcc7dd3573df5f91b2199463267b4859722a3439",
+  "placementHash": "sha256:34627977162e90deb1941ddfc0116ebf2130b09de0bd2c470073daf4a0d502b5",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rady.shell.san.diego",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rady.shell.san.diego",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 51.6,
+    "baseElevation": 4.5,
+    "groundAtAnchor": 4.82,
+    "siteGrades": [],
+    "planM2": 1962,
+    "footprint": {
+      "mappedIdentity": "way/1075932489",
+      "overlapIoU": 0.942,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/1075932489",
+          "id": 35185448021321,
+          "areaM2": 1930,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1156170543",
+          "id": 35185528259375,
+          "areaM2": 989,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.88,
+      "gapP95": 14.34,
+      "gapMax": 14.5,
+      "zeroMin": -0.9,
+      "zeroP50": 0.08,
+      "zeroMax": 1.23,
+      "floatingRimShare": 0.31
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.5,
+      "groundAtAnchor": 4.77,
+      "gapP50": -1.31,
+      "gapMax": 14.49,
+      "zeroMin": -0.22,
+      "zeroP50": 0.19,
+      "zeroMax": 0.61,
+      "floatingRimShare": 0.31
+    }
+  },
+  "notes": "The plan covers the mapped building (way 1075932489, 98 percent) and the mapped shell part (99 percent) with an overlap of 0.942 and a center offset of 0.2 m. The front faces the mapped lawn in the southeast; the draft had it turned to the north-northeast. No path crosses the model and it stands clear of the shore. The base reaches at least 0.3 m into the ground on both terrains around the wings and the back. The part of the rim marked as floating, up to 14.5 m, is the top of the ellipse leaning out over the lawn, and the two ends of the video screens on their posts."
+}

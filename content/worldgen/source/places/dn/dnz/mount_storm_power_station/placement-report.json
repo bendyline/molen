@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mount_storm_power_station",
+  "inputHash": "sha256:e01c255b4025711032b66c7d15c8c6c55a9f24e0524aa4a9e95d4e9a53e2b271",
+  "sourceHash": "sha256:387039130516e9640ef2c0b5b7dce8b68b233ba1577b5a9c2a59431554fad94e",
+  "runtimeHash": "sha256:8168c95c420360bee5795b640d1a2896eb7a7845e214ad5c316142e1fade8757",
+  "placementHash": "sha256:14966f8a596b0af7bba0b1ff76d9dabe58c5080185562331169755076cb17338",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mount-storm-power-station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mount-storm-power-station",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 994.6,
+    "groundAtAnchor": 1006.35,
+    "siteGrades": [],
+    "planM2": 37402,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184387620617,
+        "osm": "way/15531785",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.96,
+      "gapP95": 27.5,
+      "gapMax": 47.27,
+      "zeroMin": -18.76,
+      "zeroP50": -0.13,
+      "zeroMax": 5.08,
+      "floatingRimShare": 0.12
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 996.71,
+      "groundAtAnchor": 1007.01,
+      "gapP50": -0.98,
+      "gapMax": 50.06,
+      "zeroMin": -16.97,
+      "zeroP50": 1.12,
+      "zeroMax": 5.55,
+      "floatingRimShare": 0.12
+    }
+  },
+  "notes": "The map has no outline for the halls, so the overlap number is 0; the plan was checked against the public domain orthophoto of 2007, where turbine hall, boilers, stacks and annexes agree. After three foundations were taken deeper, every wall stands at least 0.18 m in the ground on both terrains. The red dots, up to 47 and 50 m high, are the coal conveyor on its legs and the two gas ducts. The conveyor follows the state of 2000 and lies up to about 20 m off the line in the orthophoto. Rail spur way 15531785 passes under the conveyor for 7 m."
+}

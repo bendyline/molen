@@ -88,6 +88,8 @@ function ground(x, z) {
   );
 }
 const foot = (x, z) => ground(x, z) - 0.31;
+// The planet terrain runs up to 1.9 m below this finer field along the podium walls.
+const FOUNDATION = 2.4;
 
 function edges(ring) {
   const area = ring.reduce((sum, [x, z], i) => {
@@ -179,8 +181,8 @@ function podium(out, lod) {
         b = (length * (i + 1)) / segments;
       const [x, , z] = at(a, 0),
         [u, , v] = at(b, 0);
-      const low = Math.min(ground(x, z) - 0.26, f0 - 0.1);
-      const end = Math.min(ground(u, v) - 0.26, f0 - 0.1);
+      const low = Math.min(ground(x, z) - FOUNDATION, f0 - 0.1);
+      const end = Math.min(ground(u, v) - FOUNDATION, f0 - 0.1);
       face(out, 'base', [at(a, low), at(b, end), at(b, f0), at(a, f0)], normal, c.concrete);
     }
     const street = normal[2] > 0.65,

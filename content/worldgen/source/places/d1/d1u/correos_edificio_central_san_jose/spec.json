@@ -9,22 +9,22 @@
     "longitude": -84.07998383045197,
     "latitude": 9.935404807449913
   },
-  "visualBrief": "The 1917 Luis Llach post office has a broad ochre Calle 2 façade, cream Corinthian ornament, a tripartite entry, and dark mansards over the symmetric pavilions and central crest.",
+  "visualBrief": "The 1917 post office is a long two-storey palace in khaki plaster with cream columns. Three arched portals with iron gates stand under a balcony, five tall windows and an arch lettered CORREOS Y TELEGRAFOS with the national arms; rounded side bays and a wide flat-topped roof frame them. Each wing has a stepped gable over a curved balcony, and tall curved roofs with box tops mark the two corner pavilions.",
   "size": [
-    79.97001647949219,
-    23.039999961853027,
-    32.54709053039551
+    80.87999725341797,
+    24.300000190734863,
+    32.64999961853027
   ],
   "actualBounds": {
     "min": [
-      -39.97248077392578,
+      -40.439998626708984,
       -6.199999809265137,
-      -15.497091293334961
+      -15.510000228881836
     ],
     "max": [
-      39.997535705566406,
-      16.84000015258789,
-      17.049999237060547
+      40.439998626708984,
+      18.100000381469727,
+      17.139999389648438
     ]
   },
   "nativeAxes": {
@@ -34,9 +34,9 @@
   },
   "sourceFacts": [
     "The postal operator dates the inauguration to 1917 and attributes the building to Luis Llach Llagostera.",
-    "The two-storey academic composition pairs arched openings, decorative Corinthian elements and Art Nouveau ornament.",
+    "The Calle 2 front has a central block with three portals, two wings of eight bays around a gabled bay, and two corner pavilions.",
     "The formal east front faces pedestrian Calle 2 Juan Rafael Mora Porras between Avenidas 1 and 3.",
-    "Later works covered the former interior courts. The 2026 municipal study documents the adjacent gardens and pedestrian promenade."
+    "Later works covered the former interior courts."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -46,7 +46,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -93,37 +93,53 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The mansards, simplified sculptural details, court roof treatments and window spacing use representative proportions.",
-    "The public entrance includes a short approach fitted to the rendered terrain."
+    "Heights and bay widths are worked out from open street photographs and the mapped 79 m length; none is published.",
+    "Reliefs, capitals, figures and gates are simplified, and the two front gardens with their side steps are left out.",
+    "The rear wall and the covers over the former courts are plain, because no open photograph shows them whole.",
+    "The front stands level as it does in the photographs; the open terrain falls by about four metres along it."
   ],
   "qaCameras": [
     {
       "name": "calle-2-frontal",
       "position": [
-        -32,
-        18,
-        86
+        -24,
+        9,
+        62
       ],
       "lookAt": [
-        0,
-        7.4,
-        3
+        -2,
+        7,
+        10
       ],
-      "fov": 43
+      "fov": 55
     },
     {
-      "name": "mansards-and-west",
+      "name": "north-corner-pavilion",
       "position": [
-        51,
-        38,
-        -81
+        62,
+        5,
+        38
+      ],
+      "lookAt": [
+        26,
+        7,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "entrance-close",
+      "position": [
+        4,
+        2.2,
+        36
       ],
       "lookAt": [
         0,
-        6,
-        0
+        7.6,
+        14
       ],
-      "fov": 45
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -149,8 +165,8 @@
       },
       "roof": {
         "slot": "roof",
-        "graph": "slate",
-        "roughness": 0.86
+        "graph": "plaster_lime",
+        "roughness": 0.88
       },
       "iron": {
         "slot": "trim",
@@ -190,8 +206,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
           "iron": {
             "slot": "trim",
@@ -232,8 +248,8 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.86
+            "graph": "plaster_lime",
+            "roughness": 0.88
           },
           "iron": {
             "slot": "trim",
@@ -260,10 +276,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4218,
-    "vertices": 8998,
+    "triangles": 40559,
+    "vertices": 81165,
     "materials": 6,
-    "bytes": 378304,
-    "sha256": "sha256:a00ad1acf1aff9f06f0538996588593776aad47be9c130e2903a8abf6fe95a0f"
+    "bytes": 3412444,
+    "sha256": "sha256:3f012716044cfb29940fa8e0127e65f00b508ebaf816e0dcae04fb903242bd13"
   }
 }

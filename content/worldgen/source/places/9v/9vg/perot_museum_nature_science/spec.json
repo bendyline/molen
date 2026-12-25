@@ -6,23 +6,25 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -96.80637,
-    "latitude": 32.78692
+    "longitude": -96.8066275,
+    "latitude": 32.7868824
   },
-  "visualBrief": "A striated near-cube above a low planted podium with a projecting diagonal escalator enclosure.",
+  "visualBrief": "A tall pale concrete cube with thin horizontal ridges that crowd its lower half. The east corner is cut away behind a leaning edge, and a glass box with the long escalator climbs across the face and past the corner. A low curved concrete plinth with a planted roof wraps the entrance court.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the southeast-facing escalator elevation. The angle follows the reciprocal heading of a geotagged exterior photograph."
+    "front": "Positive Z is the southeast face with the escalator box; positive X points northeast, along Field Street.",
+    "origin": "Centre of the mapped cube at the level of the plaza"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 51.816,
+    "architecturalHeightMeters": 44,
     "reportedEscalatorFeet": 54,
     "grossSquareFeet": 180000,
-    "opened": 2012
+    "opened": 2012,
+    "mappedCubeHeightMeters": 44,
+    "publishedHeightFeet": 170,
+    "publishedEscalatorCasingFeet": 150
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from the mapped outline, the mapped height and public-domain photographs.",
   "referencePages": [
     "https://www.morphosis-architects.com/projects/perot-museum-of-nature-and-science",
     "https://perot-museum.imgix.net/07-about/newsroom/Perot_Museum_General_Fact_Sheet.pdf#page=2",
@@ -32,16 +34,16 @@
     "https://whc.unesco.org/en/statesparties/us/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -96.80637,
-      32.78692
+      -96.8066275,
+      32.7868824
     ],
-    "heading": 0.576,
+    "heading": 0.99504,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/618964796",
     "sourceDocument": "site-reference.json",
-    "note": "The building polygon identifies the Victory Park museum, separate from the former Fair Park venue. The published address and geotagged escalator photo agree on the southeast approach. Native roof/podium outline and grade remain open."
+    "note": "The mapped outline and the mapped square of the cube fix plan and heading. Positive Z is the southeast face with the escalator: the plinth meets that face at 44 percent of its width on the map and in the photographs."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -73,15 +75,15 @@
           },
           "garden": {
             "graph": "concrete_plain",
-            "slot": "wall",
+            "slot": "roof",
             "metallic": 0,
             "roughness": 0.97
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "Perot escalator glazing",
+            "name": "Perot museum glazing",
             "slot": "window",
-            "metallic": 0.24,
+            "metallic": 0.2,
             "roughness": 0.25
           }
         }
@@ -91,71 +93,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The ridges and panel joints follow a fixed random rhythm of the photographed kind, not each real one.",
+    "Only the southeast face is seen in the open photographs. The other three faces repeat its concrete without windows.",
+    "The outer walls of the plinth and its planted roof are plain. The theater under the plinth, the covered walk, the pool and the dark leaning volume behind the west corner are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "concrete-cube-and-escalator",
+      "name": "escalator-face",
       "position": [
-        65,
-        44,
-        92
+        -38,
+        34,
+        112
       ],
       "lookAt": [
-        0,
-        25,
-        0
+        4,
+        18,
+        14
+      ],
+      "fov": 42
+    },
+    {
+      "name": "entrance-court",
+      "position": [
+        -22,
+        1.7,
+        55
+      ],
+      "lookAt": [
+        2,
+        14,
+        22
+      ],
+      "fov": 76
+    },
+    {
+      "name": "cut-corner",
+      "position": [
+        82,
+        38,
+        88
+      ],
+      "lookAt": [
+        12,
+        20,
+        12
+      ],
+      "fov": 42
+    },
+    {
+      "name": "north-side",
+      "position": [
+        74,
+        46,
+        -88
+      ],
+      "lookAt": [
+        8,
+        14,
+        4
       ],
       "fov": 46
-    },
-    {
-      "name": "projecting-glass-escalator",
-      "position": [
-        22,
-        7,
-        54
-      ],
-      "lookAt": [
-        0,
-        20,
-        10
-      ],
-      "fov": 59
-    },
-    {
-      "name": "striated-cube-and-garden",
-      "position": [
-        -61,
-        56,
-        -70
-      ],
-      "lookAt": [
-        0,
-        24,
-        0
-      ],
-      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    62.64999961853027,
-    51.816001892089844,
-    61.209999084472656
+    88.72149085998535,
+    46,
+    95.3675765991211
   ],
   "actualBounds": {
     "min": [
-      -31.149999618530273,
-      0,
-      -28
+      -25.22149085998535,
+      -2,
+      -23.167579650878906
     ],
     "max": [
-      31.5,
-      51.816001892089844,
-      33.209999084472656
+      63.5,
+      44,
+      72.19999694824219
     ]
   },
   "sharedSurfaces": [
@@ -165,21 +182,24 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14906,
-    "vertices": 29812,
+    "triangles": 4017,
+    "vertices": 8899,
     "materials": 4,
-    "bytes": 1254896,
-    "sha256": "sha256:4340f0ba382971a99a294d00f4df19e71fc99e035bea5878cdce7b3162880813"
+    "bytes": 371336,
+    "sha256": "sha256:4972224294c711cb8dd18de213a826f62e3009116a2c43e37fcc33a1ff6e0075"
+  },
+  "mediumFiContext": {
+    "scale": 1.3
   }
 }

@@ -70,31 +70,19 @@
   },
   "captureReportHash": "sha256:3fab00e0bd88b0a5484fe0a0671c74fe2798efd485aa191e4e1bff730d49b1cc",
   "geographicReview": {
+    "inputHash": "sha256:afde353871ea18d1b390af5e137344057204840b920b456b99bd82712e83e134",
+    "sourceHash": "sha256:2b671192fb107fd74c25c2bcf5cfc5414945016a463a1021f1ade691ee77f1d9",
+    "runtimeHash": "sha256:4b640de55f7c6d7340b6ec572c4d2437e43a44f9a800500ae8c3435189b28a93",
+    "placementHash": "sha256:14bf323fc4e4fa21e2e03d3369e4ca85929eb18b9e898bb64f99690bfbd73227",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:3a132eb3c78c38cb4483a0c839501a31d754095cb3ad36234534817a35cd3832",
-    "mapGeometryHash": "sha256:1184512fc1f6d1ea2f2db900a3def01b8d7a393c9db76d5e33a4651acc99af35",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:f631c4a2cd987d39ee5b8b4a68f60c0b2cb498890cf066ce8148bb29db952e5c",
-      "descriptorHash": "sha256:5075ff73fed9af177f196ab0bac2319575a2417c4afd03b23ca1b2cbe15d2e4c",
-      "heightfieldHash": "sha256:d6f60d8b146b03cb8bf457c6be5b0576f6c350b6f0cef7f2be6b69d7dab73ca1",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 22.1235,
-      "absoluteHeightRangeMeters": [
-        18.8797,
-        30.958
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "fenari-isa-mosque",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named native footprint and Vatan Boulevard side fix the anchor and rotation. Inspected the geographic fixture and the unmasked original terrain. Foundation contact follows estimated paving grade."
+    "report": "placement-report.json",
+    "reportHash": "sha256:3fdd82d23dd90aaa210b42fc68810b194e163b4b0d78a87282ba520b1736ff06",
+    "notes": "The model fills the mapped mosque, way/329095050 (746 m2), turned 23.7 degrees from the axes like the map outline; the centers are 0.8 m apart and IoU is 0.931. The map draws a plain rectangle, so the slivers left on the east side are the spaces between the round apses, which the model shows. The cutout is that same rectangle, so no generic block stays there and the houses to the north and east are untouched. The minaret stands at the southwest corner, +Z faces south-southwest to the boulevard, and no mapped road enters the plan. The wall feet are at least 0.35 m below the planet terrain and 0.31 m below the regional terrain."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,5 +1,7 @@
 # Monument du 22 Novembre 1970
 
-Model the pale tapered sculptural shaft, dark finial group, dark shallow relief panels and stepped monument base. Stylize the figures and plaques from public exterior photos without reproducing inscription text. Include only the pedestal's immediate stepped apron.
+Tall tapering shaft of weathered grey stone on a pedestal with dark figure friezes, a dark drapery band and a cast group of three figures at the top, on a low terrace with steps to the front.
 
-Model +Z faces the plaque side on the screened draft. The mapped monument feature fixes the anchor. Confirm its exact orientation and the steps' relationship to the surrounding esplanade paving. Pending native viewer footprint, terrain contact and overlap review.
+The pedestal follows OpenStreetMap way 39240323. The inscribed front looks west-southwest to the Palais du Peuple. The lettering is not reproduced.
+
+Sources and estimates: [open-review.md](reference-rights/open-review.md).

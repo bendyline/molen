@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chatham_manor",
+  "inputHash": "sha256:80f8d1c088ea558aaf5093fdc5e62d9da83e6a29ec2f45a07e3d3ca180e95b9e",
+  "sourceHash": "sha256:6032ca111477f1c28170f677524dafc414321714d3e02bc8f77e41b4012fc3ae",
+  "runtimeHash": "sha256:99ebd9f6ba5c82c12b9fbd19d2de5b6ccdd577c8b3a33f956f5c3cf9b406cb5c",
+  "placementHash": "sha256:f0c981e3c75974e34880a7d6d28c3a500f96f56c51df5ec3de66ad18005522de",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chatham-manor",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chatham-manor",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 9.18,
+    "groundAtAnchor": 29.05,
+    "siteGrades": [],
+    "planM2": 563,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.883,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/812997620",
+          "id": 35185185086452,
+          "areaM2": 497,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.1,
+      "gapP95": 0.23,
+      "gapMax": 0.24,
+      "zeroMin": -19.88,
+      "zeroP50": -19.82,
+      "zeroMax": -19.69,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 8.57,
+      "groundAtAnchor": 29.19,
+      "gapP50": -0.54,
+      "gapMax": -0.3,
+      "zeroMin": -20.67,
+      "zeroP50": -20.46,
+      "zeroMax": -20.23,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The long house follows way 812997620 (497 m2, centers 0.1 m apart), with its front steps on both long sides at the mapped paths. That mapped building now goes; the outbuildings to the north and south-east stay. The overlap is 0.88 because the steps and porches are not mapped. The hilltop is flat under the house. The walls start 0.0 to 0.24 m above the planet ground and 0.3 to 0.7 m below the regional one, so they touch the ground within the error of the terrain, but nothing proves the contact on the planet terrain; a footing 0.5 m deeper would. The height comes from a point far down the slope, 9.2 m, to which the model adds its own 20 m, and that agrees with the ground at the house, 29.05 m."
+}

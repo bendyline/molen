@@ -1,0 +1,156 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.cticc_east_cape_town",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d08bf84b46b0ff56dc33710435023d82c0bc3e6c1d22d7ddbd3e9159fa11f1d6",
+  "sourceHash": "sha256:7da45d14729dab3990793361e6a102ebbba1ee357ece548eebc182dab4a02bca",
+  "runtimeHash": "sha256:b9e01ce704878b2c234ee527c568ab14b72b849bb758a375a1dd901b379cbb7c",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5804f0caf0ebf9351b40a5f02c2718109dd2dc7ed605825d6eff69c5cc469293",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/heerengracht-concourse-and-bridge.png",
+      "shots/entrance-below-the-meeting-block.png",
+      "shots/stone-halls-from-the-freeway.png"
+    ],
+    "notes": "The model now follows the mapped plan: a stone hall block with scattered framed openings and a shallow round roof, a clear glass concourse of 23 m along the front, a glazed block on columns over the entrance and the curved glass bridge that starts from it. The two materials, stone behind and glass in front, read at once from the street side and from the freeway side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6ce8cb643a19ccf2a3bbe1929f372d1c9b379ed59b2b2aa9de5e848767c7c071",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/heerengracht-concourse-and-bridge.png",
+      "shots/shared/entrance-below-the-meeting-block.png",
+      "shots/shared/stone-halls-from-the-freeway.png"
+    ],
+    "notes": "In the shared materials the tan stone, blue-green glass, white frames and grey roof stay clearly apart. Single glass panes differ in tone, which keeps the long front from looking like one flat sheet."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:474e5851fd51e288db8dc7b39b89efa6b788de47123caadebf907e6dd33754de",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/heerengracht-concourse-and-bridge.png",
+      "medium-fi/entrance-below-the-meeting-block.png",
+      "medium-fi/stone-halls-from-the-freeway.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Glass grid, stone openings and bridge hold at noon and late in both modes. The skyline level keeps the glass bands, the roof curve and the bridge and drops the mullions; the change between levels is not disturbing."
+  },
+  "captureReportHash": "sha256:5804f0caf0ebf9351b40a5f02c2718109dd2dc7ed605825d6eff69c5cc469293",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Cape Town International Convention Centre East: stone hall block, glass concourse, raised meeting block over the entrance, yard strip and the curved glazed bridge",
+    "notes": "Plan and bridge line follow the map. Concourse size and height, stone-clad halls with punctured openings and the glazed bridge at 6.5 m follow the architects' published text. No open photograph of the outside was found, so the number and place of the openings, the glass grid, the columns and the exact place of the raised block are assumed. The stone colour is taken from an open photograph of the first convention centre next door. The map gives lower heights (14 to 16 m) than the architects; the architects' figure is used."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap ways 965357322 and 1286558198, the architects' published project text (facts only), one Commons photograph of the neighbouring centre (CC BY 4.0)."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:ce569f3b2c0ccbffeff4d857e4bd4c569572fcbff351cf1db709be9dfb3cc91e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:27e1f9b899344c5d7ca214831474b648a66f0359e1d20728a3a0f3ecd8b12450",
+        "bytes": 63208,
+        "gzipBytes": 11283,
+        "triangles": 756,
+        "cpuBytes": 57240,
+        "gpuBytes": 57240,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:18577ce35e3da1769dcc31c642c1f45a9f68113a02c688899e654daf194a4e61",
+        "bytes": 246220,
+        "gzipBytes": 43593,
+        "triangles": 3302,
+        "cpuBytes": 240204,
+        "gpuBytes": 240204,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:10afa141473c8cc52336afc53477a7d65a3cf6785870b3b633808b8c5b82f227",
+        "bytes": 403612,
+        "gzipBytes": 71859,
+        "triangles": 5448,
+        "cpuBytes": 397584,
+        "gpuBytes": 397584,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:738eff455896cc0616618a28921372be211f8b06ddfca85cb7efe5caa24bfa34",
+        "bytes": 469152,
+        "gzipBytes": 76796,
+        "triangles": 5464,
+        "cpuBytes": 466176,
+        "gpuBytes": 466176,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/heerengracht-concourse-and-bridge.png, medium-fi/stone-halls-from-the-freeway.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "No openly licensed photograph of the outside; opening pattern, glass grid, columns and the place of the raised block are assumed.",
+    "The ground needs a flat grade at about 8 m before the building stands right."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d08bf84b46b0ff56dc33710435023d82c0bc3e6c1d22d7ddbd3e9159fa11f1d6",
+    "sourceHash": "sha256:7da45d14729dab3990793361e6a102ebbba1ee357ece548eebc182dab4a02bca",
+    "runtimeHash": "sha256:b9e01ce704878b2c234ee527c568ab14b72b849bb758a375a1dd901b379cbb7c",
+    "placementHash": "sha256:285a266146dec256219f155df1750a4b2d22aa6fe016c22d21877680b1714732",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "cticc.east.cape.town",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:96d04ea4485354d41ac81c02102451da84811c978242fd827319ff2fa8cad83d",
+    "notes": "Position and heading follow the mapped outline of CTICC 2: overlap 0.88, centre offset 4.6 m, because the published tiles hold a slightly different outline. The glass front faces Heerengracht in the northwest, and the curved bridge ends at the first centre; both mapped buildings, hall and bridge, are replaced. The ground is now level: a site grade holds 8 m under the building and its forecourt on both terrains, where the elevation data ran from 3 to 13 m, and the model's ground level meets it within 0.08 m round the hall (0.17 m on the planet terrain and 0.56 m on the regional one at the far end of the bridge). Around the hall no wall stands clear of the ground; its foundation reaches 5 m down. The red rim dots, 5.9 to 6.3 m, are the glazed bridge at first-floor height, and the two mapped roads and the sidewalk that cross the plan (7 to 14 m) pass under that bridge."
+  }
+}

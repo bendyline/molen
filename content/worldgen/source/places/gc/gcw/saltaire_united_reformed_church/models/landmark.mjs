@@ -280,7 +280,8 @@ function portico(out, level) {
   const n = [8, 13, 22, 34][level];
   const steps = level === 0 ? 2 : 5;
   for (let i = 0; i < steps; i++) {
-    const y = mix(floor - 1.11, floor, i / steps),
+    // The lowest step reaches the nave's foundation, so sloping ground never opens a gap below it.
+    const y = i ? mix(floor - 1.11, floor, i / steps) : -1.48,
       top = mix(floor - 1.11, floor, (i + 1) / steps);
     const k = 1 - (0.096 * i) / (steps - 1);
     rings(

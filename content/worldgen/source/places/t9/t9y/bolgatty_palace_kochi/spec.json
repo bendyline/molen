@@ -9,22 +9,22 @@
     "longitude": 76.26758337020874,
     "latitude": 9.985120513011921
   },
-  "visualBrief": "The 1744 Dutch mansion with two pale storeys, timber-framed windows, a hipped terracotta roof and a white-columned verandah.",
+  "visualBrief": "The 1744 Dutch mansion: a white block under a very steep dark tiled roof with small gables at the ridge ends, a glazed brown timber gallery on thick white columns between plain flanks, and a projecting middle bay with its own lower hipped roof.",
   "size": [
-    30.239999771118164,
-    13.100000262260437,
-    22.429999351501465
+    31.117026329040527,
+    15.319999933242798,
+    22.958513259887695
   ],
   "actualBounds": {
     "min": [
-      -16.65999984741211,
-      -1.840000033378601,
-      -10.949999809265137
+      -17.10851287841797,
+      -2.200000047683716,
+      -11.458513259887695
     ],
     "max": [
-      13.579999923706055,
-      11.260000228881836,
-      11.479999542236328
+      14.008513450622559,
+      13.119999885559082,
+      11.5
     ]
   },
   "nativeAxes": {
@@ -35,7 +35,8 @@
   "sourceFacts": [
     "KTDC distinguishes the historic palace mansion block from the separate main hotel and marina blocks.",
     "Kerala Tourism documents strong pillars, tiled roofs and wood-framed glass windows.",
-    "The exact named retained footprint has a 29.5 m main block and a projecting western porch."
+    "The mapped outline has a 29.5 m main block and a middle bay that projects 4 m to the west.",
+    "A photograph of October 2010 shows the west front: timber galleries on paired columns, plain flanks with arched windows, and the steep tiled roof."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,17 +51,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -87,50 +83,66 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior uses approximate wall heights, windows and verandah ornament from published photographs. The modern hotel, marina structures and landscaped grounds are separate."
+    "Heights come from one openly licensed photograph fitted over the mapped outline and may be 10 to 15 percent out; no published height was found.",
+    "The east side and both ends have no open photograph. Their arched windows, and the small upper windows of the east side, are assumed.",
+    "The modern hotel, marina structures and landscaped grounds are separate."
   ],
   "qaCameras": [
     {
-      "name": "west-verandah",
+      "name": "west-garden-2010",
       "position": [
-        10,
-        8,
-        38
+        -19.6,
+        2.2,
+        19
       ],
       "lookAt": [
-        -2,
-        4,
+        -4.5,
+        4.6,
+        4
+      ],
+      "fov": 56
+    },
+    {
+      "name": "west-front",
+      "position": [
+        -2.2,
+        7,
+        36
+      ],
+      "lookAt": [
+        -1.8,
+        5.4,
         2
       ],
-      "fov": 51
+      "fov": 46
     },
     {
       "name": "island-setting",
       "position": [
-        42,
-        24,
-        45
+        34,
+        20,
+        36
       ],
       "lookAt": [
-        0,
-        4,
-        0
+        -1,
+        5,
+        -1
       ],
-      "fov": 50
+      "fov": 42
     },
     {
       "name": "harbor-wall",
       "position": [
         -34,
         16,
-        -42
+        -38
       ],
       "lookAt": [
-        0,
-        4,
+        -1,
+        5,
         -3
       ],
-      "fov": 49
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -141,33 +153,28 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.88
+        "graph": "stone_ashlar",
+        "roughness": 0.9
       },
       "plaster": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.91
-      },
-      "moulding": {
-        "slot": "trim",
-        "graph": "concrete_plain",
         "roughness": 0.9
       },
       "clay": {
         "slot": "roof",
         "graph": "tile_ceramic",
-        "roughness": 0.86
+        "roughness": 0.88
       },
       "timber": {
         "slot": "trim",
         "graph": "wood_plain",
-        "roughness": 0.78
+        "roughness": 0.76
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#526256",
-        "roughness": 0.5
+        "localRef": "palette:#39403c",
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -176,33 +183,28 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_ashlar",
+            "roughness": 0.9
           },
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.91
-          },
-          "moulding": {
-            "slot": "trim",
-            "graph": "concrete_plain",
             "roughness": 0.9
           },
           "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
-            "roughness": 0.78
+            "roughness": 0.76
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#526256",
-            "roughness": 0.5
+            "localRef": "palette:#39403c",
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -212,33 +214,28 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
+            "graph": "stone_ashlar",
+            "roughness": 0.9
           },
           "plaster": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.91
-          },
-          "moulding": {
-            "slot": "trim",
-            "graph": "concrete_plain",
             "roughness": 0.9
           },
           "clay": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.86
+            "roughness": 0.88
           },
           "timber": {
             "slot": "trim",
             "graph": "wood_plain",
-            "roughness": 0.78
+            "roughness": 0.76
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#526256",
-            "roughness": 0.5
+            "localRef": "palette:#39403c",
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -249,10 +246,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3100,
-    "vertices": 6148,
-    "materials": 6,
-    "bytes": 262244,
-    "sha256": "sha256:c910a76af0ad21f70010a0fd299c2144e625187b4ae40a36dae1bcc040b93caf"
+    "triangles": 13394,
+    "vertices": 27002,
+    "materials": 5,
+    "bytes": 1136052,
+    "sha256": "sha256:31a75c6388ecb3068d3f6ab11e35f229018cf52416aa166e049bc466d83f98b9"
   }
 }

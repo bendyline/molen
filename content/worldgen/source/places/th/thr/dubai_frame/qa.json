@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dubai_frame",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:98c23a9834c5e4fe3a02f58767e41262641fd3465391edf5b4472aa639fc8a35",
+  "sourceHash": "sha256:4ed8d4c00ec73a673f8f260c9af0262c5ce9a3015602d57870fac1b79ac1ccce",
+  "runtimeHash": "sha256:85863f882360e22bdbebb2b680c28a0f925870fa8d6075c7752285ecbf4cd869",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:efd4df2bda187acba719f52b7d5eeabfcd13cc512fa7ae47dd60f047d38b391a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-overview.png",
+      "shots/reverse-overview.png",
+      "shots/close-detail.png"
+    ],
+    "notes": "The portable frames show an upright golden rectangle with a clear opening: ground and sky are visible through it from both faces. The four sides share one section with mitered corners, and golden rings stand on grey bands at the legs and on blue bands at bridge and gallery."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a007e705287e8ccef78b6a18d3d3dffb27d810fa87607caacbfaa82e942ea824",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-overview.png",
+      "shots/shared/reverse-overview.png",
+      "shots/shared/close-detail.png"
+    ],
+    "notes": "The shared-viewer frames keep the borders gold on lit and shaded sides. The flanks show two ring bands with a blue lift strip and a dark door field at the foot. In the close detail the rings lie flat on the band, and at the lower corner two small rings touch the miter line without a gap or flicker."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7888b9ba5a6c328f3dc17c9f928dcc0b2845f78fb6281169ebee0f308a5ca7f0",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-overview.png",
+      "medium-fi/reverse-overview.png",
+      "medium-fi/close-detail.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and in late afternoon the borders stay gold, and the bridge glass is darker blue than the gallery glass because it faces down. The district level keeps wider-spaced rings, the skyline level replaces them with a plain band of the average color, and the outline does not jump in the four transition frames."
+  },
+  "captureReportHash": "sha256:efd4df2bda187acba719f52b7d5eeabfcd13cc512fa7ae47dd60f047d38b391a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Rebuilt exterior: frame section, ring bands, flanks, bridge underside, northeast vestibule and all three detail levels, compared with six openly licensed photographs.",
+    "notes": "Matches the photographs in proportion (150 by 93 m), clear opening, mitered picture-frame section, gold borders, ring ornament on mesh and glass, blue lift strip on the flanks and three glass fields under the bridge. The real ring net is irregular and denser; here it is a regular row in three sizes."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Six open photographs were read: Rennboot (CC BY 3.0), Richard N Horne twice (CC BY-SA 4.0), Eduard Marmet (CC BY-SA 2.0), Nasimebadgir and suvaiba sherin (CC BY-SA 4.0); height and width from the text of Dubai Municipality."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:ec9191dac4d8ba669daa6e819fd02d55f9615eb54248768450e0e35233ccbf85",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:cb34048129f13a95012ee3f793de97e1205f3cd4bf451ec58badd4c193bd5cbc",
+        "bytes": 19852,
+        "gzipBytes": 3975,
+        "triangles": 186,
+        "cpuBytes": 13932,
+        "gpuBytes": 13932,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:7ba1d9f11b73a681550413dc1631c149e17f4f4d1d2960c14c2f073264f060d0",
+        "bytes": 287108,
+        "gzipBytes": 54311,
+        "triangles": 3852,
+        "cpuBytes": 281160,
+        "gpuBytes": 281160,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:4827fb4777eba3e319c5c82be95e5dcc0ac44a363c8cf355ac1e198af5629d74",
+        "bytes": 821212,
+        "gzipBytes": 222094,
+        "triangles": 14284,
+        "cpuBytes": 815616,
+        "gpuBytes": 815616,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:4827fb4777eba3e319c5c82be95e5dcc0ac44a363c8cf355ac1e198af5629d74",
+        "bytes": 821212,
+        "gzipBytes": 222094,
+        "triangles": 14284,
+        "cpuBytes": 815616,
+        "gpuBytes": 815616,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/reverse-overview.png, shots/shared/close-detail.png, medium-fi/front-overview.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The ring ornament repeats regularly in three sizes; the real net is irregular.",
+    "The northeast face repeats the photographed southwest face, and the vestibule doors and sill are taken from the earlier review.",
+    "The terrain of the map has a false pit under and beside the frame, so both ends float until the site is graded."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:98c23a9834c5e4fe3a02f58767e41262641fd3465391edf5b4472aa639fc8a35",
+    "sourceHash": "sha256:4ed8d4c00ec73a673f8f260c9af0262c5ce9a3015602d57870fac1b79ac1ccce",
+    "runtimeHash": "sha256:85863f882360e22bdbebb2b680c28a0f925870fa8d6075c7752285ecbf4cd869",
+    "placementHash": "sha256:3e4047bbe8b58623f6ab71fb07ae19032c7a567bbbc7d3be816dcbd009c780c7",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "dubai.frame",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:e80905ef7bb21131f21aa1dd9f4a18e6023e9e1da3a10cfa54dd37f8044bd361",
+    "notes": "The plan covers all six mapped buildings of the frame (overlap 0.977, center offset 0 m) and no road runs through it. The new site grade for the park and garden round the frame fills the false pit, and the corrected entry for the northeast entrance apron no longer follows the false elevation data: both feet, the gallery and the vestibule stand in level ground at 2.5 to 2.6 m on both terrains, just under the threshold at 2.63 m. Before, 57 percent of the rim floated, by up to 22.7 m. The walls start at 0 m, so they reach about 2.6 m into the ground along the whole rim."
+  }
+}

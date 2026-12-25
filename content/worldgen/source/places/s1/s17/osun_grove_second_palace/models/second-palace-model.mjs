@@ -1106,8 +1106,9 @@ function build(out, level) {
   box(out, 'earth', [-10.62, 0.06, -3.81], [-5.24, 1.2, 0.78], oxide);
   box(out, 'earth', [5.22, 0.06, -3.82], [10.84, 1.2, 0.78], oxide);
   if (level < 2) box(out, 'wood', [-1.1, 0.1, -0.62], [1.1, 3.13, -0.46], [0.105, 0.08, 0.057]);
-  box(out, 'floor', [-12.0, -0.18, -4.3], [11.8, 0.04, 3.17], stone);
-  box(out, 'floor', [-4.5, -0.11, 3.0], [4.5, 0.036, 4.48], moss);
+  // The stone floor goes down as a plinth, because the hillside falls away under the left wing.
+  box(out, 'floor', [-13.3, -1.75, -4.6], [13.3, 0.04, 3.17], stone);
+  box(out, 'floor', [-4.5, -1.6, 3.0], [4.5, 0.036, 4.48], moss);
   const sheltered = beneathRoof(out);
   entranceWall(sheltered, level);
   if (level >= 2) {

@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.netaji_indoor_stadium",
+  "inputHash": "sha256:64dbfcbc5fa15c01b27ddc13387b0d71cbd5b847cbbc2fa86e660ed71e67388f",
+  "sourceHash": "sha256:27befdc88b9a74f4676978f7afe6a4b904ef14de6b4e50bc2ca2e50424de3f10",
+  "runtimeHash": "sha256:d8787105ba7fac122312fc98dfcb9171a2f2de17509462cbe60615c2ee990042",
+  "placementHash": "sha256:5af07c8be218592ac63171fcae747bf762229b7ec5a93d0b5f0b2165525ec906",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "netaji.indoor.stadium",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "netaji.indoor.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -86.1,
+    "baseElevation": 12,
+    "groundAtAnchor": 12.2,
+    "siteGrades": [],
+    "planM2": 9706,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.972,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/102784451",
+          "id": 35184474873283,
+          "areaM2": 9437,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184475168065,
+        "osm": "way/103079233",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.18,
+      "gapP95": -1.39,
+      "gapMax": 9.62,
+      "zeroMin": -2.45,
+      "zeroP50": 0.02,
+      "zeroMax": 6.05,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 12,
+      "groundAtAnchor": 12.77,
+      "gapP50": -7.2,
+      "gapMax": 9.95,
+      "zeroMin": -1,
+      "zeroP50": 0,
+      "zeroMax": 4.68,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The hall lies on way 102784451 with an overlap of 0.972 and a center offset of 0.4 m. The mapped service way passes under the porch through its 6 m opening, as in the photographs; the red marks in the plan are the porch roof and the ducts, which hang above the ground by design. The site needs a grade: beside the hall the drawn ground lies between 6.0 m below and 2.5 m above the model's zero height of 12 m on the planet terrain, while the photographs show level paving all round. A level area at about 12 m under the hall and some 12 m around it would fit."
+}

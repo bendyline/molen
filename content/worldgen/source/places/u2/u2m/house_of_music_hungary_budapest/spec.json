@@ -9,12 +9,12 @@
     "longitude": 19.08372,
     "latitude": 47.51314
   },
-  "visualBrief": "Sou Fujimoto’s glass concert pavilion beneath an 80-metre, perforated canopy and a gold-toned leaf soffit in Budapest’s City Park.",
+  "visualBrief": "Sou Fujimoto's glass concert pavilion in Budapest's City Park: a thick, waving roof with 99 openings floats on slender dark columns over a round glass hall. Golden leaf plates hang under its near-black ceiling, the shafts are lined with gold, and trees grow through the recesses and the largest openings.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Retained grade at the named roof center",
-    "note": "Local +Z follows the mapped north-west path approach from City Park."
+    "origin": "Middle of the roof outline, 111.14 m above sea level",
+    "note": "Local +Z points north to the park path (heading -170 degrees), +X west."
   },
   "sourceFacts": {
     "architect": "Sou Fujimoto",
@@ -24,16 +24,20 @@
     "documentedCanopyOpenings": 99,
     "mappedCanopySpanMeters": 80
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model on the OpenStreetMap roof outline, with heights and details from open photographs.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/759007872",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_20.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_25.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_26.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_28.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_30.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_32.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_33.jpg",
+    "https://commons.wikimedia.org/wiki/File:House_of_Music,_Budapest,_Hungary_38.jpg",
     "https://ligetbudapest.hu/en/the-project/house-of-hungarian-music",
     "https://zenehaza.hu/en/architecture/design-extras",
-    "https://www.saint-gobain-glass.com/house-music-budapest-hungary",
-    "https://www.architecturalrecord.com/articles/15828-sou-fujimoto-melds-the-hungarian-house-of-music-with-its-natural-surroundings",
-    "https://www.canonreferences.com/arch/house-of-music-hungary",
-    "https://ligetbudapest.hu/storage/EN_b2b_sales_guide_2024%20%28003%29.pdf#page=36",
-    "https://www.openstreetmap.org/way/759007872",
-    "https://whc.unesco.org/en/list/400/maps/"
+    "https://www.saint-gobain-glass.com/house-music-budapest-hungary"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -45,7 +49,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/759007872",
     "sourceDocument": "site-reference.json",
-    "note": "Local front follows the mapped northwest park approach. The City Park paths, trees and nearby roads remain in the scene."
+    "note": "The roof follows the mapped outline with its tree recesses. The City Park's paths and roads stay as mapped."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,138 +61,316 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "slate": {
+          "stone": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.89
-          },
-          "cement": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.83
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "name": "warm grey roofing",
-            "roughness": 0.89,
-            "metallic": 0.08
+            "name": "pale roofing",
+            "roughness": 0.88
           },
-          "rim": {
+          "soffit": {
             "slot": "trim",
-            "graph": "metal_standing_seam",
-            "roughness": 0.78
+            "localRef": "palette:#ffffff",
+            "name": "near-black ceiling",
+            "roughness": 0.92
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#fff4ba",
+            "name": "gold anodised leaf",
+            "roughness": 0.5,
+            "metallic": 0.3
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.7
+            "roughness": 0.66
           },
           "wood": {
             "slot": "wall",
             "graph": "wood_vertical",
             "roughness": 0.77
           },
-          "gold": {
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "office glazing",
+            "roughness": 0.22,
+            "metallic": 0.1
+          },
+          "planting": {
             "slot": "trim",
-            "localRef": "palette:#fff4ba",
-            "name": "gold anodised leaf",
-            "roughness": 0.54,
-            "metallic": 0.33
+            "localRef": "palette:#ffffff",
+            "name": "planting",
+            "roughness": 0.96
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#cbe3df",
             "name": "transparent park glazing",
-            "roughness": 0.35,
+            "roughness": 0.3,
             "alphaMode": "BLEND",
             "baseColorFactor": [
-              0.84,
-              0.91,
-              0.92,
-              0.4
+              0.78,
+              0.9,
+              0.87,
+              0.36
             ],
             "doubleSided": true
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.86
+          },
+          "roof": {
+            "slot": "roof",
+            "localRef": "palette:#ffffff",
+            "name": "pale roofing",
+            "roughness": 0.88
+          },
+          "soffit": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "near-black ceiling",
+            "roughness": 0.92
+          },
+          "gold": {
+            "slot": "trim",
+            "localRef": "palette:#fff4ba",
+            "name": "gold anodised leaf",
+            "roughness": 0.5,
+            "metallic": 0.3
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.66
+          },
+          "wood": {
+            "slot": "wall",
+            "graph": "wood_vertical",
+            "roughness": 0.77
+          },
+          "pane": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "office glazing",
+            "roughness": 0.22,
+            "metallic": 0.1
+          },
+          "planting": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "planting",
+            "roughness": 0.96
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#cbe3df",
+            "name": "transparent park glazing",
+            "roughness": 0.3,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.78,
+              0.9,
+              0.87,
+              0.36
+            ],
+            "doubleSided": true
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "localRef": "palette:#ffffff",
+        "name": "pale roofing",
+        "roughness": 0.88
+      },
+      "soffit": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "near-black ceiling",
+        "roughness": 0.92
+      },
+      "gold": {
+        "slot": "trim",
+        "localRef": "palette:#fff4ba",
+        "name": "gold anodised leaf",
+        "roughness": 0.5,
+        "metallic": 0.3
+      },
+      "metal": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.66
+      },
+      "wood": {
+        "slot": "wall",
+        "graph": "wood_vertical",
+        "roughness": 0.77
+      },
+      "pane": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "office glazing",
+        "roughness": 0.22,
+        "metallic": 0.1
+      },
+      "planting": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "planting",
+        "roughness": 0.96
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#cbe3df",
+        "name": "transparent park glazing",
+        "roughness": 0.3,
+        "alphaMode": "BLEND",
+        "baseColorFactor": [
+          0.78,
+          0.9,
+          0.87,
+          0.36
+        ],
+        "doubleSided": true
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative ground-level exterior. The glazing, roof perforation positions, stage and tree openings follow public exterior references and the exact roof outline."
+    "The open photographs show the space under the roof. No open photograph of the roof from above or of the eastern side was found: roof color, the thickness of the roof away from the southern recess and the height of the eastern glass are estimates.",
+    "Published panes are up to 12 m tall; the model's tallest glass is about 9 m.",
+    "Openings, leaf plates, columns and the concert hall's outline follow the photographed pattern, not measured positions.",
+    "The underground exhibition floors are not modeled."
   ],
   "qaCameras": [
     {
       "name": "roof-openings",
       "position": [
-        87,
-        57,
-        100
+        72,
+        44,
+        72
+      ],
+      "lookAt": [
+        0,
+        4,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "southern-recess",
+      "position": [
+        1,
+        2.2,
+        -47
+      ],
+      "lookAt": [
+        0,
+        6,
+        -28
+      ],
+      "fov": 70
+    },
+    {
+      "name": "under-the-roof",
+      "position": [
+        26,
+        2.8,
+        24
+      ],
+      "lookAt": [
+        12,
+        6,
+        2
+      ],
+      "fov": 80
+    },
+    {
+      "name": "western-seats",
+      "position": [
+        29,
+        2.9,
+        -9
+      ],
+      "lookAt": [
+        29,
+        4,
+        20
+      ],
+      "fov": 85
+    },
+    {
+      "name": "park-path",
+      "position": [
+        6,
+        2.6,
+        60
       ],
       "lookAt": [
         0,
         6,
         0
       ],
-      "fov": 44
+      "fov": 62
     },
     {
-      "name": "stage-and-glass",
+      "name": "eastern-glass",
       "position": [
         -70,
-        29,
-        -65
-      ],
-      "lookAt": [
-        0,
-        6,
-        0
-      ],
-      "fov": 46
-    },
-    {
-      "name": "pavilion-arrival",
-      "position": [
-        19,
         12,
-        51
+        -40
       ],
       "lookAt": [
         0,
         5,
-        20
+        0
       ],
-      "fov": 54
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    80.25199890136719,
-    16.07493758201599,
-    80.78300094604492
+    80.5521469116211,
+    20.495624542236328,
+    82.85943984985352
   ],
   "actualBounds": {
     "min": [
-      -39.709800720214844,
-      -2.180000066757202,
-      -41.08300018310547
+      -39.870033264160156,
+      -3,
+      -41.859439849853516
     ],
     "max": [
-      40.542198181152344,
-      13.894937515258789,
-      39.70000076293945
+      40.68211364746094,
+      17.495624542236328,
+      41
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.wood_vertical",
       "slot": "wall",
@@ -200,21 +382,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 14722,
-    "vertices": 39058,
+    "triangles": 55361,
+    "vertices": 158627,
     "materials": 8,
-    "bytes": 1587228,
-    "sha256": "sha256:a8661561fd5570ae196b54bd0d3ad6057bed75626cd39163d41234a6c9ecd6d6"
+    "bytes": 6379116,
+    "sha256": "sha256:40c673d6c6303f76c78d0933bb391eb0416cdb716088a38e71a167148d736124"
   }
 }

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.ben_hill_griffin_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:0bde60d186a774a7c550444f2c61e9659b8c1f8e2d7a561b6a44a1e726914e0f",
@@ -38,21 +38,19 @@
   },
   "captureReportHash": "sha256:3f2f9514198e0491770f773b851e8c983cd78702b6d1779518f36f1ec72e3890",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:14ab29550ca0b092fc3defbdbb356dc1feb24422d74d2295f46257098e4bd18d",
-    "mapGeometryHash": "sha256:47d060a3ef2285269bf4015dd3d5df96961f3a592343f780da45e7cb6dc5df57",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:fd78f7756f80912b49ad36a2749e429ade6dc8fe3faf740061557005facafd47",
-      "descriptorHash": "sha256:7c0e500413fa48d016260373c56a288e26ad174732c2e7d62aaca3bf9498f992",
-      "heightfieldHash": "sha256:b4319074e62c90a01d85374ff18882f023cb769a43bd0ac682b866c7ccc4ccd9",
-      "originalSourceFieldInspected": true,
-      "groundCutoutApplied": true,
-      "grade": "Inspected the lossless original 1 m USGS field around the 40.3543 m NAVD88 mid-field datum. The north street grade is about 8.8 m higher. The playing bowl uses a bounded capped terrain opening restored upon hiding or unloading."
-    },
+    "inputHash": "sha256:67147254f4bb83e2b28a5a9b593317a3b850a0ad5d49b258f908516d0e847b18",
+    "sourceHash": "sha256:c93bbaba2a784e28c594c869ae736b093ca8b8bb5e9bd50db50393eb11ea5307",
+    "runtimeHash": "sha256:4da4f5cd92976689fda8badb4659400f7998144ce1c640c3733996543b936935",
+    "placementHash": "sha256:49abe6f9b30ea0ba985e2af05e1c8db202cb024c3bcefed5500b7a25eb106009",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "ben-hill-griffin-stadium",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Verified the mapped Q816516 location using native stadium way 45719890, the shell relation, field way and named structural parts."
+    "report": "placement-report.json",
+    "reportHash": "sha256:dda64e2271100dd8e11a4f270ffa44337a2384104d0f4c9bfa431d4506701c40",
+    "notes": "The stands, the west skybox building and the two spiral towers on the north lie on the mapped stadium (relation 1640985 with its parts, overlap 0.83, centers 3.8 m apart). The outline and all its parts now go; the pieces of it that the model does not show are the front of the north building and three small wings beside the west and north stands. The buildings round it stay. The height is wrong: the record sets the field on the terrain at mid-field, 44.9 m, but this terrain does not show the sunken bowl. The bundle's own USGS one-meter survey has the field at 40.35 m. So the whole stadium stands about 4.6 m too high: half of the outer walls end 4.6 m or more above the ground, on both terrains. Boards and decks that hang free by design account for the largest values (49 m). It needs the field at about 40.4 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

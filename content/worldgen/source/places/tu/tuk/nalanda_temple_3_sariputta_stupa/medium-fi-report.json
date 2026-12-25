@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-    "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529"
+    "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d"
   },
-  "sourceHash": "sha256:3c25aa27bb2d391f13440d9b47f1a996ef14579933d8f5207e96ce8854f896c6",
-  "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:9fa1d7c1e86db0991811020c9f191415ce61f185347585818d12f2f31392e315",
+  "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
-      "bytes": 50548,
-      "gzipBytes": 13782,
-      "triangles": 574,
-      "cpuBytes": 47796,
-      "gpuBytes": 47796,
+      "hash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
+      "bytes": 48648,
+      "gzipBytes": 14435,
+      "triangles": 539,
+      "cpuBytes": 45896,
+      "gpuBytes": 45896,
       "errorMeters": 0.85,
       "drawCalls": 2
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:f5a31aa1c327121941c926755e1adcb9dbbfde612b94abcc4d4ff134ecc5b108",
-      "bytes": 145160,
-      "gzipBytes": 36973,
-      "triangles": 1740,
-      "cpuBytes": 141192,
-      "gpuBytes": 141192,
+      "hash": "sha256:7951f9ebb83b09478833d38d7ee80964b89752dd6f16c28df7e1db3aa4ed3d72",
+      "bytes": 142396,
+      "gzipBytes": 37405,
+      "triangles": 1705,
+      "cpuBytes": 138428,
+      "gpuBytes": 138428,
       "errorMeters": 0.34,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6feb9f5918451992534cd4df10e7608acd3919c1ef664bfba49649f2cea8e15e",
-      "bytes": 915424,
-      "gzipBytes": 392180,
-      "triangles": 9425,
-      "cpuBytes": 910256,
-      "gpuBytes": 910256,
+      "hash": "sha256:d8e51251323590506f370484674d766af2b5cc863ab20787fa2fadd8edab56a4",
+      "bytes": 1051236,
+      "gzipBytes": 499329,
+      "triangles": 10441,
+      "cpuBytes": 1046060,
+      "gpuBytes": 1046060,
       "errorMeters": 0.105,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
-      "bytes": 2633052,
-      "gzipBytes": 1188466,
-      "triangles": 26352,
-      "cpuBytes": 2627856,
-      "gpuBytes": 2627856,
+      "hash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
+      "bytes": 3541908,
+      "gzipBytes": 1705323,
+      "triangles": 32435,
+      "cpuBytes": 3536712,
+      "gpuBytes": 3536712,
       "errorMeters": 0.034,
       "drawCalls": 4
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:fb7c8aec5753b94a7536e34c3efe2a1971249d7378a6910b6a094521f0aaf82d",
+      "hash": "sha256:e94781285f10d9d0b5acab938b11cf2ef6b2c7819af71f1108b1d37c2685e476",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -154,17 +161,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:5fac9eea533e265076aa02049f47d106c42a36f1d43b696b32c827e1c2084ed3",
+      "hash": "sha256:ac959abdb1ee39c2108ffe1e6ae6348b0535108129cab26bd46e2ee5faabccac",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -204,17 +211,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:74db1cc97e4cb0ab471cd8273326a8cc656c97f1d4d066642deb14125d22e58f",
+      "hash": "sha256:d3bbdb13ca2ff02022feafc24859c10ed99bda903c656ac1c6b80f22864fbdb9",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -254,17 +261,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:ac40dea62619be575ddf80df5ae2df6e9c5bc6b387eaad195976f12e45e3cc27",
+      "hash": "sha256:4ad828844980ceef51a1f58a2a45f47c53d154cda9cc2026c0b0f32ad41f30c5",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -304,17 +311,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:72540e1efe8022a6cf7b26107bcb987c126d9e2509db932441f82869b22930f2",
+      "hash": "sha256:1c64c87ded85431962eb64130e166612bde1702fe2076dd9dc04cd0e2d2756b6",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:f5a31aa1c327121941c926755e1adcb9dbbfde612b94abcc4d4ff134ecc5b108",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:7951f9ebb83b09478833d38d7ee80964b89752dd6f16c28df7e1db3aa4ed3d72",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 26414,
+        "triangles": 26379,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -354,17 +361,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:71c385800724a12d4a232211d4e168d2a93f91138831222bb7b4b07252921c52",
+      "hash": "sha256:df3534815a92ec51e9b8751be3227841c34ee843b73bad8443d7f4c9955c8abf",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:f5a31aa1c327121941c926755e1adcb9dbbfde612b94abcc4d4ff134ecc5b108",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:7951f9ebb83b09478833d38d7ee80964b89752dd6f16c28df7e1db3aa4ed3d72",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 26414,
+        "triangles": 26379,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -404,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3ffc57a3109d7fa19175a2bb7480c20924908137a6ea61840918ea22f53772d8",
+      "hash": "sha256:a0b2ca35ce6597d627053aaae2f20260e3c9ae2168401a0bc6ece20fe6527e2e",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:f5a31aa1c327121941c926755e1adcb9dbbfde612b94abcc4d4ff134ecc5b108",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:7951f9ebb83b09478833d38d7ee80964b89752dd6f16c28df7e1db3aa4ed3d72",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 26414,
+        "triangles": 26379,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -454,17 +461,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:189a16855c920cf409f3cffd4f451b2813ad06273fa0badb83188694b07fccb7",
+      "hash": "sha256:399222d2a648a6d07a7bcdfc4b49dc1b7db927265990919572a0d51b3e712d8a",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:f5a31aa1c327121941c926755e1adcb9dbbfde612b94abcc4d4ff134ecc5b108",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:7951f9ebb83b09478833d38d7ee80964b89752dd6f16c28df7e1db3aa4ed3d72",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 26414,
+        "triangles": 26379,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -504,17 +511,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:fe1a6ebc983631ab5eba2a0feb1708eaa08ecd0c5b0caa078b0085c49300020c",
+      "hash": "sha256:fc1efcbc7b2942c08e1ee2f03ff7b3416d60cfeacba44993f5c00809062e4d2a",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 25248,
+        "triangles": 25213,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -554,17 +561,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:1392ae930369a41e2ccb404469039172c1e8a1db08dcd56635c272ec2cdc577f",
+      "hash": "sha256:1f5464f0039ad67c5a57da8be8b69d0af6e7db9a47092e8803a841fc7fd0bcef",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25248,
+        "triangles": 25213,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -604,17 +611,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:f9ac7f8a2b6c39245f7af433de7fcc52360311d5f63311a9f7f815bfcd0b37ad",
+      "hash": "sha256:0c3cdf7f67ff53e74c03be7989f4cedc640403908ae69deae89947939d5cfedc",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 25248,
+        "triangles": 25213,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -654,17 +661,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:71b2f17ee86c69b2c1fc41cd4a47af4f8823e0152a7a05f52451cdb76185bf66",
+      "hash": "sha256:0822f2818dd18e9fa640a00c4df3e66557aeceaf6be5ef3b1f4c45bc04c564ff",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25248,
+        "triangles": 25213,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -704,17 +711,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:982add1211fdd5dbf861aa6238061f136bf106cdb376abe3969b42e24e8f60e9",
+      "hash": "sha256:2311f6a66a92db24e37a29020f6d52387d8022cf3176c29606ae938058a27084",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 4,
-        "triangles": 19008,
+        "triangles": 18973,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -754,17 +761,17 @@
     },
     {
       "path": "medium-fi/north-flights-and-ruined-mass.png",
-      "hash": "sha256:130c88afab1910abeb98d20254be344dfd852a3d59b7c2cfff6f966a3d7f121f",
+      "hash": "sha256:603e4769404e9fcee3fef15de30746ed659116eb3a8f1bdd0070760818b9d78b",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -804,17 +811,17 @@
     },
     {
       "path": "medium-fi/north-stair-treads-and-stucco-niches.png",
-      "hash": "sha256:d3acff2d98ba3479f565d26670d0282a5c4cbe801d4991d9f2bdf050ef9bf106",
+      "hash": "sha256:6cef2956e3b858ed593bcc23e5bd6e01c839ca255fa3ed0d6c42bd672cc21603",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -854,17 +861,17 @@
     },
     {
       "path": "medium-fi/broken-summit-and-retaining-terraces.png",
-      "hash": "sha256:0a212db9a69a50fb6d40c709bec988216dc98683dbddd12912b46c7a4b2c3b65",
+      "hash": "sha256:a89cea519acdf654aa3ad8e4abda99eca993da0012f22664918bffcc35dff898",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -904,17 +911,17 @@
     },
     {
       "path": "medium-fi/rear-brick-mass-and-terrace.png",
-      "hash": "sha256:6e4176c19d966bb481b236e270cfbf691bcd9a7f4008b46e4d001c9d448ad037",
+      "hash": "sha256:45418f4a8f13748aa3d28dba696414d0f3c4de904374817ac44b5978a830b290",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -953,18 +960,118 @@
       }
     },
     {
-      "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a58ace85cd036c4830b633d42382ef84e3adc9636558139838252f457258bbd4",
+      "path": "medium-fi/upright-east-side-and-two-stairs.png",
+      "hash": "sha256:262d17487740be333d7aea057f4909a797655bf372b2fbd49a7cbc8a3d3de84f",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:d97869bedc8ead93d5bff9806e7c4dbadcf142ac2665e4855a7199dd1f58103a",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 57109,
+        "groundY": -9,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.height.png"
+        },
+        "position": [
+          43,
+          11,
+          -40
+        ],
+        "lookAt": [
+          4,
+          5.5,
+          -5
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.plaster_lime": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          5.6,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/long-west-slope-and-broken-chambers.png",
+      "hash": "sha256:3cfe458f20b7d704fbe91cc982788737ce975f140e5d84ee8747e5878a7c3b6c",
+      "state": {
+        "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 10,
+        "triangles": 57109,
+        "groundY": -9,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.height.png"
+        },
+        "position": [
+          -42,
+          13,
+          -36
+        ],
+        "lookAt": [
+          -1,
+          5.5,
+          -1
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_limestone_weathered": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.plaster_lime": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          5.6,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/transition-skyline.png",
+      "hash": "sha256:1a25078c145a0d522542194b9088b37b573b98f19d3f88201cf77489b684cc96",
+      "state": {
+        "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:b6d90d51feddbb7c6100e3011ade4b9d0795f0da6592569ccb95ff0a78e87c67",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 8,
-        "triangles": 25248,
+        "triangles": 25213,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -1004,17 +1111,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:71c385800724a12d4a232211d4e168d2a93f91138831222bb7b4b07252921c52",
+      "hash": "sha256:df3534815a92ec51e9b8751be3227841c34ee843b73bad8443d7f4c9955c8abf",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:f5a31aa1c327121941c926755e1adcb9dbbfde612b94abcc4d4ff134ecc5b108",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:7951f9ebb83b09478833d38d7ee80964b89752dd6f16c28df7e1db3aa4ed3d72",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 26414,
+        "triangles": 26379,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -1054,17 +1161,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:d8af40abbaf8b6d67a32c6e6ceb6f8f0261f4055dbfe9b3877da1be42ab1ab83",
+      "hash": "sha256:942fd8ab6a8ba89a979193efeb267350b0ff241d5a88ad779ece265a8b4d1176",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:6feb9f5918451992534cd4df10e7608acd3919c1ef664bfba49649f2cea8e15e",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:d8e51251323590506f370484674d766af2b5cc863ab20787fa2fadd8edab56a4",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 34099,
+        "triangles": 35115,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",
@@ -1104,17 +1211,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:f4b17b0baa877706b81d8f5e4202d224cd14e93fcc6ab2899011099e3e69a5c7",
+      "hash": "sha256:cd4999f5469f4c56a0f112b1bfafa71635b571729233fc2c69164b7ea2910588",
       "state": {
         "assetId": "molen.worldgen.structure.nalanda_temple_3_sariputta_stupa",
-        "runtimeHash": "sha256:0a87262377dab7a2d1321291a32f95a781d823c9b1f5aebbbec5148c412e5529",
-        "lodHash": "sha256:51f6ff3be1abb6d25e57373f67768a7fddb83ebdccdc470710c64e1130ea141b",
+        "runtimeHash": "sha256:2aff36aa0a91a74e522bc2411bd8b4629b2e1909fb34c03d1695bf3be647082d",
+        "lodHash": "sha256:a2fe4f2b673b6474cb3d797235d63d349f202fca69d44b1bf183ea12ede6657a",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 51026,
+        "triangles": 57109,
         "groundY": -9,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/tu/tuk/nalanda_temple_3_sariputta_stupa/terrain-review.terrain.json",

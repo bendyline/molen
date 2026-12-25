@@ -1,0 +1,118 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.grand_jamia_mosque_bahria_lahore",
+  "inputHash": "sha256:f111c5969b21123dede50bf8b10a9687700acad5f3a5a0e018d3028784c62c19",
+  "sourceHash": "sha256:ef6920f56d1b036337a98b32d90dc31da19d87bf51a681016e9b80ad268c127b",
+  "runtimeHash": "sha256:975d2f6bce2c4e826e61edc7bff62518cf16ac014f460e7f309ca4c0c0850843",
+  "placementHash": "sha256:0685f0e6691b7d9e98c7fe2f068ebd34ec217ed4ee31f69e1ad286cf94d7b018",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "grand.jamia.mosque.bahria.lahore",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grand.jamia.mosque.bahria.lahore",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -171.6,
+    "baseElevation": 207.85,
+    "groundAtAnchor": 207.57,
+    "siteGrades": [
+      "Grand Jamia Mosque north gate public approach",
+      "Grand Jamia Mosque Charbagh and arcades",
+      "Grand Jamia Mosque hall foundation and entry"
+    ],
+    "planM2": 10141,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.559,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 27.6,
+      "buildings": [
+        {
+          "osm": "way/788417487",
+          "id": 35185160506319,
+          "areaM2": 16899,
+          "covered": 0.57
+        },
+        {
+          "osm": "way/359659209",
+          "id": 35184731748041,
+          "areaM2": 4797,
+          "covered": 1
+        },
+        {
+          "osm": "way/1264109758",
+          "id": 35185636198590,
+          "areaM2": 179,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1264109764",
+          "id": 35185636198596,
+          "areaM2": 177,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1264109763",
+          "id": 35185636198595,
+          "areaM2": 174,
+          "covered": 1
+        },
+        {
+          "osm": "way/1264109759",
+          "id": 35185636198591,
+          "areaM2": 21,
+          "covered": 1
+        },
+        {
+          "osm": "way/1264109760",
+          "id": 35185636198592,
+          "areaM2": 21,
+          "covered": 1
+        },
+        {
+          "osm": "way/1264109761",
+          "id": 35185636198593,
+          "areaM2": 21,
+          "covered": 1
+        },
+        {
+          "osm": "way/1264109762",
+          "id": 35185636198594,
+          "areaM2": 21,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185636046630,
+        "osm": "way/1263957798",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 303
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.08,
+      "gapP95": -0.77,
+      "gapMax": -0.42,
+      "zeroMin": -2.29,
+      "zeroP50": -1.42,
+      "zeroMax": 3.45,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Hall, towers, gates and galleries lie on their mapped outlines. The overlap of 0.56 is low only because the mapped outline of the whole mosque also takes in the open garden and the forecourts of the gates. No part of the rim floats. The ground falls to the south, so more of the terrace wall shows there; the footway through the hall is the mapped walk to its doors."
+}

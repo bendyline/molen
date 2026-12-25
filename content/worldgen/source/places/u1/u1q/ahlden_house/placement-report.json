@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ahlden_house",
+  "inputHash": "sha256:84b9f386b0fe4748c636269753131728858895dc8ee8a6eabfbd0542e6977f91",
+  "sourceHash": "sha256:791ad101f01d43d27ba0127e259d4d79e190e0b86dac6e77156cb4fa54e7e507",
+  "runtimeHash": "sha256:88cc57649668d7d4f9692c0cda0aa0901e0e0b9f0af8f199881b6c71af17dd11",
+  "placementHash": "sha256:15134dd72464721443b2bffb73b9d4605b1cb50e6beda7fef4d57019b6c26968",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "ahlden-house",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ahlden-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -4.7,
+    "baseElevation": 25.34,
+    "groundAtAnchor": 25.02,
+    "siteGrades": [],
+    "planM2": 1101,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.967,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/98004656",
+          "id": 35184470093488,
+          "areaM2": 1065,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.02,
+      "gapP95": 0.87,
+      "gapMax": 1.16,
+      "zeroMin": -0.07,
+      "zeroP50": 0.37,
+      "zeroMax": 1.51,
+      "floatingRimShare": 0.16
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 25.37,
+      "groundAtAnchor": 25.13,
+      "gapP50": -0.01,
+      "gapMax": 1.15,
+      "zeroMin": -0.11,
+      "zeroP50": 0.34,
+      "zeroMax": 1.5,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The mapped house, way 98004656 (1,065 m2), now goes; the model has the same U with its court open to the east, overlap 0.97 with the centers together. The single building to the north-east stays, and the drive ends before the western gateway. The west front fits the ground within 0.25 m. Toward the river side the ground falls, and the foundation is only 0.35 m deep: the end of the north-east wing hangs 0.4 to 1.16 m over it along 31 m of wall, and the end of the south-east wing 0.1 to 0.2 m. Both terrains agree. The foundation should go to about 1.8 m below the model's zero."
+}

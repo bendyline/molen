@@ -8,16 +8,18 @@ const frame = JSON.parse(readFileSync(new URL('../map-frame.json', import.meta.u
 export const surfaces = {
   ...bridgeSurfaces,
   deck: { slot: 'trim', graph: 'concrete_plain', roughness: .97 },
+  // White sheaths. The shared stainless graph turned the stays black at noon.
+  stays: { slot: 'trim', localRef: 'palette:#ffffff', name: 'White stay sheath', roughness: .8 },
   marking: { slot: 'trim', localRef: 'palette:#ffffff', name: 'Weathered lane paint', roughness: .97 },
 };
 const tones = {
-  concrete: rgb('a5a7a5'), tower: rgb('dedfd8'), deck: rgb('646767'), marking: rgb('d3d2c5'),
-  stays: rgb('d0d0c8'), trim: rgb('e8e6d9'),
+  concrete: rgb('b9b5a9'), tower: rgb('d8d3c6'), deck: rgb('646767'), marking: rgb('d3d2c5'),
+  stays: rgb('e4e4de'), trim: rgb('e8e6d9'),
 };
 const boxDepth = 3;
 const bandraHeight = 127.5;
 const worliHeight = 54.5;
-const deckBays = [550, 125, 50];
+const deckBays = [200, 100, 50];
 const face = (out, kind, a, b, c, d) => {
   tri(out, kind, a, b, c, tones[kind]);
   tri(out, kind, a, c, d, tones[kind]);
@@ -25,6 +27,7 @@ const face = (out, kind, a, b, c, d) => {
 const bar = (out, kind, a, b, width, depth = width) =>
   beam(out, kind, a, b, width, depth, tones[kind]);
 
+/** Three-sided and without end caps: enough for stays and for far levels. */
 function distantBar(out, kind, a, b, width, depth = width) {
   const axis = normalize(b.map((value, index) => value - a[index]));
   const across = normalize(cross(axis, Math.abs(axis[1]) < .95 ? [0, 1, 0] : [1, 0, 0]));
@@ -183,21 +186,31 @@ function lanePaint(out, road) {
   }
 }
 
+/** One rounded column under each box girder, flaring to a head as wide as the girder's soffit. */
+function pier(out, road, s, radius, detail) {
+  const soffit = position(road, s)[1] - boxDepth;
+  const sides = [4, 4, 8][detail];
+  const ring = (y, across, along) => Array.from({ length: sides }, (_, i) => {
+    const a = ((i + .5) / sides) * Math.PI * 2;
+    return position(road, s, y, across * Math.cos(a), along * Math.sin(a));
+  });
+  const shaft = radius * [1.2, 1.2, 1.04][detail];
+  const rings = [ring(-4, shaft, shaft), ring(detail ? soffit - 3.6 : soffit, shaft, shaft)];
+  if (detail) rings.push(ring(soffit - .7, 4.6, radius * 1.12));
+  if (detail > 1) rings.push(ring(soffit + .05, 4.75, radius * 1.15));
+  loft(out, 'concrete', rings, tones.concrete, { cap: false });
+}
+
 function supports(out, road, detail) {
-  const column = detail ? bar : distantBar;
   const [first, second] = road.worli;
   const bandra = road.bandra.station;
   const gap = (s) => Math.abs(s - bandra) < 248 || (s > first.station - 48 && s < second.station + 48);
   for (let s = 38; s < road.totalMeters - 8; s += deckBays[detail]) {
     if (gap(s)) continue;
-    const soffit = position(road, s)[1] - boxDepth;
-    column(out, 'concrete', position(road, s, -4), position(road, s, soffit), detail ? 3.8 : 6, 3.25);
-    if (detail > 1) bar(out, 'concrete', position(road, s, soffit - .75, -4.6),
-      position(road, s, soffit - .75, 4.6), 4.6, 1.45);
+    pier(out, road, s, 2.1, detail);
   }
   for (const s of [bandra - 250, bandra + 250, first.station - 50, second.station + 50]) {
-    const top = position(road, s)[1] - boxDepth;
-    column(out, 'concrete', position(road, s, -4), position(road, s, top), 6.0, 4.3);
+    pier(out, road, s, 2.6, detail);
   }
 }
 
@@ -226,8 +239,8 @@ function bandraTower(out, road, detail) {
       const near = at + direction * run;
       const h = lerp(96.5, bandraHeight - .9, run / 250);
       for (const side of detail ? [-1, 1] : [0]) {
-        column(out, 'stays', atTower(h, side * 2.3, 0),
-          position(road, near, position(road, near)[1] + .7, side * 10.5), detail ? .32 : .9);
+        distantBar(out, 'stays', atTower(h, side * 2.3, 0),
+          position(road, near, position(road, near)[1] + .7, side * 10.5), detail ? .36 : .9);
       }
     }
   }
@@ -242,17 +255,19 @@ function worliTowers(out, road, detail) {
     const atTower = (y, side) => position(road, at, y, side);
     const deck = position(road, at)[1];
     for (const side of [-1, 1]) {
-      column(out, 'tower', atTower(-2, side * 7.65), atTower(deck, side * 10), 4.1, 3.55);
-      column(out, 'tower', atTower(deck, side * 10), atTower(worliHeight, side * 8.7), 2.4, 2.8);
+      // The legs start close together in the water, spread to the deck's edges and lean in again above it.
+      column(out, 'tower', atTower(-2, side * 4.4), atTower(deck + .4, side * 9.7), 3.5, 3.6);
+      column(out, 'tower', atTower(deck, side * 9.7), atTower(worliHeight, side * 6), 2.6, 3.2);
     }
-    bar(out, 'tower', atTower(worliHeight - 1.05, -8.7), atTower(worliHeight - 1.05, 8.7), 2.25, 2.6);
+    // The beam sits well below the free tops of the legs.
+    bar(out, 'tower', atTower(49.3, -6.5), atTower(49.3, 6.5), 1.7, 1.9);
     for (const [sign, extent] of [[outerSign, 47], [-outerSign, 73]]) {
       for (let run = 12; run <= extent; run += step) {
         const tied = at + sign * run;
         const height = lerp(37, worliHeight - 1.2, run / extent);
-        for (const side of detail ? [-1, 1] : [0]) {
-          column(out, 'stays', atTower(height, side * 8.9),
-            position(road, tied, position(road, tied)[1] + .4, side * 10.2), detail ? .26 : .76);
+        for (const side of [-1, 1]) {
+          distantBar(out, 'stays', atTower(height, side * lerp(9.7, 6, (height - deck) / (worliHeight - deck))),
+            position(road, tied, position(road, tied)[1] + .4, side * 10.2), detail ? .3 : .76);
         }
       }
     }

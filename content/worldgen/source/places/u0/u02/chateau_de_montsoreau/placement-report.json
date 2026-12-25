@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.chateau_de_montsoreau",
-  "inputHash": "sha256:2c7f43a7982ad82363b408da1ec88f83002dde6a9aea90067d8fa3d965a7979a",
-  "placementHash": "sha256:295bd4b2f6be70de3d0ff859fe8affabab84ac7edf3506f99ccda26c8b94157e",
+  "inputHash": "sha256:a46e53508a604fafdacc5f3e67feb4a5c16bff1b38c9b7d60fb4029e0fb6274c",
+  "sourceHash": "sha256:545b3950f0000b764e16c017048f9e40e96d1164d98cc15b38c5078ab5049c2f",
+  "runtimeHash": "sha256:98a0eef07996d9e35acec0bbed615b3d9b57733daa47ced3d2638c1da676b12d",
+  "placementHash": "sha256:7dfb9f0fee1e9e0965c479d936e99c857a0b1737f3fa7478b6e099e44aefd97c",
   "entry": {
     "id": "chateau.de.montsoreau",
     "title": "Château de Montsoreau",
@@ -19,11 +21,91 @@
       "wikidata": "Q1143049",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=0.0606,47.2149,0.0638,47.2162",
-    "note": "Fresh exact Q1143049 OSM castle way 175416989 matches the cached precinct ring within 0.002 m. Its northern occupied building is independently traced as cadastral-derived way 135334005, sharing the distinctive river-edge tower notches and stair projections with the precinct. Retain anchor [0.062337562,47.21556495] and heading -0.502994439024: native +X ENE bearing 61.18 degrees, -Z NNW river bearing 331.18 degrees, +Z SSE courtyard bearing 151.18 degrees. Regional inventory explicitly places the main range and two square towers on the north platform edge, west pointed stair and east Renaissance stair on the courtyard face; north/court photographs verify the asymmetric arrangement. Reviewed occupied ranges use the actual northern mapped dimensions, shift the courtyard wall about 2.8 m north, move both stair towers to the mapped recesses, shorten the west return and shift/shorten the east return to its mapped footprint. Court floor and retaining boundary follow the southern precinct with an open top, not a building extrusion. Adjacent southern structures and eastern platform projection are not castle roof masses. No guessed rectangle facing or occupied-footprint stretch. Actual road/terrain grade and lower moat profiles are unmeasured; footprint replacement remains disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact Q1143049 OSM castle way 175416989 matches the cached precinct ring within 0.002 m. Its northern occupied building is independently traced as cadastral-derived way 135334005, sharing the distinctive river-edge tower notches and stair projections with the precinct. Retain anchor [0.062337562,47.21556495] and heading -0.502994439024: native +X ENE bearing 61.18 degrees, -Z NNW river bearing 331.18 degrees, +Z SSE courtyard bearing 151.18 degrees. Regional inventory explicitly places the main range and two square towers on the north platform edge, west pointed stair and east Renaissance stair on the courtyard face; north/court photographs verify the asymmetric arrangement. Reviewed occupied ranges use the actual northern mapped dimensions, shift the courtyard wall about 2.8 m north, move both stair towers to the mapped recesses, shorten the west return and shift/shorten the east return to its mapped footprint. Court floor and retaining boundary follow the southern precinct with an open top, not a building extrusion. Adjacent southern structures and eastern platform projection are not castle roof masses. No guessed rectangle facing or occupied-footprint stretch. Actual road/terrain grade and lower moat profiles are unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "chateau.de.montsoreau",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chateau.de.montsoreau",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -28.8,
+    "baseElevation": 35.88,
+    "groundAtAnchor": 35.88,
+    "siteGrades": [],
+    "planM2": 2689,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.494,
+      "modelOutsideMapped": 0.5,
+      "centroidOffsetM": 3.5,
+      "buildings": [
+        {
+          "osm": "way/135334005",
+          "id": 35184507422837,
+          "areaM2": 773,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/135333982",
+          "id": 35184507422814,
+          "areaM2": 424,
+          "covered": 1
+        },
+        {
+          "osm": "way/135334126",
+          "id": 35184507422958,
+          "areaM2": 178,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184507476368,
+        "osm": "way/135387536",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.36,
+      "gapP95": 11.83,
+      "gapMax": 12.05,
+      "zeroMin": -10.13,
+      "zeroP50": 2.36,
+      "zeroMax": 12.05,
+      "floatingRimShare": 0.54
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 32.93,
+      "groundAtAnchor": 32.93,
+      "gapP50": 2.53,
+      "gapMax": 9.69,
+      "zeroMin": -13.06,
+      "zeroP50": 2.53,
+      "zeroMax": 9.69,
+      "floatingRimShare": 0.55
+    }
+  },
+  "notes": "The three mapped parts of the castle now go: the river range with its square towers (way 135334005, 773 m2), the building along the south-west edge (way 135333982, 424 m2) and the one in the south-east corner (way 135334126, 178 m2). The model has the range on its outline; over the other two and the open court lies the model's court platform, which the map does not show as a building, therefore the overlap of 0.49. The road by the river stays clear. The base does not fit the slope: it is one flat plane at 35.9 m, half-way up. Along the river front and the ends of the range, some 113 m, it hangs in the air, 8.5 to 12 m on the north side, where the ground is at 24 to 27 m, while the ground in the south stands 7 to 10 m above it, up to 5.6 m over the court floor. The regional terrain says the same. The north walls have to reach down to the river road, about 12 m deeper, and the court needs a level of its own."
 }

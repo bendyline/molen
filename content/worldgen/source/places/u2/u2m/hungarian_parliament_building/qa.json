@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.hungarian_parliament_building",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b87f0f7addfddaf9567990540646470d3437ccdf0875df322b3c25c00c62b6d1",
+  "sourceHash": "sha256:8239199450a08b3acdec0cfe54f8b29f4183bba783c46d7338477bbdb5c10b0d",
+  "runtimeHash": "sha256:80b3118d1c3001871d700bc09350e2cf5295ad6a4e82b0616005e17a8a445a80",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3ebbfca4b9670ec67701a1a1a694fa2dc19f4b0bfa381496c106b7d873f3118a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/river-front.png",
+      "shots/kossuth-square.png",
+      "shots/dome-and-chamber.png",
+      "shots/terrace-and-walk.png"
+    ],
+    "notes": "The ribbed red dome with its dark lantern stands between the two pale river towers; on either side rise the chamber roofs with four corner spires each, and the long wings run out to equal end pavilions. The turntable shows closed roofs, open courts and the terrace wall with two stairs down to the quay."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:fe76b860d31db45635439b61ae5fb0721ea538078a3a12ecbb491673c0d55f38",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/river-front.png",
+      "shots/shared/kossuth-square.png",
+      "shots/shared/dome-and-chamber.png",
+      "shots/shared/terrace-and-walk.png"
+    ],
+    "notes": "With the shared materials the stone is pale and finely coursed, the roofs dark red with green-grey ridges, the walk behind the river arcade ocher. Pinnacles, gables and flying buttresses round the drum stay crisp and no surface flickers in the eight frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4542ddc9404a16674dd768f627ca058397f61f78f53ea1cc8b9706e4de1fde8a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/river-front.png",
+      "medium-fi/kossuth-square.png",
+      "medium-fi/dome-and-chamber.png",
+      "medium-fi/terrace-and-walk.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Dome, chamber spires and wings are recognizable at street, block and skyline distance, at noon and late, in both modes. The district level turns the window groups into plain panes and the skyline level into bands, while outline and roof color stay; the transitions are calm."
+  },
+  "captureReportHash": "sha256:3ebbfca4b9670ec67701a1a1a694fa2dc19f4b0bfa381496c106b7d873f3118a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Hungarian Parliament Building with dome, both chambers, river front, square front, courts, river terrace and its two stairs",
+    "notes": "Compared with the square-on river photographs the order agrees: arcade of the wings, gables every third or fifth bay, loggia between the towers, two chamber blocks, pavilions with spires, dome about twice as high as the wings. The square front shows portico, steps, lions and tower roofs. Statues and fine tracery are missing."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven CC BY and CC BY-SA photographs for the appearance, the mapped building with its parts and stairs from OpenStreetMap for plan and heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2736a6d45738b28abff5ffc707160225fd2b9da9593bb6573c82cbd567ac32bf",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:1994f5711f335454be9ab079672709f4674c7ae7f7009540bd24c00fb8437a36",
+        "bytes": 87764,
+        "gzipBytes": 20430,
+        "triangles": 1000,
+        "cpuBytes": 81676,
+        "gpuBytes": 81676,
+        "errorMeters": 3,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:de7959d6a19f30af8bd513b27218edfac8ec57766f55398a32e6937929852cb5",
+        "bytes": 323488,
+        "gzipBytes": 73759,
+        "triangles": 4000,
+        "cpuBytes": 317332,
+        "gpuBytes": 317332,
+        "errorMeters": 1,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:0c09ddcd8675a0558c5b4680e859a41ea3582cb3991d0d216bf1d9892f7f5d6d",
+        "bytes": 1259864,
+        "gzipBytes": 286882,
+        "triangles": 16000,
+        "cpuBytes": 1252612,
+        "gpuBytes": 1252612,
+        "errorMeters": 0.3,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:1e86bb11145031ef63477c875428813b145e4036cc929b24ca978bdb8127c0a3",
+        "bytes": 4679740,
+        "gzipBytes": 1028344,
+        "triangles": 59940,
+        "cpuBytes": 4672396,
+        "gpuBytes": 4672396,
+        "errorMeters": 0.06,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/river-front.png, medium-fi/kossuth-square.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Square and quay heights are estimates, because the open terrain holds the building and trees.",
+    "Statues, crockets and fine tracery are left out; courts are plain.",
+    "The plan is drawn symmetrical about the dome."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b87f0f7addfddaf9567990540646470d3437ccdf0875df322b3c25c00c62b6d1",
+    "sourceHash": "sha256:8239199450a08b3acdec0cfe54f8b29f4183bba783c46d7338477bbdb5c10b0d",
+    "runtimeHash": "sha256:80b3118d1c3001871d700bc09350e2cf5295ad6a4e82b0616005e17a8a445a80",
+    "placementHash": "sha256:ad380782f37562f8535f05c54b3efc6d868bbf8037a51e40f9822a33638fd0b8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "hungarian.parliament.building",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:022164ae165ef4779ec978a8d90d7fca108e94ca36a65e37837816364de49b1a",
+    "notes": "The mapped building and all its parts are covered and removed, nothing generic stays inside; the overlap of 0.85 comes from the river terrace and steps, which the map does not count as building. The square is level at 105.5 m and the quay lies at about 99.6 m below the terrace wall. After the walls were taken 2 m deeper no edge stands clear of the ground as the viewer draws it."
+  }
+}

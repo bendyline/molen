@@ -10,6 +10,6 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 The Egyptian Museum on Tahrir Square is represented in May 2019. The opening depth, roof lights, flank details and extent of some roof alterations are approximate. The 2008 front photograph informs the surviving entrance stonework.
 
-Fine carvings and inscriptions are represented by simplified relief and plaques. The original Terrarium samples are preserved, and the steep local source readings cover some lower side elevations in the terrain view.
+Fine carvings and inscriptions are represented by simplified relief and plaques. A site grade levels the streets and the garden round the museum, because the raw terrain there is a blurred model of the roofs.
 
-Build: `node content/worldgen/source/places/st/stq/egyptian_museum/models/generate-egyptian-museum.mjs`. Add `--check` to verify exact regeneration. 12719 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/st/stq/egyptian_museum/models/generate-egyptian-museum.mjs`. Add `--check` to verify exact regeneration. 12650 triangles; 5 materials; no embedded photographs.

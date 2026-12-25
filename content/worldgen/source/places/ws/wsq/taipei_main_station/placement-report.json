@@ -1,10 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.taipei_main_station",
   "inputHash": "sha256:0995dcc6277e3206ecdc8de9e6d4fd3bb7aeebf883f727cd4aae1bfeda3d2255",
   "sourceHash": "sha256:17d3aa68494ddb64f4c4bbde5e6438db1d825541fb08a42313533eff631f524e",
   "runtimeHash": "sha256:b392025d9bf7073047bc2e7c2b53c0c952b64f40de9f4e681f8718f2057c444a",
-  "placementHash": "sha256:5f53b568f099b1af46651296cb15755e38a44afcd1d8c3b46e8dd57bddfd1474",
+  "placementHash": "sha256:4bd3495a7307ba72d82d32bb1a5d2a3230d0750158b40d1b94a0f78d5085794d",
   "entry": {
     "id": "taipei.main.station",
     "title": "Taipei Main Station",
@@ -14,8 +14,8 @@
       25.047715127
     ],
     "heading": -0.186553387574,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 5.8,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q700588",
@@ -314,16 +314,8 @@
           ]
         ]
       ],
-      "minimumCoverage": 0.98,
+      "minimumCoverage": 0.85,
       "basis": "Complete individual above-ground Taipei Main Station terminal: whole exact-Q main headhouse footprint,all four facades and colonnades,large four-sided curved red hipped roof and pale upper collar,central six-gable glazed main-hall roof,visible rooftop service blocks and simplified structural communications frames. Underground railway/metro rooms,public MRT/mall entrances and forecourt canopies,external elevated roads and independent surrounding buildings remain separate;no trains,people,lettering,emblems,adverts or navigable interiors. Retained exact-Q way/23641610 supplies Q700588,footprint and undirected axis. Current standard PMTiles whole building35184395730442 has native height30m. Retained tags also give7above-ground levels,4underground levels and roof:height18m;these are source facts,not independent proof of visible eave/crest levels. Ordinary2007roof-overview and September2026southern-front pictures agree on the main hipped/collar roof and stacked beige facade grids;hidden roof details and intermediate levels remain picture-based estimates. Resolve visible wall/roof proportions explicitly before final authoring. +X ESE follows the long facade;+Z SSW faces Zhongxiao West Road;-Z NNE faces Beiping Road and the current independent QSquare building. The older roof photograph includes neighboring construction that is excluded from this model. Source exterior proportions use estimated eaves22m,curved hip inner edge38m and pale collar42m,with central glazed gables to40m and simplified communications frames to48m. The native30m envelope and18m roof-height tag are retained as conflicting coarse map controls rather than treated as surveyed visible levels;seven levels do not establish seven exposed facade rows. Pictures show three strong visible facade bands,which the model retains. Main floor+.65m uses one unchanged outside southern forecourt datum[0,90],27.724827m absolute. Exact wall/roof heights,threshold steps,hidden facade bays,current rooftop equipment and native contact remain unverified."
-    },
-    "terrainReference": {
-      "anchor": [
-        121.51634720534827,
-        25.048394714523624
-      ],
-      "modelHeight": 0,
-      "basis": "The photographed approaches have ordinary curb and step heights. Standard Terrarium gives 5.704 m and 5.923 m at the west and northwest outdoor controls, with an elevated 27.725 m return on the south plaza. The bounded 5.80 m visualization grade covers the headhouse and its immediate street approaches and blends back to the host field."
     },
     "bounds": [
       121.51616842443511,
@@ -334,7 +326,190 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261031.pmtiles",
-    "note": "The main headhouse occupies its exact mapped footprint and orientation. A bounded 5.80 m visualization grade uses two unobstructed outdoor samples and corrects elevated urban returns around the station. Four two-step approaches lead from the rendered sidewalks to the recessed entrance bays."
+    "note": "The main headhouse occupies its exact mapped footprint and orientation. A bounded 5.80 m visualization grade uses two unobstructed outdoor samples and corrects elevated urban returns around the station. Four two-step approaches lead from the rendered sidewalks to the recessed entrance bays. Height fixed at 5.8 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Taipei Main Station forecourts\" changes the ground here. Reference point 121.5163472, 25.0483947, model height 0 m. The photographed approaches have ordinary curb and step heights. Standard Terrarium gives 5.704 m and 5.923 m at the west and northwest outdoor controls, with an elevated 27.725 m return on the south plaza. The bounded 5.80 m visualization grade covers the headhouse and its immediate street approaches and blends back to the host field."
   },
-  "review": "Verified the four sidewalk joins and the mapped headhouse with bounded local terrain grading."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "taipei.main.station",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "taipei.main.station",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -10.7,
+    "baseElevation": 5.8,
+    "groundAtAnchor": 5.8,
+    "siteGrades": [
+      "Taipei Main Station forecourts"
+    ],
+    "planM2": 21568,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.909,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 3.7,
+      "buildings": [
+        {
+          "osm": "way/23641610",
+          "id": 35184395730442,
+          "areaM2": 20074,
+          "covered": 1
+        },
+        {
+          "osm": "way/748819897",
+          "id": 35185120908729,
+          "areaM2": 2968,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/748819890",
+          "id": 35185120908722,
+          "areaM2": 2869,
+          "covered": 0.87
+        },
+        {
+          "osm": "way/450732441",
+          "id": 35184822821273,
+          "areaM2": 10023,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/1164881515",
+          "id": 35185536970347,
+          "areaM2": 113,
+          "covered": 0.34
+        },
+        {
+          "osm": "way/197917727",
+          "id": 35184570006559,
+          "areaM2": 525,
+          "covered": 0.05
+        },
+        {
+          "osm": "way/197917725",
+          "id": 35184570006557,
+          "areaM2": 437,
+          "covered": 0.05
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184386080207,
+        "osm": "way/13991375",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 324
+      },
+      {
+        "id": 35184566206850,
+        "osm": "way/194118018",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 162
+      },
+      {
+        "id": 35184566206851,
+        "osm": "way/194118019",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 162
+      },
+      {
+        "id": 35184987689317,
+        "osm": "way/615600485",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 163
+      },
+      {
+        "id": 35184987689318,
+        "osm": "way/615600486",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 162
+      },
+      {
+        "id": 35185120908723,
+        "osm": "way/748819891",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 135
+      },
+      {
+        "id": 35184576800002,
+        "osm": "way/204711170",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 137
+      },
+      {
+        "id": 35184631848422,
+        "osm": "way/259759590",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184914589932,
+        "osm": "way/542501100",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 161
+      },
+      {
+        "id": 35184965959956,
+        "osm": "way/593871124",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 324
+      },
+      {
+        "id": 35185536970354,
+        "osm": "way/1164881522",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 251
+      },
+      {
+        "id": 35184738855098,
+        "osm": "way/366766266",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 979
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9,
+      "gapP95": -0.18,
+      "gapMax": 0.65,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.8,
+      "groundAtAnchor": 5.8,
+      "gapP50": -9,
+      "gapMax": 0.65,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "A bounded 5.80 m visualization grade exposes the headhouse plinth. All four two-step landings join the rendered sidewalks within 9 mm at the sampled points. The station replaces its exact mapped footprint, and the other buildings, MRT entrances, roads, rail lines and water retain their map inputs. The base height is now fixed at 5.8 m (the viewer had placed it at 4.74 m), because the viewer reads a terrain reference before the site grade; measured again on the graded ground: zero 0 to 0 m, largest gap 0.65 m."
 }

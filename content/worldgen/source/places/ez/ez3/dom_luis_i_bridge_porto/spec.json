@@ -12,16 +12,17 @@
     "longitude": -8.60944,
     "latitude": 41.14002
   },
-  "visualBrief": "The iron arch and open lattice support a low riverside deck and a long upper tramway between Porto and Vila Nova de Gaia.",
+  "visualBrief": "An iron arch of 172 m carries two decks between Porto and Vila Nova de Gaia: the metro and walkers cross on a lattice girder 62 m above the sea, cars on a hung deck 50 m below it. Granite gateways stand over the road at both banks, each with an iron tower on top.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/ez/ez3/dom_luis_i_bridge_porto/models/landmark.mjs",
     "export": "buildMaster"
   },
   "referencePages": [
-    "https://whc.unesco.org/en/list/755/",
-    "https://imovel.patrimoniocultural.gov.pt/detalhes.php?code=74503",
     "https://servicos.infraestruturasdeportugal.pt/pt-pt/a-descobrir/obras-de-arte/ponte-luiz-i",
-    "https://commons.wikimedia.org/wiki/File:Dom_Lu%C3%ADs_I_Bridge,_Porto_(55247080185).jpg",
+    "https://dados.gov.pt/datasets/dados-lidar-de-portugal-continental",
+    "https://en.wikipedia.org/wiki/Dom_Lu%C3%ADs_I_Bridge",
+    "https://de.wikipedia.org/wiki/Ponte_Dom_Lu%C3%ADs_I",
+    "https://commons.wikimedia.org/wiki/File:Porto,_Ponte_de_Dom_Lu%C3%ADs_(07).jpg",
     "https://www.openstreetmap.org/relation/1712632"
   ],
   "geographicProposal": {
@@ -37,10 +38,10 @@
     "datum": "sea-level",
     "elevation": 0,
     "bounds": [
-      -8.610186697782996,
-      41.138322778223916,
-      -8.608822452219947,
-      41.14195916866677
+      -8.610218008,
+      41.138233841,
+      -8.608784355,
+      41.142016058
     ],
     "minLevel": 13,
     "status": "source-map-preview",
@@ -56,115 +57,202 @@
       "maxDistance": 94
     },
     "replaceRoads": {
-      "length": 179.160825,
+      "length": 187.8,
       "width": 8.04,
       "outline": [
         [
-          -14.758075410034145,
-          -71.90314746076375
+          -16.668924,
+          -79.980193
         ],
         [
-          26.488822589965853,
-          102.44505153923626
+          26.566908,
+          102.775116
         ],
         [
-          18.664793410034147,
-          104.29604246076374
+          18.742879,
+          104.626107
         ],
         [
-          -22.58210458996585,
-          -70.05215653923626
+          -24.492953,
+          -78.129202
         ]
       ],
       "deckHeights": [
-        5.3,
-        5.05
+        11.8,
+        11.7
       ],
       "deckEndpoints": [
         [
-          -18.67009,
-          -70.977652
+          -20.580939,
+          -79.054697
         ],
         [
-          22.576808,
-          103.370547
+          22.654894,
+          103.700611
         ]
       ],
       "deckProfile": [
         [
-          -18.67009,
-          5.3,
-          -70.977652
+          -20.580939,
+          11.8,
+          -79.054697
         ],
         [
-          22.576808,
-          5.05,
-          103.370547
+          22.654894,
+          11.7,
+          103.700611
         ]
       ],
       "bridgeFeatureIds": [
-        35184537749591
+        35184537749591,
+        35185064339110
+      ],
+      "approachFeatureIds": [
+        35184403661735,
+        35184470924680,
+        35185064339113,
+        35184411790674
       ],
       "additionalDecks": [
         {
-          "length": 408.249982,
-          "width": 11.25,
+          "length": 413.7,
+          "width": 10.3,
           "outline": [
             [
-              -47.34703267124364,
-              -213.3173604908929
+              -48.108763,
+              -214.677652
             ],
             [
-              47.46214832875636,
-              183.77112750910715
+              47.966093,
+              187.711851
             ],
             [
-              36.51972167124364,
-              186.38375049089285
+              37.850427,
+              190.127076
             ],
             [
-              -58.289459328756365,
-              -210.70473750910713
+              -58.224428,
+              -212.262427
             ]
           ],
           "deckHeights": [
-            66.64,
-            65.91
+            60.48,
+            61.04
           ],
           "deckEndpoints": [
             [
-              -52.818246,
-              -212.011049
+              -53.166596,
+              -213.470039
             ],
             [
-              41.990935,
-              185.077439
+              42.90826,
+              188.919464
             ]
           ],
           "deckProfile": [
             [
-              -52.818246,
-              66.64,
-              -212.011049
+              -53.166596,
+              60.48,
+              -213.470039
             ],
             [
-              41.990935,
-              65.91,
-              185.077439
+              -11.016278,
+              62.24,
+              -36.932222
+            ],
+            [
+              0.595379,
+              62.3,
+              11.700785
+            ],
+            [
+              14.529369,
+              62.22,
+              70.060394
+            ],
+            [
+              42.90826,
+              61.04,
+              188.919464
             ]
           ],
           "bridgeFeatureIds": [
             35184470924813,
             35184611000123,
-            35184403661810
+            35184403661817
+          ],
+          "approachFeatureIds": [
+            35184470924863,
+            35184704849421,
+            35184470924761
           ]
         }
       ]
     },
     "source": "https://www.openstreetmap.org/relation/1712632",
-    "note": "Upper and lower deck axes are separately aligned to their archived paths. Replacement applies only to the corresponding bridge features. The banks, mapped lines beyond the deck and other buildings remain host content.",
+    "note": "Upper and lower deck follow their own mapped lines, ways 98835981 and 165660759. Heights are metres above the sea from the Portuguese lidar survey of 2024: upper deck 60.5 m at the north end, 62.3 m over the river, 61.1 m at the south end; lower deck 11.8 to 11.7 m. The metro (way 31572985) and the walkways use the upper deck, the road and two pavements the lower. Each deck replaces only its own bridge ways and the first metres of the streets that meet it. The houses under the northern half of the upper deck stand on the slope below it and stay.",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:86205fcb6623737f82e538b0d4ba6b182e3ad50fd272675d968febc650639e4e"
+    "mapGeometryHash": "sha256:87c9829a847c195799f16567c612241e74df1ad0f82606ce52d792e2177f4771",
+    "buildingCutout": {
+      "outline": [
+        [
+          -54.35,
+          -211.05
+        ],
+        [
+          -50.62,
+          -211.85
+        ],
+        [
+          -49.36,
+          -206.31
+        ],
+        [
+          -53.1,
+          -205.51
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -54.35,
+            -211.05
+          ],
+          [
+            -50.62,
+            -211.85
+          ],
+          [
+            -49.36,
+            -206.31
+          ],
+          [
+            -53.1,
+            -205.51
+          ]
+        ],
+        [
+          [
+            -56.61,
+            -210.36
+          ],
+          [
+            -48.36,
+            -212.3
+          ],
+          [
+            -47.57,
+            -208.34
+          ],
+          [
+            -55.56,
+            -206.41
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "Two small mapped buildings at the north end of the upper deck (OSM ways 1079535081 and 1079535082). As generic blocks they would stand up through the deck; the modelled bridge end takes their place."
+    }
   },
   "runtimeLodOverlay": {
     "export": "buildSkyline",
@@ -308,7 +396,7 @@
     "focus": {
       "center": [
         4,
-        31,
+        33,
         -3
       ]
     },
@@ -324,91 +412,105 @@
     {
       "name": "douro-arch-and-both-decks",
       "position": [
-        302,
-        128,
-        85
+        -292,
+        20,
+        -78
       ],
       "lookAt": [
         -2,
-        26,
-        -10
+        33,
+        -14
       ],
-      "fov": 51
+      "fov": 50
     },
     {
       "name": "river-level-ribs-and-hangers",
       "position": [
-        137,
-        18,
-        66
+        -96,
+        7,
+        52
       ],
       "lookAt": [
-        7,
-        30,
-        11
+        4,
+        33,
+        6
       ],
-      "fov": 59
+      "fov": 64
     },
     {
       "name": "upper-tramway-and-stone-abutment",
       "position": [
-        45,
-        74,
-        161
+        8,
+        79,
+        196
       ],
       "lookAt": [
-        6,
-        62,
-        32
+        14,
+        56,
+        66
       ],
-      "fov": 54
+      "fov": 58
     },
     {
       "name": "north-bank-iron-and-masonry",
       "position": [
-        73,
-        33,
-        -87
+        -60,
+        30,
+        -122
       ],
       "lookAt": [
-        -2,
-        24,
-        2
+        -14,
+        34,
+        -50
       ],
-      "fov": 57
+      "fov": 62
+    },
+    {
+      "name": "southern-gateway-and-tower",
+      "position": [
+        21,
+        15.5,
+        138
+      ],
+      "lookAt": [
+        21.5,
+        30,
+        100
+      ],
+      "fov": 74
     }
   ],
   "limitations": [
-    "The plan follows the native relation, upper rail and walking ways, and the lower road. Some mapped endpoints include short terminal approaches beyond the engineering span.",
-    "The bridge geometry depicts the modern exterior. Individual rivets, rail profiles, structural member sizes and deck grades are visual approximations.",
-    "The height fixture preserves the banks and river. It does not resolve every terrace, abutment joint or lane continuation."
+    "Deck, gateway and pier heights follow the lidar survey of 2024. The section of the arch, the trusses and the towers is measured in photographs to about half a metre. Rivets, single angles and rail profiles are left out.",
+    "The letters on the name plates, the coats of arms on the gateways, lamps, stairs inside the towers and the older pillars of the former suspension bridge are left out.",
+    "The two short stone piers on the northern rock are placed from one side view and the survey; their hidden parts are estimated."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -58.289459228515625,
+      -58.47551345825195,
       -1,
-      -213.32521057128906
+      -216.11341857910156
     ],
     "max": [
-      47.4621467590332,
-      72.15158081054688,
+      47.91746139526367,
+      68.90860748291016,
       191.36683654785156
     ]
   },
   "size": [
-    105.75160598754883,
-    73.15158081054688,
-    404.6920471191406
+    106.39297485351562,
+    69.90860748291016,
+    407.4802551269531
   ],
   "mesh": {
-    "triangles": 21738,
-    "vertices": 44998,
+    "triangles": 26258,
+    "vertices": 53962,
     "materials": 5,
-    "bytes": 1884180,
-    "sha256": "sha256:b6240f96414e8a59023caa7346b5a552fbbd99bd82095dc229ea55b82fd09924"
+    "bytes": 2261128,
+    "sha256": "sha256:3ddba6e834446e34af36511c65aad925e7fffbfd48339d3ca89f6d62f46d4e1a"
   },
   "sharedSurfaces": [
     {

@@ -9,31 +9,36 @@
     "longitude": 153.4286167733,
     "latitude": -28.0279314963
   },
-  "visualBrief": "Low silver event campus with a rounded arena beneath a raised double-curved eyebrow roof. Glazed highway-facing foyer and segmented exhibition wings beneath long white roofs.",
+  "visualBrief": "Long low white hall under pale silver vaults · Lens-shaped arena roof with a high eyebrow lens beside it at the south end · Tall tilted white slabs cut through a dark glass front with a thin teal band · Boat-shaped canopy over the highway entrance",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the Gold Coast Highway, aligned with the entry-side faces of the occupied building.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z faces the Gold Coast Highway, about east; +X runs about north to the exhibition halls.",
+    "origin": "Raised forecourt level at the middle of the mapped building"
   },
   "sourceFacts": {
     "osmWay": 45172041,
     "openedYear": 2004,
     "expandedYear": 2009,
-    "mappedWidthMeters": 254.2,
-    "mappedDepthMeters": 102.15,
-    "arenaRoofTrusses": 22
+    "arenaRoofTrusses": 22,
+    "osmRoofParts": [
+      1113163924,
+      1113163923,
+      1113163922,
+      1113163921,
+      1113163916
+    ]
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/Category:Gold_Coast_Convention_and_Exhibition_Centre",
     "https://www.gccec.com.au/celebrating-20-years-of-gccec/",
     "https://www.openstreetmap.org/way/45172041",
-    "https://whc.unesco.org/en/statesparties/AU/",
     "https://www.gccec.com.au/event-planning-tool/virtual-tour/floor-plans/",
     "https://www.steel.org.au/getattachment/a4c4adc8-2a00-4d2d-b093-9574f6a22e8b/Gold-Coast-Convention-Centre-Broadbeach-Final-MC-ed.pdf",
     "https://www.gccec.com.au/media/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       153.4286167733,
       -28.0279314963
@@ -42,15 +47,7 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/45172041",
-    "terrainReference": {
-      "anchor": [
-        153.4286167733,
-        -28.0279314963
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "W45172041 contains 73 unique shell nodes. The current expanded outline projects to approximately 254 m by 102 m in the model frame. The Australian Steel Institute describes the original 190 m-plus building and the arena’s double-curved eyebrow framing."
+    "note": "Position and heading come from the mapped building, OpenStreetMap way 45172041, and its five mapped roof parts. Model y 0 is the raised forecourt at 7.6 m above mean sea level: the Queensland 2014 lidar ground is flat at 7.5 to 7.7 m under and around the building."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,28 +66,28 @@
             "metallic": 0
           },
           "wall": {
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "slot": "wall",
-            "roughness": 0.87,
+            "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
             "graph": "metal_standing_seam",
             "slot": "roof",
-            "roughness": 0.76,
-            "metallic": 0.23
+            "roughness": 0.62,
+            "metallic": 0.12
           },
           "steel": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.3
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "glazing": {
             "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.37,
-            "metallic": 0.15
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
       }
@@ -99,89 +96,105 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Current exterior envelope, arena eyebrow and attached exhibition halls. Geometry uses mapped perimeter. Roof heights are estimated from published photographs and engineering descriptions. The off-plot covered walkway, interior trusses and motorway infrastructure are outside this model."
+    "The south and creek sides follow photographs with a solved camera; the highway front follows two street photographs, and the north end beyond the halls is estimated.",
+    "The glazed fronts are flat strips of glass, band and dark shop openings; the sign lettering on the tilted slabs is left out.",
+    "The covered footbridge to the casino, the loading dock walls on the creek side and the planting are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "south-from-the-hotel",
       "position": [
-        156,
-        101,
-        205
+        -300,
+        46,
+        -110
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -40,
+        8,
+        2
       ],
-      "fov": 51
+      "fov": 36
     },
     {
-      "name": "street-front",
+      "name": "highway-side",
       "position": [
-        0,
-        24,
-        328
+        -40,
+        14,
+        190
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        5,
+        8,
+        20
       ],
-      "fov": 51
+      "fov": 62
     },
     {
-      "name": "rear-quarter",
+      "name": "entrance-canopy",
       "position": [
-        -156,
-        95,
-        -202
+        -150,
+        5,
+        96
       ],
       "lookAt": [
-        0,
-        12,
+        -58,
+        9,
+        38
+      ],
+      "fov": 52
+    },
+    {
+      "name": "creek-side-and-halls",
+      "position": [
+        190,
+        60,
+        -190
+      ],
+      "lookAt": [
+        20,
+        8,
         0
       ],
-      "fov": 51
+      "fov": 48
     },
     {
       "name": "roof-and-plan",
       "position": [
-        18,
-        358,
-        39
+        4,
+        300,
+        40
       ],
       "lookAt": [
         0,
-        12,
-        0
+        10,
+        2
       ],
-      "fov": 51
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    254.1999969482422,
-    23.977025985717773,
-    102.21666717529297
+    255.89999389648438,
+    32.649999141693115,
+    114.10000228881836
   ],
   "actualBounds": {
     "min": [
-      -127.0999984741211,
-      0,
-      -51.08000183105469
+      -126.5,
+      -7.599999904632568,
+      -52.400001525878906
     ],
     "max": [
-      127.0999984741211,
-      23.977025985717773,
-      51.13666534423828
+      129.39999389648438,
+      25.049999237060547,
+      61.70000076293945
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -202,10 +215,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3696,
-    "vertices": 7458,
+    "triangles": 3603,
+    "vertices": 10809,
     "materials": 5,
-    "bytes": 316128,
-    "sha256": "sha256:8deef5ab26c910dd9dc6440e5e70fabb4876cadde5ad9217bd1b1bd1bbbf7cfd"
+    "bytes": 435660,
+    "sha256": "sha256:684e6ea34705c9b43b37240771b92bbdaea3f32a5a1e75f983ee6121798bc124"
   }
 }

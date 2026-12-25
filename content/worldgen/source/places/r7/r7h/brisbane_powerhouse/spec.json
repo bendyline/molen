@@ -9,36 +9,35 @@
     "longitude": 153.0543748309,
     "latitude": -27.4690962798
   },
-  "visualBrief": "Broad riverfront red face-brick former tramway powerhouse converted to an arts venue. Long gables, raised turbine hall, sandstone rendered basement and attached glass arts entry.",
+  "visualBrief": "A red brick power station of 1928 on the river, now an arts center: a tall middle with the inscription BRISBANE CITY COUNCIL POWER HOUSE and three bands of steel windows between lower wings with cream bands, a high scarred wall with old white paint and cut-off cross walls on the land side, a glass entrance tower in it, and a later white wing.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the Brisbane River, perpendicular to the measured long switchhouse façade.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z faces the river; +X runs downstream along the front.",
+    "origin": "3.0 m above sea level at the mapped middle of the building."
   },
   "sourceFacts": {
     "osmWay": 819655569,
-    "mappedWidthMeters": 80.28,
-    "mappedDepthMeters": 55.46,
     "architect": "Roy Rusden Ogg",
-    "boilerHouseDemolitionYear": 1984
+    "openedYear": 1928,
+    "decommissionedYear": 1971,
+    "artsCenterYear": 2000,
+    "frontLengthMeters": 69.4
   },
-  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "geometrySource": "Original meter-scale model built from openly licensed photographs, the mapped outline and building parts, and open lidar ground.",
   "referencePages": [
-    "https://heritage.brisbane.qld.gov.au/heritage-places/1163",
+    "https://commons.wikimedia.org/wiki/Category:Brisbane_Powerhouse",
+    "https://en.wikipedia.org/wiki/Brisbane_Powerhouse",
     "https://www.openstreetmap.org/way/819655569",
-    "https://whc.unesco.org/en/statesparties/AU/",
-    "https://www.heritage.brisbane.qld.gov.au/sites/default/files/citation/new-farm-powerhouse_1163.pdf#page=3",
-    "https://brisbanepowerhouse.org/"
+    "https://heritage.brisbane.qld.gov.au/heritage-places/1163"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       153.0543748309,
       -27.4690962798
     ],
-    "heading": 0.7029415931442584,
+    "heading": 0.8495,
     "groundModelY": 0,
-    "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/819655569",
     "terrainReference": {
       "anchor": [
@@ -48,53 +47,83 @@
       "modelHeight": 0,
       "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
     },
-    "note": "W819655569 provides the 30 unique ordered corners of the present power station shell. +Z faces the river from the mapped long facade. Original boiler house walls and the current arts volume are distinguishable in the city’s heritage description."
+    "note": "The long walls of the mapped outline give the heading; the earlier record was turned by 8.4 degrees."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/r7/r7h/brisbane_powerhouse/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 3,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2.5,
+        "errorMeters": 1.2,
         "surfaces": {
           "brick": {
             "graph": "brick",
             "slot": "wall",
-            "roughness": 0.91,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "basement": {
+          "render": {
             "graph": "plaster_lime",
-            "slot": "foundation",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "stone": {
-            "graph": "stone_sandstone",
             "slot": "trim",
-            "roughness": 0.91,
+            "roughness": 0.9,
             "metallic": 0
           },
-          "roof": {
-            "graph": "metal_painted",
-            "slot": "roof",
-            "roughness": 0.79,
-            "metallic": 0.2
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "metal": {
             "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.24
+            "slot": "roof",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.05
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.3,
+        "surfaces": {
+          "brick": {
+            "graph": "brick",
+            "slot": "wall",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "render": {
+            "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.42,
-            "metallic": 0.15
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.05
           }
         }
       }
@@ -103,84 +132,87 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Exterior of the existing brick halls and attached current public entrance. Large historical boiler volume, removable graffiti, theatre interiors and riverbank furniture are excluded."
+    "Heights are read from photographs with the mapped plan as their scale; they may be off by about one meter.",
+    "The patches of old paint on the land side are typical, not copied patch by patch.",
+    "Posters, terrace furniture, trees and the interior are left out or simplified.",
+    "The stage box and the downstream side of the white wing are seen only from an angle in the photographs."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "river-front",
       "position": [
-        66,
-        36,
-        85
+        48,
+        8,
+        118
       ],
       "lookAt": [
-        0,
+        -2,
         9,
-        0
+        5
       ],
-      "fov": 46
+      "fov": 40
     },
     {
-      "name": "street-front",
+      "name": "land-wall-and-entrance",
       "position": [
-        0,
-        15,
-        110
+        -22,
+        2.2,
+        -64
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        2,
+        10.5,
+        -18
       ],
-      "fov": 46
+      "fov": 60
     },
     {
-      "name": "rear-quarter",
+      "name": "tall-cross-wall-and-side",
       "position": [
-        -71,
-        33,
-        -83
+        -62,
+        2.2,
+        -50
       ],
       "lookAt": [
-        0,
-        9,
-        0
+        -26,
+        11,
+        -8
       ],
-      "fov": 46
+      "fov": 56
     },
     {
-      "name": "roof-and-plan",
+      "name": "white-wing-from-above",
       "position": [
-        14,
-        140,
-        22
+        78,
+        42,
+        -58
       ],
       "lookAt": [
-        0,
-        9,
+        6,
+        8,
         0
       ],
-      "fov": 46
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    76.41999816894531,
-    29.079999236389995,
-    54.52000045776367
+    79.31000137329102,
+    26.659999132156372,
+    48
   ],
   "actualBounds": {
     "min": [
-      -40.0099983215332,
-      -0.029999999329447746,
-      -26.899999618530273
+      -38.40999984741211,
+      -3.200000047683716,
+      -24.600000381469727
     ],
     "max": [
-      36.40999984741211,
-      29.049999237060547,
-      27.6200008392334
+      40.900001525878906,
+      23.459999084472656,
+      23.399999618530273
     ]
   },
   "sharedSurfaces": [
@@ -195,26 +227,33 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3962,
-    "vertices": 7916,
-    "materials": 6,
-    "bytes": 336236,
-    "sha256": "sha256:9498497077f0e99e45eee1336d2216cbead91ac676b3ab39aeb32b48182131dc"
+    "triangles": 4284,
+    "vertices": 8568,
+    "materials": 5,
+    "bytes": 363108,
+    "sha256": "sha256:881fd49b86062601981aa215f833b2bfa5d17b6536f95dc858460d88921ec7c2"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1,
+    "far": 1200,
+    "focus": {
+      "center": [
+        0,
+        9,
+        0
+      ]
+    }
   }
 }

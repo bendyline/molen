@@ -8,10 +8,10 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Nagoya TV Tower](https://qualla.com/nagoya-tv-tower/)
 
-The April 2011 photographs show the upper tower clearly. Trees obscure the lower building, whose glazed elevations and subdivisions are approximate and use documented levels and structural arrangement.
+Trees hide the lower building in the photographs of April 2011. Its two-storey glazed box, the recessed storey below it and the bracing follow open photographs of 2015 and 2020; stairs, annexes and shops at ground level are left out.
 
-Steel bay subdivisions, antenna panel fittings, underdeck joists, equipment and balcony fencing are simplified. The 35 m leg spacing, 90 m and 100 m deck heights, and 178.7 m tip follow published dimensions.
+The 35 m spread of the feet, the decks at 90 m and 100 m and the tip at 178.7 m are published. The width of the lower box (33 m) and of the observation deck (17.5 m), and the way the legs narrow, were measured on open photographs and can be wrong by about a metre.
 
-The untouched GSI DEM5A field controls footing contact. The alternative Terrarium field was sampled before selection and showed a broad high area at the tower. The Japanese elevation field is the higher-resolution ground product and represents modern park grades.
+Lattice screens, broadcast panels, dishes, stairs and the balcony mesh are simplified. The park around the feet follows the laser survey of the Geospatial Information Authority of Japan; the wider elevation data of the viewer shows rooftops there and is corrected by a site grade.
 
-Build: `node content/worldgen/source/places/xn/xn3/nagoya_tv_tower/models/generate-nagoya-tv-tower.mjs`. Add `--check` to verify exact regeneration. 7304 triangles; 3 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/xn/xn3/nagoya_tv_tower/models/generate-nagoya-tv-tower.mjs`. Add `--check` to verify exact regeneration. 18764 triangles; 3 materials; no embedded photographs.

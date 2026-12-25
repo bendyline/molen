@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_24",
-  "inputHash": "sha256:9ca096ab1fdc79857b1b11d592a26b511be05497c5c9e93ab6b16fc2a5560d0b",
-  "placementHash": "sha256:4ac2615b6776dc07ac6e14fef3714b9dac0fd7b08239d5c499216237a09278e4",
+  "inputHash": "sha256:2cd6ce959c8fe4c6e530d5f626272eb9b7d8446e27b27e935e31dea2cf4ac52f",
+  "sourceHash": "sha256:aad40df78d8a8cc9074b431e4b642234d7394a2759f1751de95e7252b47f283f",
+  "runtimeHash": "sha256:c22b88313324df9775c85bdf94fb2310994767ebe491a0197b0adcc24ada5629",
+  "placementHash": "sha256:25b6aaaa7536a2f54e882303e9d0d731901a374247cded75250ec376c43576af",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.24",
     "title": "Sheikh Jaber Causeway · Main Link viaduct 24",
@@ -48,16 +50,22 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184844573950,
-        35185059492620,
-        35185059492600,
-        35185059492640,
-        35185059492610,
-        35185059492630
+        35184844573953,
+        35185059492621,
+        35185059492625,
+        35185059492626,
+        35185059492627,
+        35185059492628,
+        35185059492606,
+        35185059492608,
+        35185059492648,
+        35185059492617,
+        35185059492619,
+        35185059492631
       ],
       "deckHeights": [
-        4.81933,
-        4.24385
+        10.4,
+        10.4
       ],
       "deckEndpoints": [
         [
@@ -72,12 +80,12 @@
       "deckProfile": [
         [
           -14.62063,
-          4.81933,
+          10.4,
           0
         ],
         [
           14.62063,
-          4.24385,
+          10.4,
           0
         ]
       ],
@@ -105,16 +113,22 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35184844573950,
-            35185059492620,
-            35185059492600,
-            35185059492640,
-            35185059492610,
-            35185059492630
+            35184844573953,
+            35185059492621,
+            35185059492625,
+            35185059492626,
+            35185059492627,
+            35185059492628,
+            35185059492606,
+            35185059492608,
+            35185059492648,
+            35185059492617,
+            35185059492619,
+            35185059492631
           ],
           "deckHeights": [
-            4.42112,
-            4.04351
+            10.4,
+            10.4
           ],
           "deckEndpoints": [
             [
@@ -129,12 +143,12 @@
           "deckProfile": [
             [
               -15.00036,
-              4.42112,
+              10.4,
               -25.97191
             ],
             [
               12.70116,
-              4.04351,
+              10.4,
               -26.97911
             ]
           ],
@@ -147,5 +161,69 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.24",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.24",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 78.2,
+    "baseElevation": 0,
+    "groundAtAnchor": 4.27,
+    "siteGrades": [
+      "Sheikh Jaber Causeway north shore motorway embankment"
+    ],
+    "planM2": 873,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185179402708,
+        "osm": "way/807313876",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 30
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 1.29,
+      "gapP95": 4.95,
+      "gapMax": 5.07,
+      "zeroMin": -10.28,
+      "zeroP50": -5.87,
+      "zeroMax": -2.6,
+      "floatingRimShare": 0.61
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 4.27,
+      "gapP50": 1.29,
+      "gapMax": 5.07,
+      "zeroMin": -10.28,
+      "zeroP50": -5.87,
+      "zeroMax": -2.6,
+      "floatingRimShare": 0.61
+    }
+  },
+  "notes": "Plan opened: the two short decks lie on way 687403799 within 0.06 m. The slip road 807313876 now passes under them at 2.6 m with 4.5 m of room; before, the model stood in that road. The north ends sit 0.1 to 0.3 m over the bank. At the south ends the slip road is so near that the bank is cut to 5.5 to 6.2 m below a deck at 10.4 m, and is back at 10.2 m only 10 m behind; the viewer's own approach has to close that wedge. The red rim on three sides shows it."
 }

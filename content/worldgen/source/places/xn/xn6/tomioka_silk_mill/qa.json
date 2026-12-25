@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.tomioka_silk_mill",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-20",
   "reviewedBy": "Claude",
   "inputHash": "sha256:fbde598b3b5beb8c3f9f9be31756b3ef374b3f55da9b8a8c37764bc7b1a41f6a",
@@ -33,42 +33,19 @@
   },
   "captureReportHash": "sha256:c6837dfb0da19c93b1d092da8a4f3ed918218ed639209c76d93fab88eaf92d47",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:ae8774e6e4e915b6a182ff3ed22cd94173f8659a1a3e04bc7c56f064f33006f7",
-    "mapGeometryHash": "sha256:be78392268080d366c709604ccc00509decdb34afea5b733b363f4213647ebff",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:79b0e9ea2b60bfe179cd408a10f5960e369c8b6ecff2ae125bec2af264a2e84d",
-      "descriptorHash": "sha256:b92d2f13cc2da78972b3b7886dbb44fd70869c8b84f04e73795c9120a79f17fd",
-      "heightfieldHash": "sha256:eb5c3edbae3cd3d262ed5793b8f71ea15999a24129a0fa9cb231e72cfffce865",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:79b0e9ea2b60bfe179cd408a10f5960e369c8b6ecff2ae125bec2af264a2e84d",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-29025-12838.png",
-          "hash": "sha256:8f55833d309c8c572e6688171077482786153f3b75c62767eb46ca8f53c82a1c"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-29026-12838.png",
-          "hash": "sha256:a8196483f608878d9b4d15e5e8f467c3ce602a072176b7b49c961beba9444281"
-        }
-      ],
-      "extentMeters": 400,
-      "datum": 166.0464,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/tomioka-silk-mill-source-terrain.png",
-        "hash": "sha256:ae2a77beaa81a422464c557acf1827b4c97e48074ec9dcf22985bbe152736a9f",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Wholehall/roof/longglazedelevations exposed inunchangedfield, no majorbuildingburial; localplinth/reliefalignment andprecisethreshold/footingcontact unsurveyed. All16641values/grid/PNG/tworawtiles immutable; nofit/flatten/reacquire/siteplate."
-      }
-    },
+    "inputHash": "sha256:fbde598b3b5beb8c3f9f9be31756b3ef374b3f55da9b8a8c37764bc7b1a41f6a",
+    "sourceHash": "sha256:4e0b8d45ac62ba0045636427ceacbb0b839124dee94ba43163c76e6083eb1e1d",
+    "runtimeHash": "sha256:622ceaa5a3eb4c7f2054ef20a650aaeb4717a478f3adc67e2906189075ab1b08",
+    "placementHash": "sha256:83a8496d3c9af8c6ccd7cbc24bca0df1dcc1bb2aeb312473995cc034c22a9e2f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "tomioka-silk-reeling-plant",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual standalone Silk-reeling Plant/Q107020325/nativeway427041089, allfour nativeoverallbuildingcontrols. BroadermillsiteQ7818931/siteboundary313782668 anddetachedcocoonwarehouses/residences are not extruded orincluded. Individualauthoritativesourceplacement savedunder earth/source/placements/xn/xn6 andregionalruntimecompile/checkpassed. Inspected finalunchanged400m sourcefield: wholehall/glazedelevations/roofs remain exposed, no majorburial visible; smallfloor/plinth-to-relief mismatches andexactthreshold/footingcontact remain unsurveyed. Flatfloor0 chosenafterfieldfreeze relativefixed166.0464m providerdatum; original16641values/PNG/tworawtiles unchanged, nofit/flatten/reacquire. Preview/replaceFootprint=false explicit."
+    "report": "placement-report.json",
+    "reportHash": "sha256:4162c5510b9dd8315cba3b58331d9890cd5f0cfa6cd1793ae77ca9f9b2dfb910",
+    "notes": "The setting takes away way 427041089 (2,291 m2), the mapped reeling hall, and the model lies along the same axis with a centre offset of 0.2 m; it is wider by its eaves, which gives 0.884. The workshops and warehouses close by on both sides stay; two of them, ways 427041111 and 427041137, touch the eaves with a twentieth of their area. Nothing hangs. Pending because the hall is sunk: the ground lies 2.2 to 3.4 m over its base along the north side, 2.6 to 3.7 m along the south side and up to 4.7 m at the east end, so with eaves at 7.7 m the lower windows disappear for most of the length. The base is taken from a dip outside the southwest corner, drawn at 165.4 m, where the open GSI ground model has 167.8 m; that model shows 167.0 to 167.5 m along the whole hall."
   },
   "fidelityReview": {
     "target": "medium-fi",

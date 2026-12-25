@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.intuit_dome",
+  "inputHash": "sha256:28c1244006a4988e7bbe72fa44cd5aee992ed428342a23e0f745c41d85a35087",
+  "sourceHash": "sha256:7e534bc3dad61e140a5b130c8b8b5d139db4a4b081fb22e829f23994c8f5c5c3",
+  "runtimeHash": "sha256:0bbf63b7978ec1e736def06d949c923ea6660b602ad5961c3afdc4ec7b5a16b2",
+  "placementHash": "sha256:9da0741c5c97fb7e6502b007976ca69c6b5642ec56b5349626390716a6076754",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "inglewood.intuit.dome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "inglewood.intuit.dome",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -90,
+    "baseElevation": 26.6,
+    "groundAtAnchor": 26.79,
+    "siteGrades": [],
+    "planM2": 24503,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.789,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 19.3,
+      "buildings": [
+        {
+          "osm": "way/1209626565",
+          "id": 35185581715397,
+          "areaM2": 30495,
+          "covered": 0.8
+        },
+        {
+          "osm": "way/1323019262",
+          "id": 35185695108094,
+          "areaM2": 7203,
+          "covered": 0.07
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 8.56,
+      "gapP95": 10.57,
+      "gapMax": 13.22,
+      "zeroMin": -0.72,
+      "zeroP50": -0.04,
+      "zeroMax": 0.27,
+      "floatingRimShare": 0.9
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 26.6,
+      "groundAtAnchor": 26.66,
+      "gapP50": 8.52,
+      "gapMax": 13.12,
+      "zeroMin": -0.71,
+      "zeroP50": -0.07,
+      "zeroMax": 0.25,
+      "floatingRimShare": 0.9
+    }
+  },
+  "notes": "The shell lies on way 1209626565, which the record replaces. In the map tiles that outline runs some 40 m further east than the shell and across a mapped road, so the overlap is 0.789 and the centres lie 19.3 m apart; the record now removes the whole mapped building and no generic building is left inside. The red opening faces the northwest, where the footway from the bridge ends. No street runs through the model. The model base lies within 0.72 m of the ground on both terrains; the plan marks the rim as high because the shell leans out over its legs. The parking structure on the south keeps its mapped volume and the shell reaches a little over its edge."
+}

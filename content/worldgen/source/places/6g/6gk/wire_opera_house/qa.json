@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.wire_opera_house",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-17",
   "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
@@ -275,105 +275,19 @@
     "notes": "Opened the street, block and skyline views at noon and late afternoon in economy and high modes, the silhouette, all four architectural details and the fixed-distance transition views of all four detail levels. The broad canopy, shallow dome, attached rear stage and bridge stay readable at a distance. Nearer levels resolve the tube bundles and the bridge’s circles, cross braces and guardrail loops."
   },
   "geographicReview": {
-    "status": "pending",
+    "inputHash": "sha256:e5c71b7e592b3d26e712b55bcb74c39dcaf269ff11b421fd358476868182cec1",
+    "sourceHash": "sha256:768f3aa8d347f9cb63b87cc6bca27feffb6d432f675acded8f29b3cdd90aea51",
+    "runtimeHash": "sha256:d77b964fbf7e0ff241feb90afb18315a59765efd2a94656f0a1dbd770bf4ed7b",
+    "placementHash": "sha256:b2c777fc4e5c92966e98727b80592abf5ca85af815ae89be6548a9cd740c9d36",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
     "placementId": "wire-opera-house",
-    "placementHash": "sha256:971ba48191afda54d89dabf0ecdc93b53d2c458e58397ee3b7d94f51ff958528",
-    "mapGeometryHash": "sha256:cfb0db399d6c112a35e8b4e3537989695ff2c8b76cbfdf67e3433b9924953cb7",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "groundContactVerified": false,
-    "nativePreview": [
-      {
-        "name": "lake-and-bridge",
-        "imageHash": "sha256:e0eae190640da3891f4ebb4a7d4445f3826a9803492d719f624f1092b2ffbe08",
-        "terrain": "Wire Opera House archive review",
-        "localAreaReady": true
-      },
-      {
-        "name": "outer-landing-and-entry",
-        "imageHash": "sha256:7cce339e31d1fc5322323f18d4e2e2ae3ec455971dc34aa3496f2059576ff28a",
-        "terrain": "Wire Opera House archive review",
-        "localAreaReady": true
-      },
-      {
-        "name": "roof-and-north-stage",
-        "imageHash": "sha256:b6886f3afb9b8c0a1d4714dee05c41f4c44b69d75c53075f79f6c70cd169a442",
-        "terrain": "Wire Opera House archive review",
-        "localAreaReady": true
-      }
-    ],
-    "nativeTrial": {
-      "placementHash": "sha256:3303c2adb640b6f3b28f2dc0b9fb2e74c54fa2452a42d7c14698bad58f1a4603",
-      "pairs": [
-        {
-          "name": "lake-and-bridge",
-          "earlier": "sha256:e0eae190640da3891f4ebb4a7d4445f3826a9803492d719f624f1092b2ffbe08",
-          "current": "sha256:2f5d57df31da2d5a2bb1af6db2b9effa59e93f97d2a91f7930a03e10d517e989",
-          "sampledRendererPositions": 65,
-          "renderGradeShift": 0,
-          "earlierModelElevationMeters": 946.8631970955743,
-          "trialModelElevationMeters": 945.7452506318812
-        },
-        {
-          "name": "outer-landing-and-entry",
-          "earlier": "sha256:7cce339e31d1fc5322323f18d4e2e2ae3ec455971dc34aa3496f2059576ff28a",
-          "current": "sha256:527b83c194ab02ee6a61b79cfafe8640727306ee47aee8db39f9bd8f020b3ce8",
-          "sampledRendererPositions": 0,
-          "renderGradeShift": null,
-          "earlierModelElevationMeters": 946.8631970955743,
-          "trialModelElevationMeters": 945.7452506318812
-        }
-      ],
-      "targetBuilding": {
-        "id": 35184403293200,
-        "maskRatio": 0.9977144432155061
-      },
-      "targetBridge": 35184522387760
-    },
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:6c506a4c554b86b60055ecfd3dfbe68ac1cd66c8852785f3a16339280fdc3221",
-      "descriptorHash": "sha256:61ed92980b6690458b9ab270bf1b2f5eb20b7da0383f8540fb50cc28385d032c",
-      "heightfieldHash": "sha256:0d43e41553bbd33454a8cb6083b628a49d494e09976d67bdcd31bc63fa5fa0d4",
-      "status": "source-field-preserved-host-contact-unresolved",
-      "gridFrozenBeforeGeometry": true,
-      "samples": 10201,
-      "originalTiles": 2,
-      "relativeRangeMeters": [
-        -3.0919,
-        26.4634
-      ],
-      "openStreetMapWays": [
-        {
-          "type": "way",
-          "id": 31204368,
-          "version": 8
-        },
-        {
-          "type": "way",
-          "id": 150298906,
-          "version": 2
-        },
-        {
-          "type": "way",
-          "id": 150298928,
-          "version": 3
-        }
-      ],
-      "comparativeProfiles": {
-        "terrarium": [
-          -2.6152,
-          -2.325,
-          -1.6867
-        ],
-        "filteredGedtm30": [
-          1.1092,
-          1.7764,
-          2.6493
-        ],
-        "filteredSource": "https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.082025.4326.1"
-      }
-    },
-    "notes": "The current shared-view overlay confirms the mapped theatre, attached north stage and the entrance approach in plan. The native OSM theatre way 31204368 v8, bridge way 150298928 v3 and connector 150298906 v2 match the stored geometry. In the settled December 17 Protomaps and Terrarium placement view, a generic theatre extrusion obscures the arcade and a second bridge deck overlaps the authored lattice. The scoped trial mask and bridge ID clear those overlaps, but the lake-side supports remain obscured and the authored bridge stops short of the landward path. An independent footpath is grouped with the connector feature. Terrarium reproduced the 10,201 existing terrain samples. At matched south-arcade stations it places grade 1.69–2.62 m below the landing, while CC BY 4.0 filtered GEDTM30 places it 1.11–2.65 m above its corresponding datum. The waterline, footing clearance and approach continuity remain unresolved. The current placement stays an approximate preview pending a supported contact correction."
+    "report": "placement-report.json",
+    "reportHash": "sha256:013978f9e84bf7384186faef1a6723ab67cf5e41ed7ae6e836fddaf1c9aaf94a",
+    "notes": "The round theatre and its stage house cover way 31204368 with an overlap of 0.906 and a centre offset of 1.7 m; the part outside is the entry bridge. The bridge runs south over the lake to the path and ends where the mapped footbridge ends. Until this check the generic theatre block stood inside the model; the record now replaces it. The stage end cuts up to 5.5 m into the hillside in the north. The rim, bridge footings included, ends at least 4.2 m below the terrain, so nothing floats."
   },
   "fidelityReview": {
     "target": "medium-fi",

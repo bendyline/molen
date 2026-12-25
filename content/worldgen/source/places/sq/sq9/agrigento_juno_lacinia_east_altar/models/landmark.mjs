@@ -27,6 +27,9 @@ const p = (x, y, z) => [
   x * site.east[1] + z * site.south[1],
 ];
 
+// Blocks go this far below the sampled ground, so none stands free where another open terrain
+// source has a steeper slope here.
+const FOOTING = 1.1;
 function grade(x, z) {
   const u = x + 7,
     v = z + 17,
@@ -70,7 +73,7 @@ function run(
   z1,
   height,
   seed,
-  { cap, base, depth = 0.38, pace = 1.15 } = {},
+  { cap, base, depth = FOOTING, pace = 1.15 } = {},
 ) {
   const size = z1 - z0;
   const count = Math.max(1, Math.round(size / (pace * [9.4, 4.2, 1.64, 1][tier])));
@@ -132,7 +135,7 @@ function eastSupport(out, tier) {
     const g = grade(halfW - 0.6, center);
     const cap = g + 0.79 + (i % 3) * 0.15;
     run(out, tier, 'courses', halfW - 0.6, 1.2, z0, z1, 0, 26 + i, {
-      base: g - 0.36,
+      base: g - FOOTING,
       cap: tier === 0 ? cap : g + 0.22,
       pace: 1.44,
     });
@@ -170,7 +173,7 @@ function brokenCrown(out, tier) {
       z,
       w,
       d,
-      y - 0.21,
+      y - FOOTING,
       y + h,
       i + 76,
       weathered[i % 5],
@@ -187,7 +190,7 @@ function brokenCrown(out, tier) {
         b,
         w * 0.52,
         d * 0.57,
-        floor - 0.12,
+        floor - FOOTING,
         floor + h * 0.46,
         i + 91,
         weathered[(i + 2) % 5],

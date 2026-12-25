@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.cardiff_bay_barrage",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-20",
   "reviewedBy": "Codex",
   "inputHash": "sha256:972dd802a6556b12cf2a062a34c890a5152980c62dde9323ccafe206258b68f0",
@@ -66,24 +66,19 @@
   },
   "captureReportHash": "sha256:e05fb7b8f0e41c587235cf0d66d543fc9d5795b0e1b5000b36f7eeb281597da5",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:1a7b295a07b1333286c99336506988d70e4799e042faac755ab56271b417c6d9",
-    "mapGeometryHash": "sha256:864eddf8faf37c7d0ed6b0fe4fdc49ec7259a3a3bba6d05b4ccf04390b906c1b",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c2b6e7a7a383a8278939ec24c251def0608606a7b7db4a0853fb61f4f9fd7174",
-      "descriptorHash": "sha256:f4590e1b3eb5913cd405e6be91a4f0ad500ecbe6f37f821aa842d78774e8491d",
-      "heightfieldHash": "sha256:385d7e0848c5f92d064ea770f2a032161724843b6470ef7a42ef1eaf6d4e0c47",
-      "providerDatumMeters": 11,
-      "scopedRelativeRangeMeters": [
-        -10.9492,
-        8.4926
-      ],
-      "rangeBasis": "Unmodified grid samples in local X[-160,915],Z[-205,250]bounding intrinsic waterworks and extended engineered embankment. Full1600mcoastal grid absolute[-686.7588,43.65]/relative[-697.7588,32.65]contains offshore/deep-water artifacts; originals retained. Not a surveyed sea-bed or lock floor, never used to fit architectural levels."
-    },
+    "inputHash": "sha256:8ad24775f9c58cc1b7a52b3687819d65469b5ab396a37300aaadd55a1a155cde",
+    "sourceHash": "sha256:8e5b54ee1b7c98bbfeff0b646c34b0397c517a6a63c54dc509b1c6c14515665e",
+    "runtimeHash": "sha256:b12999e6f46f94120890aef437f8f7c5f3b55270301a0e14a3a6a1de52ffcc92",
+    "placementHash": "sha256:af73888987e5107cf41d797ffd522c9bd62408f3bf8e0f6e9ccdf5da9f779845",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "cardiff-bay-barrage",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Exact native dam1287700755and named three bascule areas1287683082/83/84, original support-frame multipolygons/sector-gate lines, control building90271495/holed gantry and curved crest90311540/laid-rock revetment polygons retained. Native signed Bridge3-to-Bridge1axis heading1.0335568164087545, Bridge2anchor[-3.1665719,51.44650372857143]. Fixed dry Penarth approach node10857143707local[-73.87158,-2.23692]/Y0predates raw terrain. Native park parcels/coastlines are context only; no extrusion of natural ground or neighboring dock locks. PreviewreplaceFootprint:false. DeckY1/lockfloorY-13are independent photographic/nominal engineering estimates; no certified host tide/water/contact claim."
+    "report": "placement-report.json",
+    "reportHash": "sha256:9eed656a1e1f40ccc15867edfdca4ee0defa11f6611f0498a4c9570d985019fa",
+    "notes": "A cutout on the mapped outlines now takes away the control building (way/90271495), the three bascule bridge frames, the holed gantry, the three bridge shelters and the small building on the head of the outer breakwater. The plain setting works on cells of 15 m here and would also have removed two mapped buildings on the crest north-east of the sluices (ways 1287700753 and 1287700754) which the model does not show; they stay. Position is right: bridges, locks, crest road and revetment lie on the mapped ones. Pending because of the ground. Both terrains have no embankment here: under the crest road there is water level (0.07 m) while the underside of the road slab is at 8.7 m, so the road hangs 8.6 m in the air on the bay side for about 400 m, and the foot of the revetment ends 0.93 m above the sea bed level. At the locks the ground is 0.6 to 1.6 m too low, so the control building floats 1.39 to 1.57 m and the foot of the gantry about 1.1 m. West of the locks the approach road is 0.4 to 1.0 m above the ground. The open spans of the raised bridges are meant to be open. It needs the barrage as ground: crest at about 8.7 m along the road and 8.0 m round the locks."
   },
   "fidelityReview": {
     "target": "medium-fi",

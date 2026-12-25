@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bangkok_national_museum",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-14",
   "reviewedBy": "Codex",
   "inputHash": "sha256:bc469e97c46d04956566a75758ecbdece76f406179a4da0731aab7c286595ee9",
@@ -73,32 +73,19 @@
   },
   "captureReportHash": "sha256:d94e092add35475d87ce4cbf3cb62ac07cb59f24b72f9acf9db98c5ffa42ae7e",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:c30c919d399442f6849cf68679a2f338256e89b2cf6f99722e0d6916c4c90878",
-    "mapGeometryHash": "sha256:a30c0efa3e4d674ea8d86241b617a30ce8a450606a5f0567a1ce6b5e2c12a21c",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:aad53e8868632118fe56ff7aa0c687c6f8f5e7a9366153984eb7092a0c5771d2",
-      "descriptorHash": "sha256:cbc454b7639bffe91d1456047da070bd430b06eb635d78a9c64cbb93b40452e4",
-      "heightfieldHash": "sha256:ae38e41e6942fe1656a2fde1558dd032febab5b8399f82aea0a22b6c14de188e",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 50625,
-      "independentSpanMeters": 448,
-      "rawTiles": 2,
-      "source": "Terrarium",
-      "datumElevationMeters": 10.8456,
-      "absoluteHeightRangeMeters": [
-        -5.9123,
-        24.9264
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:6545c2123626eac34b39ec1db7cee33b2f866c7725fd0d7dc0620127dd363404",
+    "sourceHash": "sha256:797296eacd98521527c27bcbdde8ec2b56c670810e780d63f2308f4cab724c55",
+    "runtimeHash": "sha256:e4e7df4747d6770aed103d53d887f413973ac921d49da203753e22f76f7658bf",
+    "placementHash": "sha256:82f2a566e20f300f0a3d284da7c4ab21db73cd1edadcce9926f5f4a6ba84cd90",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "bangkok-national-museum",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The OSM museum relation selects the compound and each building envelope; the Phra Wiman multipolygon supplies both courtyard openings. Reviewed the original unmasked source field and terrain-backed site shots. Coarse composite elevation obscures parts of some lower foundations and the exact historic finished grade is approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:ca31e26d21ec29f40e019838073882f8b4ea474dc6bdb34f9de68e2a3d8ecacb",
+    "notes": "The halls stand on their mapped outlines around the forecourt (overlap 0.87), with the throne hall facing the street side; the cutout takes all 16 mapped museum buildings away and the others stay. The ground is now lower and closer to the truth: an interim site grade brings the forecourt and the throne hall to about 5 m, level with Na Phra That Road in front, where the data had 9 to 11 m; before, most halls stood up to 13 m deep in the ground. The fault that is left is in the model. Its recipe took the floor of every hall from the old elevation data, a false hill, so the halls step up by 11 m from the forecourt to the north wing, while laser heights put the true ground at 2 to 4 m on all sides. No even ground can carry them: on the interim grade the south wing and the small pavilion in the north stand up to 3 to 4 m too deep, and the inner edges of the two northernmost halls hang up to 1 m. The halls need to be built again on one level; then a level grade of about 5.5 m can replace the interim one. The two footways across the plan are the lanes between the halls."
   },
   "fidelityReview": {
     "target": "medium-fi",

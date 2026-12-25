@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.white_house_executive_residence",
+  "inputHash": "sha256:f0ccbf7768e7df6b0248ce4b938747c929a18c316fe13ad77b60772dbf0ed36d",
+  "sourceHash": "sha256:33cd13255d7766f81bd73b1c546ed52df90a8787c51fbe6beb7a06516e7350ef",
+  "runtimeHash": "sha256:50919ca848f237af28ce1d6482a2e215823552f9a03629fe1f13e034606dfb42",
+  "placementHash": "sha256:c1d9e81a2226ca3802c94e68e67af1dc68ced0b1432a891911a622d5d45b1832",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "white-house-executive-residence",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "white-house-executive-residence",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 16.08,
+    "groundAtAnchor": 17.45,
+    "siteGrades": [],
+    "planM2": 1846,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.918,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/257920182",
+          "id": 35184630009014,
+          "areaM2": 1486,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19761182",
+          "id": 52776577894430,
+          "areaM2": 1486,
+          "covered": 1
+        },
+        {
+          "osm": "way/257920185",
+          "id": 35184630009017,
+          "areaM2": 1403,
+          "covered": 1
+        },
+        {
+          "osm": "way/257920157",
+          "id": 35184630008989,
+          "areaM2": 867,
+          "covered": 1
+        },
+        {
+          "osm": "way/257920156",
+          "id": 35184630008988,
+          "areaM2": 417,
+          "covered": 1
+        },
+        {
+          "osm": "way/1445440137",
+          "id": 35185817528969,
+          "areaM2": 210,
+          "covered": 1
+        },
+        {
+          "osm": "way/257920203",
+          "id": 35184630009035,
+          "areaM2": 194,
+          "covered": 1
+        },
+        {
+          "osm": "way/257920173",
+          "id": 35184630009005,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "way/257920202",
+          "id": 35184630009034,
+          "areaM2": 66,
+          "covered": 1
+        },
+        {
+          "osm": "way/884571793",
+          "id": 35185256660625,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/884571790",
+          "id": 35185256660622,
+          "areaM2": 31,
+          "covered": 1
+        },
+        {
+          "osm": "way/449101206",
+          "id": 35184821190038,
+          "areaM2": 24,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184438786128,
+        "osm": "way/66697296",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184610474384,
+        "osm": "way/238385552",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35185151322669,
+        "osm": "way/779233837",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.4,
+      "gapP95": -0.02,
+      "gapMax": 0.62,
+      "zeroMin": -3.09,
+      "zeroP50": -0.45,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 16.2,
+      "groundAtAnchor": 18.37,
+      "gapP50": -0.28,
+      "gapMax": -0.13,
+      "zeroMin": -3.18,
+      "zeroP50": -0.31,
+      "zeroMax": 0.04,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The main house with its round south front and the north portico lies on way 257920182 and its parts (overlap 0.92, centers 0.1 m apart). A cutout takes away the house, the portico roof (way 1445440137) and the two curved south stairs (ways 1425481054 and 1425481055), which the map draws about 5 m from where the model has its own; without it they would stand as two extra blocks. The colonnade on the west and the small buildings on the lawns stay. The curved north drive passes under the portico for 17 m, as it should. The ground is level with the model's zero on the south and about 3 m higher on the north, where the portico is, on both terrains. The rim ends in the ground, except 2 m at the side of the portico that read 0.4 to 0.6 m above the planet ground; this is a slab 2.8 m up, not a wall."
+}

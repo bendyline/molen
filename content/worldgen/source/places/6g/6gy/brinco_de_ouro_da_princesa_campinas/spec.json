@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -47.04337,
-    "latitude": -22.9096
+    "longitude": -47.0433745,
+    "latitude": -22.9095997
   },
   "sourceFacts": {
     "opened": 1953,
@@ -16,67 +16,73 @@
       105,
       68
     ],
-    "osmWay": 794294454
+    "osmFeature": "relation/13958095",
+    "mappedOuterMeters": [
+      172.7,
+      220.4
+    ],
+    "mappedInnerMeters": [
+      127.6,
+      185.5
+    ]
   },
-  "visualBrief": "Low green oval seating bowl around a rectangular football field. Asymmetric high concrete tobogã seating end. Sparse tall floodlight pylons and a shallow covered main side.",
+  "visualBrief": "Oval concrete bowl with one tier of green seats and pale stairs around a grass pitch. On the east side a steep raised stand, the tobogã, leans out over the rim on raked concrete frames. On the west side a flat roof on curved brackets covers the main stand and its cabins. The outer wall is set back under a pale rim that flares outward; four lamp masts stand outside.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The trial long axis follows the approximate pitch direction. The higher tobogã stand occupies the local positive Z end.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z looks south to Avenida Imperatriz Dona Tereza Cristina; +X is east, the side of the raised stand.",
+    "origin": "Area centre of the mapped stadium; the grass lies at y=0.5."
   },
   "referencePages": [
-    "https://portal-adm.campinas.sp.gov.br/sites/default/files/secretarias/arquivos-avulsos/139/2025/07/23-100503/PRT%20Bem%20Viver%202020.pdf#page=213",
-    "https://estadios.com.br/estadio/brinco-de-ouro/",
-    "https://ge.globo.com/sp/campinas-e-regiao/futebol/times/guarani/noticia/2024/10/23/capacidade-do-brinco-de-ouro-casa-do-guarani-passa-de-20-mil-apos-reformas.ghtml",
-    "https://ge.globo.com/sp/campinas-e-regiao/futebol/campeonato-paulista/noticia/2026/02/26/sao-paulo-fecha-acordo-com-guarani-para-mandar-eventual-final-no-brinco.ghtml",
-    "https://whc.unesco.org/en/statesparties/br",
-    "https://mapcarta.com/W794294454",
-    "https://whc.unesco.org/en/statesparties/br"
+    "https://www.openstreetmap.org/relation/13958095",
+    "https://www.openstreetmap.org/way/151945691",
+    "https://commons.wikimedia.org/wiki/Category:Est%C3%A1dio_Brinco_de_Ouro_da_Princesa",
+    "https://estadios.com.br/estadio/brinco-de-ouro/"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from the OpenStreetMap outline and openly licensed photographs.",
   "limitations": [
-    "The sports ground perimeter and size are anchored to named public sources. Stand height, current paint strips and outer paths are modeled from recent visuals; surrounding football property is excluded."
+    "Heights above the pitch (rim 11.5 m, top of the raised stand 30.4 m, roof 12.2 m, masts 42 m) are measured in one open photograph whose camera was fitted to the pitch markings; expect errors of one or two meters.",
+    "Row and stair counts are simplified; lettering, advertising, stairs behind the stands and club buildings are left out."
   ],
   "qaCameras": [
     {
-      "name": "open bowl and pitch",
+      "name": "raised-east-stand",
       "position": [
-        151,
-        167,
-        184
+        -185,
+        100,
+        155
       ],
       "lookAt": [
-        0,
-        9,
+        8,
+        6,
         0
       ],
       "fov": 44
     },
     {
-      "name": "main stand and floodlights",
+      "name": "covered-west-stand",
       "position": [
-        -146,
-        109,
-        -171
+        150,
+        80,
+        -120
       ],
       "lookAt": [
-        0,
-        10,
+        -20,
+        6,
         0
       ],
-      "fov": 43
+      "fov": 44
     },
     {
-      "name": "upper tobogã concrete tiers",
+      "name": "south-rim-street",
       "position": [
-        75,
-        36,
-        103
+        -60,
+        14,
+        205
       ],
       "lookAt": [
-        14,
-        12,
-        54
+        10,
+        6,
+        60
       ],
       "fov": 50
     }
@@ -127,20 +133,20 @@
     }
   },
   "size": [
-    162.1002197265625,
-    38.900001525878906,
-    228.5999984741211
+    175.1667022705078,
+    47.70000076293945,
+    220.38743591308594
   ],
   "actualBounds": {
     "min": [
-      -81.05010986328125,
-      0,
-      -111.19999694824219
+      -85.5967025756836,
+      -6,
+      -110.59371948242188
     ],
     "max": [
-      81.05010986328125,
-      38.900001525878906,
-      117.4000015258789
+      89.56999969482422,
+      41.70000076293945,
+      109.79371643066406
     ]
   },
   "sharedSurfaces": [
@@ -166,10 +172,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8124,
-    "vertices": 16192,
+    "triangles": 8987,
+    "vertices": 18025,
     "materials": 5,
-    "bytes": 683676,
-    "sha256": "sha256:ad01ca0c563499740158dce6803993000b7289feab4919b2c2219205effe903e"
+    "bytes": 760024,
+    "sha256": "sha256:f2950c27da581442dd74f82a5aeb8af54fbc09f5885346563c24e3baed209dfd"
   }
 }

@@ -1,16 +1,14 @@
 # Schaerbeek historic railway station
 
-The retained main station shell combines the nineteenth-century clock-tower wing and later concourse. Rendered foreground paving meets the shortened concourse steps. The square sidewalk, tram routes, rear pedestrian runs, platforms and adjacent Train World buildings remain independently visible.
-
-Roof heights, dormers, window proportions and steps are representative exterior dimensions. Captures use retained level 13 elevation interpolated at level 15. The adjacent museum and platform architectures use native mapped volumes.
+The recipe was written again on 24 December 2026. The earlier model ended at 24.35 m; the photographs show the lantern of the concourse at 37.7 m and the clock tower at 34.4 m, plain sloping gables with stone heads instead of stepped ones, and brick with narrow white stone bands on the whole front.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 957 |
-| district | 2964 |
-| street | 7812 |
-| closeup | 9424 |
+| skyline | 986 |
+| district | 3922 |
+| street | 15724 |
+| closeup | 31276 |
 
-Source sha256:43ecdd99cf674d4d01fe54c0affe0c6af7d1b070154bd1184acb17fee485b979. Runtime sha256:282aa24168e25a0251f256c5e1ec6229ddaa08ab217d91a02a32613e5193f58f.
+Simplified: the platform side, the stair annex behind the old station, and the east wing, which is mirrored from the west one. Museum sheds and platform buildings are native mapped volumes. The square, the tram routes and the paths behind the station stay visible.
 
-[Native geographic placement review](native-placement-review.json)
+[Native geographic placement review of the earlier model](native-placement-review.json)

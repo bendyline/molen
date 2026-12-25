@@ -6,41 +6,44 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.27329,
-    "latitude": -6.85368
+    "longitude": 39.2738243,
+    "latitude": -6.8535744
   },
-  "visualBrief": "Open athletics and football oval with a continuous segmented canopy of white peaks, blue and yellow seating, and pale concrete concourses.",
+  "visualBrief": "A two-tier oval bowl round a red running track under a broad white ring roof of sixty folds with a toothed outer edge. Slender struts zigzag from the folds down to a white ring beam on a raised deck, which stands on V-shaped legs. Orange seats below, blue and green above. Curved ramps climb to the deck at both ends and from the western forecourt.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z follows the long axis of the oval pitch. The signed goal and main access orientation remain open."
+    "front": "Local -X is the entrance side, west. Local -Z is north, the end with the scoreboard.",
+    "origin": "Center of the mapped ovals at the level of the forecourt"
   },
   "sourceFacts": {
-    "pitchLengthMeters": 105,
-    "pitchWidthMeters": 68,
     "announcedSeats": 60000,
-    "opened": 2007
+    "opened": 2007,
+    "mappedOuterLengthMeters": 298,
+    "mappedOuterWidthMeters": 226,
+    "mappedStandFrontLengthMeters": 197,
+    "mappedStandFrontWidthMeters": 117,
+    "estimatedRoofHeightMeters": 32
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from two openly licensed aerial photographs and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.cafonline.com/caf-african-nations-championship/stadiums/",
-    "https://www.temekemc.go.tz/storage/app/media/uploaded-files/PROFILE%20YA%20UWEKEZAJI.pdf#page=24",
-    "https://www.michezo.go.tz/uploads/text-editor/files/MICAS%20SP_1795704664.pdf#page=27",
-    "https://en.reformsports.com/portfolio/benjamin-mkapa-stadium/",
-    "https://mapcarta.com/W665368011",
-    "https://whc.unesco.org/en/statesparties/tz/"
+    "https://commons.wikimedia.org/wiki/File:UwanjaWaTaifaTanzania.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tanzania_National_Main_Stadium.jpg",
+    "https://www.openstreetmap.org/relation/2280626",
+    "https://www.openstreetmap.org/way/665368011",
+    "https://en.wikipedia.org/wiki/Benjamin_Mkapa_Stadium",
+    "https://www.wikidata.org/wiki/Q850225"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      39.27329,
-      -6.85368
+      39.2738243,
+      -6.8535744
     ],
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/665368011",
+    "source": "https://www.openstreetmap.org/relation/2280626",
     "sourceDocument": "site-reference.json",
-    "note": "The named leisure stadium way is distinct from Uhuru Stadium roughly 260 m south and is corroborated by the host municipality. The draft uses the stadium center and leaves signed pitch and entrance orientation open."
+    "note": "The center is that of the two ovals in OpenStreetMap relation 2280626, the outer edge of the roof and the front of the stands. Their long axis runs north to south within a degree, so the heading is 0; local -Z is north and -X the entrance side with the parking field, as two open aerial photographs show. The elevation of 27.5 m is the middle value of both open terrain sets on the streets and yards round the stadium. The terrain inside the grounds is wrong: it runs from 15 to 55 m although the photographs show level yards. The site needs a grade before the stadium can stand right."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,47 +55,40 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "roof": {
+          "membrane": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.25,
-            "roughness": 0.62
+            "metallic": 0.02,
+            "roughness": 0.7
           },
-          "edge": {
+          "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.29,
-            "roughness": 0.65
+            "metallic": 0.08,
+            "roughness": 0.6
           },
           "concrete": {
             "graph": "concrete_plain",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.89
+            "roughness": 0.88
           },
-          "pitch": {
-            "graph": "concrete_plain",
+          "turf": {
+            "localRef": "palette:#ffffff",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.95
-          },
-          "track": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.94
+            "roughness": 0.96
           },
           "seat": {
-            "graph": "metal_painted",
-            "slot": "wall",
-            "metallic": 0.03,
-            "roughness": 0.82
-          },
-          "glazing": {
             "localRef": "palette:#ffffff",
-            "name": "stadium entrance glass",
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
             "slot": "window",
-            "metallic": 0.18,
+            "metallic": 0,
             "roughness": 0.3
           }
         }
@@ -100,86 +96,93 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights were measured in one aerial photograph with a camera fitted to mapped lines; they may be wrong by about 2 m.",
+    "The south stand, hidden by the roof in the photograph, repeats the north stand without its corner openings.",
+    "The ground floor under the deck and the west entrance are simplified.",
+    "The photographs date from 2015 and 2016. Changes made in the later renovation are not shown.",
+    "Seat rows are coarser than the real ones."
   ],
   "qaCameras": [
     {
-      "name": "peaked-canopy-and-track",
+      "name": "roof-and-bowl-from-the-south",
       "position": [
-        153,
-        154,
-        173
+        -153,
+        298,
+        468
       ],
       "lookAt": [
-        0,
-        13,
+        -20,
+        10,
+        20
+      ],
+      "fov": 38
+    },
+    {
+      "name": "west-entrance-and-folded-edge",
+      "position": [
+        -300,
+        34,
+        90
+      ],
+      "lookAt": [
+        -60,
+        14,
         0
       ],
       "fov": 46
     },
     {
-      "name": "entry-concourses",
+      "name": "tiers-and-track-from-the-stand",
       "position": [
-        42,
-        9,
-        167
+        -62,
+        20,
+        70
       ],
       "lookAt": [
-        0,
-        16,
-        35
+        20,
+        10,
+        -60
       ],
-      "fov": 56
+      "fov": 62
     },
     {
-      "name": "blue-and-yellow-bowl",
+      "name": "south-ramps-and-v-legs",
       "position": [
-        -107,
-        183,
-        -125
+        -96,
+        14,
+        214
       ],
       "lookAt": [
-        0,
+        -14,
         12,
-        0
+        130
       ],
-      "fov": 46
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    196.935791015625,
-    38.615447998046875,
-    241.8000030517578
+    304.0105514526367,
+    32.98059684038162,
+    319.5106201171875
   ],
   "actualBounds": {
     "min": [
-      -98.435791015625,
-      0,
-      -120.9000015258789
+      -190.41055297851562,
+      -0.8305953145027161,
+      -159.75531005859375
     ],
     "max": [
-      98.5,
-      38.615447998046875,
-      120.9000015258789
+      113.5999984741211,
+      32.150001525878906,
+      159.75531005859375
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
@@ -197,10 +200,10 @@
     }
   ],
   "mesh": {
-    "triangles": 14806,
-    "vertices": 29612,
-    "materials": 6,
-    "bytes": 1247436,
-    "sha256": "sha256:14085e1ced67bb2cf8eee233a3254b0bc41bab959bec31b85b1d9aa62e423fc3"
+    "triangles": 15762,
+    "vertices": 31524,
+    "materials": 5,
+    "bytes": 1327208,
+    "sha256": "sha256:a129e7f3307e5ab6dbbb1d24dd5ad85486e7165ac7476c57c8523cdcaf4f1f03"
   }
 }

@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.boughton_house",
+  "inputHash": "sha256:fb5a38659885f2cfae1e57a2a18b13fa6d07fe9d8052a0ad274e85aecb8274f0",
+  "sourceHash": "sha256:b9a953e248ba3962c252d7397e4bbce56fba1bc72ff44222c1aa83a885b5f1e1",
+  "runtimeHash": "sha256:3a4979b99e12f4736c6ad1f4971014dd7f5f84fe2b65476fbf7959007f8b30e7",
+  "placementHash": "sha256:0de01fde124a3de55b40710813245f732c2ec18d87db45154015ba79757ceca6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "boughton-house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "boughton-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 77.59,
+    "groundAtAnchor": 78.38,
+    "siteGrades": [],
+    "planM2": 3259,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.939,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/1412406",
+          "id": 52776559545654,
+          "areaM2": 3061,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.57,
+      "gapP95": -0.42,
+      "gapMax": -0.36,
+      "zeroMin": -3.78,
+      "zeroP50": -0.68,
+      "zeroMax": 0.53,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 77.24,
+      "groundAtAnchor": 78.12,
+      "gapP50": -1.81,
+      "gapMax": -0.3,
+      "zeroMin": -2.56,
+      "zeroP50": -0.91,
+      "zeroMax": 0.59,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped house (relation 1412406, 3,061 m2) goes and the model stands on the same outline with its open court (IoU 0.94, 0.1 m off centre); the detached stable range to the east stays. The north front stands at the ground (floor 0.0 to 0.5 m above it) and no part of the rim floats: the base is 0.4 to 4.7 m in the ground. The terrain rises to the south-east, so the back corner of the low service range there is buried to 3.8 m above floor level on the planet terrain and 2.6 m on the regional one; that is a back corner without the entrance. Uncertain: whether the park really rises that much there."
+}

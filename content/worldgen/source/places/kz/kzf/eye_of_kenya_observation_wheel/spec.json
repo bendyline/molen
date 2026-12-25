@@ -6,39 +6,39 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 36.79662,
-    "latitude": -1.20833
+    "longitude": 36.796618,
+    "latitude": -1.208333
   },
-  "visualBrief": "White circular wheel with open radial spokes, red braces and enclosed gondolas around the edge.",
+  "visualBrief": "Two white rims with twenty lattice spokes and rings of double ties. Forty glass cabins with green floors and caps hang outside the rim on double arms. Two towers of four leaning round legs, red at the top and bottom and white between, carry the hub, and red drive units grip the rim on both sides.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "The wheel lies in the local X–Y plane. Local +Z is its modeled boarding side. The signed wheel plane remains open."
+    "origin": "Boarding ground below the hub, at the center of the mapped outline",
+    "note": "The wheel turns in the local X-Y plane. Local +Z faces the footpaths in the south-southwest."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 60,
     "enclosedGondolas": 40,
     "opened": 2019
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Meter-scale model from one public-domain photograph, the published height and the mapped outline.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Eye_of_the_city_at_2_rivers_mall_in_Kenya.jpg",
+    "https://coasterpedia.net/wiki/File:Eye_of_Kenya_(Two_Rivers_Theme_Park)_2021_01.jpg",
     "https://funscapesgroup.com/eye-of-kenya/",
-    "https://www.constructionkenya.com/6864/two-rivers-mall-ferris-wheel/",
-    "https://yapptotos.com/listings/two-rivers-mall-nairobi-kenya-two-rivers-mall/",
-    "https://mapcarta.com/W963928422",
-    "https://whc.unesco.org/en/statesparties/ke/"
+    "https://www.openstreetmap.org/way/963928422"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      36.79662,
-      -1.20833
+      36.796618,
+      -1.208333
     ],
+    "heading": -0.448,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/963928422",
     "sourceDocument": "site-reference.json",
-    "note": "The individual mapped wheel beside the carousel and Two Rivers Lake is approximately 340 m northeast of the mall. The operator confirms this is the Eye of Kenya at Two Rivers Theme Park. The actual axle orientation and foundation grade remain open."
+    "note": "The mapped outline of the wheel fixes position and heading; see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,109 +50,125 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "rim": {
-            "graph": "metal_painted",
+          "frame": {
             "slot": "trim",
-            "metallic": 0.31,
+            "graph": "metal_painted",
             "roughness": 0.55
           },
-          "brace": {
-            "graph": "metal_painted",
+          "leg": {
             "slot": "wall",
-            "metallic": 0.29,
-            "roughness": 0.63
-          },
-          "cabin": {
             "graph": "metal_painted",
-            "slot": "wall",
-            "metallic": 0.22,
-            "roughness": 0.54
-          },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "observation cabin glazing",
-            "slot": "window",
-            "metallic": 0.2,
-            "roughness": 0.26
+            "roughness": 0.6
           },
           "base": {
-            "graph": "concrete_plain",
             "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.89
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "cabin glass",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
+      }
+    },
+    "surfaces": {
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55
+      },
+      "leg": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.6
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.9
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "cabin glass",
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The wheel does not turn.",
+    "The boarding deck and the footings are estimates.",
+    "The rides and buildings around the wheel are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "wheel-and-cabins",
+      "name": "from-the-park",
       "position": [
-        67,
+        21,
+        2.5,
+        74
+      ],
+      "lookAt": [
+        1,
+        28,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "towers-and-drive-units",
+      "position": [
+        34,
+        4,
+        34
+      ],
+      "lookAt": [
+        2,
+        17,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "hub-and-cabins",
+      "position": [
+        -52,
+        46,
+        30
+      ],
+      "lookAt": [
+        0,
         32,
-        96
-      ],
-      "lookAt": [
-        0,
-        27,
         0
       ],
-      "fov": 45
-    },
-    {
-      "name": "gondolas-and-supports",
-      "position": [
-        23,
-        9,
-        61
-      ],
-      "lookAt": [
-        0,
-        22,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "radial-rim",
-      "position": [
-        -48,
-        50,
-        -76
-      ],
-      "lookAt": [
-        0,
-        29,
-        0
-      ],
-      "fov": 46
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    59.365089416503906,
-    60,
-    22.800000190734863
+    58.10948944091797,
+    63.5979437828064,
+    22.399999618530273
   ],
   "actualBounds": {
     "min": [
-      -29.682544708251953,
-      0,
-      -11.300000190734863
+      -29.054744720458984,
+      -3.5999999046325684,
+      -11.199999809265137
     ],
     "max": [
-      29.682544708251953,
-      60,
-      11.5
+      29.054744720458984,
+      59.99794387817383,
+      11.199999809265137
     ]
   },
   "sharedSurfaces": [
@@ -173,10 +189,14 @@
     }
   ],
   "mesh": {
-    "triangles": 8620,
-    "vertices": 20838,
+    "triangles": 11574,
+    "vertices": 22796,
     "materials": 4,
-    "bytes": 856392,
-    "sha256": "sha256:4583051d2803344b6c20ca82b14de4c097783e021456763699113f794921bb31"
+    "bytes": 962356,
+    "sha256": "sha256:bb904e6b7d416b1dca86f8c966c8e8ec4ec7b7fb4324b6fbbfc1a255c22de45f"
+  },
+  "mediumFiContext": {
+    "scale": 1,
+    "groundY": 0
   }
 }

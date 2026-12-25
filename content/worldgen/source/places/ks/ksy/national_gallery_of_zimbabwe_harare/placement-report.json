@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_gallery_of_zimbabwe_harare",
+  "inputHash": "sha256:ad3bdc8ae07be8c0961f5f4af4dfdf0eddd6a07482ee95d72e275d1e6a48d03a",
+  "sourceHash": "sha256:f81607f69f5c9c147c59bc6e7439d5e8633b9a327c5a7b4ca0f3443a979c0cec",
+  "runtimeHash": "sha256:1efc52d06dce158e0fbc699ea07c4ba8297f85b76cd59c94d7562fa0a9602847",
+  "placementHash": "sha256:48d6b94b6ffa260184ef56abd55d858a565f703eb81d36257652e3d0536141ff",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "harare.national-gallery-of-zimbabwe",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "harare.national-gallery-of-zimbabwe",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 13.9,
+    "baseElevation": 1488.7,
+    "groundAtAnchor": 1488,
+    "siteGrades": [
+      "National Gallery of Zimbabwe, Harare, front street and the block east of it"
+    ],
+    "planM2": 2520,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.954,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/297170048",
+          "id": 35184669258880,
+          "areaM2": 2405,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.6,
+      "gapP95": -4.58,
+      "gapMax": -4.57,
+      "zeroMin": 0.69,
+      "zeroP50": 0.7,
+      "zeroMax": 0.73,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1488.7,
+      "groundAtAnchor": 1488,
+      "gapP50": -4.6,
+      "gapMax": -4.57,
+      "zeroMin": 0.69,
+      "zeroP50": 0.7,
+      "zeroMax": 0.73,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped outline of way 297170048 with an overlap of 0.954 and a centre offset of 0.2 m; its front with the pool looks on Julius Nyerere Way, the notched rear on Harare Gardens, and no road crosses it. A site grade takes away the false hill that the open terrain had over the block to the east: the ground under the gallery is level at 1488.0 m and joins the street in front, which reads 1487 to 1488 m there. The floor now stands at 1488.7 m, 0.69 to 0.73 m above that ground along the whole rim, as the steps and the low rim at the sidewalk were modeled for; before, it stood up to 4.8 m above it in the west and 3.9 m below it in the east. The foundation reaches at least 4.4 m into the ground on both terrains."
+}

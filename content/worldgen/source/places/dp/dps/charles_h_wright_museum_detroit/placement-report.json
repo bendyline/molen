@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.charles_h_wright_museum_detroit",
+  "inputHash": "sha256:4110786c4ec283351988058115b68bbfee0d1b1ed6b27faf95e61878d3e2deb3",
+  "sourceHash": "sha256:24d28cddc9009efd890e21a34965dc4d75c306308d51f84267477c1071c9d7da",
+  "runtimeHash": "sha256:609a5524bf3e709122c2dd32eb759b56d7569a56f149352b3b626b718115b2ee",
+  "placementHash": "sha256:771cbafffd98637252182acb3e4c591dc0e5bb07ff1bebe9139f9b3cf5eceb5a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "charles.h.wright.museum.detroit",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "charles.h.wright.museum.detroit",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 26.7,
+    "baseElevation": 192.35,
+    "groundAtAnchor": 190.87,
+    "siteGrades": [],
+    "planM2": 5170,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.923,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/68957303",
+          "id": 35184441046135,
+          "areaM2": 4794,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.96,
+      "gapP95": 2.17,
+      "gapMax": 2.45,
+      "zeroMin": -0.45,
+      "zeroP50": 1.02,
+      "zeroMax": 1.83,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 192.32,
+      "groundAtAnchor": 190.94,
+      "gapP50": -1.54,
+      "gapMax": 2.49,
+      "zeroMin": -0.48,
+      "zeroP50": 1.43,
+      "zeroMax": 2.3,
+      "floatingRimShare": 0.07
+    }
+  },
+  "notes": "Plan overlap with the mapped building is 0.92 and both bridges run along the mapped footbridges, which they replace. The street end of the south bridge sets the height. The open terrain is 0.5 m above to 1.8 m below model zero round the rim because the lawn is sunken, and the foundation reaches 3 m down. Only the undersides of the bridges hang free."
+}

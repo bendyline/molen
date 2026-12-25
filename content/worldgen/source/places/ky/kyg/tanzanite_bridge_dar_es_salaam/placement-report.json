@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tanzanite_bridge_dar_es_salaam",
+  "inputHash": "sha256:e8a2a091cc91dfadd45c2350ea274b6d55b1168e5318858a96b3b4a53506c177",
+  "sourceHash": "sha256:b56744908d64876446df439f02fc7af48cc9ac724b19271ac8c0164c0da19685",
+  "runtimeHash": "sha256:cd5107c88bd4482c5a2151f8a1371ce785c081c28a2d3cb3304bf61d1e0c8bb2",
+  "placementHash": "sha256:e5e8df5a2477033c5211a2cce20db3369086a3edd38e5788c01608ad94920a9d",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tanzanite.bridge.dar.es.salaam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tanzanite.bridge.dar.es.salaam",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 105.4,
+    "baseElevation": -3,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 25763,
+    "footprint": {
+      "mappedIdentity": "way/890224450",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.97,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 9.57,
+      "gapP95": 15.89,
+      "gapMax": 16.34,
+      "zeroMin": -7.77,
+      "zeroP50": -3.08,
+      "zeroMax": -2.77,
+      "floatingRimShare": 0.79
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": -3,
+      "groundAtAnchor": 0.03,
+      "gapP50": 9.59,
+      "gapMax": 16.34,
+      "zeroMin": -8.41,
+      "zeroP50": -3.03,
+      "zeroMax": -3,
+      "floatingRimShare": 0.78
+    }
+  },
+  "notes": "The deck lies over the mapped bridge of way 890224450 from landing to landing, with both carriageways and both walkways inside it, and follows the turn at the southern end. The record replaces those four ways and no other road crosses the model. The rim count of 0.79 above ground is the open deck over water: pile caps, piers and both abutments go 2.8 m or more below the ground of both terrains, and the road meets the ground at both landings within about 1.5 m."
+}

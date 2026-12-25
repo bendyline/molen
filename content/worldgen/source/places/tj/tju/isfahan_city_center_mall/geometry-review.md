@@ -1,16 +1,15 @@
-# Isfahan City Center mall exterior review
+# Isfahan City Center mall geometry review
 
-The main Isfahan City Center retail shell follows the exact retained W194432899 footprint across the tile seam. The concave public court stays open, and the glass-fronted entrances at the court and west frontage follow visible terrain. All 45 footing controls are embedded and both sets of five entry points meet rendered grade within 4 cm. The separate buildings, public court landscaping and connecting drives remain in the native map.
+2026-12-24. The model was built anew from open photographs. The earlier one had bands of windows round the whole building, no drum and no corner towers. The photographs show closed walls.
 
-The model represents the completed mall exterior, including representative roof lights, glazing and entrance panels. The region’s retained terrain and the modeled door heights approximate the site. The adjacent mixed-use towers and interiors are outside the mall model scope.
+## Measures
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 519 |
-| district | 3525 |
-| street | 14757 |
-| closeup | 16677 |
+- Walls follow the mapped outline of way 194432899. The court edge carries the glass halls, the walls above stand about 9 m behind it.
+- Walls up to 27 m over the anchor, step beside the entrance 18.6 m, raised roof 30.4 m, highest plant room 36 m.
+- Drum 29.4 m wide, glass up to 29.4 m, cap 34.6 m wide up to 33 m. Corner towers 18.7 m wide and 29.1 m high.
+- Glass halls 5.6 m high at the canopy, roof up to 9.6 m, two window rows above.
+- The site falls from 7.7 m in the northwest to 3.3 m under the anchor in the court. The foundation goes to 14.25 m under the anchor. Both older entrances keep their height on the measured ground.
 
-Source sha256:675b313d0e4597b92e4520a1f6f13df556ffba69029de6bf11a72aec3c8969b7. Runtime sha256:d8058cecbda6b8c4a319b9445c7b13fc11195a4dcd9681c5c1be88fc496c2dfa.
+## Levels
 
-[Native geographic placement review](native-placement-review.json)
+The closeup and street levels have panel tints, diamond patterns, letters, mullions and roof units. The district level keeps window rows, canopies, screen and roof lights. The skyline level keeps walls, court, drum, towers, step and raised roof.

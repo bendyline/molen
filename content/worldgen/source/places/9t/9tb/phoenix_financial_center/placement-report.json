@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.phoenix_financial_center",
+  "inputHash": "sha256:3fdd32ba976c4984f567f08440376aaab56945b57f5a158572d144926bf87dfb",
+  "sourceHash": "sha256:6f767e1ec87a8328610b53693dccddd12375210c9100eeb5468e866cc8859546",
+  "runtimeHash": "sha256:2ba07aed640320cdc7ffea5580b9c6291f668bfe8b7580964173cc9704ea437c",
+  "placementHash": "sha256:1644e8a7ff07bcc659709c1732ac7dd4caef41293976f38e7ad4a56a60213723",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "phoenix.financial.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "phoenix.financial.center",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 336.84,
+    "groundAtAnchor": 336.84,
+    "siteGrades": [],
+    "planM2": 3098,
+    "footprint": {
+      "mappedIdentity": "way/148399826",
+      "overlapIoU": 0.902,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/148399826",
+          "id": 35184520488658,
+          "areaM2": 1343,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/125118973",
+          "id": 35184497207805,
+          "areaM2": 849,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/125118972",
+          "id": 35184497207804,
+          "areaM2": 848,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/963291000",
+          "id": 35185335379832,
+          "areaM2": 159,
+          "covered": 1
+        },
+        {
+          "osm": "way/963290999",
+          "id": 35185335379831,
+          "areaM2": 147,
+          "covered": 1
+        },
+        {
+          "osm": "way/963290998",
+          "id": 35185335379830,
+          "areaM2": 93,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.36,
+      "gapP95": -1.25,
+      "gapMax": -1.25,
+      "zeroMin": -0.15,
+      "zeroP50": 0.04,
+      "zeroMax": 0.15,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 336.87,
+      "groundAtAnchor": 336.87,
+      "gapP50": -1.33,
+      "gapMax": -1.23,
+      "zeroMin": -0.19,
+      "zeroP50": 0.07,
+      "zeroMax": 0.17,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower covers way 148399826 to 99 percent, the pavilions cover ways 125118972 and 125118973 to 93 and 94 percent, and the penthouses their three mapped parts. The overall overlap is 0.90 with a centre offset of 1.5 m, because the north fins and the west end reach up to two metres past the drawn line. No street or path crosses the model. The foundation ends at least 1.2 m below both open terrains along the whole rim. The two low curved buildings on the east of the court stay mapped."
+}

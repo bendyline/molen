@@ -9,22 +9,22 @@
     "longitude": 2.39419,
     "latitude": 48.89191
   },
-  "visualBrief": "Park-side mineral hill with silver plate folds, a southern ridge screen, roof belvédère and separate lower and upper public entries.",
+  "visualBrief": "Concert hall as a folded aluminium hill that can be walked up, with a pattern of dark birds on grey plates. A tall screen closes its south side: three creased plates, a ledge that curves out over the forecourt and, under it, dark polished steel folds. A raised forecourt with a bird-patterned edge stands over the lower entrance, with wide steps from the square and a long ramp from the Porte de Pantin.",
   "size": [
-    128.80500030517578,
-    50.75,
-    311.6292953491211
+    133.24989318847656,
+    53.79999923706055,
+    317.2096176147461
   ],
   "actualBounds": {
     "min": [
-      -56,
+      -57.24989318847656,
       -1.25,
-      -89.4000015258789
+      -91.2096176147461
     ],
     "max": [
-      72.80500030517578,
-      49.5,
-      222.2292938232422
+      76,
+      52.54999923706055,
+      226
     ]
   },
   "nativeAxes": {
@@ -33,9 +33,9 @@
     "origin": "East/south site frame at 51.3 m NGF"
   },
   "sourceFacts": [
-    "The operator gives nominal heights of 37 m for the roof belvédère and 52 m for the building. IGN BD TOPO photogrammetry locates the screen at 100.8 m NGF, the highest sampled roof fold at 86.6 m NGF and the upper public terrace at 63.1 m NGF.",
-    "Two separate entries serve the lower park-level public foyer and the upper concert hall. The monumental external stair and Porte de Pantin ramp converge at Level 3.",
-    "Pearly aluminium in varied neutral grey, darker folded recesses and a pale mineral roof reflect operator and architect daylight photography."
+    "A Senate report of 2012 gives a body 37 m high, a vertical screen that peaks at 52 m and a swirling front of stainless steel. The IGN LiDAR HD surface puts the top of the screen at 47 to 52 m above the 51.3 m datum and the paved belvedere near 37 to 39 m.",
+    "The roof is a net of 44 corners and 62 plates fitted to the LiDAR surface with a median error of 0.2 m. The zigzag path up the north slope, the awning on the north-west corner, the forecourt, the steps and the ramp follow the same grid and the IGN orthophoto.",
+    "The south front was measured in an open photograph of July 2026: the narrow light plate between two creases, the ledge with its dark underside, the opening that rises to the east and the horizontal steel folds behind the forecourt."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -56,17 +56,13 @@
     }
   ],
   "referencePages": [
-    "https://www.jeannouvel.com/en/projects/philharmonie-de-paris/",
-    "https://philharmoniedeparis.fr/fr/informations-pratiques/le-lieu",
-    "https://deneb.philharmoniedeparis.fr/uploads/documents/5ff599c908a2e_dp_philharmonie_-_f.pdf#page=6",
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://commons.wikimedia.org/wiki/File:Philharmonie_de_Paris_in_July_2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:19e_arrondissement_et_La_Villette,_2026_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:La_Philharmonie_de_Paris_(20192922398).jpg",
     "https://www.senat.fr/rap/r12-055/r12-0554.html",
-    "https://commons.wikimedia.org/wiki/Monuments_historiques_in_Paris_XIXe_arrondissement",
-    "https://mapcarta.com/W21502894",
-    "https://data.geopf.fr/wms-r",
-    "https://www.data.gouv.fr/datasets/bd-topo/",
-    "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?resource=ign_rge_alti_wld",
-    "https://deneb.philharmoniedeparis.fr/uploads/documents/6130dd42ab78b_BROCHURE-HANDICAP-accessible-2020.pdf",
-    "https://philharmoniedeparis.fr/en/practical-info/location"
+    "https://www.openstreetmap.org/way/21502894"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -83,52 +79,53 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Model represents the public exterior with simplified folded surfaces and panel tints. Full-resolution aluminium bird-shaped tilework, interior and illumination programs are omitted.",
-    "Roof switchback detail, stair railings and roof perimeter are simplified from mapped plan and daylight evidence.",
-    "The neighboring Cité de la Musique, independent follies, park paths and transport stay in the native map."
+    "No open photograph shows the east side. The free end of the screen over the ring-road side, its sloping lower edge and the fold along the street are estimates below the LiDAR outline.",
+    "The birds are scattered by rule, larger and fewer at the far levels; the real cladding has several hundred thousand small tiles in four greys. Interior and light programme are left out.",
+    "The steel folds are painted bands, because the materials do not mirror the sky. The lower entrance behind the steps is simplified.",
+    "The neighbouring Cité de la Musique, the red park pavilions, paths and roads stay in the map."
   ],
   "qaCameras": [
     {
       "name": "south-entrance-and-ridge",
       "position": [
-        -108,
-        42,
-        175
+        -36,
+        5,
+        188
       ],
       "lookAt": [
-        4,
-        20,
-        45
+        8,
+        25,
+        70
       ],
-      "fov": 47
+      "fov": 42
     },
     {
       "name": "park-fold-and-plaza",
       "position": [
-        -123,
-        17,
-        30
+        -118,
+        24,
+        84
       ],
       "lookAt": [
-        -15,
-        19,
-        29
+        -6,
+        20,
+        38
       ],
       "fov": 47
     },
     {
       "name": "north-roof-and-park",
       "position": [
-        -135,
-        123,
-        -168
+        -122,
+        92,
+        -138
       ],
       "lookAt": [
-        1,
-        18,
-        25
+        2,
+        14,
+        2
       ],
-      "fov": 47
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -145,8 +142,14 @@
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "metallic": 0.38,
-        "roughness": 0.48
+        "metallic": 0.2,
+        "roughness": 0.52
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.3,
+        "roughness": 0.3
       },
       "roof": {
         "slot": "roof",
@@ -173,8 +176,14 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.38,
-            "roughness": 0.48
+            "metallic": 0.2,
+            "roughness": 0.52
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.3
           },
           "roof": {
             "slot": "roof",
@@ -202,8 +211,14 @@
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "metallic": 0.38,
-            "roughness": 0.48
+            "metallic": 0.2,
+            "roughness": 0.52
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.3
           },
           "roof": {
             "slot": "roof",
@@ -226,10 +241,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8367,
-    "vertices": 23349,
+    "triangles": 19157,
+    "vertices": 56283,
     "materials": 4,
-    "bytes": 943736,
-    "sha256": "sha256:d74e91166194cf099ab45c3df50131a98e99089753b853237400e683d4dde747"
+    "bytes": 2258844,
+    "sha256": "sha256:ab3184184c277ed8fd478df82663ed4c2eee0f856eea93be720804f8adc1f858"
   }
 }

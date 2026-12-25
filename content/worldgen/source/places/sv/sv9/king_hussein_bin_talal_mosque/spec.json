@@ -9,40 +9,49 @@
     "longitude": 35.8228,
     "latitude": 31.98569
   },
-  "visualBrief": "Square limestone mosque with four square towers, broad pointed arches, inset courts, and low crenellated parapets.",
+  "visualBrief": "Square limestone mosque like a fort. Four square minarets with open timber galleries and small copper domes stand at the corners, joined by crenellated walls with broad pointed arches. The entrance front has seven open arches over a terrace with steps; two arcaded courts lie behind it, and the prayer hall with a larger copper dome fills the qibla side.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces northeast toward the geotagged exterior approach view."
+    "origin": "Floor of the arcades at the middle of the mapped outline",
+    "note": "+Z is the entrance front and looks north-northwest. -Z is the qibla wall, +X the west side."
   },
   "sourceFacts": {
     "mainMinaretCount": 4,
     "inaugurated": 2006,
-    "publishedSiteAltitudeMeters": 1013
+    "publishedSiteAltitudeMeters": 1013,
+    "capacityWorshippers": 5500
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model from the mapped outline, the four mapped minarets and measurements in openly licensed photographs.",
   "referencePages": [
-    "https://www.archnet.org/sites/7087",
+    "https://www.openstreetmap.org/way/199813599",
+    "https://en.wikipedia.org/wiki/King_Hussein_Mosque",
     "https://rhc.jo/en/news/his-majesty-inaugurates-king-hussein-ben-talal-mosque",
     "https://www.sup.pvt.jo/en/king-hussein-bin-talal-mosque",
-    "https://alfozan.com/sites/default/files/2022-11/The%20Moment%20and%20The%20Place.pdf#page=197",
-    "https://commons.wikimedia.org/wiki/File:King_Hussein_Bin_Talal_Mosque_-_panoramio.jpg",
-    "https://tours.safrita.com/en/explore-jordan/king-hussein-bin-talal-mosque",
-    "https://mapcarta.com/W199813599",
-    "https://whc.unesco.org/en/statesparties/jo/"
+    "https://www.archnet.org/sites/7087",
+    "https://commons.wikimedia.org/wiki/File:Al_Hussein_Grand_Mosque,_Amman.jpg",
+    "https://commons.wikimedia.org/wiki/File:Afghan_men_take_a_tour_of_the_King_Hussein_mosque_in_Amman,_Jordan,_April_21,_2011_110421-M-GW940-060.jpg",
+    "https://commons.wikimedia.org/wiki/File:Afghan_men_pose_of_a_group_photograph_at_the_entrance_of_the_King_Hussein_mosque_in_Amman,_Jordan,_April_21,_2011_110421-M-GW940-068.jpg",
+    "https://commons.wikimedia.org/wiki/File:Afghan_men_take_a_tour_of_the_King_Hussein_mosque_in_Amman,_Jordan,_April_21,_2011_110421-M-GW940-066.jpg",
+    "https://commons.wikimedia.org/wiki/File:Arches_line_the_hallways_of_the_King_Hussein_mosque_in_Amman,_Jordan,_April_21,_2011_110421-M-GW940-065.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Hussein_Mosque_-_Al_Hussein_Public_Parks.jpg",
+    "https://commons.wikimedia.org/wiki/File:Amman%27s_King_Hussein_mosque_at_night.jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Hussein_Mosque_out_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Hussein_Mosque_out_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Hussein_Mosque_out_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:King_Hussein_Mosque_out_(5).jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview-proposal",
     "anchor": [
       35.8228,
       31.98569
     ],
-    "heading": 2.5,
+    "heading": 3.4718900084265085,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/199813599",
     "sourceDocument": "site-reference.json",
-    "note": "The named mosque polygon and Royal Court identify this precinct in Al Hussein Public Parks. A geotagged exterior view just northeast of the polygon supplies a signed viewing ray. The approach-door position and yaw need confirmation against the mapped precinct outline. The Royal Automobile Museum and other park attractions remain separate."
+    "note": "The walls lie on the mapped outline and the four minarets on their mapped points. The entrance front looks north-northwest to the mapped footpath on its axis; the prayer hall lies on the qibla side."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -99,71 +108,115 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Heights were measured in photographs and are good to about half a meter.",
+    "The qibla wall and the hall roofs are not shown clearly in any open photograph; that wall has plain blind arches.",
+    "The size of the two courts and of the covered way between them is estimated.",
+    "Interior, planting and inscriptions are left out."
   ],
   "qaCameras": [
     {
-      "name": "four-corner-minarets",
+      "name": "four-minarets-from-the-north-east",
       "position": [
-        99,
-        59,
-        109
+        -95,
+        48,
+        115
       ],
       "lookAt": [
         0,
         10,
         0
       ],
-      "fov": 50
+      "fov": 48
     },
     {
-      "name": "approach-arches-and-crenellations",
+      "name": "entrance-front",
       "position": [
-        -16,
-        8,
-        77
-      ],
-      "lookAt": [
-        0,
-        14,
-        17
-      ],
-      "fov": 47
-    },
-    {
-      "name": "inset-prayer-courtyards",
-      "position": [
-        -95,
-        82,
-        -92
+        4,
+        2,
+        104
       ],
       "lookAt": [
         0,
         16,
-        0
+        30
       ],
-      "fov": 52
+      "fov": 62
+    },
+    {
+      "name": "north-east-minaret-and-flank",
+      "position": [
+        -78,
+        2,
+        74
+      ],
+      "lookAt": [
+        -34,
+        20,
+        12
+      ],
+      "fov": 58
+    },
+    {
+      "name": "courts-and-dome-from-above",
+      "position": [
+        -20,
+        88,
+        92
+      ],
+      "lookAt": [
+        0,
+        6,
+        -6
+      ],
+      "fov": 48
+    },
+    {
+      "name": "qibla-side",
+      "position": [
+        84,
+        30,
+        -112
+      ],
+      "lookAt": [
+        0,
+        12,
+        -12
+      ],
+      "fov": 48
+    },
+    {
+      "name": "eastern-court",
+      "position": [
+        -34,
+        2,
+        30
+      ],
+      "lookAt": [
+        -16,
+        8,
+        2
+      ],
+      "fov": 74
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    88.5999984741211,
-    35.25000047683716,
-    83.29999923706055
+    92.69999694824219,
+    50.68000078201294,
+    98.54999923706055
   ],
   "actualBounds": {
     "min": [
-      -44.29999923706055,
-      -3.4000000953674316,
-      -35.599998474121094
+      -46.349998474121094,
+      -5.230000019073486,
+      -42.54999923706055
     ],
     "max": [
-      44.29999923706055,
-      31.850000381469727,
-      47.70000076293945
+      46.349998474121094,
+      45.45000076293945,
+      56
     ]
   },
   "sharedSurfaces": [
@@ -189,10 +242,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6262,
-    "vertices": 12408,
+    "triangles": 12364,
+    "vertices": 24728,
     "materials": 6,
-    "bytes": 525496,
-    "sha256": "sha256:ab9cfce7e983d4558da5ff76959a8ae05b433bed8660b02e89ae2eedae1218d3"
+    "bytes": 1042232,
+    "sha256": "sha256:1eb302373a50a092d650fe9bc5b0d09b9a8990cb1b1e4b900a7590d9414b2aa7"
   }
 }

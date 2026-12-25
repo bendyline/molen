@@ -26,15 +26,17 @@ export const surfaces = {
   },
 };
 const stone = rgb('cba675'),
+  paleStone = rgb('d4b284'),
   trim = rgb('dabc90'),
   darkStone = rgb('a98a64'),
   grey = rgb('a69c89');
 const ceramic = rgb('a68169'),
-  spire = rgb('846857'),
+  spire = rgb('80503f'),
   sage = rgb('48695c'),
   shade = rgb('433e35');
 const paleDial = rgb('ddc7a4'),
-  hand = rgb('53453a');
+  hand = rgb('53453a'),
+  dialTone = rgb('3d3833');
 const bandRoof = [3, 4, 5, 6, 7, 8, 9, 10];
 const xHalf = 36.8,
   zHalf = 30.8;
@@ -208,6 +210,22 @@ function exterior(out, side, detail) {
       horizontal,
       detail,
     );
+    // Raised vent along the ridge.
+    if (detail) {
+      const half = length / 2 - depth * 0.33;
+      const vent = (u, y, v) => (horizontal ? [rx + u, y, rz + v] : [rx + v, y, rz + u]);
+      if (detail >= 2) block(out, 'shade', vent, [-half, 8.9, -0.95], [half, 9.55, 0.95], shade);
+      loft(
+        out,
+        'roof',
+        [
+          [detail >= 2 ? 9.5 : 8.9, 0],
+          [9.6, 0],
+          [10.05, 1.2],
+        ].map(([y, less]) => rectangle(rx, y, rz, horizontal ? 2 * half + 0.6 : 2.5 - less * 1.9, horizontal ? 2.5 - less * 1.9 : 2 * half + 0.6)),
+        ceramic,
+      );
+    }
     // Retained gallery friezes and repeated shuttered openings on both sides of each gallery.
     if (detail) {
       const count = horizontal ? 7 : 6,
@@ -251,7 +269,17 @@ function exterior(out, side, detail) {
     gate,
     detail,
   );
-  openArch(out, court, side === 0 ? 2.77 : 1.61, 2.97, 1.98, 0.94, 6.48, innerGate, detail);
+  openArch(
+    out,
+    court,
+    side === 0 ? 2.77 : 1.61,
+    2.97,
+    1.98,
+    0.94,
+    side === 0 ? 7.94 : 6.48,
+    innerGate,
+    detail,
+  );
   const depth = interior - anchor - projection;
   block(out, 'foundation', arch, [-gate, -1.48, depth - 0.4], [gate, 0.02, 0.54], grey);
   for (let i = 0; i < 4; i++) {
@@ -273,6 +301,8 @@ function exterior(out, side, detail) {
   if (side !== 0) {
     const points = [arch(-gate, 6.77), arch(gate, 6.77), arch(0, 8.92)];
     face(out, 'stone', points, stone);
+    // The gable rises above the roof behind it, so its back is visible from the court.
+    face(out, 'stone', [arch(gate, 6.77, -0.12), arch(-gate, 6.77, -0.12), arch(0, 8.92, -0.12)], stone);
     const [cx, , cz] = east(0, 0, (interior - anchor) / 2);
     roof(
       out,
@@ -321,195 +351,182 @@ function corners(out, detail) {
     }
 }
 
+/** Clock tower over the southeast entrance: balcony storey, battlements round the dials and a steep flared roof. */
 function clockTower(out, detail) {
   const center = 25.78;
-  const ring = (y, width, depth = width) =>
-    detail
-      ? chamferedRectangle(0, y, center, width, depth, 0.4)
-      : rectangle(0, y, center, width, depth);
-  const tiers = [
-    {
-      key: 'stone',
-      color: stone,
-      levels: [
-        [9.75, 10.75, 12.48],
-        [16.62, 10.75, 11.64],
-      ],
-    },
-    {
-      key: 'stone',
-      color: trim,
-      levels: [
-        [16.42, 10.8, 11.85],
-        [16.92, 11.2, 12.24],
-        [18.12, 11.2, 12.24],
-        [18.4, 10.05, 10.2],
-      ],
-    },
-    {
-      key: 'stone',
-      color: stone,
-      levels: [
-        [18.37, 9.93, 10.05],
-        [25.02, 9.58, 9.93],
-      ],
-    },
-    {
-      key: 'stone',
-      color: trim,
-      levels: [
-        [24.85, 9.68, 10.01],
-        [25.19, 10.52, 10.68],
-        [26.02, 10.52, 10.68],
-        [26.18, 9.86, 10.22],
-      ],
-    },
-    {
-      key: 'stone',
-      color: stone,
-      levels: [
-        [26.09, 9.47, 9.65],
-        [29.0, 9.12, 9.31],
-      ],
-    },
-    {
-      key: 'stone',
-      color: trim,
-      levels: [
-        [28.92, 9.12, 9.31],
-        [29.25, 9.96, 10.12],
-        [30.32, 9.96, 10.12],
-        [30.58, 9.01, 9.19],
-      ],
-    },
-    {
-      key: 'roof',
-      color: spire,
-      levels: [
-        [30.42, 9.53, 9.69],
-        [31.2, 8.2, 8.32],
-        [36.58, 4.3, 4.48],
-        [41.83, 0.79, 0.91],
-      ],
-    },
-    {
-      key: 'metal',
-      color: hand,
-      levels: [
-        [41.68, 0.84, 0.94],
-        [42.38, 0.24, 0.28],
-        [42.672, 0.095, 0.095],
-      ],
-    },
-  ];
-  for (const { key, color, levels } of tiers)
+  const lower = [10.75, 12.48],
+    upper = [10.2, 11.9];
+  const ring = ([w, d], y, more) => {
+    const [x, z] = [w + 2 * more, d + 2 * more];
+    return detail ? chamferedRectangle(0, y, center, x, z, 0.12) : rectangle(0, y, center, x, z);
+  };
+  const stack = (key, color, base, levels) =>
     loft(
       out,
       key,
-      levels.map((l) => ring(...l)),
+      levels.map(([y, more]) => ring(base, y, more)),
       color,
     );
+  stack('stone', stone, lower, [
+    [9.75, 0],
+    [18.7, 0],
+  ]);
+  stack('stone', trim, lower, [
+    [18.5, 0.42],
+    [18.7, 0.52],
+    [19.45, 0.52],
+    [19.65, 0.36],
+  ]);
+  stack('stone', stone, upper, [
+    [19.6, 0],
+    [28.4, 0],
+  ]);
+  if (detail >= 2)
+    stack('stone', trim, upper, [
+      [26.75, 0.02],
+      [26.85, 0.14],
+      [27.05, 0.14],
+      [27.15, 0.02],
+    ]);
+  stack('stone', trim, upper, [
+    [28.3, 0.36],
+    [28.45, 0.44],
+    [29.5, 0.44],
+    [29.75, 0.62],
+    [30.05, 0.62],
+  ]);
+  stack('roof', spire, upper, [
+    [30, 0.74],
+    [30.3, 0.7],
+    [31.5, -0.5],
+    [39.5, -4.05],
+    [39.72, -4.05],
+  ]);
+  loft(
+    out,
+    'metal',
+    [
+      [39.7, 0.34],
+      [40.7, 0.16],
+      [41.2, 0.3],
+      [42.672, 0.08],
+    ].map(([y, w]) => rectangle(0, y, center, w, w)),
+    hand,
+  );
+  if (detail >= 2)
+    for (const [w, d] of [
+      [1.05, 0.08],
+      [0.08, 1.9],
+    ])
+      box(out, 'metal', [-w, 39.7, center - d], [w, 40.3, center + d], hand);
+
   for (const side of [0, 1, 2, 3]) {
     const sideMap = mapAt(side, 0);
     const map = (x, y, z) => {
       const p = sideMap(x, y, z);
       return [p[0], p[1], p[2] + center];
     };
-    const clockHeight = 24.02;
-    const front = side % 2 === 0 ? 5.096 : 4.97;
-    const count = [10, 14, 18, 22][detail];
+    const deep = side % 2 === 0 ? 1 : 0;
+    const wide = 1 - deep;
+    const low = lower[deep] / 2,
+      high = upper[deep] / 2;
+    const edge = lower[wide] / 2 + 0.36;
+    const wall = low + 0.36;
+    // Battlements: corner pieces, a low middle wall and a stepped gable that carries the dial.
+    const block3 = (u0, u1, y1) => block(out, 'stone', map, [u0, 19.6, high - 0.05], [u1, y1, wall], paleStone);
+    if (detail) {
+      block3(-edge, edge, 20.75);
+      for (const s of [-1, 1]) block3(s > 0 ? edge - 1.9 : -edge, s > 0 ? edge : -edge + 1.9, 22.25);
+      block3(-2.1, 2.1, 24.2);
+      block3(-1.25, 1.25, 25.5);
+    } else block3(-2.1, 2.1, 24.9);
+    const clock = 23.6;
+    const count = [8, 12, 18, 24][detail];
     const dial = (radius, offset) =>
       Array.from({ length: count }, (_, i) => {
         const angle = (i * 2 * Math.PI) / count;
-        return map(
-          Math.cos(angle) * radius,
-          clockHeight + Math.sin(angle) * radius,
-          front + offset,
-        );
+        return map(Math.cos(angle) * radius, clock + Math.sin(angle) * radius, wall + offset);
       });
-    face(out, 'stone', dial(1.47, 0.015), trim);
-    face(out, 'metal', dial(1.14, 0.06), paleDial);
-    beam(
-      out,
-      'metal',
-      map(0, clockHeight, front + 0.09),
-      map(0.71, clockHeight + 0.23, front + 0.09),
-      0.075,
-      0.066,
-      hand,
-    );
-    beam(
-      out,
-      'metal',
-      map(0, clockHeight, front + 0.09),
-      map(-0.18, clockHeight + 0.76, front + 0.09),
-      0.069,
-      0.051,
-      hand,
-    );
+    face(out, 'stone', dial(1.35, 0.04), trim);
+    face(out, 'metal', dial(1.13, 0.08), dialTone);
     if (detail) {
-      const [balconyZ, windowZ] = side % 2 === 0 ? [5.99, 5.98] : [5.4, 5.41];
-      block(out, 'stone', map, [-3.18, 10.32, balconyZ], [3.18, 10.76, balconyZ + 0.81], trim);
-      for (const u of [-2.02, 0, 2.02])
-        framedPanel(
-          out,
-          (x, y, z) => map(x, y, z + windowZ),
-          u,
-          10.89,
-          0.68,
-          3.17,
-          1.25,
-          sage,
-          detail >= 2,
-        );
-      for (const u of [-2.7, 2.7])
-        framedPanel(
-          out,
-          (x, y, z) => map(x, y, z + front - 0.08),
-          u,
-          21.73,
-          0.28,
-          1.75,
-          0.48,
-          shade,
-          detail >= 2,
-        );
-      framedPanel(
-        out,
-        (x, y, z) => map(x, y, z + 3.11),
-        0,
-        33.2,
-        0.57,
-        1.52,
-        0.92,
-        shade,
-        detail >= 2,
-      );
-      if (detail >= 2) {
-        for (const u of range(-4.06, 10, 0.9)) {
-          block(
-            out,
-            'stone',
-            map,
-            [u - 0.12, 16.85, front + 0.17],
-            [u + 0.12, 17.52, front + 0.56],
-            darkStone,
-          );
-          block(
-            out,
-            'stone',
-            map,
-            [u - 0.12, 29.42, front - 0.45],
-            [u + 0.12, 29.97, front + 0.04],
-            darkStone,
-          );
-        }
-        for (const i of range(0, 12, 1)) {
-          const a = (i * Math.PI) / 6;
-          const tip = (r) => map(Math.cos(a) * r, clockHeight + Math.sin(a) * r, front + 0.08);
-          beam(out, 'metal', tip(0.9), tip(1.04), 0.047, 0.045, hand);
+      for (const [u, v, w] of detail < 2 ? [] : [
+        [0.52, 0.4, 0.09],
+        [-0.12, 0.88, 0.07],
+      ])
+        beam(out, 'metal', map(0, clock, wall + 0.13), map(u, clock + v, wall + 0.13), w, 0.05, paleDial);
+      // Balcony with three lights behind it.
+      block(out, 'stone', map, [-3.2, 10.35, low - 0.05], [3.2, 10.72, low + 1.05], trim);
+      for (const [u, half, stem, rise] of [
+        [-1.72, 0.55, 3.5, 0.95],
+        [0, 0.72, 4.3, 1.2],
+        [1.72, 0.55, 3.5, 0.95],
+      ]) {
+        framedPanel(out, (x, y, z) => map(x, y, z + low), u, 10.8, half, stem, rise, sage, detail >= 2);
+        if (detail >= 2) {
+          const hood = gothic(half + 0.3, stem + 0.1, rise + 0.32).slice(1, -1);
+          for (let i = 1; i < hood.length; i++)
+            beam(
+              out,
+              'stone',
+              map(u + hood[i - 1][0], 10.8 + hood[i - 1][1], low + 0.12),
+              map(u + hood[i][0], 10.8 + hood[i][1], low + 0.12),
+              0.2,
+              0.24,
+              trim,
+            );
         }
       }
+      for (const u of detail < 2 ? [] : [-3.35, 3.35])
+        framedPanel(out, (x, y, z) => map(x, y, z + high), u, 22.75, 0.26, 2, 0.55, shade, detail >= 2);
+      // Lucarne on the slope of the roof.
+      const slope = (y) => high - 0.5 - ((y - 31.5) * 3.55) / 8;
+      const front = slope(32.2) + 0.1;
+      block(out, 'roof', map, [-0.72, 32.2, slope(34) - 0.4], [0.72, 34, front], spire);
+      const [l, r, t] = [map(-0.95, 33.95, front + 0.12), map(0.95, 33.95, front + 0.12), map(0, 35.9, front + 0.12)];
+      const back = map(0, 35.9, slope(35.9) - 0.2);
+      const [lb, rb] = [map(-0.95, 33.95, slope(33.95) - 0.3), map(0.95, 33.95, slope(33.95) - 0.3)];
+      face(out, 'roof', [l, r, t], spire);
+      face(out, 'roof', [r, rb, back, t], spire);
+      face(out, 'roof', [lb, l, t, back], spire);
+      framedPanel(out, (x, y, z) => map(x, y, z + front), 0, 32.4, 0.45, 1.45, 0.7, shade, false);
+    }
+    if (detail >= 2) {
+      for (const u of [-1.12, 1.12]) block(out, 'stone', map, [u - 0.13, 10.72, low], [u + 0.13, 14.3, low + 0.34], trim);
+      for (const u of range(-2.8, 5, 1.4))
+        block(out, 'stone', map, [u - 0.2, 9.5, low - 0.02], [u + 0.2, 10.35, low + 0.72], darkStone);
+      block(out, 'metal', map, [-3.12, 11.62, low + 0.92], [3.12, 11.7, low + 0.99], hand);
+      for (const u of range(-3.08, 12, 0.56))
+        block(out, 'metal', map, [u - 0.03, 10.72, low + 0.93], [u + 0.03, 11.62, low + 0.98], hand);
+      // Two rows of small brackets under the ledge and under the eaves.
+      for (const [half, y0, y1, depth, from] of [
+        [lower[wide] / 2, 17.55, 18.5, 0.42, low],
+        [upper[wide] / 2, 27.35, 28.3, 0.36, high],
+      ]) {
+        const n = Math.round((2 * half) / 0.92);
+        for (const u of range(-half + half / n, n, (2 * half) / n))
+          block(out, 'stone', map, [u - 0.22, y0, from - 0.02], [u + 0.22, y1, from + depth], trim);
+      }
+      for (const i of range(0, 12, 1)) {
+        const a = (i * Math.PI) / 6;
+        const tip = (q) => map(Math.cos(a) * q, clock + Math.sin(a) * q, wall + 0.11);
+        beam(out, 'metal', tip(0.84), tip(1.04), 0.09, 0.05, paleDial);
+      }
+    }
+  }
+  if (!detail) return;
+  // Stepped buttresses at both sides of the entrance.
+  const gate = mapAt(0, zHalf + 1.24);
+  for (const s of [-1, 1]) {
+    const [u0, u1] = s > 0 ? [4.15, 5.4] : [-5.4, -4.15];
+    block(out, 'stone', gate, [u0, -1.4, -0.1], [u1, 6.1, 0.95], stone);
+    face(out, 'stone', [gate(u0 - 0.08, 6.05, 1.05), gate(u1 + 0.08, 6.05, 1.05), gate(u1 + 0.08, 8.3, 0), gate(u0 - 0.08, 8.3, 0)], trim);
+    for (const [u, flip] of [
+      [u0 - 0.08, 0],
+      [u1 + 0.08, 1],
+    ]) {
+      const side = [gate(u, 6.05, 0), gate(u, 6.05, 1.05), gate(u, 8.3, 0)];
+      face(out, 'stone', flip ? side.reverse() : side, trim);
     }
   }
 }

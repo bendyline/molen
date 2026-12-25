@@ -66,18 +66,6 @@ const { mesh: skyline } = geometry(buildSkyline, 'skyline', 1000);
 const { mesh: district } = geometry(buildDistrict, 'district', 4000);
 const glb = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(glb);
-const nativeReviewPath = 'native-placement-review.json';
-const nativeReview = await readOptionalJson(resolve(dir, nativeReviewPath));
-const reviewed =
-  nativeReview?.status === 'approved-preview' &&
-  nativeReview.asset === assetId &&
-  nativeReview.sourceHash === sha256 &&
-  Array.isArray(nativeReview.site?.anchor) &&
-  nativeReview.site.anchor.length === geographic.anchor.length &&
-  nativeReview.site.anchor.every((coordinate, axis) => coordinate === geographic.anchor[axis]) &&
-  nativeReview.site.heading === geographic.heading &&
-  nativeReview.site.elevation === geographic.elevation &&
-  nativeReview.site.datum === geographic.datum;
 const gltf = JSON.parse(glb.toString('utf8', 20, 20 + glb.readUInt32LE(12)));
 assert.equal(gltf.images?.length ?? 0, 0, 'Unexpected private textures');
 const sharedSurfaces = materials.flatMap((material) =>
@@ -122,9 +110,9 @@ await outputJson('spec.json', {
   sourceFacts: facts,
   sharedSurfaces,
   referencePages: references.references.map(({ url }) => url),
-  geographicProposal: { ...geographic, status: reviewed ? 'preview' : 'draft' },
+  geographicProposal: { ...geographic, status: 'preview' },
   fidelityTarget: 'medium-fi',
-  fidelityStatus: reviewed ? 'reviewed-medium-fi' : 'pending',
+  fidelityStatus: 'review-in-qa.json',
   limitations,
   qaCameras: cameras,
   runtimeLodOverlay: {
@@ -215,7 +203,6 @@ await outputJson('source.json', {
         'reference-rights/sources.json',
         ...documents,
         ...(prior?.files.documents ?? []),
-        ...(nativeReview ? [nativeReviewPath] : []),
       ]),
     ],
   },

@@ -1,100 +1,203 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "vizcaya_bridge",
+  "assetId": "molen.worldgen.structure.vizcaya_bridge",
+  "inputHash": "sha256:9898c1816d8bf74655056eece70a1eb594833e21d5417951a63f7beebfb5098f",
+  "sourceHash": "sha256:61238dedca353b2ef1b0b99f94d1e8b57719b517dd9afd5f629a26b8a2b1598b",
+  "runtimeHash": "sha256:348039c6678909c8d0aefabf8c6d937cdbada83c5f00c3f59988be916c657a13",
+  "placementHash": "sha256:c629b20e6fcc7d81b319e83b799e43e80cd65fb7454ef91c13430801bb2fe3d7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "vizcaya-bridge",
-  "placementHash": "sha256:92aef7706f6c9ea0164aae5ef095a2d72e40763a4a7758be85ccbe24b4652856",
-  "anchor": [
-    -3.0171308,
-    43.3232098
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261121.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 16109,
-        "y": 12000,
-        "hash": "sha256:cde9075172a4f021f392dd10017af7bdb694b43e179584b76634796199513478"
-      },
-      "replaced": [
-        {
-          "id": 559472106,
-          "coverage": 0.9971
-        },
-        {
-          "id": 559472108,
-          "coverage": 0.9999
-        },
-        {
-          "id": 559472110,
-          "coverage": 0.9706
-        },
-        {
-          "id": 559472112,
-          "coverage": 1
-        }
-      ],
-      "preserved": 295
-    }
-  ],
-  "osmId": 27447931,
-  "namedPoi": [
-    -3.0171391367912292,
-    43.32321471077634
-  ],
-  "bridge": {
-    "length": 150.5093723932259,
-    "width": 7.6,
-    "outline": [
-      [
-        -64.13231214495583,
-        39.55697578800278
-      ],
-      [
-        -59.82138503510738,
-        45.81604180886993
-      ],
-      [
-        64.13231214495583,
-        -39.55697578800278
-      ],
-      [
-        59.82138503510738,
-        -45.81604180886993
-      ]
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "vizcaya-bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 0,
+    "groundAtAnchor": -0.04,
+    "siteGrades": [
+      "Vizcaya Bridge, Getxo bank"
     ],
-    "bridgeFeatureIds": [
-      559472101
-    ]
-  },
-  "roadCheck": {
-    "routeId": 559472101,
-    "nativeMetres": 148.21983303647642,
-    "remnantMetres": 0,
-    "preservedLines": 764,
-    "preservedDockApproaches": [
-      [
-        647155408
-      ],
-      [
-        647155408
+    "planM2": 2716,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.045,
+      "modelOutsideMapped": 0.96,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/1055941436",
+          "id": 35185428030268,
+          "areaM2": 1388,
+          "covered": 0.03
+        },
+        {
+          "osm": "relation/2016843",
+          "id": 52776560150091,
+          "areaM2": 1279,
+          "covered": 0.03
+        },
+        {
+          "osm": "relation/2016839",
+          "id": 52776560150087,
+          "areaM2": 1200,
+          "covered": 0.03
+        },
+        {
+          "osm": "way/559472110",
+          "id": 35184931560942,
+          "areaM2": 32,
+          "covered": 1
+        },
+        {
+          "osm": "way/559472106",
+          "id": 35184931560938,
+          "areaM2": 30,
+          "covered": 1
+        },
+        {
+          "osm": "way/559472108",
+          "id": 35184931560940,
+          "areaM2": 30,
+          "covered": 1
+        },
+        {
+          "osm": "way/559472112",
+          "id": 35184931560944,
+          "areaM2": 30,
+          "covered": 1
+        },
+        {
+          "osm": "way/954391960",
+          "id": 35185326480792,
+          "areaM2": 234,
+          "covered": 0.12
+        },
+        {
+          "osm": "way/954391968",
+          "id": 35185326480800,
+          "areaM2": 337,
+          "covered": 0.08
+        },
+        {
+          "osm": "way/954391965",
+          "id": 35185326480797,
+          "areaM2": 420,
+          "covered": 0.06
+        },
+        {
+          "osm": "way/954391969",
+          "id": 35185326480801,
+          "areaM2": 290,
+          "covered": 0.08
+        }
       ]
-    ]
-  },
-  "waterReplaced": false,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 16109,
-        "y": 12000
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184504074740,
+        "osm": "way/131985908",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 9
       },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/16109/12000.png",
-      "sha256": "sha256:6218a846fdefe25451ae64f941b250f538b71cc70df6655840d257ab3b7f4991"
+      {
+        "id": 35185672342214,
+        "osm": "way/1300253382",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184399520640,
+        "osm": "way/27431808",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184399521236,
+        "osm": "way/27432404",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35185184666072,
+        "osm": "way/812577240",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184424781868,
+        "osm": "way/52693036",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 74
+      },
+      {
+        "id": 35184539214712,
+        "osm": "way/167125880",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185019244243,
+        "osm": "way/647155411",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 19
+      },
+      {
+        "id": 35185135217391,
+        "osm": "way/763128559",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184398078898,
+        "osm": "way/25990066",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 62
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.52,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 24.82,
+      "gapP95": 46.42,
+      "gapMax": 53.9,
+      "zeroMin": -17.89,
+      "zeroP50": -3.25,
+      "zeroMax": 0.94,
+      "floatingRimShare": 0.85
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 24.8,
+      "gapMax": 53.9,
+      "zeroMin": -18.72,
+      "zeroP50": -3.25,
+      "zeroMax": 0.94,
+      "floatingRimShare": 0.85
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 0,
-  "notes": "All four tower footprints use mapped foundations. Only the mapped transporter line is removed from the road rendering. The two dock approaches, quays and estuary remain host features."
+  },
+  "notes": "The four lattice pylons stand on the four mapped footings (OSM ways 559472106, 559472108, 559472110 and 559472112), the walkway runs along the mapped span, and the mapped transporter way 559472101 is replaced. The red dots are the girder and the cables, which hang up to 53.9 m in the air by design; the streets under them stay. The Getxo bank is corrected: a site grade from the Spanish 5 m terrain model puts the quay at 4 m, the landing between the eastern pylons at 3.25 m and the ground behind it at 3 m, on both terrains, where it used to lie at 9.4 to 10.2 m and bury the lowest 5 to 6 m of the pylons. The pylons now show their stone feet, 0.55 m above the ground, and reach 2.8 m into it. The eastern cable blocks go down to 2.0 m in ground of 3.2 to 4 m, and all four side stays end below the quays. Further inland the terrain still rises to 9 to 10 m, which is too high."
 }

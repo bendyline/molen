@@ -29,3 +29,4 @@ Milan's great covered street, built by Giuseppe Mengoni in 1865-1877: a cross of
 - The glass of the vaults and the dome is opaque, so the galleries are lit from their ends only.
 - The painted lunettes, the mosaics of the floor and the caryatids are reduced to plain shapes; the four coats of arms are discs.
 - The side gates on the two streets are drawn alike from their plan, without a square-on photograph.
+- The two streets that reach the square under the wings, and the covered walk along the square through the piers of the arch, follow the mapped paths; their widths and heights are estimated.

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.les_invalides",
-  "inputHash": "sha256:cffaa8bc536e6c4be8885cceceac3354e87284b0b2120ab74e5f81d98935fa3b",
-  "placementHash": "sha256:116cf85061dd96ece271c5aced1acbbc56a9223ef17199f756a3be7f7e8f48f7",
+  "inputHash": "sha256:8ea8e0058811ba42e08f828cb114bfadae159d17f3d30fe91c3a3a904ad776ad",
+  "sourceHash": "sha256:4f03c89230b6af92c9650a55766230177f4213849cb8ebe21bacece0cbd6caf8",
+  "runtimeHash": "sha256:b6eb2cdab590a8f0ca030e0d0788cd80c8fb69d45b3f1e8a7965c01dd4638449",
+  "placementHash": "sha256:19cfeb5eca95258d760f925e14d17eebfb45f0febab9eb82500e02bf7854007d",
   "entry": {
     "id": "les.invalides",
     "title": "Hôtel des Invalides",
@@ -76,7 +78,7 @@
     },
     "bounds": [
       2.3105992,
-      48.8546964,
+      48.8546654,
       2.3145099,
       48.8572064
     ],
@@ -85,5 +87,148 @@
     "source": "https://www.openstreetmap.org",
     "note": "Replaces the mapped Hôtel (52776559596786), Dôme church (35184484541622) and Saint-Louis (35184437043859) with their parts. The site is levelled at 40.4 m in terrain/site-grades.json. The buildings south of the low courts stay mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "les.invalides",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "les.invalides",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -4.4,
+    "baseElevation": 40.4,
+    "groundAtAnchor": 40.4,
+    "siteGrades": [
+      "les_invalides"
+    ],
+    "planM2": 34955,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.827,
+      "modelOutsideMapped": 0.17,
+      "centroidOffsetM": 1.3,
+      "buildings": [
+        {
+          "osm": "relation/1463538",
+          "id": 52776559596786,
+          "areaM2": 24359,
+          "covered": 0.99
+        },
+        {
+          "osm": "relation/3311814",
+          "id": 52776561445062,
+          "areaM2": 13920,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3311813",
+          "id": 52776561445061,
+          "areaM2": 5260,
+          "covered": 0.98
+        },
+        {
+          "osm": "relation/3311815",
+          "id": 52776561445063,
+          "areaM2": 5047,
+          "covered": 1
+        },
+        {
+          "osm": "way/112452790",
+          "id": 35184484541622,
+          "areaM2": 3100,
+          "covered": 1
+        },
+        {
+          "osm": "way/227662017",
+          "id": 35184599750849,
+          "areaM2": 2939,
+          "covered": 1
+        },
+        {
+          "osm": "way/64955027",
+          "id": 35184437043859,
+          "areaM2": 1794,
+          "covered": 1
+        },
+        {
+          "osm": "way/1462542858",
+          "id": 35185834631690,
+          "areaM2": 1487,
+          "covered": 1
+        },
+        {
+          "osm": "way/244945091",
+          "id": 35184617033923,
+          "areaM2": 981,
+          "covered": 1
+        },
+        {
+          "osm": "way/227662016",
+          "id": 35184599750848,
+          "areaM2": 818,
+          "covered": 1
+        },
+        {
+          "osm": "way/1462443412",
+          "id": 35185834532244,
+          "areaM2": 801,
+          "covered": 1
+        },
+        {
+          "osm": "way/1462443411",
+          "id": 35185834532243,
+          "areaM2": 723,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184381005315,
+        "osm": "way/8916483",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 379
+      },
+      {
+        "id": 35184487111613,
+        "osm": "way/115022781",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 76
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5,
+      "gapP95": -5,
+      "gapMax": -5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 40.4,
+      "groundAtAnchor": 40.4,
+      "gapP50": -5,
+      "gapMax": -5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped Hotel, the Dome church and the soldiers' church with an overlap of 0.83 and an offset of 1.3 m; the paved courts count as ground work, which lowers the number. The walls reach 5 m into the ground, which is levelled at 40.4 m. No plain mapped building is left inside, and the buildings south of the low courts stay mapped. The bounds of the record were widened at the south edge, because the steps of the Dome church touched them."
 }

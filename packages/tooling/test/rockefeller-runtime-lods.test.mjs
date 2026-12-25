@@ -123,7 +123,7 @@ it('retains every principal wing and the three-tier roof, with six distinct east
     expect(nearest(ts, [85, 13, 0], [-1, 0, 0])).toBeGreaterThan(3);
     expect(nearest(ts, [85, 13, 0], [-1, 0, 0])).toBeLessThan(5);
     const ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBeCloseTo(-2, 5);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeGreaterThan(258.8);
   }
   for (const path of [

@@ -6,47 +6,41 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -38.353733333,
-    "latitude": -12.957075
+    "longitude": -38.3536983,
+    "latitude": -12.9570905
   },
-  "visualBrief": "A tapered cast-iron tower with broad red and white horizontal bands. White lantern and gallery over masonry at the surf line. A short deck segment leads shoreward from the base.",
+  "visualBrief": "A slender cast-iron tower on a round pale masonry pier at the surf line. White shaft with one broad red band at mid height and a thin red foot, a red watch room behind a dark lattice gallery, a glazed white lantern and a red dome with a ball. A solid walkway with two wide arches leads ashore.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the landward side of the base.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z runs along the walkway to the shore.",
+    "origin": "Tower axis at the level of the beach"
   },
   "sourceFacts": {
     "ironTowerHeightMeters": 21,
-    "architecturalHeightMeters": 22.55,
-    "baseHeightAssumedMeters": 1.55,
+    "focalPlaneAboveSeaMeters": 24,
+    "architecturalHeightMeters": 26.4,
+    "pierHeightAssumedMeters": 4.4,
     "lighthouseId": "G0238"
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
-    "https://www.agencia.marinha.mil.br/index.php/especial/farol-de-itapua-ha-153-anos-uma-referencia-para-navegantes-e-para-salvador",
-    "https://www.wikidata.org/wiki/Q10280157",
-    "https://whc.unesco.org/en/list/309/maps/",
-    "https://www.ibiblio.org/lighthouse/brba.htm"
+    "https://commons.wikimedia.org/wiki/Category:Ponta_de_Itapu%C3%A3_Lighthouse",
+    "https://www.openstreetmap.org/way/1257636733",
+    "https://www.openstreetmap.org/way/1112015429",
+    "https://www.ibiblio.org/lighthouse/brba.htm",
+    "https://www.wikidata.org/wiki/Q10280157"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -38.353733333,
-      -12.957075
+      -38.3536983,
+      -12.9570905
     ],
-    "heading": -2.303834612632515,
+    "heading": -2.7815,
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
-    "source": "https://www.wikidata.org/wiki/Q10280157",
-    "terrainReference": {
-      "anchor": [
-        -38.353733333,
-        -12.957075
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "DMS tower position from the maritime listing reproduced by the lighthouse reference, cross-checked with Wikidata. The draft heading points the first walkway span toward the shore and is approximate."
+    "source": "https://www.openstreetmap.org/way/1257636733",
+    "note": "Anchor: centre of the mapped tower. Heading: from the tower to the shore end of the mapped footbridge."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -95,62 +89,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The model covers the iron tower, lantern and masonry landing with a short illustrative approach. The modeled 1.55 m footing and first deck span are estimates requiring surveyed coastal contact."
+    "The pier height, the walkway width, the number of arches and the sloping shore end are estimates; one arch is visible in the open photographs."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "shore-quarter",
       "position": [
-        29,
-        20,
-        33
+        34,
+        13,
+        52
       ],
       "lookAt": [
         0,
-        10,
-        1
+        11,
+        8
       ],
       "fov": 40
     },
     {
-      "name": "street-front",
+      "name": "beach-side",
       "position": [
-        -6,
-        8,
-        -26
+        58,
+        7,
+        14
       ],
       "lookAt": [
         0,
-        10,
-        1
+        12,
+        9
       ],
       "fov": 40
     },
     {
-      "name": "rear-quarter",
+      "name": "sea-quarter",
       "position": [
-        -24,
-        16,
-        -28
+        -36,
+        12,
+        -30
       ],
       "lookAt": [
         0,
-        10,
-        1
+        12,
+        4
       ],
       "fov": 40
     },
     {
       "name": "roof-and-plan",
       "position": [
-        2,
-        49,
-        12
+        16,
+        62,
+        44
       ],
       "lookAt": [
         0,
-        10,
-        1
+        6,
+        14
+      ],
+      "fov": 40
+    },
+    {
+      "name": "lantern",
+      "position": [
+        13,
+        26,
+        15
+      ],
+      "lookAt": [
+        0,
+        22,
+        0
       ],
       "fov": 40
     }
@@ -159,20 +167,20 @@
     "optimize": false
   },
   "size": [
-    7.612767219543457,
-    22.549999237060547,
-    14.506383419036865
+    7.463885307312012,
+    32.59999942779541,
+    40.13194417953491
   ],
   "actualBounds": {
     "min": [
-      -3.8063836097717285,
-      0,
-      -3.8063836097717285
+      -3.731942653656006,
+      -6.199999809265137,
+      -3.731942653656006
     ],
     "max": [
-      3.8063836097717285,
-      22.549999237060547,
-      10.699999809265137
+      3.731942653656006,
+      26.399999618530273,
+      36.400001525878906
     ]
   },
   "sharedSurfaces": [
@@ -193,10 +201,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2040,
-    "vertices": 3588,
+    "triangles": 2878,
+    "vertices": 5188,
     "materials": 4,
-    "bytes": 156452,
-    "sha256": "sha256:fa1896b7f39adeab04178ae90d3c3f671ad51fe1d3ab74fe9dbda920b2896676"
+    "bytes": 224124,
+    "sha256": "sha256:c5d9630d9cde70e0f4003eb8d8878c313c4e4055f399022126d5b490c14f9650"
   }
 }

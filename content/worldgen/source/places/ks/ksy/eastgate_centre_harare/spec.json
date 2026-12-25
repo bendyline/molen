@@ -9,7 +9,7 @@
     "longitude": 31.05259895,
     "latitude": -17.83149598
   },
-  "visualBrief": "Twin reddish masonry office wings with projecting concrete window shades and 48 rooftop exhaust stacks. A raised glazed atrium spans the former mid-block pedestrian street.",
+  "visualBrief": "Two long gray concrete office wings with deep ledges and planted bays on every floor, a red roof strip and 24 brick flues on each. Four lattice stair towers stand on each street front, and a zigzag glass roof covers the atrium between the wings.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the west public opening toward Sam Nujoma Street, formerly Second Street. Local Z follows the mapped long axes of both wings.",
@@ -21,19 +21,15 @@
       136596499,
       136596501
     ],
-    "architect": "Mick Pearce and Pearce Partnership",
-    "engineer": "Ove Arup & Partners",
-    "opened": 1996,
+    "architect": "Mick Pearce",
     "storeysPerWing": 9,
     "exhaustStacks": 48,
-    "coveredPavementRoofHeightMeters": 35
+    "completed": 1996
   },
-  "geometrySource": "Original deterministic medium-fi exterior from exact retained map geometry and published visual/architectural records.",
+  "geometrySource": "Original deterministic medium-fi exterior from the mapped outlines and one open photograph of the south front.",
   "referencePages": [
-    "https://mickpearce.com/works/eastgate-centre",
-    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-1997-issue-1.pdf#page=3",
-    "https://facademap.cbe.berkeley.edu/building/eastgate-centre/",
-    "https://unhabitat.org/sites/default/files/download-manager-files/Sustainable%20Building%20Design%20for%20Tropical%20Climates_1.pdf#page=371",
+    "https://commons.wikimedia.org/wiki/File:Eastgate_Centre,_Harare,_Zimbabwe.jpg",
+    "https://en.wikipedia.org/wiki/Eastgate_Centre,_Harare",
     "https://www.openstreetmap.org/way/136596487",
     "https://www.openstreetmap.org/way/136596499",
     "https://www.openstreetmap.org/way/136596501"
@@ -46,7 +42,7 @@
     ],
     "heading": -1.32695,
     "elevationMeters": 1486.32205,
-    "note": "Both masonry wings and the glazed pedestrian atrium align to the three exact retained ways. The two public atrium entries follow the grades of Sam Nujoma and Patrice Lumumba streets.",
+    "note": "Both office wings and the glazed pedestrian atrium align to the three exact retained ways. The two public atrium entries follow the grades of Sam Nujoma and Patrice Lumumba streets.",
     "source": "https://www.openstreetmap.org/way/136596487",
     "sourceDocument": "site-reference.json"
   },
@@ -93,8 +89,8 @@
           "glazing": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.27,
-            "metallic": 0.19
+            "roughness": 0.34,
+            "metallic": 0.08
           },
           "atrium": {
             "name": "glazed-atrium-canopy",
@@ -107,7 +103,7 @@
               0.75,
               0.89,
               0.83,
-              0.64
+              0.8
             ],
             "doubleSided": true
           }
@@ -165,23 +161,24 @@
     "optimize": false
   },
   "limitations": [
-    "The external heights and façade controls are representative. Interiors are limited to exterior-visible public atrium volumes."
+    "The south front is read from one open photograph; the north front repeats it, and the end walls and atrium sides are simplified.",
+    "Heights are estimated from the photograph. Interiors are limited to the volumes seen through the atrium."
   ],
   "size": [
-    54.854915618896484,
-    36.96489882469177,
-    144.81867218017578
+    57.58977699279785,
+    45.15000009536743,
+    145.03717803955078
   ],
   "actualBounds": {
     "min": [
-      -27.11713218688965,
-      -1.1849000453948975,
-      -71.81636047363281
+      -28.495315551757812,
+      -3.4000000953674316,
+      -71.92596435546875
     ],
     "max": [
-      27.737783432006836,
-      35.779998779296875,
-      73.00231170654297
+      29.09446144104004,
+      41.75,
+      73.11121368408203
     ]
   },
   "sharedSurfaces": [
@@ -212,10 +209,10 @@
     }
   ],
   "mesh": {
-    "triangles": 12710,
-    "vertices": 25046,
+    "triangles": 15982,
+    "vertices": 31630,
     "materials": 7,
-    "bytes": 1058276,
-    "sha256": "sha256:e070cfc4ee42a6a1327b109207cba7135bf4c38157d5e4c71cce10d254026096"
+    "bytes": 1334552,
+    "sha256": "sha256:ddac40f91469025cb4d7e0d29701711a6eacaab8c1389d2abae319f0805cbf44"
   }
 }

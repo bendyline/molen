@@ -1,0 +1,94 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.lima_convention_center",
+  "inputHash": "sha256:3fc494ef0ba85d91f359c46f9b4e3c5b59e833561e9a95ea9d9f9446d74a5137",
+  "sourceHash": "sha256:5abba35d214d9cecc25e1dc6584656c8efe15eeb51c4130cb95ec4cd5fc0d031",
+  "runtimeHash": "sha256:8c90b56a6d5608be68c688583e8a800e149397281421a5903ea38bfce884cbdf",
+  "placementHash": "sha256:289af7b6aabded0d2beffc70fb0dff84104233831bf1ee82bc12a63699b37836",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lima.convention.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lima.convention.center",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 98,
+    "baseElevation": 165.93,
+    "groundAtAnchor": 165.33,
+    "siteGrades": [
+      "Lima Convention Center Comercio north apron",
+      "Lima Convention Center museum-side passage",
+      "Lima Convention Center Arqueología frontage",
+      "Lima Convention Center footprint",
+      "Lima Convention Center edge facing Banco de la Nación"
+    ],
+    "planM2": 8862,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.962,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/401293328",
+          "id": 35184773382160,
+          "areaM2": 8659,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1587535007",
+          "id": 35185959623839,
+          "areaM2": 3622,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1587535003",
+          "id": 35185959623835,
+          "areaM2": 198,
+          "covered": 1
+        },
+        {
+          "osm": "way/1587535005",
+          "id": 35185959623837,
+          "areaM2": 196,
+          "covered": 1
+        },
+        {
+          "osm": "way/1587535002",
+          "id": 35185959623834,
+          "areaM2": 195,
+          "covered": 1
+        },
+        {
+          "osm": "way/1587535004",
+          "id": 35185959623836,
+          "areaM2": 188,
+          "covered": 1
+        },
+        {
+          "osm": "way/1587535006",
+          "id": 35185959623838,
+          "areaM2": 131,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.17,
+      "gapP95": -0.79,
+      "gapMax": -0.77,
+      "zeroMin": -5.49,
+      "zeroP50": 0.28,
+      "zeroMax": 0.47,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers mapped way 401293328 and its six corner parts with an overlap of 0.962 and a centre offset of 1.2 m; the drawing shows the model edges along the mapped ones and a strip of about 2 m left free at the south end. No road crosses the building; paving reaches to the footway on the north side and beside the museum. The whole sampled rim lies 0.77 m or more below the graded ground, so nothing floats."
+}

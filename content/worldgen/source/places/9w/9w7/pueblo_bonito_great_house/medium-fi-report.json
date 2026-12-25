@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-    "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b"
+    "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574"
   },
-  "sourceHash": "sha256:c194ada318e5174d8dde83aba14f77f7d1d2feb232e1bdd8edc1ddfd126c5acb",
-  "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:909952d58ba14fbb15eaa8f661a43db90b296721e20f7aea8625e5a9a017809d",
+  "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
-      "bytes": 73872,
-      "gzipBytes": 22477,
-      "triangles": 906,
-      "cpuBytes": 69948,
-      "gpuBytes": 69948,
+      "hash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
+      "bytes": 78560,
+      "gzipBytes": 27484,
+      "triangles": 988,
+      "cpuBytes": 74616,
+      "gpuBytes": 74616,
       "errorMeters": 3.7,
       "drawCalls": 3
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:fbabb682d86ff5a2b503f5d7809e87aba6fab97b86573fec0c5667121f3cd8ea",
-      "bytes": 272884,
-      "gzipBytes": 92461,
-      "triangles": 3792,
-      "cpuBytes": 268920,
-      "gpuBytes": 268920,
+      "hash": "sha256:26e5f084afe8dc4b33d68e07a9a588c08b4593b99998927668de6772bed3d97e",
+      "bytes": 253112,
+      "gzipBytes": 92361,
+      "triangles": 3418,
+      "cpuBytes": 249144,
+      "gpuBytes": 249144,
       "errorMeters": 1.5,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:3d0764ab0d1d66aead2a9ef449fbb7a98c78099460ecf7949dec8c04fc995051",
-      "bytes": 806764,
-      "gzipBytes": 276112,
-      "triangles": 11542,
-      "cpuBytes": 802788,
-      "gpuBytes": 802788,
+      "hash": "sha256:22a6a5d47e2db274d1b2edc105cdd16c4e50b38f94a1da2ade584dec3f08d042",
+      "bytes": 942712,
+      "gzipBytes": 332669,
+      "triangles": 13612,
+      "cpuBytes": 938724,
+      "gpuBytes": 938724,
       "errorMeters": 0.6,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
-      "bytes": 1108272,
-      "gzipBytes": 380956,
-      "triangles": 16180,
-      "cpuBytes": 1104288,
-      "gpuBytes": 1104288,
+      "hash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
+      "bytes": 1179388,
+      "gzipBytes": 415270,
+      "triangles": 17224,
+      "cpuBytes": 1175388,
+      "gpuBytes": 1175388,
       "errorMeters": 0.27,
       "drawCalls": 3
     }
@@ -104,17 +111,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:dfcfa152bbe183344551d0bc1607ab8ae4051844ed4b725251db93bf7549fc1a",
+      "hash": "sha256:204ac919606d997eaf4ce53a6af643a12d0042f11e27bc12ea7c9bd629e74a6e",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -134,7 +141,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -151,11 +157,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -165,17 +171,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:806310af95f90daca58fd68bb3dcc62196867b39be9582856cd3091179a6a525",
+      "hash": "sha256:10259c07f7d522c59352bdcee1495312b17fbf7e4030bf95a8099cad52efc8da",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -195,7 +201,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -212,11 +217,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -226,17 +231,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8ec34c30b48b979f1455b493654c4ee61da1483b7d07921462b4755aa6ad2683",
+      "hash": "sha256:18068df1ebc57864ee74398546ced68771b03bdabdf5f2ef82a3000cddf92645",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -256,7 +261,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -273,11 +277,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -287,17 +291,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:8d91fea8bfa29b98a2974437a2ca688095fdbc5be069d371234ea9728dfcd752",
+      "hash": "sha256:a9a552944ad25528c87a7c917dea302ee737c876d298b91f650433b052379231",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -317,7 +321,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -334,11 +337,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -348,17 +351,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:ab829dbe0b2d3a008c84b1edc8245308ad644667c2af8b9e10b8da3d3554e16e",
+      "hash": "sha256:b1932f42341eea315e53cf55832a3cd00251e7824445f9f9c81dac5da738bab3",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:fbabb682d86ff5a2b503f5d7809e87aba6fab97b86573fec0c5667121f3cd8ea",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:26e5f084afe8dc4b33d68e07a9a588c08b4593b99998927668de6772bed3d97e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 84322,
+        "triangles": 83979,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -378,7 +381,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -395,11 +397,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -409,17 +411,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:aa7a4a39800faa275e7ce4994d8b89434d9fc3812aad8032d16224b33df2a6b7",
+      "hash": "sha256:d67aacb56dcffe54bab3d5c12bef1928a156a814cbd6e6e39a0e3acbe0523a14",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:fbabb682d86ff5a2b503f5d7809e87aba6fab97b86573fec0c5667121f3cd8ea",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:26e5f084afe8dc4b33d68e07a9a588c08b4593b99998927668de6772bed3d97e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 84322,
+        "triangles": 83979,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -439,7 +441,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -456,11 +457,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -470,17 +471,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:147c57f5c4077452cc9936a2bbed53dcac00e1e1a156dea85c090a0d6d7c09fd",
+      "hash": "sha256:91c27dea864f51b48ccd86cb30fcb4229fc24789ec4584f7b3ad4343bc1a20e4",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:fbabb682d86ff5a2b503f5d7809e87aba6fab97b86573fec0c5667121f3cd8ea",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:26e5f084afe8dc4b33d68e07a9a588c08b4593b99998927668de6772bed3d97e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 84322,
+        "triangles": 83979,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -500,7 +501,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -517,11 +517,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -531,17 +531,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:dca86c1d41c2a08fea2591b04d17922d3c61c5e240555bfbd0ad4157d662bc18",
+      "hash": "sha256:e26e8a9092aacbc4c2e71701ab8c059138316caa7291da1391d56eaebebfab01",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:fbabb682d86ff5a2b503f5d7809e87aba6fab97b86573fec0c5667121f3cd8ea",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:26e5f084afe8dc4b33d68e07a9a588c08b4593b99998927668de6772bed3d97e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 84322,
+        "triangles": 83979,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -561,7 +561,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -578,11 +577,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -592,17 +591,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:515c9a8dd9133835488a584209477eb943d5a3e9da9653ca7c8af744b54bf198",
+      "hash": "sha256:5682a21fa6832f7862e8d41becde14c8070658db2e0ab84c2b970c7317d03efb",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 81436,
+        "triangles": 81549,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -622,7 +621,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -639,11 +637,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -653,17 +651,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0bbf478a2b95523861c0257a293d0f89133ddb38c6111f7190b25de3d0b4066c",
+      "hash": "sha256:c3876f556222e6b49e1d63d22e38d0409373e5471b0bff49bbf763e10d68c3e3",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 81436,
+        "triangles": 81549,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -683,7 +681,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -700,11 +697,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -714,17 +711,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:163d1ad2c44f461be7db1c495dc2cacdabd1e3b39f7175fb33e0b5721793ddd0",
+      "hash": "sha256:7b20866365e05ae933118b9d4b37abe6842ff68ecf37997e10720a92d4a90dea",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 81436,
+        "triangles": 81549,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -744,7 +741,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -761,11 +757,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -775,17 +771,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:0a33d0dcec1d20d60c5dd8d7f55e17a2db0c3d07c91a4f67f51818a9fb1f8e7d",
+      "hash": "sha256:06d2a6745ca66189873e6cc121c6aff3cee1f08de6072c80007164da1bf654df",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 81436,
+        "triangles": 81549,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -805,7 +801,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -822,11 +817,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -836,17 +831,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2b53d77a3c2b51ba8c129387e1f09f344449d07b12bc990359535a76e34231fe",
+      "hash": "sha256:7da9450b2024492c6c4f9c8ea436064f6e87f07db40a334d2b1397d6e155ffe7",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 5,
-        "triangles": 75196,
+        "triangles": 75309,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -866,7 +861,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -883,11 +877,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -897,17 +891,17 @@
     },
     {
       "path": "medium-fi/stone-rooms-and-plazas-from-the-northwest.png",
-      "hash": "sha256:c50126e7416d783c48cd6fc55ebba0589f570cb076a1c36100492495aed4bfae",
+      "hash": "sha256:39193024a167f736e1a0a33e5a3488b91bc04e0296612d9f75006c3ca7f712ce",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -927,7 +921,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -944,11 +937,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -958,17 +951,17 @@
     },
     {
       "path": "medium-fi/south-front-and-two-plazas.png",
-      "hash": "sha256:e0ba464524c5abbffecf22ed08137665d6de452575ec7b49b6c344657b705141",
+      "hash": "sha256:88c7e907cc9352bdf0668e2de5700cbbff545e84fc5f999939f4a437b08f6b65",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -988,7 +981,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1005,11 +997,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -1019,17 +1011,17 @@
     },
     {
       "path": "medium-fi/visitor-route-from-the-west-plaza.png",
-      "hash": "sha256:9f12de04e77d730d13f1d6412c6a8c24d8d647a0dfdf32c591cf6fcc6409e834",
+      "hash": "sha256:22725092f825d6c2e67a0bda1a80ca03c28bccb528a4b0f903a7b8b91cc8c74e",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -1049,7 +1041,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1066,11 +1057,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -1080,17 +1071,17 @@
     },
     {
       "path": "medium-fi/east-kivas-and-north-rear-walls.png",
-      "hash": "sha256:4d9fc88786d2ae1bb611c7e2e76c5333919ad6c7400a87692574b7903d6fb93b",
+      "hash": "sha256:0051c3d8937a42670ff42b3316662e35aa7807816941e269f5516914631e43d1",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -1110,7 +1101,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1127,11 +1117,131 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/high-back-wall-from-the-cliff-path.png",
+      "hash": "sha256:791ec7e2d7914d13aa21f116947794b26964217f871ee97c7fbb5b4cb4b48896",
+      "state": {
+        "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 97785,
+        "groundY": -11.301844307809915,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.height.png"
+        },
+        "position": [
+          -8,
+          9.5,
+          -72
+        ],
+        "lookAt": [
+          14,
+          3,
+          -44
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.99,
+        "reviewCenter": [
+          -2,
+          0.25,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0.16,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 160,
+          "outlines": 24,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 216,
+            "covered": 0
+          },
+          "active": true,
+          "sourceValuesUnchanged": true
+        }
+      }
+    },
+    {
+      "path": "medium-fi/southeast-block-of-several-storeys.png",
+      "hash": "sha256:5370e7bf0dde965db7137fc6e1ceb4fc3eeead4d34360cf552605821b78ef352",
+      "state": {
+        "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 97785,
+        "groundY": -11.301844307809915,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.height.png"
+        },
+        "position": [
+          104,
+          22,
+          -22
+        ],
+        "lookAt": [
+          66,
+          4,
+          14
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.gravel": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.99,
+        "reviewCenter": [
+          -2,
+          0.25,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.1,
+        "waterFixture": null,
+        "cameraYaw": 0.16,
+        "reflections": "none",
+        "groundOpening": {
+          "points": 160,
+          "outlines": 24,
+          "surfaces": 1,
+          "coverage": {
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -1141,17 +1251,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:175756daf8b5e7ca47933163bd1fabfe12abd47c03ab9def0f22cb391507a45d",
+      "hash": "sha256:73a8a58ea22802fd0a61816516b0050d60d2dce33272280ed0515b872dde3311",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:e90a99fa90737730053d7812c88416c84d423fa119bed099c60cff86096fad38",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:78babd49d174df7e3083617bb06322b89bd6feba7c9ecb0d24253c006232c85c",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 81436,
+        "triangles": 81549,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -1171,7 +1281,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1188,11 +1297,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -1202,17 +1311,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:aa7a4a39800faa275e7ce4994d8b89434d9fc3812aad8032d16224b33df2a6b7",
+      "hash": "sha256:d67aacb56dcffe54bab3d5c12bef1928a156a814cbd6e6e39a0e3acbe0523a14",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:fbabb682d86ff5a2b503f5d7809e87aba6fab97b86573fec0c5667121f3cd8ea",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:26e5f084afe8dc4b33d68e07a9a588c08b4593b99998927668de6772bed3d97e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 84322,
+        "triangles": 83979,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -1232,7 +1341,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1249,11 +1357,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -1263,17 +1371,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:fcaf9cc303a1a5cc698ecacc514e235678ad221eae76f6836e141d0dd2dee582",
+      "hash": "sha256:df5b248b576887453c77ab01f08dbb040b5210254a819104952e2dff19ce19de",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:3d0764ab0d1d66aead2a9ef449fbb7a98c78099460ecf7949dec8c04fc995051",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:22a6a5d47e2db274d1b2edc105cdd16c4e50b38f94a1da2ade584dec3f08d042",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 92072,
+        "triangles": 94173,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -1293,7 +1401,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1310,11 +1417,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,
@@ -1324,17 +1431,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:8216e90704f1472750ae1b105b2d2178e6837ecf24a76e6fcf189552caecd904",
+      "hash": "sha256:58b8462b8c83347a22e77f8dd21106ad615c9f660ba7f7c72a8aaf15546ca8d1",
       "state": {
         "assetId": "molen.worldgen.structure.pueblo_bonito_great_house",
-        "runtimeHash": "sha256:9812cf6138ea8f8459f99fe2995cc62afd0d1b53c4684428b8b92a38ef68f90b",
-        "lodHash": "sha256:14afabfc06a95cc8fa03e7adc5467ce5659dda1cd441f80b7d49ebdab547f0a5",
+        "runtimeHash": "sha256:267a421c5a0221a7afec1cc955a955331c897bc615ffb93c67fe8dce6f3d1574",
+        "lodHash": "sha256:d3ed42c968d607c77ea493c1050b0c32ace8401c740fff0e73fbb37aa3cdc153",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 96710,
+        "triangles": 97785,
         "groundY": -11.301844307809915,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/terrain-review.terrain.json",
@@ -1354,7 +1461,6 @@
           "molen.worldgen.material.brick_longformat": 1,
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
-          "molen.worldgen.material.stone_drywall": 1,
           "molen.worldgen.material.stone_sandstone_raw": 1,
           "molen.worldgen.material.gravel": 1
         },
@@ -1371,11 +1477,11 @@
         "cameraYaw": 0.16,
         "reflections": "none",
         "groundOpening": {
-          "points": 150,
-          "outlines": 23,
+          "points": 160,
+          "outlines": 24,
           "surfaces": 1,
           "coverage": {
-            "probes": 207,
+            "probes": 216,
             "covered": 0
           },
           "active": true,

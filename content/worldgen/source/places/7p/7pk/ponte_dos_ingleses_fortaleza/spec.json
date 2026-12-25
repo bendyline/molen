@@ -1,191 +1,242 @@
 {
-  "id": "ponte_dos_ingleses_fortaleza",
-  "assetId": "molen.worldgen.structure.ponte_dos_ingleses_fortaleza",
-  "title": "Ponte dos Ingleses",
-  "category": "ocean pier",
-  "collectionName": "Urban areas 101–200",
-  "quality": "medium-fi",
-  "referenceCoordinate": {
-    "longitude": -38.516889,
-    "latitude": -3.718162
-  },
-  "visualBrief": "A narrow rebuilt concrete deck projects from Iracema Beach on closely spaced piles. Bright open railings border a wider seaward platform.",
-  "nativeAxes": {
-    "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named pier point and 2025 shore and seaward camera positions identify an approach about 17 degrees east of north. Local positive X points seaward. Deck datum, exact pile feet and water clearance require native terrain and shoreline review."
-  },
-  "sourceFacts": {
-    "cityProjectAreaSquareMeters": 2369,
-    "publicReopening": 2024,
-    "existingSupportBayMeters": 6,
-    "historicRebuiltDeckLengthMeters": 130,
-    "reportedSectionLevelMeters": 5.4
-  },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
-  "referencePages": [
-    "https://www.fortaleza.ce.gov.br/noticias/prefeito-jose-sarto-fiscaliza-obras-de-requalificacao-da-ponte-dos-ingleses",
-    "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=77af59e6-f649-4d16-b2f5-d1b10c1a4e90#page=7",
-    "https://www.pontosbr.com/turismo-e-diversao/pontos-turisticos/ponte-dos-ingleses-ponte-metalica/",
-    "https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_08.jpg",
-    "https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_44.jpg",
-    "https://repositorio.ufc.br/bitstream/riufc/76883/3/tcc_2022_solucas.pdf#page=20",
-    "https://site.abece.com.br/wp-content/uploads/2024/10/241025-RevEstrut15_WEB.pdf#page=41"
-  ],
-  "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      -38.516889,
-      -3.718162
-    ],
-    "heading": 1.28,
-    "groundModelY": 0,
-    "source": "https://acervo.fortaleza.ce.gov.br/download-file/documentById?id=77af59e6-f649-4d16-b2f5-d1b10c1a4e90#page=7",
-    "sourceDocument": "site-reference.json",
-    "note": "The named pier point and 2025 shore and seaward camera positions identify an approach about 17 degrees east of north. Local positive X points seaward. Deck datum, exact pile feet and water clearance require native terrain and shoreline review. Pending native viewer footprint, terrain contact and overlap review."
-  },
-  "runtimeLodOverlay": {
-    "level": "skyline",
-    "module": "content/worldgen/source/places/7p/7pk/ponte_dos_ingleses_fortaleza/models/geometry.mjs",
-    "export": "buildSkyline",
-    "errorMeters": 5,
-    "surfaces": {
-      "concrete": {
-        "graph": "concrete_plain",
-        "slot": "foundation",
-        "roughness": 0.88,
-        "metallic": 0
-      },
-      "paving": {
-        "graph": "stone_limestone",
-        "slot": "foundation",
-        "roughness": 0.86,
-        "metallic": 0
-      },
-      "rail": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "roughness": 0.68,
-        "metallic": 0.15
-      }
-    },
-    "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 2,
-        "surfaces": {
-          "concrete": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "paving": {
-            "graph": "stone_limestone",
-            "slot": "foundation",
-            "roughness": 0.86,
-            "metallic": 0
-          },
-          "rail": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.15
-          }
-        }
-      }
-    }
-  },
-  "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
-  "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
-  ],
-  "qaCameras": [
-    {
-      "name": "front-overview",
-      "position": [
-        91,
-        49,
-        102
-      ],
-      "lookAt": [
-        0,
-        3.9,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -92,
-        54,
-        -109
-      ],
-      "lookAt": [
-        0,
-        3.9,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        46,
-        10.6,
-        33
-      ],
-      "lookAt": [
-        22,
-        4.1,
-        0
-      ],
-      "fov": 45
-    }
-  ],
-  "size": [
-    130.07013702392578,
-    6.61899995803833,
-    15.899999618530273
-  ],
-  "actualBounds": {
-    "min": [
-      -65.04100036621094,
-      0,
-      -7.949999809265137
-    ],
-    "max": [
-      65.02913665771484,
-      6.61899995803833,
-      7.949999809265137
-    ]
-  },
-  "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "foundation",
-      "uv": "repeats"
-    }
-  ],
-  "mesh": {
-    "triangles": 6206,
-    "vertices": 12412,
-    "materials": 3,
-    "bytes": 523744,
-    "sha256": "sha256:292ccaa2cf90134dcc870a2c3e5411f9a0eadc69182e3060084f8282f1939f30"
-  }
+	"id": "ponte_dos_ingleses_fortaleza",
+	"assetId": "molen.worldgen.structure.ponte_dos_ingleses_fortaleza",
+	"title": "Ponte dos Ingleses",
+	"category": "ocean pier",
+	"collectionName": "Urban areas 101–200",
+	"quality": "medium-fi",
+	"referenceCoordinate": {
+		"longitude": -38.516889,
+		"latitude": -3.718162
+	},
+	"visualBrief": "A white concrete pier 128 m long on rows of dark square piles, as rebuilt in 2024. White railings with a lattice of crossed bars run along both sides, with a row of square lamp posts. On the deck: an open hall under a hipped white roof with a square lantern, four eight-sided kiosks with small lanterns, and a white lookout tower on four legs near the outer half.",
+	"nativeAxes": {
+		"up": "+Y",
+		"front": "+Z faces the shore and the entrance, south-southwest; the pier reaches out to -Z.",
+		"origin": "Middle of the mapped pier, top of the deck"
+	},
+	"sourceFacts": {
+		"mappedLengthMeters": 128,
+		"deckWidthMeters": 17.3,
+		"bentSpacingMeters": 6,
+		"mappedHallMeters": [22.1, 9.8]
+	},
+	"geometrySource": "Original deterministic meter-scale exterior geometry.",
+	"referencePages": [
+		"https://www.openstreetmap.org/relation/5899924",
+		"https://www.openstreetmap.org/way/1458297110",
+		"https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_03.jpg",
+		"https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_06.jpg",
+		"https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_07.jpg",
+		"https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_09.jpg",
+		"https://commons.wikimedia.org/wiki/File:Ponte_dos_Ingleses_2024_-_Fortaleza_CE_01.jpg",
+		"https://www.flickr.com/photos/55953988@N00/2852158478"
+	],
+	"geographicProposal": {
+		"status": "draft",
+		"anchor": [-38.516889, -3.718162],
+		"heading": -0.2134,
+		"groundModelY": 0,
+		"sourceDocument": "site-reference.json",
+		"source": "https://www.openstreetmap.org/relation/5899924",
+		"note": "Anchor: middle of the mapped pier. Heading: the straight mapped long sides, 12 degrees east of north."
+	},
+	"runtimeLodOverlay": {
+		"level": "skyline",
+		"module": "content/worldgen/source/places/7p/7pk/ponte_dos_ingleses_fortaleza/models/geometry.mjs",
+		"export": "buildSkyline",
+		"errorMeters": 5,
+		"surfaces": {
+			"white": {
+				"slot": "wall",
+				"graph": "stucco",
+				"roughness": 0.8,
+				"metallic": 0
+			},
+			"trim": {
+				"slot": "trim",
+				"localRef": "palette:#ffffff",
+				"roughness": 0.72,
+				"metallic": 0
+			},
+			"roof": {
+				"slot": "roof",
+				"graph": "concrete_plain",
+				"roughness": 0.78,
+				"metallic": 0
+			},
+			"deck": {
+				"slot": "foundation",
+				"graph": "concrete_plain",
+				"roughness": 0.7,
+				"metallic": 0
+			},
+			"pile": {
+				"slot": "foundation",
+				"graph": "concrete_boardformed",
+				"roughness": 0.95,
+				"metallic": 0
+			},
+			"stone": {
+				"slot": "foundation",
+				"graph": "stone",
+				"roughness": 0.95,
+				"metallic": 0
+			},
+			"wood": {
+				"slot": "trim",
+				"graph": "wood_plain",
+				"roughness": 0.75,
+				"metallic": 0
+			},
+			"glass": {
+				"slot": "window",
+				"localRef": "palette:#ffffff",
+				"roughness": 0.25,
+				"metallic": 0.05
+			}
+		},
+		"authoredLevels": {
+			"district": {
+				"export": "buildDistrict",
+				"errorMeters": 2,
+				"surfaces": {
+					"white": {
+						"slot": "wall",
+						"graph": "stucco",
+						"roughness": 0.8,
+						"metallic": 0
+					},
+					"trim": {
+						"slot": "trim",
+						"localRef": "palette:#ffffff",
+						"roughness": 0.72,
+						"metallic": 0
+					},
+					"roof": {
+						"slot": "roof",
+						"graph": "concrete_plain",
+						"roughness": 0.78,
+						"metallic": 0
+					},
+					"deck": {
+						"slot": "foundation",
+						"graph": "concrete_plain",
+						"roughness": 0.7,
+						"metallic": 0
+					},
+					"pile": {
+						"slot": "foundation",
+						"graph": "concrete_boardformed",
+						"roughness": 0.95,
+						"metallic": 0
+					},
+					"stone": {
+						"slot": "foundation",
+						"graph": "stone",
+						"roughness": 0.95,
+						"metallic": 0
+					},
+					"wood": {
+						"slot": "trim",
+						"graph": "wood_plain",
+						"roughness": 0.75,
+						"metallic": 0
+					},
+					"glass": {
+						"slot": "window",
+						"localRef": "palette:#ffffff",
+						"roughness": 0.25,
+						"metallic": 0.05
+					}
+				}
+			}
+		}
+	},
+	"fidelityTarget": "medium-fi",
+	"fidelityStatus": "pending",
+	"limitations": [
+		"Heights are read from photographs with the mapped hall and kiosks as the measure.",
+		"The posters on the kiosks are left out.",
+		"The bare old trestle beyond the sea end is not part of the model."
+	],
+	"qaCameras": [
+		{
+			"name": "shore-quarter",
+			"position": [-78, 16, 64],
+			"lookAt": [0, 0, -8],
+			"fov": 46
+		},
+		{
+			"name": "hall-and-kiosks",
+			"position": [-7.5, 2.2, 45],
+			"lookAt": [0, 3, 0],
+			"fov": 62
+		},
+		{
+			"name": "tower-from-sea",
+			"position": [-25, 6.5, -90],
+			"lookAt": [1, 1.5, -40],
+			"fov": 50
+		},
+		{
+			"name": "bents-from-beach",
+			"position": [-46, -3.6, -4],
+			"lookAt": [0, -0.5, -12],
+			"fov": 58
+		},
+		{
+			"name": "roof-and-plan",
+			"position": [-60, 96, 60],
+			"lookAt": [0, 0, -10],
+			"fov": 44
+		}
+	],
+	"size": [41, 22.850000381469727, 128.44000244140625],
+	"actualBounds": {
+		"min": [-21.600000381469727, -11, -75.04000091552734],
+		"max": [19.399999618530273, 11.850000381469727, 53.400001525878906]
+	},
+	"sharedSurfaces": [
+		{
+			"ref": "matgraph:molen.worldgen.material.stucco",
+			"slot": "wall",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.concrete_plain",
+			"slot": "roof",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.wood_plain",
+			"slot": "trim",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+			"slot": "foundation",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.concrete_plain",
+			"slot": "foundation",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.stone",
+			"slot": "foundation",
+			"uv": "repeats"
+		}
+	],
+	"mesh": {
+		"triangles": 15732,
+		"vertices": 31748,
+		"materials": 8,
+		"bytes": 1336256,
+		"sha256": "sha256:5968a9016b1db939855774e6ef007519bcf98e454453fe0962ba14228d37d917"
+	},
+	"mediumFiContext": {
+		"groundY": -5.5
+	}
 }

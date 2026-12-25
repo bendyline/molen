@@ -1,16 +1,11 @@
 # Science City Space Odyssey geometry review
 
-The contractor’s current daylight view shows a smooth buff dome with two oblique terracotta bands, a cream pavilion with gray roof and a tall open orange canopy. The earlier mosaic-tiled reference shows the separate Science Exploration Hall. The exterior theatre dome follows the 31 m open map footprint. The official 23 m measurement describes the internal projection screen. [Contractor’s exterior](https://cosmosengg.in/projects/civil) · [Operator’s theatre description](https://sciencecitykolkata.org.in/attractions/space-odyssey/) · [Mapped dome](https://www.openstreetmap.org/way/581572126)
+Reviewed December 24, 2026. The earlier model rested on a picture that is not openly licensed, and it was wrong in three places that openly licensed photographs show plainly:
 
-| Check | Evidence |
-| --- | --- |
-| Source master | 2,962 triangles. Byte-exact regeneration passed. `sha256:3f5424946226f3092075e5e9fb98391392c78e0df8c7f1a5d5568186040bb218`. |
-| Imported model | Verified runtime hash `sha256:d59ebe27802c8f3b54a40a796b177d14518a1c3611d0423b52547cd75537c1d8`. |
-| Authored skyline and district | 668 and 1,754 triangles. |
-| Street and closeup | 2,962 triangles each. |
-| Portable scene | Validation and a 30-tick headless run passed. |
-| [Geometry preview](preview.png) | Tile bands, cream pavilion and orange canopy. |
+- The pavilion was 4.2 m high throughout. It is 8.0 m high along the long walls, swings down to 4.35 m at the two garden wings, and ends in a lower strip and an open porch.
+- The frame in the garden was a closed ring. It is an open parabolic arch, 28 m high, whose ends come down beside the wings, on seven pairs of struts.
+- A cream drum hid the foot of the dome. The dome comes down to the ground between the wings and stands 21 m high.
 
-The revised placement follows the mapped north-facing axis. The partial native cutout removes the complete dome and the northern 37.2% of the shared pavilion footprint. The seam to the native Dynamotion Hall is where the mapped shared footprint widens. Three fully settled World Explorer views verify the dome, orange canopy, both pavilion-side paths and the contact along the pavilion toe. Ground readings along the model centerline range from 6.84 m at the northern toe to 7.22 m at the rear beside the 6.85 m model datum. World Explorer retains the generic Dynamotion exterior and the surrounding landscape. [Native placement review](native-placement-review.json)
+Six cameras were solved together against the mapped dome and outline, with a mean error of 1.4 pixels. The [open review](reference-rights/open-review.md) lists the photographs and the results.
 
-Commercial imagery references were removed on 2026-12-15. The pavilion seam moved from the imagery roof break (z -36.5 m) to the mapped footprint step (z about -47.6 m), extending the modeled pavilion and cutout.
+The pavilion ends where the mapped shared outline widens into the Dynamotion Hall. The site grade of the older, shorter pavilion ends 11 m before that line, so the open terrain rises against the southern end of the walls.

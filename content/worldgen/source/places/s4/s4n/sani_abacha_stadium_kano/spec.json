@@ -6,38 +6,43 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 8.52929,
+    "longitude": 8.5292533,
     "latitude": 11.99966
   },
-  "visualBrief": "Open athletics oval around a 105 by 68 m pitch. Low red athletics track and stepped concrete terraces. Separate long-side grandstand roofing and four floodlight towers.",
+  "visualBrief": "A football pitch inside an athletics track, with one long open stand on the east side, a shorter west side with a sheet roof over its middle, and four separate stands round each end. Gaps between the stands lead to the field.",
   "size": [
-    196,
-    27.809999614953995,
-    153.50999450683594
+    218.17821502685547,
+    19,
+    147.75
   ],
   "actualBounds": {
     "min": [
-      -98,
-      -0.4099999964237213,
-      -76.75499725341797
+      -107.64746856689453,
+      -5,
+      -73.44999694824219
     ],
     "max": [
-      98,
-      27.399999618530273,
-      76.75499725341797
+      110.53074645996094,
+      14,
+      74.30000305175781
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the nominal main approach",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the roofed stand, west-south-west",
+    "origin": "Middle of the mapped pitch at field level"
   },
   "sourceFacts": [
-    "The published club venue record gives a 105 by 68 m playing surface, an athletics track and 16,000 seats.",
-    "An Ahmadu Bello University aerial image distinguishes the stadium oval from the adjacent indoor sports building."
+    "OpenStreetMap maps the pitch, the track, ten separate stands and one roof of 38 by 23 m.",
+    "English Wikipedia gives 16,000 seats and Kano Pillars F.C. as the home club."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
@@ -60,72 +65,84 @@
     }
   ],
   "referencePages": [
-    "https://mapcarta.com/W613753750",
-    "https://www.transfermarkt.us/kano-pillars/stadion/verein/6799",
-    "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/a2804075-1afe-4870-a206-54effbeec384/content#page=69",
-    "https://mapcarta.com/W613753750",
-    "https://whc.unesco.org/en/statesparties/ng",
-    "https://whc.unesco.org/en/tentativelists/5171/"
+    "https://www.openstreetmap.org/way/613753750",
+    "https://en.wikipedia.org/wiki/Sani_Abacha_Stadium"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      8.52929,
+      8.5292533,
       11.99966
     ],
-    "heading": -0.25,
+    "heading": -1.148,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W613753750",
+    "source": "https://www.openstreetmap.org/way/613753750",
     "orientationPolicy": "approximate-visualization",
-    "note": "OpenStreetMap way 613753750 is a stadium way. Confirm the field axis, track fit and exact seating footprint, retaining the independent indoor sports hall. Review clearances to the tentative-listed ancient wall and Kofar Mata gate."
+    "note": "The long sides of the mapped pitch, way 162043199, give the axis. The roofed stand, way 620984820, stands on the west-south-west side."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The pitch and track anchor the proportional bowl. Bleacher segment heights, track details and light mast height are photo-scale estimates."
+    "No openly licensed photograph of the stadium was found. The heights, the colors and the roof frame are estimates.",
+    "The rows of the stands follow from the mapped depth of 15 to 20 m and a common tread of 0.9 m.",
+    "Floodlights, scoreboard, fences and the rooms below the stands are not mapped and are left out."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "field-and-west-side",
       "position": [
-        100.65,
-        26.851999999999997,
-        164.70000000000002
+        30,
+        22,
+        -92
       ],
       "lookAt": [
-        0,
-        11.782,
-        0
+        2,
+        2,
+        30
       ],
-      "fov": 53
+      "fov": 56
     },
     {
-      "name": "facade-detail",
+      "name": "from-the-north-east",
       "position": [
-        -51.24,
-        18.084,
-        126.27
+        -150,
+        72,
+        -120
       ],
       "lookAt": [
+        -6,
         0,
-        11.508,
-        0
+        4
       ],
-      "fov": 52
+      "fov": 46
     },
     {
-      "name": "rear-and-roof",
+      "name": "roofed-stand",
       "position": [
-        -122.61000000000001,
-        41.922,
-        -170.19
+        10,
+        6,
+        -8
       ],
       "lookAt": [
-        0,
-        10.686,
-        0
+        2,
+        7,
+        64
       ],
-      "fov": 52
+      "fov": 58
+    },
+    {
+      "name": "outside-south-west",
+      "position": [
+        86,
+        14,
+        136
+      ],
+      "lookAt": [
+        4,
+        5,
+        40
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -137,28 +154,33 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.9
+        "roughness": 0.92
+      },
+      "step": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92
       },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
-        "roughness": 0.87
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.8
+        "roughness": 0.9
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.75
       },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.72
+      },
       "field": {
         "slot": "foundation",
-        "localRef": "palette:#738450",
-        "name": "Field and track",
-        "roughness": 0.91
+        "localRef": "palette:#ffffff",
+        "name": "Track and grass",
+        "roughness": 0.95
       }
     },
     "authoredLevels": {
@@ -168,28 +190,33 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9
+            "roughness": 0.92
+          },
+          "step": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.87
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.8
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.75
           },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
           "field": {
             "slot": "foundation",
-            "localRef": "palette:#738450",
-            "name": "Field and track",
-            "roughness": 0.91
+            "localRef": "palette:#ffffff",
+            "name": "Track and grass",
+            "roughness": 0.95
           }
         },
         "errorMeters": 2.2
@@ -200,28 +227,33 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9
+            "roughness": 0.92
+          },
+          "step": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.87
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.8
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.75
           },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.72
+          },
           "field": {
             "slot": "foundation",
-            "localRef": "palette:#738450",
-            "name": "Field and track",
-            "roughness": 0.91
+            "localRef": "palette:#ffffff",
+            "name": "Track and grass",
+            "roughness": 0.95
           }
         },
         "errorMeters": 1.2
@@ -232,10 +264,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5204,
-    "vertices": 12624,
-    "materials": 5,
-    "bytes": 520148,
-    "sha256": "sha256:8a2be2bf011a02237210ca2f392b60dba93f11eaa1fa60a2927c1c1b92dbed98"
+    "triangles": 4641,
+    "vertices": 9441,
+    "materials": 6,
+    "bytes": 399260,
+    "sha256": "sha256:11b13ea4883342005de7809611a73d6071387079329586b1287a21b02761d000"
   }
 }

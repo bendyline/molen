@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.customs_house_brisbane",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:34253957f63b9d7dbae5e90a8531739dec734c937298a0a1299c69597d701c82",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:440bf33a9ac13a1cad17f7c27e81ef08671fae81e99fa828af9e27949ef66925",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:ca2580931455ebf88228687e2db5298e3113f2bfa481cefa2585c16d9fcbd3f0",
-    "mapGeometryHash": "sha256:eacf063d9cc913cd6c824c5af8bc0d7512e4f2cce0930e3651d307df8122bf83",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:1654af1097bf7ec4420b550d2e5acc90c3747afe1c1142cb2ffeb931340af697",
-      "descriptorHash": "sha256:3df5fb63ebecd45f150c7298be72f1a1a48cd94492d658b3946f9317b746f835",
-      "heightfieldHash": "sha256:001b2e6d6bc2e1214a1913cc4a38a4a9f615108cc19f7cbb847d33b04d67f500",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "reviewHeightValues": 16641,
-      "independentSpanMeters": 192,
-      "rawTiles": 1,
-      "source": "Queensland Government QldDEM",
-      "datumElevationMeters": 9.5982,
-      "absoluteHeightRangeMeters": [
-        -0.65,
-        15.2555
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:9a80b3d3189e180537d37e979564d7921cb30f07d6a8ee04c7c9f53aba79ce5d",
+    "sourceHash": "sha256:1b8e0d4fcbca825438b33fc39d9c1b0aee39172e5446997b200fdd6728eb5637",
+    "runtimeHash": "sha256:70aa5f71268ac2634982e32c5ef7c92cf371b3db460e04674b5c0c2d032caee1",
+    "placementHash": "sha256:734f30a889fc0b3e7748214f8c780a46fee8515c7e75ea06a6d5946f0c62cbe1",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "customs-house-brisbane",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The model follows the twenty mapped outline controls. The independent Queensland Government elevation field places the Queen Street entrance above the exposed river basement. The raster and height preview preserve the original grade and have no placement cutout."
+    "report": "placement-report.json",
+    "reportHash": "sha256:e848e0f9e2541a2eac1e7bd0f436ee0f4059a24c3b78b0a28b097329a6011a58",
+    "notes": "The mapped Customs House (way 26253545, 951 m2) goes and the model stands on the same outline with the dome over the round north-east end (IoU 0.89, cornice and street steps go beyond it); the towers beside it stay. The Queen Street front meets the ground to half a metre. The river side does not: the model has an open lower storey there, 3.4 m below the street floor, but the planet terrain rises to 14 to 16 m under that side, so that the lower storey is covered completely and the main floor is 2.2 to 4.3 m deep. On the regional terrain the south-west end is up to 4.2 m deep instead. The site needs a grade of about 11.7 m along Queen Street and 8.3 m on the river side."
   },
   "fidelityReview": {
     "target": "medium-fi",

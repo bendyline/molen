@@ -9,19 +9,21 @@
     "longitude": -96.79801,
     "latitude": 32.79095
   },
-  "visualBrief": "Ruby-glazed round auditorium rises above a transparent low lobby and a large grid of projecting shade louvers.",
+  "visualBrief": "A red auditorium drum rises out of a six-sided building and through a very wide, flat canopy of thin pale louvres on slim round columns. A clear glass lobby 60 ft high wraps the south half, so the red balconies show from the park; the north half is closed in dark metal.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces the park-facing public lobby on the south/southeast side."
+    "front": "Positive Z is the glass front on Sammons Park (southeast); positive X points northeast.",
+    "origin": "Centre of the mapped building at the level of the entrance paving"
   },
   "sourceFacts": {
     "reportedSignatureGlassHeightMeters": 18.288,
     "grossSquareFeet": 210000,
-    "opened": 2009
+    "opened": 2009,
+    "publishedGlassWallFeet": 60,
+    "canopyTopMeters": 19.3,
+    "drumTopMeters": 31.6
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry from the mapped outlines, the published height of the glass wall and public-domain photographs.",
   "referencePages": [
     "https://www.dallasartsdistrict.org/performing-arts/winspear-opera-house/",
     "https://s3.amazonaws.com/thornton/content_files/298/WinspearOperaHouse_Project_Sheet.pdf#page=1",
@@ -30,16 +32,16 @@
     "https://whc.unesco.org/en/statesparties/us/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -96.79801,
       32.79095
     ],
-    "heading": 0.59,
+    "heading": 0.7764,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/179918603",
     "sourceDocument": "site-reference.json",
-    "note": "The named building way identifies the circular opera venue north of the adjacent Wyly Theatre. The Dallas Arts District attributes the main glass façade to the Sammons Park approach. The compass heading is approximate. Native canopy coverage and grade remain open."
+    "note": "The mapped six-sided building, the mapped canopy and its corner columns fix plan and heading. Positive Z is the front on Sammons Park, southeast."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,17 +55,24 @@
         "surfaces": {
           "drum": {
             "localRef": "palette:#ffffff",
-            "name": "ruby laminated auditorium panels",
+            "name": "red auditorium panels",
             "slot": "wall",
-            "metallic": 0.16,
-            "roughness": 0.3
+            "metallic": 0.1,
+            "roughness": 0.34
           },
           "glazing": {
             "localRef": "palette:#ffffff",
-            "name": "Sammons Park lobby glass",
+            "name": "clear lobby glass",
             "slot": "window",
-            "metallic": 0.22,
-            "roughness": 0.23
+            "metallic": 0.05,
+            "roughness": 0.15,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.62,
+              0.74,
+              0.76,
+              0.3
+            ]
           },
           "steel": {
             "graph": "metal_painted",
@@ -90,49 +99,78 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The red volume behind the drum is seen only in part in the open photographs. Its length, its width and the level roof are estimates.",
+    "The blades have one spacing and one tilt. The real louvres change their angle over the canopy.",
+    "The dark north walls are plain, and the glass stair house, the pool and the plants in the park are not modelled."
   ],
   "qaCameras": [
     {
-      "name": "red-drum-and-sky-canopy",
+      "name": "canopy-and-drum",
       "position": [
-        98,
-        69,
-        122
+        102,
+        66,
+        128
+      ],
+      "lookAt": [
+        -4,
+        12,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "park-front",
+      "position": [
+        -3,
+        2,
+        97
+      ],
+      "lookAt": [
+        -4,
+        13,
+        30
+      ],
+      "fov": 70
+    },
+    {
+      "name": "lobby-corner",
+      "position": [
+        66,
+        2.6,
+        84
       ],
       "lookAt": [
         0,
-        13,
+        12,
+        24
+      ],
+      "fov": 58
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -52,
+        150,
+        118
+      ],
+      "lookAt": [
+        -6,
+        14,
         0
       ],
       "fov": 48
     },
     {
-      "name": "park-lobby-under-louvers",
+      "name": "north-side",
       "position": [
+        74,
         34,
-        6,
-        83
+        -104
       ],
       "lookAt": [
-        0,
-        21,
-        0
-      ],
-      "fov": 55
-    },
-    {
-      "name": "open-grid-and-lobby",
-      "position": [
-        -86,
-        102,
-        -91
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
+        4,
+        10,
+        -8
       ],
       "fov": 48
     }
@@ -141,20 +179,20 @@
     "optimize": false
   },
   "size": [
-    132.94000244140625,
-    29.799999237060547,
-    123.57999801635742
+    117.20000457763672,
+    33.60000038146973,
+    140.9000015258789
   ],
   "actualBounds": {
     "min": [
-      -67.62000274658203,
-      0,
-      -61.13999938964844
+      -65.80000305175781,
+      -2,
+      -66
     ],
     "max": [
-      65.31999969482422,
-      29.799999237060547,
-      62.439998626708984
+      51.400001525878906,
+      31.600000381469727,
+      74.9000015258789
     ]
   },
   "sharedSurfaces": [
@@ -175,10 +213,13 @@
     }
   ],
   "mesh": {
-    "triangles": 4070,
-    "vertices": 8226,
+    "triangles": 2639,
+    "vertices": 5327,
     "materials": 5,
-    "bytes": 348136,
-    "sha256": "sha256:7375af8a56aee924b554f102b2ca0fc9de100bfa30836c3f37fb7076a55b81b3"
+    "bytes": 226576,
+    "sha256": "sha256:99ef08a152546b873ff0dcf6bfae302166a33b249d89993010a54603117ede61"
+  },
+  "mediumFiContext": {
+    "scale": 1.6
   }
 }

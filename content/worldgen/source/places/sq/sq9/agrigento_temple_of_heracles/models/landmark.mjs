@@ -215,15 +215,16 @@ function cella(out, tier) {
 const clusters = site.rubbleClusters;
 
 function rubble(out, tier) {
-  for (const [i, [x, z, w, h]] of clusters.entries()) {
+  // The southern clusters are narrower, so that they stay clear of the mapped path there.
+  for (const [i, [x, z, w, h, narrow = 1]] of clusters.entries()) {
     if (tier === 0 && i % 7 !== 0) continue;
     const count = tier === 3 ? 5 : tier === 2 ? 3 : 1;
     for (let j = 0; j < count; j++) {
       const delta = j === 0 ? 0 : 0.64 + j * 0.34;
       const a = x + Math.cos(j * 2.41 + i) * delta,
-        b = z + Math.sin(j * 2.41 + i) * delta * 0.56;
+        b = z + Math.sin(j * 2.41 + i) * delta * 0.56 * narrow;
       const y = grade(a, b),
-        size = j === 0 ? w : 0.45 + ((i * 7 + j * 13) % 11) * 0.09;
+        size = j === 0 ? w : (0.45 + ((i * 7 + j * 13) % 11) * 0.09) * (narrow < 1 ? 0.62 : 1);
       const top = j === 0 ? h : h * (0.37 + ((i + j) % 5) * 0.092);
       block(
         out,

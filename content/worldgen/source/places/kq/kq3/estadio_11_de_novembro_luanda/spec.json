@@ -10,10 +10,10 @@
     "longitude": 13.283545421195129,
     "latitude": -8.96987572381447
   },
-  "visualBrief": "The ribbed continuous steel shell curves around a sunken running track and football pitch. The side wings use muted terracotta-red boards with pale gold seams, and the rounded north and south end shells use exposed, pale horizontal slats.",
+  "visualBrief": "A steel shell curves round the seats on slanted dark struts, with a glazed hall behind them. Each long side has nine bays with a red tooth on cream panels between dark ribs; the two ends are closed with gray horizontal louvers. The running track and the pitch lie below the forecourt.",
   "sourceFacts": {
-    "heightMeters": 31.74,
-    "heightBasis": "Photographic shell estimate above the apron datum",
+    "heightMeters": 40.2,
+    "heightBasis": "Estimate from three openly licensed photographs with known camera positions and the mapped pitch; no height is published in an open source.",
     "pitchMeters": [
       105,
       68
@@ -23,32 +23,31 @@
       50000
     ],
     "inaugurated": 2009,
-    "fieldModelY": -3.7,
-    "rehabilitationYear": 2025
+    "fieldModelY": -3.7
   },
   "actualBounds": {
     "min": [
-      -163.79248046875,
+      -165.81573486328125,
       -3.700000047683716,
-      -118.90823364257812
+      -120.86968994140625
     ],
     "max": [
-      156.4727020263672,
-      31.734121322631836,
-      116.16129302978516
+      158.46820068359375,
+      40.19624328613281,
+      118.17532348632812
     ]
   },
   "size": [
-    320.2651824951172,
-    35.43412137031555,
-    235.06952667236328
+    324.283935546875,
+    43.89624333381653,
+    239.04501342773438
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
     "origin": "Public apron datum; the open pitch sits below it"
   },
-  "geometrySource": "Original meter-scale shell and bowl from the mapped stadium relation and completed rehabilitation photographs.",
+  "geometrySource": "Original meter-scale shell and bowl from the mapped stadium relation and openly licensed photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -62,7 +61,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -120,9 +119,15 @@
       },
       "rail": {
         "slot": "trim",
-        "graph": "metal_stainless",
-        "metallic": 0.19,
+        "graph": "metal_painted",
+        "metallic": 0.15,
         "roughness": 0.62
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.32
       },
       "surface": {
         "slot": "wall",
@@ -156,9 +161,15 @@
           },
           "rail": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.19,
+            "graph": "metal_painted",
+            "metallic": 0.15,
             "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.32
           },
           "surface": {
             "slot": "wall",
@@ -192,9 +203,15 @@
           },
           "rail": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.19,
+            "graph": "metal_painted",
+            "metallic": 0.15,
             "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.32
           },
           "surface": {
             "slot": "wall",
@@ -228,9 +245,15 @@
           },
           "rail": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.19,
+            "graph": "metal_painted",
+            "metallic": 0.15,
             "roughness": 0.62
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.32
           },
           "surface": {
             "slot": "wall",
@@ -245,9 +268,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The open pitch uses the published 105 × 68 m dimensions. Roof height, seating steps and individual entry bays are approximated from the club, rehabilitation and StadiumDB photographs.",
-    "The 83.35 m apron datum and lower playing surface combine the retained native ground and the independent 30 m bare-earth product. The site levels are representative rather than measured thresholds.",
-    "The model covers the stadium shell, bowl and eastern and western entry bays. Visible paved areas in the stadium precinct follow the documented completed footprint."
+    "The crown of the shell, 40 m above the forecourt, and its underside at 10 m are measured from photographs of 2011 and may be off by about 2 m.",
+    "The nine toothed bays of each long side are counted from photographs; the twelve louvered bays round each end are an estimate from their spacing in one of them.",
+    "The model shows the stadium as photographed in 2011. Changes made later are not shown.",
+    "Seat rows, entrances to the seats, commentary boxes and the second score board are laid out regularly, after what the photographs show of one side and one end."
   ],
   "qaCameras": [
     {
@@ -311,10 +335,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 32160,
-    "vertices": 64372,
-    "materials": 5,
-    "bytes": 2706612,
-    "sha256": "sha256:5cf90d36090e84bc8efae42ded3688d5baa408f7d0b18097584a2f0a45fda3cb"
+    "triangles": 36470,
+    "vertices": 76746,
+    "materials": 6,
+    "bytes": 3204160,
+    "sha256": "sha256:b62e02f6b0731dba4c2ebc26f8b55ead2bf32bfbd99f05737cb892bd77eaf99e"
   }
 }

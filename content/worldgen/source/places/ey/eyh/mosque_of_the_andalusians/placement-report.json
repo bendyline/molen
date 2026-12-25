@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mosque_of_the_andalusians",
+  "inputHash": "sha256:1f3dbcff69da7fe0967e81254adc4bd28fffd88d0979c4a1a9aa7bb907c951c8",
+  "sourceHash": "sha256:ebe61106bb50bf8c2f6b3d39b31256cfa2fdaee4be186f44c8ec0b9d23fa727f",
+  "runtimeHash": "sha256:b7072ee294de6a39e2a8c1dc524d296d4c6ac9ba4b2f0660dc462d6a2684fb8e",
+  "placementHash": "sha256:599b4c0c037f88620e36738b15ca2d84d05349118711fc31594af977c7dd51f7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mosque-of-the-andalusians",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mosque-of-the-andalusians",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 310.8,
+    "groundAtAnchor": 310.8,
+    "siteGrades": [],
+    "planM2": 3050,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.97,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "relation/10832776",
+          "id": 52776568966024,
+          "areaM2": 2960,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184495544420,
+        "osm": "way/123455588",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.94,
+      "gapP95": -0.58,
+      "gapMax": -0.5,
+      "zeroMin": -2.89,
+      "zeroP50": 0.79,
+      "zeroMax": 5.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 309.35,
+      "groundAtAnchor": 309.35,
+      "gapP50": -2.2,
+      "gapMax": -0.36,
+      "zeroMin": -2.94,
+      "zeroP50": -0.3,
+      "zeroMax": 5.24,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The irregular plan covers the mapped mosque (OSM relation 10832776) with an overlap of 0.97 and a centre offset of 0.3 m, the open court lies on the mapped court, and the mapped block is cut out. The portal faces the stepped lane at the north-west corner; the mapped steps (way 123455588) run 4 m into the plan at the foot of the modelled stair. The lanes along the west, north and east walls and the block to the south-west stay clear. Mended: on the planet terrain the north-east, east and part of the south wall ended up to 0.99 m above the ground. The outer walls and their stone base now go 1.5 m deeper, and the lowest edge is at least 0.50 m below the planet terrain and 0.36 m below the regional one. The site is steep: the ground is about 5 m lower than the court at the north-west corner and nearly 3 m higher at the south end, so the walls look tall at the portal and low at the back."
+}

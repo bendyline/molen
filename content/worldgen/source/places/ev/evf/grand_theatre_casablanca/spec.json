@@ -6,39 +6,42 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -7.6196,
-    "latitude": 33.59106
+    "longitude": -7.6216,
+    "latitude": 33.5923
   },
-  "visualBrief": "An elongated group of sculptural white-metal mesh volumes, a deep glazed plaza entrance, warm inner soffits and darker side panels.",
+  "visualBrief": "A group of white pavilions with curved walls, like a small old town. A high public passage between red stucco piers runs through it from Place Mohammed V to the park side. Leaning pale screens stand before the two blocks on the square, and an office front with a white grid faces the rear street. The stage tower stands above the roofs.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z represents the principal plaza-facing portico. The point identifies the modern CasArts theatre site approximately. Exact building ring, approach direction and paved grade are unverified."
+    "front": "Local +Z is south and +X is east, as mapped. The front on the square looks southeast.",
+    "origin": "Middle of the mapped outline at the level of the square",
+    "note": ""
   },
   "sourceFacts": {
     "performanceHallSeats": 1800,
     "secondTheatreSeats": 600,
     "musicHallSeats": 450
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed street photographs, the OpenStreetMap outline and published descriptions.",
   "referencePages": [
+    "https://kartaview.org/details/1174009",
+    "https://kartaview.org/details/1170975",
+    "https://kartaview.org/details/1174041",
+    "https://www.openstreetmap.org/relation/18678171",
+    "https://www.2portzamparc.com/en/projects/great-theater-of-casablanca/",
     "https://www.casa-amenagement.ma/fr/nos-projets/grand-theatre-de-casablanca",
-    "https://tgcc.ma/projets/grand-theatre-de-casablanca/",
-    "https://tp.ma/fr/projet/54",
-    "https://casablanca.worldplaces.me/review/132607555-theatre-casa-art.html"
+    "https://tgcc.ma/projets/grand-theatre-de-casablanca/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -7.6196,
-      33.59106
+      -7.6216,
+      33.5923
     ],
-    "heading": 2.75,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://casablanca.worldplaces.me/review/132607555-theatre-casa-art.html",
+    "source": "https://www.openstreetmap.org/relation/18678171",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z represents the principal plaza-facing portico. The point identifies the modern CasArts theatre site approximately. Exact building ring, approach direction and paved grade are unverified. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap relation 18678171 (Grand Théâtre, amenity=theatre) gives position and shape with its outline and four courts. The model is built on that outline, so heading is 0 with local +X east and +Z south; the front on Place Mohammed V looks southeast. Street photographs of 2018 agree with the outline from both sides. The height is the level of the square; the open terrain rises to 29 m under the rear wing and falls to 11 m on the square, which the photographs do not show."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,42 +49,51 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "screen": {
-        "graph": "metal_perforated_square",
+      "plaster": {
         "slot": "wall",
-        "roughness": 0.63,
-        "metallic": 0.23
-      },
-      "back": {
-        "graph": "concrete_panel",
-        "slot": "wall",
-        "roughness": 0.79,
+        "graph": "concrete_plain",
+        "roughness": 0.84,
         "metallic": 0
       },
-      "stone": {
-        "graph": "stone_granite",
-        "slot": "foundation",
+      "stucco": {
+        "slot": "trim",
+        "graph": "concrete_plain",
         "roughness": 0.86,
         "metallic": 0
       },
       "roof": {
-        "graph": "metal_stainless_beadblasted",
         "slot": "roof",
-        "roughness": 0.66,
-        "metallic": 0.24
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
       },
-      "frame": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "roughness": 0.72,
-        "metallic": 0.14
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9,
+        "metallic": 0
       },
-      "glass": {
+      "pane": {
         "localRef": "palette:#ffffff",
-        "name": "recessed foyer glazing",
-        "roughness": 0.29,
-        "metallic": 0.19,
-        "slot": "window"
+        "name": "window glazing",
+        "slot": "window",
+        "roughness": 0.26,
+        "metallic": 0.05
+      },
+      "veil": {
+        "localRef": "palette:#f1ece2",
+        "name": "perforated screen",
+        "slot": "trim",
+        "roughness": 0.7,
+        "metallic": 0,
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          0.9,
+          0.87,
+          0.8,
+          0.72
+        ]
       }
     },
     "authoredLevels": {
@@ -89,132 +101,151 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "screen": {
-            "graph": "metal_perforated_square",
+          "plaster": {
             "slot": "wall",
-            "roughness": 0.63,
-            "metallic": 0.23
-          },
-          "back": {
-            "graph": "concrete_panel",
-            "slot": "wall",
-            "roughness": 0.79,
+            "graph": "concrete_plain",
+            "roughness": 0.84,
             "metallic": 0
           },
-          "stone": {
-            "graph": "stone_granite",
-            "slot": "foundation",
+          "stucco": {
+            "slot": "trim",
+            "graph": "concrete_plain",
             "roughness": 0.86,
             "metallic": 0
           },
           "roof": {
-            "graph": "metal_stainless_beadblasted",
             "slot": "roof",
-            "roughness": 0.66,
-            "metallic": 0.24
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "frame": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.72,
-            "metallic": 0.14
+          "paving": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "glass": {
+          "pane": {
             "localRef": "palette:#ffffff",
-            "name": "recessed foyer glazing",
-            "roughness": 0.29,
-            "metallic": 0.19,
-            "slot": "window"
+            "name": "window glazing",
+            "slot": "window",
+            "roughness": 0.26,
+            "metallic": 0.05
+          },
+          "veil": {
+            "localRef": "palette:#f1ece2",
+            "name": "perforated screen",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0,
+            "alphaMode": "BLEND",
+            "doubleSided": true,
+            "baseColorFactor": [
+              0.9,
+              0.87,
+              0.8,
+              0.72
+            ]
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The photographs date from April 2018, when the building was nearly finished. Later changes are not known from open photographs.",
+    "No open photograph shows the west and south sides or the passage from inside. Their walls follow the map outline; the red piers follow the architect's description.",
+    "The map draws three wide shapes in front of the building toward the square. No open source says what they are; they are drawn as low paved terraces."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front-from-the-square",
       "position": [
-        134,
-        45,
-        173
+        185,
+        6,
+        128
       ],
       "lookAt": [
-        0,
-        16,
-        0
+        36,
+        15,
+        28
       ],
-      "fov": 45
+      "fov": 30
     },
     {
-      "name": "reverse-overview",
+      "name": "rear-street",
       "position": [
-        -136,
-        62,
-        -135
+        -2,
+        1.7,
+        -70
       ],
       "lookAt": [
-        0,
+        40,
         16,
-        0
+        -21
       ],
-      "fov": 45
+      "fov": 62
     },
     {
-      "name": "close-detail",
+      "name": "passage-from-the-square",
       "position": [
-        54,
-        11,
-        68
+        64,
+        1.7,
+        55
       ],
       "lookAt": [
-        0,
-        13,
-        12
+        22,
+        9,
+        37
       ],
-      "fov": 45
+      "fov": 64
+    },
+    {
+      "name": "pavilions-from-the-park-side",
+      "position": [
+        -118,
+        58,
+        100
+      ],
+      "lookAt": [
+        -8,
+        10,
+        8
+      ],
+      "fov": 50
     }
   ],
   "size": [
-    139.06734466552734,
-    37.60243606567383,
-    77.5
+    151.181640625,
+    48,
+    131.89999771118164
   ],
   "actualBounds": {
     "min": [
-      -69.86734771728516,
-      0,
-      -42.849998474121094
+      -74.181640625,
+      -9,
+      -55.79999923706055
     ],
     "max": [
-      69.19999694824219,
-      37.60243606567383,
-      34.650001525878906
+      77,
+      39,
+      76.0999984741211
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -225,10 +256,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2400,
-    "vertices": 4960,
+    "triangles": 3721,
+    "vertices": 9233,
     "materials": 6,
-    "bytes": 211124,
-    "sha256": "sha256:2180c9202041483f7e47bf5b091a915457f79975a25cf75c4c0a77ae5f25948a"
+    "bytes": 380612,
+    "sha256": "sha256:44f9d8cdb37fbc5785c16e05b2cb52d168e6ae2ecd3a16ad6cd070dd8a68e791"
   }
 }

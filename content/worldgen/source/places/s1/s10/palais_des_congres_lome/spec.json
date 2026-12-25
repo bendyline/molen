@@ -9,29 +9,27 @@
     "longitude": 1.217534,
     "latitude": 6.13065
   },
-  "visualBrief": "Curved glazed modernist hall with a low angular rooftop silhouette, pale structural piers and a projecting sculptural entrance canopy.",
+  "visualBrief": "Three-armed assembly building: a long concave floor of blue glass between two marble bands on free columns, pink carved stone at the ends of the arms, the assembly hall with its grey folded roof and white bowed gallery above the middle, a stage tower behind it, and a white horned canopy through a round slab in front.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the concave civic forecourt west of the retained mapped assembly hall.",
-    "origin": "Main public entrance datum"
+    "origin": "Ground floor at the top of the plinth, within the mapped outline"
   },
   "sourceFacts": {
     "osmWay": 112412981,
-    "architecturalAuthorship": "The government-published contemporary article credits Agapitos as architect. Mabetex led the 2024–2025 exterior and interior rehabilitation.",
+    "architecturalAuthorship": "A government-published article credits Agapitos as architect. French Wikipedia gives 1981 for the opening and 2019 for the start of the renovation.",
     "floorAreaApproximateSquareMeters": 16000,
     "historicFormerParliament": true
   },
-  "geometrySource": "Original deterministic geometry with an OSM-derived exterior perimeter and visually interpreted architectural detail.",
+  "geometrySource": "Mapped outline of way 112412981; heights, bands, columns, hall roof and canopy solved from four open photographs of October 2025 by Hermannkass (CC BY-SA 4.0).",
   "referencePages": [
-    "https://www.republicoftogo.com/content/download/114239/2941732/1#page=11",
-    "https://www.mabetex.com/project/palais-des-congres-de-lome/",
     "https://commons.wikimedia.org/wiki/File:2025-10-19_palais_des_congres_de_Lome_au_Togo_01.jpg",
-    "https://commons.wikimedia.org/wiki/File:Palais_des_congr%C3%A8s_de_Lom%C3%A93.jpg",
-    "https://www.openstreetmap.org/way/112412981",
-    "https://mapcarta.com/W112412981",
-    "https://mapcarta.com/fr/N8362720114",
-    "https://whc.unesco.org/en/statesparties/tg/",
-    "https://www.republicoftogo.com/toutes-les-rubriques/societe/enfin-un-palais-des-congres-digne-de-ce-nom"
+    "https://commons.wikimedia.org/wiki/File:2025-10-19_palais_des_congres_de_Lome_au_Togo_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-10-19_palais_des_congres_de_Lome_au_Togo_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-10-19_palais_des_congres_de_Lome_au_Togo_07.jpg",
+    "https://fr.wikipedia.org/wiki/Palais_des_congr%C3%A8s_de_Lom%C3%A9",
+    "https://www.republicoftogo.com/content/download/114239/2941732/1#page=11",
+    "https://www.openstreetmap.org/way/112412981"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -59,11 +57,11 @@
           "concrete": {
             "graph": "concrete_panel",
             "slot": "wall",
-            "roughness": 0.82,
+            "roughness": 0.8,
             "metallic": 0
           },
           "base": {
-            "graph": "concrete_boardformed",
+            "graph": "concrete_plain",
             "slot": "foundation",
             "roughness": 0.87,
             "metallic": 0
@@ -71,20 +69,20 @@
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.64,
-            "metallic": 0.12
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "roof": {
             "graph": "metal_standing_seam",
             "slot": "roof",
             "roughness": 0.72,
-            "metallic": 0.22
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.36,
-            "metallic": 0.24
+            "roughness": 0.3,
+            "metallic": 0.2
           }
         }
       }
@@ -93,7 +91,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Representative exterior heights and roof folds are derived from visual comparisons. Interior layouts are excluded."
+    "The hall roof is known from its edges only; its level top is assumed, and so is the back of the stage tower.",
+    "The end of the east arm repeats the pink stone of the other two ends, and the figures of the reliefs are only suggested by slabs.",
+    "The canopy is one smooth saddle; its lettering, the gates, the forecourt and the planting are left out.",
+    "The open terrain at this place is uneven, while the photographs show level ground."
   ],
   "importOptions": {
     "optimize": false
@@ -102,75 +103,75 @@
     {
       "name": "front-overview",
       "position": [
-        30,
-        46,
-        180
+        -6,
+        7,
+        118
       ],
       "lookAt": [
         27,
-        8,
+        9,
         0
       ],
-      "fov": 46
+      "fov": 50
     },
     {
       "name": "roof-and-plan",
       "position": [
-        39,
-        124,
-        82
+        24,
+        120,
+        104
       ],
       "lookAt": [
-        26,
-        1,
+        27,
+        2,
         0
       ],
-      "fov": 47
+      "fov": 48
     },
     {
       "name": "front-entrance",
       "position": [
-        48,
-        17,
-        88
+        24,
+        4,
+        72
       ],
       "lookAt": [
-        37,
-        7,
-        18
+        34,
+        8.5,
+        16
       ],
-      "fov": 45
+      "fov": 48
     },
     {
       "name": "rear-overview",
       "position": [
-        1,
-        25,
-        -136
+        128,
+        22,
+        -88
       ],
       "lookAt": [
-        31,
-        5,
-        0
+        24,
+        9,
+        -12
       ],
       "fov": 46
     }
   ],
   "size": [
-    123.84174728393555,
-    20.694610834121704,
-    125.18091201782227
+    126.57941436767578,
+    31.000000476837158,
+    128.2217788696289
   ],
   "actualBounds": {
     "min": [
-      -33.330806732177734,
-      -3.994610071182251,
-      -63.198490142822266
+      -34.933509826660156,
+      -5.400000095367432,
+      -64.64783477783203
     ],
     "max": [
-      90.51094055175781,
-      16.700000762939453,
-      61.982421875
+      91.64590454101562,
+      25.600000381469727,
+      63.573944091796875
     ]
   },
   "sharedSurfaces": [
@@ -190,16 +191,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2049,
-    "vertices": 4503,
+    "triangles": 6451,
+    "vertices": 13861,
     "materials": 5,
-    "bytes": 190000,
-    "sha256": "sha256:12cfe8321007e097186592325b2514367aaddc1dc770eac751fe6274e9a7a361"
+    "bytes": 579708,
+    "sha256": "sha256:7277fa1af0ddb15919a7181aa8350949087c636068cadb4d197a39b670a25a93"
   }
 }

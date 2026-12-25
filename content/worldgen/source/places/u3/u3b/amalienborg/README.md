@@ -1,6 +1,6 @@
 # Amalienborg
 
-The Danish royal family's four matching rococo palaces, built from 1750 to Nicolai Eigtved's design round an octagonal court. Each has a pale sandstone main block of eleven bays with a frontispiece of eight Ionic columns, arched doors under balconies, a dark balustrade with urns, statues and the royal arms, and a black glazed hipped roof with four chimneys; gated links with red sentry boxes lead at an angle to two-storey corner pavilions at the four streets. Harsdorff's wooden Ionic colonnade of 1794 joins two of the palaces over Amaliegade. Jacques Saly's bronze equestrian statue of Frederik V stands on its stepped marble plinth in the middle, facing the Marble Church.
+The Danish royal family's four matching rococo palaces, built from 1750 to Nicolai Eigtved's design round an octagonal court. Each has a pale sandstone main block of eleven bays with a frontispiece of eight Ionic columns, arched doors under balconies, a dark balustrade with urns, statues and the royal arms, and a black glazed hipped roof with four chimneys; gated links with red sentry boxes lead at an angle to two-storey corner pavilions at the four streets. Harsdorff's wooden Ionic colonnade of 1794 joins two of the palaces over Amaliegade. The palace of Christian VII has ochre doors, the other three dark ones. Jacques Saly's bronze equestrian statue of Frederik V stands on its stepped marble plinth in the middle, facing the Marble Church.
 
 ## Dimensions and sources
 

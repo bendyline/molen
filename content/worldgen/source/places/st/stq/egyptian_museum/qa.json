@@ -38,31 +38,19 @@
   },
   "captureReportHash": "sha256:81528af61196550b206c87e34f837f2b78b22efd8987dadce4edfff852157bdc",
   "geographicReview": {
+    "inputHash": "sha256:e3e7d8b6a1dbddb07b8b5fee90a9d7215847fb41d1bba98983776207ff9f46b2",
+    "sourceHash": "sha256:09494446bac7a9685122ec12e33a8e50d99633bd9187fb929b871aa5edb00c67",
+    "runtimeHash": "sha256:86101348a1e2c7dbed8d212a8bf414b265bc1940d13b8bca089e52f2055b9da0",
+    "placementHash": "sha256:5f700cb07400aefc7180274c6bee4273a335dbe69326a62954b0d295078d3a08",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "placementHash": "sha256:88520abc0faba7f14ea313cc8ee50735f6ca2af0f47bbc1b7fd5bd0235fec732",
-    "mapGeometryHash": "sha256:ca8955d6b28c54e708abd2dfc64d446b59d6cb48fc95a7cc7da8f3b71e792212",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:a1d61bffd1180c186ed281af110fd5727b176511cc6ef3e08907952347bc4994",
-      "descriptorHash": "sha256:b6fa36b92893a6886b2a75e784e61c74842fa865899f2cffd550908551ce856d",
-      "heightfieldHash": "sha256:bb783d0452b5d5500eb32fe99e9f9f8ecc49112a401626c0a9736a8840975d92",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 22.8061,
-      "absoluteHeightRangeMeters": [
-        15,
-        50.2385
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "placementId": "egyptian-museum",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The named OpenStreetMap outline controls the layout and direction toward Tahrir Square. The original field was rendered separately and preserved. The coarse source grade covers several low side bays and some rear detail."
+    "report": "placement-report.json",
+    "reportHash": "sha256:2762b2b2cd66109d97e673598bc0e06a5b3449f80c57f348c53a1f184d47c378",
+    "notes": "The plan is right: the T-shaped block lies on the mapped museum, way/10873198 and its three parts, with an outline agreement of 0.975 and its middle 0.2 m off. The arched portal faces south to the garden, the cutout takes the mapped blocks away and no road or path runs through. Ground: the raw terrain is a blurred model of the roofs around the museum, which climbed 7.4 m (planet) and 12.7 m (regional) up the west side and dropped 4.5 m at the east wing. A site grade now lays the streets and the garden round the museum flat at 20.7 m, the street level that ICESat-2 laser heights give beside the museum (20.4 to 20.9 m at the three nearest points). On both terrains the ground meets the entrance level all round (0.0 m), the ground-floor windows are free on every side, and the walls go 5.2 m deeper, at the entrance steps 0.7 m. The height is now fixed at 20.7 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -0.69 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -159,6 +147,6 @@
   },
   "limitations": [
     "The Egyptian Museum on Tahrir Square is represented in May 2019. The opening depth, roof lights, flank details and extent of some roof alterations are approximate. The 2008 front photograph informs the surviving entrance stonework.",
-    "Fine carvings and inscriptions are represented by simplified relief and plaques. The original Terrarium samples are preserved, and the steep local source readings cover some lower side elevations in the terrain view."
+    "Fine carvings and inscriptions are represented by simplified relief and plaques."
   ]
 }

@@ -384,9 +384,11 @@ function decks(out, detail) {
   quad4(out, 'roof', lo[1], lo[2], up[2], up[1], ROOF);
   quad4(out, 'roof', lo[3], lo[0], up[0], up[3], ROOF);
   quad4(out, 'roof', up[0], up[1], up[2], up[3], ROOF);
-  shell(out, 'roof', grow(LOWER_EAST, e), [14.5, 0.1], [[y, 1], [10.6, 0.66]], ROOF, { cap: false });
+  shell(out, 'roof', grow(LOWER_EAST, e), [14.5, 0.1], [[y, 1], [10.6, 0.66], [10.75, 0.44]], ROOF, { cap: false });
   // The core's flat corners under the belfries.
   fan(out, 'roof', [...outwardRing(CORE)].map(([x, z]) => [x, HIGH - 0.03, z]), ROOF);
+  // Under the gables the cross arms are closed too, so that no slit stays open beside the keel roofs.
+  fan(out, 'roof', [...outwardRing(CROSS)].map(([x, z]) => [x, HIGH - 0.07, z]), ROOF);
 }
 
 /** The upper storey and lower storey of every side, laid out from its middle. */

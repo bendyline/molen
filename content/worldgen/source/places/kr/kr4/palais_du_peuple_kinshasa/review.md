@@ -1,5 +1,11 @@
 # Palais du Peuple geometry and placement review
 
+## Front rebuilt, 2026-12-24
+
+Two open photographs show that the glazing did not run over the whole front. It now fills only the thirteen middle bays, with a red band over the doors. A pierced screen stands on each side of it, then a wing of eight bays with three rows of windows and tan panels, and a fluted end with narrow slits. The piers are 0.96 m wide instead of 1.6 m and reach 22 m, as published. The eave is higher, thicker and stands out over the walls. A low gable replaces the flat block on the roof. The ends of the building have a blank corner and tall piers with dark glass.
+
+Skyline, district, street and closeup use at most 1,000, 1,804, 3,374 and 3,416 triangles. The sections below describe earlier versions.
+
 Reviewed 2026-12-11 in World Explorer against retained Protomaps, Mapzen and independent GEDTM30 ground controls. The 193.4 × 106.6 m mapped exterior envelope and two clear roof courts follow relation 7335461. Its south facade supplies the +17.16° model heading. The cutout removes the named native polygon's two tile fragments and preserves all other decoded buildings.
 
 The credited daylight view shows pale marble piers and soffit, muted blue-gray panes in a silver-white grid, short blue pier caps, a muted rose sill and gray granite treads. A weathered gray-green roof is a photo-based estimate above the two mapped open courts and the central stair. Marble, concrete, granite, painted metal and bronze use shared graph surfaces. Warm-gray tints preserve shadows and the muted colors under World Explorer's sky lighting.

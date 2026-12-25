@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hamburg_city_hall",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-10",
   "reviewedBy": "Codex",
   "inputHash": "sha256:34048752007e23a006e1f00c7bc5175d5eb88be13721bf4752a36b3b67956e8b",
@@ -70,31 +70,19 @@
   },
   "captureReportHash": "sha256:607fdd4ee206d6ecd8459d57d4fe91c39ced13fbd0a555cb6231d8ced11bf41d",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:d0da7450b597bd737219a30f07c48569e3f5e7f33ea59d39f83e05aa38780ff8",
-    "mapGeometryHash": "sha256:eeb285667bd773466324896f60283ab73d2cccbccade3443359e74c2b5288de6",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c16f80f330f22c91220e732b9a002532f2ccb4437507f1d09f45a6bf95f4502e",
-      "descriptorHash": "sha256:c050e747db84ddb664b42c01869bc1519d1d69399ffc2480c6917cd17a416ebb",
-      "heightfieldHash": "sha256:bda758c20a99c30ded0da3b19e54482c24e3b39088d6a31a6f4baf4a16b69e35",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 1,
-      "datumElevationMeters": 12.4954,
-      "absoluteHeightRangeMeters": [
-        9.4574,
-        16.7697
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "inputHash": "sha256:d3fd8e51fd7de96490d2e53b319742ab6ff68dad152c0e2eb3a37cb89beadfd6",
+    "sourceHash": "sha256:f8d6f45992b3b78e0c60e425954832cab2864b5c232fa88edbc6f130a57eceb6",
+    "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
+    "placementHash": "sha256:4e59bc2c0e656eafbd629b36146a93c911f4d1919afdb89e48ac64509a137aa0",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "hamburg-city-hall",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "The mapped Rathaus perimeter, component polygons and fountain basin fix the horizontal arrangement. The separately rendered original elevation field retains the local grade. Historic paving elevations are approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:727172fffd8b38ec27c3f67e9cf955bc3c2a0ccbfb19e09ecbe4df4d01270d4e",
+    "notes": "Needs a site grade. The building lies on its mapped outline (overlap 0.95, 0.3 m offset) with the tower toward the Rathausmarkt, and all 22 mapped parts go. The front stands right on the square at 12.4 m. But the drawn terrain climbs behind it: 1.1 to 2.5 m over the base in the court and at the south wing and 2.5 to 3.9 m at the west wing, so the basement windows at the back are partly covered. The ground under the building and in its court should be level at about 12.4 m. No wall stands off the ground: the largest open edge is 0.13 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,800 +1,151 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "fontainebleau_las_vegas",
   "assetId": "molen.worldgen.structure.fontainebleau_las_vegas",
-  "placementId": "fontainebleau.las.vegas",
-  "reviewedOn": "2026-12-24",
-  "status": "passed",
-  "scope": "Approximate current geographic placement in the stock World Explorer Las Vegas terrain package.",
-  "heading": -1.2707963267948965,
-  "anchor": [
-    -115.159422,
-    36.137769
-  ],
-  "elevation": 625.25,
-  "datum": "sea-level",
-  "statusOfActivation": "preview",
-  "placementHash": "sha256:089b5ca886bee7144ba342375bf95cf652fb2403dcb98b693b4e863ab77fd76a",
+  "inputHash": "sha256:300454c84bd494e20a19359b812c8137eca18ff7083c9f80018394c5de0c9929",
   "sourceHash": "sha256:922ee3a46e6e1fe24e74ddb454cc369f84e69dc5251fa5afe40e15f17872ae31",
   "runtimeHash": "sha256:2db2978eb1a87168b173a3012b04754e929cb0b70e33182daa59ad0b29f604b4",
-  "inputHash": "sha256:efa7fb8c66d2771f4afe2a99439c4f8f6134fa09017c73b57e3b64604e890cfe",
-  "reviewTimeModelInputHash": "sha256:efa7fb8c66d2771f4afe2a99439c4f8f6134fa09017c73b57e3b64604e890cfe",
-  "historicalVisualQAInput": "sha256:c63cd1fc3fb0b053a5aa5dbef94bec23459cfeb0c40e3e3e1c20561f8886c2af",
-  "standingFirstModelStamp": "1e9d841d4385703f",
-  "currentModelGateStamp": "7ca04bd3eb2bd8bb",
-  "runtimeAssets": {
-    "asset.json": "sha256:ddc8a403a38676e17d3d71b7e934c44b94dfc603e36988f15ac21953002d7303",
-    "model.skyline.glb": "sha256:9b6e5e25dfc5b7e161d46cbca098d24a030d0277e9c9ec61c9e9eef46ea3209d",
-    "model.district.glb": "sha256:a09d14e9724d3e33d39e82cb8cdd38d43c7b680ff186a05ff4f5154f1f98fb57",
-    "model.street.glb": "sha256:0f42011bc9b7c9fafaa427f5348db554624a75f1828ca2a7a0d7820b62ad3f32",
-    "model.glb": "sha256:2db2978eb1a87168b173a3012b04754e929cb0b70e33182daa59ad0b29f604b4",
-    "model.closeup.glb": "sha256:0f42011bc9b7c9fafaa427f5348db554624a75f1828ca2a7a0d7820b62ad3f32"
-  },
-  "reviewedPlacementRuntimeHash": "sha256:ce196e1f19ac9dd90ee2fb95c1213bdab6f9dd54cb0aaf15d8a1c7a9b50e78fe",
-  "historicalNativeReport": {
-    "path": "native-placement-review.json",
-    "hash": "sha256:66b59e60d4a04464ec5ac6353a3afaa087587161e5bcd65ad200858473361538"
-  },
-  "liveRegion": {
-    "selector": "?region=las-vegas",
-    "sourceDescriptor": "https://molen.dev/play/world-explorer/terrain/las-vegas/terrain-package.json",
-    "priorHash": "sha256:53d04c8e81264b3731eae858fb599c4e2a14d1a6fcc866b572c637d44522f2ae",
-    "newDescriptorHash": "sha256:169ba035ae292d2e1e299574a13cd27271a030ca9b1d654196ba32479645e607",
-    "newWorldVectorHash": "sha256:03ab3ed362b2433e15b7484cc8ffd0818bff4944fc9faa75f875aa2d4adb57ad",
-    "buildingDetailArchiveHash": "sha256:2e6cc6642e8c0733669260ccf0d406b2b18fa4fba1184d9428ecae8051c99158",
-    "authoringOnlyId": "fontainebleau.las.vegas"
-  },
-  "probeCoverage": {
-    "coveredWay": 1232331978,
-    "openPrivateWay": 1418135382,
-    "independentRoofWay": 1418135381,
-    "canopyHeightRule": {
-      "upper": 4.85,
-      "under": 4.45,
-      "rule": "Conventional 14.5 ft nominal clearance approximation for the separately mapped two-lane covered corridor, plus 0.4 m shallow fascia. Plan is versioned ODbL roof way 1418135381 v1. No survey of clearance or construction thickness is known."
+  "placementHash": "sha256:5156290bfcc595e567e9b820e5486d47e6c372b8cb086813ab23fdb21f3e5d72",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fontainebleau.las.vegas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fontainebleau.las.vegas",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -72.8,
+    "baseElevation": 625.25,
+    "groundAtAnchor": 626.5,
+    "siteGrades": [],
+    "planM2": 79228,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.989,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/134068317",
+          "id": 35184506157149,
+          "areaM2": 78380,
+          "covered": 1
+        },
+        {
+          "osm": "way/543641007",
+          "id": 35184915729839,
+          "areaM2": 24955,
+          "covered": 1
+        },
+        {
+          "osm": "way/134068318",
+          "id": 35184506157150,
+          "areaM2": 5509,
+          "covered": 1
+        },
+        {
+          "osm": "way/1418135381",
+          "id": 35185790224213,
+          "areaM2": 990,
+          "covered": 0.06
+        }
+      ]
     },
-    "usgsGround": "Unchanged Mapzen/USGS sample",
-    "exactUnrelatedWorldPayloads": 440,
-    "sourceWays": [
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "id": 1232331978,
-        "version": 8,
-        "points": [
-          [
-            -115.1574186,
-            36.1370509
-          ],
-          [
-            -115.1574163,
-            36.1380557
-          ]
-        ],
-        "tags": {
-          "access": "private",
-          "covered": "yes",
-          "highway": "unclassified",
-          "lanes": "2",
-          "name": "Avenue Fontainebleau",
-          "name:signed": "yes",
-          "surface": "asphalt"
-        }
+        "id": 35185529681519,
+        "osm": "way/1157592687",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 24
       },
       {
-        "id": 1418135382,
-        "version": 6,
-        "points": [
-          [
-            -115.1574388,
-            36.1362463
-          ],
-          [
-            -115.157435,
-            36.1363092
-          ],
-          [
-            -115.1574288,
-            36.1364138
-          ],
-          [
-            -115.1574175,
-            36.1364793
-          ],
-          [
-            -115.1574186,
-            36.1370509
-          ]
-        ],
-        "tags": {
-          "access": "private",
-          "covered": "no",
-          "highway": "unclassified",
-          "lanes": "2",
-          "name": "Avenue Fontainebleau",
-          "name:signed": "yes",
-          "surface": "asphalt"
-        }
-      }
-    ]
-  },
-  "mapGeometryHash": "sha256:200912bfde65825992372e29d3086368f13582c15fca1fa0231ea060749f83f0",
-  "captures": [
-    {
-      "frame": "narrow/both-tiers/capture-z14/garage-and-covered-avenue-z14.png",
-      "frameHash": "sha256:131dd21c49eede4fe7a6f11a862ad0d6787f5b7630d762819378ea013b7ee40c",
-      "receipt": "narrow/both-tiers/capture-z14/garage-and-covered-avenue-z14.json",
-      "receiptHash": "sha256:b01805bb25f0e67cca918efb553434e8dcdbe83f6fb7e4687736e11f4207fe74",
-      "batch": "narrow/both-tiers/capture-z14/capture.json",
-      "batchHash": "sha256:945ffe1f14e3ead7e4dd6a03d3cb8c2afcac0583995f742ecbe37c09ae7815f6",
-      "residentWorldgenTiles": [
-        "worldgen:14/2950/6425",
-        "worldgen:14/2950/6426",
-        "worldgen:14/2951/6425",
-        "worldgen:14/2951/6426"
-      ],
-      "servedMetrics": {
-        "terrainTriangles": 3166819,
-        "terrainGeometryBytes": 111142540,
-        "terrainDrawCalls": 433,
-        "reported": "WebGL2\nManual · economy\n20 fps · slowest 1% 2 fps · 19 of last 406 frames over 33ms\nframe 16.7ms avg / 17ms max · p90 –ms\nCPU 2.4ms · GPU 0.3ms · resolution 580×377\nrendered 155 draws / 1942k triangles\nstreaming 0 tiles · 0 layers · buildings 0.3s a tile\nground within 2km 100% finished · level 14.0 of 14\nresident buffers 114.8MiB · shown 114MiB\nscript heap 497MiB"
+        "id": 35185606902880,
+        "osm": "way/1234814048",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 104
       },
-      "level": 14,
-      "controls": [
-        {
-          "coordinate": [
-            -115.15744528427713,
-            36.13706888621677
-          ],
-          "groundMapHeight": 625.5912993000826,
-          "groundDrawnHeight": 625.579490613648,
-          "roadHeight": 625.8995061565156,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.154632027078151,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741855882932,
-            36.13706888621677
-          ],
-          "groundMapHeight": 625.5912993000826,
-          "groundDrawnHeight": 625.5616736484312,
-          "roadHeight": 625.8816808639541,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.172457319639648,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15739183338151,
-            36.13706888621677
-          ],
-          "groundMapHeight": 625.5845671152948,
-          "groundDrawnHeight": 625.5438566832283,
-          "roadHeight": 625.8638549768299,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.190283206763866,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744516076509,
-            36.137122844867086
-          ],
-          "groundMapHeight": 625.537520714329,
-          "groundDrawnHeight": 625.5571373049897,
-          "roadHeight": 625.8771696311017,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.176968552492099,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741843531728,
-            36.137122844867086
-          ],
-          "groundMapHeight": 625.5338825246769,
-          "groundDrawnHeight": 625.5393203397591,
-          "roadHeight": 625.8593432546178,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.194794928975966,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15739170986947,
-            36.137122844867086
-          ],
-          "groundMapHeight": 625.5319100539011,
-          "groundDrawnHeight": 625.5215033745424,
-          "roadHeight": 625.8415162786612,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.2126219049325755,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744491374102,
-            36.137230762167725
-          ],
-          "groundMapHeight": 625.5295716298705,
-          "groundDrawnHeight": 625.5124306416819,
-          "roadHeight": 625.8324417529309,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.22169643066286,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.1574181882932,
-            36.137230762167725
-          ],
-          "groundMapHeight": 625.4889488635599,
-          "groundDrawnHeight": 625.4946136764513,
-          "roadHeight": 625.8146362808191,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.239501902774691,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.1573914628454,
-            36.137230762167725
-          ],
-          "groundMapHeight": 625.4594221661857,
-          "groundDrawnHeight": 625.4767967112622,
-          "roadHeight": 625.7968171442229,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.257321039370822,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744450203424,
-            36.13741062433545
-          ],
-          "groundMapHeight": 625.5080774432197,
-          "groundDrawnHeight": 625.4379194000339,
-          "roadHeight": 625.757928081934,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.296210101659767,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741777658643,
-            36.13741062433545
-          ],
-          "groundMapHeight": 625.5008374173398,
-          "groundDrawnHeight": 625.4187326925507,
-          "roadHeight": 625.7387464129636,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.315391770630185,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15739105113862,
-            36.13741062433545
-          ],
-          "groundMapHeight": 625.4776598231792,
-          "groundDrawnHeight": 625.3979462331473,
-          "roadHeight": 625.7179677555519,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.336170428041896,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744409032743,
-            36.13759048650318
-          ],
-          "groundMapHeight": 625.4266903849149,
-          "groundDrawnHeight": 625.3402163480931,
-          "roadHeight": 625.6602458897559,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.393892293837894,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741736487962,
-            36.13759048650318
-          ],
-          "groundMapHeight": 625.402934431274,
-          "groundDrawnHeight": 625.3194298886574,
-          "roadHeight": 625.639444080267,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.414694103326724,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15739063943181,
-            36.13759048650318
-          ],
-          "groundMapHeight": 625.3791784776886,
-          "groundDrawnHeight": 625.2986434292701,
-          "roadHeight": 625.6186422750641,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.435495908529674,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744367862064,
-            36.137770348670905
-          ],
-          "groundMapHeight": 625.3123175395092,
-          "groundDrawnHeight": 625.2409133172855,
-          "roadHeight": 625.5609307781212,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.4932074054725035,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741695317283,
-            36.137770348670905
-          ],
-          "groundMapHeight": 625.2885615859238,
-          "groundDrawnHeight": 625.2201268578981,
-          "roadHeight": 625.5401477147636,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.513990468830116,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15739022772502,
-            36.137770348670905
-          ],
-          "groundMapHeight": 625.2648056323014,
-          "groundDrawnHeight": 625.1993403984785,
-          "roadHeight": 625.5193639071642,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.534774276429516,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744326691384,
-            36.13795021083863
-          ],
-          "groundMapHeight": 625.2289146726323,
-          "groundDrawnHeight": 625.1727692335235,
-          "roadHeight": 625.4927715552731,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.561366628320684,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741654146603,
-            36.13795021083863
-          ],
-          "groundMapHeight": 625.1835192323508,
-          "groundDrawnHeight": 625.151982774104,
-          "roadHeight": 625.4719986899732,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.582139493620502,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15738981601822,
-            36.13795021083863
-          ],
-          "groundMapHeight": 625.149564718555,
-          "groundDrawnHeight": 625.1287766771547,
-          "roadHeight": 625.4487921099758,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.605346073617966,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15744310223113,
-            36.13802215570572
-          ],
-          "groundMapHeight": 625.1872404412551,
-          "groundDrawnHeight": 625.1563455597277,
-          "roadHeight": 625.4763850150309,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.577753168562822,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.15741637678332,
-            36.13802215570572
-          ],
-          "groundMapHeight": 625.1634844876328,
-          "groundDrawnHeight": 625.1325896061053,
-          "roadHeight": 625.4526176455973,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.601520537996407,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        },
-        {
-          "coordinate": [
-            -115.1573896513355,
-            36.13802215570572
-          ],
-          "groundMapHeight": 625.1397285340472,
-          "groundDrawnHeight": 625.1088336525198,
-          "roadHeight": 625.4288502762005,
-          "canopyUnderside": 630.0541381835938,
-          "roadToUnderside": 4.625287907393272,
-          "canopyMesh": "worldgen:14/2951/6426:boxes"
-        }
-      ],
-      "roadCenterAndShoulderControls": 24,
-      "minimumRenderedClearanceM": 4.154632027078151,
-      "maximumRenderedClearanceM": 4.625287907393272
-    },
-    {
-      "frame": "narrow/both-tiers/capture-z15/garage-and-covered-avenue-z14.png",
-      "frameHash": "sha256:0968076ceca5b0983ea1408e62f6023ab113e3b15c6d5336f71fc304674f0eb9",
-      "receipt": "narrow/both-tiers/capture-z15/garage-and-covered-avenue-z14.json",
-      "receiptHash": "sha256:cce701687c1c2b0290320403d31372f84a7ae419dc972eb235bc839fe330ec7f",
-      "batch": "narrow/both-tiers/capture-z15/capture.json",
-      "batchHash": "sha256:074aae8d1939d3de038ee5ba9c751c026267df110aad56b200f0c2ed945757a7",
-      "residentWorldgenTiles": [
-        "worldgen:15/5900/12851",
-        "worldgen:15/5901/12851",
-        "worldgen:15/5901/12852",
-        "worldgen:15/5902/12851",
-        "worldgen:15/5902/12852"
-      ],
-      "servedMetrics": {
-        "terrainTriangles": 4315294,
-        "terrainGeometryBytes": 197335550,
-        "terrainDrawCalls": 980,
-        "reported": "WebGL2\nManual · high\n10 fps · slowest 1% 2 fps · 23 of last 438 frames over 33ms\nframe 19.0ms avg / 50ms max · p90 –ms\nCPU 4.0ms · GPU 0.5ms · resolution 580×377\nrendered 265 draws / 1715k triangles\nstreaming 0 tiles · 0 layers · buildings 0.3s a tile\nground within 2km 100% finished · level 15.0 of 15\nresident buffers 200.3MiB · shown 160MiB\nscript heap 527MiB"
+      {
+        "id": 35184936209499,
+        "osm": "way/564120667",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 181
       },
-      "level": 15,
-      "controls": [
-        {
-          "coordinate": [
-            -115.15744528427713,
-            36.13706888621677
-          ],
-          "groundMapHeight": 625.5642524272369,
-          "groundDrawnHeight": 625.5580967371425,
-          "roadHeight": 625.8781048105196,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.140656811857525,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741855882932,
-            36.13706888621677
-          ],
-          "groundMapHeight": 625.5741001924082,
-          "groundDrawnHeight": 625.5557116393989,
-          "roadHeight": 625.8757214912321,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.143040131145085,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15739183338151,
-            36.13706888621677
-          ],
-          "groundMapHeight": 625.5772315326225,
-          "groundDrawnHeight": 625.553326541657,
-          "roadHeight": 625.8733357925697,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.1454258298074365,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744516076509,
-            36.137122844867086
-          ],
-          "groundMapHeight": 625.5243981405196,
-          "groundDrawnHeight": 625.5409578557831,
-          "roadHeight": 625.8609753341609,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.1577862882162435,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741843531728,
-            36.137122844867086
-          ],
-          "groundMapHeight": 625.5314344924093,
-          "groundDrawnHeight": 625.5385727580375,
-          "roadHeight": 625.8585870455236,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.160174576853592,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15739170986947,
-            36.137122844867086
-          ],
-          "groundMapHeight": 625.5401283334479,
-          "groundDrawnHeight": 625.5381369132726,
-          "roadHeight": 625.858139681885,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.160621940492206,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744491374102,
-            36.137230762167725
-          ],
-          "groundMapHeight": 625.5239909749002,
-          "groundDrawnHeight": 625.5115502506189,
-          "roadHeight": 625.8315488033301,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.18721281904709,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.1574181882932,
-            36.137230762167725
-          ],
-          "groundMapHeight": 625.4993162704698,
-          "groundDrawnHeight": 625.5115263500408,
-          "roadHeight": 625.8315056343162,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.187255988060997,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.1573914628454,
-            36.137230762167725
-          ],
-          "groundMapHeight": 625.4857250653292,
-          "groundDrawnHeight": 625.5111937666904,
-          "roadHeight": 625.8311734591184,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.187588163258738,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744450203424,
-            36.13741062433545
-          ],
-          "groundMapHeight": 625.5072965733241,
-          "groundDrawnHeight": 625.4526852514255,
-          "roadHeight": 625.7727034383205,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.246058184056665,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741777658643,
-            36.13741062433545
-          ],
-          "groundMapHeight": 625.5238770164091,
-          "groundDrawnHeight": 625.4526947538068,
-          "roadHeight": 625.7726992329846,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.246062389392591,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15739105113862,
-            36.13741062433545
-          ],
-          "groundMapHeight": 625.5245198911955,
-          "groundDrawnHeight": 625.4527042561883,
-          "roadHeight": 625.7726952478542,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.246066374522911,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744409032743,
-            36.13759048650318
-          ],
-          "groundMapHeight": 625.3768181765053,
-          "groundDrawnHeight": 625.3768017486157,
-          "roadHeight": 625.6967990450282,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.321962577348927,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741736487962,
-            36.13759048650318
-          ],
-          "groundMapHeight": 625.3765120335422,
-          "groundDrawnHeight": 625.3764691652647,
-          "roadHeight": 625.6964782135854,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.3222834087918045,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15739063943181,
-            36.13759048650318
-          ],
-          "groundMapHeight": 625.37620589058,
-          "groundDrawnHeight": 625.3761365819146,
-          "roadHeight": 625.6961573821433,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.322604240233886,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744367862064,
-            36.137770348670905
-          ],
-          "groundMapHeight": 625.2635802223734,
-          "groundDrawnHeight": 625.2783027467058,
-          "roadHeight": 625.5982822111642,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.420479411212909,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741695317283,
-            36.137770348670905
-          ],
-          "groundMapHeight": 625.2658642413008,
-          "groundDrawnHeight": 625.2774760395209,
-          "roadHeight": 625.5974582835399,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.42130333883722,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15739022772502,
-            36.137770348670905
-          ],
-          "groundMapHeight": 625.2681718055668,
-          "groundDrawnHeight": 625.276649332335,
-          "roadHeight": 625.5966343559144,
-          "canopyUnderside": 630.0187616223772,
-          "roadToUnderside": 4.42212726646278,
-          "canopyMesh": "worldgen:15/5902/12852:buildings:0/0:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744326691384,
-            36.13795021083863
-          ],
-          "groundMapHeight": 625.1901740150312,
-          "groundDrawnHeight": 625.1843193939618,
-          "roadHeight": 625.5043276596339,
-          "canopyUnderside": 629.6745682194028,
-          "roadToUnderside": 4.170240559768899,
-          "canopyMesh": "worldgen:15/5902/12851:buildings:0/1:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741654146603,
-            36.13795021083863
-          ],
-          "groundMapHeight": 625.174386787503,
-          "groundDrawnHeight": 625.1850700820962,
-          "roadHeight": 625.5050738141543,
-          "canopyUnderside": 629.6745682194028,
-          "roadToUnderside": 4.169494405248429,
-          "canopyMesh": "worldgen:15/5902/12851:buildings:0/1:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15738981601822,
-            36.13795021083863
-          ],
-          "groundMapHeight": 625.1700246974552,
-          "groundDrawnHeight": 625.1856386679585,
-          "roadHeight": 625.50563422116,
-          "canopyUnderside": 629.6745682194028,
-          "roadToUnderside": 4.168933998242778,
-          "canopyMesh": "worldgen:15/5902/12851:buildings:0/1:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15744310223113,
-            36.13802215570572
-          ],
-          "groundMapHeight": 625.146631672191,
-          "groundDrawnHeight": 625.1513661989102,
-          "roadHeight": 625.4713247110467,
-          "canopyUnderside": 629.6745682194028,
-          "roadToUnderside": 4.203243508356081,
-          "canopyMesh": "worldgen:15/5902/12851:buildings:0/1:lod0"
-        },
-        {
-          "coordinate": [
-            -115.15741637678332,
-            36.13802215570572
-          ],
-          "groundMapHeight": 625.1473504742411,
-          "groundDrawnHeight": 625.1521168870447,
-          "roadHeight": 625.4720809565898,
-          "canopyUnderside": 629.6745682194028,
-          "roadToUnderside": 4.2024872628129515,
-          "canopyMesh": "worldgen:15/5902/12851:buildings:0/1:lod0"
-        },
-        {
-          "coordinate": [
-            -115.1573896513355,
-            36.13802215570572
-          ],
-          "groundMapHeight": 625.14808148564,
-          "groundDrawnHeight": 625.1528675751779,
-          "roadHeight": 625.4728372021318,
-          "canopyUnderside": 629.6745682194028,
-          "roadToUnderside": 4.2017310172709585,
-          "canopyMesh": "worldgen:15/5902/12851:buildings:0/1:lod0"
-        }
-      ],
-      "roadCenterAndShoulderControls": 24,
-      "minimumRenderedClearanceM": 4.140656811857525,
-      "maximumRenderedClearanceM": 4.42212726646278
-    },
-    {
-      "frame": "sidecar-z14-strict/strip-arrival-z14.png",
-      "frameHash": "sha256:7d82a01f016e5537ab1502f82cb07827878e2e4482bf932a9382b6f7319c2991",
-      "receipt": "sidecar-z14-strict/strip-arrival-z14.json",
-      "receiptHash": "sha256:e896c72b08e6bcf41dd89337cfce0ec0416cd634cc9bcafbcb6be152b35e7ddf",
-      "batch": "sidecar-z14-strict/capture.json",
-      "batchHash": "sha256:a641d6b688072b4533a15e5e95b69f644e8fba5cccb9fbd4c76ed14b692126fe",
-      "residentWorldgenTiles": [
-        "worldgen:14/2950/6425",
-        "worldgen:14/2950/6426",
-        "worldgen:14/2951/6425",
-        "worldgen:14/2951/6426",
-        "worldgen:14/2951/6427"
-      ],
-      "servedMetrics": {
-        "terrainTriangles": 3013380,
-        "terrainGeometryBytes": 175603142,
-        "terrainDrawCalls": 573,
-        "reported": "WebGL2\nManual · economy\n5 fps · slowest 1% 1 fps · 24 of last 551 frames over 33ms\nframe 37.2ms avg / 283ms max · p90 –ms\nCPU 283.7ms · GPU 2.5ms · resolution 580×377\nrendered 210 draws / 1894k triangles\nstreaming 0 tiles · 0 layers · buildings 0.6s a tile\nground within 2km 100% finished · level 14.0 of 14\nresident buffers 180.9MiB · shown 147MiB\nscript heap 468MiB"
+      {
+        "id": 35185664448260,
+        "osm": "way/1292359428",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 90
+      },
+      {
+        "id": 35185664448263,
+        "osm": "way/1292359431",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 13
+      },
+      {
+        "id": 35185664448264,
+        "osm": "way/1292359432",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 44
+      },
+      {
+        "id": 35185694909584,
+        "osm": "way/1322820752",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184966492346,
+        "osm": "way/594403514",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 540
+      },
+      {
+        "id": 35185569577583,
+        "osm": "way/1197488751",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 30
       }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.85,
+      "gapP95": 8.51,
+      "gapMax": 9.64,
+      "zeroMin": -2.89,
+      "zeroP50": -0.72,
+      "zeroMax": 0.35,
+      "floatingRimShare": 0.1
     },
-    {
-      "frame": "sidecar-z15/strip-arrival-z14.png",
-      "frameHash": "sha256:e095ef9af81ae694196136e464740fab012c8082065e8e200171be72c0406d7e",
-      "receipt": "sidecar-z15/strip-arrival-z14.json",
-      "receiptHash": "sha256:5275a1fd76eb1ce3420c7d2ea1039b55afed6a4127c4e0a06ee7b17966c97ab7",
-      "batch": "sidecar-z15/capture.json",
-      "batchHash": "sha256:08b8de4659c0fdad22d5003a28c0f48b3da587e87ff2535c7ede8cb3600495f5",
-      "residentWorldgenTiles": [
-        "worldgen:14/2951/6427",
-        "worldgen:15/5900/12851",
-        "worldgen:15/5900/12852",
-        "worldgen:15/5900/12853",
-        "worldgen:15/5901/12851",
-        "worldgen:15/5901/12852",
-        "worldgen:15/5901/12853",
-        "worldgen:15/5902/12851",
-        "worldgen:15/5902/12852",
-        "worldgen:15/5902/12853"
-      ],
-      "servedMetrics": {
-        "terrainTriangles": 4913463,
-        "terrainGeometryBytes": 334069284,
-        "terrainDrawCalls": 1100,
-        "reported": "WebGL2\nManual · high\n12 fps · slowest 1% 1 fps · 35 of last 600 frames over 33ms\nframe 16.7ms avg / 17ms max · p90 –ms\nCPU 3.1ms · GPU 0.5ms · resolution 580×377\nrendered 284 draws / 1521k triangles\nstreaming 0 tiles · 0 layers · buildings 0.4s a tile\nground within 2km 100% finished · level 15.0 of 15\nresident buffers 333.1MiB · shown 251MiB\nscript heap 497MiB"
-      }
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 625.25,
+      "groundAtAnchor": 626.56,
+      "gapP50": -3.94,
+      "gapMax": 9.6,
+      "zeroMin": -2.85,
+      "zeroP50": -0.73,
+      "zeroMax": 0.29,
+      "floatingRimShare": 0.1
     }
-  ],
-  "note": "The public Strip approach remains legible. The independently mapped private eastern route appears beneath a raised canopy in both reviews, with native road and open clearance at all 24 center and shoulder controls per tier. The generic canopy height is a documented approximation. The initial model approval and both placement recipes retain their original hashes.",
-  "uncertainty": "The final close section is private and separate from the public Strip arrival. The raised canopy clears the generic two-lane section under the mapped outline. Heights are an approximate visualization, with no claim of posted vehicle clearance."
+  },
+  "notes": "The podium, the curved hotel tower and the east garage lie on way/134068317, way/134068318 and way/543641007 (IoU 0.989, centres 0.2 m apart) and those three blocks are removed; the thin separate shell on the east edge (way/1418135381) stays. The front points west-south-west to Las Vegas Boulevard. The mapped drives inside the plan pass under the model with 8.2 to 9.6 m of headroom at every sampled point, and the tunnels are the garage ramps. The red dots are those openings and not a gap under a wall: the row along the north edge is the podium roof above the entrance drive, the single dots on the north and south sides are the garage gates. All other walls go about 4 m into the ground on both terrains."
 }

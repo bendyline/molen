@@ -200,11 +200,23 @@ function portal(out, detail) {
     const q = [F.P(s * 3.2, 16.7, 0.7), F.P(s * 3.2, 16.7, 0), F.P(0, 18.3, 0), F.P(0, 18.3, 0.7)];
     quad4(out, 'stone', ...(s > 0 ? q : q.reverse()), TRIM);
   }
-  if (detail === 3) for (const [u, c] of [[-2.4, RED], [0, WHITE], [2.4, EU]]) {
+  // Three flags over the door: the president's standard, Italy, the European Union.
+  if (detail === 3) for (const [u, colors] of [[-2.4, [RED]], [0, [GREEN, WHITE, RED]], [2.4, [EU]]]) {
     beam(out, 'paint', F.P(u, 11, 1.5), F.P(u * 1.25, 14.4, 3.4), 0.1, 0.1, TRIM);
-    const q = [F.P(u * 1.05, 11.2, 2.4), F.P(u * 1.05 + 1, 11.2, 2.3), F.P(u * 1.25 + 0.9, 13.9, 3.1), F.P(u * 1.25, 14.2, 3.2)];
-    quad4(out, 'paint', ...q, c);
-    quad4(out, 'paint', ...q.slice().reverse(), c);
+    const at = (h, v, d = 0) => {
+      const mix = (a, b, t) => a + (b - a) * t;
+      return F.P(mix(u * 1.05 + h, u * 1.25 + 0.9 * h, v), mix(11.2, 14.2 - 0.3 * h, v), mix(2.4 - 0.1 * h, 3.2 - 0.1 * h, v) + d);
+    };
+    const patch = (c, q) => {
+      quad4(out, 'paint', ...q, c);
+      quad4(out, 'paint', ...q.slice().reverse(), c);
+    };
+    const n = colors.length;
+    colors.forEach((c, i) => patch(c, [at(i / n, 0), at((i + 1) / n, 0), at((i + 1) / n, 1), at(i / n, 1)]));
+    if (u < 0) {
+      patch(WHITE, [at(0.5, 0.08, 0.05), at(0.92, 0.5, 0.05), at(0.5, 0.92, 0.05), at(0.08, 0.5, 0.05)]);
+      patch(GREEN, [at(0.3, 0.32, 0.1), at(0.7, 0.32, 0.1), at(0.7, 0.68, 0.1), at(0.3, 0.68, 0.1)]);
+    }
   }
 }
 
@@ -353,7 +365,8 @@ function mainPalace(out, detail) {
   hip(out, -84, -62.2, 30.1, 40, EAVE, s);
   hip(out, 36.3, 58.1, -36.8, 49.4, HIGH, s);
   hip(out, -34.3, 47, -24.5, -4.4, HIGH, s);
-  hip(out, 24, 39.6, -42.9, -26, 14, 0.3, 0.6);
+  hip(out, 29, 39.6, -42.9, -24, 14, 0.3, 0.6);
+  hip(out, 23.3, 38, -30.2, -24, 14, 0.3, 0.6);
   cornice(out, -73.4, 36, 37.4, 50.2, EAVE, detail, TRIM, [1, 0, 1, 1]);
   cornice(out, 29.2, 36, -4.5, 37.5, EAVE, detail, TRIM, [0, 0, 0, 1]);
   cornice(out, 35.9, 58.5, -37.2, 49.8, EAVE, detail, TRIM, [1, 1, 1, 0]);

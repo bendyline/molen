@@ -9,7 +9,7 @@
     "longitude": 74.34257,
     "latitude": 31.47573
   },
-  "visualBrief": "A tapered blue-gray glass tower with pale horizontal bands and an open roof screen behind the low crescent entrance and six-storey garage.",
+  "visualBrief": "A pointed, lens-shaped tower of teal glass with pale bands on its two broad sides, all-glass points, pale shields with rounded shoulders at the top and a dark louvre crown that falls from the northern point and stops short of the stepped southern end, behind a tall clear entrance hall and beside the pale garage and university block.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the Ferozepur Road plaza and −Z leads toward the garage.",
@@ -44,7 +44,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/841016571",
     "sourceDocument": "site-reference.json",
-    "note": "The named tower and road crescent follow OpenStreetMap ways 841016571 and 841028808. The six-storey parking volume (published project background) is a generic block filling the area between the mapped service roads behind the tower, inset 4 m from their centrelines. The roof uses an open sloping screen.",
+    "note": "The named tower and road crescent follow OpenStreetMap ways 841016571 and 841028808. The garage and university block is a generic block filling the area between the mapped service roads behind the tower, inset 4 m from their centrelines; its storeys follow an openly licensed photograph. The louvre crown falls from the northern point toward the south and leaves the southern end stepped.",
     "elevationMeters": 214.62
   },
   "runtimeLodOverlay": {
@@ -88,10 +88,39 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The original tower and road crescent follow their mapped edges. The attached garage is a generic block between the mapped service roads; garage and roof details are exterior estimates from published daylight photographs.",
+    "The tower and the entrance hall follow their mapped edges. Heights come from two openly licensed photographs; the side away from the road repeats the road side. The garage is a generic block between the mapped service roads with the storeys that the photograph of the northern point shows.",
+    "The lettering is left out. The far side of the garage and the ground floor behind the garden wall are generic.",
     "Separate technology development and offices are outside this existing landmark model."
   ],
   "qaCameras": [
+    {
+      "name": "northern-point",
+      "position": [
+        105,
+        1.8,
+        -87
+      ],
+      "lookAt": [
+        24,
+        36,
+        -30
+      ],
+      "fov": 62
+    },
+    {
+      "name": "road-side",
+      "position": [
+        53,
+        4.8,
+        112
+      ],
+      "lookAt": [
+        12,
+        33,
+        25
+      ],
+      "fov": 66
+    },
     {
       "name": "ferozepur-overview",
       "position": [
@@ -155,7 +184,7 @@
   "size": [
     57.95599937438965,
     113.30000019073486,
-    123.01699829101562
+    123.04626083374023
   ],
   "actualBounds": {
     "min": [
@@ -166,7 +195,7 @@
     "max": [
       32.97200012207031,
       106,
-      36.86399841308594
+      36.89326095581055
     ]
   },
   "sharedSurfaces": [
@@ -187,10 +216,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7170,
-    "vertices": 14492,
+    "triangles": 12374,
+    "vertices": 24816,
     "materials": 4,
-    "bytes": 610552,
-    "sha256": "sha256:2e21fa0e4f5d7758693781ee5a7de9acae3ea67ede534d5c42cbc8a04799b177"
+    "bytes": 1044672,
+    "sha256": "sha256:c6587c5a0cbe328090a2c8820f51a3e56b7e0f5579fb853cada5c626ccdb9bd2"
   }
 }

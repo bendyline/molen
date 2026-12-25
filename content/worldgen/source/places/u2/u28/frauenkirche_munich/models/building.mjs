@@ -368,6 +368,8 @@ function hall(out, detail) {
   }
   const base = BAND[1] + 0.1;
   skirt(out, 'tile', shape(over), base, top, RIDGE_Y, TILE);
+  // The narrow ends of the long walls that show past the towers.
+  for (const s of SIDES) flat(out, 'brick', facade([WEST, s * (HALL - 0.2)], [0, 1]), -0.2, 0.2, -1.4, 27.2, 0, BRICK);
   // The roof ends that show past the towers.
   for (const s of SIDES) {
     const p = [[HALL - 0.4, 26.8], [eave, 27.5], [HALL - 0.4, 28.1]].map(([z, y]) => [WEST, y, s * z]);
@@ -627,10 +629,16 @@ const ONION = [[6.6, 86.9], [6.92, 87.9], [7.04, 89], [6.93, 89.9], [6.45, 91.2]
 function dome(out, c, lift, detail) {
   const rows = pick(detail, [0, 2, 4, 6, 8, 11], [0, 2, 4, 6, 7, 8, 9, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], ONION.map((_, i) => i)).map((i) => ONION[i]);
   const m = pick(detail, 1, 1, 2, 6);
-  if (detail) ringed(out, 'copper', c, [[6.2, 86.9 + lift], [6.6, 86.9 + lift]], COPPER_DARK);
+  // The wall goes up into the dome, and the bulging foot is closed underneath out to its edge.
+  if (detail) ringed(out, 'trim', c, [[6.3, 86.5], [6.3, 86.95 + lift]], LEDGE);
   for (let i = 0; i < 8; i++) {
     const F = octo(c, i);
     const at = (t, [r, y]) => F.P((2 * t - 1) * r * Math.tan(TAU / 16), y + lift, r + (m > 1 ? 0.26 * (1 - (2 * t - 1) ** 2) * Math.min(1, r / 5) : 0));
+    for (let k = 0; k < m && detail; k++) {
+      const foot = [6.2, rows[0][1]],
+        inner = (t) => F.P((2 * t - 1) * foot[0] * Math.tan(TAU / 16), foot[1] + lift, foot[0]);
+      quad4(out, 'copper', inner(k / m), inner((k + 1) / m), at((k + 1) / m, rows[0]), at(k / m, rows[0]), COPPER_DARK);
+    }
     for (let k = 0; k < m; k++) {
       // Rain has washed the seams into lighter and darker strips.
       const tone = mix(COPPER, COPPER_DARK, m > 2 ? 0.1 + 0.5 * random() : 0.2);
@@ -705,6 +713,12 @@ function octagon(out, s, detail) {
     const h = half(A);
     quad4(out, 'trim', [q[0], y, q[1]], [p[0], y, p[1]], f.P(h, 59.1, A), f.P(-h, 59.1, A), LEDGE);
     tri(out, 'trim', [q[0], y, q[1]], g.P(h, 59.1, A), g.P(-h, 59.1, A), LEDGE);
+    // Its edge stands out over the wall between the piers: closed underneath.
+    if (detail > 1) {
+      const w = T.b + 0.28,
+        n = T.a - 0.1;
+      quad4(out, 'trim', f.P(-n, y, n), f.P(n, y, n), f.P(w, y, w), f.P(-w, y, w), LEDGE);
+    }
   }
   for (let i = 0; i < 8; i++) {
     const F = octo(c, i),

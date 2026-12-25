@@ -1,0 +1,92 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_museum_malaysia",
+  "inputHash": "sha256:3fb2376cb62f9383bd0250c9f13cf3878a396f5c1fe32ddb0a796aeeac251cd0",
+  "sourceHash": "sha256:db85f652acfd3b774090648b09681b4008bdc846335100123b5230294ef247b7",
+  "runtimeHash": "sha256:ecf8f69c8c78ea25a39ede2f85c30dbce685e10a78fef571ac88a5c33f13ad6b",
+  "placementHash": "sha256:61a5ff6a4884a44c66a1a79ea0b24d6eb823be1258b0a70e52f8f49b96c7c312",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "national-museum-malaysia",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national-museum-malaysia",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.9,
+    "baseElevation": 41,
+    "groundAtAnchor": 41.1,
+    "siteGrades": [
+      "National Museum of Malaysia, building and forecourt"
+    ],
+    "planM2": 3219,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.865,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/323394984",
+          "id": 35184695483816,
+          "areaM2": 2784,
+          "covered": 1
+        },
+        {
+          "osm": "way/588536400",
+          "id": 35184960625232,
+          "areaM2": 614,
+          "covered": 0.05
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184541159123,
+        "osm": "way/169070291",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 86
+      },
+      {
+        "id": 35185145108968,
+        "osm": "way/773020136",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.7,
+      "gapP95": -1.24,
+      "gapMax": 2,
+      "zeroMin": -0.7,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 41,
+      "groundAtAnchor": 41.1,
+      "gapP50": -6.7,
+      "gapMax": 2,
+      "zeroMin": -0.7,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The plan shows the model on the mapped main building (overlap 0.865, offset 0.9 m; the outer part is the eaves and the front stairs), with the stairs toward the main road in the south. The ground is now right: a site grade from laser heights gives an even platform of 41.0 m in front and up to 41.7 m behind, on both terrains, and the model zero stands at 41.0 m, the forecourt. The walls reach well into the ground on every side. One fault is left, and it is in the model, not in the ground: the side landing west of the stairs (red dots, x -8 to -2, z 17 to 22) ends 2.0 m above the ground, while its twin in the east goes 1.2 m into it. The recipe took the foot of this landing from the old elevation data, which had a false hill there. It needs a deeper foot and a rebuild; then the placement can pass. A mapped footway crosses the plan for 86 m inside the building and stays hidden by it."
+}

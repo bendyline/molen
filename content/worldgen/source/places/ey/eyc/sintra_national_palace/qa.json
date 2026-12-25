@@ -80,40 +80,19 @@
     "notes": "Actually inspected all25 current version2 lighting/quality, architectural, silhouette and forced-distance frames. Canonical model/runtime/selected-level identity verifies for every frame. Four explicit388/3608/15335/29790-triangle levels fit strict budgets, with1/6/6/7 draws. Skyline retains coarse native massing,4 court floors and paired chimney silhouette. District retains primary arcade/loggia depth with coarse profiles and applied minor panes. Street restores major recesses, paired windows, columns, roof ranges and triangular parapet proxies. Close restores stepped teeth, dense original stone/wood-frame detail, fountain/terraces/Patim stair. Raised-court surfaces are conservative and unphotographed interior details remain outside scope. Synthetic context and desktop captures do not certify physical-device performance or construction accuracy."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:555a2a2111c3588ff7752644667978123587d4eef6ef9fbbfb8ca3b31c4a1c63",
-    "mapGeometryHash": "sha256:911e7aad6e11ef7cc4eac472b1c0a55b9d9199f68ed807573106dda741b53bb5",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:66a44e18c49da68ba8374fff01921a4ea83f230e1d56ff00740f41055b64778c",
-      "descriptorHash": "sha256:a93e8dfe4237b3b4c9dce7709cb0d029674b1c23b17a0f83b1385ba7156efb88",
-      "heightfieldHash": "sha256:a4195117ae82b4aab906d2022ba368ed8a1538b86bb7713961e7ccb8e4555123",
-      "nativeSourceReviewHash": "sha256:591fd2a2e95af2cd7d3066dfa2bb1bbc3219396a8be3a8f27b1095c38b55e79f",
-      "modelDatumElevationMeters": 210.5518,
-      "reviewStepMeters": 2,
-      "reviewSamplesVerified": 15625,
-      "originalCompressedPointRangeFilesVerified": 10,
-      "originalIndexFilesVerified": 2,
-      "originalCompressedPointBytes": 36352402,
-      "originalPointChunks": 127,
-      "unchangedDecodedClass2PointsVerified": 911745,
-      "independentFullCloudNeighborProbes": 122,
-      "maximumRoundedProbeMismatchMeters": 0,
-      "nativeDatumErrorMeters": 0.00001738327048883548,
-      "bilinearGridContactErrorMeters": 0,
-      "maximumNearestSupportMeters": 22.1228,
-      "maxPngEncodingErrorMeters": 0.000482526111596826,
-      "paving": {
-        "samples": 4704,
-        "minimumClearanceMeters": 0.039608708983649876,
-        "maximumClearanceMeters": 11.349984294908069,
-        "unmatchedRuntimeSamples": 350,
-        "unmatchedInteriorRuntimeSamples": 0,
-        "worst": [],
-        "terrainModified": false
-      }
-    },
-    "notes": "Native main palace outline has4 court/lightwell boundaries and2 circular occupied chimney boundaries; these are not6 courtyards. Separate western entry range retained. Southeast-facing edge14→13 fixes main arcade direction; native+X goes northeast along facade, +Z southeast to forecourt. Actual aerial and operator oblique illustration reconcile the lower flanks, Manueline wing, rear kitchen/chimneys and northwest tower. Main magenta overlay omits additional components; native master/courts/western-entry coordinates independently checked in all4 imported levels, below.000002m Float32 discrepancy, with2.440/.823/.104/0m plan simplification errors. Original public DGT viewer compressed ranges and indexes preserved before geometry; these are re-encoded viewer responses rather than complete unmodified survey LAZ. Source filenames identify July2024;2026 header is re-encoding date. Class2 source elevations unchanged and separated from class6 roof/raised-floor structural observations. Fixed12-neighbor inverse squared distance rule produces15625 values on2m grid; all reproduce and122 independent full-cloud probes agree.210.5518m Cascais dry southeast forecourt datum[-6,38], nearest source ground0.125m away; exact grid contact. Covered areas lack source ground returns and have up to22.123m to nearest support, so hidden-ground/retaining interpolation remains uncertain. Original ground never fitted/flattened.4704 own-paving samples clear the fixed field by+.0396..+11.350m; high court slabs are enclosed elevated structural floors, not terrain fill. All strict interior samples have actual runtime surfaces;350 exact edge/vertex ray misses are numerical boundary cases and native vertex positions are separately checked. Own main court slab raised.20m from provisional218.95m to219.15m and lowest treads slightly adjusted to avoid minor intersections; finished levels remain approximations. Compatible host terrain required; default coarse Earth terrain/engineering accuracy not certified. Footprint replacement disabled."
+    "inputHash": "sha256:aa03c4d42dbe27f9e17280ebb4b61fefab683445c6a9a757a4582d8da8b2c58f",
+    "sourceHash": "sha256:98d026e77c293f82f2f2a579644d026e0eee30997dd0d00660e445aefa70e3ea",
+    "runtimeHash": "sha256:bb34a3f87c3d58d2df279c6edb3b405d9274d3be9a1b42fd7cee21da15d84b4f",
+    "placementHash": "sha256:fd8521e06cf9c25c4d2ff424b705086626b9528691ad30ab9adbbe7dd304b30e",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "sintra-national-palace",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:224bfa3b838ea328b1e5bff623ca770ce91d1461ceaa5a442acf39ffe102f178",
+    "notes": "The mapped palace, relation/1633002 with its courts, the two kitchen chimneys (way/172718755 and way/172718756) and the western entry range (way/172718762) now go; the model covers all of them and lies exactly on their outlines. No other building is touched. The ground is plainly wrong for this model: it was built on the Portuguese laser survey kept in its bundle, in which the forecourt lies at 210.6 m and the rock under the north-western ranges at 217 to 225 m, so their walls start 5 to 13 m above the forecourt. The planet terrain has 219.3 m at the forecourt, about 9 m too high, and falls to 210 m toward the north-west. So the whole northern and western side hangs in the air, in most places 5 to 18 m (74% of the rim). The regional terrain shows the same, up to 19.2 m. The site needs a site grade from that survey."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -307,7 +286,7 @@
     "Source public decoder returns Float32XYZ; header scale0.01m and projectedXY Float32 rounding about0.008m. Grid is rounded0.0001m. Datum/coordinate conversion uses GRS80 transverse-Mercator series throughA6 and the normal signed local111320m-per-degree approximation; WGS84/ETRS89 epoch differences not corrected.",
     "Independent terrain fixed before model geometry. No fitting, flattening or edits to match structure. Compatible host field required; default coarse Earth terrain, construction accuracy and precise hidden-ground contact are not certified."
   ],
-  "status": "completed",
+  "status": "pending",
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",

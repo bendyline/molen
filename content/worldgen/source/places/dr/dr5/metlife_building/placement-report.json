@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.metlife_building",
   "inputHash": "sha256:238b133fd42940a54b0ecc8fb13eb47409ce771f2ef2e38b1787f7ef778e0466",
-  "placementHash": "sha256:c0adadcc7ed40f3b09265f79c9c69d8201665fd5692069f9bb9ece2363e9408f",
+  "sourceHash": "sha256:2c0bbc6601eff8d6ad06210a87c69ad1de9c2300646d4eb5271ab807eedcb79a",
+  "runtimeHash": "sha256:ba65ebd868e8b002d41ea55351c4e8be5b91fd04ac7454a2ff2d81aa2ec24f50",
+  "placementHash": "sha256:33ae80ec530705ecad22c497c7d4927043465d8e237c583276a3e11e36b120a7",
   "entry": {
     "id": "metlife.building",
     "title": "MetLife Building",
@@ -20,21 +22,199 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "terrainReference": {
+      "anchor": [
+        -73.976657641,
+        40.753506014
+      ],
+      "modelHeight": 0,
+      "basis": "The ground at the record's own anchor, as before; stated because a record with bounds needs a terrain reference."
+    },
+    "bounds": [
+      -73.97740615303817,
+      40.75287368773813,
+      -73.97584900608423,
+      40.75416112273756
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          55.913,
+          -44.882
+        ],
+        [
+          56.601,
+          -44.878
+        ],
+        [
+          56.541,
+          44.538
+        ],
+        [
+          55.751,
+          44.534
+        ],
+        [
+          55.749,
+          45.239
+        ],
+        [
+          -39.973,
+          45.283
+        ],
+        [
+          -39.963,
+          39.295
+        ],
+        [
+          -56.607,
+          39.302
+        ],
+        [
+          -56.55,
+          -39.545
+        ],
+        [
+          -40.063,
+          -39.562
+        ],
+        [
+          -40.057,
+          -44.37
+        ],
+        [
+          -39.653,
+          -44.374
+        ],
+        [
+          -39.659,
+          -45.345
+        ],
+        [
+          55.919,
+          -45.396
+        ]
+      ],
+      "minimumCoverage": 0.5,
+      "basis": "OpenStreetMap outline of the building (way/137564642), which holds its mapped shaft, podium and setback parts. It ends at the north wall of Grand Central Terminal, so the terminal and the neighboring towers stay."
+    },
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/137564642",
-    "note": "Fresh2026-10-10 OSM exact-Q464482 whole way137564642 and seven source-local map-parts retain the octagonal shaft137564641, broad30m podium1487962793, setback38m block137565295 and four separate columns1487962789â€“92. All seven part geometries match independent original map-parts; whole ring matches original independent georeferencing outline within3mm. Mapped entrance11507279903 near native[56.676,-.412] fixes the north frontage sign. Retain heading1.062997418385: +X north-northeast toward45thStreet, -X south-southwest toward GrandCentral, +Z east-southeast towardDepewPlace and -Z west-northwest towardVanderbilt. Common anchor[-73.976657641,40.753506014] remains; Y0 is reconstructed street entry. Mapped246m is rounded; published246.3m crown retained. Lower30/38m levels, two mechanical-recess heights and internal door offsets are reconstructions. Accept2m main-envelope/1degree allowance; no automatic footprint replacement. Separate GrandCentralTerminal and real terrain/adjacent street grades excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 OSM exact-Q464482 whole way137564642 and seven source-local map-parts retain the octagonal shaft137564641, broad30m podium1487962793, setback38m block137565295 and four separate columns1487962789â€“92. All seven part geometries match independent original map-parts; whole ring matches original independent georeferencing outline within3mm. Mapped entrance11507279903 near native[56.676,-.412] fixes the north frontage sign. Retain heading1.062997418385: +X north-northeast toward45thStreet, -X south-southwest toward GrandCentral, +Z east-southeast towardDepewPlace and -Z west-northwest towardVanderbilt. Common anchor[-73.976657641,40.753506014] remains; Y0 is reconstructed street entry. Mapped246m is rounded; published246.3m crown retained. Lower30/38m levels, two mechanical-recess heights and internal door offsets are reconstructions. Accept2m main-envelope/1degree allowance. Separate GrandCentralTerminal and real terrain/adjacent street grades excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:85d404e881204c880ba49b69927f477b9db2ad1ff4ec0a146292b7a05e7eb539",
-    "inputHash": "sha256:238b133fd42940a54b0ecc8fb13eb47409ce771f2ef2e38b1787f7ef778e0466",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 77,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "metlife.building",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "metlife.building",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 60.9,
+    "baseElevation": 18.08,
+    "groundAtAnchor": 18.08,
+    "siteGrades": [],
+    "planM2": 10346,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.974,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/11171793",
+          "id": 52776569305041,
+          "areaM2": 60858,
+          "covered": 0.17
+        },
+        {
+          "osm": "way/137564642",
+          "id": 35184509653474,
+          "areaM2": 10068,
+          "covered": 1
+        },
+        {
+          "osm": "way/137564641",
+          "id": 35184509653473,
+          "areaM2": 3499,
+          "covered": 1
+        },
+        {
+          "osm": "way/137565295",
+          "id": 35184509654127,
+          "areaM2": 2794,
+          "covered": 1
+        },
+        {
+          "osm": "way/265947358",
+          "id": 35184638036190,
+          "areaM2": 10532,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185131824271,
+        "osm": "way/759735439",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 573
+      },
+      {
+        "id": 35185131824281,
+        "osm": "way/759735449",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 2845
+      },
+      {
+        "id": 35184486033342,
+        "osm": "way/113944510",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 114
+      },
+      {
+        "id": 35184753080469,
+        "osm": "way/380991637",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 114
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.38,
+      "gapP95": 1.36,
+      "gapMax": 1.51,
+      "zeroMin": -0.3,
+      "zeroP50": 0.38,
+      "zeroMax": 1.51,
+      "floatingRimShare": 0.5
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.13,
+      "groundAtAnchor": 18.13,
+      "gapP50": 0.25,
+      "gapMax": 1.26,
+      "zeroMin": -0.2,
+      "zeroP50": 0.25,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0.42
+    }
+  },
+  "notes": "A cutout on the mapped outline, way/137564642 (10,068 m2), now takes the building with its mapped shaft (way/137564641), podium and setback parts. The plain setting would also have removed Grand Central Terminal, which has its own model and cutout, and the towers to the north, east and west; those stay. Overlap 0.97, centers 0.1 m apart. The rails under the building are in tunnels. Pending because the base is flat at 18.08 m and has no foundation: the ground falls to the south-east, so the bottom edge floats 0.77 to 0.90 m along the east side, 0.72 to 1.51 m along the south wall towards the terminal and up to 0.72 m at the south-west corner; 50% of the rim is more than 0.4 m up (up to 1.26 m on the regional terrain). The north front on 45th Street stands 0.13 to 0.30 m in the ground. A foundation of about 1.8 m would mend it. The record has got a terrain reference at its own anchor, because a cutout needs bounds and bounds need such a reference; the position is unchanged."
 }

@@ -29,17 +29,23 @@ export const surfaces = {
   grass: { localRef: 'palette:#516141', slot: 'roof', roughness: 0.9, metallic: 0 },
 };
 
-const concrete = rgb('c2baac');
-const pale = rgb('d1cbbe');
+const concrete = rgb('8f8c88');
+const pale = rgb('9d9994');
 const paving = rgb('aaa7a0');
 const roof = rgb('626961');
-const window = rgb('a0b2ab');
+const window = rgb('94a5a1');
 const steel = rgb('a5aeaa');
 const leaves = rgb('56684d');
 const chevron = rgb('879e93');
 const frit = rgb('a3b8aa');
-const lobbyGlass = rgb('516664');
+const lobbyGlass = rgb('4d5759');
+const opening = rgb('39434a');
+const louvre = rgb('b9c1bf');
+const plant = rgb('8f8f8c');
+const plantGreen = rgb('2f5a50');
 const railSign = rgb('f1f2e9');
+/** Top of the glazed hall, the published 47 m; only roof equipment stands above it. */
+export const ROOF = 47;
 const tint = (c, s) => c.map((v) => v * s);
 
 function wallPanel(out, points, slot, color) {
@@ -107,7 +113,7 @@ function hall(out, [x0, y0, z0, x1, y1, z1], tier, color) {
 
 function stair(out, tier, x0, x1, z0, z1, y0, y1, count) {
   const steps =
-    tier === 'master' ? count : tier === 'district' ? Math.min(count, 8) : Math.min(count, 2);
+    tier === 'master' ? count : tier === 'district' ? Math.min(count, 6) : Math.min(count, 2);
   for (let i = 0; i < steps; i++) {
     const a = x0 + ((x1 - x0) * i) / steps,
       b = x0 + ((x1 - x0) * (i + 1)) / steps;
@@ -239,10 +245,54 @@ function grounds(out, tier) {
   entryWindows(out, tier);
 }
 
+/** The two louvred openings of the east front, each over a column of window bands. */
+function louvres(out, tier) {
+  for (const [a, b] of [
+    [-45.7, -28.3],
+    [0.3, 20.7],
+  ]) {
+    const [y0, y1, z] = [37.9, 44.2, 36.73];
+    wallPanel(
+      out,
+      [
+        [a, y0, z],
+        [b, y0, z],
+        [b, y1, z],
+        [a, y1, z],
+      ],
+      'glass',
+      opening,
+    );
+    const bars = tier === 'master' ? 19 : tier === 'district' ? 5 : 0;
+    for (let i = 0; i < bars; i++) {
+      const x = a + ((b - a) * (i + 0.5)) / bars,
+        half = tier === 'master' ? 0.22 : 0.7;
+      box(out, 'rail', [x - half, y0, z], [x + half, y1, z + 0.22], louvre);
+    }
+  }
+}
+
+/** Air-handling units and three green boxes that show above the east roof edge. */
+function roofPlant(out, tier) {
+  const units = [
+    [-26, 18, -15, 27, 2.6, plant],
+    [-13.5, 20, -1, 27, 3.1, plant],
+    [2.6, 23, 4.6, 25, 2.6, plantGreen],
+    [6.8, 23, 8.8, 25, 2.6, plantGreen],
+    [10.8, 22, 14, 25, 3.6, plantGreen],
+    [22, 17, 33, 26, 2.5, plant],
+    [34.5, 16, 44, 27, 3.3, plant],
+  ];
+  for (const [x0, z0, x1, z1, height, color] of units) {
+    if (tier !== 'master' && color === plantGreen && x0 < 10) continue;
+    box(out, 'rail', [x0, ROOF - 0.1, z0], [x1, ROOF + height, z1], color);
+  }
+}
+
 function upperHall(out, tier) {
   const y = 34.75;
   box(out, 'wall', [-50, 33.1, -36.62], [50, y, 36.62], concrete);
-  box(out, 'roof', [-50, 46.14, -36.64], [50, 47, 36.64], roof);
+  box(out, 'roof', [-50, 46.14, -36.64], [50, ROOF, 36.64], roof);
   glazing(out, -49.96, 49.96, -36.61, 36.61, y, 46.15, tier, true);
   for (const z of [-35.57, 35.57]) {
     const count = tier === 'skyline' ? 4 : 8;
@@ -264,14 +314,9 @@ function upperHall(out, tier) {
       tube(out, 'rail', [x, ya, a], [x, yb, b], 0.29, steel, 4);
     }
   }
+  louvres(out, tier);
+  roofPlant(out, tier);
   if (tier === 'skyline') return;
-  if (tier === 'master') {
-    for (const x of [-36, -25, -14, 2, 13, 25, 36]) {
-      for (const z of [-15.5, -4.5, 6.0]) {
-        box(out, 'roof', [x - 0.65, 46.96, z - 0.74], [x + 0.65, 47, z + 0.74], pale);
-      }
-    }
-  }
   const outlines = [
     [
       [0, 1],
@@ -331,7 +376,8 @@ function convention(out, tier) {
   glazing(out, -67, -25, -36.1, -26.0, 0.57, 8.63, tier, false);
   for (const [b, color] of [
     [[-68.1, 8.65, -36.64, 50, 15.45, 36.64], concrete],
-    [[-69.0, 15.46, 1.9, -50.03, 32.85, 36.64], concrete],
+    [[-69.0, 15.46, 1.9, -65.4, 32.85, 36.6], concrete],
+    [[-65.4, 15.46, 1.9, -50.03, 40.3, 36.64], concrete],
     [[-54.6, 15.46, -36.65, -24.0, 31.5, -15.7], pale],
     [[28.65, 15.46, -36.65, 50.0, 28.1, -14], concrete],
     [[-51.4, 15.46, 10.0, 39.5, 33.1, 36.6], pale],
@@ -347,18 +393,18 @@ function convention(out, tier) {
   box(out, 'terrace', [40.4, 21.24, -15.0], [49.25, 21.45, 26.0], paving);
   box(out, 'grass', [41, 21.45, 14.73], [48.8, 21.51, 23.6], leaves);
   for (const [a, b] of [
-    [-64, -57],
-    [-43, -25],
-    [3, 22],
+    [-68.6, -65.9],
+    [-46.4, -27.2],
+    [-0.4, 20],
   ]) {
-    for (const y of [10.2, 14.85, 19.46, 24.03, 28.52]) {
+    for (const y of [13.5, 17.7, 21.9, 26.1, 30.3]) {
       wallPanel(
         out,
         [
-          [a, y, 36.655],
-          [b, y, 36.655],
-          [b, y + 2.6, 36.655],
-          [a, y + 2.6, 36.655],
+          [a, y, 36.69],
+          [b, y, 36.69],
+          [b, y + 2.45, 36.69],
+          [a, y + 2.45, 36.69],
         ],
         'glass',
         lobbyGlass,

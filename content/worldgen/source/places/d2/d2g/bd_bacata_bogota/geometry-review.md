@@ -1,13 +1,18 @@
 # BD Bacatá geometry review
 
-The model aligns the two tower footprints and the open recess in their shared podium to the mapped block and the IDECA orthophoto. The surveyed crown heights are 2826.667 m above sea level in the South Tower and 2775.858 m in the North Tower. The model sets the Carrera 5 datum to 2611.70 m and preserves the lower court on the opposite side. The occupied North Tower has continuous grey-blue glazing. The South Tower has the known standing height, pale perimeter concrete, and darker upper recesses associated with the unfinished fit-out. Both September 2026 occupancy sources are in the reference register.
+The recipe was rebuilt on 24 December 2026. The version before it drew the South Tower 13.6 m wide instead of 19.7 m, with plain gray-blue walls, and took tier heights from a city surface model whose licence does not allow commercial use. None of those values remain.
 
-| Evidence | Result |
+| Part | Basis |
 | --- | --- |
-| Source shell | 9,632 street and closeup triangles. The shared podium retains the open court and a recessed covered entrance from Calle 19. |
-| Authored district and skyline | 2,184 and 414 triangles. Both retain unequal stepped crowns, the connected podium and the recess between the towers. |
-| Materials | Shared plain and panel concrete, bead-blasted metal and membrane roof. The untextured blue-grey glazing and dark gallery accents use local palette values. |
-| Earlier preview | The draft had 8,736 triangles and a source hash of `636f1f7502e2e226bcd1b24fc831d80c78fdc864b4cb10d9eb1b8327cec0c97e`. Its approximate bearing, even podium surface and terrain-based anchor are superseded by the fitted placement documented in the signed review. |
-| Placement and visual evidence | [World Explorer review](native-placement-review.json) links the exact model, map and rendered coordinates. [Summary preview](preview.png) shows both stepped silhouettes in their neighborhood. |
+| South Tower | Seven tiers from the city building layer (14, 23, 32, 41, 50, 58 and 67 floors), 19.7 m wide. Cubes of 25.6 m with a dark recessed floor above each, starting 8 m over the street, as in the street photograph of January 2026. Concrete wall ends to 216 m. |
+| North Tower | Tiers of 17, 24, 38 and 55 floors, 22.5 m wide, roof slab at 167 m. |
+| Volume between the towers | 46 floors, 8.5 m wide. |
+| Podium | Mapped outline, five floors at the North Tower, a low street floor in front of the South Tower, glass roof over the court between the towers. |
 
-The tower façades are interpreted at bay scale. Interior fit-out, exact tenant graphics and small rooftop equipment are outside the model's visual scope.
+| Level | Triangles |
+| --- | ---: |
+| skyline | 800 |
+| district | 2,616 |
+| street and closeup | 15,386 |
+
+[World Explorer review](native-placement-review.json) (made for the earlier version of the recipe).

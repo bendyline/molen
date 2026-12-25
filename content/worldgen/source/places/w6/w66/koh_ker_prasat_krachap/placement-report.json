@@ -1,63 +1,51 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "koh_ker_prasat_krachap",
   "assetId": "molen.worldgen.structure.koh_ker_prasat_krachap",
+  "inputHash": "sha256:5d8fde7435abe34df7b8b1a512363f765d923995f5e4b0ded52793a17bb4e1bc",
+  "sourceHash": "sha256:3f6ceb5a97dcdf4dcfa657bfb430269a5a902642274638ce5676c28b754050df",
+  "runtimeHash": "sha256:54d44cb3905b0b503d6721a5f4b35ef3fcb35debbc0452f6381d6dd8f88ece4a",
+  "placementHash": "sha256:ebbda23962e22276ad5e55e0aeb87f00ed66177476fe88cc71268864dbdd6ec4",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "koh-ker-prasat-krachap",
-  "placementHash": "sha256:a40c771c6fbfef82645bbf2f529dafa7fe58994945ae8880750178af14d1442f",
-  "anchor": [
-    104.5482559,
-    13.7821693
-  ],
-  "heading": 0,
-  "datum": "sea-level",
-  "elevation": 97.057,
-  "identity": [
-    "Prasat Krachap at Koh Ker",
-    "Prasat Kra Chap",
-    "Krachap Temple",
-    "ប្រាសាទក្រចាប់"
-  ],
-  "runtimeShard": "structures/placements/cells/w6.json",
-  "archive": "https://build.protomaps.com/20261128.pmtiles",
-  "tiles": [
-    {
-      "zoom": 15,
-      "x": 25900,
-      "y": 15117,
-      "hash": "sha256:abb85ae4848e0ef5a005e98145e63c72ad49386a6ffcaf85919a63daf2becd4a"
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "koh-ker-prasat-krachap",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 97.06,
+    "groundAtAnchor": 96.98,
+    "siteGrades": [],
+    "planM2": 94,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.4,
+      "gapP95": -0.18,
+      "gapMax": -0.03,
+      "zeroMin": -0.14,
+      "zeroP50": 0.21,
+      "zeroMax": 1.07,
+      "floatingRimShare": 0
     }
-  ],
-  "selectedPoiFeatures": [
-    17592334863597
-  ],
-  "nativeRuinNode": 148819181,
-  "terrain": [
-    {
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/25900/15117.png",
-      "tile": {
-        "zoom": 15,
-        "x": 25900,
-        "y": 15117,
-        "hash": "sha256:60afde7be548d70e88a994f124195347037b8d6957f7b431c433e27a3e86a002"
-      }
-    }
-  ],
-  "visualFixture": "geographic-flat-terrain",
-  "rendererUnloadPassed": true,
-  "footprintFit": {
-    "identity": "OSM node/148819181 and archived Protomaps feature 17592334863597",
-    "footprintReplacement": false,
-    "terrainReplacement": false,
-    "planAxisAzimuthDegrees": 76.5,
-    "anchorHorizontalUncertaintyMeters": 6,
-    "archivePointOffsetMeters": 0,
-    "innerEnclosureMeters": [
-      40,
-      25
-    ],
-    "cornerShrines": 4,
-    "validatedOpenRays": 5,
-    "retainedIndependentSite": "Prasat Sralau, the wider Krachap enclosure and causeway"
   },
-  "notes": "The Terrarium heightfield places the central court near 97.06 m. The inner gates, low enclosure and individual corner shrines follow the surrounding grade. The host terrain, outer site and causeway remain independent. Commercial imagery references were removed on 2026-12-15; the court was re-centred on the OSM ruin point (6.1 m move) and the ground grid resampled."
+  "notes": "The temple group is centred on the mapped point of Prasat Krachap, node 148819181, with the long axis east to west and the entrance pavilion on the west. The ruins have no mapped building outline, so there is no overlap to measure, and no road or path crosses the modeled parts. The site is nearly level: open terrain is between 0.14 m above and 1.07 m below the base of 97.06 m. All wall feet are in the ground, by 0.03 m at the shallowest and 0.4 m typically."
 }

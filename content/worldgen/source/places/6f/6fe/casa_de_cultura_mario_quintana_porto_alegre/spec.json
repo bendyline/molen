@@ -15,11 +15,11 @@
     "hotelConstructionEnd": 1933,
     "culturalCenterOpened": 1990
   },
-  "visualBrief": "Two pink former hotel wings separated by a pedestrian passage. Raised arch and enclosed connectors across the passage. Paired ornamental cornices and rounded entrance corners.",
+  "visualBrief": "The former Hotel Majestic: a tall eastern and a lower western wing in pink plaster on either side of the Travessa dos Cataventos. Three bridges tie them together over arches. Those at the two streets have bowed balconies, galleries with twin columns and a round open pavilion under a red dome on top. Eight-sided bays stand on corbels at the cut corners. Grooved strips, shuttered windows and balconies divide the fronts. The western wing carries a set-back glazed storey to the north and a roof garden to the south.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z follows Cataventos toward Rua dos Andradas",
-    "origin": "Mapped passage midpoint with terrain elevations in model metres above the placement datum."
+    "origin": "Mapped midpoint of the passage; y = 0 is the level of the street."
   },
   "referencePages": [
     "https://cultura.rs.gov.br/ccmq",
@@ -29,53 +29,97 @@
     "https://www.openstreetmap.org/relation/2895718",
     "https://www.openstreetmap.org/way/71824656"
   ],
-  "geometrySource": "Original procedural exterior fitted to retained OpenStreetMap wing and overhead part polygons, sample-interpolated Mapzen terrain, and state exterior references.",
+  "geometrySource": "Original procedural exterior. Plan from OpenStreetMap relation 2895718, heights and window rhythm from a camera fitted to two openly licensed photographs of the front on Rua 7 de Setembro.",
   "limitations": [
-    "Visible floor and roof detail, portal arches and window spacing are medium-fi visual approximations.",
-    "Exterior base follows retained terrain samples. The public street remains a native pedestrian mesh."
+    "Heights come from photographs with a fitted camera and are good to about half a metre up to the fifth floor. The dome above is read from one distant photograph.",
+    "The front on Rua dos Andradas repeats the measured front on Rua 7 de Setembro; photographs show the same bays, balconies and galleries there.",
+    "Windows of the passage walls follow the rhythm seen from the street ends. Party walls, roofs away from the passage, the glazed storey and the roof garden are simplified.",
+    "Relief panels, brackets, ironwork and shop fronts are plain forms. The lettering of the dome is left out."
   ],
   "qaCameras": [
     {
-      "name": "andradas-wings",
+      "name": "setembro-front",
       "position": [
-        32,
-        26,
-        100
+        -9,
+        9,
+        -74
       ],
       "lookAt": [
         0,
-        13,
-        9
+        17,
+        -30
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "setembro-wings",
+      "name": "setembro-corner-from-the-street",
       "position": [
-        -35,
-        37,
-        -100
+        7.3,
+        1.7,
+        -56.7
+      ],
+      "lookAt": [
+        -1.5,
+        16,
+        -30
+      ],
+      "fov": 55
+    },
+    {
+      "name": "andradas-front",
+      "position": [
+        16,
+        24,
+        86
       ],
       "lookAt": [
         0,
-        15,
-        -7
+        16,
+        22
       ],
       "fov": 45
     },
     {
       "name": "cataventos-passage",
       "position": [
-        0,
-        7.5,
-        55
+        0.4,
+        1.7,
+        -24.5
       ],
       "lookAt": [
         0,
-        7,
-        7
+        11,
+        -2
       ],
-      "fov": 50
+      "fov": 62
+    },
+    {
+      "name": "domes-and-roofs-from-the-west",
+      "position": [
+        -62,
+        58,
+        -52
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "south-dome-from-the-north-pavilion",
+      "position": [
+        0,
+        34.5,
+        -24
+      ],
+      "lookAt": [
+        0,
+        31,
+        29
+      ],
+      "fov": 40
     }
   ],
   "runtimeLodOverlay": {
@@ -94,33 +138,27 @@
             "roughness": 0.84,
             "metallic": 0
           },
-          "trim": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.82,
-            "metallic": 0
-          },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "metal_standing_seam",
+          "tile": {
+            "graph": "tile_ceramic",
             "slot": "roof",
-            "roughness": 0.81,
-            "metallic": 0.1
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.66,
+            "metallic": 0.08
           },
           "iron": {
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.68,
-            "metallic": 0.18
+            "metallic": 0.12
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "Majestic Hotel glazed window bays",
+            "name": "Majestic Hotel glass and deep shade",
             "slot": "window",
             "roughness": 0.42,
             "metallic": 0.035
@@ -137,33 +175,27 @@
             "roughness": 0.84,
             "metallic": 0
           },
-          "trim": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.82,
-            "metallic": 0
-          },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "metal_standing_seam",
+          "tile": {
+            "graph": "tile_ceramic",
             "slot": "roof",
-            "roughness": 0.81,
-            "metallic": 0.1
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.66,
+            "metallic": 0.08
           },
           "iron": {
             "graph": "metal_painted",
             "slot": "trim",
             "roughness": 0.68,
-            "metallic": 0.18
+            "metallic": 0.12
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "Majestic Hotel glazed window bays",
+            "name": "Majestic Hotel glass and deep shade",
             "slot": "window",
             "roughness": 0.42,
             "metallic": 0.035
@@ -178,33 +210,27 @@
         "roughness": 0.84,
         "metallic": 0
       },
-      "trim": {
-        "graph": "stone_limestone",
-        "slot": "trim",
-        "roughness": 0.82,
-        "metallic": 0
-      },
-      "base": {
-        "graph": "stone_granite",
-        "slot": "foundation",
-        "roughness": 0.9,
-        "metallic": 0
-      },
-      "roof": {
-        "graph": "metal_standing_seam",
+      "tile": {
+        "graph": "tile_ceramic",
         "slot": "roof",
-        "roughness": 0.81,
-        "metallic": 0.1
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "dome": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.66,
+        "metallic": 0.08
       },
       "iron": {
         "graph": "metal_painted",
         "slot": "trim",
         "roughness": 0.68,
-        "metallic": 0.18
+        "metallic": 0.12
       },
       "glass": {
         "localRef": "palette:#ffffff",
-        "name": "Majestic Hotel glazed window bays",
+        "name": "Majestic Hotel glass and deep shade",
         "slot": "window",
         "roughness": 0.42,
         "metallic": 0.035
@@ -212,20 +238,20 @@
     }
   },
   "size": [
-    33.09842491149902,
-    28.799999237060547,
-    70.62665557861328
+    32.86000061035156,
+    40.500001549720764,
+    72.4800033569336
   ],
   "actualBounds": {
     "min": [
-      -16.594202041625977,
-      0,
-      -35.31666564941406
+      -16.5,
+      -1.600000023841858,
+      -36.2400016784668
     ],
     "max": [
-      16.504222869873047,
-      28.799999237060547,
-      35.30998992919922
+      16.360000610351562,
+      38.900001525878906,
+      36.2400016784668
     ]
   },
   "sharedSurfaces": [
@@ -235,7 +261,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -243,23 +274,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4189,
-    "vertices": 8357,
-    "materials": 6,
-    "bytes": 354856,
-    "sha256": "sha256:35801fdb678aee3c9104aad162c93cb2a70c2831fecc85a39a860d9079cd94f2"
+    "triangles": 46642,
+    "vertices": 127606,
+    "materials": 5,
+    "bytes": 5156800,
+    "sha256": "sha256:76be62eb448b33f5eece5070b48ef74a4d7e66d91d6e4d05504c31eee089031e"
   }
 }

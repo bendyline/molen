@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rotorua_museum",
+  "inputHash": "sha256:3f02d6c967e9368b5b6bf522e9b945b32b12d521b21cc2bdd2cefc3508f6c608",
+  "sourceHash": "sha256:196034ef18d543451366219e555e9f35c0d8b313616d7255a589f25436a21641",
+  "runtimeHash": "sha256:15e750debfc531b0370537068bc92219d3c9e9d1e8cb84c719c38478959a2593",
+  "placementHash": "sha256:02802df9dd247f0cf51e28918d74ec59b5f9415cbb23af40add77b41fe8cb7ca",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rotorua-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rotorua-museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -89.8,
+    "baseElevation": 285.56,
+    "groundAtAnchor": 285.01,
+    "siteGrades": [],
+    "planM2": 3392,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.9,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/137197434",
+          "id": 35184509286266,
+          "areaM2": 3054,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.62,
+      "gapP95": 7.32,
+      "gapMax": 8.21,
+      "zeroMin": -0.57,
+      "zeroP50": 0.62,
+      "zeroMax": 2.24,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 285.89,
+      "groundAtAnchor": 285.4,
+      "gapP50": -0.64,
+      "gapMax": 8.15,
+      "zeroMin": -0.51,
+      "zeroP50": 0.64,
+      "zeroMax": 2.2,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "The model lies on the 55-point outline of the Rotorua Museum (way 137197434, 3,054 m2) with an overlap of 0.90 and centres 0.3 m apart; both wings, the four transept ends and the notches follow the mapped line. The entrance side (+Z) looks west to the road and the straight path of Government Gardens that meets the central porch. The mapped building stood as a generic block inside the model, and the record now removes it. The dark base reaches the ground on all sides: half of the rim is 0.6 m deep, and the ground falls from 0.6 m above the floor datum at the north-west to 2.2 m below it at the south-east. The four red groups, 6.3 to 8.2 m up, are roof slopes carried across the four recessed corners of the plan, over walls that stand further in; a picture from the north-east shows the walls below them standing on the ground."
+}

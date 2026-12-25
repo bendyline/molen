@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.coihueco_heat_telescope_1",
+  "inputHash": "sha256:55850eae21e87d13f77a45eb9dc06364e6f9d6ce6d34ff267b1881badd087b53",
+  "sourceHash": "sha256:38441ca17ba1b6f2aa11353fe15caa5c91f7dba2f2e88a8da0494c6cae5ab9e8",
+  "runtimeHash": "sha256:b48cf1aa2cd87f786fd2d0897fb3a9c6b6b62993dee89b570b52dc79ed8c1ea5",
+  "placementHash": "sha256:ce883d3b383d1bc1e46c5f846746ea6916031b0d988f9aa7f96c202bb795c9ca",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "coihueco-heat-telescope-1",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "coihueco-heat-telescope-1",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 139.3,
+    "baseElevation": 1682.17,
+    "groundAtAnchor": 1682.17,
+    "siteGrades": [],
+    "planM2": 49,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.931,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/213400124",
+          "id": 35184585488956,
+          "areaM2": 45,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.56,
+      "gapP95": -0.38,
+      "gapMax": -0.36,
+      "zeroMin": -0.29,
+      "zeroP50": 0.04,
+      "zeroMax": 0.24,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1683.07,
+      "groundAtAnchor": 1683.07,
+      "gapP50": -0.57,
+      "gapMax": -0.26,
+      "zeroMin": -0.33,
+      "zeroP50": 0.03,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped enclosure way 213400124 (45 m²) goes and the model stands on it, overlap 0.931, centres together; a small step on the rear wall is all that reaches past the outline. The front looks northeast, the first of the three HEAT telescopes in their fan. The container and the middle telescope to the north are other landmarks and stay clear. The ground is within 0.3 m of the floor on every side and the base ends at least 0.36 m under it (0.26 m on the regional terrain)."
+}

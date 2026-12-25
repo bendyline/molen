@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.landmark_81",
   "inputHash": "sha256:4db5ed7571d16f015f9b89d03142f37ebbf223a68e178533d4f1bc38e4b12955",
-  "placementHash": "sha256:45e3c30de92e275f6be649297e848b3b579eced93b87868755b8285def94d91e",
+  "sourceHash": "sha256:5df7fb08209641eee2750d3b32d4d003f4f19e1aaa7b083717e786d84c1fc069",
+  "runtimeHash": "sha256:cde336e34bb00a1e3920eb793033f9bc4de1103da49723796d294453840515e9",
+  "placementHash": "sha256:d8e2298ef9e2a85a04b540e1c3488337da6bc812036e887599689d54cce814d0",
   "entry": {
     "id": "landmark.81",
     "title": "Landmark 81",
@@ -19,22 +21,97 @@
       "wikidata": "Q18640924",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/622296615",
-    "note": "Fresh public OSM API2026-10-10 confirms exactQ18640924 retail envelope622296615 and independent lower tower616, upper hotel617 and rectangular mast618 unchanged. Retain anchor[106.721711837,10.79486039],heading-.193504070833rad. Lower mapped rectangle fixes tower center; distinct upper/mast offset fixes signed grid phase within asymmetric podium. Native+X east/southeast,+Z south/southwest; oriented9m grid retains independent mast center. Actual across-river supplier panorama with Saigon Bridge on right corroborates NE river-side context, not surveyed individual tube setbacks. Coarse mapped150/300m parts are controls rather than literal detailed roof datums. No fresh entrance nodes; exact doors unverified. Y0 contact, grade unmeasured. Accept plan2m/1degree; footprint replacement disabled. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh public OSM API2026-10-10 confirms exactQ18640924 retail envelope622296615 and independent lower tower616, upper hotel617 and rectangular mast618 unchanged. Retain anchor[106.721711837,10.79486039],heading-.193504070833rad. Lower mapped rectangle fixes tower center; distinct upper/mast offset fixes signed grid phase within asymmetric podium. Native+X east/southeast,+Z south/southwest; oriented9m grid retains independent mast center. Actual across-river supplier panorama with Saigon Bridge on right corroborates NE river-side context, not surveyed individual tube setbacks. Coarse mapped150/300m parts are controls rather than literal detailed roof datums. No fresh entrance nodes; exact doors unverified. Y0 contact, grade unmeasured. Accept plan2m/1degree. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "metadataReconciliation": {
-    "kind": "unchanged-model-after-shared-recipe-update",
-    "oldInputHash": "sha256:815014f53a65b5f93d6bafb2548d395a8bb524b22054e2576ca548844ec68d10",
-    "inputHash": "sha256:4db5ed7571d16f015f9b89d03142f37ebbf223a68e178533d4f1bc38e4b12955",
-    "historicalRecipeRevision": "730813689^",
-    "allOtherAuthoredInputs": "Exact prior input hash reproduced using historical recipe bytes and every current local model input. Geographic facts, placement draft, scope and source definitions are unchanged.",
-    "outputs": "All six current source/runtime/LOD GLBs match their inspected hashes byte-for-byte; current medium-fi bindings, captured shared material graph hashes and every portable/shared/medium-fi image match.",
-    "glbsByteUnchanged": 6,
-    "inspectedImagesVerified": 54,
-    "note": "Existing scoped approvals retained; no new inspection or changed-geometry approval is claimed."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "landmark.81",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "landmark.81",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -11.1,
+    "baseElevation": 2.06,
+    "groundAtAnchor": 2.06,
+    "siteGrades": [],
+    "planM2": 9565,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.982,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/622296615",
+          "id": 35184994385447,
+          "areaM2": 9394,
+          "covered": 1
+        },
+        {
+          "osm": "way/622296616",
+          "id": 35184994385448,
+          "areaM2": 3501,
+          "covered": 1
+        },
+        {
+          "osm": "way/622296617",
+          "id": 35184994385449,
+          "areaM2": 815,
+          "covered": 1
+        },
+        {
+          "osm": "way/622296618",
+          "id": 35184994385450,
+          "areaM2": 94,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185825351332,
+        "osm": "way/1453262500",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 33
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.71,
+      "gapP95": 0.64,
+      "gapMax": 13.15,
+      "zeroMin": -1.98,
+      "zeroP50": -0.75,
+      "zeroMax": 1.06,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.21,
+      "groundAtAnchor": 2.21,
+      "gapP50": -0.31,
+      "gapMax": 12.94,
+      "zeroMin": -2.49,
+      "zeroP50": -0.35,
+      "zeroMax": 0.96,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The mapped building (way 622296615, 9394 m²) goes with its three tower steps; the stepped podium lies on its outline all round, overlap 0.982. The ground is wrong by a little. The model has a flat underside at 2.1 m; the southwest side hangs 0.4 to 1.06 m free over about 27 m, while the north and west lie up to 2 m deep. The red dots in the north are the edge of the entrance canopy, 13 m up. It needs a foundation 1.5 m deep."
 }

@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.museo_de_los_ninos_san_jose",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:48062d15dc380ba0934487df6b53429f193cc42b452a3e751cf63502761de05e",
+  "sourceHash": "sha256:7419c50684509878c6ce3f2266165f1ac87783ac1e0c978ba9a392e81815c4cb",
+  "runtimeHash": "sha256:e04edc485b70c42ab056dceb12b8fe2985f5d8719a08b1ffaffe433a2cce2ee4",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c6b0d6e25ab4bfa7043652fb73881ac6f6cc2988b4c45522f44a01bc952c6367",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front.png",
+      "shots/rear.png"
+    ],
+    "notes": "The old model showed a low forecourt where the castle stands and two thick towers elsewhere. Now the yellow castle block stands at the head of the approach road with two slim round towers, dark red crowns with hanging points and stars, small battlements, two rows of pointed windows in gray stone and the pointed portal. The turntable shows closed walls and roofs from all sides; the wings and their windows are plain."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:01f76c8c7c2ea716c6cd17e568f73ba86a0cda5e8d3fb348f5341e08f366c1e7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front.png",
+      "shots/shared/rear.png"
+    ],
+    "notes": "Under the viewer's materials the yellow plaster, gray stone heads, red crowns and pale roofs stay apart, and the dark dome stands out over the roofs. The letters MUSEO DE LOS NIÑOS are small and the left tower covers part of them from the side. The roofs look almost white in full light."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d158570ab4048206517c6009f2d6b4a9097f053546c2046877c8c513c079aaa8",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front.png",
+      "medium-fi/rear.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "From street and block distance the towers with red crowns, the battlemented wall and the star of pale roofs with the dark dome can be told, at noon and late. The far level keeps the towers, the castle block and the wings; no part jumps between levels."
+  },
+  "captureReportHash": "sha256:c6b0d6e25ab4bfa7043652fb73881ac6f6cc2988b4c45522f44a01bc952c6367",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the former Central Penitentiary, now the children's museum: castle front, front wall with the auditorium gate, and the radial wings under their roofs",
+    "notes": "Castle front, towers, wall, gate, fins, pavilions and dome match the open aerial photographs of 2016 and the front photograph of 2015 in order, number and color. The north and rear wings follow the mapped outline only."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three photographs on Wikimedia Commons (CC BY 2.0 and CC BY-SA 4.0), Wikipedia for dates, OpenStreetMap way 16814316 for the outline and position."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:344fe2678054379ba093af4eaa844b02a465439ebd5b1add079b84638c26b445",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:bec8a7055861e4f591e6164db07e7c6d93a057842fb0ddff1d01157db0bcca18",
+        "bytes": 86848,
+        "gzipBytes": 23968,
+        "triangles": 1000,
+        "cpuBytes": 80700,
+        "gpuBytes": 80700,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:b93ad671d334f4781024af2e34d5d71c0766b0f0af7ffcb4fa0920157f7e9ecd",
+        "bytes": 317700,
+        "gzipBytes": 79511,
+        "triangles": 3999,
+        "cpuBytes": 311492,
+        "gpuBytes": 311492,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:79bf9fddc0906827e782f7ea40c1eed0febf72635ea28095d3c2fc31f1a4f476",
+        "bytes": 972936,
+        "gzipBytes": 244241,
+        "triangles": 12520,
+        "cpuBytes": 966700,
+        "gpuBytes": 966700,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:8a461f44674e002d26f9162b009a9d14c86439d292fc100bf56858db0734f85e",
+        "bytes": 1186528,
+        "gzipBytes": 287299,
+        "triangles": 14112,
+        "cpuBytes": 1183104,
+        "gpuBytes": 1183104,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front.png, medium-fi/block-noon-high.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "The north and rear wings, their windows and roof ridges are plain estimates over the mapped outline.",
+    "The front wall, gate and corner turret stand outside the mapped outline and are placed by eye from an aerial photograph.",
+    "Heights are scaled from the mapped width of the castle, not published."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:48062d15dc380ba0934487df6b53429f193cc42b452a3e751cf63502761de05e",
+    "sourceHash": "sha256:7419c50684509878c6ce3f2266165f1ac87783ac1e0c978ba9a392e81815c4cb",
+    "runtimeHash": "sha256:e04edc485b70c42ab056dceb12b8fe2985f5d8719a08b1ffaffe433a2cce2ee4",
+    "placementHash": "sha256:732e1aae4bbef6e5e3267a3a4335a634e2125af6720c25bf9583ebea3fe7c164",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "museo.de.los.ninos.san.jose",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:0c177a9ff5170108638ccb5c9c1277642a44ac674a053e0d8377fc757bb34bbd",
+    "notes": "The model lies over way 16814316 with an overlap of 0.92; the part outside is the front wall with the auditorium gate and corner turret, which the map does not show. The ground is 1,151.6 to 1,153 m near the castle, so the door stands at the road. All walls reach far into the ground on both terrains. The 2 % marked as floating is the white canopy over the link between castle and wings, 10 m up."
+  }
+}

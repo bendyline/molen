@@ -82,8 +82,8 @@ function wallEdge(out, a, b, ground, crown, gate, lod) {
     const highOuter = (t) => onSide(outer, t, half(t));
     const highInner = (t) => onSide(inner, t, half(t));
     const outerLow = (t) =>
-      onSide(overOpening ? outer : base, t, overOpening ? archY(t) : ground(base(t)) - 0.85);
-    const innerLow = (t) => onSide(inner, t, overOpening ? archY(t) : ground(inner(t)) - 0.83);
+      onSide(overOpening ? outer : base, t, overOpening ? archY(t) : ground(base(t)) - 1.7);
+    const innerLow = (t) => onSide(inner, t, overOpening ? archY(t) : ground(inner(t)) - 1.7);
     quad(out, 'granite', outerLow(v), outerLow(u), highOuter(u), highOuter(v), granite);
     if (lod > 0 || overOpening)
       quad(out, 'granite', innerLow(u), innerLow(v), highInner(v), highInner(u), darker);
@@ -177,7 +177,7 @@ function exteriorApproach(out, route, ground, lod) {
         q = between(a, b, (j + 1) / n),
         y = Math.min(ground(p), ground(q));
       const at = transform(out, -Math.atan2(q[1] - p[1], q[0] - p[0]), [p[0], 0, p[1]]);
-      box(at, 'granite', [0, y - 0.6, -0.42], [len / n + 0.025, y + 1.35, 0.43], darker);
+      box(at, 'granite', [0, y - 2.2, -0.42], [len / n + 0.025, y + 1.35, 0.43], darker);
       if (lod > 1)
         box(at, 'dress', [0, y + 1.31, -0.47], [len / n + 0.025, y + 1.57, 0.49], dressed);
     }

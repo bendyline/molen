@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.naeba_ski_resort",
+  "inputHash": "sha256:ae502c17c65ab66113bdb42508c6ea97248369565927bbf5d20ab778bb5ce4e7",
+  "sourceHash": "sha256:793e3d3098b3e3678eca5c72827bfa1317855d9ed5a976b127c817034b31c9d3",
+  "runtimeHash": "sha256:fc9c3470932bcfc2b1b695aa5c8555295e60095f2ce076736f634ca6c5468876",
+  "placementHash": "sha256:4492e9f8e17f44591c044a95f1e70bc65c4ddd89cc6b022258e5e7367d663219",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "naeba-ski-resort",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "naeba-ski-resort",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 12.3,
+    "baseElevation": 915.9,
+    "groundAtAnchor": 907.28,
+    "siteGrades": [],
+    "planM2": 15489,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.917,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/391118366",
+          "id": 35184763207198,
+          "areaM2": 7272,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887074",
+          "id": 35184763975906,
+          "areaM2": 3966,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887075",
+          "id": 35184763975907,
+          "areaM2": 1720,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887073",
+          "id": 35184763975905,
+          "areaM2": 1247,
+          "covered": 1
+        },
+        {
+          "osm": "way/391887072",
+          "id": 35184763975904,
+          "areaM2": 2137,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185050943758,
+        "osm": "way/678854926",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.6,
+      "gapP95": 2.14,
+      "gapMax": 33.03,
+      "zeroMin": -6.16,
+      "zeroP50": 8.1,
+      "zeroMax": 20.02,
+      "floatingRimShare": 0.21
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 915.9,
+      "groundAtAnchor": 908.44,
+      "gapP50": -0.51,
+      "gapMax": 34.05,
+      "zeroMin": -6.74,
+      "zeroP50": 8.19,
+      "zeroMax": 19.98,
+      "floatingRimShare": 0.18
+    }
+  },
+  "notes": "Plan and turn are right: the chain of hotel wings lies on the mapped buildings with IoU 0.92, 0.6 m off centre, and no generic block is left inside. The height is not. It was read from the terrain at one point, 2 m apart between the two terrains, and is now fixed at 915.9 m, the level the model was built on. About a fifth of the rim still hangs, 2.9 m at the north end on the side of the road and 2.8 m on the west side of the middle wing (the 33 m reading is a roof block that stands out over the west wall). The cause is the ground: the open terrain follows the hotel's own roofs and rises to 914 to 922 m under the south half, where the Japanese laser survey has a bench at 903 to 907 m and the road side at 897 to 902 m. The model's floors follow that false hill, so the south half stands some 10 m too high. It needs its floors set on the survey levels and a site grade with them; a grade alone would leave the south wings in the air."
+}

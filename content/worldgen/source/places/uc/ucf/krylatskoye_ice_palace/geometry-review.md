@@ -1,20 +1,10 @@
 # Krylatskoye Ice Palace geometry review
 
-The fan-shaped 262.5 m enclosure, silver roof and crescent blue-glass eave match the architect section, contractor photos and aerial. Pale panel walls frame the recessed slate-blue public atrium. The angular parapet and simplified cladding stay readable at district distance.
+2026-12-24. The exterior was rebuilt from openly licensed photographs. The former model had plain walls, no columns, no louvres and a canopy without struts, and its eaves were about 13 m too low at the front.
 
-The rear bearing rises into the published 70 m A-shaped pylon and nineteen roof stays. Both independent rear footing probes stayed at 125.650 and 125.980 m, and the rear view shows the stays meeting the exposed pads.
+- Front: loggia with six columns, gallery, ribbon window, corner blocks, stair towers, stairs and louvres, measured in five photographs solved together on the mapped outline.
+- Canopy: deep blue glass on dark beams and V-shaped struts, its edge on the mapped outline, falling from the front to the tips.
+- Entrance deck on columns 6.5 m above the car park level, with the four mapped footbridges.
+- Rear facade, pylon legs, number of cables and curve of the roof are estimates.
 
-Four measured pedestrian bridges connect the convex frontage to the raised gallery. The three ground approaches landed at 128.883, 127.953 and 127.346 m. The ground view shows the forecourt, gallery and stair approach in separate layers with the native lawns between them.
-
-Only the archived ice arena polygon W37759694 was masked. The independent pavilion, separate native small canopy footprints, utility buildings and pond remain in the local context. The track and venue-size measurements are distinct from the narrow elevated approach geometry.
-
-The signed preview covers the visible arena, pylon, site approaches and gallery. Fine roof cladding and the relative bridge deck details are reconstructed from plans and photos.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 814 |
-| district | 2,922 |
-| street | 7,922 |
-| closeup | 7,922 |
-
-Source sha256:c4c0cef12de36a0b6c3a66f1daa241239f67cc0c73166a8a03e9ab14fa35ea98. Runtime sha256:92bf5eaf9199ad119d3d519c36c96e1a1d493c3c62d96b3730ac5e329667e6d6. [Native World Explorer review](native-placement-review.json).
+The older [native placement review](native-placement-review.json) of 2026-12-11 belongs to the former model.

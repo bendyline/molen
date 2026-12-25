@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bode_museum",
-  "inputHash": "sha256:7d02eb64e13fb40515c2958b5bb5f6512fb2467cb595bbc50b081a79d7fb49da",
+  "inputHash": "sha256:edda58216eda9193ad9afc76a5e5116b35035b24ae6b234e22fb7a7245b3224f",
+  "sourceHash": "sha256:4a4b73577531cd703744994c80fad604df5aeed90667d3aebf99d23db84b6b32",
+  "runtimeHash": "sha256:7671b973b51c40dbdf961f90ca0db4a09c8937099d635de5aa03068e5f68522c",
   "placementHash": "sha256:15772f423eb025d9cbfbe433e0dac27e4eccc8d79e8050c60eaf74692204288c",
   "entry": {
     "id": "bode.museum",
@@ -229,5 +231,143 @@
     "source": "https://www.openstreetmap.org/relation/3370456",
     "note": "Heading along the axis between the domes. Y = 0 is the entrance pavement at 36.0 m, levelled under the building and in front of the entrance; the walls run 11 m further down into the river. The World's river surface lies lower than the real 30.7 m here. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bode.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bode.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -29.8,
+    "baseElevation": 36,
+    "groundAtAnchor": 36,
+    "siteGrades": [
+      "bode-museum-entrance-and-courts",
+      "Pergamon Museum wings and courtyard",
+      "bode-museum-galleries"
+    ],
+    "planM2": 7619,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.879,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "relation/4211594",
+          "id": 52776562344842,
+          "areaM2": 7171,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/228815158",
+          "id": 35184600903990,
+          "areaM2": 1417,
+          "covered": 1
+        },
+        {
+          "osm": "way/104991250",
+          "id": 35184477080082,
+          "areaM2": 775,
+          "covered": 1
+        },
+        {
+          "osm": "way/229997283",
+          "id": 35184602086115,
+          "areaM2": 525,
+          "covered": 1
+        },
+        {
+          "osm": "way/228815157",
+          "id": 35184600903989,
+          "areaM2": 524,
+          "covered": 1
+        },
+        {
+          "osm": "way/228936901",
+          "id": 35184601025733,
+          "areaM2": 476,
+          "covered": 1
+        },
+        {
+          "osm": "way/228815156",
+          "id": 35184600903988,
+          "areaM2": 403,
+          "covered": 1
+        },
+        {
+          "osm": "way/229997285",
+          "id": 35184602086117,
+          "areaM2": 402,
+          "covered": 1
+        },
+        {
+          "osm": "way/228815155",
+          "id": 35184600903987,
+          "areaM2": 390,
+          "covered": 1
+        },
+        {
+          "osm": "way/228815165",
+          "id": 35184600903997,
+          "areaM2": 387,
+          "covered": 1
+        },
+        {
+          "osm": "way/228815168",
+          "id": 35184600904000,
+          "areaM2": 342,
+          "covered": 1
+        },
+        {
+          "osm": "way/228815164",
+          "id": 35184600903996,
+          "areaM2": 322,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376861855,
+        "osm": "way/4773023",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.13,
+      "gapP95": -2.54,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 6.75,
+      "zeroMax": 8.46,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 36,
+      "groundAtAnchor": 36,
+      "gapP50": -3.68,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 7.21,
+      "zeroMax": 8.51,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped outlines (overlap 0.88) and no mapped building is left inside. After the outer steps were taken away no part of the rim stands above ground or water: the lowest margin is 1.2 m and the river walls run 11 m down. Zero is the entrance pavement at 36.0 m. The World's river lies lower than the real 30.7 m, so more of the plain wall shows there."
 }

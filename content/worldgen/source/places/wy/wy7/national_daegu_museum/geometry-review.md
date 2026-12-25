@@ -1,16 +1,11 @@
 # National Daegu Museum exterior review
 
-The exact stepped building outline holds the low red-brick galleries and green roofs. Wide steps and pale piers face the documented east entrance plaza, with the separate ramp on the north side. The fitted lower stair, small paved landing, and ramp meet the actual drawn grade. Three independent pavilions, both nearby public approaches, and the hillside paths remain in the viewer.
+Reviewed again on 2026-12-24 against two openly licensed photographs ([open sources](reference-rights/open-review.md)).
 
-Roof profiles and the entrance bay, steps, and ramp dimensions are medium-fi approximations. The wider forecourt uses retained park landcover. The site review covers two ordinary z15 tiles with interpolated z13 terrain. Outdoor exhibits, neighboring pavilions and park facilities remain independent.
+The earlier model was a flat green slab on a brick wall about 8 m high, with a small porch and a 37 m ramp to one side. The photographs show a taller building: two storeys of plain brick, about 11 m above the forecourt, under a sloping band of green sheet metal 2 m high. The entrance is not a porch but a two-storey recess, wider above than below, with cream columns and a cream frame. The model now has this front. The windows sit on the upper floor only, and a row of narrow slots runs under the roof.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 472 |
-| district | 598 |
-| street | 894 |
-| closeup | 970 |
+The steps had shared a plane with the porch floor and flickered. They are drawn new: 16 steps between brick cheeks, a paved slope on each side, and a level forecourt up to the entrance.
 
-Source sha256:0b57cabf24f2272463659eca6b1978088a404ec71655adc0ef40efd9790f36e3. Runtime sha256:9920e1334d131f28c0f4cb1bd69908c67a4ec6a6bf59ede3344bdf16bd4004d0.
+The walls follow the mapped outline and go 2.7 m below the datum. The floor lies 2.57 m above the datum, just above the open terrain at the entrance, which slopes up to the north. The hillside covers the lower part of the rear wall.
 
-[Native geographic placement review](native-placement-review.json)
+[Native placement record](native-placement-review.json) of 2026-12-02 describes the earlier geometry and is kept as history.

@@ -1,0 +1,96 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.larnach_castle",
+  "inputHash": "sha256:a652beb5e3d6417e980450c6600f273f09e888837d38af15cf44a3d8ecf6fddc",
+  "sourceHash": "sha256:c1ec03f02ce85171d350023366a4b53636ce0744b57f56f3f91da5e5bd88052b",
+  "runtimeHash": "sha256:6c5b65578e38a90a62e3335ca038c69347be31b638aded99e7145e152f929aad",
+  "placementHash": "sha256:e7dabe3ed1fb91512d8b5b34b4bd9346a06fc255194499ed26550fbd39be94c6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "larnach-castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "larnach-castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 287.55,
+    "groundAtAnchor": 299.07,
+    "siteGrades": [],
+    "planM2": 1504,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.929,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/288613442",
+          "id": 35184660702274,
+          "areaM2": 1352,
+          "covered": 1
+        },
+        {
+          "osm": "way/990591550",
+          "id": 35185362680382,
+          "areaM2": 266,
+          "covered": 1
+        },
+        {
+          "osm": "way/1297514177",
+          "id": 35185669603009,
+          "areaM2": 46,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185669603008,
+        "osm": "way/1297514176",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185669603010,
+        "osm": "way/1297514178",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.21,
+      "gapP95": 4.65,
+      "gapMax": 5.66,
+      "zeroMin": -12.66,
+      "zeroP50": -11.51,
+      "zeroMax": -5.65,
+      "floatingRimShare": 0.41
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 287.96,
+      "groundAtAnchor": 299.48,
+      "gapP50": -0.08,
+      "gapMax": 5.37,
+      "zeroMin": -12.47,
+      "zeroP50": -11.51,
+      "zeroMax": -5.93,
+      "floatingRimShare": 0.43
+    }
+  },
+  "notes": "The mapped castle with the ballroom wing (way 288613442, 1,352 m2), its core part and the small northern annex (way 1297514177, 46 m2) go; the model lies on that outline (IoU 0.93, 0.4 m off centre), tower and entrance steps to the west. The stable in the north, the small house beside the ballroom and the tanks stay. The west front and the ballroom stand in the ground by 0.3 to 1.3 m. The hill falls to the north-east, and the model's foundation does not follow: the whole northern and eastern side of the house and the two rear wings float, about 126 m of rim, up to 5.7 m at the outer end of the east wing, nearly the same on both terrains. It needs a foundation about 6 m deeper on that side."
+}

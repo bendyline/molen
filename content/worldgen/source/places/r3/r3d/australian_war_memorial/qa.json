@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.australian_war_memorial",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-20",
   "reviewedBy": "Claude",
   "inputHash": "sha256:020c5b160965aa8907f37ef7bc1c44d731515ba7a07af0ed89340eebd4941754",
@@ -33,25 +33,19 @@
   },
   "captureReportHash": "sha256:afe5a574f789099df63c675c42b2db967fdaa35426a32f330ef1c858653428bc",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:cf26828532adc5153281eedec1da9de3df848e88854a9371b06b47fcdbc0fd23",
-    "mapGeometryHash": "sha256:ef6f31245024c208522e162f77dc2f0c01df5ea8700b312bc0400f1911c4ea31",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:5d9650d1d45197025a137639aa3083701bbf634beb846f5d1e1972f31316f340",
-      "descriptorHash": "sha256:541975795c1146a8e7f2db2ecff844a021427bc0c9a7739a9e426a7e3de0cd1f",
-      "heightfieldHash": "sha256:e2a182b210247aa5e9f930a5954d1a69bf38be6381729240b8f865a0dd5a1cc2",
-      "samples": 16641,
-      "datumElevationMeters": 588.8475,
-      "gridHash": "sha256:5d9650d1d45197025a137639aa3083701bbf634beb846f5d1e1972f31316f340",
-      "rawTileCount": 4,
-      "frozenBeforeGeometry": true,
-      "sourceValuesUnchanged": true,
-      "contactVerified": false
-    },
+    "inputHash": "sha256:020c5b160965aa8907f37ef7bc1c44d731515ba7a07af0ed89340eebd4941754",
+    "sourceHash": "sha256:c3e16614a2127fa0a158f502c89719a55646eb0224fb64290e29744df3834f4f",
+    "runtimeHash": "sha256:90848d6b794ffb093a2264ca9aa1424a45c6c253f3521b4a5891180be778b09e",
+    "placementHash": "sha256:7c055a14125154f3c02902e3635bae2905452dbb73481c01b75e3454f2d15f64",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "australian-war-memorial",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Native relation7527080/Q782783, outer5090724(April2026), inner court520199710, Hall tower520199707/dome520199676 and entry towers/steps establish the main horizontal geometry. Northern1489367025(March2026) and southern1489659375(April2026) establish current connected extensions. Anchor[149.14906188125,-35.28046835], heading-0.6274299379270604, origin at native Hall dome centre, +Z southwest down commemorative axis and +X southeast. Main/native roof outlines retained; skyline minor spurs simplify. Primary24m dome interior is not an exterior height survey; authored26m cap is an explicit estimate. New roof/link partition, foyer section and oculus placement/size are bounded estimates. Frozen320m129square2.5m field/16641 values/four raw tiles before geometry, exterior[0,126] provider datum588.8475m. Main/Hall/north/upperforecourt/lowerfoyer levels fixed from independent points before geometry. No flattening/fitting/reacquisition; actual excavation/steps/slabs/host contact unverified, replacement disabled."
+    "report": "placement-report.json",
+    "reportHash": "sha256:89b21db2933b1735eb485b3a4346a0d9dad67de6686c1195fe88d921f68eb5aa",
+    "notes": "The mapped memorial (relation 7527080, 6,463 m2) goes with its parts, the Hall of Memory, the dome and the two entrance towers, and the model stands on the same T-shaped outline. IoU is only 0.48 because the model also has the new half-round northern hall and the southern forecourt, which the published tiles do not draw; the free-standing buildings in the east stay. Galleries and hall reach 1 to 5 m into the hill, and the northern hall is cut into rising ground with its floor about 8 m below it, as on the site. The outer edge of the southern forecourt does not reach the ground over about 32 m (up to 0.7 m free on the planet terrain, 0.2 to 1.2 m on the regional one), with one spot 1.6 m free; the east corner of the south-eastern wing is 0.4 to 0.9 m free over 9 m on the planet terrain only. The forecourt edge needs about 1.5 m more depth."
   },
   "fidelityReview": {
     "target": "medium-fi",

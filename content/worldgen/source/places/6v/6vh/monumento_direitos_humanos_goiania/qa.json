@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.monumento_direitos_humanos_goiania",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:2ece95d97117e871b703f6ef9b6965af6f663e1c06f235e4eb1ee58e50a11541",
+  "sourceHash": "sha256:8483d0f86ec95c230035d787470e4d50de1d0a656db329e1c98617c9a4909665",
+  "runtimeHash": "sha256:72d925e43ff47e344f2d7a8082aacbdd2dc5adee99edfcd30f7c52e9c3289961",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0102d7fb4f4f39f29d88cf9c552b653b1ec34da9597d64721ba762af0484d8f5",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/open-front.png",
+      "shots/front-and-south-wall.png",
+      "shots/upright-side-walls.png"
+    ],
+    "notes": "The front view now matches the 2016 photograph from the plaza: one large red triangle over a shaded opening across the whole width, thin red wall ends, a projecting lip and grey concrete inside. The view with the south wall repeats the photograph from the library with its sheer rear edge. The turntable shows closed walls from every side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:74f3e26ba296ac45033b351c9b33abec678d0fb2bbecace315da544d13ab4256",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/open-front.png",
+      "shots/shared/front-and-south-wall.png",
+      "shots/shared/upright-side-walls.png"
+    ],
+    "notes": "With the shared materials the front is a warm red with a fine concrete grain, the side walls a darker red and the inside grey with board marks. The paving is a thin tan sheet."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d3fc4d6d736ca727eeebd55d553d0ee075740406af0d2843af88a5901d486f12",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/open-front.png",
+      "medium-fi/front-and-south-wall.png",
+      "medium-fi/upright-side-walls.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The red triangle is plain at street, block and skyline distance, at noon and late, in both modes. The dark opening stays visible to the skyline frames, and the transition frames differ only in the lip, the parapet and the door."
+  },
+  "captureReportHash": "sha256:0102d7fb4f4f39f29d88cf9c552b653b1ec34da9597d64721ba762af0484d8f5",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The red concrete triangle above ground, its open base and the paving under it",
+    "notes": "Outline, height and side length follow published figures; opening, lip, wall ends and colors follow open photographs. The height of the opening and the furniture inside are photograph proportions."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five open photographs of 2016 (CC BY-SA 4.0), published height and side length, OpenStreetMap for position and plaza, open terrain for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:7351a06577cd5036b8a21df56882eab2d6c8ad6d29aa8a3cc3effa92456daa26",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:8a5a9569ca7e81d5c35484ee19e4f02f502fa3ee73d535d6773403a39d3f7d64",
+        "bytes": 6232,
+        "gzipBytes": 1802,
+        "triangles": 27,
+        "cpuBytes": 2432,
+        "gpuBytes": 2432,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8d286df8aa3365c1c86922d83c3f37507f4babeb3a7d8f210c7f97ebfa82e094",
+        "bytes": 11864,
+        "gzipBytes": 3750,
+        "triangles": 89,
+        "cpuBytes": 7016,
+        "gpuBytes": 7016,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:642395acb7257778af8e6f52e403df3514a7f2423213e09582cc7b8f94d3a297",
+        "bytes": 16436,
+        "gzipBytes": 5326,
+        "triangles": 151,
+        "cpuBytes": 11564,
+        "gpuBytes": 11564,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2bfdbd5c7be737a0cf75da00120fb8911d2bb2316083b94f5589b459bb478ddd",
+        "bytes": 21644,
+        "gzipBytes": 7193,
+        "triangles": 211,
+        "cpuBytes": 19056,
+        "gpuBytes": 19056,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/open-front.png, medium-fi/front-and-south-wall.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The plaza paving, museum, library and concert dome are not modelled, so open ground surrounds the monument.",
+    "The published height is 36 m, while some press reports give 39 m.",
+    "The heading is worked out from photographs and the plaza outline, not mapped."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:2ece95d97117e871b703f6ef9b6965af6f663e1c06f235e4eb1ee58e50a11541",
+    "sourceHash": "sha256:8483d0f86ec95c230035d787470e4d50de1d0a656db329e1c98617c9a4909665",
+    "runtimeHash": "sha256:72d925e43ff47e344f2d7a8082aacbdd2dc5adee99edfcd30f7c52e9c3289961",
+    "placementHash": "sha256:b7cf12c20c9dbb17e2501eac0fa066e1b4de9cd28eafe45d16d63807cd814d69",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "monumento.direitos.humanos.goiania",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f032abd685046a05ed7ec8b23136c329f44d8f26b0b6500a454a287528daf694",
+    "notes": "The model stands on the mapped memorial node with its open front parallel to the short sides of the mapped plaza, facing east-northeast; camera positions from the photographs agree within about ten degrees. The base lies on the open terrain and its walls go at least 1.3 m into the ground along the whole rim, so nothing floats. The mapped plaza outline, way 356324833, no longer becomes a 12 m high block under the monument. The overlap figure is zero because the monument itself is mapped only as a point."
+  }
+}

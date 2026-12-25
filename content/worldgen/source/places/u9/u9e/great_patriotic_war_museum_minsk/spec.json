@@ -9,22 +9,22 @@
     "longitude": 27.537901997566223,
     "latitude": 53.91632686936267
   },
-  "visualBrief": "Low angular ceramic-clad galleries, a fan of bright steel façade rays and a blue-green glazed Hall of Glory dome.",
+  "visualBrief": "Four low stone-clad blocks under sloping green roofs, a semicircle of leaning steel rays with golden glass before a dark curved glass front, two leaning slab walls at its ends and a blue and sand-coloured glass dome with a red flag behind.",
   "size": [
-    110.98546981811523,
-    27.37999963760376,
-    88.3538932800293
+    109.44009780883789,
+    28.299999237060547,
+    87.75489807128906
   ],
   "actualBounds": {
     "min": [
-      -55.41645812988281,
-      -3.9000000953674316,
+      -55.24039840698242,
+      -4.5,
       -44.78139877319336
     ],
     "max": [
-      55.56901168823242,
-      23.479999542236328,
-      43.57249450683594
+      54.19969940185547,
+      23.799999237060547,
+      42.9734992980957
     ]
   },
   "nativeAxes": {
@@ -32,13 +32,14 @@
     "front": "Local +Z follows the dome-to-Heroes Square axis and local +X points toward the lower park approach.",
     "origin": "Same-ID retained museum venue point."
   },
-  "sourceFacts": [
-    "The current museum opened in July 2014 in Victory Park.",
-    "Four angular blocks slope with the terrain. Eleven stainless-steel rays mark the primary ceremonial façade.",
-    "The Hall of Glory sits beneath the glazed roof dome; the retained dome part height is 21 metres.",
-    "The lower public park entrance and the higher Heroes Square entrance face different independent paved approaches.",
-    "The Hero City obelisk, its monument base and public stairs are separate mapped features."
-  ],
+  "sourceFacts": {
+    "opened": 2014,
+    "architect": "Viktor Kramarenko and team",
+    "blocks": 4,
+    "domeMappedHeightMeters": 21,
+    "outlineMappedHeightMeters": 12,
+    "walls": "Pale stone cladding, stainless steel with golden glass on the main front, mirror glass on the park front"
+  },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
@@ -47,7 +48,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -55,19 +56,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.memorialmuseums.org/memorialmuseum/belarusian-state-museum-of-the-history-of-the-great-patriotic-war?locale=en",
+    "https://commons.wikimedia.org/wiki/File:Minsk_Kriegsmuseum.JPG",
+    "https://commons.wikimedia.org/wiki/File:Vertical_Panorama_of_Victory_Hall_-_Museum_of_the_Great_Patriotic_War_-_Minsk_-_Belarus_(27426423492).jpg",
+    "https://ru.wikipedia.org/wiki/Белорусский_государственный_музей_истории_Великой_Отечественной_войны",
     "https://ais.by/story/3062",
-    "https://archi.ru/tech/55932/zdanie-kak-simvol-novyi-muzei-istorii-velikoi-otechestvennoi-voiny",
-    "https://idfi.ge/public/upload/IDFI_2019/Archieve/Conference_2019_PDF/Gabowitsch_Memorials.pdf#page=8",
-    "https://kprf.ru/international/ussr/132792.html",
     "https://www.openstreetmap.org/way/127103385",
     "https://www.openstreetmap.org/way/346360734"
   ],
@@ -86,35 +81,65 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exact dimensions of the angled rays, roof divisions and glass panels are medium-fi exterior approximations.",
-    "The model covers the museum building and its short entrance sills. The separate obelisk and Victory Park paths use retained map geometry."
+    "Only one open photograph of the outside was found, taken from Heroes Square. The park side, the west side and the roof follow the published description, the mapped outline and that picture's edges.",
+    "A press text counts eleven rays. Ten can be seen in the photograph, where the obelisk hides the middle, and ten are modelled.",
+    "The relief at the foot of the rays is a plain band, and the panel joints of the cladding are left out.",
+    "The Hero City obelisk, the statue, the grass mound and the public stairs are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "Heroes Square frontage",
+      "name": "front-from-heroes-square",
       "position": [
-        78,
-        43,
-        119
+        40,
+        14,
+        85
       ],
       "lookAt": [
-        -2,
-        8,
-        -1
+        3,
+        4,
+        25
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rays-close-up",
+      "position": [
+        16,
+        5,
+        52
+      ],
+      "lookAt": [
+        -6,
+        5,
+        24
+      ],
+      "fov": 56
+    },
+    {
+      "name": "park-side",
+      "position": [
+        96,
+        34,
+        -72
+      ],
+      "lookAt": [
+        12,
+        5,
+        -8
       ],
       "fov": 42
     },
     {
-      "name": "Park entrance and Hall of Glory",
+      "name": "west-side",
       "position": [
-        101,
-        49,
-        -91
+        -98,
+        30,
+        -58
       ],
       "lookAt": [
-        12,
-        8,
-        -12
+        -4,
+        4,
+        0
       ],
       "fov": 42
     }
@@ -128,33 +153,29 @@
       "panel": {
         "graph": "concrete_panel",
         "slot": "wall",
-        "roughness": 0.87
-      },
-      "plinth": {
-        "graph": "concrete_plain",
-        "slot": "foundation",
-        "roughness": 0.91
+        "roughness": 0.88
       },
       "roof": {
-        "graph": "membrane",
+        "graph": "concrete_plain",
         "slot": "roof",
-        "roughness": 0.86
+        "roughness": 0.92
       },
       "steel": {
         "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.46,
-        "metallic": 0.28
+        "roughness": 0.4,
+        "metallic": 0.18
       },
       "glass": {
         "localRef": "palette:#ffffff",
+        "name": "tinted glass",
         "slot": "window",
-        "roughness": 0.35,
-        "metallic": 0.06
+        "roughness": 0.28,
+        "metallic": 0.05
       },
       "textile": {
         "localRef": "palette:#ffffff",
-        "name": "Flag fabric",
+        "name": "flag fabric",
         "slot": "trim",
         "roughness": 0.94
       }
@@ -166,33 +187,29 @@
           "panel": {
             "graph": "concrete_panel",
             "slot": "wall",
-            "roughness": 0.87
-          },
-          "plinth": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.91
+            "roughness": 0.88
           },
           "roof": {
-            "graph": "membrane",
+            "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.86
+            "roughness": 0.92
           },
           "steel": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.46,
-            "metallic": 0.28
+            "roughness": 0.4,
+            "metallic": 0.18
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "tinted glass",
             "slot": "window",
-            "roughness": 0.35,
-            "metallic": 0.06
+            "roughness": 0.28,
+            "metallic": 0.05
           },
           "textile": {
             "localRef": "palette:#ffffff",
-            "name": "Flag fabric",
+            "name": "flag fabric",
             "slot": "trim",
             "roughness": 0.94
           }
@@ -205,33 +222,29 @@
           "panel": {
             "graph": "concrete_panel",
             "slot": "wall",
-            "roughness": 0.87
-          },
-          "plinth": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.91
+            "roughness": 0.88
           },
           "roof": {
-            "graph": "membrane",
+            "graph": "concrete_plain",
             "slot": "roof",
-            "roughness": 0.86
+            "roughness": 0.92
           },
           "steel": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.46,
-            "metallic": 0.28
+            "roughness": 0.4,
+            "metallic": 0.18
           },
           "glass": {
             "localRef": "palette:#ffffff",
+            "name": "tinted glass",
             "slot": "window",
-            "roughness": 0.35,
-            "metallic": 0.06
+            "roughness": 0.28,
+            "metallic": 0.05
           },
           "textile": {
             "localRef": "palette:#ffffff",
-            "name": "Flag fabric",
+            "name": "flag fabric",
             "slot": "trim",
             "roughness": 0.94
           }
@@ -244,10 +257,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5565,
-    "vertices": 12403,
-    "materials": 6,
-    "bytes": 516944,
-    "sha256": "sha256:bf7ce8de3d4c1695efcf768832faf5f771a5a7c1bf2ffdd3957329ffc208fe8d"
+    "triangles": 7568,
+    "vertices": 15280,
+    "materials": 5,
+    "bytes": 644068,
+    "sha256": "sha256:a6d0c612a697c6ef13e2f380bc9d192c4661e7079a914087332c8bda4076bdfe"
   }
 }

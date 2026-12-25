@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.naeba_ski_resort",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-10",
   "reviewedBy": "Codex",
   "inputHash": "sha256:cce86074cb45171db5ebc245dc21ec59d6dd8cfb61e50353dcdf623cb5e1f11b",
@@ -70,31 +70,19 @@
   },
   "captureReportHash": "sha256:9c10e460809753badbacc56fbf088371874d98af4d4809013265a17e4e811d6a",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:dc93a040b7763c0ef5d8d5c2af460ed6030ec952f1bdebde8f20f97859d805a3",
-    "mapGeometryHash": "sha256:2298a95b750e573221aeadaee758e5ed9a173e1fdb19541d58dacd7ac619ab19",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:83cb52a0f5e0bfe73a4dd6e8801b9e966c84dcb2437efff57853eeb39ed82575",
-      "descriptorHash": "sha256:401b0ab241dc44e1198bf145f339b788df370120d755e517e5ff409a4a91462a",
-      "heightfieldHash": "sha256:e9f66992098291e0791cbcb51e46f6e92ce75b5059bb2e35f0f19e4bcb61e0d7",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "independentSpanMeters": 1024,
-      "rawTiles": 6,
-      "datumElevationMeters": 915.8982,
-      "absoluteHeightRangeMeters": [
-        890.8032,
-        1061.5368
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:ae502c17c65ab66113bdb42508c6ea97248369565927bbf5d20ab778bb5ce4e7",
+    "sourceHash": "sha256:793e3d3098b3e3678eca5c72827bfa1317855d9ed5a976b127c817034b31c9d3",
+    "runtimeHash": "sha256:fc9c3470932bcfc2b1b695aa5c8555295e60095f2ce076736f634ca6c5468876",
+    "placementHash": "sha256:4492e9f8e17f44591c044a95f1e70bc65c4ddd89cc6b022258e5e7367d663219",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "naeba-ski-resort",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Five occupied mapped outlines fix the building arrangement. The independently rendered original 1,024-m field shows the stepped site along the edge of the ski slopes. Local foundation registration remains approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:2d2c115da0c4894c8a56070dc51cba895c5182a148d59d22014505cbf3207838",
+    "notes": "Plan and turn are right: the chain of hotel wings lies on the mapped buildings with IoU 0.92, 0.6 m off centre, and no generic block is left inside. The height is not. It was read from the terrain at one point, 2 m apart between the two terrains, and is now fixed at 915.9 m, the level the model was built on. About a fifth of the rim still hangs, 2.9 m at the north end on the side of the road and 2.8 m on the west side of the middle wing (the 33 m reading is a roof block that stands out over the west wall). The cause is the ground: the open terrain follows the hotel's own roofs and rises to 914 to 922 m under the south half, where the Japanese laser survey has a bench at 903 to 907 m and the road side at 897 to 902 m. The model's floors follow that false hill, so the south half stands some 10 m too high. It needs its floors set on the survey levels and a site grade with them; a grade alone would leave the south wings in the air."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,16 +1,7 @@
 # Nepal Art Council geometry review
 
-Continue the existing plinth down to local Y −3.65 m within the model plan and extend the first stair support below grade. Keep the above-grade stairs and canopy and seat the gallery in the retained terrain at a 1,305.15 m datum. The continuous blue fascia, gallery canopy and short stair remain legible from the southwest service approach. Only the gallery placeholder is removed. The modeled foundation and entrance stair avoid the retained road centerlines and neighboring footprints.
+Reviewed December 24, 2026. The roof of the small pagoda room stood turned by 45 degrees against the room below, so that the corners of the room came through the roof. It now stands square to the house, with wide eaves, a slope that steepens toward the top, and glazed doors to the terrace.
 
-The plinth follows retained elevation with localized exposure on the downhill side. The stair threshold and crossfall are approximate. The model represents the principal gallery exterior with the roof pavilion.
+The body follows the mapped four-point outline. The ground falls by about 3 m from the west corner to the east corner. The base height is 1,305.6 m, so that the entrance step stands clear of the ground, and the plinth goes down 3.65 m to close the downhill side.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 204 |
-| district | 564 |
-| street | 888 |
-| closeup | 888 |
-
-Source sha256:133e14c76b3639b1b68f4ec82ea98a633938c2a50d19f59781f0b2244dc2e786. Runtime sha256:dead824e8a80be6623683192db57aabe9dc053cfcd089b9ec9e5d2c549e64c0b.
-
-[Native geographic placement review](native-placement-review.json)
+The source texts and the estimates stand in the [open review](reference-rights/open-review.md).

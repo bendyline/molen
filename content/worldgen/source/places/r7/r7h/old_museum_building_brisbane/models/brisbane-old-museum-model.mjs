@@ -277,6 +277,16 @@ function plinth(out, lod) {
     const p = indices.slice(i, i + 3).map((j) => [ring[j][0], s.basementTop, ring[j][1]]);
     face(out, 'band', p, up, c.stone);
   }
+  // The exhibition hall is one straight block, but the mapped outline steps back at both east
+  // corners. Carry its walls down there, 4 cm behind the brick, or they hang over the slope.
+  const [l, r, rear, front] = s.exhibitionBounds;
+  for (const [f, a, b] of [
+    [facade('z', rear + 0.04, -1), l + 0.04, r - 0.04],
+    [facade('z', front - 0.04, 1), l + 0.04, r - 0.04],
+    [facade('x', r - 0.04, 1), rear + 0.04, front - 0.04],
+  ]) {
+    panel(out, 'foundation', f, a, b, s.foundation, s.basementTop - 0.02, c.plinth, 0);
+  }
 }
 
 function gableRoof(out, bounds, eave, ridge, along, lod) {

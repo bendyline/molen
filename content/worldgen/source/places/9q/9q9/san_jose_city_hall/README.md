@@ -1,5 +1,7 @@
 # San José City Hall
 
-An original medium-fi exterior of the glass-domed rotunda, thin office tower with its sun screen, and low council wing. The three principal footprints use the separately mapped building centers. Design and placement sources appear in [sources.json](reference-rights/sources.json).
+An eighteen-storey office slab, a round hall and a low council wing stand around a curved plaza on East Santa Clara Street. The tower has white bands, curved sun shades inside a frame of perforated metal, and two tall shafts at its street end. The rotunda is half white drum, half ribbed glass, under a louvred shell with a sail-shaped edge.
 
-`node models/generate.mjs` reproduces the asset. Authored skyline and district levels retain the plaza and three contrasting masses. Street and closeup expose the plaza wall, curtain-wall divisions, wing facade and rotunda ribs. [Terrain samples](terrain-samples.json) describe the coarse local elevation.
+The plan and most heights follow the OpenStreetMap building parts. Zero is the plaza beside the rotunda, +Z faces the street and +X the council wing. `node models/generate.mjs` rebuilds the master from `authoring.json` and `models/geometry.mjs`.
+
+Sources and estimates are in [open-review.md](reference-rights/open-review.md); the older list is in [sources.json](reference-rights/sources.json).

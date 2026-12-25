@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ceilandia_water_tower",
+  "inputHash": "sha256:a91ce20cb0d662387d6a6d88df3402d1505b091a97160786951e457c56588df1",
+  "sourceHash": "sha256:401c24ec7a8b7eed2e7fed1eb739e29b689210533a44b596abbdad390227087f",
+  "runtimeHash": "sha256:3f11211ba07a4aeb1bc43829b6077a1141dbabf3262448e8d0799110c3ba69a4",
+  "placementHash": "sha256:e64b9c3c4b5f3e0c6d2c4b2e5a2a2be30644dc2e88de0319dcd40f86ef78d4aa",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ceilandia.water.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ceilandia.water.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1288.98,
+    "groundAtAnchor": 1288.98,
+    "siteGrades": [],
+    "planM2": 288,
+    "footprint": {
+      "mappedIdentity": "node/1385503082",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 22.14,
+      "gapP95": 23.13,
+      "gapMax": 23.43,
+      "zeroMin": -0.82,
+      "zeroP50": 0,
+      "zeroMax": 0.84,
+      "floatingRimShare": 1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1288.11,
+      "groundAtAnchor": 1288.11,
+      "gapP50": 22.03,
+      "gapMax": 22.89,
+      "zeroMin": -0.66,
+      "zeroP50": -0.01,
+      "zeroMax": 0.15,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "Only the shaft touches the ground. Within its 1.7 m radius the open terrain differs at most 0.2 m from the anchor height, and the shaft goes 1.2 m into the ground. The floating rim that the fit check reports is the edge of the funnel, more than 20 m above ground, as built. The anchor is the mapped tower node; the ribs are turned as on the map. The planet tiles hold no building outline at the tower, so the overlap value is 0 and nothing generic stands inside the model. No road crosses it."
+}

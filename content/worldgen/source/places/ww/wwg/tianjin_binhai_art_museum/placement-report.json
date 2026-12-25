@@ -1,0 +1,60 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tianjin_binhai_art_museum",
+  "inputHash": "sha256:3f559b62adc10d31fc80af7150b183a884ca13a8952898ef080443ea7eb88f48",
+  "sourceHash": "sha256:42b31d11f57e751e9adbdd165cc929d872ba670a0f802c00c7d2453dc02049e3",
+  "runtimeHash": "sha256:3b1d4f7fe58e215f869eef8a30b5ddf0ccb25a4147884be12abbd907d5eccf8b",
+  "placementHash": "sha256:24c66fc878fffa725e76d8ec146e40043087fc92bb203cc919d47661eb49a20f",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tianjin.binhai.art.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tianjin.binhai.art.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -115.6,
+    "baseElevation": 3.71,
+    "groundAtAnchor": 4,
+    "siteGrades": [
+      "Tianjin Binhai Art Museum west street door apron"
+    ],
+    "planM2": 11225,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": [
+        {
+          "osm": "way/549797468",
+          "id": 35184921886300,
+          "areaM2": 34014,
+          "covered": 0.33
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.16,
+      "gapP95": -1.68,
+      "gapMax": -1.67,
+      "zeroMin": -1.88,
+      "zeroP50": -0.06,
+      "zeroMax": 1.15,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The street front lies on the 109.6 m north-west wall of the mapped cultural center, way 549797468. The overlap figure is zero because the map draws five institutions as one 34,014 square metre building and the model covers only its north-west third, which the cutout removes. The rest of the mapped block stays and touches the model on two sides. The mapped road tunnels pass south of the model. No part of the rim hangs over the ground any more; before, 44 percent did, along the open slab."
+}

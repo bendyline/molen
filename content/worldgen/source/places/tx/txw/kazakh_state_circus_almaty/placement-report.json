@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kazakh_state_circus_almaty",
+  "inputHash": "sha256:358756d24f51ee377458f0dec006dc3bd92bb549a07de36c2a9572885572004b",
+  "sourceHash": "sha256:0ae0584b2acbb77822e3bf0851b9c4b20b7e0a333f6e9b4b100077184ca3964e",
+  "runtimeHash": "sha256:027ad16ed199088c01a6e1199270f18157205e1d525e68787998f240d4fe110b",
+  "placementHash": "sha256:c3b4e0d028d1ebd0cc58bed6f61dfecfea1510230487e8a09113e445c9bfe30b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kazakh.state.circus.almaty",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kazakh.state.circus.almaty",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -174.9,
+    "baseElevation": 829.26,
+    "groundAtAnchor": 829.27,
+    "siteGrades": [],
+    "planM2": 7847,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.835,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 4.9,
+      "buildings": [
+        {
+          "osm": "way/1456279296",
+          "id": 35185828368128,
+          "areaM2": 8745,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/1456279297",
+          "id": 35185828368129,
+          "areaM2": 3081,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19921496",
+          "id": 52776578054744,
+          "areaM2": 2662,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19921495",
+          "id": 52776578054743,
+          "areaM2": 937,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/1456279298",
+          "id": 35185828368130,
+          "areaM2": 566,
+          "covered": 1
+        },
+        {
+          "osm": "way/1456279302",
+          "id": 35185828368134,
+          "areaM2": 515,
+          "covered": 1
+        },
+        {
+          "osm": "way/1456279300",
+          "id": 35185828368132,
+          "areaM2": 470,
+          "covered": 1
+        },
+        {
+          "osm": "way/1456279293",
+          "id": 35185828368125,
+          "areaM2": 128,
+          "covered": 1
+        },
+        {
+          "osm": "way/1456279299",
+          "id": 35185828368131,
+          "areaM2": 70,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19921497",
+          "id": 52776578054745,
+          "areaM2": 68,
+          "covered": 1
+        },
+        {
+          "osm": "way/1456279294",
+          "id": 35185828368126,
+          "areaM2": 39,
+          "covered": 1
+        },
+        {
+          "osm": "way/1456279295",
+          "id": 35185828368127,
+          "areaM2": 27,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184423426199,
+        "osm": "way/51337367",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 8
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.79,
+      "gapP95": -0.93,
+      "gapMax": 3.38,
+      "zeroMin": 0.26,
+      "zeroP50": 2.73,
+      "zeroMax": 5.12,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 829.26,
+      "groundAtAnchor": 829.66,
+      "gapP50": -1.52,
+      "gapMax": 3.57,
+      "zeroMin": 0.09,
+      "zeroP50": 3.19,
+      "zeroMax": 5.38,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hall and wings lie on way 1456279296 and its parts with an overlap of 0.84. The rest are the 3 m high service buildings in the courts, which the model also has but the overlap check counts as ground work. The courts and their service roads stay open. The ground walls reach about 0.9 m or more into the terrain along the rim on the planet terrain and also hold on the regional one. Only the two mapped side canopies hang free, 3 m over the ground and joined to the balcony, as mapped. The forecourt footway ends at the entrance steps and the service roads pass outside the walls. No plain mapped building is left inside."
+}

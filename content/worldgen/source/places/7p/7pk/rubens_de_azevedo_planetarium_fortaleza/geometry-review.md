@@ -1,11 +1,7 @@
-# Planetário Rubens de Azevedo exterior review
+# Planetário Rubens de Azevedo · Geometry review
 
-The framed pale dome, two-tone courtyard tiles and column-supported bridge remain distinct. The association gives a 10.5 m projection dome. The weather envelope and immediate approach dimensions are approximate.
+Rebuilt 2026-12-24. The drum and the raised ring stand on their mapped circles. The dome is a geodesic half sphere of flat mirror panels with dark joints. The ring stands on round columns, and the space under it is open. Every solid faces outward.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The foot bridge hangs free at its outer end, where the terrace of the arts center begins on the map. The round floor under the ring reaches below the garden level.
 
-Source hash sha256:e071e5336486da3bf3ef2d11cec025cfa8c55d2a61ffd7d9962d6d0bc038b8eb
-
-Staged runtime hash sha256:3a18c0a7d5080d7e2857c3347ef8a2ae4d50af75dcfe5ee91b7b1eb2516e8786
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Not modelled: the arts center, the garden, and the inside of the planetarium.

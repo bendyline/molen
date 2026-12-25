@@ -1,9 +1,16 @@
 # UTEC vertical campus
 
-Exposed, leaning concrete ribs carry deep open galleries and planted terraces down toward Barranco.
+Exposed-concrete university building over the Armendáriz ravine in Barranco, by Grafton Architects
+with Shell Arquitectos. Tall cross walls lean out over a battered base and carry one thin roof slab;
+open floors with solid parapets show between them. A blind end wall slopes down on the west side, and
+rooms with fluted window strips and planting step down toward the street.
 
-The model covers the 2015 Grafton and Shell vertical campus. The adjoining 2025 addition and the Armendáriz roadway are neighboring context.
+The model covers the 2015 building. The later addition to the east and the roads are neighboring context.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The shape follows openly licensed photographs and the OpenStreetMap outline; see
+[open-review.md](reference-rights/open-review.md) for the sources and the estimates. The plan, the wall
+positions and the setbacks are in `models/campus-profile.mjs`.
+[site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md) describe the first
+version of December 11, 2026, which this recipe replaces.
 
 `node content/worldgen/source/places/6m/6mc/utec_vertical_campus_lima/models/generate.mjs`

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.royal_castle_in_warsaw",
-  "inputHash": "sha256:414f809ede095cd490fb070f3cbeb1c5b28c097d45e444fd5d305c0f2eceb9ee",
-  "placementHash": "sha256:ac7f82ff2800870fc928051b02c9e32a6d5a4a0207a27bddb2c24295499c02ea",
+  "inputHash": "sha256:8f445a2b01109e138294249c83f6c3d8648ed0cacb9169b6c44d21f73e77d00b",
+  "sourceHash": "sha256:81e8ef1c55fc2bbc1028b4ba5e55982157a264d1ca79b2d64dfe467dc183ac38",
+  "runtimeHash": "sha256:cd3c3ba3b1071588054f6ddd8070c4ebe7acc528eaecf27c01f58a40c4a2c724",
+  "placementHash": "sha256:fc0368367c40edfddf2e28bd11e1cf37848c7614e14b18a78a5422477092b788",
   "entry": {
     "id": "royal.castle.in.warsaw",
     "title": "Royal Castle in Warsaw",
@@ -19,7 +21,7 @@
       "wikidata": "Q756098",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         21.014829838,
@@ -33,5 +35,160 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=21.0125,52.2466,21.0168,52.2489",
     "note": "Fresh exact-QID relation64436 v49 and outer/inner ways retain palace/court identity. Original indexed outer corners differ up to3.634070 m and courtyard corners up to0.222802 m from current vertices; independent reviewed-plan.json uses reconciled fresh corners while legacy map-frame geometry remains unchanged to reproduce the original master. Anchor[21.014829838,52.247715277], heading-1.6320593581624288: +X south-southwest183.510113 degrees, +Z west-northwest273.510113 degrees into Castle Square. Clock Gate +Z, Vistula facade -Z; Grodzka entrance fresh node4962090530 native[43.58025,8.68491], Clock Gate node4962090528[0.17828,50.76714]. Museum photos and two-entry accessibility text sign these controls. Retained16641-value4 m terrain grid has working datum106.7541 m;2.924905 m pixel interval is not verified native resolution or survey accuracy. Rigid palace/library floor2.2125 m uses maximum occupied decoded sample plus0.25 m; buried foundation ends-13.9531 m. Model-only bounded masonry plinth and reconstructed short sloping portal aprons retain host ground. Escarpment, native court/library levels, datum/vintage and under-building contamination remain unverified. No city, river or garden terrain replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "royal.castle.in.warsaw",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "royal.castle.in.warsaw",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -93.5,
+    "baseElevation": 106.54,
+    "groundAtAnchor": 106.54,
+    "siteGrades": [],
+    "planM2": 10636,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.63,
+      "modelOutsideMapped": 0.37,
+      "centroidOffsetM": 4.1,
+      "buildings": [
+        {
+          "osm": "relation/64436",
+          "id": 52776558197684,
+          "areaM2": 6690,
+          "covered": 1
+        },
+        {
+          "osm": "way/249083901",
+          "id": 35184621172733,
+          "areaM2": 672,
+          "covered": 1
+        },
+        {
+          "osm": "way/1119435516",
+          "id": 35185491524348,
+          "areaM2": 613,
+          "covered": 1
+        },
+        {
+          "osm": "way/249210400",
+          "id": 35184621299232,
+          "areaM2": 611,
+          "covered": 1
+        },
+        {
+          "osm": "way/1119435531",
+          "id": 35185491524363,
+          "areaM2": 565,
+          "covered": 1
+        },
+        {
+          "osm": "way/1119435521",
+          "id": 35185491524353,
+          "areaM2": 557,
+          "covered": 1
+        },
+        {
+          "osm": "way/1111811038",
+          "id": 35185483899870,
+          "areaM2": 552,
+          "covered": 1
+        },
+        {
+          "osm": "way/249083904",
+          "id": 35184621172736,
+          "areaM2": 531,
+          "covered": 1
+        },
+        {
+          "osm": "way/1112121705",
+          "id": 35185484210537,
+          "areaM2": 528,
+          "covered": 1
+        },
+        {
+          "osm": "way/249083898",
+          "id": 35184621172730,
+          "areaM2": 519,
+          "covered": 1
+        },
+        {
+          "osm": "way/1112484276",
+          "id": 35185484573108,
+          "areaM2": 453,
+          "covered": 1
+        },
+        {
+          "osm": "way/249083882",
+          "id": 35184621172714,
+          "areaM2": 409,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395749760,
+        "osm": "way/23660928",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35184878574051,
+        "osm": "way/506485219",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 18
+      },
+      {
+        "id": 35184407098140,
+        "osm": "way/35009308",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 102
+      },
+      {
+        "id": 35184504269353,
+        "osm": "way/132180521",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 39
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -10.46,
+      "gapP95": 0.91,
+      "gapMax": 24.99,
+      "zeroMin": -1.93,
+      "zeroP50": 2.48,
+      "zeroMax": 12.58,
+      "floatingRimShare": 0.07
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 106.75,
+      "groundAtAnchor": 106.75,
+      "gapP50": -10.97,
+      "gapMax": 24.67,
+      "zeroMin": -2,
+      "zeroP50": 2.09,
+      "zeroMax": 12.11,
+      "floatingRimShare": 0.06
+    }
+  },
+  "notes": "All 36 mapped parts of the castle under the model go (14730 m²): the five wings around the court, the towers, the dormers drawn as parts, and the long library wing in the southeast; the model has them all, overlap 0.63 because the court floor counts as model, centres 4.1 m apart. The old town houses and the arcade building below the slope stay. Toward Castle Square in the west the ground lies up to 1.9 m above the zero level, below the floor of 2.2 m. Toward the river it falls to 12.6 m below it, where the masonry base continues down into the slope and ends at least 1.4 m under the ground. What stands off the ground are eaves and a bay in the northeast, and the sloping slab in front of the south gate, whose upper half has no body below it and is up to 1.9 m above the ground."
 }

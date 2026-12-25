@@ -1,16 +1,19 @@
 # National Heroes Stadium geometry review
 
-The outer roof and seating bowl fit both retained fragments of R9099651. The southern end of separately mapped W379231384 sets the signed long axis, and the authored pitch lines stay within that pitch. The oval path centerline clears the fitted venue by at least 29.56 m and the closest service drive by 70.55 m. The 12 footing controls lie 1.22–11.11 m below the ordinary displayed terrain. All 12 sampled gate feet contact the graded approaches. The track clears the highest sampled ordinary ground by 0.33 m.
+The model was rebuilt in December 2026. The earlier one had a smooth gold ring for a roof that sloped down to the pitch, a closed gallery with dark glass and a blue track. Open photographs show something else.
 
-The scalloped ring, historical blue track, seating and orange portal frames are medium-fi exterior forms. Effective standard elevation resolution is zoom 13. The raised infield and differing gate levels reflect the displayed terrain across the venue.
+- The roof is a ring of curved petals. Each rises from a drooping tip over the outer wall to a steel ring above the stands. A gold stripe runs down its middle.
+- The outer wall is an open white frame with four ring beams, columns and a zigzag balustrade on the first gallery.
+- The long side has a glazed middle over an orange band, two orange portals on each side of it and white louvers between them.
+- The track is red with a mint border. The seats are orange and blue below and red above.
 
-All four runtime levels retain the open seating bowl, pale-and-gold canopy bands, portal frames and athletics track. Two shared-material views verified the ribbed roof, painted frames and concrete. Native views show the complete fitted bowl, open pitch and both surrounding approaches.
+The outer edge of the roof follows [relation 9099651](https://www.openstreetmap.org/relation/9099651), and the opening follows its inner ring. The pitch axis comes from [way 379231384](https://www.openstreetmap.org/way/379231384).
+
+The open terrain falls from south to north. The placement opens the ground under the bowl. The deck meets the ground in the south, and a grassed bank carries it in the north.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 940 |
-| district | 3652 |
-| street | 8964 |
-| closeup | 13236 |
-
-Source sha256:e72d875f6c84a212181fed9e9a67498cfde0e741c7d52d57c6112b713d404b54. Runtime sha256:727f1ae2e2e424aa86eb32c33a52a421a739acbd5bd572cdb4c6d8b94a5bbb7c.
+| skyline | 996 |
+| district | 3,928 |
+| street | 15,658 |
+| closeup | 25,786 |

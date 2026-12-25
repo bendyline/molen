@@ -9,44 +9,39 @@
     "longitude": 3.430934921,
     "latitude": 6.440033049
   },
-  "visualBrief": "The low waterfront event hall rises through outward-projecting levels, long slanted side fins and an open three-chord roof truss.",
+  "visualBrief": "Pale waterfront hall that grows wider with every storey, held by leaning slate blue fins that rise above the roof, with two giant fins at each end, slit windows in pairs and a white three-chord arch over the roof.",
   "size": [
-    40.970001220703125,
-    31.415122628211975,
-    28.61453628540039
+    58,
+    29.721566796302795,
+    35.56679916381836
   ],
   "actualBounds": {
     "min": [
-      -20.485000610351562,
+      -29,
       -1.600000023841858,
-      -14.307268142700195
+      -17.78339958190918
     ],
     "max": [
-      20.485000610351562,
-      29.815122604370117,
-      14.307268142700195
+      29,
+      28.121566772460938,
+      17.78339958190918
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X along the waterfront frontage",
-    "front": "+Z faces Cowrie Creek to the north-northwest",
+    "front": "+Z faces Cowrie Creek to the north-northwest; +X is the end with the glazed bay between the giant fins",
     "origin": "Building ground datum at the center of the four fitted levels"
   },
   "sourceFacts": {
     "completedYear": 2006,
     "architect": "James Cubitt Architects Nigeria",
     "publishedDevelopmentAreaSquareMeters": 2190,
-    "form": "inverted ziggurat with sloping fins and flying triple-layer truss"
+    "form": "upside-down stepped hall with five leaning fins on each long side, a pair of giant fins with a glazed bay between them at the end, and a three-chord steel arch"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -67,18 +62,16 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Civic_Center,_Victoria_island._Lagos.jpg",
+    "https://commons.wikimedia.org/wiki/File:1004_Building,_Civic_Centre_at_the_bank_of_Victoria_Island_water_in_Lagos_-_0630.jpg",
     "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/0037476b-09c5-4028-bc42-740fd2c1bb44/content#page=69",
     "https://kubanni-backend.abu.edu.ng/server/api/core/bitstreams/0037476b-09c5-4028-bc42-740fd2c1bb44/content#page=70",
     "https://www.theciviccentre.com/contact-us",
-    "https://www.structurecity.com/project/civic-centre-lagos-1672656546",
-    "https://mapcarta.com/W591832836",
-    "https://whc.unesco.org/en/statesparties/ng/",
     "https://www.openstreetmap.org/way/530073334",
     "https://www.openstreetmap.org/way/530073335",
     "https://www.openstreetmap.org/way/530073336",
     "https://www.openstreetmap.org/way/224261453",
-    "https://www.openstreetmap.org/way/415781967",
-    "https://www.theciviccentre.com/event-halls/the-waterfront"
+    "https://www.openstreetmap.org/way/415781967"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -95,49 +88,63 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The four stepped body outlines and mapped 5/10/15/19 m bands control the fit. Height and exact framing of the flying truss and the landward entrance details are estimates from the published photo and section.",
-    "The envelope represents the convention and events pavilion. Civic Towers, boats, logos and the lagoon itself are outside the model.",
-    "The revised proposal uses retained zoom-15 map and effective zoom-13 elevation for standard World Explorer footprint, waterfront and entrance grade review."
+    "Storeys, fins, windows and the arch were measured in one open street photograph solved against the four mapped outlines. The creek side follows a second, distant photograph.",
+    "The east-northeast end is not shown close by. One giant fin tip is visible there from the creek, so the end repeats the opposite one.",
+    "The doors on the ground floor and the grey curved roof under the arch are approximate. Lettering, street walls, boats and the lower waterfront terrace are left out."
   ],
   "qaCameras": [
     {
-      "name": "lagoon-front",
+      "name": "avenue-corner",
       "position": [
-        4,
-        6,
-        81
-      ],
-      "lookAt": [
-        0,
-        14,
-        5
-      ],
-      "fov": 43
-    },
-    {
-      "name": "fin-profile",
-      "position": [
-        75,
-        10,
-        21
+        70.5,
+        1.7,
+        -41.7
       ],
       "lookAt": [
         3,
-        15,
+        13.5,
+        2
+      ],
+      "fov": 27
+    },
+    {
+      "name": "lagoon-front",
+      "position": [
+        60,
+        8,
+        95
+      ],
+      "lookAt": [
+        2,
+        13,
         0
       ],
-      "fov": 52
+      "fov": 32
+    },
+    {
+      "name": "glazed-bay-between-giants",
+      "position": [
+        52,
+        3,
+        9
+      ],
+      "lookAt": [
+        18,
+        11.5,
+        0
+      ],
+      "fov": 50
     },
     {
       "name": "triple-arch",
       "position": [
         47,
-        56,
-        -59
+        46,
+        -52
       ],
       "lookAt": [
         0,
-        21,
+        17,
         0
       ],
       "fov": 43
@@ -157,14 +164,8 @@
       },
       "stone": {
         "slot": "wall",
-        "graph": "concrete_panel",
+        "graph": "concrete_plain",
         "roughness": 0.83,
-        "metallic": 0
-      },
-      "fin": {
-        "slot": "wall",
-        "graph": "concrete_boardformed",
-        "roughness": 0.87,
         "metallic": 0
       },
       "steel": {
@@ -181,8 +182,8 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#759399",
-        "name": "lagoon-facing glazed strips",
+        "localRef": "palette:#ffffff",
+        "name": "slit windows and entrance glass",
         "roughness": 0.3,
         "metallic": 0.15
       }
@@ -200,14 +201,8 @@
           },
           "stone": {
             "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.83,
-            "metallic": 0
-          },
-          "fin": {
-            "slot": "wall",
-            "graph": "concrete_boardformed",
-            "roughness": 0.87,
             "metallic": 0
           },
           "steel": {
@@ -224,8 +219,8 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#759399",
-            "name": "lagoon-facing glazed strips",
+            "localRef": "palette:#ffffff",
+            "name": "slit windows and entrance glass",
             "roughness": 0.3,
             "metallic": 0.15
           }
@@ -243,14 +238,8 @@
           },
           "stone": {
             "slot": "wall",
-            "graph": "concrete_panel",
+            "graph": "concrete_plain",
             "roughness": 0.83,
-            "metallic": 0
-          },
-          "fin": {
-            "slot": "wall",
-            "graph": "concrete_boardformed",
-            "roughness": 0.87,
             "metallic": 0
           },
           "steel": {
@@ -267,8 +256,8 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#759399",
-            "name": "lagoon-facing glazed strips",
+            "localRef": "palette:#ffffff",
+            "name": "slit windows and entrance glass",
             "roughness": 0.3,
             "metallic": 0.15
           }
@@ -280,10 +269,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1990,
-    "vertices": 4484,
-    "materials": 6,
-    "bytes": 189032,
-    "sha256": "sha256:5a794c663453c0838f4d9a7b83b870a119f37deed8f194e259f4e4f5978e8fd6"
+    "triangles": 4358,
+    "vertices": 8882,
+    "materials": 5,
+    "bytes": 375276,
+    "sha256": "sha256:12df983e59bdcd981e16ff5efd719886fa3cd0b87737eaa129589695700ca3ab"
   }
 }

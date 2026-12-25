@@ -10,39 +10,42 @@
     "longitude": 106.83557544578004,
     "latitude": -6.2418626265118995
   },
-  "visualBrief": "A rounded silver diamond-paneled dome above a curved blue façade, stacked louvers, and slender columns supporting the swept entrance canopy.",
+  "visualBrief": "A silver lattice globe on a drum of blue glass, ringed by louvers and tall silver columns, with a flat round canopy hung over the forecourt and a grey crescent that climbs from the west wing over the crown.",
   "sourceFacts": {
-    "heightMeters": 31,
-    "roofWidthMeters": 50.6,
-    "roofDepthMeters": 49.2,
+    "heightMeters": 52.4,
+    "crownHeightMeters": 50,
+    "globeDiameterMeters": 43.2,
+    "drumDiameterMeters": 50,
+    "canopyEdgeRadiusMeters": 34.7,
     "foundationSkirtMeters": 8,
     "conventionHallSquareMetersPublished": 1797,
     "conventionCeilingMetersPublished": 15,
+    "lowerExhibitionHallCeilingMetersPublished": 7,
     "lowerExhibitionHallSquareMetersPublished": 1408
   },
   "actualBounds": {
     "min": [
-      -33.14714813232422,
+      -34.6947135925293,
       -8,
-      -34
+      -44.20000076293945
     ],
     "max": [
-      45,
-      31,
-      33.199214935302734
+      40.901851654052734,
+      52.400001525878906,
+      34.69820022583008
     ]
   },
   "size": [
-    78.14714813232422,
-    39,
-    67.19921493530273
+    75.59656524658203,
+    60.400001525878906,
+    78.89820098876953
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the public approach",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on venue floor plans, dimensions and credited views.",
+  "geometrySource": "Original exterior fitted to two CC BY-SA photographs and the OpenStreetMap outline.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for curved roof panels and glazing bays.",
   "sharedSurfaces": [
     {
@@ -244,76 +247,91 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Exterior spans are estimated from the published hall plan and the actual façade. The 31 m crown height is an architectural estimate.",
-    "The model covers the domed hall and its immediate podium entry. The adjoining promenade and office tower retain native map geometry.",
-    "The foundation extends below model grade to meet the descending terrain behind the hall. Its depth and the near-level forecourt are visual reconstructions."
+    "No height is published. Heights and radii come from one camera fit to two Commons photographs, scaled by the 34.9 m radius of the mapped canopy edge; expect about 10 percent either way.",
+    "The model covers the globed hall, its canopy, the west wing under the crescent and the mapped ground behind the drum. The adjoining promenade and office tower keep their map geometry.",
+    "No open photograph shows the back. The crescent's rear end, the west wall and the block behind the drum are plain shapes on the mapped outline, the block as high as the canopy.",
+    "The foundation extends below model grade to meet the falling terrain behind the hall."
   ],
   "qaCameras": [
     {
       "name": "gatot-subroto-approach",
       "position": [
-        -32,
-        17,
-        72
+        -72,
+        30,
+        92
       ],
       "lookAt": [
-        3,
-        13,
-        1
+        5,
+        20,
+        0
       ],
-      "fov": 45
+      "fov": 42
     },
     {
-      "name": "roof-shell",
+      "name": "forecourt-photograph-2024",
       "position": [
-        42,
-        75,
-        -41
+        -73.2,
+        1.6,
+        35.2
       ],
       "lookAt": [
-        4,
-        13,
-        -2
+        -25.6,
+        14.8,
+        1.1
       ],
-      "fov": 48
+      "fov": 44.5
     },
     {
       "name": "blue-glazed-front",
       "position": [
         3,
-        11,
-        77
+        12,
+        118
       ],
       "lookAt": [
-        0,
-        13,
-        3
+        3,
+        23,
+        0
       ],
-      "fov": 46
+      "fov": 38
     },
     {
-      "name": "forecourt-step-and-canopy",
+      "name": "crescent-from-the-west",
       "position": [
-        -32,
-        2.3,
-        47
+        104,
+        44,
+        72
       ],
       "lookAt": [
-        -10,
-        7,
-        17
+        8,
+        20,
+        -2
       ],
-      "fov": 62
+      "fov": 40
+    },
+    {
+      "name": "roof-shell",
+      "position": [
+        52,
+        92,
+        -62
+      ],
+      "lookAt": [
+        4,
+        20,
+        -4
+      ],
+      "fov": 45
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 25859,
-    "vertices": 54517,
+    "triangles": 29958,
+    "vertices": 64922,
     "materials": 5,
-    "bytes": 2276160,
-    "sha256": "sha256:c9ae18852f49807b2b9c608effe94a45c4a7f05e7c5c34a98bfceffbb312d737"
+    "bytes": 2699976,
+    "sha256": "sha256:7fc8cfc188bd33aab7ad11001e8d6fbea8002a7304b542e462f04177ce2d3254"
   }
 }

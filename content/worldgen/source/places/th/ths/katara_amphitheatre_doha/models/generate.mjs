@@ -113,6 +113,8 @@ await emit('spec.json', {
   fidelityStatus: 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
+  // Look at the open side of the theatre, from the sea.
+  mediumFiContext: { cameraYaw: -0.85, groundY: -0.5 },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,

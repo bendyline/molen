@@ -14,4 +14,4 @@ Rear openings, fine ornament, tower height and roofs use estimates from the visi
 
 The original relief remains unchanged. The basement contact follows the approximate local terrain.
 
-Build: `node content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/models/generate-brisbane-old-museum.mjs`. Add `--check` to verify exact regeneration. 15468 triangles; 6 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r7/r7h/old_museum_building_brisbane/models/generate-brisbane-old-museum.mjs`. Add `--check` to verify exact regeneration. 15336 triangles; 6 materials; no embedded photographs.

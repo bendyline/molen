@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bogor_palace",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-15",
   "reviewedBy": "Codex",
   "inputHash": "sha256:91df3eea9ca88570d87a887eec12a0317cdc8847b4d710b1a791630ec87867f5",
@@ -70,33 +70,19 @@
   },
   "captureReportHash": "sha256:5d0145d2c3742bc24b4d09afb065d1c59645f9127a94d956ff9f0ead5a982c40",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:7db0253720dce1e034718921e458f8235a08d4e6ecca338c1c3662bacb81e03c",
-    "mapGeometryHash": "sha256:926b5c48801da02594e2cf582e5c6dfd4b805bd83fb62431e2d2c818f7c51dbb",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:309c1e3bfe2bdddaf0faf553da9cbf891f67d40435897d77effd2bd4e1fa770f",
-      "descriptorHash": "sha256:6bbfd0af5147bc5ad18e1f401b81544eb874a810d8a862f3acd9a4a7350f1c5e",
-      "heightfieldHash": "sha256:9b29fc111a44441c99532e2f4f35bd980a7367b99517a4a1236485738f220c72",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 66049,
-      "reviewHeightValues": 66049,
-      "independentSpanMeters": 352,
-      "rawTiles": 4,
-      "source": "Terrarium",
-      "datumElevationMeters": 269.0659,
-      "absoluteHeightRangeMeters": [
-        255.8475,
-        282.4614
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
+    "inputHash": "sha256:91df3eea9ca88570d87a887eec12a0317cdc8847b4d710b1a791630ec87867f5",
+    "sourceHash": "sha256:355c4ada3c3eccf613edf86141115ba6a0052ed9ba95743cf794f8b483e29d93",
+    "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
+    "placementHash": "sha256:896bee8e511fae52d901060d1cd4ce41bb09af15c02e167674b94ec558d0371d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "bogor-palace",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "Inspected the 78-vertex mapped full building and the original Terrarium field. Roofs and some elevation differences between wings were estimated. Ground hides some of the lowest foundation portions at the wing ends."
+    "report": "placement-report.json",
+    "reportHash": "sha256:fc4ec0f39ffe3f513310e2591b557c91dd96afdf1013a5928ce744a51abb6caa",
+    "notes": "The mapped palace (way 244071888, 6,780 m2) goes and nothing mapped is left inside. The published tiles still show an older outline that lies some 2.5 m farther west (IoU 0.83); against today's OpenStreetMap outline the model fits without any shift (IoU 0.92), so the position is right. The central block stands at the ground, 0.1 to 0.7 m above it at the south steps. The terrain under this level palace falls from 277 m in the east to 264 m in the west; the model steps its wings by only 3 m, so the eastern pavilion, floor at 4.0 m, is buried by up to 3 m and the western end stands on 6 m of bare foundation. The red dots in the east are the porch roof of that pavilion, 3 to 6 m above the ground, not a wall. The site should be level at about 270 m on the planet terrain, 269 m on the regional one."
   },
   "fidelityReview": {
     "target": "medium-fi",

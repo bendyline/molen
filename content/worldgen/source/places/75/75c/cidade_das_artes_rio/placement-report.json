@@ -1,0 +1,112 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cidade_das_artes_rio",
+  "inputHash": "sha256:aba8771f2957adbaeda1618e1ce02ac3be1a301fac49eed13ab00188bbdb3e2c",
+  "sourceHash": "sha256:164d1537de291e57def9543c10a6d147a4825c4a16c4cc8dfae42cde3b3e90f6",
+  "runtimeHash": "sha256:77cd3ec47f505d4cc8b063b23c44cd01eac693466a64d8736c1afafcee253a9b",
+  "placementHash": "sha256:7f74708db9096c2e1a88721ad9ce3aefd289df8e3b00c45b97a3359816f399d6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rio.cidade.das.artes",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rio.cidade.das.artes",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -179.4,
+    "baseElevation": 7.26,
+    "groundAtAnchor": 6.28,
+    "siteGrades": [],
+    "planM2": 21889,
+    "footprint": {
+      "mappedIdentity": "way/165087587",
+      "overlapIoU": 0.86,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/165087587",
+          "id": 35184537176419,
+          "areaM2": 18828,
+          "covered": 1
+        },
+        {
+          "osm": "way/259254769",
+          "id": 35184631343601,
+          "areaM2": 694,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184631336447,
+        "osm": "way/259247615",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184912137419,
+        "osm": "way/540048587",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184413645885,
+        "osm": "way/41557053",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 68
+      },
+      {
+        "id": 35184670952317,
+        "osm": "way/298863485",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 18
+      },
+      {
+        "id": 35184912137419,
+        "osm": "way/540048587",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 4,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 6.4,
+      "gapP95": 9.5,
+      "gapMax": 9.78,
+      "zeroMin": -2.73,
+      "zeroP50": -1,
+      "zeroMax": 1.23,
+      "floatingRimShare": 0.86
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.26,
+      "groundAtAnchor": 6.31,
+      "gapP50": 6.19,
+      "gapMax": 9.76,
+      "zeroMin": -2.74,
+      "zeroP50": -1.25,
+      "zeroMax": 1.26,
+      "floatingRimShare": 0.84
+    }
+  },
+  "notes": "The building covers both mapped outlines, the hall and its stage tower, fully; the rest of the plan is the three mapped ramps and the two park stairs. No generic buildings are left inside. The rim marked as floating is the terrace ten meters up and its ramps, open below by design; columns and supports reach 3.75 m below model zero while the ground stays within 1.2 m below it. Mapped steps and footways inside the outline are the ways under the terrace."
+}

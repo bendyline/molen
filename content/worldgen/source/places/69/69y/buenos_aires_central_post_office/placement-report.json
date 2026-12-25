@@ -1,0 +1,83 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.buenos_aires_central_post_office",
+  "inputHash": "sha256:352e1f5b9fba72b4674d7cd45305eed6c40d00c7891cf854a9b84d50c904dcea",
+  "sourceHash": "sha256:ceacc4ef99d0fba2e96629ec48c8109d2d36d4b18513e8971e0b15eb09116038",
+  "runtimeHash": "sha256:9e125c2bb48418858bf8c2ed15cc1fb2c928e6a5f46a40e6a3e7e77720fc5a73",
+  "placementHash": "sha256:081b10f75a17282f5cf6aee5c9b6b2e9bb293b0ddd9d687f3357ad2c8092e9de",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "buenos-aires-central-post-office",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "buenos-aires-central-post-office",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 5.3,
+    "baseElevation": 23.72,
+    "groundAtAnchor": 31.67,
+    "siteGrades": [],
+    "planM2": 9281,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/17444532",
+          "id": 35184389533364,
+          "areaM2": 8727,
+          "covered": 1
+        },
+        {
+          "osm": "way/1392898485",
+          "id": 35185764987317,
+          "areaM2": 208,
+          "covered": 0.22
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184634255818,
+        "osm": "way/262166986",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 23
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -7.39,
+      "gapP95": 1.97,
+      "gapMax": 16.68,
+      "zeroMin": -22.34,
+      "zeroP50": -6.19,
+      "zeroMax": 3.87,
+      "floatingRimShare": 0.14
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 25.69,
+      "groundAtAnchor": 36.31,
+      "gapP50": -5.1,
+      "gapMax": 17.29,
+      "zeroMin": -20.77,
+      "zeroP50": -3.9,
+      "zeroMax": 4.84,
+      "floatingRimShare": 0.19
+    }
+  },
+  "notes": "The mapped post office way 17444532 (8727 m²) goes and the model fills it, overlap 0.94, centres 0.3 m apart, clear of the streets on all sides. The low annex way 1392898485 (208 m²) on the east wall stays; the model's edge reaches 46 m² into it. The ground is wrong: the open terrain carries roofs, from 13 m in the open plaza south of the front to 47 m over the blocks to the west. With the floor at 23.7 m, taken 3 m in front of the south entrance, the west wall stands 12 to 22 m deep in that slope, the north side 2 to 8 m, while the southeast corner hangs up to 2.7 m in the air. A level grade under the building and its sidewalks is needed; the plaza supports about 17 m, the lowest the south front reaches."
+}

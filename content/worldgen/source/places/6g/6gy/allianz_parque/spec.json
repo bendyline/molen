@@ -10,22 +10,22 @@
     "longitude": -46.67852573,
     "latitude": -23.52750147
   },
-  "visualBrief": "A low elongated bowl wrapped in stainless steel strips and perforated mesh, with overlapping roof bands around the open green pitch and tiered seating.",
+  "visualBrief": "A dark wall woven with silver strips rises to a white roof ring around a rounded rectangular opening. Grey translucent sheets edge the opening and widen over the north goal. Five green-finned stair towers stand out of the wall, each with a white steel lattice reaching over the roof, above green seats and the pitch.",
   "size": [
-    222.28436279296875,
-    44.599998474121094,
-    163.70848083496094
+    229.18856048583984,
+    53.375,
+    193.42837524414062
   ],
   "actualBounds": {
     "min": [
-      -111.14218139648438,
+      -101.6447525024414,
       -2.5,
-      -81.85424041748047
+      -97.6717529296875
     ],
     "max": [
-      111.14218139648438,
-      42.099998474121094,
-      81.85424041748047
+      127.54380798339844,
+      50.875,
+      95.75662231445312
     ]
   },
   "nativeAxes": {
@@ -60,7 +60,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -96,53 +96,53 @@
     "note": "The native pitch bounds fix the center and signed axis; the north goal is along local +X. The stadium shell and foundation are fitted against the retained site geometry and ground."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The marked football pitch uses its published 105 by 68 m dimensions. Roof profiles, panel density, seating and the concourse are simplified from project references.",
-    "The stadium phase modeled is its permanent exterior with open pitch and visible seating. Branding, temporary event configurations and interior circulation are outside the model."
+    "Plan of the wall, towers, roof sheets and opening follows the mapped relations; the pitch uses its published 105 by 68 m. Heights are estimates from open photographs.",
+    "The weave, the tower lattices and the rows of seats are drawn with fewer, larger parts. Branding, screens, event stages and interior circulation are outside the model."
   ],
   "qaCameras": [
     {
       "name": "mesh-side",
       "position": [
-        46,
-        8,
-        151
+        96,
+        10,
+        150
       ],
       "lookAt": [
-        0,
-        22,
-        2
+        40,
+        20,
+        70
       ],
       "fov": 57
     },
     {
       "name": "pitch-and-canopy",
       "position": [
-        49,
-        217,
-        103
+        130,
+        150,
+        215
       ],
       "lookAt": [
-        0,
-        1,
+        2,
+        14,
         0
       ],
-      "fov": 52
+      "fov": 44
     },
     {
       "name": "low-concourse",
       "position": [
-        156,
-        7,
-        55
+        -120,
+        8,
+        -150
       ],
       "lookAt": [
+        -62,
         20,
-        22,
-        -6
+        -80
       ],
-      "fov": 44
+      "fov": 60
     }
   ],
   "runtimeLodOverlay": {
@@ -166,52 +166,58 @@
       "mesh": {
         "slot": "wall",
         "graph": "metal_perforated_round",
-        "roughness": 0.52,
-        "metallic": 0.33
+        "roughness": 0.6,
+        "metallic": 0.15
       },
       "woven": {
         "slot": "trim",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.43,
-        "metallic": 0.28
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.1
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.05
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.54,
-        "metallic": 0.25
+        "roughness": 0.62,
+        "metallic": 0.05
       },
       "glazing": {
         "slot": "window",
-        "localRef": "palette:#718483",
+        "localRef": "palette:#ffffff",
         "name": "shaded concourse glazing",
         "roughness": 0.32,
         "metallic": 0.15
       },
       "liner": {
         "slot": "roof",
-        "localRef": "palette:#c4cfb5",
-        "name": "light green roof inner band",
+        "localRef": "palette:#ffffff",
+        "name": "grey translucent roof sheets",
         "roughness": 0.45,
         "metallic": 0.09
       },
       "seats": {
         "slot": "wall",
-        "localRef": "palette:#648b63",
+        "localRef": "palette:#ffffff",
         "name": "green spectator rows",
         "roughness": 0.83,
         "metallic": 0
       },
       "turf": {
         "slot": "foundation",
-        "localRef": "palette:#719851",
+        "localRef": "palette:#ffffff",
         "name": "mown grass",
         "roughness": 0.95,
         "metallic": 0
       },
       "paint": {
         "slot": "trim",
-        "localRef": "palette:#efefe3",
+        "localRef": "palette:#ffffff",
         "name": "white pitch markings",
         "roughness": 0.94,
         "metallic": 0
@@ -237,52 +243,58 @@
           "mesh": {
             "slot": "wall",
             "graph": "metal_perforated_round",
-            "roughness": 0.52,
-            "metallic": 0.33
+            "roughness": 0.6,
+            "metallic": 0.15
           },
           "woven": {
             "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.43,
-            "metallic": 0.28
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.05
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.54,
-            "metallic": 0.25
+            "roughness": 0.62,
+            "metallic": 0.05
           },
           "glazing": {
             "slot": "window",
-            "localRef": "palette:#718483",
+            "localRef": "palette:#ffffff",
             "name": "shaded concourse glazing",
             "roughness": 0.32,
             "metallic": 0.15
           },
           "liner": {
             "slot": "roof",
-            "localRef": "palette:#c4cfb5",
-            "name": "light green roof inner band",
+            "localRef": "palette:#ffffff",
+            "name": "grey translucent roof sheets",
             "roughness": 0.45,
             "metallic": 0.09
           },
           "seats": {
             "slot": "wall",
-            "localRef": "palette:#648b63",
+            "localRef": "palette:#ffffff",
             "name": "green spectator rows",
             "roughness": 0.83,
             "metallic": 0
           },
           "turf": {
             "slot": "foundation",
-            "localRef": "palette:#719851",
+            "localRef": "palette:#ffffff",
             "name": "mown grass",
             "roughness": 0.95,
             "metallic": 0
           },
           "paint": {
             "slot": "trim",
-            "localRef": "palette:#efefe3",
+            "localRef": "palette:#ffffff",
             "name": "white pitch markings",
             "roughness": 0.94,
             "metallic": 0
@@ -295,10 +307,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 12920,
-    "vertices": 25840,
+    "triangles": 14736,
+    "vertices": 29472,
     "materials": 10,
-    "bytes": 1090500,
-    "sha256": "sha256:df51476fa14eca8c9cc525c6e46723975e719e96c509fb6f384ef247fc7ec155"
+    "bytes": 1242996,
+    "sha256": "sha256:2c2fe27a282de2182daa1741daf7267e36badc09c945c2e72ed991d6a7646c6b"
   }
 }

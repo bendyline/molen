@@ -1,9 +1,7 @@
 # Netaji Indoor Stadium
 
-Broad closed roof over a low blue oval. Repeated concrete concourse bays wrap around the hall with a projecting roadside canopy.
+Closed sports hall in Kolkata, opened in 1975. Two straight sides of about 103 m and bowed ends follow the mapped outline. Leaning blue frames carry the raked stands over the pavement; above them lie a pale-blue cladding band, an open concrete truss storey and the dark edge of a low roof. The north side has the carriage porch with the name board, curved air ducts and a zigzag stair tower at its eastern corner.
 
-The oval shell comes from the plan and venue photographs. Roof curvature, facade bay spacing, eave height and canopy dimensions are approximate.
-
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The section, the bays and the porch follow openly licensed photographs. The roof shape, the south side and the ends are estimates. Sources and rules: [open review](reference-rights/open-review.md).
 
 `node content/worldgen/source/places/tu/tun/netaji_indoor_stadium/models/generate.mjs`

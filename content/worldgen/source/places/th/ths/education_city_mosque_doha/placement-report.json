@@ -1,0 +1,91 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.education_city_mosque_doha",
+  "inputHash": "sha256:74f97263828c81a10e79c3578e23d524c55e5700ed63eea0ab2287f0b5e387ee",
+  "sourceHash": "sha256:642f3e2d39fefb56fdde54e95c9396efc70763de50d2925b0126851206bec607",
+  "runtimeHash": "sha256:441d4a8cea377c94ad2231958d0c63e62b51c420ede797b1ae3f1b45877021e3",
+  "placementHash": "sha256:782f215c50cd6804fac340e5b0568e782d1d6f0d4cefe3c17ae9264c91849d24",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "education.city.mosque.doha",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "education.city.mosque.doha",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 11,
+    "groundAtAnchor": 11.02,
+    "siteGrades": [],
+    "planM2": 19629,
+    "footprint": {
+      "mappedIdentity": "relation/10740451",
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "relation/10740451",
+          "id": 52776568873699,
+          "areaM2": 19181,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184531546716,
+        "osm": "way/159457884",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 231
+      },
+      {
+        "id": 35185056233110,
+        "osm": "way/684144278",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 12
+      },
+      {
+        "id": 35185056585543,
+        "osm": "way/684496711",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 23
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.48,
+      "gapP95": 33.63,
+      "gapMax": 80.68,
+      "zeroMin": -2.05,
+      "zeroP50": 0.74,
+      "zeroMax": 2.97,
+      "floatingRimShare": 0.33
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11,
+      "groundAtAnchor": 10.43,
+      "gapP50": -2.56,
+      "gapMax": 80.77,
+      "zeroMin": -2.16,
+      "zeroP50": 0.7,
+      "zeroMax": 3.08,
+      "floatingRimShare": 0.33
+    }
+  },
+  "notes": "The plan covers the mapped outline of relation 10740451 with an overlap of 0.95 and a centre offset of 1.1 m, and both minarets rise from their mapped nodes. The cutout removes the mapped building and no plain block is left inside. The red rim marks on the south and east are the hall hanging over its open or set-back ground floor, and the two minaret tips; terrace, wing and pillars go down to 3.6 m below the datum and reach into the ground. A mapped footway runs through the open undercroft and over the terrace, and a mapped flight of steps lies on the modeled stair; both stay."
+}

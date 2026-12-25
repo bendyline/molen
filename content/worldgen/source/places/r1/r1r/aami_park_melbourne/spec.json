@@ -9,31 +9,32 @@
     "longitude": 144.98374,
     "latitude": -37.8251
   },
-  "visualBrief": "Cox and Arup's north–south rectangular seating bowl beneath twenty interdependent roof shells with triangulated pale skin and an open pitch.",
+  "visualBrief": "A rectangular football ground under twenty white roof shells: each shell is a triangulated bubble that bulges out over the podium, with dark glass triangles low on its side, glazed joints between the shells, green stands and four leaning light towers.",
   "sourceFacts": {
-    "heightMeters": 30,
+    "heightMeters": 48.24,
+    "roofTopAboveSeaMeters": 42.4,
     "shellCount": 20,
+    "shellWidthMeters": 26,
     "pitchTurfLengthMeters": 130,
-    "pitchTurfWidthMeters": 76,
     "openingYear": 2010,
-    "designSeatCount": 30050
+    "seatCount": 30050
   },
   "actualBounds": {
     "min": [
-      -73.5,
-      0,
-      -97.19999694824219
+      -102.4784164428711,
+      -0.800000011920929,
+      -105.07972717285156
     ],
     "max": [
-      73.5,
-      30,
-      96.80000305175781
+      107.2652816772461,
+      48.24483108520508,
+      104.37619018554688
     ]
   },
   "size": [
-    147,
-    30,
-    194
+    209.7436981201172,
+    49.04483109712601,
+    209.45591735839844
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -69,15 +70,15 @@
     "https://whc.unesco.org/en/list/1131/maps/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       144.98374,
       -37.8251
     ],
-    "heading": 3.141592653589793,
+    "heading": 3.0087392800707735,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W60116158",
-    "note": "The architect places the principal stands on the east and west flanks. The official Melbourne Park gate plan and precinct map put Olympic Boulevard along the north end. The draft uses an approximate north-facing +Z axis until matched to stadium corners."
+    "source": "https://www.openstreetmap.org/way/60116158",
+    "note": "The mapped pitch (way 180606360) and the open city building footprints give the long axis, 7.6 degrees off the meridian."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -85,35 +86,35 @@
     "export": "buildSkyline",
     "errorMeters": 2.8,
     "surfaces": {
-      "aluminum": {
-        "slot": "roof",
+      "skin": {
         "graph": "metal_painted",
-        "roughness": 0.73,
-        "metallic": 0.19
+        "slot": "roof",
+        "metallic": 0.05,
+        "roughness": 0.55
       },
       "glaze": {
+        "localRef": "palette:#ffffff",
         "slot": "window",
-        "localRef": "palette:#ffffff",
-        "roughness": 0.4,
-        "metallic": 0.1
+        "metallic": 0.05,
+        "roughness": 0.35
       },
-      "track": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.95,
-        "metallic": 0
-      },
-      "trim": {
-        "slot": "trim",
+      "steel": {
         "graph": "metal_painted",
-        "roughness": 0.64,
-        "metallic": 0.13
+        "slot": "trim",
+        "metallic": 0.05,
+        "roughness": 0.55
       },
-      "playing": {
-        "slot": "wall",
+      "slab": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "stand": {
         "localRef": "palette:#ffffff",
-        "roughness": 0.96,
-        "metallic": 0
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.85
       }
     },
     "authoredLevels": {
@@ -121,71 +122,71 @@
         "export": "buildDistrict",
         "errorMeters": 0.9,
         "surfaces": {
-          "aluminum": {
-            "slot": "roof",
+          "skin": {
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.19
+            "slot": "roof",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
           "glaze": {
+            "localRef": "palette:#ffffff",
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.4,
-            "metallic": 0.1
+            "metallic": 0.05,
+            "roughness": 0.35
           },
-          "track": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.95,
-            "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
+          "steel": {
             "graph": "metal_painted",
-            "roughness": 0.64,
-            "metallic": 0.13
+            "slot": "trim",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
-          "playing": {
-            "slot": "wall",
+          "slab": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "stand": {
             "localRef": "palette:#ffffff",
-            "roughness": 0.96,
-            "metallic": 0
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
           }
         }
       },
       "street": {
         "export": "buildStreet",
-        "errorMeters": 0,
+        "errorMeters": 0.35,
         "surfaces": {
-          "aluminum": {
-            "slot": "roof",
+          "skin": {
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.19
+            "slot": "roof",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
           "glaze": {
+            "localRef": "palette:#ffffff",
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.4,
-            "metallic": 0.1
+            "metallic": 0.05,
+            "roughness": 0.35
           },
-          "track": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.95,
-            "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
+          "steel": {
             "graph": "metal_painted",
-            "roughness": 0.64,
-            "metallic": 0.13
+            "slot": "trim",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
-          "playing": {
-            "slot": "wall",
+          "slab": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "stand": {
             "localRef": "palette:#ffffff",
-            "roughness": 0.96,
-            "metallic": 0
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
           }
         }
       },
@@ -193,111 +194,124 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "aluminum": {
-            "slot": "roof",
+          "skin": {
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.19
+            "slot": "roof",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
           "glaze": {
+            "localRef": "palette:#ffffff",
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.4,
-            "metallic": 0.1
+            "metallic": 0.05,
+            "roughness": 0.35
           },
-          "track": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.95,
-            "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
+          "steel": {
             "graph": "metal_painted",
-            "roughness": 0.64,
-            "metallic": 0.13
+            "slot": "trim",
+            "metallic": 0.05,
+            "roughness": 0.55
           },
-          "playing": {
-            "slot": "wall",
+          "slab": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.9
+          },
+          "stand": {
             "localRef": "palette:#ffffff",
-            "roughness": 0.96,
-            "metallic": 0
+            "slot": "wall",
+            "metallic": 0,
+            "roughness": 0.85
           }
         }
       }
     }
   },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 1.6,
+    "far": 3000,
+    "focus": {
+      "center": [
+        0,
+        14,
+        0
+      ]
+    }
+  },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The 20-shell total is published, with a 26 m primary structural bay width. Shell distribution per elevation, facade access and roof panel grid are original visual approximations. Seating and gate access are simplified. Height uses the mapped 30 m building measurement."
+    "The size and number of the panels, the pattern of the glass, the light towers and the gates are simplified from open photographs.",
+    "The stands under the roof are not measured; the point cloud shows only their front rows."
   ],
   "qaCameras": [
     {
-      "name": "north-gates-and-bioframe",
+      "name": "shells-and-bowl-from-the-west",
       "position": [
-        -132,
-        88,
-        164
-      ],
-      "lookAt": [
-        0,
-        14,
-        2
-      ],
-      "fov": 50
-    },
-    {
-      "name": "shells-and-open-pitch",
-      "position": [
-        104,
-        181,
-        -106
+        205,
+        105,
+        95
       ],
       "lookAt": [
         0,
         8,
         0
       ],
-      "fov": 54
+      "fov": 42
     },
     {
-      "name": "olympic-boulevard-approach",
+      "name": "glass-triangles-over-the-podium",
       "position": [
-        14,
-        5.4,
-        130
+        -128,
+        5,
+        118
+      ],
+      "lookAt": [
+        -60,
+        16,
+        48
+      ],
+      "fov": 50
+    },
+    {
+      "name": "inside-toward-the-north-end",
+      "position": [
+        4,
+        9.5,
+        -66
       ],
       "lookAt": [
         0,
-        18,
-        68
+        17,
+        60
       ],
-      "fov": 63
+      "fov": 72
     },
     {
-      "name": "long-flank-and-triangular-panels",
+      "name": "gates-at-olympic-boulevard",
       "position": [
-        -133,
-        36,
-        -15
+        30,
+        3.2,
+        150
       ],
       "lookAt": [
         0,
         14,
-        0
+        60
       ],
-      "fov": 67
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 31117,
-    "vertices": 83383,
+    "triangles": 34532,
+    "vertices": 80084,
     "materials": 5,
-    "bytes": 3378328,
-    "sha256": "sha256:c67673c72e66047847662703c288ec9bbeffac0def77bea24edfb7033a3d82df"
+    "bytes": 3300604,
+    "sha256": "sha256:efc93a362aec801db61cc44d6b29896c5e42ff8fb040c4dbaadfd1d5acf19d94"
   }
 }

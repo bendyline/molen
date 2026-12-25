@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.poliedro_de_caracas",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:47fb17b0f5a0fabf4761cd7df8dda836023bc2e857c3c81b40e54720c3c54ba7",
+  "sourceHash": "sha256:3726f31ed33dc3f974c6a886a1b2fe13137b803b40d46f0be3dc5e7a5c8ab761",
+  "runtimeHash": "sha256:21b2fbc09c2d2330f1ae7f4b32715ee32eb623c895325d4cf6fa6efd7cf94b9d",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:610f1e31bbafb09996b958a8e2dea6879e3bf0ec73888145a2e45329704e8182",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/entrance-side.png",
+      "shots/corner-and-roof.png"
+    ],
+    "notes": "The model now shows what the open photographs of 2007 and 2024 show: a low white cap of folded triangles between proud struts that comes down to four corners, with long arched openings, leaning struts and dark glazing between them, above a flat terrace on piers. The turntable shows a closed cap and closed walls from every side; the tall walls in it are the part that stands below the ground."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:5bee3fee6130c902f05865ebe91dc477a70c8e133c31eda6c8a78c0b58317c69",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/entrance-side.png",
+      "shots/shared/corner-and-roof.png"
+    ],
+    "notes": "In the shared materials the cap is clean white, the folds read by their shading and the glazing turns green blue. The corner blocks and the terrace are a slightly darker concrete. Nothing flickers or lies in the same plane in the angle frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d93f5cf2b1696771102879ec90389a44d450969f94cd44607ec616be4d4ce15f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/entrance-side.png",
+      "medium-fi/corner-and-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The triangle net reads at street distance at noon and late in both modes. Block and skyline levels keep the white cap, the arched edge and the dark band under it with a coarser net. The four transition frames show the same outline; the folds become flat panels at the district level."
+  },
+  "captureReportHash": "sha256:610f1e31bbafb09996b958a8e2dea6879e3bf0ec73888145a2e45329704e8182",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Arena exterior: folded cap and its struts, four corners, arched glazed sides, leaning struts, terrace, piers, abutments and entrance",
+    "notes": "Outline and corners follow the mapped building. The panel folds, struts, terrace and arched edge follow open photographs, and the published diameter and rise of 38 m above the arena floor set the curve. The net is an even one with 13 rings, not the real strut plan. The entrance doors are an estimate."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One CC BY photograph of 2007 and five CC0 photographs of October 2024, published dimensions, OpenStreetMap for the outline and open terrain tiles for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e1b16de9af5195b240c5e81a28ce595125f09818853d76bd233151f518f67759",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:0cf9cdf96ddb1ebe82edc8ce67d7000387544584c4586d28ec959da741224668",
+        "bytes": 91784,
+        "gzipBytes": 39486,
+        "triangles": 996,
+        "cpuBytes": 84456,
+        "gpuBytes": 84456,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:7a374849330aa52d17dfefde5fa1e5524dc13426015af62a1e6b5b72496272a5",
+        "bytes": 290040,
+        "gzipBytes": 122080,
+        "triangles": 3456,
+        "cpuBytes": 282672,
+        "gpuBytes": 282672,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2ee17c6d62764c741d161ef8b55d1e200cc58c43c1e7e28dff4dfe6970ff7d5c",
+        "bytes": 778220,
+        "gzipBytes": 329819,
+        "triangles": 8568,
+        "cpuBytes": 770832,
+        "gpuBytes": 770832,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:6c7a37a0c2873e7612fb02f3b158ace1f3f1b87f92056d7cbba6c1ab2ee0738a",
+        "bytes": 1094960,
+        "gzipBytes": 483544,
+        "triangles": 11688,
+        "cpuBytes": 1091520,
+        "gpuBytes": 1091520,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/entrance-side.png, medium-fi/corner-and-roof.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "The strut net is an even triangle net, not the real panel plan.",
+    "The terrain rises up to 7.6 m above the model zero on the west side and covers the terrace there.",
+    "Terrace height, piers and entrance doors are estimates from photographs."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:47fb17b0f5a0fabf4761cd7df8dda836023bc2e857c3c81b40e54720c3c54ba7",
+    "sourceHash": "sha256:3726f31ed33dc3f974c6a886a1b2fe13137b803b40d46f0be3dc5e7a5c8ab761",
+    "runtimeHash": "sha256:21b2fbc09c2d2330f1ae7f4b32715ee32eb623c895325d4cf6fa6efd7cf94b9d",
+    "placementHash": "sha256:68363a8e8b13ca17b0dabf6e8d27beb0f3be567ca55dd720442435ad57cbe672",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "caracas.poliedro",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f19d49a7112f26a631f9453c6e341fe2e1709a65c4ab868ad3762e8ceebd7d2e",
+    "notes": "The plan covers way 191586176 with an overlap of 0.98 and leaves no mapped building inside. No street crosses it; the ring of drives stays clear. The rim that hangs free is the terrace slab on its piers over the entrance side and the south side; the walls below it go 14 m under the model zero and so reach the ground. The ground rises to the west, so there the hill covers the terrace and the foot of the glazing."
+  }
+}

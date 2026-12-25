@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.panteao_nacional_lisbon",
+  "inputHash": "sha256:f12a5a44657e639f6db77fc1fe065234c95ac4448180b734780715b47fb3d666",
+  "sourceHash": "sha256:edd566675a2aa4d89cdd290e95a98cd30aaf1688df0b1397cbbb4c2cc38fa5ad",
+  "runtimeHash": "sha256:24bf3fdb822d367bd9b7cee24fc9219427d937afe0a4aa3091eac8e5f6f0800c",
+  "placementHash": "sha256:c9765a763c43cf7c0ccfab02c62cb5d6046e0e2c9608afa605e459e3f209588f",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lisbon.panteao.nacional",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lisbon.panteao.nacional",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -58.9,
+    "baseElevation": 44.4,
+    "groundAtAnchor": 46.64,
+    "siteGrades": [],
+    "planM2": 2344,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.916,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 1.2,
+      "buildings": [
+        {
+          "osm": "way/9253917",
+          "id": 35184381342749,
+          "areaM2": 2155,
+          "covered": 1
+        },
+        {
+          "osm": "way/246604911",
+          "id": 35184618693743,
+          "areaM2": 439,
+          "covered": 1
+        },
+        {
+          "osm": "way/246604913",
+          "id": 35184618693745,
+          "areaM2": 58,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [
+      {
+        "id": 35184471802810,
+        "osm": "way/99713978",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.7,
+      "gapP95": -3.5,
+      "gapMax": -3.1,
+      "zeroMin": -4.62,
+      "zeroP50": -1.85,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The church covers way 9253917 with an overlap of 0.916 and a centre offset of 1.2 m, corner blocks and round apses each on their mapped shape. The part outside is the portal stair in the west-south-west, where the mapped footway 99713978 arrives and runs 3 m onto it. The surrounding streets stay clear. The hill rises 4.6 m behind the portal, and the north-western end of the stair lies about 0.7 m under the terrain. The whole rim ends at least 3.1 m below the ground."
+}

@@ -1,9 +1,9 @@
 # Enid A. Haupt Conservatory
 
-The tall white-framed double dome above the Palm House anchors ten low curved and hipped glasshouses in the C-shaped complex.
+Exterior of the 1902 glasshouse of the New York Botanical Garden in the Bronx for the Molen Earth city landmarks. The domed Palm House stands in the middle of the lawn side. Vaulted glass galleries join it to two cross-shaped pavilions, turn back to two domed corner pavilions and end in two galleries with rounded ends around the pool courts.
 
-The gallery lengths, arc roofs and local porch proportions were interpreted from the documented overall plan and restoration photography. Landings, pools, planting and glasshouse interiors are outside the model.
+The recipe is [models/victorian-glasshouse.mjs](models/victorian-glasshouse.mjs). Every house is a ring in the plan: walls, eaves and curved glass roofs are drawn from that ring, so neighboring faces meet at one line. Rebuild the source master with `node models/generate.mjs` from this bundle. Units are meters, +Y is up, and +Z faces the lawn. `models/retained-plan.mjs` holds the plan data of the first version and is no longer used by the recipe.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+[Review](geometry-review.md) · [Open sources](reference-rights/open-review.md) · [Earlier references](reference-rights/sources.json) · [Site data](site-reference.json)
 
-`node content/worldgen/source/places/dr/dr7/enid_haupt_conservatory/models/generate.mjs`
+`native-placement-review.json` describes the first version of the model.

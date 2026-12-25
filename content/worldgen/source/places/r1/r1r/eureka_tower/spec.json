@@ -9,7 +9,7 @@
     "longitude": 144.96444,
     "latitude": -37.82167
   },
-  "visualBrief": "Fender Katsalidis's slender blue 297.3 m Southbank tower with surveyor-like pale bands, staggered shoulders and the gold-and-red Eureka Stockade crown.",
+  "visualBrief": "Two thin blue glass blades stand side by side with a lower shoulder on each flank. White bands mark the floors like the lines of a surveyor's staff, and every third band runs the full width. The top ten floors are gold, a red stripe crosses their lower edge and a slanted blue fin cuts through them.",
   "sourceFacts": {
     "heightMeters": 297.3,
     "floorsAboveGround": 91,
@@ -19,27 +19,27 @@
   },
   "actualBounds": {
     "min": [
-      -45,
-      0,
-      -26
+      -80.63469696044922,
+      -8,
+      -54.75495910644531
     ],
     "max": [
-      28,
+      39.25417709350586,
       297.29998779296875,
-      27
+      45.35548400878906
     ]
   },
   "size": [
-    73,
-    297.29998779296875,
-    53
+    119.88887405395508,
+    305.29998779296875,
+    100.11044311523438
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the north forecourt and Yarra River",
+    "front": "+Z faces north to the Yarra River",
     "origin": "Ground datum at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.",
+  "geometrySource": "Original deterministic exterior based on the mapped building parts, published dimensions and openly licensed photographs.",
   "materialMethod": "Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.",
   "sharedSurfaces": [
     {
@@ -54,24 +54,25 @@
     }
   ],
   "referencePages": [
-    "https://fkaustralia.com/project/eureka-tower/",
+    "https://commons.wikimedia.org/wiki/File:Eureka_Tower,_Melbourne,_2024.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eureka_Tower,_Melbourne_AUS.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eureka_Tower_(top),_Melbourne_2017-10-30.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eureka_Tower_from_the_Shrine_of_Remembrance_20180726-027.jpg",
+    "https://commons.wikimedia.org/wiki/File:Eureka_Tower,_Sept._2015_1.jpg",
     "https://www.skyscrapercenter.com/building/id/544",
-    "https://architect-atlas.com/buildings/eureka-tower-melbourne/",
-    "https://www.gooood.cn/eureka-tower-by-fender-katsalidis.htm?lang=cn",
     "https://en.wikipedia.org/wiki/Eureka_Tower",
-    "https://mapcarta.com/W13307317",
-    "https://whc.unesco.org/en/list/1131/maps/"
+    "https://www.openstreetmap.org/way/272730141"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       144.96444,
       -37.82167
     ],
     "heading": 3.141592653589793,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W13307317",
-    "note": "The architect explicitly calls out the north-facing forecourt and the east and west shoulder articulation. North is the initial signed axis. The tower center is published separately from the mapped 20 m podium outline to the east; match the tall building part before setting an exact bearing or cutout."
+    "source": "https://www.openstreetmap.org/way/272730141",
+    "note": "OpenStreetMap maps the tower, its two shoulders and the crown as building parts (ways 272730141, 796349959, 796349960 and 272731350) and the podium as way 13307317. The model uses those outlines, so position and rotation are the mapped ones."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -82,14 +83,14 @@
       "blue": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "roughness": 0.34,
-        "metallic": 0.17
+        "roughness": 0.3,
+        "metallic": 0.2
       },
       "gold": {
         "slot": "roof",
         "localRef": "palette:#ffffff",
-        "roughness": 0.42,
-        "metallic": 0.47
+        "roughness": 0.32,
+        "metallic": 0.5
       },
       "alloy": {
         "slot": "trim",
@@ -112,14 +113,14 @@
           "blue": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.17
+            "roughness": 0.3,
+            "metallic": 0.2
           },
           "gold": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "roughness": 0.42,
-            "metallic": 0.47
+            "roughness": 0.32,
+            "metallic": 0.5
           },
           "alloy": {
             "slot": "trim",
@@ -142,14 +143,14 @@
           "blue": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.17
+            "roughness": 0.3,
+            "metallic": 0.2
           },
           "gold": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "roughness": 0.42,
-            "metallic": 0.47
+            "roughness": 0.32,
+            "metallic": 0.5
           },
           "alloy": {
             "slot": "trim",
@@ -172,14 +173,14 @@
           "blue": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.34,
-            "metallic": 0.17
+            "roughness": 0.3,
+            "metallic": 0.2
           },
           "gold": {
             "slot": "roof",
             "localRef": "palette:#ffffff",
-            "roughness": 0.42,
-            "metallic": 0.47
+            "roughness": 0.32,
+            "metallic": 0.5
           },
           "alloy": {
             "slot": "trim",
@@ -197,77 +198,82 @@
       }
     }
   },
+  "mediumFiContext": {
+    "scale": 3,
+    "groundY": 0
+  },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The architectural height and floor count come from CTBUH. Floor registration, podium perimeter, the crown rakes and distinct east-west shoulder setbacks are exterior approximations. Some references place a small mechanical extension above the architectural top."
+    "Exterior preview. Height and floor count are published; the south side is the turned copy of the photographed north side, checked against a distant view from the south.",
+    "The podium is simplified to its mapped outline with plain window bands."
   ],
   "qaCameras": [
     {
-      "name": "north-river-tower",
+      "name": "river-bank-view",
       "position": [
-        -211,
-        139,
-        325
+        95,
+        9,
+        320
       ],
       "lookAt": [
         0,
-        147,
+        138,
         0
       ],
-      "fov": 49
+      "fov": 56
     },
     {
-      "name": "gold-crown-and-west-shoulder",
+      "name": "gold-crown-and-fin",
       "position": [
-        100,
-        330,
-        -153
+        -20,
+        250,
+        150
+      ],
+      "lookAt": [
+        -6,
+        258,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "southern-side",
+      "position": [
+        -150,
+        120,
+        -330
       ],
       "lookAt": [
         0,
-        258,
+        140,
         0
       ],
       "fov": 52
     },
     {
-      "name": "approach-and-ribbon-facade",
+      "name": "podium-and-west-shoulder",
       "position": [
-        36,
-        8,
-        73
+        165,
+        30,
+        95
       ],
       "lookAt": [
         0,
-        29,
+        60,
         0
       ],
-      "fov": 66
-    },
-    {
-      "name": "southbank-rear-profile",
-      "position": [
-        272,
-        207,
-        -283
-      ],
-      "lookAt": [
-        0,
-        136,
-        0
-      ],
-      "fov": 49
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 1075,
-    "vertices": 2147,
+    "triangles": 5847,
+    "vertices": 11735,
     "materials": 4,
-    "bytes": 92812,
-    "sha256": "sha256:41fc1a31ef7e9148ad9861a609d33170a62e2a0f106a17f1fa5ce8f4d56e25a8"
+    "bytes": 495316,
+    "sha256": "sha256:3b0e3f507f73c603d1ba7e53279449b7a6f17ead7b575ae3ae800270c31f6794"
   }
 }

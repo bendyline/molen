@@ -1,0 +1,135 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.macau_tower",
+  "inputHash": "sha256:2049da3f6930eb07c2770b11769117e796124b52b4c6aa3e753a7a45d6e221a3",
+  "sourceHash": "sha256:966e2cf16be49c3f5d44990f1bcd2d3a4bf274f2b6967158b612b58bcfd9c2a0",
+  "runtimeHash": "sha256:ae724d26560497ff5827b75cbdb6ad4843b33542f0cbfe4eb83ceba7299b6c15",
+  "placementHash": "sha256:953c9b7e5cad86cc345f6e5c1a1dd14b39bbb31bb308aeff92152280500ed3ac",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "macau-tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "macau-tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 34.2,
+    "groundAtAnchor": 23.59,
+    "siteGrades": [],
+    "planM2": 1610,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.666,
+      "modelOutsideMapped": 0.33,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/64933974",
+          "id": 35184437022806,
+          "areaM2": 854,
+          "covered": 1
+        },
+        {
+          "osm": "way/848199019",
+          "id": 35185220287851,
+          "areaM2": 338,
+          "covered": 1
+        },
+        {
+          "osm": "way/848199018",
+          "id": 35185220287850,
+          "areaM2": 222,
+          "covered": 1
+        },
+        {
+          "osm": "way/848199020",
+          "id": 35185220287852,
+          "areaM2": 199,
+          "covered": 1
+        },
+        {
+          "osm": "way/231074561",
+          "id": 35184603163393,
+          "areaM2": 157,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977871",
+          "id": 35185221066703,
+          "areaM2": 18,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977872",
+          "id": 35185221066704,
+          "areaM2": 17,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977869",
+          "id": 35185221066701,
+          "areaM2": 16,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977876",
+          "id": 35185221066708,
+          "areaM2": 16,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977877",
+          "id": 35185221066709,
+          "areaM2": 16,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977873",
+          "id": 35185221066705,
+          "areaM2": 15,
+          "covered": 1
+        },
+        {
+          "osm": "way/848977874",
+          "id": 35185221066706,
+          "areaM2": 15,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 231.82,
+      "gapP95": 239.32,
+      "gapMax": 240.42,
+      "zeroMin": -1.12,
+      "zeroP50": 10.77,
+      "zeroMax": 18.16,
+      "floatingRimShare": 1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 33.18,
+      "groundAtAnchor": 19.88,
+      "gapP50": 235.1,
+      "gapMax": 241.08,
+      "zeroMin": 1.31,
+      "zeroP50": 13.12,
+      "zeroMax": 19.31,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "The setting takes away only the tower itself, which the map draws in parts: the pod (way 64933974 and four rings beside it), eight raking legs, the shaft and the mast. All of them lie wholly under the model with the same centre (offset 0.3 m). The convention building, the four round pavilions and the small house in the southwest stay. The red ring on the plan is the edge of the pod, some 220 m up. Pending because of the ground: the record takes its height from a point south of the tower that lies on a false hill of 34 m, while the drawn ground under the shaft is 11 m lower and under the northern legs 15 m lower, so shaft and legs start in the air. The tower stands on reclaimed land by the water; the terrain around shows 5 to 7 m where no building disturbs it."
+}

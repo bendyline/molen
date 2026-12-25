@@ -12,7 +12,7 @@
     "longitude": 29.56787,
     "latitude": -2.454717
   },
-  "visualBrief": "The memorial campus follows the hilltop’s low exterior school ranges, the former administration building and the open paths between them.",
+  "visualBrief": "The two-storey memorial building with its glazed eight-sided entrance pavilion stands at the south end of the hill. Behind it, two rows of low brick school ranges with open verandas, concrete bands and red-brown roof edges follow the ridge.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/kx/kxt/murambi_genocide_memorial/models/murambi-memorial-exterior-school-ranges-model.mjs",
     "export": "buildMaster"
@@ -64,25 +64,40 @@
         "graph": "brick",
         "roughness": 0.95
       },
+      "render": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.92
+      },
       "roof": {
         "slot": "roof",
         "graph": "metal_painted",
         "roughness": 0.88
       },
-      "foundation": {
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_flat",
+        "roughness": 0.86
+      },
+      "concrete": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95
+      },
+      "rubble": {
         "slot": "foundation",
         "graph": "stone_limestone_raw",
-        "roughness": 0.93
+        "roughness": 0.94
+      },
+      "paint": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8
       },
       "window": {
         "slot": "window",
         "graph": "window_grid",
-        "roughness": 0.77
-      },
-      "timber": {
-        "slot": "trim",
-        "graph": "wood_plain",
-        "roughness": 0.93
+        "roughness": 0.6
       }
     },
     "errorMeters": 3.15,
@@ -97,25 +112,40 @@
             "graph": "brick",
             "roughness": 0.95
           },
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.88
           },
-          "foundation": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.86
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "rubble": {
             "slot": "foundation",
             "graph": "stone_limestone_raw",
-            "roughness": 0.93
+            "roughness": 0.94
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
           },
           "window": {
             "slot": "window",
             "graph": "window_grid",
-            "roughness": 0.77
-          },
-          "timber": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.93
+            "roughness": 0.6
           }
         },
         "errorMeters": 0.78
@@ -128,25 +158,40 @@
             "graph": "brick",
             "roughness": 0.95
           },
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.88
           },
-          "foundation": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.86
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "rubble": {
             "slot": "foundation",
             "graph": "stone_limestone_raw",
-            "roughness": 0.93
+            "roughness": 0.94
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
           },
           "window": {
             "slot": "window",
             "graph": "window_grid",
-            "roughness": 0.77
-          },
-          "timber": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.93
+            "roughness": 0.6
           }
         },
         "errorMeters": 0.23
@@ -159,25 +204,40 @@
             "graph": "brick",
             "roughness": 0.95
           },
+          "render": {
+            "slot": "wall",
+            "graph": "plaster_lime",
+            "roughness": 0.92
+          },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.88
           },
-          "foundation": {
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_flat",
+            "roughness": 0.86
+          },
+          "concrete": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.95
+          },
+          "rubble": {
             "slot": "foundation",
             "graph": "stone_limestone_raw",
-            "roughness": 0.93
+            "roughness": 0.94
+          },
+          "paint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8
           },
           "window": {
             "slot": "window",
             "graph": "window_grid",
-            "roughness": 0.77
-          },
-          "timber": {
-            "slot": "trim",
-            "graph": "wood_plain",
-            "roughness": 0.93
+            "roughness": 0.6
           }
         },
         "errorMeters": 0.062
@@ -241,41 +301,90 @@
         0
       ],
       "fov": 57
+    },
+    {
+      "name": "main-building-from-the-forecourt",
+      "position": [
+        -53,
+        0.5,
+        239
+      ],
+      "lookAt": [
+        -61,
+        1.4,
+        198
+      ],
+      "fov": 55
+    },
+    {
+      "name": "lawn-between-verandas-and-windows",
+      "position": [
+        -30,
+        3.2,
+        -58
+      ],
+      "lookAt": [
+        -32,
+        1.2,
+        -100
+      ],
+      "fov": 62
+    },
+    {
+      "name": "veranda-with-concrete-bands",
+      "position": [
+        -5,
+        2.6,
+        -61
+      ],
+      "lookAt": [
+        -14,
+        1.1,
+        -78
+      ],
+      "fov": 60
     }
   ],
   "limitations": [
-    "Exterior memorial buildings only. Building positions and plan sizes are a generic layout inside the mapped boundary, with eave height and structural details estimated from the public exterior photograph."
+    "The map holds the memorial boundary but no buildings. The fourteen school ranges, each 10 m by 36 m, are a generic layout inside it, and the place of the main building is estimated from the mapped gate road.",
+    "Heights and widths of the main building come from two photographs of its south front. Its rear and the ends of its wings were not visible, so plain walls and windows stand there.",
+    "The forecourt monument with its flagpoles, the name slabs, the open steel shelters and the brick range under a high steel roof are left out because their places are not known."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -52.46604919433594,
-      -5.20831823348999,
-      -151.2568359375
+      -85.36222839355469,
+      -9.25,
+      -151.90565490722656
     ],
     "max": [
-      -8.042179107666016,
-      11.160009384155273,
-      173.91087341308594
+      -7.540604114532471,
+      11.250008583068848,
+      206.1069793701172
     ]
   },
   "size": [
-    44.42387008666992,
-    16.368327617645264,
-    325.16770935058594
+    77.82162427902222,
+    20.500008583068848,
+    358.01263427734375
   ],
   "mesh": {
-    "triangles": 4984,
-    "vertices": 10024,
-    "materials": 4,
-    "bytes": 423564,
-    "sha256": "sha256:8a5634a22dbc5e12596047905e3e70fc1a1aed84d61027d03ee2005e7b48a484"
+    "triangles": 28842,
+    "vertices": 57648,
+    "materials": 8,
+    "bytes": 2426188,
+    "sha256": "sha256:5c75d84c67a7ac3f3dbecaa2210cd6df78e06fee981c983f3261d0f8df6da4f2"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -285,8 +394,23 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "foundation",
       "uv": "repeats"
     },
     {

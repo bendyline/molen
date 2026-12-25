@@ -9,27 +9,27 @@
     "longitude": 51.44690126180649,
     "latitude": 25.317411806627746
   },
-  "visualBrief": "Two pale leaning blade minarets rise on the northern end of a continuous folded ceramic roof. An open shaded approach threads below the lifted mosque, with five sculpted piers, a central courtyard and low glazed teaching wings.",
+  "visualBrief": "One white band curls up from a low finned teaching wing into a tall rounded prayer hall whose mouth opens on a raised terrace. The hall is pierced by scattered triangular windows and stands on five flared pillars over an open undercroft. Two 90 m minarets, each a slender loop of two legs, sweep up from the terrace and lean west-southwest toward Makkah.",
   "size": [
-    200.0001983642578,
-    93.59999990463257,
-    229.95974731445312
+    217.41626739501953,
+    93.58433675765991,
+    230.0106964111328
   ],
   "actualBounds": {
     "min": [
-      -107.4225082397461,
+      -125.41626739501953,
       -3.5999999046325684,
-      -113.6303482055664
+      -113.5999984741211
     ],
     "max": [
-      92.57769012451172,
-      90,
-      116.32939910888672
+      92,
+      89.98433685302734,
+      116.41069793701172
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z geographic south toward the Quranic Botanic Garden. Entry turns beneath the west arm.",
+    "front": "+Z geographic south. The terrace and its stair open to the west; the prayer hall stands at the south end.",
     "origin": "Exact retained mosque POI in WGS84 at 11 m above sea level."
   },
   "sourceFacts": {
@@ -38,7 +38,8 @@
     "minarets": 2,
     "mosqueSupports": 5,
     "mappedCompoundRelation": 10740451,
-    "roof": "Doubly-curved GRC envelope, spiral plan and courtyard"
+    "mappedMinaretNodes": 2,
+    "roof": "Doubly-curved envelope on a spiral plan"
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -48,7 +49,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -65,7 +66,11 @@
     "https://www.istructe.org/journal/volumes/volume-94-(2016)/issue-3/digitally-designed-qatar-faculty-islamic-studies/",
     "https://www.tgac.net/qatar-faculty-islamic-studies",
     "https://www.arkitectureonweb.com/en/-/projects/qfis-university",
-    "https://www.openstreetmap.org/relation/10740451"
+    "https://www.openstreetmap.org/relation/10740451",
+    "https://www.mapillary.com/app/?pKey=808376916444985",
+    "https://www.mapillary.com/app/?pKey=479551833347905",
+    "https://www.mapillary.com/app/?pKey=173767118007413",
+    "https://www.mapillary.com/app/?pKey=293399912498611"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -77,41 +82,60 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/relation/10740451",
     "orientationPolicy": "approximate-visualization",
-    "note": "The authored roof follows the retained spiral plan. Both minaret bases sit inside the narrow north lobes and lean toward Makkah."
+    "note": "The band building, terrace edge and stairs follow the mapped relation outline. Each minaret rises at its mapped node on the west terrace and leans west-southwest toward Makkah."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
-  "limitations": "Representative public exterior. Relative minaret lean, pier positions, folded sections, roof openings, teaching-wing glazing and relief are approximations. Sacred lettering and interiors are outside the model.",
+  "limitations": "Representative public exterior. Roof heights, the lean and width of the minaret loops, pillar positions, the northeast side of the wing and the pattern of triangular windows are estimates from photographs. Sacred lettering, the garden, its water and the interiors are outside the model.",
   "qaCameras": [
     {
       "name": "garden",
       "position": [
-        -154,
-        49,
-        173
+        -178,
+        40,
+        150
       ],
       "lookAt": [
-        -8,
-        27,
-        -20
+        -42,
+        31,
+        28
       ],
-      "fov": 48
+      "fov": 47
     },
     {
       "name": "campus",
       "position": [
-        170,
-        113,
-        -143
+        165,
+        46,
+        150
       ],
       "lookAt": [
-        -7,
-        29,
-        -28
+        6,
+        27,
+        28
       ],
-      "fov": 47
+      "fov": 44
+    },
+    {
+      "name": "terrace",
+      "position": [
+        -92,
+        8.2,
+        26
+      ],
+      "lookAt": [
+        -6,
+        12,
+        50
+      ],
+      "fov": 56
     }
   ],
+  "mediumFiContext": {
+    "scale": 1.6,
+    "cameraYaw": -1.2,
+    "groundY": -1.5
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/th/ths/education_city_mosque_doha/models/geometry.mjs",
@@ -120,7 +144,7 @@
     "surfaces": {
       "ceramic": {
         "slot": "roof",
-        "graph": "tile_ceramic",
+        "graph": "concrete_plain",
         "roughness": 0.79
       },
       "fairface": {
@@ -147,7 +171,7 @@
         "surfaces": {
           "ceramic": {
             "slot": "roof",
-            "graph": "tile_ceramic",
+            "graph": "concrete_plain",
             "roughness": 0.79
           },
           "fairface": {
@@ -175,7 +199,7 @@
         "surfaces": {
           "ceramic": {
             "slot": "roof",
-            "graph": "tile_ceramic",
+            "graph": "concrete_plain",
             "roughness": 0.79
           },
           "fairface": {
@@ -204,10 +228,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7817,
-    "vertices": 18613,
+    "triangles": 14414,
+    "vertices": 43242,
     "materials": 4,
-    "bytes": 766684,
-    "sha256": "sha256:644c3de358c53c95620aaecf09753c764590c70686ba6ab1f5bf05ffd5b2be16"
+    "bytes": 1732504,
+    "sha256": "sha256:642f3e2d39fefb56fdde54e95c9396efc70763de50d2925b0126851206bec607"
   }
 }

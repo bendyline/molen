@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.rady_shell_san_diego",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:0d5fc937293bf770ce3cbe76a3e3fa7847c79fc4a0a471392dfc3246e130a23b",
+  "sourceHash": "sha256:ca7acc801e6a876abfb5e83bf779e513f45fd98fb7a36acf16b755766620a633",
+  "runtimeHash": "sha256:38cf4db2f878020e71beae50bcc7dd3573df5f91b2199463267b4859722a3439",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:39d34434a23c1417797b98158dc76f74adbca42da0255f6068888f0ca91074fa",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-lawn.png",
+      "shots/front-from-the-right.png",
+      "shots/side-and-wing.png",
+      "shots/back-from-the-bay.png"
+    ],
+    "notes": "The oblique front view matches the open photograph from the same side: a wide white ellipse whose top leans out over the lawn, the broad lip, the darker panel ring with radial seams, shells that step back to a black stage end, five curved lighting trusses, hung loudspeakers and the glazed wing with horizontal blades beside a screen on a broad post. The turntable shows a closed smooth back between the two curved wings and no torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:77c12e03c0be3bc4f584da9a05483cc0c3fd96e123e2897bdc21f5346dbedd01",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-lawn.png",
+      "shots/shared/front-from-the-right.png",
+      "shots/shared/side-and-wing.png",
+      "shots/shared/back-from-the-bay.png"
+    ],
+    "notes": "The shell uses a plain local white, because the shared membrane graph is jointed roofing and looked like cracked stone. It reads as taut white fabric; the hollow is darker than the rim in daylight. The wings have pale shared panels and roofs over dark glass."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:80bf8990db7de587d8cf1f7b1e81e9f8428d72504a32cbfcc6fbcfb8c6325e7f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-lawn.png",
+      "medium-fi/front-from-the-right.png",
+      "medium-fi/side-and-wing.png",
+      "medium-fi/back-from-the-bay.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the ellipse with its dark hollow and the two screens stay easy to recognize, at noon and late, in both modes. The district level drops the seams and lamps without a visible change; the skyline level keeps the same outline with a coarser ring."
+  },
+  "captureReportHash": "sha256:39d34434a23c1417797b98158dc76f74adbca42da0255f6068888f0ca91074fa",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The venue building: shell with stage, trusses and loudspeakers, both wings and the video screens",
+    "notes": "Plan and width follow the map, the height the published 57 ft, and the inside the photographs. The lean of the rim is read from one oblique view and may be off by one or two meters. No open photograph shows the back, so its surface between the mapped outline and the visible side is an estimate. Seats, masts and lawn are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap for the building, the shell part, the lawn and the masts; four open Commons photographs for the appearance; a contractor page in the earlier record for the height."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:917532e01af87d4ba4bc6e090eacbe347d3af3ba22368e24d3327c38b0dbc62e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:9aecf47fd05184fcc9ca14bb4cee615b98219b61f451dcea293adf0a43e7a228",
+        "bytes": 58380,
+        "gzipBytes": 12441,
+        "triangles": 556,
+        "cpuBytes": 56976,
+        "gpuBytes": 56976,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:13344d668d9b38fde7e8c4d212100d502b45b1f4894d6cc9f6ada7ef258208c2",
+        "bytes": 172396,
+        "gzipBytes": 47918,
+        "triangles": 1900,
+        "cpuBytes": 165336,
+        "gpuBytes": 165336,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:a91e62af3ad3f8af877bac1c2ca15df2bce23e870e2ad7e4d5de4546f66202f3",
+        "bytes": 826960,
+        "gzipBytes": 214085,
+        "triangles": 9124,
+        "cpuBytes": 823728,
+        "gpuBytes": 823728,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:a91e62af3ad3f8af877bac1c2ca15df2bce23e870e2ad7e4d5de4546f66202f3",
+        "bytes": 826960,
+        "gzipBytes": 214085,
+        "triangles": 9124,
+        "cpuBytes": 823728,
+        "gpuBytes": 823728,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front-from-the-right.png, medium-fi/back-from-the-bay.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph shows the back of the shell; it is drawn from the mapped plan and the side seen in one photograph.",
+    "The lean of the rim may be off by one or two meters.",
+    "Seats, light masts and the lawn are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:0d5fc937293bf770ce3cbe76a3e3fa7847c79fc4a0a471392dfc3246e130a23b",
+    "sourceHash": "sha256:ca7acc801e6a876abfb5e83bf779e513f45fd98fb7a36acf16b755766620a633",
+    "runtimeHash": "sha256:38cf4db2f878020e71beae50bcc7dd3573df5f91b2199463267b4859722a3439",
+    "placementHash": "sha256:34627977162e90deb1941ddfc0116ebf2130b09de0bd2c470073daf4a0d502b5",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "rady.shell.san.diego",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:2a8f03d6204159d13e60c251c0f49cfb790a6e2bedc4765a90fd6dfc1857cf39",
+    "notes": "The plan covers the mapped building (way 1075932489, 98 percent) and the mapped shell part (99 percent) with an overlap of 0.942 and a center offset of 0.2 m. The front faces the mapped lawn in the southeast; the draft had it turned to the north-northeast. No path crosses the model and it stands clear of the shore. The base reaches at least 0.3 m into the ground on both terrains around the wings and the back. The part of the rim marked as floating, up to 14.5 m, is the top of the ellipse leaning out over the lawn, and the two ends of the video screens on their posts."
+  }
+}

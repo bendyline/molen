@@ -1,5 +1,5 @@
 # Hangar Centro de Convenções da Amazônia
 
-The Belém convention center occupies a remodeled former aeronautical hall and a connected 2007 addition.
+The convention center in Belém uses the sheds of a former aeronautics park. A long exhibition hall with an arched roof and a wider and higher convention hall stand on one ground level, joined by a low connector beside an open court.
 
-[Source references](reference-rights/sources.json)
+See [source references](reference-rights/sources.json), [open sources read for the review](reference-rights/open-review.md) and [review](geometry-review.md).

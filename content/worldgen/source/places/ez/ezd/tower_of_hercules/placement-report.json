@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tower_of_hercules",
   "inputHash": "sha256:8082f8e60d58e1fed5f06841228f82097d9ffba01fe340a5a9642b9dffcc1b5a",
-  "placementHash": "sha256:43b772995bea5bca2a0cebb32f5ad609a38dd9dc47d5613c171ae62c0c2a00f6",
+  "sourceHash": "sha256:017a0c8f3ae087c2fd368752b6c07479cc9b17e6e527dadd9bb31d0854a00760",
+  "runtimeHash": "sha256:ac54dc345f1bd3a89185227b26db8e4735382bbe0cb6d473ace23f67167284c7",
+  "placementHash": "sha256:b7a15538287042e9a9bd2d01d15b5595d6af2a7b2daf4229c0c7edac2a4bc710",
   "entry": {
     "id": "tower.of.hercules",
     "title": "Tower of Hercules",
@@ -19,11 +21,137 @@
       "wikidata": "Q245151",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/255916025#map=20/43.38594/-8.40652",
-    "note": "+Y up; +Z is the modeled broad landing and entrance-facing elevation, directed northeast (about 59 degrees true); +X faces northwest. The offset staircase/lightning cylinder lies on the west side of the lantern (OSM building:part way 255916059 maps it about 3.6 m west-southwest of the shaft centre). Other podium accesses are outside this single-landing reconstruction. Signed quadrant follows the OSM-mapped access steps (ways 255916056 and 255916058, bearings 56-65 degrees) and plaque directions, not a surveyed entrance azimuth. The square map envelope remains 12.7 m versus the published 11.75 m core; no XY stretch. Platform radius, parapet, minor openings, upper-stage allocation and fittings are photo-proportioned. Host terrain-contact Y=0 is a viewer convention, not the 57 m hill elevation or a surveyed tide/vertical datum. Excavated visitor annex, inscription edicule, other podium accesses, interiors and entire park are not included. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Commercial imagery references were removed on 2026-12-15; the landing sign now rests on OSM-mapped steps (heading unchanged)."
+    "note": "+Y up; +Z is the modeled broad landing and entrance-facing elevation, directed northeast (about 59 degrees true); +X faces northwest. The offset staircase/lightning cylinder lies on the west side of the lantern (OSM building:part way 255916059 maps it about 3.6 m west-southwest of the shaft centre). Other podium accesses are outside this single-landing reconstruction. Signed quadrant follows the OSM-mapped access steps (ways 255916056 and 255916058, bearings 56-65 degrees) and plaque directions, not a surveyed entrance azimuth. The square map envelope remains 12.7 m versus the published 11.75 m core; no XY stretch. Platform radius, parapet, minor openings, upper-stage allocation and fittings are photo-proportioned. Host terrain-contact Y=0 is a viewer convention, not the 57 m hill elevation or a surveyed tide/vertical datum. Excavated visitor annex, inscription edicule, other podium accesses, interiors and entire park are not included. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "tower.of.hercules",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tower.of.hercules",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 121.1,
+    "baseElevation": 40.47,
+    "groundAtAnchor": 40.47,
+    "siteGrades": [],
+    "planM2": 802,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.709,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/255916027",
+          "id": 35184628004859,
+          "areaM2": 1131,
+          "covered": 0.71
+        },
+        {
+          "osm": "relation/12684902",
+          "id": 52776570818150,
+          "areaM2": 1111,
+          "covered": 0.71
+        },
+        {
+          "osm": "way/255916025",
+          "id": 35184628004857,
+          "areaM2": 162,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916085",
+          "id": 35184628004917,
+          "areaM2": 162,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916086",
+          "id": 35184628004918,
+          "areaM2": 150,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916087",
+          "id": 35184628004919,
+          "areaM2": 139,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916084",
+          "id": 35184628004916,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916076",
+          "id": 35184628004908,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916078",
+          "id": 35184628004910,
+          "areaM2": 41,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916077",
+          "id": 35184628004909,
+          "areaM2": 40,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916079",
+          "id": 35184628004911,
+          "areaM2": 40,
+          "covered": 1
+        },
+        {
+          "osm": "way/255916092",
+          "id": 35184628004924,
+          "areaM2": 32,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0.52,
+      "gapP95": 1,
+      "gapMax": 1.04,
+      "zeroMin": -0.51,
+      "zeroP50": 0.52,
+      "zeroMax": 1.04,
+      "floatingRimShare": 0.57
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 40.09,
+      "groundAtAnchor": 40.09,
+      "gapP50": 0.47,
+      "gapMax": 1.33,
+      "zeroMin": -0.76,
+      "zeroP50": 0.47,
+      "zeroMax": 1.33,
+      "floatingRimShare": 0.54
+    }
+  },
+  "notes": "The mapped tower, way/255916025, with its thirteen stages and parts, the round platform way/255916027 (1,131 m2) with its raised part relation/12684902 and the small mapped part way/792221766 at its southern edge now go. The two mapped buildings to the north and south-east and the mapped stairs in the north-east stay. The shaft lies exactly on the map (centers 0.2 m apart). The platform of the model is smaller than the mapped one: its edge lies about 2.5 to 3 m further in all round, so the overlap is 0.71 and a ring of grass shows where the real platform is. Pending because the platform has a flat base at 40.47 m without a foundation, and the hill falls to the west: the edge floats 0.27 to 0.80 m on the north and north-east, where the entrance steps are, and up to 1.04 m on the north-west and west; 57% of the rim is more than 0.4 m up (up to 1.33 m on the regional terrain). In the south-east it lies up to 0.51 m in the ground. A foundation of about 1.6 m under the platform would mend it."
 }

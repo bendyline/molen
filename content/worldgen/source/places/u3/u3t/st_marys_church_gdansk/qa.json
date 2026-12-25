@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.st_marys_church_gdansk",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:4739a10f297e9ee9e19688e9dba2c16f0c6a357af8ef1594107e3ce54abc920e",
+  "sourceHash": "sha256:6e36fee6bc81dd3ba7a3d9934e4302eaf6ad7c20997a692e0f179fe5987fe64e",
+  "runtimeHash": "sha256:8bf5953b823e162bded2f758e852450f7a2d70d1153bbcdb737f12807b837e88",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7edc98b37d4b3249606d5234d637ca0946659285b28e0c638611a8bc9f3cc568",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/southeast-above.png",
+      "shots/northwest-above.png",
+      "shots/south.png",
+      "shots/west-street.png"
+    ],
+    "notes": "The blunt tower with its notched roof, the three parallel roofs, transept, stepped pinnacle gables and the slim turrets stand clear and closed from every side; no holes, no flicker lines, no floating parts."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b93118a139b0d82c8da7c6bbf21eb7212f0a384325d41104e8e7f6ff987808a2",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/southeast-above.png",
+      "shots/shared/northwest-above.png",
+      "shots/shared/south.png",
+      "shots/shared/west-street.png"
+    ],
+    "notes": "With the shared surfaces the walls read as red brick with pale string courses, the roofs as tiled planes in a lighter red, five spires in green copper and the northern turrets with tiled caps; window tracery stays legible."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:469ceea1cb5fa98633fc6946672cf98fbab28cd42b9037eeb24f0878f0684e2a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/southeast-above.png",
+      "medium-fi/northwest-above.png",
+      "medium-fi/south.png",
+      "medium-fi/west-street.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Outline, roofs and turrets stay the same through all levels. The skyline level has plain walls without windows, which only the block-distance comparison shows; from district on the tall dark windows are there, then tracery, gables and string courses. Noon and late frames stay readable."
+  },
+  "captureReportHash": "sha256:7edc98b37d4b3249606d5234d637ca0946659285b28e0c638611a8bc9f3cc568",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole church with tower, hall nave, transept, choir, turrets, flèches, porches and low annexes. The Royal Chapel beside it and the houses round the square are outside the model.",
+    "notes": "Compared with the open photograph of the north side: tower stages with paired louvred openings, clock in the transept gable between two brick turrets with tiled caps, five nave windows, battlements over the wall and the green spire at the choir's corner agree in place and proportion. Small annexes and tracery are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Flickr (CC0) and Commons (CC BY, CC BY-SA, public domain), OpenStreetMap outline and building parts; listed in reference-rights/open-review.md and the README."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:30a5a7d4188817fad3df92a4c9768d6e6efc6280815d6869276ebf2d01fcbd28",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:21f0975195c4e367340e946a66d21ee4e06336a60d66d0ea4ec5c4cde101a916",
+        "bytes": 61800,
+        "gzipBytes": 15678,
+        "triangles": 751,
+        "cpuBytes": 56816,
+        "gpuBytes": 56816,
+        "errorMeters": 1.6,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:08373c8509986cf5e37e545144b7f36567aba0b30fba6f1e00fe78a96653eca5",
+        "bytes": 227092,
+        "gzipBytes": 48589,
+        "triangles": 2788,
+        "cpuBytes": 218696,
+        "gpuBytes": 218696,
+        "errorMeters": 0.7,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8d4c17d1e2c27bf58f05f8b606f9b7da074c56e1a8bd30211b8d89803a84c581",
+        "bytes": 1026228,
+        "gzipBytes": 221176,
+        "triangles": 14534,
+        "cpuBytes": 1017812,
+        "gpuBytes": 1017812,
+        "errorMeters": 0.25,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:1e98d9ef80f5240c5a896aea02e938a88a2149f9b76b04f5126c737ead4885e4",
+        "bytes": 2050424,
+        "gzipBytes": 445955,
+        "triangles": 28755,
+        "cpuBytes": 2041948,
+        "gpuBytes": 2041948,
+        "errorMeters": 0.05,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/southeast-above.png, medium-fi/northwest-above.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The farthest level shows plain walls without windows.",
+    "Heights come from photographs and may be half a metre off; the north-east annex and the porches are schematic."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:4739a10f297e9ee9e19688e9dba2c16f0c6a357af8ef1594107e3ce54abc920e",
+    "sourceHash": "sha256:6e36fee6bc81dd3ba7a3d9934e4302eaf6ad7c20997a692e0f179fe5987fe64e",
+    "runtimeHash": "sha256:8bf5953b823e162bded2f758e852450f7a2d70d1153bbcdb737f12807b837e88",
+    "placementHash": "sha256:ebdcb19d4db021f7dc3cf734f5324467916ef5fb58f4ef8ec72240bb856032e9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "st.marys.church.gdansk",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:dd58b94264f4da80de64a51a220a6a6a623f82efca8f4df2a2f42a0460cebcd5",
+    "notes": "The plan drawing shows tower, nave, transept and choir on their mapped parts (overlap 0.961, centre 0.4 m off), with the houses of the square untouched and no generic mapped building left inside. The rim lies 1.2 m in the ground everywhere on the authored ground at 11.1 m and nothing floats. No street for cars crosses the walls; two mapped footpaths reach about 5 m into the outline at its edge."
+  }
+}

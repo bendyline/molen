@@ -13,67 +13,102 @@
   "sourceFacts": {
     "architecturalHeightMeters": 82.47,
     "aboveGroundFloors": 23,
-    "footprintNodeCount": 29
+    "footprintNodeCount": 29,
+    "rooms": 297,
+    "opened": 2005
   },
-  "visualBrief": "Tall limestone-clad tower ascending through several setbacks. Vertical paired window bays and recessed terraces. Long low podium matching the mapped hotel outline.",
+  "visualBrief": "Pale stone hotel tower on a T-shaped plan. Its west, east and north arms step down twice, each step with a low coping and small square openings, blind end walls with one narrow window strip, and long sides of green windows in pairs. Toward the river a green glass centre between balconies stands over two curved porch roofs on columns; two porticos close the stone base, and a low range with the entrance hall lies in the north.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local axes preserve the full mapped ring. Local +Z faces the southern approach.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z faces south to the river and the street. The entrance hall opens to the east.",
+    "origin": "Published map reference point; y 0 is the floor of the porticos and of the entrance hall"
   },
   "referencePages": [
     "https://www.openstreetmap.org/way/843657651",
-    "https://commons.wikimedia.org/wiki/File:Four_seasons_Hotel.jpg",
-    "https://www.fourseasons.com/four_seasons_damascus/",
-    "https://www.openstreetmap.org/way/843657651",
-    "https://whc.unesco.org/document/115896"
+    "https://www.openstreetmap.org/way/1244810459",
+    "https://commons.wikimedia.org/wiki/File:06-2015-05-08_%D9%81%D9%86%D8%AF%D9%82_%D8%A7%D9%84%D9%81%D8%B5%D9%88%D9%84_%D8%A7%D9%84%D8%A7%D8%B1%D8%A8%D8%B9%D8%A9.jpg",
+    "https://commons.wikimedia.org/wiki/File:Barada_River_and_Four_Seasons_Hotel_in_Damascus.jpg",
+    "https://commons.wikimedia.org/wiki/File:Damascus_For-Seasons_hotel1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Damascus_Four_Seasons_Hotel_5653.jpg",
+    "https://commons.wikimedia.org/wiki/File:Damascus_Four_Seasons_Hotel_5654.jpg",
+    "https://en.wikipedia.org/wiki/Four_Seasons_Hotel_Damascus"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from the mapped outlines, published facts and openly licensed photographs.",
   "limitations": [
-    "The podium perimeter derives from the 29-node mapped building way. Tower setbacks and balcony depths are image-informed approximations. The former Four Seasons operator no longer manages the property."
+    "The base follows two mapped outlines. The arms, storeys and openings were measured in three photographs and scaled to the published height; the upper walls are good to about a meter.",
+    "The rear and west sides of the northern range are not seen in any open photograph and are plain walls. Lettering, planting and the fountain are left out.",
+    "The former Four Seasons operator no longer manages the property."
   ],
   "qaCameras": [
     {
-      "name": "tower and south podium",
+      "name": "river-front",
       "position": [
-        76,
-        67,
-        99
+        10,
+        2,
+        92
       ],
       "lookAt": [
-        0,
-        39,
-        0
+        1,
+        35,
+        8
       ],
-      "fov": 40
+      "fov": 56
     },
     {
-      "name": "rear setbacks",
+      "name": "western-steps-and-river-side",
       "position": [
-        -68,
-        61,
-        -98
+        -150,
+        30,
+        80
       ],
       "lookAt": [
         0,
-        40,
-        0
+        38,
+        -4
       ],
-      "fov": 42
+      "fov": 38
     },
     {
-      "name": "lower grid",
+      "name": "entrance-hall-and-northern-arm",
       "position": [
-        24,
-        18,
-        56
+        70,
+        14,
+        -62
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        6,
+        32,
+        -10
       ],
-      "fov": 43
+      "fov": 62
+    },
+    {
+      "name": "roof-domes-from-the-north-west",
+      "position": [
+        -110,
+        75,
+        -125
+      ],
+      "lookAt": [
+        -4,
+        30,
+        -14
+      ],
+      "fov": 46
+    },
+    {
+      "name": "river-porches",
+      "position": [
+        22,
+        9,
+        48
+      ],
+      "lookAt": [
+        1,
+        12,
+        8
+      ],
+      "fov": 54
     }
   ],
   "runtimeLodOverlay": {
@@ -112,7 +147,7 @@
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "blue-green hotel windows",
+            "name": "green hotel windows and shaded openings",
             "slot": "window",
             "roughness": 0.42,
             "metallic": 0.04
@@ -122,20 +157,20 @@
     }
   },
   "size": [
-    65.61936569213867,
-    84.67000126838684,
-    45.011735916137695
+    78.01765441894531,
+    86.97000122070312,
+    97.0531005859375
   ],
   "actualBounds": {
     "min": [
-      -33.78187942504883,
-      -2.200000047683716,
-      -23.492576599121094
+      -39.811302185058594,
+      -4.5,
+      -71.3031005859375
     ],
     "max": [
-      31.837486267089844,
+      38.20635223388672,
       82.47000122070312,
-      21.5191593170166
+      25.75
     ]
   },
   "sharedSurfaces": [
@@ -161,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 11472,
-    "vertices": 22794,
+    "triangles": 6313,
+    "vertices": 12651,
     "materials": 5,
-    "bytes": 961532,
-    "sha256": "sha256:e163ef5eafa2f9e1094bb1755646823b26d6def648883ec92a2fbc2ecbea3e96"
+    "bytes": 534464,
+    "sha256": "sha256:68a14e52dd3c5863b9f1d412dafd4b0736c40554df8b0b2b7306350bfb52b355"
   }
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.30_rockefeller_plaza",
-  "inputHash": "sha256:be964466b7fe090f38f6d98173dcf722e9b8c64bd5cf9a6df21ff299494ea720",
-  "placementHash": "sha256:7c4615424bcdb79d9bde43ac843560884b7d6be54d46066df9f7d0345975d57c",
+  "inputHash": "sha256:677a586ae0b0db6af97bd3ad7f4b184c8ac48ee78839df3fd852c135a078dda3",
+  "sourceHash": "sha256:0e3e802666d2e66c7f60491036b23804e6b528302a49426188abc088f23be4fb",
+  "runtimeHash": "sha256:d9b9b05c162e9e4443bb2246d2f66cf8e4d2f3597f7348aba8bd3179a0f99083",
+  "placementHash": "sha256:6e267a6fe48cffd5cbe19d332e5a16cd9c94cc381b3f7a8da4b7dd1c6c5d45bd",
   "entry": {
     "id": "30.rockefeller.plaza",
     "title": "30 Rockefeller Plaza",
@@ -19,11 +21,137 @@
       "wikidata": "Q680614",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/487519790",
-    "note": "Fresh OSM API 2026-10-10 confirms exact Q680614 whole outline way487519790 and all fourteen source building parts unchanged. Native +X points east-southeast toward Rockefeller Plaza, native -X toward Sixth Avenue, +Z toward49th Street and -Z toward50th Street. The independently described main east portal in the LPC report resolves the signed long axis; mapped tower occupies the eastern end and low western wing the opposite end. The mapped base10m height is not substituted for the259.08m architectural crown. Retained anchor/heading use no scale change. Accepted map/reconstruction tolerance2m/1degree; groundY0 is an entry contact datum. Absolute street slope and elevation are unmeasured; footprint replacement disabled. Separate rink/Channel Gardens and other Center buildings remain outside this asset. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API 2026-10-10 confirms exact Q680614 whole outline way487519790 and all fourteen source building parts unchanged. Native +X points east-southeast toward Rockefeller Plaza, native -X toward Sixth Avenue, +Z toward49th Street and -Z toward50th Street. The independently described main east portal in the LPC report resolves the signed long axis; mapped tower occupies the eastern end and low western wing the opposite end. The mapped base10m height is not substituted for the259.08m architectural crown. Retained anchor/heading use no scale change. Accepted map/reconstruction tolerance2m/1degree; groundY0 is an entry contact datum. Absolute street slope and elevation are unmeasured. Separate rink/Channel Gardens and other Center buildings remain outside this asset. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "30.rockefeller.plaza",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "30.rockefeller.plaza",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -29.4,
+    "baseElevation": 19.09,
+    "groundAtAnchor": 19.09,
+    "siteGrades": [],
+    "planM2": 9251,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.983,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/487519790",
+          "id": 35184859608622,
+          "areaM2": 9093,
+          "covered": 1
+        },
+        {
+          "osm": "way/771918436",
+          "id": 35185144007268,
+          "areaM2": 9093,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341279",
+          "id": 35184517430111,
+          "areaM2": 3442,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341265",
+          "id": 35184517430097,
+          "areaM2": 3007,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341256",
+          "id": 35184517430088,
+          "areaM2": 2871,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341286",
+          "id": 35184517430118,
+          "areaM2": 2806,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341288",
+          "id": 35184517430120,
+          "areaM2": 2746,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341276",
+          "id": 35184517430108,
+          "areaM2": 2700,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341282",
+          "id": 35184517430114,
+          "areaM2": 2611,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341264",
+          "id": 35184517430096,
+          "areaM2": 2573,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341268",
+          "id": 35184517430100,
+          "areaM2": 2566,
+          "covered": 1
+        },
+        {
+          "osm": "way/145341275",
+          "id": 35184517430107,
+          "areaM2": 2469,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.05,
+      "gapP95": -0.85,
+      "gapMax": -0.78,
+      "zeroMin": -1.44,
+      "zeroP50": -0.05,
+      "zeroMax": 1.22,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 19.01,
+      "groundAtAnchor": 19.01,
+      "gapP50": -2.01,
+      "gapMax": -0.85,
+      "zeroMin": -1.37,
+      "zeroP50": -0.01,
+      "zeroMax": 1.15,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan fills way 487519790 (9,093 m2, overlap 0.98, centers 0.1 m apart). That outline and its mapped parts go; the neighbors stay and no road enters. The model's zero is one floor level for the whole block, while the ground falls about 2 m from Rockefeller Plaza to Sixth Avenue. Mended on 24 December: a granite base now goes 2 m below zero under all walls, and the portal on Sixth Avenue stands on piers of it. Before, 34 percent of the rim hung, up to 1.22 m on the planet terrain and 1.15 m on the regional one. Now the foot is at least 0.78 m below the planet terrain and 0.85 m below the regional one, and nothing floats; the viewer's drawn ground gives the same figures within 0.01 m. A view in the explorer from Sixth Avenue shows a closed dark base from the pavement to the doors. Uncertain, because the model has only one floor level: the Sixth Avenue doors stand 1.0 to 1.1 m above the pavement, and on Rockefeller Plaza the ground stands 1.1 to 1.3 m up the main doors."
 }

@@ -1,8 +1,8 @@
 /**
  * Berlin Victory Column (Heinrich Strack, 1864-1873; moved to the Grosser Stern and raised in 1938-1939): the round
  * stepped terrace, the red granite plinth with its bronze reliefs, the open round hall of sixteen columns before the
- * mosaic, the four fluted sandstone drums with their gilded gun barrels, the eagle capital with the gilt railing of
- * the viewing platform, and Friedrich Drake's gilded Victoria with wreath and standard.
+ * mosaic, the four fluted sandstone drums with their gilded gun barrels and laurel, the eagle capital with the gilt
+ * railing of the viewing platform, and Friedrich Drake's gilded Victoria with wreath and standard.
  *
  * Frame (footprint.json): the column's axis is the origin, +Z is the way Victoria looks, west along the Strasse des
  * 17. Juni; +X is the south side with the entrance. Plan from Berlin's orthophoto and the map's rings, heights from
@@ -38,11 +38,12 @@ const GRANITE = rgb('9a5d50'),
   PILLAR = rgb('a87565'),
   PAVING = rgb('cfc7b5'),
   RISER = rgb('b3aa97');
-const SAND = rgb('9c917a'),
+const SAND = rgb('928973'),
   SAND_LIGHT = rgb('b0a68e'),
-  SAND_DARK = rgb('7a705d');
+  SAND_DARK = rgb('686051');
 const GOLD = rgb('e3b03a'),
-  GOLD_DARK = rgb('b9892a');
+  GOLD_DARK = rgb('b9892a'),
+  GOLD_FEATHER = rgb('d2a033');
 const RELIEF = rgb('3f4240'),
   RELIEF_LIGHT = rgb('545852'),
   LEAD = rgb('6d7476'),
@@ -260,11 +261,11 @@ function column(out, detail) {
       R = shaft(top);
     if (detail < 2) {
       turn(out, 'stone', O, [[r, y], [R, top]], n, SAND);
-      if (detail > 0) turn(out, 'gold', O, [[r, y + 0.1], [r + 0.2, y + 0.2], [r + 0.2, y + 2], [r - 0.02, y + 2.1]], n, GOLD);
-      else turn(out, 'gold', O, [[r + 0.02, y + 0.1], [r + 0.2, y + 1], [r - 0.04, y + 2.1]], n, GOLD);
+      if (detail > 0) turn(out, 'gold', O, [[r, y + 0.4], [r + 0.2, y + 0.5], [r + 0.2, y + 2], [r - 0.02, y + 2.1]], n, i === 3 ? GOLD_DARK : GOLD);
+      else turn(out, 'gold', O, [[r + 0.02, y + 0.1], [r + 0.2, y + 1], [r - 0.04, y + 2.1]], n, i === 3 ? GOLD_DARK : GOLD);
       continue;
     }
-    // A plain ring, twenty flutes, a ring again; in each flute a gilded barrel stands on the lower ring.
+    // A plain ring, twenty flutes, a ring again.
     turn(out, 'stone', O, [[r + 0.02, y], [r + 0.22, y + 0.08], [r + 0.22, y + 0.38], [r - 0.2, y + 0.42]], n, SAND_LIGHT);
     turn(out, 'stone', O, [[R - 0.2, top - 0.5], [R + 0.04, top - 0.45], [R + 0.04, top - 0.1], [R, top]], n, SAND_LIGHT);
     const Ya = y + 0.42,
@@ -281,12 +282,32 @@ function column(out, detail) {
       turn(out, 'stone', O, [[shaft(Yb) - 0.2, Yb - 0.02], [shaft(Yb) + 0.01, Yb - 0.02], [shaft(Yb) + 0.01, Yb]], 60, SAND_LIGHT);
     } else turn(out, 'stone', O, [[shaft(Ya), Ya], [shaft(Yb), Yb]], n, SAND);
     const g = shaft(y + 1);
-    turn(out, 'gold', O, [[g - 0.1, y + 0.4], [g + 0.2, y + 0.42], [g + 0.2, y + 0.75], [g - 0.1, y + 0.8]], detail === 3 ? 60 : 20, GOLD_DARK);
+    // In each flute of the three lower drums stands a gilded gun barrel with a laurel wreath, in the lowest one with
+    // garlands from barrel to barrel; in the flutes of the top drum hangs a rod of laurel.
+    const spot = (k, q) => [Math.cos(((k * 3 + 1) / 60) * TAU) * q, Math.sin(((k * 3 + 1) / 60) * TAU) * q];
+    if (i === 0 && detail === 2) turn(out, 'gold', O, [[g - 0.1, y + 0.85], [g + 0.2, y + 0.9], [g + 0.2, y + 1.15], [g - 0.1, y + 1.2]], 20, GOLD_DARK);
     for (let k = 0; k < 20; k++) {
-      const a = ((k * 3 + 1) / 60) * TAU,
-        c = [Math.cos(a) * (g + 0.02), Math.sin(a) * (g + 0.02)];
-      if (detail === 2) turn(out, 'gold', c, [[0.24, y + 0.6], [0.13, y + 2.1], [0, y + 2.4]], 3, GOLD, { from: a });
-      else turn(out, 'gold', c, [[0.24, y + 0.78], [0.24, y + 1.15], [0.17, y + 1.25], [0.13, y + 2.05], [0.2, y + 2.12], [0.2, y + 2.25], [0, y + 2.4]], 6, GOLD, { from: a });
+      const from = { from: ((k * 3 + 1) / 60) * TAU },
+        c = spot(k, g + 0.04);
+      if (i === 3) {
+        if (detail === 2) turn(out, 'gold', c, [[0, y + 0.45], [0.17, y + 0.8], [0.15, y + 1.7], [0, y + 2.15]], 3, GOLD, from);
+        else turn(out, 'gold', c, [[0, 0.45], [0.13, 0.55], [0.19, 0.7], [0.12, 0.8], [0.2, 0.95], [0.12, 1.05], [0.19, 1.2], [0.12, 1.3], [0.18, 1.45], [0.11, 1.55], [0.16, 1.7], [0.09, 1.8], [0.13, 1.95], [0, 2.15]].map(([q, h]) => [q, y + h]), 5, GOLD, from);
+        continue;
+      }
+      if (detail === 2) {
+        turn(out, 'gold', c, [[0.24, y + 0.5], [0.13, y + 2.1], [0, y + 2.35]], 3, GOLD, from);
+        continue;
+      }
+      turn(out, 'gold', c, [[0, y + 0.5], [0.18, y + 0.5], [0.18, y + 1.12], [0.145, y + 1.2], [0.125, y + 2.1], [0.17, y + 2.15], [0.17, y + 2.28], [0, y + 2.32]], 6, GOLD, from);
+      turn(out, 'gold', c, [[0.15, y + 0.98], [0.3, y + 1.03], [0.33, y + 1.14], [0.27, y + 1.24], [0.14, y + 1.26]], 7, GOLD_DARK, from);
+      if (i > 0) continue;
+      const [a, b] = [spot(k, g + 0.2), spot(k + 1, g + 0.2)];
+      const at = (t) => {
+        const [px, pz] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
+          q = (g + 0.2) / Math.hypot(px, pz);
+        return [px * q, y + 1.1 - 1.5 * t * (1 - t), pz * q];
+      };
+      for (const [t, T] of [[0.12, 0.38], [0.38, 0.62], [0.62, 0.88]]) beam(out, 'gold', at(t), at(T), 0.17, 0.17, GOLD);
     }
   }
   // The capital of eagles under an eight-sided slab.
@@ -342,12 +363,16 @@ function railing(out, detail) {
 
 const V = 55; // where she stands
 
-/** Elliptical rings [y, x, z, radius x, radius z] joined up into cloth with `folds` pleats. */
+/**
+ * Elliptical rings [y, x, z, radius x, radius z, depth, drop] joined up into cloth: `folds` pleats of uneven
+ * depth that lean round the body on their way down, and a hem that hangs lower at every ridge by `drop`.
+ */
 function cloth(out, rings, n, folds, color) {
-  const at = ([y, x, z, a, b, depth = 0], i) => {
+  const at = ([y, x, z, a, b, depth = 0, drop = 0], i) => {
     const t = (i / n) * TAU,
-      k = 1 + depth * Math.cos(folds * t);
-    return [x + a * k * Math.cos(t), V + y, z + b * k * Math.sin(t)];
+      w = Math.cos(folds * t + y * 0.35) * (0.72 + 0.28 * Math.cos(3 * t + 1)),
+      k = 1 + depth * w;
+    return [x + a * k * Math.cos(t), V + y - drop * w, z + b * k * Math.sin(t)];
   };
   for (let j = 0; j + 1 < rings.length; j++)
     for (let i = 0; i < n; i++) {
@@ -358,24 +383,50 @@ function cloth(out, rings, n, folds, color) {
   fan(out, 'gold', Array.from({ length: n }, (_, i) => at(rings.at(-1), n - i)), color);
 }
 
+/** A bent arm: rounds of `n` corners along the points, thinner toward the hand. */
+function limb(out, points, radii, n) {
+  const sub = (a, b) => a.map((v, i) => v - b[i]),
+    unit = (a) => a.map((v) => v / Math.hypot(...a)),
+    cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const rings = points.map((c, i) => {
+    const w = unit(sub(points[Math.min(i + 1, points.length - 1)], points[Math.max(i - 1, 0)])),
+      u = unit(cross([0.3, 0.1, 1], w)),
+      v = cross(w, u);
+    return Array.from({ length: n }, (_, k) => {
+      const t = (k / n) * TAU;
+      return c.map((q, j) => q + radii[i] * (u[j] * Math.cos(t) + v[j] * Math.sin(t)));
+    });
+  });
+  for (let i = 0; i + 1 < rings.length; i++)
+    for (let k = 0; k < n; k++) {
+      const m = (k + 1) % n;
+      tri(out, 'gold', rings[i][k], rings[i][m], rings[i + 1][m], GOLD);
+      tri(out, 'gold', rings[i][k], rings[i + 1][m], rings[i + 1][k], GOLD);
+    }
+  fan(out, 'gold', rings[0].slice().reverse(), GOLD);
+  fan(out, 'gold', rings.at(-1), GOLD);
+}
+
 function victoria(out, detail) {
-  const n = pick(detail, 5, 8, 14, 36);
-  const p = detail === 3 ? 0.07 : detail === 2 ? 0.04 : 0;
-  // Skirt blown back and out, overskirt, waist, breast, shoulders.
+  const n = pick(detail, 5, 8, 22, 66);
+  const p = detail === 3 ? 0.13 : detail === 2 ? 0.07 : 0,
+    d = detail === 3 ? 0.13 : 0;
+  // Skirt blown back and out over the striding legs, the overfold with its wavy hem, girdle, breast, shoulders.
   const gown = [
-    [-0.02, 0.1, -0.3, 1.95, 1.85, p],
-    [0.3, 0.12, -0.35, 2.15, 2, p],
-    [1.2, 0.08, -0.2, 1.72, 1.6, p],
-    [2.3, 0, -0.1, 1.45, 1.3, p],
-    [3.05, 0, 0, 1.5, 1.25, p],
-    [3.15, 0, 0, 1.2, 1.05, p],
-    [4.8, 0, 0, 0.92, 0.8, p / 2],
-    [5.9, 0, 0.04, 1.08, 0.9, 0],
-    [6.7, 0, 0, 1.12, 0.68, 0],
-    [7.02, 0, 0, 0.5, 0.42, 0],
-    [7.2, 0, 0, 0.32, 0.32, 0],
+    [0.02, 0.05, -0.35, 1.9, 1.8, p, 0],
+    [0.35, 0.05, -0.4, 1.98, 1.95, p, 0],
+    [1.3, 0.05, -0.2, 1.66, 1.62, p, 0],
+    [2.35, 0, -0.02, 1.4, 1.32, p * 0.9, 0],
+    [2.95, 0, 0, 1.44, 1.28, p, d],
+    [3.02, 0, 0, 1.3, 1.14, p, d],
+    [4.75, 0, 0, 0.93, 0.8, p * 0.6, 0],
+    [4.9, 0, 0, 0.98, 0.85, p * 0.4, 0],
+    [5.9, 0, 0.06, 1.05, 0.9, p * 0.25, 0],
+    [6.65, 0, 0, 1.12, 0.68, 0, 0],
+    [7, 0, 0, 0.52, 0.42, 0, 0],
+    [7.2, 0, 0, 0.32, 0.32, 0, 0],
   ];
-  cloth(out, detail < 2 ? [0, 2, 6, 8, 10].map((i) => gown[i]) : gown, n, 9, GOLD);
+  cloth(out, detail < 2 ? [0, 2, 6, 9, 11].map((i) => gown[i]) : gown, n, 11, GOLD);
   const m = pick(detail, 4, 5, 8, 16);
   turn(out, 'gold', [0, 0.05], detail < 2 ? [[0.3, V + 7.1], [0.52, V + 7.7], [0, V + 8.4]] : [[0.3, V + 7.1], [0.45, V + 7.3], [0.5, V + 7.65], [0.6, V + 7.72], [0.55, V + 8], [0.34, V + 8.3], [0, V + 8.42]], m, GOLD);
   if (detail > 1) {
@@ -390,6 +441,7 @@ function victoria(out, detail) {
   for (const s of SIDES) wing(out, s, detail);
   // Right arm up with the laurel wreath; left hand on the standard with the iron cross.
   const arm = (points, w) => {
+    if (detail > 1 && w[0] > 0.3) return limb(out, points.map(([x, y, z]) => [x, y + V, z]), [w[0] / 2, w[0] * 0.42, w[1] * 0.38], detail === 3 ? 10 : 6);
     for (let i = 0; i + 1 < points.length; i++) beam(out, 'gold', points[i].map((v, k) => (k === 1 ? v + V : v)), points[i + 1].map((v, k) => (k === 1 ? v + V : v)), w[i], w[i], GOLD);
   };
   arm([[-0.85, 6.45, 0.05], [-1.85, 7.2, 0.4], [-2.3, 8.7, 0.6]], [0.58, 0.42]);
@@ -433,8 +485,8 @@ function wing(out, s, detail) {
     const F = [at(a, -thick), at(c, -thick), at(d, -thick - lap), at(b, -thick - lap)],
       G = [at(a, thick), at(c, thick), at(d, thick - lap), at(b, thick - lap)];
     for (const [p, q, r] of [[0, 1, 2], [0, 2, 3]]) {
-      face([F[p], F[q], F[r]], i % 2 ? GOLD : GOLD_DARK);
-      face([G[p], G[r], G[q]], i % 2 ? GOLD : GOLD_DARK);
+      face([F[p], F[q], F[r]], i % 2 ? GOLD : GOLD_FEATHER);
+      face([G[p], G[r], G[q]], i % 2 ? GOLD : GOLD_FEATHER);
     }
     for (const [p, q] of [[1, 0], [2, 1], [3, 2], [0, 3]]) {
       face([F[p], F[q], G[q]], GOLD);

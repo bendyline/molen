@@ -14,7 +14,7 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 import { abox, facade, fan, lathe, quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  marble: { slot: 'wall', graph: 'stone_limestone_weathered', roughness: 0.88 },
+  marble: { slot: 'wall', graph: 'stone_marble', roughness: 0.84 },
   relief: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.9 },
   bronze: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.65, metallic: 0.15 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.75 },
@@ -28,6 +28,7 @@ const MARBLE = rgb('cfc3b0'),
   FIGURE = rgb('c4b69f'),
   FIGURE2 = rgb('d7cab5'),
   SHADE = rgb('ab9d87'),
+  GROUND = rgb('bfb29c'), // of the reliefs
   SOOT = rgb('8f8574'),
   INK = rgb('7c705f'),
   BRONZE = rgb('62776f'),
@@ -180,7 +181,7 @@ function shaft(out, detail) {
   lathe(out, 'marble', [0, 0], Array.from({ length: rows + 1 }, (_, i) => {
     const y = SHAFT + ((NECK - SHAFT) * i) / rows;
     return s(y, radius(y));
-  }), sides, detail > 1 ? SHADE : MARBLE, { capTop: false });
+  }), sides, detail > 1 ? GROUND : MARBLE, { capTop: false });
   // Echinus with its egg moulding, and the platform.
   const lid = TOP - 0.62;
   if (detail < 2) lathe(out, 'marble', [0, 0], [s(NECK, 1.72), s(lid, 2.4)], sides, WORN, { capTop: false });

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tuti_suspension_bridge",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:7bdfa6da0caf37f628135ce948fc1c58eac0ed6f702cc6b974b9564ad26f9e98",
+  "sourceHash": "sha256:25347b3390dd8995a46aeb7a9e558fefa50a2d6234f5cdff7e1df8024643b0ed",
+  "runtimeHash": "sha256:98561864175e4c1c67e9a8bcd54f705ffdd9ec787de1ad4f1ee58d0e6af67346",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3723c3f5743bd9fa0d5b734e760e89a37a01d4b357661b330c23efe73963c2c1",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-hotel-side.png",
+      "shots/from-the-island-bank.png",
+      "shots/portal-on-the-deck.png"
+    ],
+    "notes": "The view from the hotel side matches the photograph taken from there: leaning legs with an arched beam, pale saddles, straight backstays that end on blocks, cables that sag to the rail in the middle, the yellow and black median and the stairs beside the near leg. From the island bank the blue-gray girder with its cream edge rises to the middle, and the second beam shows below the deck. The turntable shows the curve of the southern ramp."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:019218ea5f1132de983c5d6b6e5293b3c3f0c1fa54853802d1a84194d4cc4d48",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-hotel-side.png",
+      "shots/shared/from-the-island-bank.png",
+      "shots/shared/portal-on-the-deck.png"
+    ],
+    "notes": "Legs and ramps are sand colored with a fine concrete grain, the girder is pale blue-gray, and the cables and deck edge are cream. The cross girders are dark in the shade below the deck. Thin hangers stay readable near the towers and fade in the far half."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e84a3ae25da84f53add0ae636279339e4d2424107e9fd752e8ee63c52a0ebc2e",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-hotel-side.png",
+      "medium-fi/from-the-island-bank.png",
+      "medium-fi/portal-on-the-deck.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street and block views show portals, cables, median and rails at noon and late. The district level keeps one hanger instead of each pair. The skyline level keeps both portals, the full cable line and the ramps, and drops the median, lamps and the short hangers in the middle. The outline does not jump between the levels."
+  },
+  "captureReportHash": "sha256:3723c3f5743bd9fa0d5b734e760e89a37a01d4b357661b330c23efe73963c2c1",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole bridge between Khartoum and Tuti Island with both portals, cables, deck, stairs and walled ramps",
+    "notes": "Main span, side spans, tower height, deck width and cable size are published, and the plan is mapped. The deck height, the slope of the ramps and the lean of the legs are measured in photographs and may be 2 m off in height. Walls under the ramp in Khartoum behind the riverside street are assumed."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five photographs from Wikimedia Commons (CC BY 2.0, CC BY 3.0 and CC BY-SA 4.0), figures from a university survey, and OpenStreetMap. Other pages of the first draft were not used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d6524731672f473e85da39659dc7dc64e3d224d1ad6bdc36c2e68cd75fbfc5dc",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:7fb7879b190874f6ae2133fd69b6163738de32826fa078a7bf4e2d8835710f65",
+        "bytes": 52620,
+        "gzipBytes": 11575,
+        "triangles": 620,
+        "cpuBytes": 47712,
+        "gpuBytes": 47712,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4cba7cd255159cab1c15fb3a04ea01476cad07485f1e1b1d7cc1a2149e7734c0",
+        "bytes": 198324,
+        "gzipBytes": 44129,
+        "triangles": 2586,
+        "cpuBytes": 193356,
+        "gpuBytes": 193356,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:0ddb4ee25b47c5dac6f66a7888d41ae2c14894cf23bd6f44f05b8b4758428660",
+        "bytes": 1330124,
+        "gzipBytes": 255914,
+        "triangles": 15776,
+        "cpuBytes": 1327488,
+        "gpuBytes": 1327488,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:0ddb4ee25b47c5dac6f66a7888d41ae2c14894cf23bd6f44f05b8b4758428660",
+        "bytes": 1330124,
+        "gzipBytes": 255914,
+        "triangles": 15776,
+        "cpuBytes": 1327488,
+        "gpuBytes": 1327488,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/from-the-hotel-side.png, shots/shared/from-the-island-bank.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Deck heights are measured in photographs, not published.",
+    "The street below the southern side span has less clearance than in reality because of the open terrain.",
+    "Advertising boards on the parapet are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:7bdfa6da0caf37f628135ce948fc1c58eac0ed6f702cc6b974b9564ad26f9e98",
+    "sourceHash": "sha256:25347b3390dd8995a46aeb7a9e558fefa50a2d6234f5cdff7e1df8024643b0ed",
+    "runtimeHash": "sha256:98561864175e4c1c67e9a8bcd54f705ffdd9ec787de1ad4f1ee58d0e6af67346",
+    "placementHash": "sha256:a31c46d28990a0a376348cfaa2ca239e05f60e0ac71f1b3d10449571853302ed",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "tuti.suspension.bridge",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:330d8568448025659c9770d6f033b41d338c67c0de376c7952b0674f8ca00197",
+    "notes": "The deck follows both mapped carriageways over the river, up to the bend at the northern end and round the curve in Khartoum. The towers stand on the two banks, where the mapped footways and stairs end. The mapped bridge lines are replaced, and one mapped generic hut of 31 square metres under the northern side span goes away with replaceFootprint. Towers, blocks and ramps reach into the ground on both terrains; the dots mark the open spans over the river and over the riverside street. The open terrain under the southern side span is too high, because it still contains the ramp, so the street passes with only about 2 to 3 m of clearance there."
+  }
+}

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.saint_isaacs_cathedral",
   "inputHash": "sha256:7303fe5877ae949a8cc2d84c6a27c8b73802712c64f1e784ed9eb67122c30122",
-  "placementHash": "sha256:8da3be4c42e6b5753b735d7485989c7be591ed026bf139bf5ae0146491438d0d",
+  "sourceHash": "sha256:702ae9c7d159cf8961a75fcc7ca81cc575f9f41bedb24cb0cceb9485e59fae78",
+  "runtimeHash": "sha256:e6b337b0009f44ca394f6a5e738f87ba07147b791d322ffd83228da6c58f2e34",
+  "placementHash": "sha256:a04b19b824ee8574a2e528e7e1c183560335723fe036450ffc76dac4dbdef790",
   "entry": {
     "id": "saint.isaacs.cathedral",
     "title": "Saint Isaac cathedral, five domes and four porticos",
@@ -12,8 +14,8 @@
       59.934092874
     ],
     "heading": 0,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 18.25,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q215423",
@@ -359,14 +361,6 @@
       "minimumCoverage": 0.995,
       "basis": "Q215423 plus named cathedral relation3229838/native52776561363086 and13 integral height-tagged parts. Four porticos and four corner-tower positions follow actual parts; dome center/radius follow relation3229897. Own14 records only. Existing reviewed map-axis anchor[30.30614274,59.934092874]. InternalX south-southeast along broad southwest facade; internalZ west-southwest toward its portico. +Y up, geometry baked into native east/south coordinates, heading0. Two nearby5m buildings remain independent."
     },
-    "terrainReference": {
-      "anchor": [
-        30.30529397724159,
-        59.93376137387606
-      ],
-      "modelHeight": 0,
-      "basis": "The 18.25 m local visualization grade follows the stable side-approach samples in the retained 6 m standard Terrarium grid. The grade follows all four porticos and blends into the surrounding street field. The mapped footprints, roads and water are retained."
-    },
     "bounds": [
       30.305152983885844,
       59.93361850154786,
@@ -376,7 +370,143 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/relation/3229838",
-    "note": "Q215423 plus named cathedral relation3229838/native52776561363086 and13 integral height-tagged parts. Four porticos and four corner-tower positions follow actual parts; dome center/radius follow relation3229897. Own14 records only. Existing reviewed map-axis anchor[30.30614274,59.934092874]. InternalX south-southeast along broad southwest facade; internalZ west-southwest toward its portico. +Y up, geometry baked into native east/south coordinates, heading0. Two nearby5m buildings remain independent. The 18.25 m local visualization grade follows the stable side-approach samples in the retained 6 m standard Terrarium grid. The grade follows all four porticos and blends into the surrounding street field. The mapped footprints, roads and water are retained. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Q215423 plus named cathedral relation3229838/native52776561363086 and13 integral height-tagged parts. Four porticos and four corner-tower positions follow actual parts; dome center/radius follow relation3229897. Own14 records only. Existing reviewed map-axis anchor[30.30614274,59.934092874]. InternalX south-southeast along broad southwest facade; internalZ west-southwest toward its portico. +Y up, geometry baked into native east/south coordinates, heading0. Two nearby5m buildings remain independent. The 18.25 m local visualization grade follows the stable side-approach samples in the retained 6 m standard Terrarium grid. The grade follows all four porticos and blends into the surrounding street field. The mapped footprints, roads and water are retained. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items. Height fixed at 18.25 m in the terrain's own vertical reference: the viewer reads a terrain reference before site grades, and \"Saint Isaac’s Cathedral approaches\" changes the ground here. Reference point 30.305294, 59.9337614, model height 0 m. The 18.25 m local visualization grade follows the stable side-approach samples in the retained 6 m standard Terrarium grid. The grade follows all four porticos and blends into the surrounding street field. The mapped footprints, roads and water are retained."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "saint.isaacs.cathedral",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saint.isaacs.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 18.25,
+    "groundAtAnchor": 18.25,
+    "siteGrades": [
+      "Saint Isaac’s Cathedral approaches"
+    ],
+    "planM2": 6564,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.966,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/3229838",
+          "id": 52776561363086,
+          "areaM2": 6337,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229899",
+          "id": 52776561363147,
+          "areaM2": 3565,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229897",
+          "id": 52776561363145,
+          "areaM2": 1107,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229898",
+          "id": 52776561363146,
+          "areaM2": 910,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229928",
+          "id": 52776561363176,
+          "areaM2": 637,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229926",
+          "id": 52776561363174,
+          "areaM2": 541,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229927",
+          "id": 52776561363175,
+          "areaM2": 522,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229922",
+          "id": 52776561363170,
+          "areaM2": 301,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229923",
+          "id": 52776561363171,
+          "areaM2": 198,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229925",
+          "id": 52776561363173,
+          "areaM2": 194,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229924",
+          "id": 52776561363172,
+          "areaM2": 189,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3229921",
+          "id": 52776561363169,
+          "areaM2": 186,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184413320656,
+        "osm": "way/41231824",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 58
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.25,
+      "groundAtAnchor": 18.25,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The standard terrain placed the model base at 40.22 m and varied by more than 20 m at the approaches. A local 18.25 m grade follows the stable side approaches and gives the four porticos a common plane. The selected grade blends into the retained terrain outside the forecourts. All 12 sampled stair-to-ground edge points reach this plane in all four levels. Close-up steps rise 16 cm per tread and the portico landing rises 1.28 m. The base height is now fixed at 18.25 m (the viewer had placed it at 37.37 m), because the viewer reads a terrain reference before the site grade; measured again on the graded ground: zero 0 to 0 m, largest gap -1.2 m."
 }

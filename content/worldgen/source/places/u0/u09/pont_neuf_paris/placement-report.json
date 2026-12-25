@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.pont_neuf_paris",
-  "inputHash": "sha256:966553eb82987be0153272a512c260c070abae1f1bb647e503261f8a0ad338fb",
-  "placementHash": "sha256:fca9bbba792c58d3a177e9f08ee3dddabee11d797c7f6d128cae802ef8943e3b",
+  "inputHash": "sha256:1c34ba9fa7cf2f4062290cee90f5505f0a7de965f1e45f0521ec247ca4b0a6d9",
+  "sourceHash": "sha256:10cc2fda8b561f888a5fb50f57be298cf9fa792af9f63b5618894a2ed28f5f63",
+  "runtimeHash": "sha256:8d2083752a17da927c7e0dee3484eb3d62b13f014f1c627b97bca6d204e062c8",
+  "placementHash": "sha256:51ae88f1e418c7199fb408f1de343c9426e88388d6cef979f02762dd7706c6be",
   "entry": {
     "id": "pont.neuf.paris",
     "title": "Pont Neuf, Paris",
@@ -140,13 +142,33 @@
           0
         ],
         [
-          -26,
-          8.7,
+          -34,
+          8.79,
           0
         ],
         [
+          -33.5,
+          7.8,
+          20.5
+        ],
+        [
+          -26,
+          7.8,
+          20.5
+        ],
+        [
           12,
-          8.7,
+          8.1,
+          20.5
+        ],
+        [
+          24.4,
+          8.1,
+          20.5
+        ],
+        [
+          25,
+          8.94,
           0
         ],
         [
@@ -193,15 +215,18 @@
       "includeConnectedApproaches": true,
       "approachFeatureIds": [
         35184425659620,
+        35184425659621,
+        35184425659622,
+        35184425659624,
         35184425663000,
         35184425663003,
+        35184425663004,
         35184425659617,
         35184891112487,
         35184425656760,
         35184425663011,
         35184392415355,
         35184413963610,
-        35184425659621,
         35184422150504,
         35184425699092,
         35184938527333,
@@ -219,7 +244,183 @@
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org",
-    "note": "Origin on the roadway by the island, +X to the right bank. replaceRoads takes the map's bridge roads, the roads and walks of the Place du Pont-Neuf and the paving off inside the bridge's outline and hands the deck heights to the streets. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Origin on the roadway by the island, +X to the right bank. replaceRoads takes the map's bridge roads, the roads and walks of the Place du Pont-Neuf and the paving off inside the bridge's outline and hands the deck heights to the streets: the arms at both quays, and the lower edge of the place where the streets of the island leave it. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "pont.neuf.paris",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pont.neuf.paris",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 61.9,
+    "baseElevation": 28.5,
+    "groundAtAnchor": 29.4,
+    "siteGrades": [
+      "pont_neuf_paris_right_bank",
+      "pont_neuf_paris_island",
+      "pont_neuf_paris_left_bank"
+    ],
+    "planM2": 8842,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.001,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": 34.9,
+      "buildings": [
+        {
+          "osm": "way/53569975",
+          "id": 35184425658807,
+          "areaM2": 89,
+          "covered": 0.17
+        },
+        {
+          "osm": "way/53569999",
+          "id": 35184425658831,
+          "areaM2": 222,
+          "covered": 0.05
+        },
+        {
+          "osm": "way/200452259",
+          "id": 35184572541091,
+          "areaM2": 9,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184425662995,
+        "osm": "way/53574163",
+        "kind": "tertiary",
+        "level": "bridge",
+        "insideM": 127
+      },
+      {
+        "id": 35185600939003,
+        "osm": "way/1228850171",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184551097183,
+        "osm": "way/179008351",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35185428855154,
+        "osm": "way/1056766322",
+        "kind": "corridor",
+        "level": "tunnel",
+        "insideM": 3
+      },
+      {
+        "id": 35185428855160,
+        "osm": "way/1056766328",
+        "kind": "crossing",
+        "level": "bridge",
+        "insideM": 11
+      },
+      {
+        "id": 35185428855161,
+        "osm": "way/1056766329",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 251
+      },
+      {
+        "id": 35184392415350,
+        "osm": "way/20326518",
+        "kind": "tertiary",
+        "level": "bridge",
+        "insideM": 96
+      },
+      {
+        "id": 35184929385998,
+        "osm": "way/557297166",
+        "kind": "tertiary",
+        "level": "bridge",
+        "insideM": 36
+      },
+      {
+        "id": 35184706959751,
+        "osm": "way/334870919",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 5
+      },
+      {
+        "id": 35185600939000,
+        "osm": "way/1228850168",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 25
+      },
+      {
+        "id": 35185055436507,
+        "osm": "way/683347675",
+        "kind": "residential",
+        "level": "bridge",
+        "insideM": 14
+      },
+      {
+        "id": 35185055740688,
+        "osm": "way/683651856",
+        "kind": "residential",
+        "level": "bridge",
+        "insideM": 14
+      },
+      {
+        "id": 35185057021457,
+        "osm": "way/684932625",
+        "kind": "crossing",
+        "level": "bridge",
+        "insideM": 22
+      },
+      {
+        "id": 35185057021458,
+        "osm": "way/684932626",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 254
+      }
+    ],
+    "roadsReplaced": 13,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.53,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.96,
+      "gapP95": 5.71,
+      "gapMax": 6.96,
+      "zeroMin": -8.01,
+      "zeroP50": -0.13,
+      "zeroMax": 1.2,
+      "floatingRimShare": 0.21
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 28.5,
+      "groundAtAnchor": 29.4,
+      "gapP50": -3,
+      "gapMax": 6.99,
+      "zeroMin": -8.01,
+      "zeroP50": -0.09,
+      "zeroMax": 1.2,
+      "floatingRimShare": 0.21
+    }
+  },
+  "notes": "Both arms cross the mapped river from quay to quay and the terrace lies on the root of the island's tip, with the statue on its mapped pedestal. Thirteen mapped roads and pavements are replaced by the deck. The rim above ground, up to 7 m, lies under the arches over the water. The place now meets the island streets 0.1 to 0.6 m above the drawn ground, where it stood about 1 m too high before."
 }

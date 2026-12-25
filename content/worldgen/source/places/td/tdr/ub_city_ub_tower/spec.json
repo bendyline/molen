@@ -9,7 +9,7 @@
     "longitude": 77.59586734999999,
     "latitude": 12.97290555
   },
-  "visualBrief": "Pale sandstone bays rise around recessed slate-blue glazing above a circular terrace. An angular bronze-gold crown and narrow finial top the northern office tower.",
+  "visualBrief": "A white, stone-clad office shaft with dark vertical window strips and a deep glazed slot between dark granite piers. A slightly narrower two-storey-banded block, two low setbacks and a tall stepped stone spire with a dark collar and antenna stand above it. The base is dark granite on a circular terrace, and a blue emblem marks the roof.",
   "size": [
     60.52000045776367,
     123,
@@ -46,8 +46,18 @@
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -86,8 +96,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The exterior follows the named UB Tower, its stepped crown and circular podium. The plaza approach deck follows the mapped viaduct footprint. The Concorde, Canberra and Comet buildings and neighboring hotel retain their own map geometry.",
-    "The shaft plan and profile match the tower’s mapped reductions. The operator’s 123 m fixes the total height, and the terrace and crown levels are derived from the visible proportions and mapped part sequence."
+    "The exterior follows the named UB Tower and its circular podium. The plaza approach deck follows the mapped viaduct footprint. The Concorde, Canberra and Comet buildings and the neighboring hotel keep their own map geometry.",
+    "The plan of the shaft and upper block is mapped. The heights of the shoulder, block, setbacks and spire are scaled from one distant photograph with the published 123 m at the tip, so each may be off by one or two metres.",
+    "Two faces, the slotted south-southwest one and the flat east-southeast one, are photographed. The other two repeat the flat one. The roof emblem is reduced to its letters and three wing blades."
   ],
   "qaCameras": [
     {
@@ -107,30 +118,30 @@
     {
       "name": "south-terrace-entrance",
       "position": [
-        18,
-        14,
-        61
+        26,
+        13,
+        58
       ],
       "lookAt": [
-        0,
-        22,
-        14
+        2,
+        20,
+        10
       ],
       "fov": 57
     },
     {
-      "name": "bronze-crown",
+      "name": "spire-and-emblem",
       "position": [
-        70,
-        126,
-        -85
+        52,
+        112,
+        66
       ],
       "lookAt": [
         0,
-        106,
+        98,
         0
       ],
-      "fov": 45
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -141,13 +152,18 @@
     "surfaces": {
       "stone": {
         "slot": "wall",
-        "graph": "stone_sandstone",
+        "graph": "concrete_plain",
         "roughness": 0.76
       },
       "plinth": {
         "slot": "foundation",
         "graph": "concrete_panel",
         "roughness": 0.91
+      },
+      "granite": {
+        "slot": "wall",
+        "graph": "stone_granite",
+        "roughness": 0.6
       },
       "frame": {
         "slot": "trim",
@@ -162,12 +178,16 @@
         "roughness": 0.29,
         "metallic": 0.12
       },
-      "bronze": {
+      "spire": {
         "slot": "roof",
+        "graph": "concrete_plain",
+        "roughness": 0.7
+      },
+      "sign": {
+        "slot": "trim",
         "localRef": "palette:#ffffff",
-        "name": "bronze-gold crown",
-        "roughness": 0.48,
-        "metallic": 0.31
+        "name": "blue rooftop emblem",
+        "roughness": 0.5
       }
     },
     "authoredLevels": {
@@ -176,13 +196,18 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "concrete_plain",
             "roughness": 0.76
           },
           "plinth": {
             "slot": "foundation",
             "graph": "concrete_panel",
             "roughness": 0.91
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.6
           },
           "frame": {
             "slot": "trim",
@@ -197,12 +222,16 @@
             "roughness": 0.29,
             "metallic": 0.12
           },
-          "bronze": {
+          "spire": {
             "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.7
+          },
+          "sign": {
+            "slot": "trim",
             "localRef": "palette:#ffffff",
-            "name": "bronze-gold crown",
-            "roughness": 0.48,
-            "metallic": 0.31
+            "name": "blue rooftop emblem",
+            "roughness": 0.5
           }
         },
         "errorMeters": 2.2
@@ -212,13 +241,18 @@
         "surfaces": {
           "stone": {
             "slot": "wall",
-            "graph": "stone_sandstone",
+            "graph": "concrete_plain",
             "roughness": 0.76
           },
           "plinth": {
             "slot": "foundation",
             "graph": "concrete_panel",
             "roughness": 0.91
+          },
+          "granite": {
+            "slot": "wall",
+            "graph": "stone_granite",
+            "roughness": 0.6
           },
           "frame": {
             "slot": "trim",
@@ -233,12 +267,16 @@
             "roughness": 0.29,
             "metallic": 0.12
           },
-          "bronze": {
+          "spire": {
             "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.7
+          },
+          "sign": {
+            "slot": "trim",
             "localRef": "palette:#ffffff",
-            "name": "bronze-gold crown",
-            "roughness": 0.48,
-            "metallic": 0.31
+            "name": "blue rooftop emblem",
+            "roughness": 0.5
           }
         },
         "errorMeters": 1.2
@@ -249,10 +287,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6098,
-    "vertices": 11956,
-    "materials": 5,
-    "bytes": 506732,
-    "sha256": "sha256:2744b1e9af15d072a592169246e6bc52fe224470f8a7a3786ac742c8c0d4146c"
+    "triangles": 4892,
+    "vertices": 9564,
+    "materials": 7,
+    "bytes": 407064,
+    "sha256": "sha256:e2b784e1c8c096bcb8205e9a54b1b25b7bded239fec77b5e628523b47566103b"
   }
 }

@@ -179,7 +179,7 @@ function shell(
         const u = (col + 0.145) / bays,
           v = (col + 0.855) / bays;
         if (tier !== 'skyline')
-          segment('trim', u - 0.009, v + 0.009, base - 0.105, head + 0.105, white, 0.065);
+          segment('trim', u - 0.009, v + 0.009, base - 0.105, head + 0.105, white, 0.05);
         segment(
           'glass',
           u,
@@ -187,20 +187,22 @@ function shell(
           base,
           head,
           tint(glass, 0.92 + ((row * 3 + col) % 4) * 0.055),
-          0.079,
+          0.1,
         );
         if (tier === 'master' && length / bays > 3.15) {
           const mid = (u + v) / 2,
             strip = 0.027 / length;
-          segment('trim', mid - strip, mid + strip, base, head, silver, 0.1);
+          segment('trim', mid - strip, mid + strip, base, head, silver, 0.15);
         }
       }
     }
     if (meshFins && i % 2 === 0 && tier !== 'skyline' && length > 12) {
-      for (const t of [0.02, 0.334, 0.674, 0.98]) {
+      // Each fin stands on a bay line, clear of the windows.
+      const bayLine = (t) => Math.round(t * bays) / bays;
+      for (const t of [0.02, bayLine(1 / 3), bayLine(2 / 3), 0.98]) {
         const lo = lower + 0.11,
           hi = upper - 0.2,
-          half = 0.265 / length;
+          half = Math.min(0.265 / length, 0.135 / bays);
         segment('wall', t - half, t + half, lo, hi, white, 0.43);
         for (const side of [-1, 1]) {
           const u = t + side * half;

@@ -9,36 +9,34 @@
     "longitude": 35.92725,
     "latitude": 31.94562
   },
-  "visualBrief": "Low limestone volumes with contrasting finishes, a recessed plaza, a glazed atrium and the stone entrance arch.",
+  "visualBrief": "Stepped galleries of rough honey stone and smooth pale stone round an open court. A gray-green glass tower stands over the arched entrance between two pale blocks, a white gate with four arches leads in from the garden, a glass canopy runs round the court, and a low wing with a brown pergola lies along the street.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces west-southwest toward the nearest mapped visitor entry and parking approach."
+    "origin": "Label point of the mapped museum, at the level of the court",
+    "note": "Local +Z faces Ali Bin Abi Taleb Street in the south-southwest."
   },
   "sourceFacts": {
-    "publishedMainGallerySquareMeters": 2800
+    "mappedLengthMeters": 109,
+    "mappedDepthMeters": 78
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Meter-scale model on the mapped outline, with volumes and materials from two openly licensed photographs.",
   "referencePages": [
-    "https://arab-architecture.org/db/building/jordan-national-museum",
-    "https://openjicareport.jica.go.jp/pdf/11605599.pdf#page=22",
-    "https://tours.safrita.com/ar/explore-jordan/the-jordan-museum",
-    "https://www.rj.com/en/explore-jordan/contemporary-heritage/contemporary-heritage-inside-amman/the-jordan-museum",
-    "https://mapcarta.com/W179440338",
-    "https://whc.unesco.org/en/statesparties/jo/"
+    "https://commons.wikimedia.org/wiki/File:Jordan_Museum.JPG",
+    "https://commons.wikimedia.org/wiki/File:The_Jordan_Museum.jpg",
+    "https://www.openstreetmap.org/way/179440338"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       35.92725,
       31.94562
     ],
-    "heading": -1.01,
+    "heading": -0.2235,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/179440338",
     "sourceDocument": "site-reference.json",
-    "note": "The named museum way is distinct from Ras al-Ain BRT and nearby public facilities. The published mapped west entrance at [35.92710, 31.94554] and parking at [35.92620, 31.94551] support a signed approximate front. The courtyard subparts and grade require map fit verification."
+    "note": "The mapped outline fixes position and heading; see reference-rights/open-review.md."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,100 +48,121 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "footing": {
-            "graph": "concrete_plain",
+          "rough": {
+            "graph": "stone_limestone_raw",
             "slot": "foundation",
             "metallic": 0,
-            "roughness": 0.89
+            "roughness": 0.92
           },
           "stone": {
             "graph": "stone_limestone",
             "slot": "wall",
             "metallic": 0,
-            "roughness": 0.87
+            "roughness": 0.86
           },
-          "plain": {
-            "graph": "concrete_plain",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.8
-          },
-          "cap": {
+          "roof": {
             "graph": "concrete_plain",
             "slot": "roof",
             "metallic": 0,
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "bars": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.49,
-            "roughness": 0.53
+            "metallic": 0,
+            "roughness": 0.6
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "muted smoke-glazed museum curtain wall",
+            "name": "gray-green glass",
             "slot": "window",
-            "metallic": 0.19,
-            "roughness": 0.29
-          },
-          "doors": {
-            "localRef": "palette:#ffffff",
-            "name": "recessed reddish entrance doors",
-            "slot": "door",
-            "metallic": 0.09,
-            "roughness": 0.68
+            "metallic": 0.15,
+            "roughness": 0.3
           }
         }
+      }
+    },
+    "surfaces": {
+      "rough": {
+        "graph": "stone_limestone_raw",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.92
+      },
+      "stone": {
+        "graph": "stone_limestone",
+        "slot": "wall",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "metallic": 0,
+        "roughness": 0.9
+      },
+      "bars": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0,
+        "roughness": 0.6
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "gray-green glass",
+        "slot": "window",
+        "metallic": 0.15,
+        "roughness": 0.3
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior preview. The heights are measured in two photographs, not published.",
+    "The north side, toward Omar Matar Street, is not visible in the photographs and it has plain walls.",
+    "The garden in the west and the round plaza in the east are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "courtyard-and-glazed-arch",
+      "name": "from-the-southwest-slope",
       "position": [
-        78,
-        39,
-        96
+        -52,
+        48,
+        112
       ],
       "lookAt": [
-        0,
-        8,
-        7
+        -2,
+        2,
+        -2
       ],
-      "fov": 53
+      "fov": 50
     },
     {
-      "name": "limestone-and-recessed-entry",
+      "name": "court-and-entrance",
       "position": [
-        8,
-        5,
-        58
+        17,
+        2,
+        16
       ],
       "lookAt": [
-        0,
-        10,
-        3
+        19,
+        7.5,
+        -14
       ],
-      "fov": 56
+      "fov": 62
     },
     {
-      "name": "gallery-and-forecourt",
+      "name": "north-and-entrance-tower",
       "position": [
-        -82,
-        73,
-        -114
+        62,
+        45,
+        -105
       ],
       "lookAt": [
         0,
-        7,
-        3
+        4,
+        -4
       ],
       "fov": 48
     }
@@ -152,28 +171,23 @@
     "optimize": false
   },
   "size": [
-    113.20000076293945,
-    17.209999084472656,
-    77.9000015258789
+    109.10000228881836,
+    28.649999618530273,
+    78.29999923706055
   ],
   "actualBounds": {
     "min": [
-      -57.20000076293945,
-      0,
-      -36.20000076293945
+      -55.20000076293945,
+      -10,
+      -41
     ],
     "max": [
-      56,
-      17.209999084472656,
-      41.70000076293945
+      53.900001525878906,
+      18.649999618530273,
+      37.29999923706055
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
@@ -190,16 +204,20 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2154,
-    "vertices": 4354,
-    "materials": 7,
-    "bytes": 186668,
-    "sha256": "sha256:f920c7aba019afebb7eb54bbd3891b6548ec795c6604b66442912da79129d887"
+    "triangles": 2230,
+    "vertices": 4468,
+    "materials": 5,
+    "bytes": 190844,
+    "sha256": "sha256:1ec9cc05b14dbf126ec7b011316fa83069068349d69392248bb625e7c022392f"
+  },
+  "mediumFiContext": {
+    "scale": 1,
+    "groundY": 0
   }
 }

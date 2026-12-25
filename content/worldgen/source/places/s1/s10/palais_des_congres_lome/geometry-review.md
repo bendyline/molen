@@ -1,16 +1,11 @@
 # Palais des congrès de Lomé geometry review
 
-The low concave assembly hall, green roof folds, pale piers and central canopy face the actual forecourt. The two dressed piers and skirt meet the grade. The short apron reaches the native road edge. The shelter spans a section of the service approach with no solid interference.
+The earlier model was one low block with glass down to the ground and a flat green roof. It had no hall, no stage tower and no open ground
+floor. The recipe was written anew from four open photographs: free columns with the lobbies set back, two marble bands with the glazed floor
+between them, carved stone at the ends, flagpoles, the hall with twelve small folds in front and eight larger ones on each side, the bowed
+white gallery, the stage tower and the horned canopy.
 
-The regional terrain and visible entrance heights use the medium-fi exterior scale. Façade panel spacing and roof detail are representative.
+The outline of way 112412981 is unchanged. The plinth reaches 5.4 m below the ground floor, because the open terrain falls and rises by many
+metres under the building, while the photographs show level ground. A level site grade would let the ground floor be seen all round.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 449 |
-| district | 875 |
-| street | 1493 |
-| closeup | 1493 |
-
-Source sha256:73cdb58823e271f2daa622634c96bdfd485484bc6ae089bc1a8826d01fafa055. Runtime sha256:1b874ccc1b94e9139b40368c5e1f5bdf5baada146e2490559953e2a07ba948d4.
-
-[Native geographic placement review](native-placement-review.json)
+[Native geographic placement review](native-placement-review.json) describes the earlier geometry.

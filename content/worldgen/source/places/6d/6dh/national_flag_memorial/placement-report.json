@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_flag_memorial",
+  "inputHash": "sha256:ed034503e3fb96d0e3caaa690237fa2d204df791581b8de55f4329b43111905f",
+  "sourceHash": "sha256:47bcabb1cc77f893ec0c066d3c1013dcb3c399054ae309da2102605012f2b028",
+  "runtimeHash": "sha256:927ee2cbdde45e15a84e84e1f281666f04244542765c4a4d7ee38b8d927b3357",
+  "placementHash": "sha256:ce52ee0411e88873aa2eb42bbcb9f689d709f48f67f092bdb898b2d5c3b81d3d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "national-flag-memorial",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national-flag-memorial",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 29.41,
+    "groundAtAnchor": 23.25,
+    "siteGrades": [
+      "National Flag Memorial, Rosario"
+    ],
+    "planM2": 1014,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.885,
+      "modelOutsideMapped": 0.11,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/320708977",
+          "id": 35184692797809,
+          "areaM2": 604,
+          "covered": 1
+        },
+        {
+          "osm": "way/318264532",
+          "id": 35184690353364,
+          "areaM2": 805,
+          "covered": 0.24
+        },
+        {
+          "osm": "way/238911535",
+          "id": 35184611000367,
+          "areaM2": 173,
+          "covered": 1
+        },
+        {
+          "osm": "relation/5295124",
+          "id": 52776563428372,
+          "areaM2": 134,
+          "covered": 1
+        },
+        {
+          "osm": "way/240021765",
+          "id": 35184612110597,
+          "areaM2": 52,
+          "covered": 1
+        },
+        {
+          "osm": "way/238911534",
+          "id": 35184611000366,
+          "areaM2": 49,
+          "covered": 1
+        },
+        {
+          "osm": "way/459011972",
+          "id": 35184831100804,
+          "areaM2": 46,
+          "covered": 1
+        },
+        {
+          "osm": "way/459011973",
+          "id": 35184831100805,
+          "areaM2": 46,
+          "covered": 1
+        },
+        {
+          "osm": "way/239013389",
+          "id": 35184611102221,
+          "areaM2": 37,
+          "covered": 1
+        },
+        {
+          "osm": "relation/5295126",
+          "id": 52776563428374,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/509102470",
+          "id": 35184881191302,
+          "areaM2": 46,
+          "covered": 0.19
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185746955796,
+        "osm": "way/1374866964",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184559114908,
+        "osm": "way/187026076",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184831100772,
+        "osm": "way/459011940",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 194
+      },
+      {
+        "id": 35185746955799,
+        "osm": "way/1374866967",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -10.67,
+      "gapP95": -6.1,
+      "gapMax": -6.1,
+      "zeroMin": 0.65,
+      "zeroP50": 8.34,
+      "zeroMax": 12.91,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 29.41,
+      "groundAtAnchor": 23.25,
+      "gapP50": -10.67,
+      "gapMax": -6.1,
+      "zeroMin": 0.65,
+      "zeroP50": 8.34,
+      "zeroMax": 12.91,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Tower, base and propylaeum lie on their mapped outlines with an overlap of 0.879, the part outside is the open court, and the tower stands at the river end. The record now takes its level from the lawn at the river end (16.5 m) instead of a point far to the south-west, which sets the memorial about 4 m lower, and a site grade gives both side streets the same even fall. The ground no longer crosses the parapet or the court on any side: no part of the plan lies under it, and nothing floats, as every wall goes at least 6.1 m into the ground. The mapped sidewalk under the memorial (way 459011938) is a tunnel; the steps and the corridor (way 1374866958) are the propylaeum's own. The street levels are estimates from the photographs and open points of the elevation data, not a survey. The height is now fixed at 29.41 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0.65 to 12.91 m, largest gap -6.1 m)."
+}

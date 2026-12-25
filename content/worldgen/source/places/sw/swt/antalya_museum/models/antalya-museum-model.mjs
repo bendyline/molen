@@ -166,7 +166,7 @@ function raisedRange(out, range, y, lowerTop, lod) {
 
 function perimeter(out, outline, y, ground, lod) {
   const top = y + 3.72,
-    bottom = (p) => Math.min(y - 0.29, ground(p) - 0.24);
+    bottom = (p) => Math.min(y - 0.29, ground(p) - 0.9);
   const facing = areaSign(outline);
   for (const [index, [a, b]] of pairs(closed(outline)).entries()) {
     const w = edge(a, b, facing);

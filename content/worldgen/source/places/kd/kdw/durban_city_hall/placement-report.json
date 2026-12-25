@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.durban_city_hall",
+  "inputHash": "sha256:e8f52d2ccd4601147a431adeda658a3efabe3385cd9250dfe602d4a523bd1f02",
+  "sourceHash": "sha256:c22ae371822ea4f4bde404457f5116a3cde771826032a478dcacdf4665eaf8dd",
+  "runtimeHash": "sha256:fee7e5693be49fd4aad7ad0d28402fafe5746ac578abb16e7eb0f64735938b54",
+  "placementHash": "sha256:0e7ecf7e6a9354939a000a9990c8308dcb6ae4014bb233c5c42650950c4e8826",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "durban.city.hall",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "durban.city.hall",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -79.1,
+    "baseElevation": 22.89,
+    "groundAtAnchor": 22.89,
+    "siteGrades": [],
+    "planM2": 8147,
+    "footprint": {
+      "mappedIdentity": "way/25636797",
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/25636797",
+          "id": 35184397725629,
+          "areaM2": 7713,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.81,
+      "gapP95": -1.14,
+      "gapMax": -0.45,
+      "zeroMin": -3.55,
+      "zeroP50": 0.6,
+      "zeroMax": 5.05,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 23.32,
+      "groundAtAnchor": 23.32,
+      "gapP50": -4.04,
+      "gapMax": 0.54,
+      "zeroMin": -1.26,
+      "zeroP50": 1.23,
+      "zeroMax": 6.04,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "Position and heading rest on OpenStreetMap way 25636797: overlap 0.94, centre offset 0.3 m, no street through the model, and the mapped block is replaced. The ground is what holds it back. The published terrain has the roofs in it: 22.9 m at the anchor and up to 5 m of difference along the walls, while the open streets to the north and east read about 11 to 16 m and GEDTM30 reads 9 to 12 m on the square. The foundation reaches 5.5 m down so that no wall hangs meanwhile. Needs a site grade."
+}

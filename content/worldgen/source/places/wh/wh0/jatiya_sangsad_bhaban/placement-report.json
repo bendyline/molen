@@ -1,0 +1,155 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.jatiya_sangsad_bhaban",
+  "inputHash": "sha256:1ee1b4248cce63d4bfe77f09a129879a71ce989b7070870b9b09d176257a0264",
+  "sourceHash": "sha256:01ba546b557a4259b324f7c044eec90872727a9935ebfd87b8af2de35d819ddb",
+  "runtimeHash": "sha256:59ad522f29b64f9c430d7b95fd752bd59deb12087d64d30ab312166c94eef07a",
+  "placementHash": "sha256:884467aa2a5aeca7b221c494c1dd32e9a34bffd8bb4ce8bc99e444f57c647643",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jatiya.sangsad.bhaban",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jatiya.sangsad.bhaban",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 4.8,
+    "baseElevation": 13.65,
+    "groundAtAnchor": 16.03,
+    "siteGrades": [
+      "Dhaka National Assembly South Plaza under the ceremonial stairs"
+    ],
+    "planM2": 41515,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.881,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 3.5,
+      "buildings": [
+        {
+          "osm": "way/24448328",
+          "id": 35184396537160,
+          "areaM2": 14315,
+          "covered": 1
+        },
+        {
+          "osm": "relation/22181598",
+          "id": 52776580314846,
+          "areaM2": 11724,
+          "covered": 1
+        },
+        {
+          "osm": "relation/18085269",
+          "id": 52776576218517,
+          "areaM2": 10220,
+          "covered": 1
+        },
+        {
+          "osm": "way/1317851855",
+          "id": 35185689940687,
+          "areaM2": 6151,
+          "covered": 1
+        },
+        {
+          "osm": "way/1309235260",
+          "id": 35185681324092,
+          "areaM2": 5761,
+          "covered": 1
+        },
+        {
+          "osm": "relation/22181599",
+          "id": 52776580314847,
+          "areaM2": 1121,
+          "covered": 1
+        },
+        {
+          "osm": "way/443037035",
+          "id": 35184815125867,
+          "areaM2": 936,
+          "covered": 1
+        },
+        {
+          "osm": "way/1317851838",
+          "id": 35185689940670,
+          "areaM2": 184,
+          "covered": 1
+        },
+        {
+          "osm": "way/1317851856",
+          "id": 35185689940688,
+          "areaM2": 148,
+          "covered": 1
+        },
+        {
+          "osm": "way/1317851846",
+          "id": 35185689940678,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/1317851850",
+          "id": 35185689940682,
+          "areaM2": 32,
+          "covered": 1
+        },
+        {
+          "osm": "way/1317851841",
+          "id": 35185689940673,
+          "areaM2": 31,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/1309235260",
+        "areaM2": 5761,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/1317851855",
+        "areaM2": 6151,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/1317851856",
+        "areaM2": 148,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "relation/18085269",
+        "areaM2": 10220,
+        "coveredByModel": 1
+      }
+    ],
+    "roadsThroughModel": [
+      {
+        "id": 35184872419460,
+        "osm": "way/500330628",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 207
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.39,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.35,
+      "gapP95": -1.73,
+      "gapMax": -0.29,
+      "zeroMin": -5.56,
+      "zeroP50": 1.64,
+      "zeroMax": 11.51,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model walls lie on the mapped outline of way 24448328 in the plan, the piers and octagon on theirs, and both plazas on their own ways; the overlap is 0.881 with the centre 3.5 m off, because the crossings and the plaza strip north of the mapped edge count as extra area. No part of the rim floats. A service road runs 207 m under the South Plaza, where the real one uses a driveway below it. The terrain west of the stairs drops to 11 m below the datum, so the brick side of the western way looks far taller there than in the photographs."
+}

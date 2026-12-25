@@ -15,19 +15,19 @@
   "nativeAxes": "+X follows the section chord, +Y is up, +Z is the right side of +X in the placement frame.",
   "actualBounds": {
     "min": [
-      -35.41157913208008,
+      -35.36457824707031,
       -1.409999966621399,
       -4.269999980926514
     ],
     "max": [
       35.36457824707031,
-      17.57449722290039,
+      12.286566734313965,
       4.269999980926514
     ]
   },
   "size": [
-    70.77615737915039,
-    18.98449718952179,
+    70.72915649414062,
+    13.696566700935364,
     8.539999961853027
   ],
   "geometrySource": "Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with Terrarium terrain samples.",
@@ -124,13 +124,13 @@
   "sourceGeometry": {
     "module": "content/worldgen/source/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_15/models/causeway-model.mjs",
     "export": "buildMaster",
-    "layoutHash": "sha256:8f22b99765f5ae8a400304afb3640f54c3167de3b4ffc29ea489b8ca3a20a511"
+    "layoutHash": "sha256:9cd7eb2eefda49529761b4b621f5c9eab1c1470d82a5cb3fd29cab789f2b825d"
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tj/tj4/sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_15/models/causeway-model.mjs",
     "export": "buildSkyline",
-    "inputHash": "sha256:12f420f13c20c5ebee06ff7048b4e3b24af4d19789bdd31a0bbc05f4a67166bc",
+    "inputHash": "sha256:6d0be0754bd5564f2448306574838da90f32c9ead63cb1e40f96cd3609065abb",
     "errorMeters": 1.7,
     "surfaces": {
       "concrete": {
@@ -225,19 +225,21 @@
   "limitations": [
     "The two mapped carriageways per link and tagged approach ramps define plan and orientation. Mapped ground roads stay native.",
     "Deck grades and individual footing positions are visualization estimates based on standard terrain, public drawings and photos.",
-    "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon."
+    "The pylon base is estimated from its shadow in open Copernicus Sentinel-2 imagery (about 10 m uncertainty) and snapped between the mapped carriageways; the main-span and back-span piers and the 340 m steel deck keep their published offsets from it. The curved profile follows the photographed pylon.",
+    "Where a deck crosses a mapped ground road its height follows one estimating rule: level of the road plus 4 to 4.7 m of free room plus the girder depth of this model (3.28 m main line, 2.72 m Doha Link, 1.64 m ramps). It applies to Main Link viaducts 01, 05, 06, 07, 23, 24 and 25, Doha Link viaducts 01 and 02 and interchange ramps 06, 07, 12, 13 and 14.",
+    "Piers were moved along the deck, or up to 2 m across it, out of the mapped carriageways. On Main Link viaduct 01 the southbound carriageway of Al-Ghazali Road is mapped within 1 to 5 m of the pier line; three southbound piers near stations 939, 985 and 1032 still stand inside it."
   ],
   "qaCameras": [
     {
       "name": "section",
       "position": [
         -38,
-        49.57449722290039,
+        44.286566734313965,
         66
       ],
       "lookAt": [
         0,
-        8.082248628139496,
+        5.438283383846283,
         0
       ],
       "fov": 53
@@ -247,10 +249,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 470,
-    "vertices": 1206,
+    "triangles": 410,
+    "vertices": 1086,
     "materials": 3,
-    "bytes": 51532,
-    "sha256": "sha256:39a7a796833541b3e21cabe44c9de7e03cb6596591a0680993b4abc8582e33c8"
+    "bytes": 46492,
+    "sha256": "sha256:024660d3c85e58b66b8f78e44a777eec5759ea30cbd720f3134f6fbbdaad9349"
   }
 }

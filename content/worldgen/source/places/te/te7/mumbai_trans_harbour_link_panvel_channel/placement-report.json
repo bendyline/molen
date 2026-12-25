@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_panvel_channel",
   "inputHash": "sha256:14c30e995fa0b0c28acba8f14ae36b3b38087505aacd3451f0f2c8bc67588d89",
-  "placementHash": "sha256:ea80d594d24248b38d9789093ec591ae891aebe9446e3957da17ec6d7d915a9e",
+  "sourceHash": "sha256:d015c59b84f64a60c25861b4987e32cd811f1ab5bb63f1c402b3be6958c75ea3",
+  "runtimeHash": "sha256:4f033943f607c7e7c913850dd17b0724338b20d3060ad798b56d3c3dcd14199c",
+  "placementHash": "sha256:c3002150fe51ab862edbcd04efe32d865d418c0ed8d3e05f0abbbd1c9ee333e9",
   "entry": {
     "id": "mumbai.trans.harbour.link.panvel.channel",
     "title": "Atal Setu · Panvel Creek and pipelines",
@@ -504,12 +506,19 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185456396180,
-        35185456396170,
+        35185456396181,
+        35185456396183,
+        35185456396184,
+        35185456396187,
+        35185456396188,
+        35185456396179,
         35184622580490,
-        35185711890990,
+        35185711890996,
+        35185711890997,
         35185711891000,
-        35185658324920
+        35185658324922,
+        35185658324924,
+        35185221057522
       ]
     },
     "minLevel": 11,
@@ -517,5 +526,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.panvel.channel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.panvel.channel",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -21.9,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 58566,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 8,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 24.12,
+      "gapP95": 29.38,
+      "gapMax": 30.12,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.89
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 24.2,
+      "gapMax": 30.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.89
+    }
+  },
+  "notes": "The deck pair bends gently southeast over the Panvel channel for 1.7 km. The two mapped lines of way/250491658 follow the same curve on its asphalt and are taken away by exact id, and the picture shows no other mapped thing near it but water. Its west end stands at 20.40 m, 0.01 m from the thane_east piece, and its east end at 27.10 m, 0.05 m from the nhava_west piece; both joints are closed in plan. The road is never less than 20.3 m above the water, so nearly the whole rim shows as open span, 30.1 m at most. The 62 pier feet are all 7.6 m or more below the water on both terrains."
 }

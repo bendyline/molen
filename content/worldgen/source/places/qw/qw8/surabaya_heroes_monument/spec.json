@@ -6,52 +6,48 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 112.737823,
-    "latitude": -7.245754
+    "longitude": 112.7378213,
+    "latitude": -7.2458594
   },
-  "visualBrief": "Slender pale ten-rib monument tapering like a nail, with low stepped circular plinth.",
+  "visualBrief": "White ten-fluted shaft, 41.15 m high, on a flared dark-green ten-sided foot; a gilt flame crown at the bottom of the shaft, a second one near the top, and a white cone with a dark gilt tip.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately south along the monument-to-museum plaza axis, away from the museum."
+    "origin": "Ground at the center of the mapped round path, which is the mapped monument point",
+    "note": "Local +Z faces about south, away from the museum. The monument is the same on every tenth of a turn."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 41.15,
     "fluteCount": 10,
-    "publishedMaximumWidthMeters": 3.1,
     "inaugurated": 1952
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model built from openly licensed photographs and published dimensions.",
   "referencePages": [
-    "https://budaya.data.kemdikbud.go.id/cagarbudaya/objek/KB000947",
-    "https://tiketwisata.surabaya.go.id/destination/msntp-museum-sepuluh-nopember",
-    "https://repository.um-surabaya.ac.id/id/eprint/10273/3/BAB%202.pdf#page=4",
-    "https://mapcarta.com/W35600960",
-    "https://mapcarta.com/N3085721271",
-    "https://whc.unesco.org/en/statesparties/id/"
+    "https://commons.wikimedia.org/wiki/Category:Tugu_Pahlawan",
+    "https://id.wikipedia.org/wiki/Tugu_Pahlawan",
+    "https://www.openstreetmap.org/node/3085721271",
+    "https://www.openstreetmap.org/way/894964982"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      112.737823,
-      -7.245754
+      112.7378213,
+      -7.2458594
     ],
-    "heading": -0.24,
+    "heading": -0.19,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/3085721271",
-    "sourceDocument": "site-reference.json",
-    "note": "The 1996 cultural register gives this precise named monument coordinate. The separate OSM monument point is roughly 12 m further south and the museum is roughly 36 m north-northeast. The draft matches the obelisk and its small plinth. The subterranean museum and broad square are distinct."
+    "note": "The mapped monument point is the center of the mapped round path."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/qw/qw8/surabaya_heroes_monument/models/ten-ribbed-obelisk.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 0.8,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 0.3,
         "surfaces": {
           "masonry": {
             "graph": "concrete_plain",
@@ -59,16 +55,16 @@
             "metallic": 0,
             "roughness": 0.87
           },
-          "base": {
-            "graph": "concrete_plain",
+          "foot": {
+            "graph": "metal_painted",
             "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.9
+            "metallic": 0.02,
+            "roughness": 0.6
           },
-          "tip": {
+          "gilt": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.46,
+            "metallic": 0.12,
             "roughness": 0.55
           }
         }
@@ -78,71 +74,84 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The torches, planters, balustrades, the museum and the ruined colonnade of the park are not part of the model: no open source gives their positions."
   ],
   "qaCameras": [
     {
-      "name": "tugu-pahlawan",
+      "name": "from-the-lawn",
       "position": [
-        32,
-        23,
-        56
+        14,
+        3,
+        62
       ],
       "lookAt": [
         0,
-        20,
+        19,
         0
       ],
       "fov": 42
     },
     {
-      "name": "ribbed-shaft-and-plinth",
+      "name": "foot-and-lower-flames",
       "position": [
-        8,
-        3,
-        21
+        7,
+        3.4,
+        15
       ],
       "lookAt": [
         0,
-        11,
+        4.6,
         0
       ],
-      "fov": 60
+      "fov": 50
     },
     {
-      "name": "inverted-nail",
+      "name": "upper-crown",
       "position": [
-        -24,
-        43,
-        -49
+        -7,
+        41.5,
+        -9
       ],
       "lookAt": [
         0,
-        28,
+        38,
         0
       ],
-      "fov": 47
+      "fov": 42
+    },
+    {
+      "name": "from-the-museum",
+      "position": [
+        -16,
+        2,
+        -40
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 52
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    13.4399995803833,
-    41.150001525878906,
-    13.4399995803833
+    11.199999809265137,
+    42.35000157356262,
+    10.651832580566406
   ],
   "actualBounds": {
     "min": [
-      -6.71999979019165,
-      0,
-      -6.71999979019165
+      -5.599999904632568,
+      -1.2000000476837158,
+      -5.325916290283203
     ],
     "max": [
-      6.71999979019165,
+      5.599999904632568,
       41.150001525878906,
-      6.71999979019165
+      5.325916290283203
     ]
   },
   "sharedSurfaces": [
@@ -157,16 +166,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4028,
-    "vertices": 7952,
+    "triangles": 2500,
+    "vertices": 5180,
     "materials": 3,
-    "bytes": 337044,
-    "sha256": "sha256:c77935eeb8ba9fb8e62ea1226aeedf8fbbd374919883b4189cbd1322468d258a"
+    "bytes": 218936,
+    "sha256": "sha256:f20451f9e671e420e48387cc056106e90e3adbdad7a3ee184b8d404253eb0859"
   }
 }

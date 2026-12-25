@@ -11,7 +11,7 @@
     "longitude": -122.3779,
     "latitude": 37.7982
   },
-  "visualBrief": "The paired double-deck suspension spans run to Yerba Buena Island with four broad gray truss portals and a shared central anchorage.",
+  "visualBrief": "Two gray suspension bridges stand end to end and share the massive center anchorage. Four towers with crossed bracing carry the double-deck truss from San Francisco to Yerba Buena Island.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/9q/9q8/c07_san_francisco_oakland_bay_bridge_west_span/models/landmark.mjs",
     "export": "buildMaster"
@@ -52,37 +52,147 @@
       "width": 23,
       "outline": [
         [
-          -1137.805134,
-          1327.213633
+          -1137.225,
+          1327.727
         ],
         [
-          -1108.952063,
-          1294.60332
+          -1108.281,
+          1295.01
         ],
         [
-          923.798689,
-          -1107.649974
+          924.39,
+          -1107.149
         ],
         [
-          942.539535,
-          -1091.791752
+          941.948,
+          -1092.292
         ],
         [
-          -1090.216009,
-          1310.467202
+          -1090.887,
+          1310.06
         ],
         [
-          -1119.417724,
-          1343.480337
+          -1119.998,
+          1342.967
         ]
       ],
-      "deckHeight": 68,
       "bridgeFeatureIds": [
-        8921938
+        35184381010770
+      ],
+      "deckHeights": [
+        40,
+        44.027
+      ],
+      "deckEndpoints": [
+        [
+          -1128.611,
+          1335.347
+        ],
+        [
+          933.169,
+          -1099.721
+        ]
+      ],
+      "deckProfile": [
+        [
+          -1128.611,
+          40,
+          1335.347
+        ],
+        [
+          -1099.584,
+          41.682,
+          1302.535
+        ],
+        [
+          -927.636,
+          51.9,
+          1099.332
+        ],
+        [
+          -812.656,
+          58.1,
+          963.451
+        ],
+        [
+          -697.03,
+          64,
+          826.807
+        ],
+        [
+          -583.342,
+          68.9,
+          692.453
+        ],
+        [
+          -469.653,
+          73.1,
+          558.099
+        ],
+        [
+          -355.965,
+          75.6,
+          423.745
+        ],
+        [
+          -242.6,
+          77,
+          289.773
+        ],
+        [
+          -120.191,
+          77.8,
+          145.113
+        ],
+        [
+          2.218,
+          78,
+          0.454
+        ],
+        [
+          123.98,
+          77.9,
+          -143.442
+        ],
+        [
+          246.712,
+          77.2,
+          -288.483
+        ],
+        [
+          360.4,
+          75.6,
+          -422.837
+        ],
+        [
+          474.089,
+          73.1,
+          -557.191
+        ],
+        [
+          587.777,
+          68.5,
+          -691.545
+        ],
+        [
+          701.465,
+          63,
+          -825.899
+        ],
+        [
+          816.445,
+          53.8,
+          -961.78
+        ],
+        [
+          933.169,
+          44.027,
+          -1099.721
+        ]
       ]
     },
     "source": "https://www.openstreetmap.org/way/8921938",
-    "note": "Deck geometry follows the public OpenStreetMap alignment and nearby Protomaps traces. Approximate elevations are recorded in the editable site profile.",
+    "note": "The deck follows the OpenStreetMap line of the bridge. The four towers and the center anchorage stand on their mapped outlines; deck heights follow the published clearances under the spans and meet the ground on Yerba Buena Island. The height at the San Francisco end is an estimate for the viaduct that goes on there.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:04988124281a4a050942ba28904399750ee2e5efdb90e7e286648a487b56ad98"
   },
@@ -277,75 +387,89 @@
     {
       "name": "overview",
       "position": [
-        2366.209037948875,
-        780.99,
-        1702.2950989910335
+        1502.85,
+        820,
+        2252.09
       ],
       "lookAt": [
-        -97.35669810793854,
-        44.66,
-        118.12840743775837
+        -62.05,
+        40,
+        76.41
       ],
-      "fov": 48
+      "fov": 62
+    },
+    {
+      "name": "side-view",
+      "position": [
+        838.15,
+        12,
+        405.86
+      ],
+      "lookAt": [
+        154.34,
+        60,
+        -179.32
+      ],
+      "fov": 62
     },
     {
       "name": "span-detail",
       "position": [
-        819.9864118682422,
-        101.94,
-        248.01556122214544
+        -770.25,
+        14,
+        263.13
       ],
       "lookAt": [
-        -97.35669810793854,
-        49.28,
-        118.12840743775837
+        -158.95,
+        70,
+        190.92
       ],
-      "fov": 52
+      "fov": 55
     },
     {
       "name": "deck-level",
       "position": [
-        -307.3166735014238,
-        77,
-        815.4781661639353
+        -312.69,
+        78.6,
+        372.6
       ],
       "lookAt": [
-        -97.35669810793854,
-        69.45,
-        118.12840743775837
+        -242.92,
+        105,
+        290.15
       ],
       "fov": 61
     }
   ],
   "limitations": [
-    "Bridge architecture and alignment are modeled at landmark scale. Entry grades and clearance heights are approximate and the asset represents a fixed span."
+    "Member sizes, the bents between the San Francisco anchorage and the pier at the Embarcadero, and the deck heights at both shore ends are estimates. The approach viaduct in San Francisco and the tunnel on Yerba Buena Island are not part of the model."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -1137.2247314453125,
+      -1138.2213134765625,
       -3,
-      -1107.1494140625
+      -1108.6885986328125
     ],
     "max": [
-      941.9479370117188,
-      155.3800048828125,
-      1342.966796875
+      943.7922973632812,
+      160,
+      1343.52294921875
     ]
   },
   "size": [
-    2079.1726684570312,
-    158.3800048828125,
-    2450.1162109375
+    2082.0136108398438,
+    163,
+    2452.2115478515625
   ],
   "mesh": {
-    "triangles": 10444,
-    "vertices": 23072,
+    "triangles": 23956,
+    "vertices": 47912,
     "materials": 4,
-    "bytes": 958752,
-    "sha256": "sha256:52ca5646d822a658481c93d8fb7bad4a0c9711a47f95564759d43ec09f2a73fc"
+    "bytes": 2015136,
+    "sha256": "sha256:2ded5d966c1846f9e58df0d789a869e7eeba10302b7f473026d36658abb91831"
   },
   "sharedSurfaces": [
     {

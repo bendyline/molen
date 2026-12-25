@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ryman_auditorium",
+  "inputHash": "sha256:588c90288476208901310d1f69081a4dd8b793ecd586b7cf129fd1b256cffc36",
+  "sourceHash": "sha256:d06b54eea0e31e926751d0e79f9985be5498f5da5da8412ec49dc9c520330eea",
+  "runtimeHash": "sha256:1c8360df91d1abc504ff4e2111d9846992e4d1ea200ea8579dfef1279cfaeabb",
+  "placementHash": "sha256:cdeafe6509d51a6a1e5b56d2e65397b9589a0018b1723c0dc5d77edad6042616",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ryman-auditorium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ryman-auditorium",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -62.5,
+    "baseElevation": 136.52,
+    "groundAtAnchor": 136.42,
+    "siteGrades": [],
+    "planM2": 3139,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.91,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/130905906",
+          "id": 35184502994738,
+          "areaM2": 1720,
+          "covered": 1
+        },
+        {
+          "osm": "way/464659484",
+          "id": 35184836748316,
+          "areaM2": 881,
+          "covered": 1
+        },
+        {
+          "osm": "way/683968785",
+          "id": 35185056057617,
+          "areaM2": 255,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184836749873,
+        "osm": "way/464661041",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.24,
+      "gapP95": -1.93,
+      "gapMax": -1.67,
+      "zeroMin": -1.37,
+      "zeroP50": 0.76,
+      "zeroMax": 2.33,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 137.29,
+      "groundAtAnchor": 136.82,
+      "gapP50": -3.36,
+      "gapMax": -1.8,
+      "zeroMin": -0.95,
+      "zeroP50": 0.64,
+      "zeroMax": 2.2,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hall, the rear wing and the small pavilion lie on ways 130905906, 464659484 and 683968785 (overlap 0.91, centers 1.5 m apart); these three now go. The row of narrow houses across the lane on the south and the building to the north stay. The two entrance stairs face Fifth Avenue on the south-west. The mapped service lane touches the edge of the open canopy of the rear wing for 7 m. The ground lies from 2.3 m below to 1.4 m above the model's zero along the rim, lowest at the rear, so some stone base shows there; the footing is 1.7 m or more in the ground on both terrains."
+}

@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.vancouver_city_hall",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1c7f3a3d48b647c61d7c9944d7290b2e20e6f4665dedfc1dc9ee54ad51c29b6d",
+  "sourceHash": "sha256:81f4adca9735a5aad754efbf26599605bc65750d9ecd459ff2958d373704bf4b",
+  "runtimeHash": "sha256:9432303216b475aaed1d899219cff6d6c1b18dbd801e2415ad2078b4cbd4476d",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9048ee38e74b38f34bdf5b14407f6d82c29b3fab0b07bb31c9e0de8d310b8787",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-front-and-tower.png",
+      "shots/north-entrance.png",
+      "shots/cambie-street-end.png",
+      "shots/clocks-and-crown.png"
+    ],
+    "notes": "The tower rises in the middle of wings that step down to both ends. Four window strips with dark panels run up its face between single corner windows, a clock of twelve red bars sits above them on each side, and the corners stand lower than the broad faces. The south entrance has its deep opening, gilded doors, steps and carved name; the west end has a door with its own stairs. The flag flies from the roof. No holes or flicker seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8282e7f30f607f9637e3ab0194e9f8eb2e893aa1af1613d024658d3d92a7436b",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-front-and-tower.png",
+      "shots/shared/north-entrance.png",
+      "shots/shared/cambie-street-end.png",
+      "shots/shared/clocks-and-crown.png"
+    ],
+    "notes": "Shared limestone gives fine block joints on all walls and keeps the building pale gray. Glass, dark window panels, gilded doors and gray flat roofs stay distinct."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ec7dc3a7eec6bef7896578b9d00f61e288f3051bd0d0605caa3e86d44ed3a6ae",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-front-and-tower.png",
+      "medium-fi/north-entrance.png",
+      "medium-fi/cambie-street-end.png",
+      "medium-fi/clocks-and-crown.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late afternoon the block frames keep the stepped outline, window strips, clocks and entrances. The skyline level merges the strips into darker bands and drops the clock hands; steps, tower and wings keep their place through the transitions."
+  },
+  "captureReportHash": "sha256:9048ee38e74b38f34bdf5b14407f6d82c29b3fab0b07bb31c9e0de8d310b8787",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "City hall with its three entrances and the steps directly in front of them; the annexes nearby are separate",
+    "notes": "Compared with the named photographs from the same viewpoints: number of window strips and floors, lower corners, clocks, carved bands, entrance blocks and the step of the wings agree. Roofs follow the 2018 lidar."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap outline, Natural Resources Canada lidar under the Open Government Licence, and openly licensed Flickr photographs, each with link and licence in the open review."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:86ac9a4ac8de3f640c39845f55ad99fffd3d3f4c130bd6f275a969aae809c26b",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:85c51d0757a4b1e34f9cafbc227e9b32acf6de5de983be1bee79da15f15293a3",
+        "bytes": 52884,
+        "gzipBytes": 8407,
+        "triangles": 645,
+        "cpuBytes": 51464,
+        "gpuBytes": 51464,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e76e5414327b5a0a677bd7d197b404706726dbbcf545ede44e619deb91997cb3",
+        "bytes": 170512,
+        "gzipBytes": 27709,
+        "triangles": 2173,
+        "cpuBytes": 165536,
+        "gpuBytes": 165536,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8bb3fb33a2dc30e92aba172af47e6e99d43f3baab79853e1f74d588a49f0330b",
+        "bytes": 908200,
+        "gzipBytes": 161170,
+        "triangles": 10356,
+        "cpuBytes": 905184,
+        "gpuBytes": 905184,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:8bb3fb33a2dc30e92aba172af47e6e99d43f3baab79853e1f74d588a49f0330b",
+        "bytes": 908200,
+        "gzipBytes": 161170,
+        "triangles": 10356,
+        "cpuBytes": 905184,
+        "gpuBytes": 905184,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/clocks-and-crown.png, shots/shared/south-front-and-tower.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Windows of the wings on the north side repeat the photographed south side, because trees hide them.",
+    "The wide outer stairs, lamps and statue apart from the building are left out, and the carved bands are reduced to plain leaves."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1c7f3a3d48b647c61d7c9944d7290b2e20e6f4665dedfc1dc9ee54ad51c29b6d",
+    "sourceHash": "sha256:81f4adca9735a5aad754efbf26599605bc65750d9ecd459ff2958d373704bf4b",
+    "runtimeHash": "sha256:9432303216b475aaed1d899219cff6d6c1b18dbd801e2415ad2078b4cbd4476d",
+    "placementHash": "sha256:da86e1a1b13230aef1c5136688681ffb5e172277d9a395df4eafcd4e3e10aaac",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "vancouver.city.hall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:24b22afc9edd5902f11475cc90065dcb7c830cc91f267ca351c2654144215f4b",
+    "notes": "The plan covers way 121175909 with an overlap of 0.938; the small rest is the steps and entrance blocks that the outline leaves out. The terrain tiles lie about 2.8 m above the lidar level at the anchor, yet they follow the site: level 0 is 0.4 m above the terrain at the median of the rim and between 1.5 m below and 2.7 m above it elsewhere, and the walls reach the ground all round with no floating rim point. The mapped parts of the tower and wings are covered and removed, no generic building is left inside, and only short pieces of steps and footways end at the doors."
+  }
+}

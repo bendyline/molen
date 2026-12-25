@@ -79,7 +79,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert(Math.abs(min[1] + 2.1) < 1e-5);
+assert(min[1] <= -1.5, 'The foundation must reach into the ground');
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,17 +119,17 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the north fixed dome panel and Front Street hotel',
-    origin: 'Lower southern concourse datum, with footing down to Y −2.10 m',
+    front: '+Z faces the hotel and the railway at a bearing of 344.5 degrees, -X the CN Tower',
+    origin: 'Geographic anchor, 0.8 m above the paving of the southern plaza',
   },
   geometrySource:
-    'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
+    'Original procedural modeling. Plan from OpenStreetMap, roof and wall heights from the open 1 m surface model of 2023, bays from openly licensed photographs.',
   materialMethod:
     'Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: 'preview',
     anchor,
     heading,
     groundModelY: 0,
@@ -152,6 +152,7 @@ await json('spec.json', {
   fidelityStatus: 'pending',
   limitations: limits,
   qaCameras: cameras,
+  mediumFiContext: { groundY: -0.8, scale: 2 },
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,
@@ -179,7 +180,7 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [280, 0.2, 280] },
+        transform: { pos: [0, -0.9, 0], rot: [0, 0, 0, 1], scale: [420, 0.2, 420] },
         renderable: {
           kind: 'primitive',
           ref: 'box',

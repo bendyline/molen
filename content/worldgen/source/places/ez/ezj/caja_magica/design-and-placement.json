@@ -4,22 +4,116 @@
   "wikidataId": "Q371585",
   "module": "caja-magica.mjs",
   "placementId": "madrid.caja.magica",
-  "mapIdentity": { "featureIds": ["1095415226", "28816128", "1278602947", "1278602948"], "wikidata": "Q371585", "names": ["Caja Mágica", "Estadio Manolo Santana"] },
-  "axis": "+X runs from northern Stadium 3 toward southern Arantxa Sánchez Vicario and +Z faces the west side of the principal arena",
-  "anchor": [-3.68396, 40.368955],
-  "heading": -1.1682806831668548,
-  "headingBasis": "Three individually mapped arena ways give their relative offsets. Projecting Stadium 3 to Arantxa Sánchez Vicario into the local tangent plane gives +X at compass 156.94 degrees. Madrid Destino's labeled plan puts both on the east side of the principal stadium, so +Z faces the opposite (246.94 degree) direction. The proposed origin is the midpoint of the principal stadium and pair of eastern stadiums.",
-  "brief": "Perrault's open-jointed steel envelope with silver stainless mesh, a recessed base and three clearly separate retractable roof panels.",
-  "facts": { "heightMeters": 41.88, "closedHeightAboveLakeMeters": 35, "nominalStreetAboveLakeMeters": 8, "outerWidthMeters": 172, "outerDepthMeters": 165, "mainRoofMeters": [103, 73], "auxiliaryRoofMeters": [44, 60], "nominalMainRoofRotationDegrees": 12, "nominalAuxiliaryRoofRotationDegrees": 25, "illustratedNorthPanelTiltDegrees": 9 },
-  "limits": ["The reviewed exterior shows one auxiliary roof partway open. The span positions and closed heights reflect the engineering account while the fixed display angle, internal seats and entrance approach are limited exterior interpretations. The separate Tennis Indoor building and grounds are outside the model."],
-  "cameras": [
-    { "name": "three-roofs-and-mesh", "position": [-205, 147, 232], "lookAt": [0, 17, 0], "fov": 46 },
-    { "name": "roof-panel-layout", "position": [109, 258, -155], "lookAt": [0, 16, 0], "fov": 47 },
-    { "name": "lake-edge-and-entry", "position": [89, 10, 158], "lookAt": [-2, 16, 57], "fov": 53 },
-    { "name": "auxiliary-tilt-and-forum", "position": [-126, 56, -104], "lookAt": [-39, 32, -43], "fov": 55 }
+  "mapIdentity": {
+    "featureIds": [
+      "1095415226",
+      "28816128",
+      "1278602947",
+      "1278602948"
+    ],
+    "wikidata": "Q371585",
+    "names": [
+      "Caja Mágica",
+      "Estadio Manolo Santana"
+    ]
+  },
+  "axis": "+X runs east-northeast to the river, -Z faces the tennis courts in the north",
+  "anchor": [
+    -3.68396,
+    40.368955
   ],
-  "reviewGround": 224,
-  "terrain": { "source": "Standard Terrarium z15/16048/12361", "limit": "No exact local tile or venue outline was retained. The model's internal design datum is the lake-level plinth; the real lake-to-sidewalk offset and publicly visible court center fit need Earth verification." },
-  "mapSource": "https://mapcarta.com/es/W28816128",
-  "state": "draft"
+  "heading": 0.4035,
+  "headingBasis": "Edges of OpenStreetMap ways 28816128, 1278602947 and 1278602948.",
+  "brief": "One large flat box wrapped in woven metal mesh stands on concrete columns over a shallow lake. It holds three clay courts. Each has a silver roof plate five meters deep: the great one is rolled out to the north and tilted up, one small one is rolled out flat, and one is closed.",
+  "facts": {
+    "heightMeters": 50.37,
+    "closedHeightAboveLakeMeters": 35,
+    "entranceFloorAboveLakeMeters": 8,
+    "outerWidthMeters": 171.6,
+    "outerDepthMeters": 164.5,
+    "meshPanelMeters": [
+      7.2,
+      22
+    ],
+    "mainRoofMeters": [
+      103,
+      73
+    ],
+    "auxiliaryRoofMeters": [
+      44,
+      62
+    ],
+    "mainRoofRotationDegrees": 12,
+    "mainRoofTravelMeters": 65
+  },
+  "limits": [
+    "The roof plates move. The model shows them as in an open photograph of 2018, with the great roof out and tilted by the published 12 degrees; the open state of the small roofs differs from day to day.",
+    "The stands, their number of rows and the level of the courts are read from one interior photograph and are simplified.",
+    "The two access bridges, the indoor tennis hall, the lake and the outdoor courts are not part of the model."
+  ],
+  "cameras": [
+    {
+      "name": "north-side-with-the-raised-roof",
+      "position": [
+        66,
+        18,
+        -285
+      ],
+      "lookAt": [
+        -14,
+        21,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "roofs-and-open-courts",
+      "position": [
+        -170,
+        150,
+        170
+      ],
+      "lookAt": [
+        -10,
+        12,
+        -12
+      ],
+      "fov": 46
+    },
+    {
+      "name": "corner-of-the-mesh",
+      "position": [
+        118,
+        8,
+        -118
+      ],
+      "lookAt": [
+        62,
+        17,
+        -66
+      ],
+      "fov": 54
+    },
+    {
+      "name": "columns-over-the-lake",
+      "position": [
+        20,
+        5,
+        130
+      ],
+      "lookAt": [
+        -12,
+        14,
+        78
+      ],
+      "fov": 58
+    }
+  ],
+  "reviewGround": 260,
+  "terrain": {
+    "source": "Terrarium zoom 14 and the published planet terrain, 2026-12-24",
+    "limit": "562 to 569 m round the box, highest at the northwest corner. The lake is not flat in the open terrain."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/28816128",
+  "state": "placed"
 }

@@ -3,14 +3,14 @@
   "title": "Julius Nyerere International Airport Terminal 3",
   "asset": "molen.worldgen.structure.julius_nyerere_airport_terminal_3",
   "anchor": [
-    39.2114,
-    -6.86371
+    39.2104323,
+    -6.8641282
   ],
-  "heading": -2.33,
+  "heading": -2.35803,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
-  "replaceFootprint": false,
+  "status": "preview",
+  "datum": "sea-level",
+  "replaceFootprint": true,
   "mapIdentity": {
     "osmFeature": "way/597787841",
     "names": [
@@ -20,5 +20,40 @@
     ]
   },
   "source": "https://www.openstreetmap.org/way/597787841",
-  "note": "The separate mapped Terminal 3 building is distinct from Terminal 2 Domestic to the southwest. Airport chart context and the Nyerere Road approach suggest the approximate northwest public frontage. The retained proposal covers the terminal building and curb canopies."
+  "note": "Position, heading and plan come from the current OpenStreetMap outline of Terminal 3 (way 597787841, version 14) and its mapped boarding bridges. The +Z side is the glass front and faces the public road in the northwest; the pier and the bridges face the apron in the southeast. The floor stands at 52.7 m, the level at which the viewer lays the whole airfield (the median of its elevation data along both runways); the published height of the airfield is 55 m. The model replaces the mapped boarding bridges.",
+  "minLevel": 14,
+  "elevation": 52.7,
+  "bounds": [
+    39.2091,
+    -6.866014,
+    39.213833,
+    -6.861293
+  ],
+  "replaceRoads": {
+    "length": 552,
+    "width": 93,
+    "outline": [
+      [
+        -396,
+        -137.5
+      ],
+      [
+        160,
+        -137.5
+      ],
+      [
+        160,
+        -44.5
+      ],
+      [
+        -396,
+        -44.5
+      ]
+    ],
+    "includeTransverseBridges": true,
+    "bridgeFeatureIds": [
+      35185704222079,
+      35185704222080
+    ]
+  }
 }

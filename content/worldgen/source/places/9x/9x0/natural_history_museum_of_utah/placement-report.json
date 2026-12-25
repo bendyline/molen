@@ -1,0 +1,112 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.natural_history_museum_of_utah",
+  "inputHash": "sha256:ddc7bdeaa8777ae361b788433602c55d079d13d7fc9e9c47eb0c1f304e7e6fb5",
+  "sourceHash": "sha256:8b322dbd5947424c5d7dbc6dd3c509168758c88f2039c1445d2dc78d02338e2c",
+  "runtimeHash": "sha256:c9710f7267080a536e0517cd86ab8540443ac1a92987d5f3f2a002fa5ca5b9b5",
+  "placementHash": "sha256:fea7eb14915c9d7e41416c29f5dff2f8f64e4f0664073394ff3f71a20fe330c9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "natural.history.museum.of.utah",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "natural.history.museum.of.utah",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -90,
+    "baseElevation": 1538.6,
+    "groundAtAnchor": 1545.61,
+    "siteGrades": [],
+    "planM2": 7828,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.935,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/154223785",
+          "id": 35184526312617,
+          "areaM2": 7346,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184406056569,
+        "osm": "way/33967737",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 63
+      },
+      {
+        "id": 35185152810461,
+        "osm": "way/780721629",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 4
+      },
+      {
+        "id": 35185674700643,
+        "osm": "way/1302611811",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35184406056531,
+        "osm": "way/33967699",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 14
+      },
+      {
+        "id": 35185152810461,
+        "osm": "way/780721629",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 4
+      },
+      {
+        "id": 35185674700643,
+        "osm": "way/1302611811",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.77,
+      "gapP95": -3.17,
+      "gapMax": 2.29,
+      "zeroMin": -15.66,
+      "zeroP50": -6.57,
+      "zeroMax": 0.18,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1538.6,
+      "groundAtAnchor": 1543.91,
+      "gapP50": -9.08,
+      "gapMax": 3.08,
+      "zeroMin": -14.62,
+      "zeroP50": -5.88,
+      "zeroMax": 1.32,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped building with an overlap of 0.93; the extra 6 percent is the terrace before the west front. The mapped building is removed. Walls reach into the slope on both terrains with no floating rim; the only parts above the ground at the rim are the lintels over the open entrance. Mapped foot paths cross the terrace and the forecourt."
+}

@@ -6,35 +6,36 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -100.42227,
-    "latitude": 25.66199
+    "longitude": -100.422266,
+    "latitude": 25.6619774
   },
-  "visualBrief": "Tadao Ando concrete Gate of Creation · Broad 99 m by 27 m volume spanning a walk-through angular opening · Open entrance toward the university entry plaza",
+  "visualBrief": "One long block of bare concrete on two end supports · A triangular cut in each long side, sloping in opposite directions · A stepped underside that twists between the two cuts",
   "size": [
-    99,
-    35.33000159263611,
-    27.700000762939453
+    98.69999694824219,
+    36.5,
+    26.799999237060547
   ],
   "actualBounds": {
     "min": [
-      -49.5,
-      -2.930000066757202,
-      -13.850000381469727
+      -49.349998474121094,
+      -5,
+      -13.399999618530273
     ],
     "max": [
-      49.5,
-      32.400001525878906,
-      13.850000381469727
+      49.349998474121094,
+      31.5,
+      13.399999618530273
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal north toward the university entry plaza",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces north-northwest to the entry plaza",
+    "origin": "Centre of the mapped building at the level of the plaza"
   },
   "sourceFacts": [
-    "UDEM records a 99 m long, 27 m deep concrete building with six levels, designed by Tadao Ando. The independent publication identifies an angular access slit through the volume.",
-    "SWA landscape site plan places the main entry plaza north of the center and ties it to the southern campus."
+    "The university gives a length of 99 m, a width of 27 m and six levels with 36 steps between them, designed by Tadao Ando under the name Gate of Creation.",
+    "A photograph from the plaza shows the cut high at the east end and low at the west end, three window slits and the tall window of the east end wall.",
+    "A photograph of the south side from March 2012 shows the opposite cut, high at the west end, and four window slits."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -44,88 +45,118 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Universidad_de_Monterrey_UDEM_-_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:CRGS_under_construction.jpg",
+    "https://www.flickr.com/photos/wattentionmx/25491255594/",
+    "https://www.openstreetmap.org/way/359672427",
     "https://360udem.mx/el-reto-de-imaginar-el-centro-roberto-garza-sada/",
     "https://crgs.udem.edu.mx/arte-arquitectura-y-diseno/recorrido-crgs",
-    "https://swaaengineers.com/wp-content/uploads/2018/04/03094848/LAM_04Apr2018_F2-Monterrey-Spreads.pdf#page=4",
-    "https://mapcarta.com/es/W359672427",
-    "https://whc.unesco.org/en/statesparties/MX/"
+    "https://swaaengineers.com/wp-content/uploads/2018/04/03094848/LAM_04Apr2018_F2-Monterrey-Spreads.pdf#page=4"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -100.42227,
-      25.66199
+      -100.422266,
+      25.6619774
     ],
-    "heading": 3.141592653589793,
+    "heading": -2.7521,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/W359672427",
+    "source": "https://www.openstreetmap.org/way/359672427",
     "orientationPolicy": "approximate-visualization",
-    "note": "The identified UDEM volume is on the western campus beside the entry approach. The signed transform is provisional pending exact native footprint and terrain review."
+    "note": "The mapped outline fixes plan and heading. Positive Z looks north-northwest to the entry plaza, positive X to the west end of the building."
+  },
+  "mediumFiContext": {
+    "scale": 1.7
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The diagonal reveal, portal cross sections, punch-hole spacing, stair and entry grade are approximations. Nominal 32.4 m height follows six 5.4 m levels in published academic documentation.",
-    "Includes the main 99 m building and a clear passage. Excludes separately designed entry plaza, fountain, neighboring campus and interiors."
+    "Heights are read from two photographs and are uncertain by about 1 m.",
+    "No open photograph shows the west end or the roof. The west end repeats the east end.",
+    "The kinks of the steps at their ends, the glazed ground-floor entrances and the interior stairs are left out.",
+    "The paved way and the planted bank under the building are left to the terrain. The sculpture and the plaza are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "entry-plaza-and-gate",
+      "name": "plaza-side",
       "position": [
-        111,
-        58,
-        108
+        -64,
+        2,
+        118
       ],
       "lookAt": [
-        0,
-        13,
+        -8,
+        14,
         0
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "suspended-opening",
+      "name": "under-the-gate",
       "position": [
-        15,
+        -14,
+        2,
+        20
+      ],
+      "lookAt": [
+        8,
+        11,
+        -14
+      ],
+      "fov": 72
+    },
+    {
+      "name": "south-side",
+      "position": [
+        34,
         9,
-        55
+        -108
       ],
       "lookAt": [
-        0,
+        2,
         13,
         0
       ],
-      "fov": 47
+      "fov": 56
     },
     {
-      "name": "south-campus-face",
+      "name": "west-end",
       "position": [
-        -100,
-        55,
-        -109
+        104,
+        30,
+        66
       ],
       "lookAt": [
-        0,
-        13,
+        8,
+        12,
         0
       ],
-      "fov": 47
+      "fov": 48
+    },
+    {
+      "name": "underside-steps",
+      "position": [
+        14,
+        1.8,
+        4
+      ],
+      "lookAt": [
+        -16,
+        13,
+        -16
+      ],
+      "fov": 68
     }
   ],
   "runtimeLodOverlay": {
@@ -134,62 +165,62 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.83
-      },
       "foundation": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.89
+        "roughness": 0.9
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86
+      },
+      "ribs": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "roughness": 0.9
       },
       "roof": {
         "slot": "roof",
-        "graph": "membrane",
-        "roughness": 0.82
+        "graph": "concrete_plain",
+        "roughness": 0.92
       },
-      "seams": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.74
-      },
-      "glazing": {
+      "glass": {
         "slot": "window",
-        "localRef": "palette:#64777e",
-        "name": "Recessed classroom glass",
-        "roughness": 0.42
+        "localRef": "palette:#ffffff",
+        "metallic": 0.2,
+        "roughness": 0.24
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.83
-          },
           "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "ribs": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.82
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
-          "seams": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.74
-          },
-          "glazing": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#64777e",
-            "name": "Recessed classroom glass",
-            "roughness": 0.42
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.24
           }
         },
         "errorMeters": 2.2
@@ -197,31 +228,31 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.83
-          },
           "foundation": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.89
+            "roughness": 0.9
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86
+          },
+          "ribs": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.82
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
-          "seams": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.74
-          },
-          "glazing": {
+          "glass": {
             "slot": "window",
-            "localRef": "palette:#64777e",
-            "name": "Recessed classroom glass",
-            "roughness": 0.42
+            "localRef": "palette:#ffffff",
+            "metallic": 0.2,
+            "roughness": 0.24
           }
         },
         "errorMeters": 1.2
@@ -232,10 +263,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2172,
-    "vertices": 4344,
-    "materials": 5,
-    "bytes": 185676,
-    "sha256": "sha256:fc0fd5a1a5825367b48952ce499c639ed28de1b536518c39fbfb44387a4f6ce3"
+    "triangles": 1424,
+    "vertices": 3280,
+    "materials": 4,
+    "bytes": 137944,
+    "sha256": "sha256:7d796f42b2f9df0869c434c0fb47e68bbacb56ceabe8cd3328fbf859dd9782e6"
   }
 }

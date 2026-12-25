@@ -1,67 +1,71 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "hasht_behesht_palace",
+  "assetId": "molen.worldgen.structure.hasht_behesht_palace",
+  "inputHash": "sha256:b62db37626f89753858390237d38fe36254263cfe6db76ce9dc91eba2b32a26b",
+  "sourceHash": "sha256:e4f67dd86ab4a2559f29c335327e71a76f51e62817a39beef3c19febde2d06fe",
+  "runtimeHash": "sha256:464e832adedb1d24ac452304f368ece7c48517ec1b986dba06535898b7681798",
+  "placementHash": "sha256:98151fe754c1bf83582718a0fa7011aba09a39206e9c0df8f5bf5a2439ce0ac4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "hasht-behesht-palace",
-  "placementHash": "sha256:6d9ec41128c73735e535e6b9269883fbc1503b1c2c2bbbdaf8eacdeaa715102d",
-  "anchor": [
-    51.670134,
-    32.653334
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21086,
-        "y": 13236,
-        "hash": "sha256:f9ca0f1c5a13a08893c78f3c091ee6431417c5343e26e42be4cef50299bea55b"
-      },
-      "replaced": [],
-      "preserved": 11
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21087,
-        "y": 13236,
-        "hash": "sha256:9ded64f519c361cfd6106f867f4b085e587b5c5491bbf13cda578ce7831b2384"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hasht-behesht-palace",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 1576.48,
+    "groundAtAnchor": 1575.2,
+    "siteGrades": [
+      "Hasht Behesht Palace and its garden, Isfahan"
+    ],
+    "planM2": 1175,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.945,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0,
+      "buildings": [
         {
-          "id": 244274792,
-          "coverage": 0.9978
+          "osm": "way/244274792",
+          "id": 35184616363624,
+          "areaM2": 1111,
+          "covered": 1
         }
-      ],
-      "preserved": 24
-    }
-  ],
-  "osmId": 244274792,
-  "namedPoi": [
-    51.67013347148895,
-    32.65333443663614
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21086,
-        "y": 13236
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21086/13236.png",
-      "sha256": "sha256:24b018fd95dc13a09baf85c615e3081e68cdee088f7941470af0f855c49745d3"
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 21087,
-        "y": 13236
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/21087/13236.png",
-      "sha256": "sha256:5ebfb1d9cb4056a2c7cbeac80be3b2aa862725ad7fc5aa4b88924f7bec93ed55"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.54,
+      "gapP95": -0.54,
+      "gapMax": -0.54,
+      "zeroMin": 1.28,
+      "zeroP50": 1.28,
+      "zeroMax": 1.28,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1576.48,
+      "groundAtAnchor": 1575.2,
+      "gapP50": -0.54,
+      "gapMax": -0.54,
+      "zeroMin": 1.28,
+      "zeroP50": 1.28,
+      "zeroMax": 1.28,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 1583.920961,
-  "notes": "The native pavilion polygon fixes the plan and orientation. The aligned open porches preserve the garden approach."
+  },
+  "notes": "Position and turn are as before: the outline of the palace is the mapped building (overlap 0.95), the paths of the garden meet it on the west and east sides, and the mapped pool lies in front of its east porch. The height is new. Both elevation sources hold the trees of the garden as ground, so the palace stood on a hump of 1584 m, and a corner of it stood free by up to 0.6 m. ICESat-2 laser lines return open ground at 1575.0 to 1576.1 m west and 1575.0 to 1575.6 m east of the garden. The palace now stands on a level site grade at 1575.2 m with a fixed height that puts the ground line of the model on it. On both elevation sets the walls reach 0.54 m into the ground on the whole rim. The water of the pool is set to 1574.9 m, 0.3 m below the ground around it. No laser line crosses the palace itself; its level can be off by about 0.5 m."
 }

@@ -1,0 +1,115 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.villa_grimaldi",
+  "inputHash": "sha256:6ed2f7d121100910b4124b401bf7e51999228b30f2a3714f951d6aaa3d256082",
+  "sourceHash": "sha256:5f9989ea2ef193c036baa867a28ff3ce198900f446ed506acb4a32d3f979d740",
+  "runtimeHash": "sha256:42c24c850feab6417844b53139d74bf0fb628271815e184003fa2b2c81c85e83",
+  "placementHash": "sha256:f28df521eb80a645eb7958a29f966b6acf506cd59f515c5716793f9f60ff10a4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "villa-grimaldi-memory-park",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "villa-grimaldi-memory-park",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 660.02,
+    "groundAtAnchor": 664,
+    "siteGrades": [],
+    "planM2": 2831,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.077,
+      "modelOutsideMapped": 0.92,
+      "centroidOffsetM": 54.2,
+      "buildings": [
+        {
+          "osm": "way/1211121810",
+          "id": 35185583210642,
+          "areaM2": 101,
+          "covered": 1
+        },
+        {
+          "osm": "way/1211121818",
+          "id": 35185583210650,
+          "areaM2": 65,
+          "covered": 1
+        },
+        {
+          "osm": "way/1211121812",
+          "id": 35185583210644,
+          "areaM2": 23,
+          "covered": 1
+        },
+        {
+          "osm": "way/1205370099",
+          "id": 35185577458931,
+          "areaM2": 18,
+          "covered": 1
+        },
+        {
+          "osm": "way/1205370100",
+          "id": 35185577458932,
+          "areaM2": 11,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184705164770,
+        "osm": "way/333075938",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 520
+      },
+      {
+        "id": 35185583210654,
+        "osm": "way/1211121822",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35185583695591,
+        "osm": "way/1211606759",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 77
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.07,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.23,
+      "gapP95": 0.76,
+      "gapMax": 5.08,
+      "zeroMin": -5.87,
+      "zeroP50": -3.36,
+      "zeroMax": -0.95,
+      "floatingRimShare": 0.12
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 659.48,
+      "groundAtAnchor": 664.14,
+      "gapP50": -0.35,
+      "gapMax": 4.46,
+      "zeroMin": -5.67,
+      "zeroP50": -3.58,
+      "zeroMax": -1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The five mapped small buildings of the park (two at the east wall, the model shelter, the memory room and the rebuilt tower, 11 to 101 m²) go, and the model has a building in each place; no neighbor is touched. Outline overlap (0.077) says little here, because the model is mostly walls, paths and the open theatre roof. The footways inside the park run along the modelled paths. The heights follow the finer regional terrain, where nothing floats but the theatre roof (4.5 m). On the published terrain the paths, the round basin and the steps in the southern third (35 m west to 22 m east, 18 to 50 m south of the anchor) hang 0.5 to 1.1 m in the air, and about 10 m of the north gate wall 0.6 m. The ground there should be 0.5 to 1.1 m higher, as on the regional terrain."
+}

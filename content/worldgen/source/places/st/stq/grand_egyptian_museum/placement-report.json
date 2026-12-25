@@ -1,0 +1,102 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.grand_egyptian_museum",
+  "inputHash": "sha256:89c6b2fe8bcc541f74bf5401e15ab284f80d00bd3d8b9eb91d80e9ca18686058",
+  "sourceHash": "sha256:d182fbbcb1c0e8816a5181347293f99279d100655629e52f286edc71224bd17f",
+  "runtimeHash": "sha256:ac71bc8dc5fc4a0a3ad54d386c9dc2db9e936c57dc9797ab05379d56d77f9297",
+  "placementHash": "sha256:b73e8525782b9da0407fec283f00e9f4db8b51b9e7eeac8d77a865768d320616",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "grand-egyptian-museum",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "grand-egyptian-museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 33.69,
+    "groundAtAnchor": 22.77,
+    "siteGrades": [],
+    "planM2": 66126,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "way/652382736",
+          "id": 35185024471568,
+          "areaM2": 64817,
+          "covered": 1
+        },
+        {
+          "osm": "relation/16783121",
+          "id": 52776574916369,
+          "areaM2": 64573,
+          "covered": 1
+        },
+        {
+          "osm": "way/1228653668",
+          "id": 35185600742500,
+          "areaM2": 246,
+          "covered": 0.19
+        },
+        {
+          "osm": "way/1230333867",
+          "id": 35185602422699,
+          "areaM2": 32,
+          "covered": 0.19
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185600720170,
+        "osm": "way/1228631338",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185837368038,
+        "osm": "way/1465279206",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 480
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -25.36,
+      "gapP95": -6.78,
+      "gapMax": 15.25,
+      "zeroMin": -33.86,
+      "zeroP50": -6.36,
+      "zeroMax": 16.41,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 30.71,
+      "groundAtAnchor": 25.5,
+      "gapP50": -27.04,
+      "gapMax": 13.14,
+      "zeroMin": -36.05,
+      "zeroP50": -8.04,
+      "zeroMax": 13.18,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The mapped museum goes (relation/16783121, 64 573 m², and its second outline way/652382736); the model repeats the long wedge with its stepped south end and the narrow arm on the north-west (overlap 98 %). A cutout of these outlines and of the modelled entrance porch replaces the plain setting, which would also have removed three real pieces that lean on the walls and that the model does not show: most of the main gate north of the porch (way/1228653668, 246 m²), a glass roof on the north side (way/1228653673, 286 m²) and a 32 m² annex on the west. They stay now, like the canopies in the forecourt; the gate still reaches into the porch on 14 m². The south end is set 17 to 34 m into the plateau, as the building is meant to be. The entrance side is wrong: the floor is at 33.7 m, taken from the forecourt 104 m east of the anchor, but directly before the glazed entrance both terrains dip to about 19 to 21 m. The entrance porch therefore hangs 13 to 15 m above the ground, with a bare foundation wall below. The forecourt needs a site grade near 33.7 m between the façade and that point."
+}

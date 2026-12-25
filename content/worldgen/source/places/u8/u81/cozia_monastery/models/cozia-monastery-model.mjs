@@ -18,13 +18,19 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
 const frame = read('map-frame.json');
-const [churchTrace, rangeTrace, towerTrace] = frame.features.map((feature) => feature.points);
-// The plan's third roof belongs to the river range but stands 3.9 m towards the river from its walls;
-// it and the small dome on its ridge are set over the mapped walls, so the court wall meets an eave.
-const riverRangeShift = -3.9;
-const rangeRoofs = plan.rangeRoofs.map((roof, i) =>
-  i === 2 ? { ...roof, x: roof.x + riverRangeShift, depth: 12.4 } : roof,
+const [churchTrace, rangeTrace] = frame.features.map((feature) => feature.points);
+const { rangeRoofs } = plan;
+const river = plan.riverFront;
+// The mapped outline takes in a low corner south of the river pavilion; the round tower stands there free.
+const rangeOutline = rangeTrace.flatMap((point, i) =>
+  river.towerCorner.replaces.includes(i)
+    ? i === river.towerCorner.replaces[0]
+      ? [river.towerCorner.point]
+      : []
+    : [point],
 );
+// Open terrain drops to 17 m below the court under its north and river sides; every outer wall goes below that.
+const footing = -17.9;
 const surfaces = {
   masonry: { slot: 'foundation', graph: 'stone_ashlar', roughness: 0.95, metallic: 0 },
   stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.94, metallic: 0 },
@@ -35,15 +41,18 @@ const surfaces = {
 };
 const tones = Object.fromEntries(
   Object.entries({
-    pier: '9b927c',
+    pier: '8d8574',
     revetment: '756f5d',
     foundation: '918c77',
+    grass: '7f8461',
+    banded: 'd8c3b0',
     paving: 'b1a591',
     stone: 'd5c6ab',
     molding: 'e0cdb2',
     brick: 'a87862',
-    plaster: 'e2dacf',
-    ivory: 'ece7d8',
+    plaster: 'ebe7de',
+    ivory: 'f0ece1',
+    icon: 'b08a66',
     roof: '637570',
     roofLight: '728079',
     seam: '4c5d56',
@@ -142,23 +151,88 @@ function archedFrame(out, x, y, z, width, height, lod, slot = 'stone') {
   );
 }
 
+/**
+ * One arm of the church roof: a round vault between two sloping shoulders, with a round stone gable
+ * in a brick arch at both ends.
+ */
+function vault(out, { axis, from, to, center, half, wall, y, rise }, lod) {
+  const n = lod === 0 ? 4 : lod === 1 ? 6 : 14;
+  const at = (along, across, height) =>
+    axis === 'x' ? [along, height, center + across] : [center + across, height, along];
+  const foot = 0.75;
+  const arc = (scale) =>
+    Array.from({ length: n + 1 }, (_, i) => {
+      const theta = (Math.PI * i) / n;
+      return [-Math.cos(theta) * half * scale, y + foot + Math.sin(theta) * (rise - foot) * scale];
+    });
+  const top = arc(1.04);
+  for (let i = 0; i < n; i++)
+    face(
+      out,
+      'roof',
+      [at(from, ...top[i]), at(to, ...top[i]), at(to, ...top[i + 1]), at(from, ...top[i + 1])],
+      i % 2 ? tones.roof : tones.roofLight,
+    );
+  for (const s of [-1, 1])
+    face(
+      out,
+      'roof',
+      [at(from, s * half, y + foot + 0.02), at(to, s * half, y + foot + 0.02), at(to, s * wall, y), at(from, s * wall, y)],
+      tones.roof,
+    );
+  for (const [end, sign] of [
+    [from, -1],
+    [to, 1],
+  ]) {
+    const set = end + sign * -0.12;
+    const field = [[-half, y - 0.05], ...arc(0.98), [half, y - 0.05]];
+    const normal = axis === 'x' ? [sign, 0, 0] : [0, 0, sign];
+    const shape = field.map((p) => at(set, ...p));
+    const turned = axis === 'x' ? sign < 0 : sign > 0;
+    out.addConvexPolygon(
+      'stone',
+      'palette:#ffffff',
+      turned ? [...shape].reverse() : shape,
+      normal,
+      (p) => (axis === 'x' ? [p[2], p[1]] : [p[0], p[1]]),
+      tones.stone,
+    );
+    for (const s of [-1, 1])
+      triangle(
+        out,
+        'stone',
+        [at(set, s * half, y - 0.05), at(set, s * half * 0.98, y + foot), at(set, s * wall, y - 0.05)],
+        tones.stone,
+      );
+    if (lod > 0)
+      beamPath(
+        out,
+        'brick',
+        arc(0.97).map((p) => at(end - sign * 0.06, ...p)),
+        0.24,
+        0.2,
+        tones.brick,
+      );
+  }
+}
+
 function porch(out, lod) {
   const x0 = -13.7;
   const x1 = -7.2;
   const width = 9.82;
   const front = transform(out, -Math.PI / 2, [x0, 0, 0]);
-  const levels = [0.14, 3.68, 4.86];
+  const levels = [0.14, 4.55, plan.church.porchEave];
   box(out, 'stone', [x0 - 0.29, -0.03, -5.02], [x1, 0.2, 5.02], tones.stone);
   box(out, 'stone', [x0, levels[1], -4.91], [x1, levels[2], 4.91], tones.molding);
   for (const z of [-4.5, -1.55, 1.55, 4.5]) {
-    box(out, 'stone', [x0, levels[0], z - 0.31], [x0 + 0.53, 3.67, z + 0.31], tones.stone);
+    box(out, 'stone', [x0, levels[0], z - 0.31], [x0 + 0.53, 4.54, z + 0.31], tones.stone);
     if (lod > 0)
-      box(out, 'stone', [x0 - 0.05, 2.78, z - 0.38], [x0 + 0.57, 2.99, z + 0.38], tones.molding);
+      box(out, 'stone', [x0 - 0.05, 3.3, z - 0.38], [x0 + 0.57, 3.5, z + 0.38], tones.molding);
   }
   for (const z of [-4.91, 4.91]) {
     const side = z > 0 ? 1 : -1;
-    box(out, 'stone', [x0 + 2.8, levels[0], z - 0.23], [x0 + 3.42, 3.68, z + 0.23], tones.stone);
-    box(out, 'stone', [x1 - 0.43, levels[0], z - 0.21], [x1, 3.68, z + 0.21], tones.stone);
+    box(out, 'stone', [x0 + 2.8, levels[0], z - 0.23], [x0 + 3.42, 4.55, z + 0.23], tones.stone);
+    box(out, 'stone', [x1 - 0.43, levels[0], z - 0.21], [x1, 4.55, z + 0.21], tones.stone);
     if (lod > 0) {
       const sideOut = transform(out, side === 1 ? 0 : Math.PI);
       for (const center of [-12.25, -9]) porchArch(sideOut, center * side, 4.93, 1.14, lod);
@@ -167,14 +241,31 @@ function porch(out, lod) {
   if (lod > 0) for (const center of [-3, 0, 3]) porchArch(front, center, 0, 1.19, lod);
   hipRoof(
     out,
-    { x: (x0 + x1) / 2, z: 0, width: 7.1, depth: width + 0.65, eave: 4.83, rise: 1.59 },
+    { x: (x0 + x1) / 2, z: 0, width: 7.1, depth: width + 0.65, eave: plan.church.porchEave - 0.03, rise: 1.45 },
     lod,
   );
+  // Low walls between the outer columns, and the painted fields over the arches.
+  for (const [a, b] of [
+    [-4.5, -1.55],
+    [1.55, 4.5],
+  ])
+    box(out, 'stone', [x0 + 0.05, levels[0], a], [x0 + 0.45, 1.2, b], tones.molding);
+  if (lod > 0) {
+    archedWindow(transform(out, -Math.PI / 2, [x0 - 0.035, 0, 0]), 0, 4.72, 1.5, 1.72, lod, tones.icon);
+    for (const z of [-3, 3]) {
+      const n = lod === 1 ? 6 : 12;
+      const disc = Array.from({ length: n }, (_, i) => {
+        const theta = (-2 * Math.PI * i) / n;
+        return [x0 - 0.035, 5.72 + Math.sin(theta) * 0.5, z + Math.cos(theta) * 0.5];
+      });
+      out.addConvexPolygon('recess', 'palette:#ffffff', disc, [-1, 0, 0], (p) => [p[2], p[1]], tones.icon);
+    }
+  }
   box(out, 'stone', [x0 - 1.05, -0.14, -2.93], [x0 - 0.29, 0.04, 2.93], tones.paving);
 }
 
 function porchArch(out, center, z, half, lod) {
-  const y = 2.48;
+  const y = 3.36;
   const n = lod === 3 ? 12 : 7;
   const spring = Array.from({ length: n + 1 }, (_, i) => {
     const theta = (Math.PI * i) / n;
@@ -184,7 +275,7 @@ function porchArch(out, center, z, half, lod) {
   for (let i = 0; i < n; i++) {
     const a = spring[i],
       b = spring[i + 1];
-    face(out, 'stone', [b, a, [a[0], 3.7, z], [b[0], 3.7, z]], tones.stone);
+    face(out, 'stone', [b, a, [a[0], 4.57, z], [b[0], 4.57, z]], tones.stone);
   }
 }
 
@@ -197,7 +288,8 @@ function church(out, lod) {
   for (const y of lod === 0 ? [7.48] : [1.24, 2.85, 3.89, 5.65, 6.95, 7.48])
     wallBand(out, 'brick', simple, y, y + (y === 7.48 ? 0.22 : 0.13), tones.brick, 0.068);
   wallBand(out, 'stone', simple, mainEave - 0.12, mainEave + 0.14, tones.molding, 0.16);
-  hipRoof(out, { x: 0.7, z: 0, width: 17, depth: 10.35, eave: mainEave + 0.04, rise: 2.19 }, lod);
+  vault(out, { axis: 'x', from: -7.35, to: 4.2, center: 0, half: 3.65, wall: 5.2, y: mainEave, rise: 3.35 }, lod);
+  vault(out, { axis: 'z', from: -4.75, to: 4.75, center: 6.7, half: 2.75, wall: 3.6, y: mainEave, rise: 2.7 }, lod);
   for (const [offset, range, center] of [
     [-1, [3, 17], [6.8, -4.6]],
     [0, [15, 29], [10.9, 0]],
@@ -231,12 +323,29 @@ function church(out, lod) {
     archedFrame(transform(out, Math.PI / 2, [16.12, 0, 0]), 0, 2.84, 0, 0.77, 2, lod);
   }
   const [drumX, drumZ] = plan.church.drumCenter;
+  // The square base under the drum, as it is mapped, with its own narrow eave.
+  const base = plan.church.drumBaseHalf;
+  const square = (y, half) => [
+    [drumX - half, y, drumZ - half],
+    [drumX - half, y, drumZ + half],
+    [drumX + half, y, drumZ + half],
+    [drumX + half, y, drumZ - half],
+  ];
+  loft(out, 'stone', [square(mainEave, base), square(plan.church.drumBase - 0.5, base)], tones.stone);
+  if (lod > 0)
+    for (const y of [9.35, 10.1, 10.85])
+      loft(out, 'brick', [square(y, base + 0.03), square(y + 0.13, base + 0.03)], tones.brick, { cap: false });
+  loft(
+    out,
+    'roof',
+    [square(plan.church.drumBase - 0.52, base + 0.4), square(plan.church.drumBase - 0.42, base + 0.4), square(plan.church.drumBase + 0.05, 2.45)],
+    tones.roof,
+  );
   const center = [drumX, drumZ];
   const start = plan.church.drumBase;
   const radial = (y, size, sides = 8) =>
     radialRing(start + y, size, size, sides, center, Math.PI / 8);
-  loft(out, 'stone', [radial(-0.67, 3.29), radial(0.56, 3.02), radial(0.73, 2.48)], tones.stone);
-  loft(out, 'stone', [radial(0.68, 2.42), radial(4.47, 2.42)], tones.stone);
+  loft(out, 'stone', [radial(-0.2, 2.42), radial(4.47, 2.42)], tones.stone);
   for (const y of lod === 0 ? [4.45] : [0.81, 2.7, 4.23, 4.45])
     loft(out, 'brick', [radial(y, 2.48), radial(y + 0.12, 2.48)], tones.brick, { cap: false });
   if (lod > 0) {
@@ -276,6 +385,32 @@ function cross(out, x, y, z, height, lod) {
   );
 }
 
+/** A round-headed opening in the local wall plane, with a dark pane and a light mullion. */
+function archedWindow(out, x, sill, width, height, lod, tint = tones.dark) {
+  const half = width / 2;
+  const n = lod > 1 ? 8 : 3;
+  const shape = [[x - half, sill, 0]];
+  shape.push([x + half, sill, 0]);
+  for (let i = 0; i <= n; i++) {
+    const theta = (Math.PI * i) / n;
+    shape.push([
+      x + Math.cos(theta) * half,
+      sill + height - half * 0.62 + Math.sin(theta) * half * 0.62,
+      0,
+    ]);
+  }
+  out.addConvexPolygon('recess', 'palette:#ffffff', shape, [0, 0, 1], (p) => [p[0], p[1]], tint);
+  if (lod > 1 && width > 1.3 && tint === tones.dark)
+    for (const shift of [-half / 3, half / 3])
+      box(
+        out,
+        'recess',
+        [x + shift - 0.045, sill, 0.012],
+        [x + shift + 0.045, sill + height * 0.86, 0.05],
+        tones.wood,
+      );
+}
+
 function window(out, x, sill, width, height, lod) {
   const left = x - width / 2;
   const right = x + width / 2;
@@ -303,29 +438,70 @@ function window(out, x, sill, width, height, lod) {
 }
 
 function rangeWalls(out, lod) {
-  const outline = orientedRing(rangeTrace);
-  wallBand(out, 'plaster', outline, -0.6, 7.19, tones.plaster);
-  if (lod > 0) wallBand(out, 'masonry', outline, -1.36, 0.53, tones.foundation, 0.055);
-  if (lod > 0) {
-    wallBand(out, 'plaster', outline, 7.01, 7.28, tones.ivory, 0.12);
-    for (let i = 0; i < outline.length; i++) {
-      const [x, z] = outline[i],
-        [nextX, nextZ] = outline[(i + 1) % outline.length];
-      const length = Math.hypot(nextX - x, nextZ - z);
-      if (length < 2.7) continue;
-      const angle = -Math.atan2(nextZ - z, nextX - x);
-      const local = transform(out, angle, [
-        x + Math.sin(angle) * 0.015,
-        0,
-        z + Math.cos(angle) * 0.015,
-      ]);
-      const bays = Math.max(1, Math.round(length / 3.24));
-      for (let bay = 0; bay < bays; bay++) {
-        const px = (length * (bay + 0.5)) / bays;
-        window(local, px, 4.65, 0.94, 1.34, lod);
-        if (length > 4.9 && (bay % 3 !== 2 || length > 12))
-          window(local, px, 1.96, 0.78, 1.15, lod);
-      }
+  const outline = orientedRing(rangeOutline);
+  const near = ([x, z], [a, b]) => Math.hypot(x - a, z - b) < 0.4;
+  const corner = Object.fromEntries(
+    Object.entries(river.corners).map(([name, i]) => [name, rangeTrace[i]]),
+  );
+  const between = (a, b, p, q) => (near(a, p) && near(b, q)) || (near(a, q) && near(b, p));
+  /** The outside face of one wall as local x along it, y up and z out, and its length. */
+  const plane = (a, b) => {
+    const angle = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    return {
+      length: Math.hypot(b[0] - a[0], b[1] - a[1]),
+      local: transform(out, angle, [a[0] + Math.sin(angle) * 0.035, 0, a[1] + Math.cos(angle) * 0.035]),
+    };
+  };
+  for (let i = 0; i < outline.length; i++) {
+    const a = outline[i],
+      b = outline[(i + 1) % outline.length];
+    const riverWall = between(a, b, corner.north, corner.south);
+    const front = between(a, b, corner.pavilionNorth, corner.pavilionSouth);
+    const pavilionNorth = between(a, b, corner.south, corner.pavilionNorth);
+    const pavilionSouth = between(a, b, corner.pavilionSouth, river.towerCorner.point);
+    const highBase = [a, b].every((p) => river.highBase.some((k) => near(p, rangeTrace[k])));
+    // Where the white plaster ends and the stone foot begins.
+    const foot = riverWall
+      ? river.wallFoot
+      : front || pavilionNorth || pavilionSouth
+        ? river.pavilionStone
+        : highBase
+          ? river.highBaseTop
+          : 0.5;
+    const quad = (slot, low, high, color, push = 0) => {
+      const [c, d] = ringAt([a, b], 0, push);
+      face(out, slot, [[c[0], low, c[2]], [d[0], low, d[2]], [d[0], high, d[2]], [c[0], high, c[2]]], color);
+    };
+    quad('plaster', foot - 0.25, 7.19, tones.plaster);
+    quad('masonry', footing, foot, tones.foundation, 0.055);
+    if (lod === 0) continue;
+    quad('plaster', 7.01, 7.28, tones.ivory, 0.12);
+    const { length, local } = plane(a, b);
+    if (length < 2.7) continue;
+    if (riverWall) {
+      // Distances are kept from the north corner, as they were read from the photograph.
+      const along = (d) => (near(a, corner.north) ? d : length - d);
+      for (const d of river.upperWindows) window(local, along(d), 5.22, 0.84, 1.34, lod);
+      for (const d of river.lowerWindows) window(local, along(d), 2.5, 0.88, 1.3, lod);
+      continue;
+    }
+    if (front || pavilionNorth || pavilionSouth) {
+      // Meters from the outer corner that the wall shares with the front.
+      const outer = front || pavilionSouth ? corner.pavilionSouth : corner.pavilionNorth;
+      const from = (d) => (near(a, outer) ? d : length - d);
+      const large = front ? [2.63, 4.87, 7.14] : [1.45, 3.75];
+      const blind = front ? [2.37, 4.15, 5.93, 7.74] : [1.3, 3.6];
+      for (const d of large) archedWindow(local, from(d), 4.92, 1.6, 1.78, lod);
+      for (const d of front ? [3.56, 6.1] : [2.6]) window(local, from(d), 1.92, 0.8, 1.2, lod);
+      if (lod > 1)
+        for (const d of blind) archedWindow(local, from(d), river.pavilionStone, 1.05, 1.15, lod, tones.foundation);
+      continue;
+    }
+    const bays = Math.max(1, Math.round(length / 3.24));
+    for (let bay = 0; bay < bays; bay++) {
+      const px = (length * (bay + 0.5)) / bays;
+      window(local, px, 4.65, 0.94, 1.34, lod);
+      if (length > 4.9 && (bay % 3 !== 2 || length > 12)) window(local, px, 1.96, 0.78, 1.15, lod);
     }
   }
   // A flat roof just under the eaves closes the corners the hipped roofs leave between them.
@@ -339,32 +515,82 @@ function rangeWalls(out, lod) {
     hipRoof(out, span, lod);
 }
 
-function retainingWall(out, lod) {
-  const top = plan.riverBank;
-  const bottom = plan.riverFloor;
-  const upper = top.map(([x, z]) => [x, -0.29, z]);
-  const shoulder = top.map(([x, z]) => [x + 1.83, -7.14, z]);
-  const lower = top.map(([x, z], i) => [
-    x + (i === 0 || i === top.length - 1 ? 2.18 : 4.7),
-    bottom,
-    z,
-  ]);
-  for (let i = 0; i < upper.length - 1; i++) {
-    face(out, 'masonry', [shoulder[i + 1], shoulder[i], upper[i], upper[i + 1]], tones.pier);
-    face(out, 'masonry', [lower[i + 1], lower[i], shoulder[i], shoulder[i + 1]], tones.revetment);
+/** The strip of ground at the foot of the river front, and the stone bank below it. */
+function riverBank(out, lod) {
+  const { stripY, slopeFoot } = river.quay;
+  const [edge, slope, inner] = ['edge', 'slope', 'inner'].map((name) =>
+    river.quay[name].filter((_, i) => lod > 0 || ![1, 3, 7].includes(i)),
+  );
+  for (let i = 0; i < edge.length - 1; i++) {
+    const [a, b] = [edge[i], edge[i + 1]];
+    const [c, d] = [inner[i], inner[i + 1]];
+    const at = ([x, z], y) => [x, y, z];
+    const out2 = (k) => [edge[k][0] + slope[k][0], edge[k][1] + slope[k][1]];
+    face(out, 'masonry', [at(c, stripY), at(d, stripY), at(b, stripY), at(a, stripY)], tones.grass);
+    const [e, f] = [out2(i), out2(i + 1)];
+    face(out, 'masonry', [at(b, stripY), at(a, stripY), at(e, slopeFoot), at(f, slopeFoot)], tones.revetment);
+    face(out, 'masonry', [at(f, slopeFoot), at(e, slopeFoot), at(e, footing), at(f, footing)], tones.pier);
   }
-  const courtEdge = [
-    [30, -29],
-    [34, -24],
-    [38, 1],
-    [46, 14],
-    [51, 23],
-    [47, 29],
-    [41, 35],
-    [31, 36],
+  // Both ends of the bank run back into the walls.
+  for (const k of [0, edge.length - 1]) {
+    const foot = [edge[k][0] + slope[k][0], edge[k][1] + slope[k][1]];
+    const [c, a] = [inner[k], edge[k]];
+    face(
+      out,
+      'masonry',
+      [[c[0], stripY, c[1]], [a[0], stripY, a[1]], [foot[0], slopeFoot, foot[1]], [foot[0], footing, foot[1]]],
+      tones.revetment,
+    );
+    triangle(
+      out,
+      'masonry',
+      [[c[0], stripY, c[1]], [foot[0], footing, foot[1]], [c[0], footing, c[1]]],
+      tones.revetment,
+    );
+  }
+}
+
+/** One leaning gray buttress on the river wall: stations along the wall, their top and their reach. */
+function buttress(out, stations, lod) {
+  const [north, south] = [rangeTrace[river.corners.north], rangeTrace[river.corners.south]];
+  const length = Math.hypot(south[0] - north[0], south[1] - north[1]);
+  const along = [(south[0] - north[0]) / length, (south[1] - north[1]) / length];
+  const outwards = [along[1], -along[0]];
+  const point = (d, reach, y) => [
+    north[0] + along[0] * d + outwards[0] * reach,
+    y,
+    north[1] + along[1] * d + outwards[1] * reach,
   ];
-  const courtY = -0.43;
-  const courtWest = -21;
+  const low = river.quay.stripY - 0.6;
+  const used = lod > 0 ? stations : [stations[0], stations.at(-1)];
+  for (let i = 0; i < used.length - 1; i++) {
+    const [p, q] = [used[i], used[i + 1]];
+    face(
+      out,
+      'masonry',
+      [point(p.foot, p.reach, low), point(q.foot, q.reach, low), point(q.at, 0.5, q.top), point(p.at, 0.5, p.top)],
+      tones.pier,
+    );
+    face(
+      out,
+      'masonry',
+      [point(p.at, 0.5, p.top), point(q.at, 0.5, q.top), point(q.at, -0.3, q.top + 0.35), point(p.at, -0.3, p.top + 0.35)],
+      tones.pier,
+    );
+  }
+  for (const s of [used[0], used.at(-1)])
+    face(
+      out,
+      'masonry',
+      [point(s.foot, -0.3, low), point(s.foot, s.reach, low), point(s.at, 0.5, s.top), point(s.at, -0.3, s.top + 0.35)],
+      tones.pier,
+    );
+}
+
+function retainingWall(out, lod) {
+  riverBank(out, lod);
+  for (const { stations } of river.buttresses) buttress(out, stations, lod);
+  const { courtY, courtWest, courtEdge } = river;
   for (let i = 0; i < courtEdge.length - 1; i++) {
     const [x1, z1] = courtEdge[i];
     const [x2, z2] = courtEdge[i + 1];
@@ -380,78 +606,67 @@ function retainingWall(out, lod) {
       tones.paving,
     );
   }
-  const banks = orientedRing([[courtWest, -29], [courtWest, 36], ...[...courtEdge].reverse()]);
-  if (lod > 0) wallBand(out, 'masonry', banks, -6.4, -0.51, tones.foundation);
-  if (lod > 0) {
-    for (const [x, z, width] of plan.buttresses) {
-      const pier = transform(out, Math.PI / 2, [x, 0, z]);
-      const ring = (y, depth, width) => [
-        [-width, y, -0.81],
-        [-width, y, depth],
-        [width, y, depth],
-        [width, y, -0.81],
-      ];
-      loft(
-        pier,
-        'masonry',
-        [
-          ring(bottom + 0.22, 5.09, width),
-          ring(-5.4, 3.01, width * 0.76),
-          ring(1.91, 0.45, width * 0.58),
-        ],
-        tones.pier,
-      );
-    }
-  }
+  const first = courtEdge[0][1];
+  const last = courtEdge.at(-1)[1];
+  const banks = orientedRing([[courtWest, first], [courtWest, last], ...[...courtEdge].reverse()]);
+  wallBand(out, 'masonry', banks, footing, courtY - 0.08, tones.foundation);
 }
 
-function turret(out, x, z, ground, height, radius, lod, rounded) {
-  const sides = rounded ? (lod === 0 ? 8 : 12) : 4;
-  const center = [x, z];
-  const tower = (y, size) => radialRing(y, size, size, sides, center, rounded ? 0 : Math.PI / 4);
-  loft(out, 'plaster', [tower(ground, radius), tower(height, radius)], tones.plaster);
-  loft(
-    out,
-    'stone',
-    [tower(height - 2, radius * 1.035), tower(height - 1.82, radius * 1.035)],
-    tones.molding,
-    { cap: false },
-  );
-  if (lod > 0) {
-    for (let i = 0; i < (rounded ? 6 : 4); i++) {
-      const angle = (2 * Math.PI * i) / (rounded ? 6 : 4);
-      const face = transform(out, angle, [
-        x + Math.sin(angle) * radius * (rounded ? 1.038 : 0.72),
-        0,
-        z + Math.cos(angle) * radius * (rounded ? 1.038 : 0.72),
-      ]);
-      window(face, 0, height - 1.64, 0.84, 1.38, lod);
-    }
+/** A round tower: plain shaft, low cone, and a slender lantern in one or two steps under a small dome. */
+function roundTower(out, { center, foot, bands, cone, steps, dome, crossHeight }, lod) {
+  const sides = lod === 0 ? 6 : lod === 1 ? 8 : 16;
+  const ring = (y, radius) => radialRing(y, radius, radius, sides, center, Math.PI / sides);
+  let low = foot;
+  for (const { top, radius, slot, tone } of lod > 0 ? bands : bands.slice(-1)) {
+    loft(out, slot, [ring(low, radius), ring(top, radius)], tones[tone], { cap: false });
+    if (lod > 1) loft(out, 'brick', [ring(top - 0.16, radius + 0.09), ring(top + 0.02, radius + 0.09)], tones.brick);
+    low = top;
   }
-  loft(
-    out,
-    'roof',
-    [
-      tower(height, radius * 1.15),
-      tower(height + 0.18, radius * 1.12),
-      tower(height + 1.42, radius * 0.66),
-      tower(height + 2.21, Math.max(0.14, radius * 0.16)),
-    ],
-    tones.roof,
-  );
-  cross(out, x, height + 2.18, z, 0.53, lod);
+  const shaft = bands.at(-1);
+  if (lod > 1 && shaft.courses)
+    for (let y = bands.at(-2).top + 0.62; y < shaft.top - 0.4; y += 0.62)
+      loft(out, 'brick', [ring(y, shaft.radius + 0.03), ring(y + 0.13, shaft.radius + 0.03)], tones.brick, { cap: false });
+  // Far away each eave is one sloping ring, without its thin edge.
+  const hood = (at, eave, high, neck) =>
+    loft(
+      out,
+      'roof',
+      [ring(at, eave), ...(lod > 0 ? [ring(at + 0.13, eave)] : []), ring(high, neck)],
+      tones.roof,
+      lod > 0 ? {} : { cap: false },
+    );
+  hood(shaft.top - 0.04, cone.eave, cone.top, cone.neck);
+  let y = cone.top - 0.2;
+  for (const { top, radius, eave, openings, slot, tone } of steps) {
+    loft(out, slot, [ring(y, radius), ring(top, radius)], tones[tone], { cap: false });
+    if (lod > 0 && openings)
+      for (let i = 0; i < 8; i++) {
+        const angle = (i * Math.PI) / 4;
+        const pane = transform(out, angle, [
+          center[0] + Math.sin(angle) * (radius + 0.035),
+          0,
+          center[1] + Math.cos(angle) * (radius + 0.035),
+        ]);
+        archedWindow(pane, 0, y + 0.65, radius * 0.36, top - y - 1.05, lod);
+      }
+    hood(top - 0.04, eave, top + 0.4, radius * 0.94);
+    y = top + 0.3;
+  }
+  const last = steps.at(-1);
+  const base = last.top + 0.08;
+  const profile = lod < 2 ? [[0, 0.97], [0.6, 0.72], [1, 0.05]] : [[0, 0.97], [0.3, 0.9], [0.6, 0.72], [0.85, 0.42], [1, 0.05]];
+  loft(out, 'roof', profile.map(([u, v]) => ring(base + (dome - base) * u, last.eave * v)), tones.roof);
+  cross(out, center[0], dome - 0.03, center[1], crossHeight, lod);
 }
 
 function build(out, lod) {
   retainingWall(out, lod);
   rangeWalls(out, lod);
   church(out, lod);
-  const towerCenter = [0, 1].map(
-    (axis) => towerTrace.reduce((sum, point) => sum + point[axis], 0) / towerTrace.length,
-  );
-  turret(out, ...towerCenter, -0.76, 12.65, 3.03, lod, true);
-  turret(out, 45.4, 26.63, 4.98, 10.76, 2.28, lod, false);
-  if (lod > 0) turret(out, 35.7 + riverRangeShift, 1.2, 7.36, 12.15, 1.88, lod, true);
+  for (const tower of river.towers) roundTower(out, tower, lod);
+  if (lod > 1)
+    for (const [x, z] of river.chimneys)
+      box(out, 'plaster', [x - 0.32, 9.8, z - 0.32], [x + 0.32, 11.05, z + 0.32], tones.ivory);
 }
 
 export const coziaSkyline = outward((out) => build(out, 0), { grade: -13, maxTriangles: 1000 });
@@ -479,7 +694,7 @@ export const coziaModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'Cozia Monastery above the Olt, with a trilobed stone church, tall drum, pale monastic wings, gray-green roofs and riverbank buttresses as documented in 2009.',
+    'Cozia Monastery on the Olt: a white two-storey river range that stands straight up from the bank with two gray stone buttresses, a pavilion with three arched windows, two slender round towers with lanterns, gray-green hipped roofs, and the trilobed church with its tall drum in the court, as photographed in 2009.',
   camera,
   lookAt,
   sunDirection: [44, 50, 27],

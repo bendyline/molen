@@ -92,21 +92,26 @@ const parts = [
 
 function mappedLowWing(out, { role, ring, floor, eave, top }, lod) {
   const museum = role === 'main-museum-and-visitor-addition';
+  // The auditorium stands on the museum's own outline and shares its west wall: only what rises
+  // above the museum roof is drawn, so that no two walls lie in one plane.
+  const raised = role === 'mapped-auditorium-part';
+  const foot = raised ? section.mainFloor + section.mainLowerEave : floor + 0.22;
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i],
       b = ring[(i + 1) % ring.length];
-    const cut = (p) => Math.min(floor - 0.36, ground(p) - 0.83);
+    const cut = (p) => Math.min(floor - 0.36, ground(p) - 1.5);
     const upper = floor + eave;
-    face(
-      out,
-      'concrete',
-      [xyz(b, cut(b)), xyz(a, cut(a)), xyz(a, floor + 0.22), xyz(b, floor + 0.22)],
-      tone.stone,
-    );
+    if (!raised)
+      face(
+        out,
+        'concrete',
+        [xyz(b, cut(b)), xyz(a, cut(a)), xyz(a, foot), xyz(b, foot)],
+        tone.stone,
+      );
     face(
       out,
       museum ? 'concrete' : 'metal',
-      [xyz(b, floor + 0.22), xyz(a, floor + 0.22), xyz(a, upper), xyz(b, upper)],
+      [xyz(b, foot), xyz(a, foot), xyz(a, upper), xyz(b, upper)],
       tone.pale,
     );
     const length = Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -115,7 +120,7 @@ function mappedLowWing(out, { role, ring, floor, eave, top }, lod) {
     box(side, 'paint', [0.08, upper - 0.38, -0.22], [length - 0.08, upper - 0.19, 0.16], tone.sill);
     if (
       !museum &&
-      role !== 'mapped-auditorium-part' &&
+      !raised &&
       length > 13 &&
       Math.min(a[1], b[1]) < -145
     ) {
@@ -269,7 +274,7 @@ function entrance(out, lod) {
   box(
     front,
     'concrete',
-    [-w - 1.3, floor - 0.42, -canopyProjection - 0.93],
+    [-w - 1.3, floor - 1.1, -canopyProjection - 0.93],
     [w + 1.3, floor + 0.02, 0.31],
     tone.stone,
   );

@@ -16,4 +16,4 @@ Nativeheight138.8m retained for current mass, original bounded floor+.12/summit5
 
 Independent1000m129x12916641-value field/fourrawtiles/PNG frozen before floor/course/summit geometry unchanged. Source contains pyramid/building/plateau relief and is not archaeological foundation survey; exact source/host contact unresolved/replacementfalse. Flat appearance separate; no terrain fitting/flattening/reacquisition or whole-sitepad.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=great_pyramid_of_giza`. Add `--check` to verify exact regeneration. 55644 triangles; 3 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=great_pyramid_of_giza`. Add `--check` to verify exact regeneration. 55654 triangles; 3 materials; no embedded photographs.

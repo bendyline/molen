@@ -9,45 +9,48 @@
     "longitude": -122.38742,
     "latitude": 37.76789
   },
-  "visualBrief": "A broad oval arena wrapped in bright silver horizontal ribbons, cut away for deep blue-gray glazed west and southeast entries.",
+  "visualBrief": "A round arena of two silver shells that wind about the bowl: thin warm grooves climb round the main shell, and on the bay side a tall leaning glass wall, an open terrace and a second shell end in a sharp prow over the southeast plaza.",
   "size": [
-    157.60000610351562,
-    41.5099983215332,
-    162.30999755859375
+    159.6018524169922,
+    40.100000739097595,
+    159.7545394897461
   ],
   "actualBounds": {
     "min": [
-      -78.80000305175781,
-      0,
-      -70.30999755859375
+      -79.54313659667969,
+      -1.399999976158142,
+      -80.60722351074219
     ],
     "max": [
-      78.80000305175781,
-      41.5099983215332,
-      92
+      80.0587158203125,
+      38.70000076293945,
+      79.1473159790039
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X south across the western plaza",
-    "front": "+Z west toward the Third Street plaza",
-    "origin": "Grade beneath the mapped arena building center"
+    "longitudinal": "+X south",
+    "front": "+Z west to the plaza on Third Street",
+    "origin": "Ground at the middle of the mapped arena"
   },
   "sourceFacts": {
     "address": "1 Warriors Way, San Francisco",
     "openingYear": 2019,
-    "reportedFacadeHeightMeters": 41.148,
-    "reportedFootprintAcres": 4.25,
-    "westernEntry": "West plaza and glazed atrium"
+    "mappedHeightMeters": 38.1,
+    "mappedPlanMeters": [
+      159.2,
+      157.1
+    ],
+    "designedTopMeters": 38.7
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -72,65 +75,79 @@
     "https://whc.unesco.org/en/statesparties/us/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -122.38742,
       37.76789
     ],
     "heading": -1.5707963267948966,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W579646390",
-    "note": "OpenStreetMap way 579646390 identifies the main arena. +Z points west toward the documented Third Street plaza and glazed atrium. The actual entry centerline and stair grades remain draft. Retained Terrarium tiles provide coarse elevation samples around the arena and its main entrances."
+    "source": "https://www.openstreetmap.org/way/579646390",
+    "note": "The plan is OpenStreetMap way 579646390 in meters from the anchor. +Z faces west to the plaza on Third Street."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Rounded bands, exact footprint extents and cladding breaks are interpreted from architecture and mapped scale. The original model represents the main arena and immediate entry steps.",
-    "Arena interiors, the separate Gatehouse and surrounding developments are outside scope.",
-    "Native plaza steps, adjoining paths and arena foundation contact await visual review."
+    "The heights of the grooves, the glass wall and the terrace are scaled from photographs against the mapped height of 38.1 m. The slope of the terrace toward the north and the pattern of the north side are estimates.",
+    "The arena name, the bank's sign and the picture on the big screen are left out: the screen is plain blue.",
+    "The Gatehouse, the office buildings, the plazas with their stairs and the ring of mirrored spheres are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "west-entry-and-plaza",
+      "name": "southeast-prow",
+      "position": [
+        104,
+        2.2,
+        -104
+      ],
+      "lookAt": [
+        34,
+        18,
+        -46
+      ],
+      "fov": 72
+    },
+    {
+      "name": "west-plaza-and-screen",
+      "position": [
+        34,
+        2.4,
+        142
+      ],
+      "lookAt": [
+        -4,
+        15,
+        60
+      ],
+      "fov": 62
+    },
+    {
+      "name": "bay-side-glass",
       "position": [
         -6,
-        13,
-        111
+        12,
+        -172
       ],
       "lookAt": [
-        0,
-        19,
-        54
-      ],
-      "fov": 69
-    },
-    {
-      "name": "southeast-entry-and-ribbon",
-      "position": [
-        123,
-        40,
-        -106
-      ],
-      "lookAt": [
-        5,
+        4,
         17,
-        -12
-      ],
-      "fov": 55
-    },
-    {
-      "name": "roof-and-wrapped-concourses",
-      "position": [
-        -25,
-        184,
-        116
-      ],
-      "lookAt": [
-        0,
-        9,
         0
       ],
-      "fov": 55
+      "fov": 56
+    },
+    {
+      "name": "roof-and-shells",
+      "position": [
+        120,
+        120,
+        120
+      ],
+      "lookAt": [
+        0,
+        12,
+        0
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -147,35 +164,28 @@
       },
       "panel": {
         "slot": "wall",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.6,
-        "metallic": 0.16
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.1
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.61,
-        "metallic": 0.2
+        "metallic": 0.12
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.69,
-        "metallic": 0.18
+        "graph": "concrete_plain",
+        "roughness": 0.8,
+        "metallic": 0
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#586e78",
-        "name": "Arena atrium glazing",
-        "roughness": 0.27,
-        "metallic": 0.17
-      },
-      "entry": {
-        "slot": "door",
-        "localRef": "palette:#3f4d51",
-        "name": "Arena doors",
-        "roughness": 0.58,
-        "metallic": 0.15
+        "localRef": "palette:#ffffff",
+        "name": "Atrium glazing and screen",
+        "roughness": 0.22,
+        "metallic": 0.14
       }
     },
     "authoredLevels": {
@@ -191,35 +201,28 @@
           },
           "panel": {
             "slot": "wall",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.6,
-            "metallic": 0.16
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.1
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.61,
-            "metallic": 0.2
+            "metallic": 0.12
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.69,
-            "metallic": 0.18
+            "graph": "concrete_plain",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#586e78",
-            "name": "Arena atrium glazing",
-            "roughness": 0.27,
-            "metallic": 0.17
-          },
-          "entry": {
-            "slot": "door",
-            "localRef": "palette:#3f4d51",
-            "name": "Arena doors",
-            "roughness": 0.58,
-            "metallic": 0.15
+            "localRef": "palette:#ffffff",
+            "name": "Atrium glazing and screen",
+            "roughness": 0.22,
+            "metallic": 0.14
           }
         }
       }
@@ -229,10 +232,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6340,
-    "vertices": 11928,
-    "materials": 6,
-    "bytes": 509108,
-    "sha256": "sha256:c6cc0806557f0b1114d1a4e197dcfe2129aec15daf3d3354227646e4a135e347"
+    "triangles": 4339,
+    "vertices": 12441,
+    "materials": 5,
+    "bytes": 503208,
+    "sha256": "sha256:8e0d64101d15e35642c009b7e6197513bad92f30e4d79961c0834eec5f416ef8"
   }
 }

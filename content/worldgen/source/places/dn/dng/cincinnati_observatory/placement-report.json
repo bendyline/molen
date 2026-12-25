@@ -1,0 +1,138 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.cincinnati_observatory",
+  "inputHash": "sha256:d22493592e1460e86ed0bec9f7a3b0d4733b2847b5f68a98bd1aede6861cedac",
+  "sourceHash": "sha256:fd87bbd3f3bb3a9c23445402ccda86af563ae46da2f4300026e781a9da9f6267",
+  "runtimeHash": "sha256:d40c6d88fdd8b7159bf1d6062b6311d497362af30c8ddf9c4dc2b314803dd835",
+  "placementHash": "sha256:6976e2b52178778d8018d79ce2f6a2130873db93332b6511515e03c37e4c2bc5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "cincinnati-observatory",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "cincinnati-observatory",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 245.03,
+    "groundAtAnchor": 245.19,
+    "siteGrades": [],
+    "planM2": 603,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.867,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "way/76811703",
+          "id": 35184448900535,
+          "areaM2": 290,
+          "covered": 1
+        },
+        {
+          "osm": "way/76811742",
+          "id": 35184448900574,
+          "areaM2": 232,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869011",
+          "id": 35185680957843,
+          "areaM2": 168,
+          "covered": 1
+        },
+        {
+          "osm": "way/1309156968",
+          "id": 35185681245800,
+          "areaM2": 78,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869013",
+          "id": 35185680957845,
+          "areaM2": 66,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869014",
+          "id": 35185680957846,
+          "areaM2": 62,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869015",
+          "id": 35185680957847,
+          "areaM2": 61,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869009",
+          "id": 35185680957841,
+          "areaM2": 49,
+          "covered": 1
+        },
+        {
+          "osm": "relation/17956513",
+          "id": 52776576089761,
+          "areaM2": 24,
+          "covered": 1
+        },
+        {
+          "osm": "way/1308869010",
+          "id": 35185680957842,
+          "areaM2": 15,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184695170258,
+        "osm": "way/323081426",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184677508281,
+        "osm": "way/305419449",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.23,
+      "gapP95": 0.65,
+      "gapMax": 1.16,
+      "zeroMin": -0.41,
+      "zeroP50": 0.84,
+      "zeroMax": 2.59,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 245.38,
+      "groundAtAnchor": 245.59,
+      "gapP50": -0.32,
+      "gapMax": 1.05,
+      "zeroMin": -0.17,
+      "zeroP50": 0.49,
+      "zeroMax": 2.31,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "Both observatory buildings lie on their mapped outlines, ways 76811703 and 76811742, with the domes over the mapped round parts (overlap 0.87, centers 0.9 m apart; the steps and porches are not mapped). The two outlines and their parts now go; the houses on Observatory Place stay, and the paths meet the south portico and the west porch. Two short stretches do not reach the ground: the east wall of the larger building, 12 m of it, ends 0.4 to 0.8 m above the planet ground (0.1 to 0.5 m on the regional one), and the foot of the west porch of the smaller one 1.0 to 1.2 m on both. The rest of the rim ends in the ground. The walls and the porch need a footing about 1.3 m deeper; the slope itself is plausible."
+}

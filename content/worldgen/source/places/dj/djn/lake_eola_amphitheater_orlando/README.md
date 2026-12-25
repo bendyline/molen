@@ -1,7 +1,7 @@
 # Walt Disney Amphitheater at Lake Eola
 
-The compact municipal bandshell rises from the west shore with a tapering roof, broad ribbed entrance arch, and documented commemorative rainbow detailing.
+The bandshell on the west shore of Lake Eola in medium-fi: six nested arches that step down toward the water, pale aqua outside, with a rainbow band on the lake side of every arch, a crown of teal leaves around the opening, two fountain pylons and a deck on piers.
 
-The width of 31 m, shell depth of 22 m and height of 14 m are reconstructed estimates from photographs. The modeled scope is the stage and its platform.
+Rebuild with `node content/worldgen/source/places/dj/djn/lake_eola_amphitheater_orlando/models/generate.mjs`; `--check` compares the files. Meters, +Y up, +Z the stage opening. Height 0 is the ground at the seats.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+The position, the open references and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).

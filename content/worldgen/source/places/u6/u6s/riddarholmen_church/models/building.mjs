@@ -41,16 +41,17 @@ export const surfaces = {
 const BRICK = rgb('a5695a'),
   BRICK_DARK = rgb('8a5649'),
   BRICK_PALE = rgb('b27966'),
+  BRICK_PORTAL = rgb('bd8064'),
   ORANGE = rgb('b47556'),
   STONE = rgb('b9ac95'),
   STONE_DARK = rgb('978c78'),
-  GREY = rgb('a39f92'),
-  GREY_DARK = rgb('89857a'),
-  GREY_PALE = rgb('b1ac9e'),
+  GREY = rgb('b8ac91'),
+  GREY_DARK = rgb('9b907a'),
+  GREY_PALE = rgb('c5b99e'),
   MARBLE = rgb('c6c5c1'),
   OCHRE = rgb('b9a467');
-const COPPER = rgb('587068'),
-  COPPER_DARK = rgb('4a5654'),
+const COPPER = rgb('50635a'),
+  COPPER_DARK = rgb('4e5148'),
   COPPER_GREEN = rgb('67958a'),
   DOME = rgb('39464a'),
   IRON = rgb('30363c'),
@@ -193,11 +194,11 @@ function quoins(out, F, y0, y1, detail) {
 }
 
 /** A chapel's lantern: an eight-sided drum, an open or panelled storey, a cap and a gilded finial. */
-function lantern(out, [x, z], y0, y1, r, detail, { open = true, tip, onion = false, pinnacles = false, color = COPPER_DARK, cap = color, finial = 2.4 }) {
+function lantern(out, [x, z], y0, y1, r, detail, { open = true, sill = 0.36, tip, onion = false, pinnacles = false, color = COPPER_DARK, cap = color, finial = 2.4 }) {
   const turn = Math.PI / 8;
   const sides = pick(detail, 4, 6, 8, 8);
   const rot = detail === 0 ? Math.PI / 4 : turn;
-  const mid = y0 + (y1 - y0) * 0.36;
+  const mid = y0 + (y1 - y0) * sill;
   const drum = (a, b, ra, rb, c) => lathe(out, 'iron', [x, z], [[a, ra, ra], [b, rb, rb]], sides, c, { rotation: rot, capTop: true });
   if (detail < 2 || !open) {
     drum(y0, y1, r, r, color);
@@ -429,13 +430,13 @@ function portal(out, detail) {
     x0 = -17.6,
     x1 = -12.7,
     m = (x0 + x1) / 2;
-  walls(out, 'brick', [[x0 - 0.2, -0.8], [x1 + 0.2, -0.8], [x1 + 0.2, z], [x0 - 0.2, z]], -1.2, 8.4, BRICK);
+  walls(out, 'brick', [[x0 - 0.2, -0.8], [x1 + 0.2, -0.8], [x1 + 0.2, z], [x0 - 0.2, z]], -1.2, 8.4, BRICK_PORTAL);
   const F = facade([m, z], [-1, 0]);
   const steps = [[2.45, 8.4], [2.45, 9.2], [1.75, 9.2], [1.75, 10], [1.1, 10], [1.1, 10.8], [0.5, 10.8], [0.5, 11.5]];
   let low = 8.4;
   for (let i = 1; i < steps.length; i += 2) {
     const [u, y] = steps[i];
-    fbox(out, 'brick', F, -u, u, low - 0.02, y, -0.7, 0, BRICK);
+    fbox(out, 'brick', F, -u, u, low - 0.02, y, -0.7, 0, BRICK_PORTAL);
     if (detail > 1) fbox(out, 'roof', F, -u - 0.06, u + 0.06, y, y + 0.1, -0.76, 0.06, COPPER_DARK);
     low = y;
   }
@@ -453,7 +454,10 @@ function portal(out, detail) {
       for (let i = 0; i + 1 < q.length; i++)
         quad4(out, 'brick', F.P(...q[i], 0), F.P(...q[i], 0.16 + k * 0.1), F.P(...q[i + 1], 0.16 + k * 0.1), F.P(...q[i + 1], 0), BRICK_PALE);
   }
-  // Cross in the gable.
+  // Cross in the gable, and the gilded one on its top.
+  const tip = F.P(0, 0, -0.35);
+  abox(out, 'gold', [tip[0] - 0.07, 11.5, tip[2] - 0.07], [tip[0] + 0.07, 13.4, tip[2] + 0.07], GOLD, { bottom: false });
+  abox(out, 'gold', [tip[0] - 0.55, 12.5, tip[2] - 0.07], [tip[0] + 0.55, 12.68, tip[2] + 0.07], GOLD);
   flat(out, 'stone', F, -0.12, 0.12, 8.3, 10.6, 0.06, STONE_DARK);
   flat(out, 'stone', F, -0.6, 0.6, 9.5, 9.74, 0.06, STONE_DARK);
 }
@@ -780,7 +784,7 @@ function spire(out, y0, detail) {
     for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
       const p = [TC[0] + sx * 3.3, 49.4, TC[1] + sz * 3.3],
         q = [TC[0] + sx * 2.75, 50.6, TC[1] + sz * 2.75],
-        r = [TC[0] + sx * 2.2, 53, TC[1] + sz * 2.2];
+        r = [TC[0] + sx * 1.9, 53, TC[1] + sz * 1.9];
       beam(out, 'iron', p, q, 0.18, 0.25, IRON);
       beam(out, 'iron', q, r, 0.18, 0.25, IRON);
     }
@@ -792,7 +796,7 @@ function draw(out, detail) {
   caroline(out, detail);
   tower(out, detail);
   // Fleche where the choir roof meets the ridge.
-  lantern(out, [END, RZ], 20.6, 27.8, 1.35, detail, { tip: 36.4, finial: 2.6 });
+  lantern(out, [END, RZ], 20.6, 27.8, 1.35, detail, { tip: 36.4, finial: 2.6, sill: 0.56 });
 }
 
 export const raw = {

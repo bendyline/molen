@@ -1,11 +1,14 @@
-# Millennium Tower exterior review
+# Millennium Tower geometry review
 
-The 75 m concrete shaft and layered harbour-facing discs retain the original documented nautical crown and gallery color. A storm prompted removal of the crown assembly, and current reinstallation has yet to be verified.
+Rebuilt on 24 December 2026 after an open photograph. The older model was a tapered shaft with three offset discs and a closed metal crown; none of these match the photograph.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+| Level | Triangles | Budget |
+| --- | ---: | ---: |
+| skyline | 909 | 1000 |
+| district | 2190 | 4000 |
+| street and closeup | 9088 | 16000 |
 
-Source hash sha256:e1889b7001d7a8e8576133c790783e0d4712b3f8c0801e3eb95c71bfe8643358
-
-Staged runtime hash sha256:ead3792a040df502cf0100477b22a3055e9ee5e3cdfa969128ab4f2b5d866d30
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+- Heights: one scale for the whole photograph, 11.2 pixels per meter, from the published 75 m and the mapped width of 14 m.
+- Cowl: a cage that narrows from 7 m to 4.6 m radius, cut by a plane from 41 m in front to 68.7 m at the back. The width of the white band in the photograph fits this cut within 0.4 m.
+- Check: in the distant view of 2008 the slanting edge runs from 39 to 70 m, against 41 to 68.7 m here.
+- Estimated: the back of the decks, everything below 7 m, spacing of the steelwork.

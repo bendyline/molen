@@ -277,11 +277,11 @@ function suspension(out, detail) {
           low[0] + 1.3,
           low[2] - 0.62,
           low[2] + 0.62,
-          low[1] - 1.34,
+          low[1] - 2,
           low[1] + 0.04,
           stone,
         );
-        const floor = a.side < 0 ? (sign < 0 ? 2.86 : 4.47) : sign < 0 ? 8.51 : 6.47;
+        const floor = a.side < 0 ? 2.4 : 3.8;
         bar(out, [t[0], t[1] - 13.8, t[2]], [t[0], floor, sign * 60], 0.094, 0.093, cable, 'wire');
       }
     }

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.arkansas_state_capitol",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-25",
   "reviewedBy": "Codex",
   "inputHash": "sha256:6e125face00ceadc571fb15ae08de1b244b28adccd1a9f6a884335e685f49a0e",
@@ -72,38 +72,19 @@
   },
   "captureReportHash": "sha256:1eb656975594d2fa01bd289e532e91cbcdf5f3b81e604e7f7a1012bf7b1ea312",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:37979aa7af523ac537bbd0608535244f0ab67a61bcd86e0d30acdbe7179642a7",
-    "mapGeometryHash": "sha256:91c77bd46cdabe290fd1ca12538772176209e675d44443ee007fe3b02502db83",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:025d056ce0372e32af84677b955f8dd2c0239317ea83ad93a907a16ed15c4d98",
-      "descriptorHash": "sha256:331b79d3a7d4da7c47fb159524c6eaefa0b2e3bd2735d65ad792c30d2e7c7086",
-      "heightfieldHash": "sha256:f490bed5d6e974df725d206bf784e668530f93b0ce2a24e3358100b49dc95564",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:025d056ce0372e32af84677b955f8dd2c0239317ea83ad93a907a16ed15c4d98",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-7983-13007.png",
-          "hash": "sha256:9c0e7b2e4902e6a78c2e7463b9d8804f00c175d5de9ba8beee7fa2605adfecfe"
-        }
-      ],
-      "extentMeters": 600,
-      "datum": 101.7668,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/arkansas-state-capitol-source-terrain.png",
-        "hash": "sha256:959ff85e678b3ef1f21cf590caf6a3a4e9a75eaafd91850d9c7a412fd35153bb",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Final original600m field inspected. Whole model stands above coarse hill grade; lower podium/stair edges have uncertain local gaps/intersections. Exact street/threshold/foundation contact is not certified.16641 samples/heightPNG/one originalrawtile/fixedSW101.7668m datum unchanged; no fitting/flattening/reacquisition/modelraising. Geographic preview/replaceFootprint=false."
-      }
-    },
+    "inputHash": "sha256:21aef53f6079c3acc246687de722a356267e3ba4d62088f99083e0a8931b8441",
+    "sourceHash": "sha256:f1caf5684e4e6e26ea577a74355f22d4c9b1a9b938de8d14dbe16cba7331ecd8",
+    "runtimeHash": "sha256:48ef50249d1faaa6cc545f618f06c4e73c7529b5584caf1e5c691bf37990c149",
+    "placementHash": "sha256:4358320de07faf9b7ffe6b33732609b768c19e229ec9d74cc85202da13b97954",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "arkansas-state-capitol",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole actual Arkansas State Capitol97759549/Q673076, original 30-control native envelope and both long wings retained. Exact anchor[-92.289172,34.7466079], heading0/+Xeast/+Zsouth. Official Secretary of State dimensions control the main body134.112x59.7408m and cupola64.9224m. The larger native148.344x69.279m envelope is conservatively represented as a low podium around that main body; exact podium margins, native map error and dome center are unresolved. Intrinsic east entrance stairs extend beyond the mapped envelope and are included in placement bounds. Separate Capitol Mall/State Capitol roads, grounds, monuments and other buildings excluded. Original independent600m129x12916641sample/one rawtile/fixedSW101.7668m provider-relative field frozen before every floor/section/geometry choice is unchanged. Final current source-ground view inspected: the complete building stands above the coarse grade, with uncertain lower podium/stair edge contact, including local gaps or intersections. No exact threshold/foundation survey or contact certification; no terrain fitting/flattening/reacquisition/model raising. Individual regional placement compiled; preview/replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:df5ecf15aa3925f1a16913f141ccda368c863fab8c94bbd3476cfb54d589eaf6",
+    "notes": "The mapped capitol (way 97759549, 8094 m²) goes and the model stands on the same outline, 1.9 m between the centers; the 1300 m² outside its walls are the low podium, which the model has too. The office building to the west and the small building beside the drive stay. The drive on the east (way 12929325) runs 29 m through the front steps. A USGS NAIP orthophoto shows that it really passes under them, but the steps of the model are solid, so the drive stops at their sides. The podium has no foundation below the floor at 102.0 m, and the ground falls to 101.2 m in the north: the north side and the northern part of the east side hang up to 0.83 m over about 90 m, the foot of the east steps 0.3 to 0.4 m; the south side lies up to 0.4 m in the ground. On the regional terrain the north side hangs as much. The podium and steps need a base about 1.3 m deeper."
   },
   "fidelityReview": {
     "target": "medium-fi",

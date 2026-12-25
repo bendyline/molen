@@ -1,11 +1,12 @@
-# Parque Explora exterior review
+# Parque Explora geometry review
 
-All four separate red gallery boxes remain legible in each level. The lower public terrace and metro-facing stair retain clear frontage and exterior material changes while neighboring institutional buildings and signs are excluded.
+Rebuilt on 24 December 2026 from open photographs and the mapped halls.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
-
-Source hash sha256:bdb9b86b1970ccc34314d32fdadcb52b5340640239c85e0850bd4fff911d4986
-
-Staged runtime hash sha256:c6427bc319191b2cd0f11ae537262df9f95e6bade9f15d8c76296aa81c03c830
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+- **Halls:** one profile for all four: a leaning red band with rounded corners, a slate end set back behind the red frame, a deep
+  notch at the terrace with the recessed glass front, and a grey underside over the podium. Two lamp rails run along each east flank.
+- **Terrace:** one slab with a wavy edge, 4 m above the upper square, on zigzag pairs of steel columns, with cross beams, leaning
+  railing bars and low benches. The stairs at both ends have two landings each.
+- **Podium:** the upper square with its railing, glazed rooms and round columns under the halls, and the glazed lower storey behind
+  the terrace columns.
+- **Levels:** four of its own. Skyline keeps the bent red boxes, slate ends, terrace and podium; district adds the round corners,
+  columns and glazing; street the slate courses and railings; closeup the panel joints, steps, lamps and railing bars.

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.piraeus_municipal_theatre",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1ed07e3754c96cc17fca64bb18c72f9b36e3590e0da05873b3411cbd5ac6a99c",
+  "sourceHash": "sha256:a70300a405bf8ab5431ed6b3ccc8a9a3cf7a8335708af066d01e8f1464eaae56",
+  "runtimeHash": "sha256:fa6fef739ee3bbbaa21f1393c4eaed44ea16215413acf4f74f5a48caf8eeb5f0",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:91ba69ab7e8f66a92b848ec0f2b4e51a63645ea86577bf6fbc2af0dffca7ae63",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/portico-and-pediment.png",
+      "shots/steps-and-columns.png",
+      "shots/auditorium-and-stage-house.png"
+    ],
+    "notes": "All turntable and named views show one closed block with a taller pedimented attic behind the balustrade. The portico has four columns under a dentilled pediment, five pilasters and two window bays on either side, three doors with tall windows above, and stairs in two flights. Blind brown windows and a few glazed ones alternate on the long sides. No holes, floating parts or flicker in any frame."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d50aae19d2ca2ec5687cfff0a25dd33044b0271a13709fa71d3b174026eb2a35",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/portico-and-pediment.png",
+      "shots/shared/steps-and-columns.png",
+      "shots/shared/auditorium-and-stage-house.png"
+    ],
+    "notes": "With the shared materials the plaster is cream, the portico reads as paler marble, the podium shows coursed stone, the frieze is blue-grey and the roof has a tile pattern in soft red. The capitals are a shade darker than the shafts, as in the photographs, without turning brown."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1cd908a8be62d88f51f8c114cd75fda352356f0d6d1cdc01bbf6d57858d19821",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/portico-and-pediment.png",
+      "medium-fi/steps-and-columns.png",
+      "medium-fi/auditorium-and-stage-house.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Portico, balustrade, the blue frieze line and the red attic roof stay readable at block distance at noon and late, in both modes. The skyline level keeps the two pediments, the columns as plain posts and the roof color. The four transition frames look alike in outline and color."
+  },
+  "captureReportHash": "sha256:91ba69ab7e8f66a92b848ec0f2b4e51a63645ea86577bf6fbc2af0dffca7ae63",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the theatre: podium, pilastered block, balustrade, marble portico with stairs, attic block with pediments and tiled roof",
+    "notes": "Compared with a frontal and an oblique open photograph: column count, pilaster rhythm, blind windows, the cornice with balustrade panels, the portico depth and the raised attic with its window row and pediment agree. Capitals are plain bells without leaves, and the rear is an assumption."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three CC BY-SA photographs for the front, the long side and details, OpenStreetMap for the plan, open terrain for the ground."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2beb107169ed4349adaa14d795be8bba85c9ca35aee723ba19bf15e3a1a9f564",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:8e51d26f9a885ca79a8f154e3901233282bf588131ec74d56ae3e2ca53c21e34",
+        "bytes": 53768,
+        "gzipBytes": 9068,
+        "triangles": 656,
+        "cpuBytes": 46488,
+        "gpuBytes": 46488,
+        "errorMeters": 5,
+        "drawCalls": 6
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:b085f7de05bb95b13e942cc331fd3ae60769a1931ebce763010bdf1e839e2fec",
+        "bytes": 174288,
+        "gzipBytes": 29947,
+        "triangles": 2220,
+        "cpuBytes": 166968,
+        "gpuBytes": 166968,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:b4fc4cbe822f81a82623a65b9432108dcd0dc1a522932f024fbbbf5b507e00f9",
+        "bytes": 975256,
+        "gzipBytes": 155702,
+        "triangles": 11568,
+        "cpuBytes": 971856,
+        "gpuBytes": 971856,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:b4fc4cbe822f81a82623a65b9432108dcd0dc1a522932f024fbbbf5b507e00f9",
+        "bytes": 975256,
+        "gzipBytes": 155702,
+        "triangles": 11568,
+        "cpuBytes": 971856,
+        "gpuBytes": 971856,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/portico-and-pediment.png, shots/shared/auditorium-and-stage-house.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Heights are scaled from one frontal photograph; the attic behind the balustrade is good to about one metre.",
+    "No open photograph shows the rear, which repeats the side bays.",
+    "Corinthian capitals are plain flared bells, and every third side bay is glazed by rule."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1ed07e3754c96cc17fca64bb18c72f9b36e3590e0da05873b3411cbd5ac6a99c",
+    "sourceHash": "sha256:a70300a405bf8ab5431ed6b3ccc8a9a3cf7a8335708af066d01e8f1464eaae56",
+    "runtimeHash": "sha256:fa6fef739ee3bbbaa21f1393c4eaed44ea16215413acf4f74f5a48caf8eeb5f0",
+    "placementHash": "sha256:2130ab144d6bee97f9267b546ef1086b30220f87171ef8cab95cc0c05145cec9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "piraeus.municipal.theatre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:28d3e6f4f4c54d52031c875d7588b18d3032bb884db640a5d514b07d262bdc42",
+    "notes": "The block lies on the mapped outline of way 155056290 with an overlap of 0.92; the difference is the cornice and the portico stairs in front of the outline. The portico faces the mapped front steps, which end inside the model's own stairs. The foundation reaches at least half a metre into the ground all around on both terrains, no red marks appear in the plan drawing, and the mapped building is removed."
+  }
+}

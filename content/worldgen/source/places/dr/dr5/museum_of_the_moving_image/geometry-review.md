@@ -1,16 +1,14 @@
 # Museum of the Moving Image geometry review
 
-The former studio façade and glazed entrance face the 35th Avenue sidewalk. The folded addition faces the rear courtyard. The native scene retains the side streets, the elevated studio connection and all independently mapped surrounding building outlines.
+The loft fills the mapped outline from 35th Avenue back to 23 m, where the blue addition begins. Heights come from one open photograph with the camera fitted to the mapped plan: belt course 10.3 m, cornice 14.3 m, parapet 15.6 m, gable 17.6 m, rooftop room 19.3 m. The panel joints of the addition follow the published triangle size and meet where the photograph shows them on 37th Street.
 
-The split between studio and addition and the entrance mullions use representative exterior dimensions. The placement uses the retained Mapzen relief at its available source resolution.
+The 36th Street side, the garden side and the roof of the addition were not seen in an open photograph and are kept plain.
 
 | Runtime level | Triangles |
 | --- | ---: |
-| skyline | 428 |
-| district | 1418 |
-| street | 3056 |
-| closeup | 3056 |
+| skyline | 455 |
+| district | 1687 |
+| street | 11999 |
+| closeup | 11999 |
 
-Source sha256:94a18c4d9d46912155e53b3e698f7e7203a472fd2fa591d3c1ed3a95d423c3d6. Runtime sha256:312da4edd5dafdb5d7508de909a3bc9480b322766fdd5be55c35c83331d1814c.
-
-[Native geographic placement review](native-placement-review.json)
+[Placement report](placement-report.json)

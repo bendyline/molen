@@ -298,7 +298,8 @@ function churchBody(out, lod) {
               [f.len * 0.14, 16, 1.58, 5.85, 0.55],
               [f.len * 0.86, 16, 1.58, 5.85, 0.55],
             ];
-    illuminatedWall(out, f, base, eave, windows, lod, tone.warm);
+    // The churchyard falls away under the free north corner, so the transept goes deeper.
+    illuminatedWall(out, f, base - 1.4, eave, windows, lod, tone.warm);
   }
   pitched(out, S.transept, eave, S.naveRidge - 0.85, lod, true);
 }

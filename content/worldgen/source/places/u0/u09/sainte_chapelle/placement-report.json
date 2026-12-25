@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sainte_chapelle",
   "inputHash": "sha256:a6c337e148afb5b5d9961aa0e79eb942473660ef6ab47b4bad620c5133fc3561",
+  "sourceHash": "sha256:017fd376064f1f4e86fd46cd4d3906b5becd38f1ea1983e87ece6756358aeb3b",
+  "runtimeHash": "sha256:f1b7378282378de41266e8116d527e3e4def441b22b5ccb61a6bdd956da2338f",
   "placementHash": "sha256:22bccd0dca56bd7ed5a4a660e6c07638cafc870cbd13afde68fe1243def7517b",
   "entry": {
     "id": "sainte.chapelle",
@@ -113,5 +115,133 @@
     "source": "https://www.openstreetmap.org/relation/3344870",
     "note": "X runs along the axis to the apse and Z to the south side, from a point on the axis in the middle of the nave. Y = 0 is the courtyard at 47.1 m, levelled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sainte.chapelle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sainte.chapelle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -30.7,
+    "baseElevation": 47.1,
+    "groundAtAnchor": 47.1,
+    "siteGrades": [
+      "Sainte-Chapelle, Paris, chapel and courtyard"
+    ],
+    "planM2": 626,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.852,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/3344870",
+          "id": 52776561478118,
+          "areaM2": 554,
+          "covered": 0.98
+        },
+        {
+          "osm": "relation/3344874",
+          "id": 52776561478122,
+          "areaM2": 422,
+          "covered": 1
+        },
+        {
+          "osm": "way/248296313",
+          "id": 35184620385145,
+          "areaM2": 323,
+          "covered": 1
+        },
+        {
+          "osm": "way/248296374",
+          "id": 35184620385206,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3344872",
+          "id": 52776561478120,
+          "areaM2": 73,
+          "covered": 0.92
+        },
+        {
+          "osm": "relation/3344873",
+          "id": 52776561478121,
+          "areaM2": 30,
+          "covered": 1
+        },
+        {
+          "osm": "way/265389509",
+          "id": 35184637478341,
+          "areaM2": 12,
+          "covered": 1
+        },
+        {
+          "osm": "way/248296384",
+          "id": 35184620385216,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/248296385",
+          "id": 35184620385217,
+          "areaM2": 8,
+          "covered": 1
+        },
+        {
+          "osm": "way/248296312",
+          "id": 35184620385144,
+          "areaM2": 7,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3344871",
+          "id": 52776561478119,
+          "areaM2": 6,
+          "covered": 0.97
+        },
+        {
+          "osm": "relation/3344875",
+          "id": 52776561478123,
+          "areaM2": 4,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 47.1,
+      "groundAtAnchor": 47.1,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model lies on the twelve mapped parts of the chapel (0.92 to 1 covered, centre 0.4 m off) and the cutout removes just those. The Palais de Justice touches the north side and stays whole: the cutout rule is used and not the anchor rule, as the viewer's source shows. The court is level at 47.1 m and the base ends 1.2 m below it all round. No road or path runs through the walls."
 }

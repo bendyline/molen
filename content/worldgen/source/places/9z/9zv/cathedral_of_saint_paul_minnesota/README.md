@@ -1,7 +1,7 @@
 # Cathedral of Saint Paul
 
-A pale masonry cathedral with a high copper dome, symmetrical corner towers, arched front portal and broad hillside steps.
+The granite cathedral above downtown Saint Paul, begun in 1906: a cross-shaped church under a large copper dome, with a gabled and deeply arched entrance front between two bell towers.
 
-National Register description and current cathedral photographs distinguish the large central dome, front towers and masonry wings.
+The plan follows OpenStreetMap and USGS lidar, the heights come from the lidar, and openly licensed photographs, measured with fitted cameras, give windows, arches and cornices. Run `node models/generate.mjs` to rebuild and add `--check` to verify.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

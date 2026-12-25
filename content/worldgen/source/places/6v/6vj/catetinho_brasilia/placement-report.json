@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.catetinho_brasilia",
+  "inputHash": "sha256:8771d5ab4a83e2fadc386bc8205083be2f239932657b414e499c8f749db42e4d",
+  "sourceHash": "sha256:12137b6e36c45a0b473cf3676a0f0c2b4f245994cc6aaf57adce3a2ab2b36659",
+  "runtimeHash": "sha256:a8ab332a67f08f6287e9258de713da7c2f753e9a4a0ec9b329cf0516fb74b0d2",
+  "placementHash": "sha256:e15ce69558246de807e35280157ae61305fce57eba1b87b9fbbcbd9c6253e70d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "catetinho.brasilia",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "catetinho.brasilia",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 132.5,
+    "baseElevation": 1184,
+    "groundAtAnchor": 1184,
+    "siteGrades": [
+      "Catetinho house and forecourt, Brasília"
+    ],
+    "planM2": 316,
+    "footprint": {
+      "mappedIdentity": "way/405900717",
+      "overlapIoU": 0.679,
+      "modelOutsideMapped": 0.32,
+      "centroidOffsetM": 0.8,
+      "buildings": [
+        {
+          "osm": "way/405900717",
+          "id": 35184777989549,
+          "areaM2": 214,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184826662080,
+        "osm": "way/454573248",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184826662080,
+        "osm": "way/454573248",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -1.6,
+      "gapMax": -1.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1184,
+      "groundAtAnchor": 1184,
+      "gapP50": -1.6,
+      "gapMax": -1.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and turn agree with way 405900717; the overlap is 0.679 because the map draws only the walls, while the model has the roof edge and the veranda in front of them. +Z, the veranda with the stair, faces northeast to the forecourt. Two site grades replace the open terrain, which counts trees as ground and fell by about 3 m along the house. House, paving and forecourt now lie level at 1184 m on both terrains, as the photographs of 2015 and 2016 show; the ground equals model y 0 over the whole plan and no rim point floats. The height itself is fitted to the terrain around, not surveyed. The mapped steps, way 454573248, run about 5 m farther southeast than the stair in the photograph and stay as a path under the veranda. The kitchen, way 405900718, stays a generic building."
+}

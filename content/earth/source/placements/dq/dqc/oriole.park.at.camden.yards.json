@@ -3,13 +3,173 @@
   "title": "Oriole Park at Camden Yards",
   "asset": "molen.worldgen.structure.oriole_park_at_camden_yards",
   "anchor": [
-    -76.62157,
-    39.2835
+    -76.621,
+    39.2838
   ],
   "heading": 0,
   "orientation": "fixed",
   "datum": "terrain",
-  "status": "draft",
-  "source": "https://mapcarta.com/W1171328455",
-  "note": "Ballpark way 1171328455 gives the main anchor. Separately mapped B&O Warehouse way 93170801 sets its center about 108 m east and 12 m south of that anchor. Cardinal model axes retain this offset. Home plate lies south-southwest of the field; actual field bearing, left-field wall layout and street or basement levels require native review. Terrain tile 15/9409/12489 is absent locally."
+  "terrainReference": {
+    "anchor": [
+      -76.622857,
+      39.2838
+    ],
+    "modelHeight": -0.2,
+    "basis": "Walk beside the west arcade. The lidar survey gives its height in the model, and the open terrain agrees with the survey there."
+  },
+  "bounds": [
+    -76.62295,
+    39.281954,
+    -76.620095,
+    39.285097
+  ],
+  "replaceFootprint": true,
+  "groundCutout": {
+    "outline": [
+      [
+        -48,
+        -129
+      ],
+      [
+        -81.6,
+        -126.8
+      ],
+      [
+        -107.9,
+        -125.1
+      ],
+      [
+        -129,
+        -109.4
+      ],
+      [
+        -147.2,
+        -95.3
+      ],
+      [
+        -157.9,
+        -83.5
+      ],
+      [
+        -157.7,
+        -68.3
+      ],
+      [
+        -155.3,
+        -40.3
+      ],
+      [
+        -153.2,
+        2.7
+      ],
+      [
+        -150.6,
+        30.9
+      ],
+      [
+        -148.7,
+        41.4
+      ],
+      [
+        -146.8,
+        55.2
+      ],
+      [
+        -140,
+        67.6
+      ],
+      [
+        -132.6,
+        78.9
+      ],
+      [
+        -122.1,
+        88.7
+      ],
+      [
+        -110,
+        96.4
+      ],
+      [
+        -96.7,
+        100.9
+      ],
+      [
+        -83,
+        103.2
+      ],
+      [
+        -68.8,
+        102.8
+      ],
+      [
+        -55.9,
+        99.4
+      ],
+      [
+        -34.8,
+        92.5
+      ],
+      [
+        -15.7,
+        84.1
+      ],
+      [
+        2.3,
+        75.4
+      ],
+      [
+        22.3,
+        66.3
+      ],
+      [
+        33.5,
+        60.2
+      ],
+      [
+        33,
+        28
+      ],
+      [
+        33,
+        5
+      ],
+      [
+        31,
+        -22
+      ],
+      [
+        26,
+        -24
+      ],
+      [
+        27,
+        -53.6
+      ],
+      [
+        7.2,
+        -76.4
+      ],
+      [
+        -17.6,
+        -98
+      ],
+      [
+        -47.8,
+        -99
+      ]
+    ],
+    "basis": "The outline follows the inside of the ballpark's outer wall, the flag court and the back of the bleachers. The 2014 lidar survey puts the playing field 5.7 m below the streets around it, and the model carries its own floors over the whole opening."
+  },
+  "status": "preview",
+  "source": "https://www.openstreetmap.org/relation/2205481",
+  "mapIdentity": {
+    "osmFeature": "relation/2205481",
+    "wikidata": "Q1141174",
+    "names": [
+      "Oriole Park at Camden Yards",
+      "Camden Yards"
+    ]
+  },
+  "note": "The mapped outline of the ballpark and that of the B&O Warehouse (way 93170801) fix the position; the model axes are geographic east and south. The Warehouse belongs to the model and takes the place of its mapped block. Street level, 11.1 m above sea level, and all heights come from the public 2014 lidar survey."
 }

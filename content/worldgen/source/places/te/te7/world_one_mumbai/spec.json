@@ -9,20 +9,20 @@
     "longitude": 72.82644640673885,
     "latitude": 19.002298139999553
   },
-  "visualBrief": "Completed Mumbai residential tower with a three-lobed lower shaft, a two-lobed kidney-shaped upper shaft, gray-blue glazing, pale balcony ribbons and an asymmetric crown.",
+  "visualBrief": "Mumbai residential tower with a three-lobed lower shaft and two lobes that go on above it: a pale grid of piers and slabs around dark square windows, curved balconies on the shoulders of each lobe, and an open two-floor loggia under a ring beam at the top.",
   "size": [
-    70.44622802734375,
-    283.40001225471497,
-    74.50836181640625
+    66.89620590209961,
+    285.4000120162964,
+    72.39806747436523
   ],
   "actualBounds": {
     "min": [
-      -32.63531494140625,
-      -3.200000047683716,
-      -36.50836181640625
+      -30.631412506103516,
+      -5.199999809265137,
+      -34.398067474365234
     ],
     "max": [
-      37.8109130859375,
+      36.264793395996094,
       280.20001220703125,
       38
     ]
@@ -43,18 +43,13 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -89,9 +84,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "CTBUH gives the completed 280.2 m architectural height. The architect’s plans establish the two main volumes. The mapped part puts the shorter lobe near 180 m; this cut height, crown curve and panels are approximations.",
+    "CTBUH gives the completed 280.2 m architectural height. The architect’s plans establish the two main volumes. The mapped part puts the shorter lobe near 180 m. Bay widths, the height of the crown and the plant room in it are read from one photograph from the north.",
     "The shared podium and entry court remain surrounding map context. World View and World Crest retain independent footprints.",
-    "The entrance grade derives from sampled Mapzen terrain and a visual check of the authored ground connection. There is no surveyed lobby-floor elevation."
+    "The entrance grade derives from sampled Mapzen terrain; there is no surveyed lobby-floor elevation. The lobby, its canopy and the sides that no open photograph shows are generic."
   ],
   "qaCameras": [
     {
@@ -151,8 +146,8 @@
       },
       "body": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.62,
+        "graph": "concrete_plain",
+        "roughness": 0.7,
         "metallic": 0
       },
       "slab": {
@@ -169,8 +164,8 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#a7c5c7",
-        "name": "smoky gray-blue windows",
+        "localRef": "palette:#ffffff",
+        "name": "dark gray-blue windows",
         "roughness": 0.25,
         "metallic": 0.19
       },
@@ -209,8 +204,8 @@
           },
           "body": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.62,
+            "graph": "concrete_plain",
+            "roughness": 0.7,
             "metallic": 0
           },
           "slab": {
@@ -227,8 +222,8 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#a7c5c7",
-            "name": "smoky gray-blue windows",
+            "localRef": "palette:#ffffff",
+            "name": "dark gray-blue windows",
             "roughness": 0.25,
             "metallic": 0.19
           },
@@ -261,10 +256,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 15262,
-    "vertices": 30714,
-    "materials": 7,
-    "bytes": 1292912,
-    "sha256": "sha256:143ebff6177230e4867650ae890a35f7a8ededfae04f89df32a9b60781a69e6e"
+    "triangles": 15567,
+    "vertices": 31381,
+    "materials": 6,
+    "bytes": 1320128,
+    "sha256": "sha256:d5a389873ed456264022d09ce1b9b5da9202ca2bf6247d73c25e6de9362bb12b"
   }
 }

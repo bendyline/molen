@@ -10,20 +10,21 @@
     "latitude": 19.035359961365714
   },
   "sourceFacts": {
-    "modelTopMeters": 14,
+    "modelTopMeters": 32.5,
     "baseMinMeters": -1.6139999999999999,
     "formerVenueOpened": 2005,
     "renovated": 2015,
     "mapHeightMeters": 14
   },
-  "visualBrief": "Black fritted curved foyer suspended on slender pillars, with pale plaster service wings and a low rust-red roof over the stage.",
+  "visualBrief": "Tall curtain of black and dark blue glass that runs in a soft S round the front, with white letters on the left half and fields of white print on the right half, over a recessed glazed foyer; dark hall and pale lower wings behind.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the curved public foyer and Sirio approach.",
     "origin": "Retained auditorium POI at the local viewer ground."
   },
-  "geometrySource": "Original exterior based on the retained theatre and current architect’s views.",
+  "geometrySource": "Exterior made from the mapped outline and one openly licensed photograph fitted to it.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Auditorio_Metropolitano,_Puebla_(32467630144).jpg",
     "https://www.bautistaarquitectos.com/proyectos/auditorio-metropolitano",
     "https://sic.cultura.gob.mx/ficha.php?disciplina=&table=auditorio&table_id=843",
     "https://www.asf.gob.mx/Trans/Informes/IR2014i/Documentos/Auditorias/2014_0970_a.pdf#page=2",
@@ -64,28 +65,29 @@
             "graph": "plaster_lime",
             "roughness": 0.87
           },
-          "mullion": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.24,
-            "roughness": 0.61
-          },
-          "darkMetal": {
-            "slot": "wall",
-            "graph": "metal_standing_seam",
-            "metallic": 0.23,
-            "roughness": 0.68
+            "roughness": 0.6
           },
           "membrane": {
             "slot": "roof",
             "graph": "membrane",
             "roughness": 0.87
           },
-          "frit": {
+          "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.24,
-            "roughness": 0.39
+            "name": "Dark printed glass",
+            "metallic": 0.2,
+            "roughness": 0.3
+          },
+          "print": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "White print and letters",
+            "roughness": 0.6
           }
         }
       },
@@ -103,28 +105,29 @@
             "graph": "plaster_lime",
             "roughness": 0.87
           },
-          "mullion": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.24,
-            "roughness": 0.61
-          },
-          "darkMetal": {
-            "slot": "wall",
-            "graph": "metal_standing_seam",
-            "metallic": 0.23,
-            "roughness": 0.68
+            "roughness": 0.6
           },
           "membrane": {
             "slot": "roof",
             "graph": "membrane",
             "roughness": 0.87
           },
-          "frit": {
+          "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.24,
-            "roughness": 0.39
+            "name": "Dark printed glass",
+            "metallic": 0.2,
+            "roughness": 0.3
+          },
+          "print": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "White print and letters",
+            "roughness": 0.6
           }
         }
       }
@@ -133,66 +136,61 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The source represents the 2015 architecture at ordinary exterior scale. Contemporary glass, exterior door pattern and soffit heights are medium-fi interpretations.",
-    "The modeled theatre body replaces W529054200 only. Zona Gourmet, its deck, independent fountains and exterior paths retain their map scope.",
-    "Retained viewer terrain establishes approximate public terrace and support grades."
+    "The front follows one photograph from the west. Its height of 32.5 m was read from that photograph and may be about 3 m off; the places of the printed fields may be about 3 m off along the front.",
+    "Rear walls, roofs, the lower wings with their windows and doors, and the front east of the third printed field are assumed.",
+    "The modeled building replaces W529054200 only. Zona Gourmet, its deck, independent fountains and exterior paths retain their map scope."
   ],
   "qaCameras": [
     {
       "name": "forecourt",
       "position": [
-        31,
-        42,
-        184
+        -122,
+        7,
+        122
       ],
       "lookAt": [
-        0,
-        8,
-        29
+        -10,
+        15,
+        28
       ],
-      "fov": 48
+      "fov": 46
     },
     {
       "name": "roof-service",
       "position": [
-        123,
-        41,
-        -126
+        132,
+        72,
+        -142
       ],
       "lookAt": [
-        0,
-        9,
-        2
+        2,
+        10,
+        4
       ],
-      "fov": 49
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    155.0752182006836,
-    15.613999962806702,
-    115.06064224243164
+    155.39075469970703,
+    34.1139999628067,
+    115.16875457763672
   ],
   "actualBounds": {
     "min": [
-      -82.18709564208984,
+      -82.47162628173828,
       -1.6139999628067017,
-      -43.69356918334961
+      -43.72252655029297
     ],
     "max": [
-      72.88812255859375,
-      14,
-      71.36707305908203
+      72.91912841796875,
+      32.5,
+      71.44622802734375
     ]
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
@@ -215,10 +213,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6728,
-    "vertices": 15600,
+    "triangles": 11587,
+    "vertices": 34761,
     "materials": 6,
-    "bytes": 646072,
-    "sha256": "sha256:b2a03529f61233e54c6f2773adafcfe7b7746934ae4875b34f383ea2a5a0b7e5"
+    "bytes": 1394056,
+    "sha256": "sha256:adb3b0aa6852d70db93c06d9aef8a3e331eef50f8a2c13b4f08c213ec29adf68"
   }
 }

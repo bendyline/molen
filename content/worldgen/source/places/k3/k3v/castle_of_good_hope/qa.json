@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.castle_of_good_hope",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-19",
   "reviewedBy": "Codex",
   "inputHash": "sha256:bf9851c78b438b87e72436d6c4e92c287ecda4dc3bbed9269fc9500f28776e92",
@@ -66,23 +66,19 @@
   },
   "captureReportHash": "sha256:350996dc953c91eb33f8f624c83d0facf9e00fa484df02d7718372bae1173ab1",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:8bbedc6fa2a3612f848a5c1cc00712e340216126a226758155205f2f7381b5d9",
-    "mapGeometryHash": "sha256:7b60e3ace2247494ec922fc8cd49198e697aea9dfb39bef2c265bb2f3055cba5",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:94c63091e66747e0ec956621a43e397c197a11fbdd1b99cf600dc37799abd8ce",
-      "descriptorHash": "sha256:6fdb515d6f366eff330bcee9e43a99b2a667fa295e7ae00ccbb9c1145ec38a87",
-      "heightfieldHash": "sha256:986781b95a488e075f704fd838bdb759e61bd1be659b918c9b643071a8103720",
-      "providerDatumMeters": 6.9995,
-      "nativeBuildingPlanRelativeRangeMeters": [
-        -5.9995,
-        5.37855850282591
-      ]
-    },
+    "inputHash": "sha256:b242673143b53480798cc9344182346ff630ef9b372aac3d993e1bee99516b0e",
+    "sourceHash": "sha256:78269a91b54226a49d1a679ca8361b8fe73c4faab9338dd83effd3a256fe448c",
+    "runtimeHash": "sha256:98f4a09f0807b3622c560a999d71d9db608d2b14d77032c8cea9282afbdad5cb",
+    "placementHash": "sha256:5b1d8151be6b09b265e6293ef69ab1cf7d1c661f4aa4478db1185a6861247265",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "castle-of-good-hope",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Exact OSM relation57263 identifies Castle of Good Hope/Q1049562 and retains the full signed native exterior, three courtyard holes and separate island wing. All five explicitly8m named bastions checked. The native approach gate outside the main entrance defines a fixed approximateY0 before terrain acquisition. Shared native plan overlay/off-origin datum and actual target-only geographic placement pass. Composite terrain varies across the site and is preserved; no claim of surveyed rampart/yard foundation contact or whole-site platform."
+    "report": "placement-report.json",
+    "reportHash": "sha256:f8ae3455d54a9e0fbe2f7f3418a9b106251955858624dfe10e374d8eb69776a5",
+    "notes": "The mapped castle (relation 57263, 14,420 m2) and its some ninety mapped parts, walls, bastions and courtyard ranges, go together, and the model stands on the same five-pointed outline with both yards open (IoU 0.94, 0.2 m off centre). The small buildings and the moat outside stay. The ground is wrong in both terrains: under the level fort they rise and fall between 1.0 and 15 m (roofs and trees in the source data). The base is taken at the approach outside the main gate, 6.7 m, so 61% of the rim floats, up to 5.3 m in the yards and along the north and east curtain, while the south-west bastion is buried to 6.3 m. A level site at about 6.7 m, the reading at the gate and north-west of it, would seat the fort."
   },
   "fidelityReview": {
     "target": "medium-fi",

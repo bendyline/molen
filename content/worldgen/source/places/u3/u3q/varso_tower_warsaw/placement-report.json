@@ -1,0 +1,164 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.varso_tower_warsaw",
+  "inputHash": "sha256:0aef4f6c7c6d1bf2cc56920a8acb470c23369856e4ed0ac10427ecd40c8b754c",
+  "sourceHash": "sha256:da3037b023a7f778a67425bfbe0893b3f14714ec28c25a7624f16ef5e881fec3",
+  "runtimeHash": "sha256:b67bf6186365e3c0b8651f29cb55f614591f194144bccd315f2d36b75616caf8",
+  "placementHash": "sha256:49e3808a9990611b589db9a0e05841aa253b87d40710aecd443d6201e8c04b97",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "varso.tower.warsaw",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "varso.tower.warsaw",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 20.8,
+    "baseElevation": 113.51,
+    "groundAtAnchor": 113.52,
+    "siteGrades": [],
+    "planM2": 2791,
+    "footprint": {
+      "mappedIdentity": "way/693894333",
+      "overlapIoU": 0.972,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/693894333",
+          "id": 35185065983165,
+          "areaM2": 2719,
+          "covered": 1
+        },
+        {
+          "osm": "way/875519280",
+          "id": 35185247608112,
+          "areaM2": 1401,
+          "covered": 1
+        },
+        {
+          "osm": "way/875519281",
+          "id": 35185247608113,
+          "areaM2": 580,
+          "covered": 1
+        },
+        {
+          "osm": "way/875519279",
+          "id": 35185247608111,
+          "areaM2": 500,
+          "covered": 1
+        },
+        {
+          "osm": "way/984842458",
+          "id": 35185356931290,
+          "areaM2": 480,
+          "covered": 1
+        },
+        {
+          "osm": "way/1429126523",
+          "id": 35185801215355,
+          "areaM2": 130,
+          "covered": 1
+        },
+        {
+          "osm": "way/1429126522",
+          "id": 35185801215354,
+          "areaM2": 127,
+          "covered": 1
+        },
+        {
+          "osm": "way/984842462",
+          "id": 35185356931294,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/1429126527",
+          "id": 35185801215359,
+          "areaM2": 27,
+          "covered": 1
+        },
+        {
+          "osm": "way/984591965",
+          "id": 35185356680797,
+          "areaM2": 22,
+          "covered": 1
+        },
+        {
+          "osm": "way/984591962",
+          "id": 35185356680794,
+          "areaM2": 21,
+          "covered": 1
+        },
+        {
+          "osm": "way/984591963",
+          "id": 35185356680795,
+          "areaM2": 21,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184420515820,
+        "osm": "way/48426988",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 122
+      },
+      {
+        "id": 35184420724005,
+        "osm": "way/48635173",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 4
+      },
+      {
+        "id": 35184420724006,
+        "osm": "way/48635174",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184491930752,
+        "osm": "way/119841920",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.57,
+      "gapP95": 11.81,
+      "gapMax": 11.9,
+      "zeroMin": -0.76,
+      "zeroP50": -0.03,
+      "zeroMax": 0.47,
+      "floatingRimShare": 0.14
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 113.51,
+      "groundAtAnchor": 113.62,
+      "gapP50": -5.74,
+      "gapMax": 11.66,
+      "zeroMin": -0.97,
+      "zeroP50": -0.16,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0.14
+    }
+  },
+  "notes": "The plan drawing shows shaft, terraces and lobby on their mapped parts (overlap 0.963, centre 0.2 m off) at Chmielna and Jana Pawła II, the mast at its mapped place by the railway side. The walls reach 5 m into the ground on both terrains; the raised rims are the two canopies about 12 m over the pavement. Only footpaths cross the lobby's passage. The mapped buildings of the tower are removed and the neighbours stay."
+}

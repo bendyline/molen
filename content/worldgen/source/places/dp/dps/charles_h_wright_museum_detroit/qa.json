@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.charles_h_wright_museum_detroit",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:4110786c4ec283351988058115b68bbfee0d1b1ed6b27faf95e61878d3e2deb3",
+  "sourceHash": "sha256:24d28cddc9009efd890e21a34965dc4d75c306308d51f84267477c1071c9d7da",
+  "runtimeHash": "sha256:609a5524bf3e709122c2dd32eb759b56d7569a56f149352b3b626b718115b2ee",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4f4307f82fe58739c0689dab61c109faa6b7ab555c6b505aa2a65b70613b3c92",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-entrance-and-dome.png",
+      "shots/south-entrance-with-mask.png",
+      "shots/rotunda-between-the-bridges.png",
+      "shots/dome-and-auditorium-roof.png"
+    ],
+    "notes": "Three stepped rings with ribbon windows, thin concrete bands and ribbed columns carry the shallow glazed dome. Both entrances show the paired columns, crossed braces, the high beam and the black and gold mask with its banded crest, as in the photographs of 2015 and later. The windowless block and the fan-shaped auditorium stand where the lidar shows them."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9dd853bd0a3f72c6a33fdb8ea43c6e747020a434cf38b318f7f2e2f9e86236f6",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-entrance-and-dome.png",
+      "shots/shared/south-entrance-with-mask.png",
+      "shots/shared/rotunda-between-the-bridges.png",
+      "shots/shared/dome-and-auditorium-roof.png"
+    ],
+    "notes": "With the shared materials the concrete reads tan with fine joint lines, the dome pale with darker panes and white ribs, the masks black and gold. No flicker, gap or floating part in the eight shared views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:82a435249d2eda0a0c4d32d80062a842d10aaad3960158df7cda28f34db78d0a",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-entrance-and-dome.png",
+      "medium-fi/south-entrance-with-mask.png",
+      "medium-fi/rotunda-between-the-bridges.png",
+      "medium-fi/dome-and-auditorium-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames keep outline and colors at street, block and skyline distance. The skyline level drops the columns and joint lines and keeps rings, dome, portals and bridges without a visible jump in mass."
+  },
+  "captureReportHash": "sha256:4f4307f82fe58739c0689dab61c109faa6b7ab555c6b505aa2a65b70613b3c92",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole mapped building with rotunda, dome, both entrance bridges, exhibition block and auditorium. The plaza, the round planting beds and the garden walls are left out.",
+    "notes": "Parapets, dome curve, portals and bridges follow the lidar of 2017 within about 0.3 m. Heights of the thin bands were scaled from the frontal photographs. The gold is on the masks and the letters; the entrances have no gold roof."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap plan, USGS lidar of 2017 and eight openly licensed photographs, listed with their licences in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:4d88a03801c41a31ade31c4301f04b3e3466c60d013db29a8004b58bfdc1d8ce",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d38015e5f9c42fa1fdea028d735fde3de4cebd7fbc13f544a1f128e6d348a709",
+        "bytes": 79768,
+        "gzipBytes": 14853,
+        "triangles": 998,
+        "cpuBytes": 78348,
+        "gpuBytes": 78348,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:d322b420f4bea2e82a3f06b8dd292da48bfa8dfa6a2fb96e2424aadf5a0ecf36",
+        "bytes": 206556,
+        "gzipBytes": 55568,
+        "triangles": 2964,
+        "cpuBytes": 201600,
+        "gpuBytes": 201600,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:39d6bec0c3c8311f270c8d62f2692d018c97619d755b7ba1b3bcb4f1fbf57796",
+        "bytes": 794904,
+        "gzipBytes": 225663,
+        "triangles": 13794,
+        "cpuBytes": 788852,
+        "gpuBytes": 788852,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:39d6bec0c3c8311f270c8d62f2692d018c97619d755b7ba1b3bcb4f1fbf57796",
+        "bytes": 794904,
+        "gzipBytes": 225663,
+        "triangles": 13794,
+        "cpuBytes": 788852,
+        "gpuBytes": 788852,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-entrance-and-dome.png, shots/shared/south-entrance-with-mask.png, medium-fi/south-entrance-with-mask.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Rear and east walls of the exhibition block have no open photograph and are plain.",
+    "The dark panes of the dome are simplified.",
+    "Masks, bronze panels and letters are simple shapes."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:4110786c4ec283351988058115b68bbfee0d1b1ed6b27faf95e61878d3e2deb3",
+    "sourceHash": "sha256:24d28cddc9009efd890e21a34965dc4d75c306308d51f84267477c1071c9d7da",
+    "runtimeHash": "sha256:609a5524bf3e709122c2dd32eb759b56d7569a56f149352b3b626b718115b2ee",
+    "placementHash": "sha256:771cbafffd98637252182acb3e4c591dc0e5bb07ff1bebe9139f9b3cf5eceb5a",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "charles.h.wright.museum.detroit",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:10a7c4047235297a384c381b0c4504bf5cd078c613d0180a45cbc353621d8468",
+    "notes": "Plan overlap with the mapped building is 0.92 and both bridges run along the mapped footbridges, which they replace. The street end of the south bridge sets the height. The open terrain is 0.5 m above to 1.8 m below model zero round the rim because the lawn is sunken, and the foundation reaches 3 m down. Only the undersides of the bridges hang free."
+  }
+}

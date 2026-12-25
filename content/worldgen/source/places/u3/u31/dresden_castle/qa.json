@@ -37,42 +37,19 @@
     "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Actually inspected all27 current frames: lighting/quality pairs, silhouette, facade/courts, lantern/profile/clocks, roof, gateway/gallery and four forced detail levels. All27 rendered asset/runtime/selected-level identities verify. Whole silhouette and tower hierarchy remain recognizable in each declared level. Skyline/district omit small clock details; street uses applied drum glazing; closeup adds actual main drum recesses. Desktop captures and budgets do not certify physical-device performance."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:14c3b35025a96259da9f7f8099162a953acfe78e701a2ced18515616b66cb4fb",
-    "mapGeometryHash": "sha256:08fdd0b769944b4c9337504f2429a7ca168f3423029523aa3d75ff87394f8e85",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:49ccb251f71f5d86a307ade16e19c8306eec55b8824f784a8d306c03681f5bf9",
-      "descriptorHash": "sha256:34d41251acfa380e7e6567457662f340c9923740322a17fa9e647f422b3f0069",
-      "heightfieldHash": "sha256:7bfc61e3123e68d312d7077a9c2245057d6c8889aedae6cc512cc9a72db70365",
-      "nativeSourceReviewHash": "sha256:5381b7d06e9af851433067c28bcc897acbe2f7bceb282fdffdd02fbfabd5961b",
-      "modelDatumElevationMeters": 112.3239,
-      "sourcePixelGroundSpacing": 1,
-      "reviewStepMeters": 2,
-      "unchangedOriginalGeoSNFilesVerified": 4,
-      "originalRasterDimensions": [
-        2000,
-        2000
-      ],
-      "reviewSamplesVerified": 50625,
-      "maximumRoundedResamplingMismatchMeters": 0,
-      "reviewGridQuantizationMeters": 0.0001,
-      "maximumReviewGridRoundingErrorMeters": 0.00004999964171759075,
-      "nativeDatumErrorMeters": 0.000043623784350188544,
-      "rejectedBaselineOriginalTilesVerified": 2,
-      "maxPngEncodingErrorMeters": 0.00009956407546951596,
-      "ownOutlineRelativeGroundRangeMeters": [
-        -0.9877964971407636,
-        0.7115910496266764
-      ],
-      "paving": {
-        "samples": 41940,
-        "minimumClearanceMeters": 0.054999896022607686,
-        "maximumClearanceMeters": 0.3607899561863519,
-        "terrainModified": false
-      }
-    },
-    "notes": "Five own whole footprints plus contained own parts are retained: main castle, Georgenbau, two connected stable wings and independently retained Langer Gang polygon. Native main perimeter is about123.51x113.28m with three courts; all own plan spans about140.06x244.07m. Hausmann upper-tower native centre anchors the frame; +X south-south-west and +Z west-north-west. Owner plans and actual west/courtyard/stable/Georgenbau views fix signs and scope. Cathedral/covered church bridge, Zwinger, Johanneum, Taschenbergpalais and other neighbors excluded. The single magenta overlay checks the primary connected polygon only; the separately retained point-touching gallery is independently verified against its four native vertices and full-chain runtime base coordinates. Actual runtime base vertex discrepancy below.000004m; original-vertex to authored-base errors2.960/2.960/.113/.022m. Before geometry, official original1m GeoSN DGM epoch2024-11-30 was acquired and frozen, then bilinearly sampled at native cell centres on2m review grid.50625 values exactly rederive from original Float32 TIFF when rounded to0.0001m (maximum rounding error below0.00005m);112.3239m DHHN2016 dry Great Court datum[30,0]. TIFF/worldfile/CSV/aux hashes verify. GRS80 UTM33 and approximate signed local projection are documented; WGS84/ETRS89 epoch differences are not corrected. Native own ground−.988..+.712m; walls extend to−2m.41940 runtime paving samples clear unchanged bilinear ground by+.055..+.361m. Original two-tile Terrarium baseline has121.8257m datum, about9.5m higher, and is retained/rejected. No terrain fitting or flattening. Bounded preview requires compatible host field; default coarse terrain and survey accuracy are not certified. Footprint replacement disabled. Current core correction changes upper tower only; original map/grid/descriptor/native-source review bytes and placement hash equal immutable pre-correction inputs. Current runtime base controls and41940paving samples reconfirm unchanged fit without a new terrain survey."
+    "inputHash": "sha256:fa190a0ef144b0560a2b0863cb9bd2c8ec8cdacca3361a4d3478c16afdbd3fc4",
+    "sourceHash": "sha256:46529ce55d0a0ff60e9c5a7ca6bf81ae46bfaa68bd208585b3f4af292a92d92c",
+    "runtimeHash": "sha256:8ed237f54c6920f16817997c85767f9bea142af24c9077c3753202d9fecee74d",
+    "placementHash": "sha256:ad1b00cfaccf9ec964a2f722bb6de9e9b06b0909d78e87d69aa9d0493d4401ea",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "dresden-castle",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c7b0531269f71f8e5f584cfdb17eba628fa923d74778610e26625f5c93a091ee",
+    "notes": "The 25 mapped buildings and parts of the castle go, from the main wings around the Great Court to the Georgenbau, the stable wings and the 100 m Langer Gang; the model shows them all, overlap 0.911, centres 1.6 m apart. A low ramp part beside the stable wing (way 1201358280, 81 m²) goes with them and is not modelled. The cathedral, the Johanneum and the Taschenberg palace keep their mapped blocks, and the two passages through the castle are mapped as covered ways. The outer walls reach 0.8 to 3 m into the ground on nearly all sides; at the northwest corner tower they end 0.2 m above it (0.7 m on the regional terrain). What hangs in the air are the two tournament columns in the Stallhof, 1.2 m and 1.9 m above the published ground and 0.9 and 1.7 m above the regional one. Their footings should go about 2.5 m deeper, the northwest corner about 1 m."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -272,7 +249,7 @@
     "completed": true,
     "storyAnnotation": true
   },
-  "status": "completed",
+  "status": "pending",
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",

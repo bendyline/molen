@@ -1,0 +1,164 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.denver_union_station",
+  "inputHash": "sha256:0b20961a994f2a59a3ed6c86ce84dc4156306cd07e2d4113ee35cd083e9cdac7",
+  "sourceHash": "sha256:ebafd07a91382a104508f607ca990dcb0faace0fd5a6992e9d99e9323996bb84",
+  "runtimeHash": "sha256:e7f4a7e2bf6bdc16f1943e780351f2e7d64277861cf2a3c95b81ea5b934509be",
+  "placementHash": "sha256:9bc795101267254622f47ef2ef9e7b318461502588666d37e391d8e6873f9f59",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "denver.union.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "denver.union.station",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 45.3,
+    "baseElevation": 1581.29,
+    "groundAtAnchor": 1581.29,
+    "siteGrades": [],
+    "planM2": 5652,
+    "footprint": {
+      "mappedIdentity": "way/25650822",
+      "overlapIoU": 0.955,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/25650822",
+          "id": 35184397739654,
+          "areaM2": 5375,
+          "covered": 1
+        },
+        {
+          "osm": "way/527059203",
+          "id": 35184899148035,
+          "areaM2": 2904,
+          "covered": 1
+        },
+        {
+          "osm": "way/530443357",
+          "id": 35184902532189,
+          "areaM2": 2433,
+          "covered": 1
+        },
+        {
+          "osm": "way/530443859",
+          "id": 35184902532691,
+          "areaM2": 2433,
+          "covered": 1
+        },
+        {
+          "osm": "way/527058348",
+          "id": 35184899147180,
+          "areaM2": 2339,
+          "covered": 1
+        },
+        {
+          "osm": "way/530442396",
+          "id": 35184902531228,
+          "areaM2": 1491,
+          "covered": 1
+        },
+        {
+          "osm": "way/527060315",
+          "id": 35184899149147,
+          "areaM2": 1321,
+          "covered": 1
+        },
+        {
+          "osm": "way/539774638",
+          "id": 35184911863470,
+          "areaM2": 1092,
+          "covered": 1
+        },
+        {
+          "osm": "way/538196633",
+          "id": 35184910285465,
+          "areaM2": 750,
+          "covered": 1
+        },
+        {
+          "osm": "way/538395941",
+          "id": 35184910484773,
+          "areaM2": 746,
+          "covered": 1
+        },
+        {
+          "osm": "way/530283687",
+          "id": 35184902372519,
+          "areaM2": 654,
+          "covered": 1
+        },
+        {
+          "osm": "way/527060316",
+          "id": 35184899149148,
+          "areaM2": 634,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184397760391,
+        "osm": "way/25671559",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 474
+      },
+      {
+        "id": 35184399916449,
+        "osm": "way/27827617",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185181943469,
+        "osm": "way/809854637",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35185181943468,
+        "osm": "way/809854636",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.12,
+      "gapP95": 6.33,
+      "gapMax": 6.33,
+      "zeroMin": -0.37,
+      "zeroP50": 0.37,
+      "zeroMax": 0.48,
+      "floatingRimShare": 0.3
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1581.54,
+      "groundAtAnchor": 1581.54,
+      "gapP50": -0.94,
+      "gapMax": 6.62,
+      "zeroMin": -0.42,
+      "zeroP50": 0.55,
+      "zeroMax": 0.67,
+      "floatingRimShare": 0.3
+    }
+  },
+  "notes": "The plan lies on way 25650822 with an overlap of 0.955; the rest is the street canopy, which the building outline leaves out. The red rim is that canopy, 6 m up on hangers. Terrain runs from 0.37 m above to 0.48 m below level 0 and the walls go 1.5 m deeper. Only mapped footways cross the plan. The track canopy and the pavilion behind stay as mapped, and no generic building is left inside."
+}

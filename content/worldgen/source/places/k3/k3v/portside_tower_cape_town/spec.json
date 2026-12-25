@@ -9,39 +9,36 @@
     "longitude": 18.42209,
     "latitude": -33.91681
   },
-  "visualBrief": "139 m crystalline glazed tower · Glazed shaft above a distinct service podium · Opposed Bree Street and Buitengracht Street plazas and entrances",
+  "visualBrief": "Seven upright blocks of blue-green glass stand close together and step up to the north corner. There an open steel lattice box rises over the roofs and forms the top at 139 m. Pale bands mark every floor. On the side of the avenue six parking levels show as dark louvre bands. A ten-level office base of the same glass stands on two-floor columns along Bree Street and Buitengracht Street.",
   "size": [
-    64,
-    142.20000004768372,
-    47.5
+    87.4900016784668,
+    144.02102661132812,
+    73.27999496459961
   ],
   "actualBounds": {
     "min": [
-      -32,
-      -3.200000047683716,
-      -24
+      -36.790000915527344,
+      -5,
+      -35.089996337890625
     ],
     "max": [
-      32,
-      139,
-      23.5
+      50.70000076293945,
+      139.02102661132812,
+      38.189998626708984
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z nominal southwest toward the Buitengracht Street entrance",
-    "origin": "Building center at assumed grade"
+    "front": "+X northeast toward Hans Strijdom Avenue, -Z northwest toward Buitengracht Street",
+    "origin": "The site point inside the tower, at 10.6 m above sea level"
   },
   "sourceFacts": [
-    "139 m is the published scale and 32 storeys are reported. dhk records a blue double-glazed crystalline shaft and opposite corporate plazas. Service access is off Mechau Street."
+    "The published height is 139 m with 32 storeys (dhk Architects, completed 2014).",
+    "OpenStreetMap maps the tower part (way 1419681361) and the ten-level part (way 1419681362) inside Portside (way 374741989).",
+    "Open photographs of 2013, 2018 and 2026 show the order and the heights of the blocks, the lattice box, the parking bands and the columns."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
@@ -61,69 +58,75 @@
   "referencePages": [
     "https://www.dhk.co.za/projects/portside",
     "https://en.wikipedia.org/wiki/Portside_Tower",
-    "https://mapcarta.com/W374741989",
-    "https://whc.unesco.org/en/list/916/maps/",
-    "https://whc.unesco.org/en/list/1007/maps/"
+    "https://www.openstreetmap.org/way/374741989",
+    "https://www.openstreetmap.org/way/1419681361",
+    "https://www.openstreetmap.org/way/1419681362",
+    "https://commons.wikimedia.org/wiki/File:Wikimania_2018,_Cape_Town_(_1050756).jpg",
+    "https://commons.wikimedia.org/wiki/File:Portside_Tower_in_Cape_Town_CBD,_with_the_New_RMB_Logo.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_Town_in_July_2018_-_139.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cape_Town_in_July_2018_-_144.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       18.42209,
       -33.91681
     ],
-    "heading": -0.7853981633974483,
+    "heading": 0.836,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W374741989",
+    "source": "https://www.openstreetmap.org/way/374741989",
     "orientationPolicy": "approximate-visualization",
-    "note": "The named Portside commercial way fixes the block. The signed street-facing frame is a geographic draft. Native tower perimeter, entrance grades and streets still need checking."
+    "note": "OpenStreetMap fixes the place: the tower and its ten-level base repeat the mapped building parts (ways 1419681361 and 1419681362) inside the mapped Portside (way 374741989), whose walls give the heading. The parking and the open crown face Hans Strijdom Avenue and Buitengracht Street, as in open photographs. Model level 0 is 10.6 m; the paving falls with the open terrain, from about 13.5 m in the southwest to 9 m in the northeast."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The tower setback, podium profile and facade module sizes are approximate. The model includes exterior podium plazas and lobby recesses. Subsurface parking and building interiors are outside scope."
+    "The heights of the single blocks are read from photographs against the published 139 m, to about 2 m.",
+    "The company signs on the lattice box have changed since 2014 and are left out.",
+    "The lit panes are scattered by a fixed rule. The south sides are not shown closely by an open photograph and repeat the pattern of the others."
   ],
   "qaCameras": [
     {
-      "name": "buitengracht-and-crystalline-shaft",
+      "name": "from-the-north-harbor-side",
       "position": [
-        139,
-        115,
-        151
-      ],
-      "lookAt": [
-        0,
-        59,
-        0
-      ],
-      "fov": 46
-    },
-    {
-      "name": "entry-podium-and-glazing",
-      "position": [
+        200,
         45,
-        14,
-        75
+        -190
       ],
       "lookAt": [
-        0,
-        14,
+        5,
+        66,
         0
       ],
-      "fov": 46
+      "fov": 36
     },
     {
-      "name": "bree-and-roof",
+      "name": "parking-bands-and-columns",
       "position": [
-        -130,
-        130,
-        -170
+        95,
+        9,
+        -75
+      ],
+      "lookAt": [
+        22,
+        22,
+        -4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "office-base-from-bree-street",
+      "position": [
+        -150,
+        110,
+        170
       ],
       "lookAt": [
         0,
-        61,
+        55,
         0
       ],
-      "fov": 46
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -132,62 +135,60 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "concrete": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.88
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "blue-green curtain wall",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0.08
       },
-      "stone": {
-        "slot": "wall",
-        "graph": "stone_limestone",
-        "roughness": 0.78
+      "steel": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.12
       },
       "roof": {
-        "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.84
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
       },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.57
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#577788",
-        "name": "Blue and slate curtain wall",
-        "roughness": 0.34
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "concrete": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.88
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-green curtain wall",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.08
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.78
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.12
           },
           "roof": {
-            "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.84
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#577788",
-            "name": "Blue and slate curtain wall",
-            "roughness": 0.34
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           }
         },
         "errorMeters": 2.2
@@ -195,31 +196,30 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "concrete": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.88
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "blue-green curtain wall",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.08
           },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.78
+          "steel": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.12
           },
           "roof": {
-            "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.84
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.57
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#577788",
-            "name": "Blue and slate curtain wall",
-            "roughness": 0.34
+          "stone": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           }
         },
         "errorMeters": 1.2
@@ -230,10 +230,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3780,
-    "vertices": 7224,
-    "materials": 5,
-    "bytes": 308596,
-    "sha256": "sha256:e5d96107db7608a783e40af6cc28e37c932daa70dc66223d49d7676914f2c033"
+    "triangles": 6854,
+    "vertices": 13768,
+    "materials": 4,
+    "bytes": 580676,
+    "sha256": "sha256:f68871a7b4874d9ba187a741b2300ddcddcf31f2b641811f4d88f2b374ca13ad"
   }
 }

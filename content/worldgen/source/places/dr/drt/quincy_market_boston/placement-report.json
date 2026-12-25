@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.quincy_market_boston",
+  "inputHash": "sha256:d88195d779b6c314ea21ed7810bf91c467c56f4f91bc81589cc84ca973aab273",
+  "sourceHash": "sha256:93986a39cc4425b43f70c431a1cd39938091a5290f743569004169a5de5d869d",
+  "runtimeHash": "sha256:321418ff7f8960e72855f208d06dc09fd875e1e3f855fef0cfccd8ddf35c5621",
+  "placementHash": "sha256:14cb10be93af05d1426eb885578a67c03bd5bbbfea6d3fef0e62b37fc1ec692a",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "quincy.market.boston",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "quincy.market.boston",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 7.2,
+    "baseElevation": 4.54,
+    "groundAtAnchor": 5.03,
+    "siteGrades": [],
+    "planM2": 4979,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.967,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/29573399",
+          "id": 35184401662231,
+          "areaM2": 2671,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/240370257",
+          "id": 35184612459089,
+          "areaM2": 1144,
+          "covered": 1
+        },
+        {
+          "osm": "way/240370254",
+          "id": 35184612459086,
+          "areaM2": 1045,
+          "covered": 1
+        },
+        {
+          "osm": "way/484942339",
+          "id": 35184857031171,
+          "areaM2": 228,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.06,
+      "gapP95": 0.34,
+      "gapMax": 3.64,
+      "zeroMin": -1.01,
+      "zeroP50": -0.5,
+      "zeroMax": -0.02,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The long hall and the glass canopies on both sides cover their four mapped outlines (ways 29573399, 240370257, 240370254 and 484942339) with an overlap of 0.967 and a centre offset of 0.2 m, centered between the North and South Market buildings, whose lanes stay free. The dots, 4% of the rim and up to 3.6 m, are the open ends of the canopies; their posts stand on the plaza. The steps of both porticos meet the ground, which lies 0.02 to 1.0 m above the reference level along the walls."
+}

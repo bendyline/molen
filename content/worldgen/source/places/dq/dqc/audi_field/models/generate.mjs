@@ -84,7 +84,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(mesh.positions[i], min[axis]);
   max[axis] = Math.max(mesh.positions[i], max[axis]);
 }
-assert.equal(min[1], 0, `${id}: ground contact`);
+assert(min[1] <= -1, `${id}: the foundation must reach into the ground`);
 const assetSize = max.map((value, i) => value - min[i]);
 const prior = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readPrevious('models/source.glb');
@@ -115,6 +115,7 @@ await outputJson('spec.json', {
   fidelityStatus: 'pending',
   limitations,
   qaCameras: cameras,
+  mediumFiContext: { groundY: -0.1, scale: 2 },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,
@@ -149,9 +150,9 @@ await outputJson('scene.json', {
       id: 'ground',
       components: {
         transform: {
-          pos: [0, -0.14, 0],
+          pos: [0, -0.24, 0],
           rot: [0, 0, 0, 1],
-          scale: [Math.max(380, assetSize[0] + 60), 0.2, Math.max(380, assetSize[2] + 60)],
+          scale: [420, 0.2, 460],
         },
         renderable: {
           kind: 'primitive',

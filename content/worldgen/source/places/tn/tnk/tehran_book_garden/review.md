@@ -1,5 +1,7 @@
 # Tehran Book Garden review
 
+Earlier review, of the model before 24 December 2026. The present model is described in [open-review.md](reference-rights/open-review.md).
+
 The original 550 m draft used the architect’s public circulation length as projected building span and placed the main stair near the midpoint. The revised exterior fits the approximately 486 m native outline with the Culture Path about 80 m north of the local anchor. Both slopes of the roof, the recessed west entrance promenade, the pale east and west stair flights, and the two dark-capped shafts follow the completed views. The modeled gallery uses the published 13 m façade height. [Architect’s drawings and completed photographs](https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers)
 
 The afternoon native views showed dark blue-green glazing, warm limestone and concrete, and muted olive roof planting. A darker glass tint and deeper lower setback matched the daylight reference at walking height. The roof terrace edges and lights remain readable at district distance. The highest and lowest authored points are separated by about 40 m across the whole hillside model. [Façade engineering portfolio](https://alumglass.com/portfolio/book_garden/)

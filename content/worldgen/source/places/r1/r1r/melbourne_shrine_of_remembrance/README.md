@@ -1,3 +1,5 @@
 # Shrine of Remembrance, Melbourne
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. The 1934 granite memorial above dual terraces, octastyle Doric porticos, and a stepped, weathered-copper pyramid with a small crown. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z leads down the north ceremonial steps toward the forecourt and city.
+A square granite temple of 1934 under a stepped pyramid. Eight-column Doric porches with sculpted gables face north and south, four groups of figures stand at the corners, and wide steps climb to the round-cornered terrace on all four sides.
+
+Plan and heights follow open city data. See [reference-rights/open-review.md](reference-rights/open-review.md). `node models/generate.mjs` rebuilds the model.

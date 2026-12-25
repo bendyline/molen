@@ -1,0 +1,64 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.thien_hau_temple_cholon",
+  "inputHash": "sha256:367dc91c50538b851a592c95314a7ad8bb20705e2a796f97e7ed2fac216f660d",
+  "sourceHash": "sha256:045a9073b1eaaccf9c0b24b4d4c541f2812e675bef0940dc93772f7df9304656",
+  "runtimeHash": "sha256:5653fa007e4a39e2fa62fd6e698ac0bf2d912f3ed9e75b4301ece853b3ef3ae3",
+  "placementHash": "sha256:861694534b7738972dc7c265bf3dac51f7b0236d207327694d6ff77e561461bf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "thien-hau-temple-cholon",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "thien-hau-temple-cholon",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -3,
+    "baseElevation": 9.39,
+    "groundAtAnchor": 11.35,
+    "siteGrades": [
+      "Thien Hau Temple, Cho Lon"
+    ],
+    "planM2": 2319,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.19,
+      "gapP95": 0.18,
+      "gapMax": 0.34,
+      "zeroMin": -2.74,
+      "zeroP50": -0.3,
+      "zeroMax": 0.94,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 9.39,
+      "groundAtAnchor": 11.35,
+      "gapP50": -0.19,
+      "gapMax": 0.34,
+      "zeroMin": -2.74,
+      "zeroP50": -0.3,
+      "zeroMax": 0.94,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The temple fills its mapped compound (way 1497050780) with the gate wall on the south street line; both side lanes stay open and no neighbouring building is touched. The plan tool gives no overlap number because no mapped building stands inside the compound, so nothing is drawn twice. The ground covered the courts by 1 to 3 m. A site grade now gives both terrains the shape on which the recipe built the paving, the side walls and the halls, with the gate at 9.4 m, between the two drawn heights of the street in front (8.7 and 9.7 m). On the ground as the viewer draws it the foot of the walls lies 0.1 to 0.5 m deep, the courts show their paving except for a few spots of up to 0.2 to 0.3 m, and the largest gap is 0.11 m at the end of the street fence. The orange dots at the rear wall are a gap of 0.34 m in the plan tool's simpler ground; the drawn ground closes it. The rise of up to 2.7 m from the gate to the middle hall comes from the elevation data and from the model that follows it; no other source confirms it. The drawn district lies about 5 m above the laser ground 500 m to the east."
+}

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.la_scala",
-  "inputHash": "sha256:ba0b261b9cf62d4344995eee994c18591a7f35f2162346164a3909c61c2090c3",
+  "inputHash": "sha256:761b1f6a135aa5bf9cc97de12ea7ea0eb3ea8b1502af4d9727664d96b5341545",
+  "sourceHash": "sha256:dc6be4f0a918b1f90743a6330cfc155505a8862c487166dc957152c94f8d86f6",
+  "runtimeHash": "sha256:5d47d26cc33b11b9265485f85d9e1aa37654dd38e8f5a53568c221691fada02b",
   "placementHash": "sha256:c3341983aa3bb40457af6a3d3629fe05c09d7ce71504cb864e15730adbd1d7f3",
   "entry": {
     "id": "la.scala",
@@ -117,5 +119,106 @@
     "source": "https://www.openstreetmap.org/relation/6552704",
     "note": "Anchor on the front's axis under the auditorium; +Z faces Piazza della Scala. The island tilts 3 m from Via Filodrammatici down to the piazza and is levelled in terrain/site-grades.json. The tile map's separate footprint of the 2023 tower on Via Verdi is replaced too. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "la.scala",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "la.scala",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 46.8,
+    "baseElevation": 132.95,
+    "groundAtAnchor": 132.95,
+    "siteGrades": [
+      "La Scala, Milan"
+    ],
+    "planM2": 6989,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.944,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.9,
+      "buildings": [
+        {
+          "osm": "relation/6552704",
+          "id": 52776564685952,
+          "areaM2": 6180,
+          "covered": 1
+        },
+        {
+          "osm": "way/440457158",
+          "id": 35184812545990,
+          "areaM2": 471,
+          "covered": 1
+        },
+        {
+          "osm": "way/44833378",
+          "id": 35184416922210,
+          "areaM2": 478,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/440457174",
+          "id": 35184812546006,
+          "areaM2": 86,
+          "covered": 1
+        },
+        {
+          "osm": "relation/334107",
+          "id": 52776558467355,
+          "areaM2": 1968,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185818823545,
+        "osm": "way/1446734713",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184452950221,
+        "osm": "way/80861389",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 125
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.8,
+      "gapP95": -1.8,
+      "gapMax": -1.8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 132.95,
+      "groundAtAnchor": 132.95,
+      "gapP50": -1.8,
+      "gapMax": -1.8,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The outline follows relation 6552704 and the parts around it with an overlap of 0.94; no mapped building is left inside, and the walls reach 1.8 m below the leveled square at 132.95 m. The mapped sidewalk runs along the outer walls for 125 m and does not cut the model; 11 m of a pedestrian path touch the edge. A small mapped yard corner in the north-west, about 10 by 8 m, is removed with the rest and is not modelled."
 }

@@ -1,33 +1,101 @@
 {
-  "id": "landwasser-viaduct",
-  "title": "Landwasser Viaduct, Switzerland",
-  "asset": "molen.worldgen.structure.landwasser_viaduct",
-  "anchor": [
-    9.6759689,
-    46.680779850463324
-  ],
-  "heading": -0.4505539771381238,
-  "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 1054,
-  "bounds": [
-    9.675193375598212,
-    46.68045246731791,
-    9.676796238712232,
-    46.68110166035503
-  ],
-  "minLevel": 15,
-  "status": "draft",
-  "replaceFootprint": false,
-  "mapIdentity": {
-    "wikidata": "Q113645",
-    "names": [
-      "Landwasserviadukt",
-      "Landwasser Viaduct",
-      "Viaduct da la Landwasser"
-    ],
-    "maxDistance": 75
-  },
-  "source": "https://www.openstreetmap.org/way/22986000",
-  "note": "Catalog draft. Stock Terrarium buries the surveyed deck by 7.73–25.96 m. Geographic fit remains pending."
+	"id": "landwasser-viaduct",
+	"title": "Landwasser Viaduct, Switzerland",
+	"asset": "molen.worldgen.structure.landwasser_viaduct",
+	"anchor": [9.6759689, 46.680779850463324],
+	"heading": -0.4505539771381238,
+	"orientation": "fixed",
+	"datum": "sea-level",
+	"elevation": 1051.5,
+	"bounds": [9.6750142, 46.6802125, 9.6771573, 46.6810499],
+	"minLevel": 14,
+	"status": "preview",
+	"replaceFootprint": false,
+	"mapIdentity": {
+		"wikidata": "Q113645",
+		"names": [
+			"Landwasserviadukt",
+			"Landwasser Viaduct",
+			"Viaduct da la Landwasser"
+		],
+		"maxDistance": 75
+	},
+	"source": "https://www.openstreetmap.org/way/22986000",
+	"note": "OpenStreetMap way 22986000 is the railway on the viaduct; it fixes the place and the heading. The rail datum of 1051.5 m comes from swissALTI3D (Federal Office of Topography swisstopo, read 2026-12-24): the track bed lies at 1050.9 m at the west end of the modeled approach and at 1058.7 m at the far mouth of the tunnel. The open terrain fills the gorge, so two site grades from the same survey carry the ground. The mapped bridge and the first metres of the mapped track in the west (way 27255347) give way to the model.",
+	"replaceRoads": {
+		"length": 130.8047,
+		"width": 5.72,
+		"outline": [
+			[-74.9124, 11.1859],
+			[-68.4561, 5.3129],
+			[-62.9274, 0.7521],
+			[-58.7589, -2.3966],
+			[-51.0408, -7.177],
+			[-44.0739, -10.6497],
+			[-36.6352, -13.8208],
+			[-27.858, -16.7676],
+			[-20.3787, -18.4703],
+			[-11.3429, -19.8373],
+			[-1.6867, -20.4928],
+			[8.0759, -20.1731],
+			[18.3102, -18.8985],
+			[26.7926, -17.0497],
+			[35.9669, -14.1303],
+			[43.9086, -10.7716],
+			[52.5794, -6.2867],
+			[58.7222, -2.4201],
+			[55.6741, 2.4201],
+			[49.6895, -1.3504],
+			[41.481, -5.5923],
+			[33.9567, -8.7751],
+			[25.3033, -11.527],
+			[17.3229, -13.2643],
+			[7.6774, -14.467],
+			[-1.5616, -14.7742],
+			[-10.6991, -14.1537],
+			[-19.2925, -12.8543],
+			[-26.3948, -11.2379],
+			[-34.5195, -8.5065],
+			[-41.7381, -5.4283],
+			[-48.265, -2.1756],
+			[-55.6373, 2.3966],
+			[-59.44, 5.2861],
+			[-64.7077, 9.6335],
+			[-70.8091, 15.171]
+		],
+		"bridgeFeatureIds": [35184395074832],
+		"deckEndpoints": [[-72.9342, 13.2462], [57.1981, 0]],
+		"deckHeights": [-0.5187, 2.3232],
+		"deckProfile": [
+			[-72.9342, -0.5187, 13.2462],
+			[-66.5819, -0.347, 7.4732],
+			[-61.1837, -0.207, 3.0191],
+			[-57.1981, -0.107, 0],
+			[-49.6529, 0.0706, -4.6763],
+			[-42.906, 0.2214, -8.039],
+			[-35.5773, 0.3807, -11.1637],
+			[-27.1264, 0.5592, -14.0027],
+			[-19.8356, 0.7087, -15.6623],
+			[-11.021, 0.8871, -16.9955],
+			[-1.6241, 1.0755, -17.6335],
+			[7.8767, 1.2657, -17.3201],
+			[17.8166, 1.4662, -16.0814],
+			[26.048, 1.6348, -14.2883],
+			[34.9618, 1.8219, -11.4527],
+			[42.6948, 1.9899, -8.1819],
+			[51.1344, 2.1799, -3.8186],
+			[57.1981, 2.3232, 0]
+		],
+		"includeConnectedApproaches": true,
+		"approachFeatureIds": [35184399344179]
+	},
+	"groundCutout": {
+		"outline": [
+			[60.7711, -0.2316],
+			[58.533, 3.3224],
+			[62.8486, 6.0401],
+			[65.0867, 2.4861]
+		],
+		"basis": "The 8 m stone lining of the tunnel mouth in the model: 1.66 m clear half width and its walls. Ground is removed only inside the modelled rock."
+	}
 }

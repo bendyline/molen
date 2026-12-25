@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.rashtrapati_bhavan",
   "inputHash": "sha256:20fce8d3054d40a4ea3cebde84a503738b5630ebf4a9e018b71574197a1ed60d",
+  "sourceHash": "sha256:b914820c2edb8105c29f20c20f2e43e16c7e149051862c3ea0b211c0ca3aeca8",
+  "runtimeHash": "sha256:4dcd95d2e87112ac7d93574109dce8cda0876af0d19ee900e3530601b8c98e01",
   "placementHash": "sha256:8dd26ea07f348f377f23ab78a7de6a4154466a4e16e69c3978bf4a0ed36b43a3",
   "entry": {
     "id": "rashtrapati.bhavan",
@@ -251,5 +253,133 @@
     "source": "https://www.openstreetmap.org/way/44187405",
     "note": "The origin is on the axis of the palace, level with its dome; +Z runs east down that axis to the Jaipur Column and Kartavya Path (heading 86.9 degrees). The hilltop is graded level at 227 m in terrain/site-grades.json from the garden front to the column, where the elevation data runs from 217 to 236 m. North and South Block, the gates and Uprashtrapati Bhavan stay as mapped. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rashtrapati.bhavan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rashtrapati.bhavan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 86.9,
+    "baseElevation": 227,
+    "groundAtAnchor": 227,
+    "siteGrades": [
+      "Rashtrapati Bhavan and its forecourt, New Delhi"
+    ],
+    "planM2": 17289,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.851,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 5.7,
+      "buildings": [
+        {
+          "osm": "way/44187405",
+          "id": 35184416276237,
+          "areaM2": 18567,
+          "covered": 0.89
+        },
+        {
+          "osm": "relation/5354966",
+          "id": 52776563488214,
+          "areaM2": 16107,
+          "covered": 1
+        },
+        {
+          "osm": "way/839844481",
+          "id": 35185211933313,
+          "areaM2": 1012,
+          "covered": 1
+        },
+        {
+          "osm": "way/1075610905",
+          "id": 35185447699737,
+          "areaM2": 392,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078027015",
+          "id": 35185450115847,
+          "areaM2": 369,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078049813",
+          "id": 35185450138645,
+          "areaM2": 60,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078071239",
+          "id": 35185450160071,
+          "areaM2": 57,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078071241",
+          "id": 35185450160073,
+          "areaM2": 57,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078071243",
+          "id": 35185450160075,
+          "areaM2": 56,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078071245",
+          "id": 35185450160077,
+          "areaM2": 53,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078071235",
+          "id": 35185450160067,
+          "areaM2": 52,
+          "covered": 1
+        },
+        {
+          "osm": "way/1078071233",
+          "id": 35185450160065,
+          "areaM2": 49,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.5,
+      "gapP95": -0.6,
+      "gapMax": -0.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 227,
+      "groundAtAnchor": 227,
+      "gapP50": -1.5,
+      "gapMax": -0.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The walls lie on the mapped outline and its courts with an overlap of 0.85; the rest is the open courts and the roof of small mapped parts. The base is 0.6 m or more in the ground on the whole rim, on both terrains and in the ground as drawn, on the levelled hilltop at 227 m. No road crosses the model, the Jaipur Column stands on its mapped square, and no generic mapped building is left inside."
 }

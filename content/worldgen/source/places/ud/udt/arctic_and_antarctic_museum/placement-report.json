@@ -1,0 +1,93 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.arctic_and_antarctic_museum",
+  "inputHash": "sha256:35956e69179c759ffd41f32fa753955140e2a23518394199b64252d26b88f1c8",
+  "sourceHash": "sha256:0e0db038ca2ca3951af92b2f2d24376efd8feb7c0f158f4b6a15b7e9d548e29a",
+  "runtimeHash": "sha256:be220d6fad09c2b21ed1a8f1225b09e0140cd7630cf92444255848295d857d98",
+  "placementHash": "sha256:fe54c599f3d04e20971c9ff3c6fccc1015bb1fce20d9c0ece9b2826818b38059",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "arctic-and-antarctic-museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "arctic-and-antarctic-museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -80,
+    "baseElevation": 31.2,
+    "groundAtAnchor": 31.2,
+    "siteGrades": [
+      "Arctic and Antarctic Museum, Marata Street"
+    ],
+    "planM2": 851,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.96,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/61490767",
+          "id": 35184433579599,
+          "areaM2": 817,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184750248202,
+        "osm": "way/378159370",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 33
+      },
+      {
+        "id": 35184403381319,
+        "osm": "way/31292487",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 11
+      },
+      {
+        "id": 35184750248202,
+        "osm": "way/378159370",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 33
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.2,
+      "gapP95": -8.2,
+      "gapMax": -8.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 31.2,
+      "groundAtAnchor": 31.2,
+      "gapP50": -8.2,
+      "gapMax": -8.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan looked at again after a site grade was added. Position and turn are right: overlap 0.96 with the mapped outline, offset 0.1 m, front to the west toward Marata Street, and the one mapped building (way 61490767) is taken by the cutout. The two lines through the model are subway tunnels. The terrain carried the roofs around as hills, up to 2.94 m above the model zero on the planet terrain and 5.29 m on the regional one, so the plinth and the entrance were buried. The grade levels the museum plot and the street in front of it at 31.2 m, the height at which Marata Street is drawn at the entrance (31.0 to 31.5 m), and the model stands at that fixed height. Ground and model zero now agree along the whole rim on both terrains, and the foundation ends 8.2 m below. The level is an estimate, uncertain by 1 to 2 m; the elevation data lies far above the true level (about 6.5 m) in all of central Saint Petersburg. Beyond the plot the neighboring houses still stand on the roof hills of the data."
+}

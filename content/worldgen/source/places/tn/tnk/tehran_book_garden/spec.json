@@ -10,7 +10,7 @@
     "longitude": 51.43197,
     "latitude": 35.75223
   },
-  "visualBrief": "A long glazed garden gallery on the Abbasabad hillside. Pale angular steps and planted roof wedges on either side of the broad central stair support the public Culture Path. Twin pale rooftop shafts mark the crossing.",
+  "visualBrief": "Two long halls set into the Abbasabad hillside under one gently sloping roof garden, divided by the Culture Path. On the road side pale stepped ramps climb to the roof between folded green hollows with leaning glass fronts; a sharp glazed prow ends the building at each end, and a glass gallery faces the lake. A two-stage, sand-coloured cinema block and twin shafts stand out above the roof.",
   "sourceFacts": {
     "publishedWestFacadeLengthMeters": 550,
     "publishedWestFacadeHeightMeters": 13,
@@ -29,20 +29,20 @@
   },
   "actualBounds": {
     "min": [
-      -266.75250244140625,
-      -13.621000289916992,
-      -75.48896789550781
+      -267.2145690917969,
+      -13.742290496826172,
+      -63
     ],
     "max": [
-      217.38168334960938,
-      26.559999465942383,
-      91.3109359741211
+      217.52783203125,
+      25.549999237060547,
+      110.5999984741211
     ]
   },
   "size": [
-    484.1341857910156,
-    40.180999755859375,
-    166.7999038696289
+    484.7424011230469,
+    39.29228973388672,
+    173.5999984741211
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -74,6 +74,12 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:DJI_0003-Book_Garden.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tehran_Book_Garden_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tehran_Book_Garden_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tehran_Book_Garden_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tehran_Book_Garden_06.jpg",
+    "https://www.openstreetmap.org/way/843754146",
     "https://www.caoi.ir/en/projects/item/1156-tehran-book-garden.html",
     "https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers",
     "https://wsdg.com/projects-items/tehran-book-garden/",
@@ -95,8 +101,8 @@
     "groundModelY": 0,
     "elevation": 1392.6,
     "datum": "sea-level",
-    "source": "https://www.archdaily.com/884124/tehran-book-garden-design-core-4s-architects-and-urban-designers",
-    "note": "The native building polygons (OSM way 843754146 and its mapped parts) fix the existing west-southwest-facing local frame. The long public gallery faces the garden and lake. The main Culture Path crosses it approximately 80 m north of the anchor."
+    "source": "https://www.openstreetmap.org/way/843754146",
+    "note": "The mapped building outline (OSM way 843754146 with its parts) fixes the frame. The long glass gallery faces the lake in the west-southwest. The Culture Path crosses the building about 80 m north of the anchor."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -297,77 +303,91 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The architect’s 550 m describes the full curving west frontage. The retained native building envelope projects approximately 486 m in the local frame.",
-    "The published west gallery façade is 13 m high. Roof terraces, glazing mullions, theater and rooftop shafts are modeled from the architect’s sections and completed photographs at medium fidelity.",
-    "The regional bare-earth dataset establishes the local profile. The central stairs and landings follow the completed photographs and drawings; the roof-to-grade wings and roof skylights are evenly spaced by a generic rule along the mapped roof.",
-    "The building exterior and immediate Culture Path circulation are covered. The artificial lake, National Library, separate pavilion and broader cultural grounds remain in the native scene."
+    "The mapped outline is about 485 m long. The published 550 m follows the bends of the lake front.",
+    "Plan, garden slopes and shafts follow the open map; roof heights, skylights, roof lawns of the northern half, cinema and shafts are measured from one open aerial photograph of 2016, about one metre either way near the camera and two metres at the far end.",
+    "The glass gallery on the lake side is not visible in the open photographs. It is drawn plain with the published height of about 13 m.",
+    "The steel frames with cooling machines beside the Culture Path, terraces with loose steps on the southern roof, planting and lamps are left out. The lake, the pavilion and the grounds stay on the native map."
   ],
   "qaCameras": [
     {
-      "name": "whole-west-gallery",
+      "name": "north-end-from-the-air",
       "position": [
-        -145,
-        181,
-        330
+        -324,
+        75,
+        -73
       ],
       "lookAt": [
-        -28,
-        7,
-        25
+        -190,
+        10,
+        2
       ],
-      "fov": 54
+      "fov": 50
     },
     {
-      "name": "roof-gardens-and-culture-path",
+      "name": "ramps-and-green-hollows",
       "position": [
-        80,
-        145,
-        -265
-      ],
-      "lookAt": [
-        -27,
-        7,
-        23
-      ],
-      "fov": 55
-    },
-    {
-      "name": "west-glass-and-stair",
-      "position": [
-        18,
+        -196,
         19,
+        -62
+      ],
+      "lookAt": [
+        -163,
+        9,
+        -8
+      ],
+      "fov": 62
+    },
+    {
+      "name": "culture-path-and-cinema",
+      "position": [
+        -112,
+        11,
+        -76
+      ],
+      "lookAt": [
+        -35,
+        11,
+        -6
+      ],
+      "fov": 62
+    },
+    {
+      "name": "lake-side-and-stairs",
+      "position": [
+        -118,
+        13,
         146
       ],
       "lookAt": [
-        44,
-        5,
-        51
-      ],
-      "fov": 55
-    },
-    {
-      "name": "west-culture-path-landing",
-      "position": [
-        -92,
-        4.75,
-        104
-      ],
-      "lookAt": [
-        -80,
-        6.4,
-        69
+        -72,
+        7,
+        48
       ],
       "fov": 58
+    },
+    {
+      "name": "southern-roof",
+      "position": [
+        238,
+        46,
+        -92
+      ],
+      "lookAt": [
+        92,
+        2,
+        -6
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 10481,
-    "vertices": 24315,
+    "triangles": 13976,
+    "vertices": 31412,
     "materials": 6,
-    "bytes": 1004764,
-    "sha256": "sha256:172214392b699ce0e8480cc7c79be985e1f2a240660df3e1d52394f1f627ecae"
+    "bytes": 1302180,
+    "sha256": "sha256:e401246c9945ad4e66ded15527654613fabee79de4285d2eb6c5080a32c92ed3"
   }
 }

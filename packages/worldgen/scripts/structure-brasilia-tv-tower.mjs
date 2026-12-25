@@ -106,8 +106,9 @@ function rod(o, s, a, b, r, d) {
 function piers(o, d) {
   const N = [4, 8, 12, 20][d],
     profile = [
-      [-4.2, -1.35],
-      [4.2, -1.35],
+      // The taper runs on to 5 m below the approach: the ground falls 4.3 m under the north-east pier.
+      [-3.7, -5],
+      [3.7, -5],
       [7.8, 24.8],
       ...Array.from({ length: N + 1 }, (_, i) => {
         const x = 4.8 - (9.6 * i) / N;
@@ -434,6 +435,6 @@ export const brasiliaTvTowerModel = {
     'Full original native triangle defines mezzanine perimeter/orientation; all three V supports with curved openings, glazed volume/structural soffit/roof, center ground access core, whole open steel lattice, lift/stair cage, observation and service decks, red/white mast and needle retained. Native imported18.09m height/min20m tags conflict; not used as whole-tower height. Operator confirms224m and75m observation deck.',
     'Mezzanine25..32m section, V curves/foot positions/thickness, main lattice top154m, upper mast199m/224m and service deck85m are photographic estimates. Hidden basement/interiors, exact antenna/dish count and current fixture alterations are not reconstructed. Neutral-gray glazing and silver-gray lattice follow the three dated CC0 photographs. No reflected photo environment is baked.',
     'Lower detail levels reduce truss bays, supports curves, mullions and antenna fixtures while preserving triangular body, open base, narrow complete mast and principal decks. No square lattice or opaque cone substitute. Interior maintenance stairs approximate the externally visible switchback pattern.',
-    'Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 1.35 m and the access core to 0.8 m below the approach datum. These visualization depths follow the range of the independent bare-earth samples. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.',
+    'Independent180m91x91 Terrariumfield and raw source tiles frozen before geometry; no flattened/fitted whole park ground. The three pier bases extend to 5 m and the access core to 0.8 m below the approach datum, below the lowest terrain sample under each of them. Preview placement only, replaceFootprint=false. No fountain/market/plaza/landscape/paths/people/vehicles/signage/sculpture.',
   ],
 };

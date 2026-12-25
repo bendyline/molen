@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_stephens_basilica_budapest",
   "inputHash": "sha256:6a1f2e9ec74544d0d661b13e176b4eb30c19b0f653ddc0e5216b267db909f415",
+  "sourceHash": "sha256:8aa9e0774cae43c4ac7b65563f724c1970778b206478f1e14236bc5bb654498e",
+  "runtimeHash": "sha256:f9fc730d51796e49b391f796e77a9a5f6ddcf556393ff3d9cef74e65c06cb81e",
   "placementHash": "sha256:005e26ed217a65042930eeddafe7384a5bf96f7d740641f199ba871b170f4cd6",
   "entry": {
     "id": "st.stephens.basilica.budapest",
@@ -169,5 +171,117 @@
     "source": "https://www.openstreetmap.org/way/313947864",
     "note": "The dome stands at the anchor and +X points to the square. The site slopes 3.5 m from the square down to the street behind the apse, so it is not levelled: the walls run down to the ground on every side and the steps start at the height of the square. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st.stephens.basilica.budapest",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st.stephens.basilica.budapest",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -171.6,
+    "baseElevation": 112.7,
+    "groundAtAnchor": 114.12,
+    "siteGrades": [],
+    "planM2": 4786,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.868,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/313947864",
+          "id": 35184686036696,
+          "areaM2": 4831,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/443384185",
+          "id": 35184815473017,
+          "areaM2": 778,
+          "covered": 1
+        },
+        {
+          "osm": "way/444306852",
+          "id": 35184816395684,
+          "areaM2": 255,
+          "covered": 0.71
+        },
+        {
+          "osm": "way/444306851",
+          "id": 35184816395683,
+          "areaM2": 224,
+          "covered": 0.63
+        },
+        {
+          "osm": "way/721868100",
+          "id": 35185093956932,
+          "areaM2": 40,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/721868099",
+          "id": 35185093956931,
+          "areaM2": 37,
+          "covered": 0.3
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185064625799,
+        "osm": "way/692536967",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 62
+      },
+      {
+        "id": 35185068776971,
+        "osm": "way/696688139",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 37
+      },
+      {
+        "id": 35185526213789,
+        "osm": "way/1154124957",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.16,
+      "gapP95": -1.16,
+      "gapMax": -1.13,
+      "zeroMin": -3.54,
+      "zeroP50": -1.96,
+      "zeroMax": 0.07,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 112.7,
+      "groundAtAnchor": 114.42,
+      "gapP50": -3.49,
+      "gapMax": -1.24,
+      "zeroMin": -3.66,
+      "zeroP50": -2.29,
+      "zeroMax": -0.04,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan overlaps way 313947864 by 0.868 with 1.7 m between the centers, and no mapped block is left inside; only subway tunnels run beneath. The foundation reaches at least 1.1 m into the ground along the whole rim. The model's zero is the street at the apse; the terrain at the front lies about 3.5 m higher, which is the level where the modeled steps begin (3.4 m)."
 }

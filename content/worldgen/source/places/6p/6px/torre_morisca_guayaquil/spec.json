@@ -6,35 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -79.8804,
-    "latitude": -2.19571
+    "longitude": -79.8803964,
+    "latitude": -2.1957055
   },
-  "visualBrief": "Octagonal ochre tower with white molding. Round clock faces, arched windows and colored tile bands. Dark green tiled dome.",
+  "visualBrief": "Slim eight-sided clock tower in ochre plaster with white corner strips. Glazed tile base, brown hanging plasterwork under two green tiled eaves, two storeys of pointed windows in carved white panels, four clock faces, a round drum and a pointed green tiled dome with an urn and the city flag.",
   "size": [
-    9.739999771118164,
-    23.239999994635582,
-    9.739999771118164
+    6.179999828338623,
+    26.499999284744263,
+    6.179999828338623
   ],
   "actualBounds": {
     "min": [
-      -4.869999885559082,
-      -0.23999999463558197,
-      -4.869999885559082
+      -3.0899999141693115,
+      -1.2000000476837158,
+      -3.0899999141693115
     ],
     "max": [
-      4.869999885559082,
-      23,
-      4.869999885559082
+      3.0899999141693115,
+      25.299999237060547,
+      3.0899999141693115
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the nominal southern side",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces along the Malecón to the south-south-west",
+    "origin": "Centre of the tower at the pavement"
   },
   "sourceFacts": [
-    "Municipal documentation fixes the present clock tower inauguration on August 24, 1931.",
-    "A historical inventory gives 23 m height, octagonal base, four storeys and a green tiled dome. The municipal socioeconomic report gives 30 m, so the draft height remains unresolved."
+    "OpenStreetMap node 869224821 marks the tower on the Malecón. The present tower was opened in 1931 according to the municipal documentation cited in the first review.",
+    "A historical inventory gives 23 m, four storeys, an octagonal base and a green tiled dome. Three open photographs show that the four clock sides are wider than the four sides between them."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -52,78 +52,90 @@
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://guayaquil.gob.ec/municipio-organiza-visitas-guiadas-torre-morisca-anos-inauguracion/",
-    "https://dspace.espol.edu.ec/retrieve/a4b1233e-8a05-4a96-b94c-2e37f82d30ca/D-64525.pdf#page=76",
-    "https://mapcarta.com/es/N869224821",
-    "https://whc.unesco.org/en/statesparties/EC"
+    "https://www.openstreetmap.org/node/869224821",
+    "https://www.openstreetmap.org/way/35405074",
+    "https://commons.wikimedia.org/wiki/File:Malec%C3%B3n_2000_Ecuador336.JPG",
+    "https://commons.wikimedia.org/wiki/File:Guayaquil_clock_tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Guayaquil_Ecuador_1326.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -79.8804,
-      -2.19571
+      -79.8803964,
+      -2.1957055
     ],
-    "heading": 0,
+    "heading": -0.2124,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/es/N869224821",
+    "source": "https://www.openstreetmap.org/node/869224821",
     "orientationPolicy": "approximate-visualization",
-    "note": "Exact mapped historical node identifies the tower. Verify base footprint, actual dome elevation and pedestrian detail."
+    "note": "Anchor is OSM node 869224821. The clock sides run parallel to the walls of the Municipal Palace, OSM way 35405074: in two photographs the palace cornices vanish on the axes of the tower."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model simplifies sculptural ornament and interior spaces. Nearby public grounds and unrelated mapped buildings are outside the asset."
+    "The height of 23 m to the top of the urn is taken from the inventory; another municipal report gives 30 m. All widths follow from it by the photographs.",
+    "The carved panels, glazed tiles and window screens are reduced to small repeated shapes.",
+    "The ladder on the dome and the sunken round pavement at the foot are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-approach",
+      "name": "tower-from-the-south",
       "position": [
-        8.459999999999999,
-        18.400000000000002,
-        15.39
+        1.5,
+        1.7,
+        24
       ],
       "lookAt": [
         0,
-        9.89,
+        11.6,
         0
       ],
-      "fov": 55
+      "fov": 62
     },
     {
-      "name": "exterior-profile",
+      "name": "clock-and-dome",
       "position": [
-        -13.950000000000001,
-        13.799999999999999,
-        7.2
+        9,
+        17.5,
+        13
       ],
       "lookAt": [
         0,
-        9.89,
+        19.2,
         0
       ],
-      "fov": 55
+      "fov": 38
     },
     {
-      "name": "opposite-elevation",
+      "name": "tiled-base",
       "position": [
-        -12.06,
-        30.360000000000003,
-        -15.93
+        -6.5,
+        2.2,
+        7.5
       ],
       "lookAt": [
         0,
-        10.35,
+        2.6,
         0
       ],
-      "fov": 49
+      "fov": 48
+    },
+    {
+      "name": "tower-from-the-river",
+      "position": [
+        19,
+        9,
+        -11
+      ],
+      "lookAt": [
+        0,
+        11.8,
+        0
+      ],
+      "fov": 62
     }
   ],
   "runtimeLodOverlay": {
@@ -132,11 +144,6 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.88
-      },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
@@ -145,29 +152,30 @@
       "trim": {
         "slot": "trim",
         "graph": "plaster_lime",
-        "roughness": 0.86
+        "roughness": 0.82
+      },
+      "zellij": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "name": "glazed wall tiles",
+        "roughness": 0.45
       },
       "tile": {
         "slot": "roof",
         "graph": "tile_ceramic",
-        "roughness": 0.85
+        "roughness": 0.7
       },
       "paint": {
-        "slot": "trim",
+        "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Clock faces and slate recesses",
-        "roughness": 0.7
+        "name": "clock faces, window screens and carved lace",
+        "roughness": 0.68
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
@@ -176,18 +184,24 @@
           "trim": {
             "slot": "trim",
             "graph": "plaster_lime",
-            "roughness": 0.86
+            "roughness": 0.82
+          },
+          "zellij": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "glazed wall tiles",
+            "roughness": 0.45
           },
           "tile": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85
+            "roughness": 0.7
           },
           "paint": {
-            "slot": "trim",
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Clock faces and slate recesses",
-            "roughness": 0.7
+            "name": "clock faces, window screens and carved lace",
+            "roughness": 0.68
           }
         },
         "errorMeters": 2.2
@@ -195,11 +209,6 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
@@ -208,18 +217,24 @@
           "trim": {
             "slot": "trim",
             "graph": "plaster_lime",
-            "roughness": 0.86
+            "roughness": 0.82
+          },
+          "zellij": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "name": "glazed wall tiles",
+            "roughness": 0.45
           },
           "tile": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.85
+            "roughness": 0.7
           },
           "paint": {
-            "slot": "trim",
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Clock faces and slate recesses",
-            "roughness": 0.7
+            "name": "clock faces, window screens and carved lace",
+            "roughness": 0.68
           }
         },
         "errorMeters": 1.2
@@ -230,10 +245,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3976,
-    "vertices": 9776,
+    "triangles": 13880,
+    "vertices": 27530,
     "materials": 5,
-    "bytes": 402888,
-    "sha256": "sha256:408dd219bfd7f4b6dd4fa821cf49e9edf75f8b9de3e1e2d709e118b4236e6334"
+    "bytes": 1160808,
+    "sha256": "sha256:ccab0bac223a0b6e1ee586a12a26e09c156d1f2effe890c6db567d129b326564"
   }
 }

@@ -1,0 +1,143 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.buenos_aires_faculty_of_economic_sciences",
+  "inputHash": "sha256:414f7345cf267642aff7a6419a39aba2465e0ac95077fd96488dfbfa0dc16e69",
+  "sourceHash": "sha256:0aaa34556e066809325052f4c864c139e7e0f9e40787e712d1be1629e32e22da",
+  "runtimeHash": "sha256:e662795b9707796765f553335de9852334c11c980a090a1deec63651361179bb",
+  "placementHash": "sha256:d45ac276e4d284d7c1f7270f5ecc2f8e5e1cb2a29a4982eafe5c08f63c56eb5d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "buenos-aires-faculty-of-economic-sciences",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "buenos-aires-faculty-of-economic-sciences",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -89.1,
+    "baseElevation": 33.42,
+    "groundAtAnchor": 33.95,
+    "siteGrades": [],
+    "planM2": 10290,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.939,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "relation/1912524",
+          "id": 52776560045772,
+          "areaM2": 9652,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444233",
+          "id": 35185699533065,
+          "areaM2": 3276,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444259",
+          "id": 35185699533091,
+          "areaM2": 1337,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444237",
+          "id": 35185699533069,
+          "areaM2": 655,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444241",
+          "id": 35185699533073,
+          "areaM2": 586,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444235",
+          "id": 35185699533067,
+          "areaM2": 522,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444242",
+          "id": 35185699533074,
+          "areaM2": 457,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444236",
+          "id": 35185699533068,
+          "areaM2": 366,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444234",
+          "id": 35185699533066,
+          "areaM2": 340,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444239",
+          "id": 35185699533071,
+          "areaM2": 296,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444246",
+          "id": 35185699533078,
+          "areaM2": 278,
+          "covered": 1
+        },
+        {
+          "osm": "way/1327444238",
+          "id": 35185699533070,
+          "areaM2": 257,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185426391789,
+        "osm": "way/1054302957",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.82,
+      "gapP95": -0.13,
+      "gapMax": 1.04,
+      "zeroMin": -2.49,
+      "zeroP50": -0.42,
+      "zeroMax": 3.44,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 31.27,
+      "groundAtAnchor": 34.24,
+      "gapP50": -4.92,
+      "gapMax": -0.82,
+      "zeroMin": -4.89,
+      "zeroP50": -2.52,
+      "zeroMax": 1.09,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped faculty (relation 1912524, 9652 m²) goes with all 26 mapped parts of its wings and court buildings, and the model has a body in each place, overlap 0.939, centres 0.6 m apart; the court spaces stay open and the streets around the block are free. The ground lies within 2.5 m of the floor nearly everywhere and is level at the west front and the Avenida Córdoba side. Along 40 m of the east wall the published terrain falls to 3.4 m below the floor, and the wall ends up to 1.04 m above it; on the regional terrain the same wall reaches 0.8 m into the ground. The east wall's foundation should go about 1.5 m deeper."
+}

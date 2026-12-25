@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_no_2_staff_quarters",
+  "inputHash": "sha256:7d398a8d1161d3d313982da75d20018e88a7ec54d0b6a5f95b25f050bd2d6497",
+  "sourceHash": "sha256:e480380c1885d7b18221133873b866d534d81382329b66864023f1de3db29172",
+  "runtimeHash": "sha256:5c8a74bae2d29035a7b146dc3ec96d741639072793ebc5e77e8a3da17bbce9c9",
+  "placementHash": "sha256:b1cd39d494d8d4c28b7576f3ced657ac17ceee4f2bce3bd49b3e837a6e1c4ae9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "tai-tam-tuk-raw-water-pumping-station-no-2-staff-quarters",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tai-tam-tuk-raw-water-pumping-station-no-2-staff-quarters",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -0.6,
+    "baseElevation": 22.7,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 22.7,
+    "siteGrades": [],
+    "planM2": 88,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.901,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/447991540",
+          "id": 35184820080372,
+          "areaM2": 79,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.82,
+      "gapP95": 0.25,
+      "gapMax": 0.96,
+      "zeroMin": -1.73,
+      "zeroP50": 0.92,
+      "zeroMax": 3.27,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.1,
+      "groundAtAnchor": 18.1,
+      "gapP50": -1.98,
+      "gapMax": 0.78,
+      "zeroMin": -1.88,
+      "zeroP50": 0.76,
+      "zeroMax": 3.09,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The setting takes away way 447991540 (79 m2), the mapped house, which the model covers completely with a centre offset of 0.1 m; the outside stair at the west end is not mapped and makes up the rest. No other building is near. The house stands into the hillside as it should: the ground lies 1.4 to 1.6 m over the lower floor at the back in the south and 1.5 to 1.7 m under it at the front in the north, where the foundation of 2.7 m still reaches 1 m into the ground. Only the foot of the outside stair is short: its lowest step ends 2.3 m under the floor and the ground lies 3.3 m under it, a gap of 1 m on 4 percent of the rim. The official Hong Kong 5 m ground model has the same 3.3 m there, so the terrain is right and the modeled stair wants a few more steps."
+}

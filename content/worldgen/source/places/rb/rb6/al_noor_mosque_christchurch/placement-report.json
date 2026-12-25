@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.al_noor_mosque_christchurch",
+  "inputHash": "sha256:f42b54da893f5fa2cf876f8f47e8acab195556f6d4724bfed4d11edde48e11ea",
+  "sourceHash": "sha256:50156cf9d921b2ec0d21cb823c95eabe375e781ee66bc3bbdec15f629814036c",
+  "runtimeHash": "sha256:186fea578a83c386d464495da56619450ed7382e8513a76376bdc3792da86454",
+  "placementHash": "sha256:a9f89a9c3aa7a3a09c387f176a3e0fa4eb303d1f7ae0a4f7e6fb890f953de98e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "al-noor-mosque-christchurch",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "al-noor-mosque-christchurch",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 14,
+    "baseElevation": 11.25,
+    "groundAtAnchor": 11.35,
+    "siteGrades": [],
+    "planM2": 548,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.774,
+      "modelOutsideMapped": 0.22,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/102298567",
+          "id": 35184474387399,
+          "areaM2": 436,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/677184422",
+          "id": 35185049273254,
+          "areaM2": 58,
+          "covered": 0.13
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.25,
+      "gapP95": -0.18,
+      "gapMax": -0.17,
+      "zeroMin": -0.12,
+      "zeroP50": -0.05,
+      "zeroMax": 0.03,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.29,
+      "groundAtAnchor": 11.31,
+      "gapP50": -0.21,
+      "gapMax": -0.2,
+      "zeroMin": -0.02,
+      "zeroP50": -0.01,
+      "zeroMax": 0.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mosque stands on the outline first mapped for way 102298567, which the cutout uses; today's version of that way (436 m2) is covered to 98 percent and removed. The overlap of 0.77 comes from the difference between the two versions: the old outline runs 4 m further south and has no recess at the south-east corner. The door and its slab face east to the drive that leads to Deans Avenue, the long side faces the access road to the south, and no road or path crosses the walls. The ground is level within 0.15 m and the wall foot lies 0.17 to 0.25 m below it all round. One small mapped building, way 677184422 (58 m2, tagged layer 1), stands in the recess of the north side and reaches 1.7 m into the north-east wing; it is a separate, later object and stays as a generic block."
+}

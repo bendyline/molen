@@ -1,3 +1,3 @@
 # Museu Brasileiro da Escultura e da Ecologia
 
-Original exterior geometry of the concrete portico and the stepped public ground above the gallery. `models/generate.mjs` rebuilds the portable scene, source bundle and master. [Geometry review](geometry-review.md) and [reference record](reference-rights/sources.json).
+The concrete beam and the stepped courts of MuBE in Jardim Europa, São Paulo, by Paulo Mendes da Rocha. `models/geometry.mjs` holds the shapes, `authoring.json` the facts and cameras, and `models/generate.mjs` rebuilds the portable scene, source bundle and master. [Geometry review](geometry-review.md), [open sources](reference-rights/open-review.md) and [reference record](reference-rights/sources.json).

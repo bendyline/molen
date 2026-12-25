@@ -107,7 +107,7 @@ it('retains whole faceted tower, off-center mast, true canopy holes, theatre and
   ]) {
     const { g, triangles: ts } = decode(await readFile(path)),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((p) => p.min[1]))).toBe(0);
+    expect(Math.min(...ps.map((p) => p.min[1]))).toBeCloseTo(-1.3, 5);
     expect(Math.max(...ps.map((p) => p.max[1]))).toBeCloseTo(365.8, 3);
     for (const y of [60, 150, 220])
       for (let i = 0; i < 12; i++) {

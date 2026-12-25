@@ -9,7 +9,7 @@
     "longitude": 106.71378672122958,
     "latitude": 10.777925194455607
   },
-  "visualBrief": "A blue-grey mirror-glass office tower with stepped corner cuts, dark horizontal spandrels, slim stainless mullions, a landscaped podium terrace and a signed courtyard lobby canopy.",
+  "visualBrief": "A blue-grey glass office tower on a five-storey podium. Pale upright fins cover the broad sides, dark floor bands the end walls, and a brighter finned strip stands in the corner cut beside the bronze HALLMARK sign.",
   "sourceFacts": {
     "heightMeters": 120,
     "aboveGroundFloors": 30,
@@ -28,20 +28,20 @@
   },
   "actualBounds": {
     "min": [
-      -39.19097900390625,
+      -39.29094314575195,
       -1.4800000190734863,
-      -29.290149688720703
+      -29.239999771118164
     ],
     "max": [
       42,
       120,
-      15.809782981872559
+      15.870999336242676
     ]
   },
   "size": [
-    81.19097900390625,
+    81.29094314575195,
     121.48000001907349,
-    45.09993267059326
+    45.11099910736084
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -62,7 +62,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -97,8 +97,8 @@
     "elevation": 4.12,
     "datum": "sea-level",
     "groundModelY": 0,
-    "source": "https://thehallmark.vn/location/",
-    "note": "The owner’s view from Trần Bạch Đằng identifies The Hallmark directly north of the Ba Son Bridge approach. Two owned native polygons set the podium and notched office slab. The southeast pedestrian entrance and north courtyard drop-off follow their independent native sill levels."
+    "source": "https://www.openstreetmap.org/way/1518796651",
+    "note": "The mapped tower part (OSM way 1518796651, named The Hallmark) and its podium (way 1518796652) set the plan and heading. The street entrance and the lobby canopy are generic and follow the ground beside them."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -114,9 +114,9 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "metal_stainless",
-        "metallic": 0.37,
-        "roughness": 0.5
+        "graph": "metal_painted",
+        "metallic": 0.08,
+        "roughness": 0.55
       },
       "wall": {
         "slot": "wall",
@@ -147,9 +147,9 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.37,
-            "roughness": 0.5
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.55
           },
           "wall": {
             "slot": "wall",
@@ -180,9 +180,9 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.37,
-            "roughness": 0.5
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.55
           },
           "wall": {
             "slot": "wall",
@@ -213,9 +213,9 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.37,
-            "roughness": 0.5
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.55
           },
           "wall": {
             "slot": "wall",
@@ -239,9 +239,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The 120 m roof height is a published approximation cross-checked against the 30-floor section and the 96 m neighboring METT from the same daylight view.",
+    "The 120 m roof height is a published approximation, consistent with the 30 mapped floors.",
     "This asset represents Tower A and its podium. The METT, The Crest and their separately mapped structures stay independent.",
-    "Sills follow retained terrain and visible approaches. Interior details, reflection patterns and individual tenant fit-out are simplified."
+    "The entrances, lobby canopy, roof plant and terrace planting are generic. The north and west sides repeat the photographed south and east sides."
   ],
   "qaCameras": [
     {
@@ -305,10 +305,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4300,
-    "vertices": 8596,
+    "triangles": 3950,
+    "vertices": 7896,
     "materials": 5,
-    "bytes": 364280,
-    "sha256": "sha256:99c47860b76ad5965c926d587c083466620f65c5119c0f534e1ae20fa368c39d"
+    "bytes": 334876,
+    "sha256": "sha256:56a161536f97221f6740008d0625b935032776db5877567fdfdd93353ccfbee8"
   }
 }

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-    "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84"
+    "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7"
   },
-  "sourceHash": "sha256:f777a79cb353c4a7e8ba28b437b8d8973836752bf7d6c9721530ae3e54566e05",
-  "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:1408fee2fc1515d3958a1e204e358cf90f18b04549c15f2501ebf96510c58bd9",
+  "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:12135e5ab7e7ed676ef9d9bb0c5ffdf47406afff87d3d12217fda34be2964401",
-      "bytes": 932576,
-      "gzipBytes": 225432,
+      "hash": "sha256:1599cc0c9f2a6811409741e978ac658e5eb3ee07f6e34da1ec8a6a20c75a8f8f",
+      "bytes": 932560,
+      "gzipBytes": 225333,
       "triangles": 13240,
       "cpuBytes": 925300,
       "gpuBytes": 925300,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
-      "bytes": 2460364,
-      "gzipBytes": 599695,
+      "hash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
+      "bytes": 2460352,
+      "gzipBytes": 599696,
       "triangles": 34723,
       "cpuBytes": 2453052,
       "gpuBytes": 2453052,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:64928e94aab1cdf8154ee675f49b6771c1ab373416af2c451bf1f8f502aaf570",
+      "hash": "sha256:d0f562ea1dcbfa15788d9f4afed669db33e5fb62417355db89de6d043ba2eb5b",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -134,17 +141,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b090b7ee5cda18dc2e7049170dbc23b5798a2c45deffae6eb043958f0f3425d2",
+      "hash": "sha256:bba62e92b1613d4bcafdb78351caa109694622c000732e746dd7e397ea516b2a",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -177,17 +192,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f7f6549a1a6b16eef560123a5abe28952568b54219333fb3b46796b5136f9484",
+      "hash": "sha256:9013dc72d739c51648c0d38d1bd772b4756b1276fac22b7c3185c61e160c12e9",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -220,17 +243,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:87369b68a93443237586aa4cae9327a0cdbcfb2d301b2d43e20c621e73c3b089",
+      "hash": "sha256:53e56f3833ad22c521c3f4ed7aa7e346ff067ba395ea0a5fc7c80a64a5b540f8",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -263,16 +294,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:85e466dd026a8965dedac1321f4e1bb782b0ba13cfe4cea87c5c398049be2fff",
+      "hash": "sha256:cfa5b247c1cf5710296333b608e8c51c78e63b2c916ba42b01c5a615beb01419",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:a3699cd5bab82440f2c398f4363b3975acfd3ebf15a756f9f310e53854e69913",
         "level": "district",
         "distance": "block",
@@ -306,16 +345,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:dbe402c7823e337b52c28eb0684a7e2a4c0f25844741635f7e1948b99d471b50",
+      "hash": "sha256:54c4cef2b5258d2efc60069f603989b851ca6170586ebf7a8a4a71a97d81f448",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:a3699cd5bab82440f2c398f4363b3975acfd3ebf15a756f9f310e53854e69913",
         "level": "district",
         "distance": "block",
@@ -349,16 +396,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:5dd16d263f84c4fb555954bd58dcc7ab85ac192e55b87f02579fda7863a1d04d",
+      "hash": "sha256:0e03718b8d26881fd094727e1a6296bf115a15506f10e8d7047eb30aa5705c2d",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:a3699cd5bab82440f2c398f4363b3975acfd3ebf15a756f9f310e53854e69913",
         "level": "district",
         "distance": "block",
@@ -392,16 +447,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:748334a5b9b95cc2592e59061a2df12d22ff6f6d04581e5825b4be0a9493497f",
+      "hash": "sha256:80b4a05ffe50de7ee35c1a64d8581df21b0c517e2b2783389b1adabb7f31ce71",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:a3699cd5bab82440f2c398f4363b3975acfd3ebf15a756f9f310e53854e69913",
         "level": "district",
         "distance": "block",
@@ -435,16 +498,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f2fe5aa1cf3d6d14ac4ba55977e9fc271e99c773c4ad6413cca3cdbd5dc6d0c9",
+      "hash": "sha256:9912fd73681757a6f4a185dab8c4242d1b3d1f115fa4d9471f2f23a82f9fc371",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "skyline",
@@ -478,16 +549,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b011e483c3a503ef8b9ecc32826e142738353e3434a186ea712ad49211b04388",
+      "hash": "sha256:fc2a5c756b2c438855df42df594f79fb7c0da7a6826b75d1016c7f4f47aa5e4c",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "skyline",
@@ -521,16 +600,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:b31c8e1bd6d70877b2a035c2f0439470200287ce5d1d2ae0225792cf43ec7a50",
+      "hash": "sha256:70fa89a13aa9b1c1bbb84664ae1ab73579271f273d2cc77e64fc790d81b7d479",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "skyline",
@@ -564,16 +651,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2dd5ad3b1161728d5b91074f9e884609045817a0253a13b210249027db2287ad",
+      "hash": "sha256:520749e02c71c94d6a415a18ad0477b029688cfc484cf765f65cd359bf056e37",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "skyline",
@@ -607,16 +702,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:0525532190b20bae5dd67a64385793b9fff7782fe674bc12da4936feb353b22e",
+      "hash": "sha256:1c70776b9e597dd6a63c250b5b95009172bb53a64fa0e60987526360c5e53caf",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "skyline",
@@ -650,17 +753,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-oldmarket-main-arched-hall-and-intrinsic-theatre-annex.png",
-      "hash": "sha256:a2a2de1aa94551f7bccc7812e2752339b28940426bb357ee3191b422d0a39c40",
+      "hash": "sha256:5aa4bf787524402b0423cabb672963d0cd353754b0091d763036a7611283f2d8",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -693,17 +804,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/photo-guided-theatre-entrance-arched-windows-cream-quoins-and-burgundy-awnings.png",
-      "hash": "sha256:84842bf498708e60fdaa85226522a6afbd87a1a51d14e1058e4b6b512762629c",
+      "hash": "sha256:a70835987d137056282388ff0f5fbbc93e160a8744a3fecf1b8722c2d3746c69",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -736,17 +855,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-south-museum-hall-and-west-return.png",
-      "hash": "sha256:cb801ad911ed443267cfa8851898b83946c2cd59e8743b72207048d87067bc6e",
+      "hash": "sha256:7233bb525681ade9c5605a1f320cc01c193836f80c600550edc58d9c1c4acd14",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -779,16 +906,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-oldmarket-skyline.png",
-      "hash": "sha256:1e28a48b15648ab227fb7a11af5b2e5f908a9d95733038b9f01bfe98db5f6627",
+      "hash": "sha256:f1414ab28d730376b3dda8876415aad584c943020ceb280071c7edff72114ced",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "street",
@@ -822,16 +957,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-oldmarket-district.png",
-      "hash": "sha256:9c2046efd6d8dd46e8c3c5ee2f58e01c57baaca3471c23d2c5fcf4ba6d6be206",
+      "hash": "sha256:9a16422ddb9fe16581c8a82c3fb4f8f609c88e8936fde840ae3615ca3689f376",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:a3699cd5bab82440f2c398f4363b3975acfd3ebf15a756f9f310e53854e69913",
         "level": "district",
         "distance": "street",
@@ -865,17 +1008,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-oldmarket-street.png",
-      "hash": "sha256:99f9436b3b3342768261efac425ab1e91c0fdc31172b80a546ac88f479e2ebd4",
+      "hash": "sha256:ad11fe5d511bb1868315b0d878f0c228a0ed590de702483a5a1cd24ac9e75624",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:12135e5ab7e7ed676ef9d9bb0c5ffdf47406afff87d3d12217fda34be2964401",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:1599cc0c9f2a6811409741e978ac658e5eb3ee07f6e34da1ec8a6a20c75a8f8f",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -908,17 +1059,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-oldmarket-closeup.png",
-      "hash": "sha256:a2a2de1aa94551f7bccc7812e2752339b28940426bb357ee3191b422d0a39c40",
+      "hash": "sha256:5aa4bf787524402b0423cabb672963d0cd353754b0091d763036a7611283f2d8",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -951,16 +1110,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:b01ba1fccd4ee84929d7f6585a3af5941fea965b06a0159fe566f61e88af0d7b",
+      "hash": "sha256:decffcf4881ac851f8af203caeaff670fa7d8e1ae5b12fd2461fc66df75545a8",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:ca82f8809876e7100f71cfad510f26822fb16f298da88eae467e3f41d18fdaa2",
         "level": "skyline",
         "distance": "block",
@@ -994,16 +1161,24 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:dbe402c7823e337b52c28eb0684a7e2a4c0f25844741635f7e1948b99d471b50",
+      "hash": "sha256:54c4cef2b5258d2efc60069f603989b851ca6170586ebf7a8a4a71a97d81f448",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
         "lodHash": "sha256:a3699cd5bab82440f2c398f4363b3975acfd3ebf15a756f9f310e53854e69913",
         "level": "district",
         "distance": "block",
@@ -1037,17 +1212,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:09b79cca4d8ead547994167f3ace0486ac0190aa1b019e9bac48384a4f0041f5",
+      "hash": "sha256:449f8285a3ec6908cb31348b251029eab8a6f2f45921524f04c3c2c860337642",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:12135e5ab7e7ed676ef9d9bb0c5ffdf47406afff87d3d12217fda34be2964401",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:1599cc0c9f2a6811409741e978ac658e5eb3ee07f6e34da1ec8a6a20c75a8f8f",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1080,17 +1263,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:707b3cda7df8ee1a189a1fb392a60fda726e61a0748752f2983b6b71fab7a08b",
+      "hash": "sha256:afed72d7c292d88d1e7567765f8ba81e4cf79920afabbda577c7a514e961ba25",
       "state": {
         "assetId": "molen.worldgen.structure.market_theatre_johannesburg",
-        "runtimeHash": "sha256:286ce4ee9b6feedeb5d8d07b2b3e21887e4eb6d05cb66007d1f6e63ea6de7a84",
-        "lodHash": "sha256:7d2f8c965333229f07e3f3bfe685dbab80bfc6ba42a730a94ce7d3feda906098",
+        "runtimeHash": "sha256:1f38cac13a4789c6819675abb88a9917d35b702244873a7ace7ce8485fbf63b7",
+        "lodHash": "sha256:8322112551531b735dff7bffc3b0f7fab751290c3e16d65632a05c1ed9e7a0ca",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          -20.0022,
+          8.85,
+          0.8041
+        ],
+        "cameraFar": 4000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -106,6 +106,8 @@ await emit('spec.json', {
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
+  // The review ground lies at the mean level of the approaches; the cameras stand off the east front.
+  mediumFiContext: { groundY: -1, scale: 3, cameraYaw: 0.75 },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: meta.limitations,

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-    "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1"
+    "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5"
   },
-  "sourceHash": "sha256:103148d86a9d9f63a9a1570a8dc5139cd954e242fbe4eabce9c4d8f76714b31f",
-  "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:78622bc79e33e80fb608b5d35b958630c40bc0b899e96655a228ee3f1ca03028",
+  "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,93 +42,81 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
-      "bytes": 63688,
-      "gzipBytes": 11209,
-      "triangles": 832,
-      "cpuBytes": 58668,
-      "gpuBytes": 58668,
+      "hash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
+      "bytes": 28784,
+      "gzipBytes": 6311,
+      "triangles": 296,
+      "cpuBytes": 22620,
+      "gpuBytes": 22620,
       "errorMeters": 1.2,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
-      "bytes": 122720,
-      "gzipBytes": 23172,
-      "triangles": 1656,
-      "cpuBytes": 117648,
-      "gpuBytes": 117648,
+      "hash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
+      "bytes": 83628,
+      "gzipBytes": 17920,
+      "triangles": 1018,
+      "cpuBytes": 77424,
+      "gpuBytes": 77424,
       "errorMeters": 0.9,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c32b64f82d9c0e997c1ee357ebc64adba2f43644694382fe6b620af06204035a",
-      "bytes": 376592,
-      "gzipBytes": 61113,
-      "triangles": 4976,
-      "cpuBytes": 371496,
-      "gpuBytes": 371496,
+      "hash": "sha256:7002dfd89039d7abebc95dcb061a37214c7a8d0720c9c59fe1b20d1eacc72e74",
+      "bytes": 503972,
+      "gzipBytes": 81324,
+      "triangles": 6680,
+      "cpuBytes": 496488,
+      "gpuBytes": 496488,
       "errorMeters": 0.2,
-      "drawCalls": 4
+      "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
-      "bytes": 601908,
-      "gzipBytes": 89146,
-      "triangles": 7944,
-      "cpuBytes": 596808,
-      "gpuBytes": 596808,
+      "hash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
+      "bytes": 790152,
+      "gzipBytes": 125084,
+      "triangles": 10456,
+      "cpuBytes": 782664,
+      "gpuBytes": 782664,
       "errorMeters": 0.01,
-      "drawCalls": 4
+      "drawCalls": 6
     }
   ],
-  "terrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:816c3cfce6e2226dd97cad759209f1bf265ffeaee2abc912b43483338029797a"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:a1c627f478d8ab75b7e22ca9f74cdb20c24f9e79cc39a8d3ba1682445f2be00a"
-    }
-  },
+  "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=0; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:6e34cb1003682c7c26ba2a63575ee79b5917a15cbb40fe90b8a5ec390bfb59f7",
+      "hash": "sha256:6da2da6d1f65c75084840673abe1d1726941774c5c5e5e98095074cb904c1530",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          49.1095,
-          29.7418,
-          83.2444
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -130,41 +125,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:791080979552d1414fb6ceebafc93d2a3126d050d6ac97ef2f7e41f203ce6e51",
+      "hash": "sha256:eb81a6b0f447f4d76aa9eb264245a4133dbdf5eeb19eee1aaf43035a49d69001",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          49.1095,
-          29.7418,
-          83.2444
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -173,41 +175,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:f28dd5f8bc6526dda158d302b04e2b7129bd1afee5f7fd2c1f70938be85d0b02",
+      "hash": "sha256:abf160dbc258330f0a947ef855d405f349aa312f54e10d3e407968a1afe14be7",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          49.1095,
-          29.7418,
-          83.2444
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -216,41 +225,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:68d14fb54e29ca8e197d5b3c0bb3b50eb9c43077f6fed989899cb98a782efc31",
+      "hash": "sha256:292ad37734a2913508ef96f8ef4b7b900f7b490809498575d34e80cda546235a",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          49.1095,
-          29.7418,
-          83.2444
+          48,
+          26,
+          83
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -259,41 +275,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0138180092b40defcc6f3db9ba1935607cd42f84a213439302a7b488b535f65e",
+      "hash": "sha256:cc4ec761b5d65118a1cc905592fb970871d91e51d14bb53996aa3cac5e48a701",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40666,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 7260,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -302,41 +325,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:abee772181aa1f62ef6b83f2911a9a97eefcfd9bf2a77652f3a82376320079bf",
+      "hash": "sha256:b20759d28ce2c419802bbc0e6c53bd8b9604c8b9ce3f01dc2f310263ec55a117",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40666,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 7260,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -345,41 +375,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:3691768fa441ee43773cb674c8927a49de289438fd8ff33e4409d31eb9889e4d",
+      "hash": "sha256:6db455608d50f43c07d74ab37131617d159406eda0ef38be0f897a0c68baac99",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 40666,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 7260,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -388,41 +425,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:d459970edcd22e8d669299d709a239da93881de3f865eac3237ad84c50322b10",
+      "hash": "sha256:b278d324185764a71240bbf57fa35fef9de1d6e4280ad5b28ac984ac408f63a3",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40666,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 7260,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -431,41 +475,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:53dffa6ddda024e217380c738390f53dff032d635b123e9d1d2ce18587eff621",
+      "hash": "sha256:9f2c43b3dbff783b6c7003d1a5e773109ca002fc23c7cff69b21a8ad36497137",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39842,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 6538,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          195.1095,
-          103.7418,
-          336.2444
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -474,41 +525,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:eae293d9c74d28892680e69bb88661ba360e3a38b91d773b855027bfa65109e2",
+      "hash": "sha256:04686ef9d0956439d33bcc94fbe865cc8862f82901f73f264d97e58c2067a9c4",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 6538,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          195.1095,
-          103.7418,
-          336.2444
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -517,41 +575,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:d9a59287991da7b7a18d218ffc83311283bc269ad052a72a28a303ea6c0d32a3",
+      "hash": "sha256:017657775d3607500cb1742c2e9dcd90719ef4fce9bea628b099dfe64aa2d833",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39842,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 6538,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          195.1095,
-          103.7418,
-          336.2444
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -560,41 +625,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c5c0c25e0ea9c549c8f6e266056234c2f1fa17a3ab6c107b64177514ecbfd5c4",
+      "hash": "sha256:d6e3610da92e843bfdd8b21881c70f3eb56bee0839914d4cbf7b86a97c229f25",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 6538,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          195.1095,
-          103.7418,
-          336.2444
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -603,41 +675,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:35fc0ee29cc6f07980a1e58ac3f93eadc890c4094022519907fc68d1a0c0f75e",
+      "hash": "sha256:98e1dbf311972379ddf5c3e8f82a42032af4b1257b228f0c6c835e34a6304e6a",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33602,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 298,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          195.1095,
-          103.7418,
-          336.2444
+          194,
+          100,
+          336
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -646,32 +725,139 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/whole-four-corner-market-and-vaulted-roof.png",
-      "hash": "sha256:63af39e12926365e1d1e168267c8e7f629313cbf767d44dedef6fb5a72f909a5",
+      "path": "medium-fi/inside-the-vaulted-hall.png",
+      "hash": "sha256:dd735c717928ab4a4c84601372a853064b7aea0e167fe9bd71c1e136e67251a1",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          7.2,
+          1.9,
+          3.6
+        ],
+        "lookAt": [
+          -4,
+          4.6,
+          -1.6
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/entry-side-at-street-level.png",
+      "hash": "sha256:d3824aec4a7d34e5db9e8cf5a7617eef22d42ebdcc0f247c37dd87c5ab75cd17",
+      "state": {
+        "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
+        "position": [
+          30,
+          1.9,
+          12
+        ],
+        "lookAt": [
+          17,
+          3,
+          -2
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.brick": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_sandstone": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/whole-four-corner-market-and-vaulted-roof.png",
+      "hash": "sha256:a29ca017264012d0556237023f2cd45a4772d7700fca97fef3669109a020be34",
+      "state": {
+        "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           45,
           39,
@@ -689,40 +875,47 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/two-storey-court-galleries-vaults-and-oculi-detail.png",
-      "hash": "sha256:348a191fba9f1523aad28b6fb8d31ba73d8a789d3fcd1ac34b6a355496baf9c2",
+      "path": "medium-fi/raised-hall-with-three-domes.png",
+      "hash": "sha256:62ac0d3f16b9304b9583fded65b81fbea816b44120d861ead3c522dfd9cee159",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          -18,
-          25,
-          20
+          -20,
+          17,
+          22
         ],
         "lookAt": [
           0,
-          2,
+          7,
           0
         ],
         "graphReads": {
@@ -732,32 +925,39 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malek-timcheh-building-skyline.png",
-      "hash": "sha256:b022f3e83769adeb86f9adc20347f8944ed584951c222cfe771e3127203d55fe",
+      "hash": "sha256:4bd09dc197bc1d3fbf0fdd2b42a9937514e052cf444c81bc577d91dc5733a497",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 6538,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           48,
           42,
@@ -775,32 +975,39 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malek-timcheh-building-district.png",
-      "hash": "sha256:cfbd6582c77a91f5e6c1cf4a28f789336b1a42430a475c02d70110fc8c9680fd",
+      "hash": "sha256:22d6af293b3f53c8b10343fdfddec650c45c89ec73a5240d61e538c168d6afea",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40666,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 7260,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           48,
           42,
@@ -818,32 +1025,39 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malek-timcheh-building-street.png",
-      "hash": "sha256:7776a567fb120d99849059e1515445a793c3a9a4f199f6ce24300323be166761",
+      "hash": "sha256:a7e4246410da9c72d9f403fc0132f0d0d433cedcbc291e5dd664b1bfb1edc4d7",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:c32b64f82d9c0e997c1ee357ebc64adba2f43644694382fe6b620af06204035a",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:7002dfd89039d7abebc95dcb061a37214c7a8d0720c9c59fe1b20d1eacc72e74",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43986,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 12922,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           48,
           42,
@@ -861,32 +1075,39 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-malek-timcheh-building-closeup.png",
-      "hash": "sha256:29e192494ce289c514c1086f4a04ae951ca5c74f1df00f2ec068e4304f620481",
+      "hash": "sha256:7a1a9ee2208a3afe07c23f7fe08e5afba2ebaa06322e3641eba1774b503cae91",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
           48,
           42,
@@ -904,41 +1125,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:be742515464cc48d530a973fa1f3d3215526b09994a23760ba48247244392e10",
+      "hash": "sha256:b78267cc685b514ff6f6f905f152514c92b303a5c0cc0fb17ee53362a04ba7e5",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:a44f01aed3bbab252d288fef03ad9c9d26541ff964b2121559e09d6a6d3680fe",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:a232348d365a7807b998a264600cae0ef3af3873b034af85f0ac77780102d404",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39842,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 6538,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -947,41 +1175,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:abee772181aa1f62ef6b83f2911a9a97eefcfd9bf2a77652f3a82376320079bf",
+      "hash": "sha256:b20759d28ce2c419802bbc0e6c53bd8b9604c8b9ce3f01dc2f310263ec55a117",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:e15d66e873f5a72e3621100d3589f62e37561e4a3b0301b56173c02029596b20",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:64b230a0f03dfc0a7c0ea15f3affdd5f858655556b587a4608ad2dc9d024a5f4",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 40666,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "triangles": 7260,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -990,41 +1225,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:deefb9ab96ad0974b43c73e1eda4ee47068d7a9e7e4b716697444372b7b56e9c",
+      "hash": "sha256:16a1966631d9d85c45a048d703a3a2d6363aa9ade6cb2682634131340e2922ba",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:c32b64f82d9c0e997c1ee357ebc64adba2f43644694382fe6b620af06204035a",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:7002dfd89039d7abebc95dcb061a37214c7a8d0720c9c59fe1b20d1eacc72e74",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43986,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 12922,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1033,41 +1275,48 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:93749bc1dbf46b77d320de03d4c21131d3b65beb804d0c88dc103cc6851d5955",
+      "hash": "sha256:05d64ea635f56db7f09b4d1534002f39fc11b35c8f817b1c15e2b55b3b9c0adb",
       "state": {
         "assetId": "molen.worldgen.structure.malek_timcheh_isfahan",
-        "runtimeHash": "sha256:a43f3040514d1b93e02a016f278153fc2b40480a69d9da998012edc359265ac1",
-        "lodHash": "sha256:b65a16d927a3fe17f832d96174b072f446c5bda9905f6b0e45d5be4a8264bdfd",
+        "runtimeHash": "sha256:151f606d80963c52381224431774d89053565cc223eb610955b6e92586722ed5",
+        "lodHash": "sha256:cf401d3e20cf0dd4afe8b583072e13ad12e2e732ae392cafa0071f2dc5ddb1de",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 46954,
-        "groundY": -5,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/tj/tju/malek_timcheh_isfahan/terrain-review.height.png"
-        },
+        "drawCalls": 11,
+        "triangles": 16698,
+        "groundY": 0,
+        "terrainFixture": null,
         "position": [
-          98.1095,
-          65.7418,
-          168.2444
+          97,
+          62,
+          168
         ],
         "lookAt": [
-          1.1095,
-          14.7418,
-          0.2444
+          0,
+          11,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1076,12 +1325,22 @@
           "molen.worldgen.material.brick": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_sandstone": 1,
-          "molen.worldgen.material.wood_plain": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1,
+          "molen.worldgen.material.tile_ceramic": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

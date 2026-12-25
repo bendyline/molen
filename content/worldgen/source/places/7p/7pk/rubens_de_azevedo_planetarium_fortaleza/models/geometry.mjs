@@ -1,165 +1,329 @@
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  beam,
+  cross,
+  loft,
+  normalize,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   box,
-  profile,
-  quad,
+  prism,
   tube,
 } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  concrete: { graph: 'concrete_plain', slot: 'foundation', roughness: 0.91, metallic: 0 },
-  panel: { graph: 'metal_stainless_beadblasted', slot: 'roof', roughness: 0.59, metallic: 0.33 },
-  wall: { graph: 'plaster_lime', slot: 'wall', roughness: 0.88, metallic: 0 },
-  rail: { graph: 'metal_painted', slot: 'trim', roughness: 0.7, metallic: 0.17 },
-  wood: { graph: 'wood_plain', slot: 'wall', roughness: 0.87, metallic: 0 },
-  glass: {
-    localRef: 'palette:#ffffff',
-    name: 'warm dark entry glazing',
-    slot: 'window',
-    roughness: 0.44,
-    metallic: 0.08,
-  },
+  white: { slot: 'wall', graph: 'stucco', roughness: 0.82, metallic: 0 },
+  concrete: { slot: 'foundation', graph: 'concrete_boardformed', roughness: 0.92, metallic: 0 },
+  paving: { slot: 'foundation', graph: 'stone_granite', roughness: 0.8, metallic: 0 },
+  panel: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.24, metallic: 0.35 },
+  joint: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.7, metallic: 0.1 },
+  steel: { slot: 'trim', graph: 'metal_painted', roughness: 0.6, metallic: 0.1 },
 };
 
-const plaster = [0.86, 0.85, 0.77];
-const concrete = [0.72, 0.72, 0.67];
-const domeTints = [
-  [0.75, 0.79, 0.79],
-  [0.8, 0.82, 0.8],
-  [0.84, 0.86, 0.84],
+const white = [0.8, 0.8, 0.77];
+const rail = [0.76, 0.77, 0.77];
+const concrete = [0.2, 0.185, 0.165];
+const floor = [0.27, 0.27, 0.265];
+const red = [0.36, 0.045, 0.028];
+const joint = [0.075, 0.09, 0.1];
+const dark = [0.035, 0.038, 0.042];
+const plate = [0.32, 0.35, 0.37];
+// Blue-gray mirror panels; each takes one of these tones.
+const tones = [
+  [0.3, 0.4, 0.49],
+  [0.38, 0.48, 0.56],
+  [0.25, 0.35, 0.45],
+  [0.45, 0.54, 0.61],
+  [0.34, 0.44, 0.53],
 ];
-const slate = [0.33, 0.41, 0.44];
-const blue = [0.32, 0.44, 0.51];
-const wood = [0.62, 0.5, 0.37];
-const glass = [0.23, 0.29, 0.28];
-const marble = [0.85, 0.85, 0.79];
 
-function tri(out, slot, points, facing, tint) {
-  const n = normalFor(...points);
-  const order = n.reduce((sum, v, j) => sum + v * facing[j], 0) > 0 ? points : points.toReversed();
-  out.addTriangle(
+const foot = -3;
+const terrace = 7.3;
+const drumTop = 9.5;
+const drum = 6.15;
+const ringRadius = 7.2;
+const domeRadius = 5.95;
+// The foot bridge: its side edges and the slanting edge of the terrace where it ends.
+const [bridgeWest, bridgeEast] = [-0.95, 1.95];
+const [farWest, farEast] = [15.1, 12.2];
+
+const circle = (r, n, y, turn = 0) =>
+  Array.from({ length: n }, (_, i) => {
+    const t = turn - (2 * Math.PI * i) / n;
+    return [r * Math.cos(t), y, r * Math.sin(t)];
+  });
+const round = (out, slot, stations, color, n, cap = true) =>
+  loft(
+    out,
     slot,
-    'palette:#ffffff',
-    order,
-    normalFor(...order),
-    [
-      [0, 0],
-      [1, 0],
-      [0.5, 1],
-    ],
-    tint,
+    stations.map(([r, y]) => circle(r, n, y)),
+    color,
+    { cap },
   );
+
+/** Triangles of an upright geodesic hemisphere: an icosahedron with every edge cut in `f`. */
+function hemisphere(f) {
+  const h = 1 / Math.sqrt(5);
+  const w = 2 / Math.sqrt(5);
+  const at = (i, half, y) => {
+    const t = (2 * Math.PI * (i + half)) / 5;
+    return [w * Math.cos(t), y, w * Math.sin(t)];
+  };
+  const faces = [];
+  for (let i = 0; i < 5; i++) {
+    faces.push([[0, 1, 0], at(i, 0, h), at(i + 1, 0, h)]);
+    faces.push([at(i, 0, h), at(i, 0.5, -h), at(i + 1, 0, h)]);
+    faces.push([at(i, 0.5, -h), at(i + 1, 0, h), at(i + 1, 0.5, -h)]);
+  }
+  const triangles = [];
+  for (const [a, b, c] of faces) {
+    const p = (i, j) => normalize(a.map((v, k) => v + ((b[k] - v) * i) / f + ((c[k] - v) * j) / f));
+    for (let i = 0; i < f; i++)
+      for (let j = 0; j < f - i; j++) {
+        triangles.push([p(i, j), p(i + 1, j), p(i, j + 1)]);
+        if (i + j < f - 1) triangles.push([p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)]);
+      }
+  }
+  return triangles.filter((t) => t[0][1] + t[1][1] + t[2][1] > 0.02);
 }
 
 function dome(out, detail) {
-  const rows = [4, 7, 11][detail];
-  const sides = [12, 22, 38][detail];
-  const baseY = 7.88,
-    rx = 6.18,
-    rz = 6.18,
-    rise = 5.92,
-    z = -3.25;
-  const point = (r, index) => {
-    const phi = ((r / rows) * Math.PI) / 2;
-    const theta = (2 * Math.PI * (index + (r % 2) * 0.5)) / sides;
-    return [
-      rx * Math.cos(phi) * Math.cos(theta),
-      baseY + rise * Math.sin(phi),
-      z + rz * Math.cos(phi) * Math.sin(theta),
-    ];
+  const lift = ([x, y, z], r) => [x * r, drumTop + Math.max(0, y) * r, z * r];
+  const face = (slot, points, color) => {
+    const n = normalize(
+      cross(
+        points[1].map((v, i) => v - points[0][i]),
+        points[2].map((v, i) => v - points[0][i]),
+      ),
+    );
+    const out3 = n[0] * points[0][0] + n[1] * (points[0][1] - drumTop) + n[2] * points[0][2] > 0;
+    const [q, m] = out3 ? [points, n] : [[...points].reverse(), n.map((v) => -v)];
+    out.addConvexPolygon(slot, 'palette:#ffffff', q, m, (p) => [p[0], p[2]], color);
   };
-  const facets = (points, index) => {
-    const facing = [points[0][0], points[0][1] - baseY, points[0][2] - z];
-    tri(out, 'panel', points, facing, domeTints[index % domeTints.length]);
-  };
-  for (let r = 0; r < rows - 1; r++) {
-    for (let i = 0; i < sides; i++) {
-      const a = point(r, i),
-        b = point(r, i + 1);
-      const c = point(r + 1, i),
-        d = point(r + 1, i + 1);
-      if (r % 2) {
-        facets([a, b, d], (i + r) * 2);
-        facets([a, d, c], (i + r) * 2 + 1);
-      } else {
-        facets([a, b, c], (i + r) * 2);
-        facets([b, d, c], (i + r) * 2 + 1);
-      }
+  const triangles = hemisphere(detail ? 4 : 2);
+  triangles.forEach((t, i) => {
+    const color = tones[(i * 7 + Math.floor(i / 6) * 3) % tones.length];
+    if (!detail) {
+      face(
+        'panel',
+        t.map((v) => lift(v, domeRadius)),
+        tones[1],
+      );
+      return;
     }
-  }
-  for (let i = 0; i < sides; i++) {
-    facets([point(rows - 1, i), point(rows - 1, i + 1), [0, baseY + rise, z]], i);
-  }
-  profile(
+    const points = t.map((v) => lift(v, domeRadius));
+    if (detail === 1) {
+      face('panel', points, color);
+      return;
+    }
+    // Dark frame below, the panel a little smaller and in front of it.
+    face(
+      'joint',
+      t.map((v) => lift(v, domeRadius - 0.05)),
+      joint,
+    );
+    const mid = [0, 1, 2].map((k) => (points[0][k] + points[1][k] + points[2][k]) / 3);
+    face(
+      'panel',
+      points.map((v) => v.map((c, k) => mid[k] + (c - mid[k]) * 0.945)),
+      color,
+    );
+  });
+}
+
+function body(out, detail) {
+  const n = [16, 24, 48][detail];
+  round(
     out,
+    'paving',
     [
-      [3.78, 5.65, 5.65, 'wall', plaster],
-      [6.86, 5.65, 5.65, 'wall', plaster],
-      [7.21, 6.45, 6.45, 'concrete', concrete],
-      [7.79, 6.45, 6.45, 'wall', plaster],
-      [7.88, 6.18, 6.18, 'rail', blue],
+      [7.7, foot],
+      [7.7, 0.14],
     ],
-    [16, 26, 40][detail],
-    [0, z],
+    floor,
+    n,
   );
-}
-
-function deck(out, detail) {
-  box(out, 'concrete', [-12.8, 3.25, -11.15], [12.8, 3.77, 8.62], concrete);
-  box(out, 'concrete', [-2.38, 3.3, 8.58], [2.38, 3.78, 17.68], concrete);
-  for (const x of [-9.3, 9.3]) {
-    for (const z of [-8.68, 6.54]) {
-      box(out, 'concrete', [x - 0.54, 0, z - 0.54], [x + 0.54, 0.3, z + 0.54], concrete);
-      box(out, 'wall', [x - 0.32, 0.24, z - 0.32], [x + 0.32, 3.28, z + 0.32], plaster);
+  // Raised ring: concrete, white and concrete again, on round columns.
+  round(
+    out,
+    'concrete',
+    [
+      [ringRadius, 3.3],
+      [ringRadius, 4.62],
+    ],
+    concrete,
+    n,
+  );
+  round(
+    out,
+    'white',
+    [
+      [ringRadius - 0.03, 4.6],
+      [ringRadius - 0.03, 6.06],
+    ],
+    white,
+    n,
+    false,
+  );
+  round(
+    out,
+    'concrete',
+    [
+      [ringRadius, 6.04],
+      [ringRadius, terrace - 0.08],
+    ],
+    concrete,
+    n,
+  );
+  round(
+    out,
+    'white',
+    [
+      [ringRadius + 0.05, terrace - 0.09],
+      [ringRadius + 0.05, terrace],
+    ],
+    white,
+    n,
+  );
+  round(
+    out,
+    'white',
+    [
+      [drum, terrace - 0.05],
+      [drum, drumTop - 0.1],
+    ],
+    white,
+    n,
+  );
+  round(
+    out,
+    'white',
+    [
+      [drum + 0.05, drumTop - 0.14],
+      [drum + 0.05, drumTop + 0.03],
+    ],
+    white,
+    n,
+  );
+  const columns = detail ? 10 : 6;
+  for (let i = 0; i < columns; i++) {
+    const t = (2 * Math.PI * (i + 0.5)) / columns;
+    const [x, z] = [5.95 * Math.cos(t), 5.95 * Math.sin(t)];
+    const sides = [4, 6, 14][detail];
+    if (!detail) {
+      tube(out, 'white', [x, 0, z], [x, 3.4, z], 0.42, white, sides);
+      continue;
+    }
+    tube(out, 'concrete', [x, 0, z], [x, 1.9, z], 0.43, concrete, sides);
+    tube(out, 'white', [x, 1.85, z], [x, 3.35, z], 0.39, white, sides);
+    if (detail === 2 && i % 2 === 0) {
+      const [u, v] = [2.7 * Math.cos(t), 2.7 * Math.sin(t)];
+      tube(out, 'concrete', [u, 0, v], [u, 1.9, v], 0.33, concrete, 10);
+      tube(out, 'white', [u, 1.85, v], [u, 3.35, v], 0.29, white, 10);
     }
   }
-  for (const x of [-1.66, 1.66]) {
-    box(out, 'wall', [x - 0.23, 0, 13.9], [x + 0.23, 3.31, 14.36], plaster);
-  }
-  const columns = [12, 16, 20][detail],
-    rows = [9, 12, 15][detail];
-  const left = -12.69,
-    top = 8.55,
-    width = 25.38 / columns,
-    depth = 19.63 / rows;
-  for (let z = 0; z < rows; z++)
-    for (let x = 0; x < columns; x++) {
-      const a = left + x * width,
-        b = top - z * depth;
-      const corners = [
-        [a, 3.78, b],
-        [a + width, 3.78, b],
-        [a + width, 3.78, b - depth],
-        [a, 3.78, b - depth],
-      ];
-      quad(out, 'concrete', corners, [0, 1, 0], (x + z) % 2 ? slate : marble);
-    }
-  for (const sign of [-1, 1]) {
-    const x = sign * 2.25;
-    tube(out, 'rail', [x, 4.94, 8.65], [x, 4.94, 17.48], 0.1, blue, 4);
-    const posts = [3, 5, 8][detail];
-    for (let i = 0; i < posts; i++) {
-      const z = 8.68 + (8.73 * i) / (posts - 1);
-      tube(out, 'rail', [x, 3.77, z], [x, 4.94, z], 0.061, blue, 4);
-    }
-  }
-}
-
-function entry(out, detail) {
-  box(out, 'wood', [-2.84, 3.77, 0.75], [2.84, 7.14, 3.42], wood);
-  box(out, 'wall', [-3.12, 6.91, 0.69], [3.12, 7.6, 3.92], plaster);
-  box(out, 'glass', [-1.61, 3.84, 3.4], [1.61, 6.5, 3.5], glass);
   if (!detail) return;
-  for (const x of [-1.55, 0, 1.55])
-    box(out, 'rail', [x - 0.046, 3.81, 3.5], [x + 0.046, 6.54, 3.59], blue);
+  // Small triangular openings in the white band.
+  const openings = 14;
+  for (let i = 0; i < openings; i++) {
+    const t = (2 * Math.PI * (i + 0.5)) / openings;
+    const r = ringRadius * (detail === 2 ? 1 : 0.995) + 0.02;
+    const [c, s] = [Math.cos(t), Math.sin(t)];
+    const p = (u, y) => [c * r - s * u, y, s * r + c * u];
+    out.addConvexPolygon(
+      'joint',
+      'palette:#ffffff',
+      [p(-0.31, 4.72), p(0.31, 4.72), p(0, 5.36)],
+      [c, 0, s],
+      (q) => [q[0] + q[2], q[1]],
+      dark,
+    );
+  }
 }
 
-function architecture(out, detail) {
+function lattice(out, a, b, y, detail) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const at = (s, h) => [
+    a[0] + ((b[0] - a[0]) * s) / length,
+    y + h,
+    a[1] + ((b[1] - a[1]) * s) / length,
+  ];
+  beam(out, 'steel', at(0, 1.08), at(length, 1.08), 0.09, 0.07, rail);
+  if (detail < 2) {
+    beam(out, 'steel', at(0, 0.5), at(length, 0.5), 0.05, 0.5, rail);
+    return;
+  }
+  for (const h of [0.14, 0.84]) beam(out, 'steel', at(0, h), at(length, h), 0.05, 0.05, rail);
+  const n = Math.max(1, Math.round(length / 1.05));
+  for (let i = 0; i <= n; i++) {
+    const s = (length * i) / n;
+    beam(out, 'steel', at(s, -0.1), at(s, 1.08), 0.07, 0.07, rail);
+    if (i === n) continue;
+    const t = (length * (i + 1)) / n;
+    beam(out, 'steel', at(s, 0.14), at(t, 0.84), 0.035, 0.05, rail);
+    beam(out, 'steel', at(s, 0.84), at(t, 0.14), 0.03, 0.05, rail);
+  }
+}
+
+/** Steel foot bridge from the upper terrace of the arts center, and the gate at its end. */
+function bridge(out, detail) {
+  const edge = (x) =>
+    farWest + ((farEast - farWest) * (x - bridgeWest)) / (bridgeEast - bridgeWest);
+  const plan = (grow, z0) => [
+    [bridgeWest - grow, z0],
+    [bridgeEast + grow, z0],
+    [bridgeEast + grow, edge(bridgeEast + grow)],
+    [bridgeWest - grow, edge(bridgeWest - grow)],
+  ];
+  prism(out, 'paving', plan(0, 6.4), terrace - 0.12, terrace + 0.03, floor);
+  if (!detail) return;
+  for (const x of [bridgeWest + 0.06, bridgeEast - 0.06]) {
+    beam(
+      out,
+      'steel',
+      [x, terrace - 0.4, 6.9],
+      [x, terrace - 0.4, edge(x) - 0.08],
+      0.16,
+      0.56,
+      red,
+    );
+    lattice(out, [x, 7.1], [x, edge(x) - 0.1], terrace, detail);
+  }
+  if (detail === 2)
+    for (let i = 0; i < 4; i++) {
+      const [z0, z1] = [7.6 + i * 1.5, 7.6 + (i + 1) * 1.5];
+      const [w, e] = [bridgeWest + 0.1, bridgeEast - 0.1];
+      if (z1 > edge(e)) continue;
+      beam(out, 'steel', [w, terrace - 0.42, z0], [e, terrace - 0.42, z0], 0.12, 0.3, red);
+      beam(out, 'steel', [w, terrace - 0.4, z0], [e, terrace - 0.4, z1], 0.08, 0.1, red);
+      beam(out, 'steel', [e, terrace - 0.44, z0], [w, terrace - 0.44, z1], 0.08, 0.1, red);
+    }
+  // Gate house with white lattice doors against the drum, and the gray name plate beside it.
+  const [g0, g1] = [-1.35, 2.35];
+  box(out, 'concrete', [g0, terrace - 0.02, 4.4], [g0 + 0.2, 10.4, 6.75], concrete);
+  box(out, 'concrete', [g1 - 0.2, terrace - 0.02, 4.4], [g1, 10.4, 6.75], concrete);
+  box(out, 'white', [g0 + 0.1, terrace, 4.4], [g1 - 0.1, 10.35, 6.62], white);
+  box(out, 'steel', [2.45, terrace - 0.05, 6.85], [2.62, 10.75, 7.5], plate);
+  if (detail < 2) return;
+  for (const x of [g0 + 0.05, 0.5, g1 - 0.05])
+    beam(out, 'steel', [x, terrace, 6.86], [x, 10.55, 6.86], 0.1, 0.1, rail);
+  for (const y of [7.42, 8.4, 9.4, 10.4])
+    beam(out, 'steel', [g0, y, 6.86], [g1, y, 6.86], 0.09, 0.09, rail);
+  for (const [a, b] of [
+    [g0 + 0.05, 0.5],
+    [0.5, g1 - 0.05],
+  ])
+    for (const y of [7.42, 8.4, 9.4]) {
+      beam(out, 'steel', [a, y, 6.85], [b, y + 1, 6.85], 0.07, 0.05, rail);
+      beam(out, 'steel', [b, y, 6.87], [a, y + 1, 6.87], 0.07, 0.05, rail);
+    }
+}
+
+function planetarium(out, detail) {
+  body(out, detail);
   dome(out, detail);
-  deck(out, detail);
-  entry(out, detail);
+  bridge(out, detail);
 }
 
-export const buildSkyline = (out) => architecture(out, 0);
-export const buildDistrict = (out) => architecture(out, 1);
-export const buildMaster = (out) => architecture(out, 2);
+export const buildSkyline = (out) => planetarium(out, 0);
+export const buildDistrict = (out) => planetarium(out, 1);
+export const buildMaster = (out) => planetarium(out, 2);

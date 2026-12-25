@@ -135,7 +135,8 @@ function archedWindow(o, E, c, cell0, cell1, lod, id) {
       b = qs[i];
     face(o, 'brick', [E.at(a[0], a[1]), E.at(b[0], b[1]), E.at(b[0], y1), E.at(a[0], y1)], E.n);
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
-      n = E.u.map((v, j) => v * (c - mid[0]) + (j === 1 ? spring - mid[1] : 0));
+      inward = E.u.map((v, j) => v * (c - mid[0]) + (j === 1 ? spring - mid[1] : 0)),
+      n = inward.map((v) => v / Math.hypot(...inward));
     face(
       o,
       'stone',
@@ -557,7 +558,7 @@ function canopy(o, E, c, w, projection, rise, lod, id) {
         o,
         'iron',
         [
-          radialRing(F, 0.085, 0.085, 8, [p[0], p[2]]),
+          radialRing(P.foundationBase, 0.085, 0.085, 8, [p[0], p[2]]),
           radialRing(ys, 0.085, 0.085, 8, [p[0], p[2]]),
         ],
         rgb('7e3e32'),
@@ -605,6 +606,7 @@ function entrance(o, lod) {
         lod,
         'side-burgundy-barrel-canopy',
       );
+  // The street lies below the floor here: a solid landing under the canopy carries the three treads.
   if (lod >= 2)
     for (let i = 0; i < 3; i++)
       ebox(
@@ -612,10 +614,10 @@ function entrance(o, lod) {
         'stone',
         E,
         c,
-        F * (i / 3),
+        P.foundationBase,
         (F * (i + 1)) / 3,
         5.4,
-        P.awnings.mainProjection + 0.15 - i * 0.26,
+        i < 2 ? P.awnings.mainProjection + 0.15 - i * 0.26 : 0.02,
         P.awnings.mainProjection + 0.42 - i * 0.26,
       );
   partEvidence.push({ id: 'photo-guided-main-entrance-burgundy-awnings-round-columns-and-steps' });

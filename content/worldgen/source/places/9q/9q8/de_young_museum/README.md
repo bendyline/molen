@@ -1,5 +1,15 @@
 # de Young Museum
 
-Original medium-fi exterior of the copper-clad museum in Golden Gate Park. Three angular gallery bands hold open courtyards and substantial projecting roofs. The copper northeast tower twists as it rises to the glazed observation level.
+The copper museum in Golden Gate Park, San Francisco, built over the roof outline and the tower levels of OpenStreetMap relation 1652482.
 
-`node models/generate.mjs` reproduces the master and source inventory. Authored skyline and district levels retain the twisted tower, gallery eaves and courtyard openings. Street and closeup retain additional panel markings, window divisions and visible doors. See the [architectural and geographic references](reference-rights/sources.json) and [geometry review](geometry-review.md).
+One long low roof is cut by pointed courts. It reaches far over the glazing at its west end and shelters a recessed entrance on the side of the Music Concourse. The tower at the northeast corner twists as it rises to a glazed lookout floor under a closed crown.
+
+| Level | Contents |
+| --- | --- |
+| Skyline | Roof with courts, tower with lookout floor, entrance recess |
+| District | The same with rooflights and the slabs of the tower |
+| Master | Sheets of changing copper tone, stairs in the tower, glazing bars |
+
+The perforated skin is reduced to flat sheets. The sculpture garden, the pond and the plaza are left out.
+
+`node models/generate.mjs` writes the master and the metadata from `models/geometry.mjs` and `authoring.json`. Sources: [open references](reference-rights/open-review.md) and [earlier reference list](reference-rights/sources.json).

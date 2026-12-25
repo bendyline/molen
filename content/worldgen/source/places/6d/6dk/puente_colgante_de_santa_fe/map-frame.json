@@ -9,10 +9,10 @@
   "heading": -0.24470653615227814,
   "coordinateSpace": "model-local-xz",
   "axis": "+X ESE across lagoon from west bank; +Z SSW",
-  "source": "Named current whole road-bridge ways939373894+939373891+66986314/Q4068764 fix exact endpoints and309.3234074312497m straight plan alignment. Explicit mapped support=pylon nodes4576260557/4576260559 fix tower positions[-66.5825602318821,87.73427803146059]m in midpoint frame. +X east-southeast from west bank to east; +Z south-southwest. Native road tags height8/min_height6.5 are approximate structural metadata, not surveyed provider datum. Clear2006 creatorPD original controls rebuilt2002 red lattice towers/Gisclard-type fan+sagging cable appearance/water pipes. Width/tower heights/cable/lacing census/end anchorage/hidden underwater sections remain medium-fi estimates; no parallel concrete bridge substitution.",
+  "source": "OpenStreetMap (ODbL). Road way 66986314 and deck outline way 457761492 give the ends and the axis; pier outlines ways 464092468 and 464094282 and tower outlines ways 464095585 and 464094496 give the tower places at -70.2 m and 84.9 m. The pylon nodes 4576260557 and 4576260559 lie 3 m further east and are not used. +X runs east-southeast from the west bank, +Z south-southwest. The mapped heights are not surveyed; heights in the model come from one photograph with a fitted camera, see plan-controls.json.",
   "sourceUrl": "https://www.openstreetmap.org/way/66986314",
-  "identityStatus": "Actual named full bridge alignment and both explicit mapped pylon locations",
-  "geometryLabel": "Actual full bridge centreline/pylons; estimated deck width/footing envelope",
+  "identityStatus": "Named bridge, with mapped deck, pier and tower outlines",
+  "geometryLabel": "Bridge axis and an envelope of 16 m, not the model outline",
   "geometry": {
     "outline": [
       [
@@ -70,7 +70,7 @@
     },
     {
       "id": "node/4576260557",
-      "role": "actual-western-support-pylon",
+      "role": "mapped-pylon-node-not-used",
       "outline": [
         [
           -66.5825602318821,
@@ -80,7 +80,7 @@
     },
     {
       "id": "node/4576260559",
-      "role": "actual-eastern-support-pylon",
+      "role": "mapped-pylon-node-not-used",
       "outline": [
         [
           87.73427803146059,
@@ -97,5 +97,5 @@
     "modelY": 0,
     "basis": "Fixed exterior point just beyond western bridge end selected before terrain and geometry, not a surveyed deck/water/pier datum."
   },
-  "notes": "Whole surviving rebuilt Puente Colgante/Ingeniero Marcial Candioti: entire mapped three-span crossing and both actual tower locations, red riveted/laced twin-column portals/stacked arched crossbeams, concrete river piers and bounded abutments/anchors, fan/sagging cable system/clamps/suspenders, deck/stiffening edge members, large visible longitudinal water pipes, sidewalks/open railings and simple lamps. Separate parallel concrete bridge/shore promenades/city/river water/boats/cars/people/vegetation/signs/holiday stars and light strings excluded."
+  "notes": "The whole rebuilt bridge: deck, both towers with their piers, cable system, water pipes, railings, lamps and end portals. The parallel road bridge, the water, banners and decorative lighting are not modelled."
 }

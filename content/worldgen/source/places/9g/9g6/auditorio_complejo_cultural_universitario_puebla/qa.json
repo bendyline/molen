@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.auditorio_complejo_cultural_universitario_puebla",
+  "status": "completed",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:7c2c336d2ebd4e5d872e6558ace98f169932a27a9919e8b7dcded35cf1760593",
+  "sourceHash": "sha256:ab7b18fb3aced7311f02cc2f9c5a914dc1bcdf6c6dafd1d3c338fe4dcb675bda",
+  "runtimeHash": "sha256:17d3e05c826a89443d3f0ca658655eebf0b19eb519d1d01c5ba56515deaba869",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d02994683a839a37a2be0a459e199e8c3bced2a0150ab2938489064b6c24291f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/plaza.png",
+      "shots/support-wings.png"
+    ],
+    "notes": "The old front was flat glass right under the band, with thin letters and a stray fin across it. It now has the free-hanging white band, a porch about nine meters deep, curved glazing with two dark beams and round columns, a salmon wall and dark ceiling behind the band, solid blue letters, nine steps and white end walls. No gaps, holes or stray faces show in the turntable or the close views."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:44d716a08db19c8b0806d15d302760502e41a94f1fbc05e53376ad9b20030da4",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/plaza.png",
+      "shots/shared/support-wings.png"
+    ],
+    "notes": "White band, salmon wall, dark beams and bluish glass separate clearly under the shared materials. The letters are a slightly lighter blue than on the photograph. Roof and service wings stay a quiet gray."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1d770c873035c29ea4bfb907c81db5f08c6fc6bc95c0a400bf8bbb55fe418b50",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/plaza.png",
+      "medium-fi/support-wings.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The porch, the dark beam and the letters stay readable down to the skyline level. At block distance the glass joints and doors go while the band and stair remain. With shadows the porch reads deep; without them the beam and end walls still show the recess. The levels keep height and outline."
+  },
+  "captureReportHash": "sha256:d02994683a839a37a2be0a459e199e8c3bced2a0150ab2938489064b6c24291f",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Auditorium with its curved porch front, stair, letters, stage roof and service wings",
+    "notes": "Band, porch depth, glazing, beams, columns, stair, letters and colors follow two open photographs fitted to the mapped arc. Heights are readings with a range of about two meters. The stage roof, side walls, their windows and the service wings are generic."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two Commons photographs by Luis Alvaz, 2 January 2019, CC BY-SA 4.0; OpenStreetMap way 422894053 for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:32e5a536010ed9267af489c8e73104f36530386be3fa6566232805a0e6634c2b",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c93ea045b9170355942760da35bd69b6437c184a4181e690a4387fdc79af25bc",
+        "bytes": 69252,
+        "gzipBytes": 13256,
+        "triangles": 845,
+        "cpuBytes": 67820,
+        "gpuBytes": 67820,
+        "errorMeters": 2.65,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:78c3768f3c87a55e9789d289597ae64d1f501bfe053514bbe608a26784fa8a32",
+        "bytes": 121656,
+        "gzipBytes": 33358,
+        "triangles": 1606,
+        "cpuBytes": 114324,
+        "gpuBytes": 114324,
+        "errorMeters": 1.48,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:24147204b917705315b221b1146d087758edf8000490afd3473ec43fe74f648c",
+        "bytes": 219548,
+        "gzipBytes": 57481,
+        "triangles": 2950,
+        "cpuBytes": 212208,
+        "gpuBytes": 212208,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:563063d2c7ade14d2905a8ed837c71ebabce7fe31f0cde7611abdfecb5dbf1cb",
+        "bytes": 348504,
+        "gzipBytes": 74642,
+        "triangles": 3616,
+        "cpuBytes": 345072,
+        "gpuBytes": 345072,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/plaza.png, medium-fi/block-noon-high.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "Heights come from one photograph; no published height was found.",
+    "Stage roof, side walls and service wings are assumed.",
+    "native-placement-review.json and geometry-review.md describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:7c2c336d2ebd4e5d872e6558ace98f169932a27a9919e8b7dcded35cf1760593",
+    "sourceHash": "sha256:ab7b18fb3aced7311f02cc2f9c5a914dc1bcdf6c6dafd1d3c338fe4dcb675bda",
+    "runtimeHash": "sha256:17d3e05c826a89443d3f0ca658655eebf0b19eb519d1d01c5ba56515deaba869",
+    "placementHash": "sha256:b73365686d9183f75be9dac49f6b6653913d9c0ab949a4ef2c48df8a2c16b666",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "auditorio.complejo.cultural.universitario.puebla",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:49f6f9e95bea60d758990c009b95c8bb7836f5e4da5e5fcc8a045544893ed2a2",
+    "notes": "The model lies on the outline of way 422894053, which it replaces, with an overlap of 0.997 and no offset. No street or path runs through it and no generic building is left inside. The foundation goes at least 0.45 m into the ground on both terrains, and the stair faces the plaza on the north-east."
+  }
+}

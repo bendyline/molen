@@ -38,102 +38,19 @@
   },
   "captureReportHash": "sha256:87662b8d20bd76c4d47b880fcf5c1d22304d0e06549f205135c4ca9d47a8cb47",
   "geographicReview": {
-    "status": "pending",
-    "placementHash": "sha256:e39cf24fbcf126af6ab1ee4a685eb8cf1f3ed6eec31bfa7fa604ae2b3385fda8",
-    "mapGeometryHash": "sha256:80e8776ad4fb58ade44269aef802dbfcef313f54de136e20919ffb6a2f6fbcad",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:be2bc32daf0d2b3c0e2bcafd683620b8f8cd8b260b03619e9cb4eb7b451ae712",
-      "descriptorHash": "sha256:d153a9b734de53dd1369b01f9635cbc4ea7809b8a1c631165d6fbdf91938b941",
-      "heightfieldHash": "sha256:4a298dc5105f70282536d248b4e23f227eb1e7a8b819a3b4d9072b59a5e36adc",
-      "providerDatumMeters": 30.7177,
-      "scopedRelativeRangeMeters": [
-        -13.5052,
-        14.715
-      ],
-      "rangeBasis": "Whole independent96m129x129 field at0.75m,16641 samples from one original Terrarium tile. Original street-front midpoint plus3m approach[-1.7453225309977514,17.71767062448226]fixed before terrain/geometry. Gridbe2bc32daf0d2b3c0e2bcafd683620b8f8cd8b260b03619e9cb4eb7b451ae712 and PNG4a298dc5105f70282536d248b4e23f227eb1e7a8b819a3b4d9072b59a5e36adc unchanged without fitting/clipping/flattening. Oversamples4.24m output pixels and coarser urban DEM, possibly with neighboring roof/vegetation elevation. Exact foot/threshold/steps/host contact unverified."
-    },
-    "groundContactVerified": false,
+    "inputHash": "sha256:59f6af6ef1cd31cadbe5a269bfcf282e650544b0c43e37a30f0660feed5a510f",
+    "sourceHash": "sha256:1511cb40f7effc0dab10dd9787ba2d293dcc96ee878ea4081cc3819340374ba0",
+    "runtimeHash": "sha256:f62974fc597a79f4e3b1a4fdb95073ae20b7d77d8fea9b0e992dc622f75c7335",
+    "placementHash": "sha256:9d88cb036cdfb2fe5ed018a387ae01cd6d7355e5cc7fc63bf3dfa84ad28a1b03",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "brisbane-synagogue",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "notes": "All six original ODbL way 49748178 v3 nodes, original rear jog and Margaret Street orientation match the current published plan. The explicit preview mask covers 99.1840% of that one generic footprint in the dated archive. The four exact compiled native views reproduce the inspected compensated trial. The duplicate facade and roof clear five prior mesh hits while surrounding mapped structures and rendered paving remain present. Bounds selected a datum 4.6089 m above the prior displayed model. The -4.609 m offset restores that displayed height within 0.1 mm and leaves the sill about 4 mm above the sampled near pavement. The rendered rear grade still reaches 5.275 m above the floor. The separate open 5 m LiDAR control places the broad street approach around 8.19 m, with approximately 0.07 m difference to the estimated door. This preserves the usable preview frontage while keeping whole-site terrain fit, actual threshold, and rear foundation contact pending.",
-    "checkedOn": "2026-12-18",
-    "sourceComparison": {
-      "openStreetMap": {
-        "way": 49748178,
-        "version": 3,
-        "address": "98 Margaret Street",
-        "plane": [
-          [
-            -9.114798272775097,
-            -8.177337826566296
-          ],
-          [
-            3.495191930196553,
-            -8.176912410342863
-          ],
-          [
-            3.494445528719739,
-            -6.540332794930329
-          ],
-          [
-            5.6158058852408494,
-            -6.540758210849895
-          ],
-          [
-            5.620352748875195,
-            14.71767062448226
-          ],
-          [
-            -9.110997810870696,
-            14.71767062448226
-          ]
-        ],
-        "nodeIDs": [
-          632244420,
-          632244431,
-          632244426,
-          632244430,
-          632244425,
-          632244405
-        ],
-        "officialEntranceNode": null,
-        "maxProjectionDifferenceM": 0.00007090948541157738,
-        "currentHash": "sha256:0e9f112ab53dbb0141e1856a4cf12a850caad8bb7192c683b0bdbf85acb9922b",
-        "license": "ODbL 1.0",
-        "licenseUrl": "https://www.openstreetmap.org/copyright"
-      },
-      "terrain": {
-        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/30312/18986.png",
-        "sha256": "sha256:faa3dab590ff80e97d77a83c656990551b5f4e371592d1a71a4d2dd19148c4d4",
-        "zoom": 15,
-        "x": 30312,
-        "y": 18986,
-        "path": "terrain-sources/terrarium-15-30312-18986.png"
-      },
-      "reproducedTerrainSamples": 16641,
-      "independentLidar": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer?service=WCS&request=GetCoverage&version=1.0.0&coverage=1&CRS=EPSG:4283&BBOX=153.02631,-27.47385,153.02764,-27.47271&WIDTH=26&HEIGHT=26&FORMAT=GeoTIFF",
-      "independentLidarLicence": "https://researchdata.edu.au/digital-elevation-model-grid-mapserver/3419460",
-      "independentLidarSha256": "sha256:c05679ff08a3a0995043b90fa1860afafdc67ecdbb87dfa127c20ad0e75ad93d",
-      "archive": "https://build.protomaps.com/20261217.pmtiles",
-      "vectorTile": "sha256:f8c10f6c213d2e123d73a8a3225c25e55862c3d10f7ea1c49f49491ccc7fe3fd",
-      "sameBuildingCoverage": 0.991840482731484,
-      "matchedComparisonHash": "sha256:974730c25c780181487b6c8dc79c0c0d7a7668efc4efbe5af8bd71ef89529907",
-      "privateCompensatedNative": "sha256:bdff29e7060eeaa1aa76e43706a85eac1aed6544d08ad9dd8e81cf67ea81b08f",
-      "compiledNative": "sha256:a7584c658ce57c3763e218015f6e06acee448d4519ea40add3c661c00278b645",
-      "regionalPlacementShards": [
-        {
-          "key": "r7",
-          "path": "structures/placements/cells/r7.json",
-          "sha256": "sha256:89b4cc655b6e10c82aeac8da96e77621c41c074b12e1b4ef8d0414b67ddc3f39"
-        }
-      ],
-      "observedCatalogIndex": "sha256:668234cfc63c18fcbe70eee0491a8a5edbf4374a4dd357723c650f34325b93c9",
-      "renderedDatumCorrectionM": -4.609,
-      "renderedFrontSillComparedToNearStreetM": 0.003956220719128822,
-      "rearFloorBelowRenderedGradeMaxM": 5.275100822901617,
-      "priorGenericFeature": "35184421837010",
-      "verifiedRaysCleared": 5
-    }
+    "report": "placement-report.json",
+    "reportHash": "sha256:a39ad11d6804822fd1f9b0e88a86dd3922a344e07139d7628cd3e50fd8e348b3",
+    "notes": "The synagogue lies on way 49748178 (overlap 0.964, centres 0.1 m apart), the front with the two turrets faces Margaret Street, the generic building is removed and the neighbors are clear. It stood in a hill of rooftops, buried by 8.28 m at the median. A site grade shaped by Geoscience Australia's lidar terrain model now gives the blocks round it street level, with 13.1 m under the building and on the strip before it, and the record's old correction of -4.609 m is gone. The ground lies 0 to 0.1 m above the model's zero and the base goes 0.12 m into it all round, on both terrains and as the viewer draws them. That base is shallow; it holds because the ground is level there. The height is now fixed at 13.1 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.1 to 0 m, largest gap -0.12 m)."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -228,7 +145,7 @@
     "The full six-vertex ODbL way and Margaret Street facade axis are exact within the archived source precision. The central doorway and its approach are approximate.",
     "Only the exact public-domain 1949 State Library of Queensland photograph supplied visual source material. Government and historic text supplied architectural facts. Exterior colors are neutral estimates guided by the recorded light/dark tones.",
     "The 12.5 m nave ridge, 15.3 m tower tips, aperture measurements, hidden rear and side details, and precise modern finishes remain approximate. Historical published turret heights cite different reference surfaces.",
-    "The compensated selective preview preserves the prior rendered entry height and visibly removes the exact generic duplicate. Surveyed threshold, roughly five meters of rear rendered grade conflict, and accurate whole-site foundation contact remain pending."
+    "The ground is a site grade shaped by Geoscience Australia's lidar terrain model and raised to the surrounding elevation data; the height of the threshold is not surveyed."
   ],
   "supplementalModelReview": {
     "status": "passed",

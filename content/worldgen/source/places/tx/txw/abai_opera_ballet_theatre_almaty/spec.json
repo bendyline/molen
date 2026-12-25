@@ -9,22 +9,22 @@
     "longitude": 76.945790648,
     "latitude": 43.24865303
   },
-  "visualBrief": "Pale yellow symmetrical theatre with eight white columns at the north portico, a broad decorated frieze, green roof and tall stagehouse.",
+  "visualBrief": "Yellow theatre with a tall north portico block: six white piers with bronze capitals over a ground floor of five doors, a loggia with arched surrounds, a broad bronze relief frieze, a white cornice and an openwork crest. Lower wings with white pilasters run back under green metal roofs to a gabled stagehouse.",
   "size": [
-    84.34000015258789,
-    36.34999990463257,
-    122.5
+    85.24059677124023,
+    38.250001430511475,
+    124.25530624389648
   ],
   "actualBounds": {
     "min": [
-      -42.529998779296875,
+      -42.95642852783203,
       -3.3499999046325684,
-      -56.849998474121094
+      -57.255306243896484
     ],
     "max": [
-      41.810001373291016,
-      33,
-      65.6500015258789
+      42.2841682434082,
+      34.900001525878906,
+      67
     ]
   },
   "nativeAxes": {
@@ -34,7 +34,7 @@
   },
   "sourceFacts": [
     "The theatre records construction in 1936–1941 by N. A. Kruglov with local architects.",
-    "The documented north public facade faces the plaza along Kabanbay Batyr Street. The retained regional map lists a 20 m main mass and 33 m raised stagehouse."
+    "The documented north public facade faces the plaza along Kabanbay Batyr Street. OpenStreetMap gives the front block 20 m, the stagehouse 33 m with a 3 m gable, the stage annex 26 m and the rear wings 13 m."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -49,7 +49,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -81,7 +81,7 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior decoration is simplified into facade bands, pilasters and restrained material tints. The open rear courtyard and its circulation remain native in the terrain."
+    "The relief frieze, loggia ornament, crest and lanterns are simplified shapes; the seasonal posters on the wings are left out. The open rear courtyard and its circulation remain native in the terrain."
   ],
   "qaCameras": [
     {
@@ -145,18 +145,23 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "stone_ashlar",
-        "roughness": 0.84
+        "graph": "plaster_lime",
+        "roughness": 0.86
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_painted",
         "roughness": 0.84
       },
+      "bronze": {
+        "slot": "door",
+        "localRef": "palette:#8d733b",
+        "roughness": 0.6
+      },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#405957",
-        "roughness": 0.43
+        "localRef": "palette:#33444a",
+        "roughness": 0.38
       }
     },
     "authoredLevels": {
@@ -175,18 +180,23 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_ashlar",
-            "roughness": 0.84
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.84
           },
+          "bronze": {
+            "slot": "door",
+            "localRef": "palette:#8d733b",
+            "roughness": 0.6
+          },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#405957",
-            "roughness": 0.43
+            "localRef": "palette:#33444a",
+            "roughness": 0.38
           }
         },
         "errorMeters": 2.2
@@ -206,18 +216,23 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "stone_ashlar",
-            "roughness": 0.84
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
             "roughness": 0.84
           },
+          "bronze": {
+            "slot": "door",
+            "localRef": "palette:#8d733b",
+            "roughness": 0.6
+          },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#405957",
-            "roughness": 0.43
+            "localRef": "palette:#33444a",
+            "roughness": 0.38
           }
         },
         "errorMeters": 1.2
@@ -228,10 +243,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3592,
-    "vertices": 7244,
-    "materials": 5,
-    "bytes": 307160,
-    "sha256": "sha256:9512075895b86ab894bec8c54c9904521c6d58c85a71d0e5d59604face9e6987"
+    "triangles": 7578,
+    "vertices": 14672,
+    "materials": 6,
+    "bytes": 622768,
+    "sha256": "sha256:7f9f63a58907af01979e504a8e151049eed4f05254df34969f59874b4cb0478f"
   }
 }

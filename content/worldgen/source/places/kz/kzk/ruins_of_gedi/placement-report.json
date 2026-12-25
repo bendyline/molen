@@ -1,100 +1,70 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "ruins_of_gedi",
+  "assetId": "molen.worldgen.structure.ruins_of_gedi",
+  "inputHash": "sha256:5e9cef093e1ca68718678e9125f34a29a141c0aacf0aaed762a7e30551bb9b7d",
+  "sourceHash": "sha256:5ab63c2b7653e55fe44c70a763d706aff3967acad12e17711e49cc92d50aea7e",
+  "runtimeHash": "sha256:e041a8418cdb8925e570b3147f916c7c9de8cdf22df57c0b1d546cc80e66388f",
+  "placementHash": "sha256:2ee1a6791c038da6c7e1dc3fad8305c4e27e3eaee9e46c7058724e5eacd4766d",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "ruins-of-gedi",
-  "placementHash": "sha256:2e2e2ebe7a72a936bb40d69a8f7cc2e657e9deab76499be1d1d8d746ccede01c",
-  "anchor": [
-    40.015504,
-    -3.308043
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261128.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20025,
-        "y": 16684,
-        "hash": "sha256:610aaef819420c63dc80ccc12e3f05c5c3edbc8dd56b603b62cdda9d6764c24b"
-      },
-      "replaced": [],
-      "preserved": 20
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ruins-of-gedi",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 19.03,
+    "groundAtAnchor": 19.7,
+    "siteGrades": [],
+    "planM2": 6327,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20025,
-        "y": 16685,
-        "hash": "sha256:4ef07ecfd0749dc11826f6372e968f93f5662d2cd2a395590f5173734d92d56a"
-      },
-      "replaced": [],
-      "preserved": 89
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20026,
-        "y": 16684,
-        "hash": "sha256:08c6c34cc77e2c10608c8f3cbf6337ab9dd800510f02ce03c88088bc458b7885"
-      },
-      "replaced": [],
-      "preserved": 31
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184686620356,
+        "osm": "way/314531524",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 175
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.43,
+      "gapP95": 0.13,
+      "gapMax": 0.54,
+      "zeroMin": -8.97,
+      "zeroP50": -6.99,
+      "zeroMax": -3.89,
+      "floatingRimShare": 0.01
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20026,
-        "y": 16685,
-        "hash": "sha256:1a6e541bdcf3fc3a30dfde46bea39d44b18e487ade84edf89506f761c15d7e61"
-      },
-      "replaced": [],
-      "preserved": 116
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 19.03,
+      "groundAtAnchor": 19.05,
+      "gapP50": -0.43,
+      "gapMax": -0.3,
+      "zeroMin": -8.42,
+      "zeroP50": -6.97,
+      "zeroMax": -3.97,
+      "floatingRimShare": 0
     }
-  ],
-  "osmId": 1567118250,
-  "namedPoi": [
-    40.01710742712021,
-    -3.309615893351804
-  ],
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20025,
-        "y": 16684
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20025/16684.png",
-      "sha256": "sha256:5cbfa9cdf40356874831120f3ed22e8918397313dd56ee6f4c02615d02f2d0d8"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20025,
-        "y": 16685
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20025/16685.png",
-      "sha256": "sha256:d9fccaa0b680584ca89a14188e14cf50534a80d09e3c049906af03893880669b"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20026,
-        "y": 16684
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20026/16684.png",
-      "sha256": "sha256:499b1e0f67f85d8fc8ea41dfa2eb5a15a94bf462c249a7fe60a08ce99147d83c"
-    },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 20026,
-        "y": 16685
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/20026/16685.png",
-      "sha256": "sha256:954c517a21f5b5b1f6e7e26e48f2c9216d8a1b76831d9f203a5bf1995330cef3"
-    }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 19.026676,
-  "notes": "The core walls were traced from the north-aligned UTM survey and checked against two mapped ruin outlines and visible clearings. Two detached ruin sites retain their mapped footprints."
+  },
+  "notes": "In the published tiles no mapped building stands at the ruins today, so nothing is left inside. Newer map data draws two of the ruins as buildings (ways 431896731 and 431899262, edited in November 2026); with the setting on, those two blocks will give way to the modeled walls. The walls lie in the clearing south-east of the anchor, inside the visitor path, and the reception buildings north of them are not touched. The wall feet follow the ground: 0.3 to 1.7 m in it almost everywhere, on both terrains; only about 14 m at the southern mosque end 0.4 to 0.5 m above the planet terrain, and there the regional terrain covers them by 0.4 m."
 }

@@ -1,5 +1,7 @@
 # Basílica do Senhor do Bonfim
 
-The mapped footprint is used for the church body. Heights and the frontage stair run are interpreted from exterior photography. The pilgrims’ houses and fence outside the church footprint are excluded.
+Exterior of the pilgrimage church on Bonfim hill, Salvador, built 1740 to 1754, with towers completed in 1849 and 1896. The mapped outline fixes width and length. The tiled front, gable, towers and yellow domes follow open photographs; the arcaded side porches follow the published heritage description and a side rhythm that no open photograph confirms.
 
-[Geometry review](geometry-review.md)
+The ribbon-hung railing and the front steps belong to the model. The pilgrims' houses around the square do not.
+
+[Open references and estimates](reference-rights/open-review.md) · [Geometry review of the first version](geometry-review.md)

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_11",
-  "inputHash": "sha256:f6e5d8ae3b397d1c847d2252fef054fa91f12c5efc40d92036169a502be200da",
-  "placementHash": "sha256:6edca51e5128fbfb136c44be0f00219b5a453e2f6368a4d2aba271ced38a29ab",
+  "inputHash": "sha256:b7474c463d5907a7511d971186c71c307875d7e4f12cd4574bab565249e6c8fa",
+  "sourceHash": "sha256:639d073492da899c6302fefd0bfd2609f3c097580b10124d1af0ca7d60736aee",
+  "runtimeHash": "sha256:9cc0cdbb9bf8cba977567db16f4cafe4ffdc531934a2a5f809ac7732ed1c19e2",
+  "placementHash": "sha256:48a8e772824817afc20dbbe177258ce4ca2de9edce6d7986c1ab59bdafffe522",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.11",
     "title": "Sheikh Jaber Causeway · Causeway interchange ramp 11",
@@ -88,7 +90,8 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185010864840
+        35185010864840,
+        35185010864857
       ]
     },
     "minLevel": 13,
@@ -96,5 +99,74 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.11",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.11",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -56.5,
+    "baseElevation": 0,
+    "groundAtAnchor": 4.04,
+    "siteGrades": [],
+    "planM2": 1534,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184844573953,
+        "osm": "way/472485121",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 38
+      },
+      {
+        "id": 35184844573953,
+        "osm": "way/472485121",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 35
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 1.19,
+      "gapP95": 4.55,
+      "gapMax": 4.77,
+      "zeroMin": -4.04,
+      "zeroP50": -4.04,
+      "zeroMax": -2.98,
+      "floatingRimShare": 0.69
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 3.63,
+      "gapP50": 1.47,
+      "gapMax": 4.82,
+      "zeroMin": -4,
+      "zeroP50": -3.55,
+      "zeroMax": -3,
+      "floatingRimShare": 0.69
+    }
+  },
+  "notes": "Plan opened: the ramp starts at 3.23 m on ground of 2.98 m, 0.5 m from the line of the mapped link road, way 638776017, and climbs beside the main bridge to main_02 at 10.52 m, 0.02 m from its deck. It keeps within 0.15 m of way 638776008. The 4 piers reach 1.2 m into the ground. The red rim begins where the ramp leaves its abutment. No other road passes under it."
 }

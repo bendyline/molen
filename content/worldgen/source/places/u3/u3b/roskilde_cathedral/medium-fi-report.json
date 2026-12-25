@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.roskilde_cathedral",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.roskilde_cathedral",
-    "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120"
+    "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696"
   },
-  "sourceHash": "sha256:20e619332649746546a93dd621b173983e538c4a6df820decfc824ec587b8c88",
-  "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:6e6d0ecf3d3d22bfa9eab44695050ed8b600e729d2836f119b4c7a76c5f23445",
+  "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+      "hash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
       "bytes": 60652,
-      "gzipBytes": 18300,
+      "gzipBytes": 18298,
       "triangles": 703,
       "cpuBytes": 54512,
       "gpuBytes": 54512,
@@ -47,7 +54,7 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+      "hash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
       "bytes": 194456,
       "gzipBytes": 55292,
       "triangles": 2029,
@@ -59,9 +66,9 @@
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:65aae6449f21f96af89166e88907eb8f4ebd6ca8a1aab089a177d4e5de44c60a",
+      "hash": "sha256:2b5f6b260a40597ba4e64e70ce6f89cdfbc2a1bdc5b2c7aef6df4fd44350e238",
       "bytes": 1514392,
-      "gzipBytes": 383152,
+      "gzipBytes": 383149,
       "triangles": 15543,
       "cpuBytes": 1508168,
       "gpuBytes": 1508168,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+      "hash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
       "bytes": 1623704,
-      "gzipBytes": 413539,
+      "gzipBytes": 413536,
       "triangles": 16853,
       "cpuBytes": 1617476,
       "gpuBytes": 1617476,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:90f5a41da9d4f8fda80db980009b5cd90872ff3892ba304fb212414b03a3d913",
+      "hash": "sha256:9476f86147430f11026c3d13ee9fedf18b3b3fc94da267dd139218c3f942fa57",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -142,16 +149,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:95ef31a25e2f965ecc22f63e28cb74dc586de332368e6e25537185330bc55684",
+      "hash": "sha256:dd61953fd3b40d84beabfea455291b4d340ebd8fa80c88bd2ab90915088bb740",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -192,16 +199,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:398347db7d23b369bef86e79f589949bec086e31580710f7df2826ca651b19a1",
+      "hash": "sha256:867ef5f61c16f61a2b3b839a9c680e772e5f00d04d45f03b947cecc3e49d664a",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -242,16 +249,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:3a65eba7e029ba74f8f3249d8b8f0bb2adfa6a5675aa453247726aac9d2242e8",
+      "hash": "sha256:b52917b8cb78ecd634c1d379d10732713d6ed568c2bbe2686de95074cf0c02a3",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -292,16 +299,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:2471b1cf6bf420bb3c297113147fe630ad2741466c65161a0dd8955003935a9d",
+      "hash": "sha256:2e290d2278b954afb1a2276e5ff04b86de14ddebcf48e73da58a56746188ff5a",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -342,16 +349,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:6a44e3a39d78a54dec235bb5d803c9e1f84153f5dffd03ce5aa4bb5786f58a3f",
+      "hash": "sha256:2b4495fcd96b865c9d80271222339273a582540001bfde4de678e3f64ca73eb5",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -392,16 +399,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:69cc4b4da769725f27a40cb6c7dc20f65825fc381761f7fd2a5a7ed58e0c3d46",
+      "hash": "sha256:7720bc93c1160f72ddf38a44c4c8d25603b835da5d4adadb665b2dd6aebf616f",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -442,16 +449,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3d18b3cf79ae149b575956fbc8a2dbd28e03413b8a041c30c60e38c8a26b67c5",
+      "hash": "sha256:e4e761e77028ca00765a032770485b01dd66613aba9807cc3af14b8b0f79ed01",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
         "level": "district",
         "distance": "block",
         "time": "late",
@@ -492,16 +499,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:6609903e8e4a48da68eaeb009e0c45e12ee80a4d6e45255fac7bba5952184a28",
+      "hash": "sha256:97e6ee0ff655895b5a63b8a460f24cd359099dd1004a22caa775488952970c25",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -542,16 +549,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:231792a0b873db625ba5025b74c56fbf2ac1c24817baadb5b3d9352bf2514f11",
+      "hash": "sha256:bebcb71531cc437ebf607ec1881921ad087c0c393121ebe6eea34afee633d87e",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -592,16 +599,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:cb67e7ada653e4796a565c9cc01b61980db00e1fb4f19448ac1fb4c0f7b59b69",
+      "hash": "sha256:665c554ffd7c17eef8a8ac311e57992742dfb97ec737929e7101eb043ec9f17b",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -642,16 +649,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:fb409902230730ce46c707ddd9b3c8df15637e2f7fa84425baf6c8c7f3e8c429",
+      "hash": "sha256:9aa2a2d93000fa200fe95e4d9e015a89f35f657146100c1b4f0d2d5a29322c5b",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -692,16 +699,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:2dba577a7a0362906c3d5aa77b0ead25e99ce619f4b3f1a68c87a30d432c94a4",
+      "hash": "sha256:01282cbe6947544031d92b9beba038849c7c92b8931b2aeb79ea6b399973276f",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -742,16 +749,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rounded-east-apse-and-transept.png",
-      "hash": "sha256:97ac03c9c3c2ef7aa470f5dc9b86f148882a17f5da1560621976aff4c8ee1d7b",
+      "hash": "sha256:7cfcaa63f822077d630c9a44f88cec016fbdb749144baa617fa7d3799627ae28",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -792,16 +799,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-tower-pair-and-royal-entrance.png",
-      "hash": "sha256:254055421f662a260fa7c23b82540f3227f8d877b5e2193ee980762caed76ac1",
+      "hash": "sha256:7417352fb9cd3983a15c5c0dcb48c1c61d78d294911842028a2410ddfb0eb2f3",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -842,16 +849,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/brick-chapels-and-margrete-spire.png",
-      "hash": "sha256:66e27baba279bf6ef9fbb08c160348313140b43dece446703d8c02d363ede480",
+      "hash": "sha256:2c30d97f5c7c88972a388b50edd8ccafddc4bcf1ff886615d38b996ef85ca160",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -892,16 +899,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-skyline.png",
-      "hash": "sha256:6c3e1d6c04d565b3247086fc9ddfb288293de1116655ff1efc7f5a891953e5e6",
+      "hash": "sha256:039bddf31837687421f1e45f34b509d3aee489153753d03c7e4be90748558fe8",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -942,16 +949,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-district.png",
-      "hash": "sha256:c08868a31adb134baa894f524b4b3955c43e2c5ecb9376140a79360130d33a16",
+      "hash": "sha256:8e3e32cd90bc1460acf3f1e1d52ab31f88aba8d62b9cde2c12116e461a7ff458",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
         "level": "district",
         "distance": "street",
         "time": "noon",
@@ -992,16 +999,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-street.png",
-      "hash": "sha256:d410a3784cb98433b71c32a5bf8aebaefa38b3fd93bcb0fdc879ebba459d2ff8",
+      "hash": "sha256:48ae63451a5ad34795bc7166fedb233abbd5751447c266b11143941162c97670",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:65aae6449f21f96af89166e88907eb8f4ebd6ca8a1aab089a177d4e5de44c60a",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:2b5f6b260a40597ba4e64e70ce6f89cdfbc2a1bdc5b2c7aef6df4fd44350e238",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -1042,16 +1049,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/cathedral-closeup.png",
-      "hash": "sha256:36d9f3eff66d086b7c7755cc0319671c13d34857cdce3f3b0d06e5f86bbc6dd8",
+      "hash": "sha256:690cfb48842798c8f0570fdb76f25ecf6ef1af521610a5d0ecf82aeaeb78b0a0",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -1092,16 +1099,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1a868d587a94a4b4c34aa70a441c265679ac1d2b67f396b12ca4fc99b2266fb6",
+      "hash": "sha256:59c76a57214abea18a732b9377aed2b01217cdb3fc39d15b3e55484741467099",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:84aa4fef951b5ddd44a16234b59d5c0fca563799696d610324378cf64cfb9012",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:f33d481013b338d809d3280375914392cf6b431124e64003bb527d5405761e6b",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -1142,16 +1149,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:6a44e3a39d78a54dec235bb5d803c9e1f84153f5dffd03ce5aa4bb5786f58a3f",
+      "hash": "sha256:2b4495fcd96b865c9d80271222339273a582540001bfde4de678e3f64ca73eb5",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:8935c1d86787fe8383b41f1b1df3d970c90f03dad6bfd7269f1d53b0553f8d18",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:4c566048f6f387e1c7547c297e6ea6b866bc56416a41365dfbfc5fc07e944b71",
         "level": "district",
         "distance": "block",
         "time": "noon",
@@ -1192,16 +1199,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5aaf39a2cf24d16c412498a1fd0401245a26f9ffb02181a8183b79bcb1720bea",
+      "hash": "sha256:6cb84825cb3fa9f91b89fd62d45e59e6b53cde1543882fabfd0378f89543c3b3",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:65aae6449f21f96af89166e88907eb8f4ebd6ca8a1aab089a177d4e5de44c60a",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:2b5f6b260a40597ba4e64e70ce6f89cdfbc2a1bdc5b2c7aef6df4fd44350e238",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -1242,16 +1249,16 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:9427f19a27c1d5daa657a61472887cde0469ed3b814d3b4d69895f0f41fad46b",
+      "hash": "sha256:da2dd6dc9be1d7465c86bb7d32fda72ab2831bc762f574c7c1d4491044d1bff5",
       "state": {
         "assetId": "molen.worldgen.structure.roskilde_cathedral",
-        "runtimeHash": "sha256:f199151021834a893d05c29d5211dd7a8574f80b31daba2395f5ea11532ac120",
-        "lodHash": "sha256:21352296813d0ecd79fe1a8e3f2970d54dc9a7d29f6502bfeb0910584cc187c9",
+        "runtimeHash": "sha256:b8c4f3447149d9f24a20f0a26ceddcb4389bb92909ab3ce3a4c598b7c5649696",
+        "lodHash": "sha256:9d028427387c49f384f6919552a7f99f5822005602687b4b6cb8d0cb27f0c298",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1292,7 +1299,7 @@
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

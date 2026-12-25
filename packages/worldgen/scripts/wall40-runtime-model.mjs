@@ -251,7 +251,8 @@ function buildWall40(out, m, level) {
       bottom: Number(p.tags.min_height || 0),
       top: Number(p.tags.height),
     }));
-  mappedSolid(out, 'foundation', base, 0, 0.2, [0.42, 0.4, 0.35]);
+  // Wall Street lies 1.4 m below the middle of the block, so the granite base goes on under the colonnade.
+  mappedSolid(out, 'foundation', base, -1.8, 0.2, [0.42, 0.4, 0.35]);
   // L-shaped bank base. The two street elevations have the landmark's great
   // limestone colonnades; party walls retain the footprint, without invented doors.
 

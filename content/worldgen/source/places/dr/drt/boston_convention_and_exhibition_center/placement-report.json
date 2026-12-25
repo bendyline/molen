@@ -1,0 +1,181 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.boston_convention_and_exhibition_center",
+  "inputHash": "sha256:33a559b09459c268eac6441055e6879b0738fde96a704929bd91252899140825",
+  "sourceHash": "sha256:d09f31d74de79b225634b8b8ea08d8f7c48524e5fe5ceabd17e1f2568e3f9223",
+  "runtimeHash": "sha256:22398c381be2fd181cec643e8c10868440c1af08b32cd82202494836b33e5d06",
+  "placementHash": "sha256:a7c10fc60b1c584e6d5db432e7c39b9d2435884781ccebacdf09138b552711de",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "boston.convention.and.exhibition.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "boston.convention.and.exhibition.center",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 139,
+    "baseElevation": 2.95,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 3.59,
+    "siteGrades": [],
+    "planM2": 90571,
+    "footprint": {
+      "mappedIdentity": "way/94482797",
+      "overlapIoU": 0.943,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "way/94482797",
+          "id": 35184466571629,
+          "areaM2": 42664,
+          "covered": 1
+        },
+        {
+          "osm": "relation/64879",
+          "id": 52776558198127,
+          "areaM2": 21625,
+          "covered": 1
+        },
+        {
+          "osm": "relation/64880",
+          "id": 52776558198128,
+          "areaM2": 21529,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184380728329,
+        "osm": "way/8639497",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 66
+      },
+      {
+        "id": 35185322342486,
+        "osm": "way/950253654",
+        "kind": "pedestrian",
+        "level": "bridge",
+        "insideM": 2
+      },
+      {
+        "id": 35184380725239,
+        "osm": "way/8636407",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184531782852,
+        "osm": "way/159694020",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 90
+      },
+      {
+        "id": 35185322342161,
+        "osm": "way/950253329",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 8
+      },
+      {
+        "id": 35185459076459,
+        "osm": "way/1086987627",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 75
+      },
+      {
+        "id": 35185653898601,
+        "osm": "way/1281809769",
+        "kind": "cycleway",
+        "level": "bridge",
+        "insideM": 10
+      },
+      {
+        "id": 35184380730637,
+        "osm": "way/8641805",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184380737571,
+        "osm": "way/8648739",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 26
+      },
+      {
+        "id": 35184561876368,
+        "osm": "way/189787536",
+        "kind": "crossing",
+        "level": "bridge",
+        "insideM": 26
+      },
+      {
+        "id": 35184561876370,
+        "osm": "way/189787538",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 87
+      },
+      {
+        "id": 35184910656134,
+        "osm": "way/538567302",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 186
+      },
+      {
+        "id": 35184910656203,
+        "osm": "way/538567371",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 32
+      },
+      {
+        "id": 35185320362885,
+        "osm": "way/948274053",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 111
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.03,
+      "gapP95": 26.85,
+      "gapMax": 30.95,
+      "zeroMin": -2.93,
+      "zeroP50": -0.51,
+      "zeroMax": 0.43,
+      "floatingRimShare": 0.19
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.89,
+      "groundAtAnchor": 3.64,
+      "gapP50": -4.05,
+      "gapMax": 30.82,
+      "zeroMin": -2.96,
+      "zeroP50": -0.54,
+      "zeroMax": 0.43,
+      "floatingRimShare": 0.19
+    }
+  },
+  "notes": "The model covers way 94482797 and both mapped wings with an overlap of 0.94; all three are removed and nothing generic is left inside, and the hotel beside it stays. Only the canopy and the south eave hang free. No surface road runs through the walls: two mapped building passages lie below, and one footbridge ends in the east wing. The open terrain rises from 3 m at the south end to 5.8 m at the front, as in the survey, but the raised entrance plaza of Summer Street is not in it, so lobby glass and columns reach 3 to 4 m further down than in reality."
+}

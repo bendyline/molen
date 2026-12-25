@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_navigation_span",
-  "status": "passed",
+  "status": "completed",
   "reviewedOn": "2026-12-17",
   "reviewedBy": "OpenAI Codex",
   "inputHash": "sha256:96cf1c35882353f279dfade1eaebe8d038cc98656da7b0a862d87f97b672f4d1",
@@ -238,86 +238,19 @@
     "notes": "I inspected all current daylight, economy and high, silhouette, close, and transition frames. Skyline keeps a legible pylon and the reduced stay fan. District resolves the paired road slabs and more of the truss, and street/closeup add rail, lamp and bearing detail. Delicate cable edges remain readable overall. Several fixed close cameras contain only the shaft or anchorage; the native frames show the full pylon. The procedural houses are scenery for fixed lighting and distance checks."
   },
   "geographicReview": {
+    "inputHash": "sha256:0ad212a06d63831b18635873af1756598dc3b855b2aa1f0119cdae9b0248f31d",
+    "sourceHash": "sha256:31f357509dbd847d775b7bf407ffb1b9d50edfa9e05135bc864c8923ca390909",
+    "runtimeHash": "sha256:e1b1e1509d5a40765959d243cafa9df8c511af24aadb6bae522fab0130bef157",
+    "placementHash": "sha256:263fe394d39aa076e3f114486c688a91fb2baa378094594fd23822a87a6ccc74",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
     "status": "passed",
-    "inputHash": "sha256:96cf1c35882353f279dfade1eaebe8d038cc98656da7b0a862d87f97b672f4d1",
-    "placementHash": "sha256:b552f883cf1fc736e47d06be8c6884accfd32a7080d8d90f329b58981be71d6a",
+    "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.navigation.span",
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
-    "groundContactVerified": false,
-    "mapGeometryHash": "sha256:6f4b41d061a9c00820a5e1a115963689a2bf7a2a3282cb717ae811b1cb54abaf",
-    "currentPreviewGradeReviewed": true,
-    "nativeSiteReview": {
-      "path": "native-site-review.json",
-      "hash": "sha256:586c1218e5febca42c3744cc96af9573b27d74b314d87a5edc4b624a4ae1e8f0",
-      "reviewed": {
-        "reportHash": "sha256:9ae9924e2591ce5d62f30a4e662947a58af5a4e9432cc9101da14809c321e59d",
-        "frames": [
-          {
-            "name": "whole-navigation-span-over-water",
-            "hash": "sha256:a2fd49df02c9dd63ff4a676c4483b0b4346806d38fe2d177d312922a3e2f1374"
-          },
-          {
-            "name": "mast-and-stayed-deck",
-            "hash": "sha256:3ab2ff021e2e61681fafafc2e2e472712a1d686eb6366487f1f137fdd915e462"
-          },
-          {
-            "name": "steel-box-and-pylon-base",
-            "hash": "sha256:1dd07bc65eb045e0e54c60b636090103da763437d2d6f1e608eed3746b2e8d26"
-          },
-          {
-            "name": "western-continuation-boundary",
-            "hash": "sha256:ee67427a71ef6dba7c88c42f41b76e2f9d54d59bc1c02613942c4883f61c6d74"
-          },
-          {
-            "name": "eastern-continuation-boundary",
-            "hash": "sha256:b0d0851a30cf11e408fc2c6ef8efe557be7e4cd48ac177d7f12d21a5c002669c"
-          },
-          {
-            "name": "skyline-navigation-tower",
-            "hash": "sha256:b53d235ef4161d89c096f80a324862bfdcb46a28f435d29d32f70ee016813fe1"
-          }
-        ],
-        "indexes": [
-          {
-            "level": "district",
-            "remainingNativeCorridorMeters": 1722.5841925880188
-          },
-          {
-            "level": "closeup",
-            "remainingNativeCorridorMeters": 1722.5841925880188
-          },
-          {
-            "level": "street",
-            "remainingNativeCorridorMeters": 1722.5841925880188
-          },
-          {
-            "level": "skyline",
-            "remainingNativeCorridorMeters": 1722.5841925880188
-          }
-        ],
-        "notes": "I inspected all six native views against the retained ODbL map and archived terrain. They show the open water, parallel carriageways, more detailed pylon at closeup, and the smaller stay fan at skyline. The isolated render has a visible drop to the procedural bridge at each end outside the model scope."
-      },
-      "continuity": {
-        "reportHash": "sha256:2d889b94adf17136a44b08843a308973d61f9c23ff69279a5098736f8ea20591",
-        "frames": [
-          {
-            "name": "western-adjacent-span-seam",
-            "hash": "sha256:7fbdd0007b9487847ecc106f6901b7ff67df4f1db87bb04bdcd91d6baac1ca04"
-          },
-          {
-            "name": "eastern-adjacent-span-seam",
-            "hash": "sha256:196458b4d72dc4f8b552d18e3b8c614cb1fa51c1c65f5a1180965e99c0b35e98"
-          }
-        ],
-        "indexes": [
-          {
-            "level": "closeup",
-            "remainingNativeCorridorMeters": 0.0000020113617738684756
-          }
-        ],
-        "notes": "I inspected both current connected closeup views with live Main09 and Main11. The dark deck surface, lane stripes and parapets read continuously across both matching slopes. The numerical deck differences either side of the theoretical seams match the grades."
-      }
-    },
-    "notes": "Both signed carriageway axes follow the pinned ODbL plan. All 2,715 lane samples fall inside the mapped ocean and have at least 25.45 m of separation from the raw archival terrain grid. The current pylon center is 0.10 m from the recorded Copernicus location control, whose source uncertainty is about 10 m. With both exact adjacent assets present the joined surfaces differ by 4.14 to 4.71 mm at the probes 0.12 m to either side, within 0.28 mm of the authored grade change. Surrounding terrain and water remain intact. This clears approximate geographic placement. Freeboard at a specified tide, depths and foundation locations have no survey verification."
+    "report": "placement-report.json",
+    "reportHash": "sha256:cf794452957ab068f2e6c1e37a16b85f63d0588c4e8a38698d5df0bb8b471917",
+    "notes": "Plan opened: the high span lies over open water, its two decks within 0.8 m of way 687403816, 25.6 m or more above the sea. It takes over from main_09 at 25.46 m and hands on to main_11 at 26.11 m; its asphalt lies 0.06 to 0.08 m above both neighbours and the joints have no gap. The 20 pier stations reach below the water. The red rim is the free edge of a high bridge, and no mapped road remains on it."
   },
   "fidelityReview": {
     "status": "passed",

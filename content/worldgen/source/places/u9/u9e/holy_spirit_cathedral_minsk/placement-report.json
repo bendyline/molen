@@ -1,0 +1,136 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.holy_spirit_cathedral_minsk",
+  "inputHash": "sha256:9ab99505ef59c0eeca01e3140a91ba662ac7fd9e5c23c0801e2112963557c602",
+  "sourceHash": "sha256:74ffef98577e6c4ff835f8acb83e0a0590a9c60d508092a4984c9f3eabbe43e1",
+  "runtimeHash": "sha256:112dc7e90c04fdac9edf640ecdfc513f764a65f99bfb8c42762abf881753a59d",
+  "placementHash": "sha256:6f62b5c9b51a103db2994dc6a9505aa0013b2d7b49e826b11cd802d88c998aed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "holy-spirit-cathedral-minsk",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "holy-spirit-cathedral-minsk",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -107.3,
+    "baseElevation": 204.86,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 206.26,
+    "siteGrades": [],
+    "planM2": 605,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.942,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "way/538208752",
+          "id": 35184910297584,
+          "areaM2": 569,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338443",
+          "id": 35184719427275,
+          "areaM2": 252,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338480",
+          "id": 35184719427312,
+          "areaM2": 145,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338478",
+          "id": 35184719427310,
+          "areaM2": 131,
+          "covered": 1
+        },
+        {
+          "osm": "way/1214147750",
+          "id": 35185586236582,
+          "areaM2": 97,
+          "covered": 1
+        },
+        {
+          "osm": "way/1212977565",
+          "id": 35185585066397,
+          "areaM2": 96,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338442",
+          "id": 35184719427274,
+          "areaM2": 74,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338451",
+          "id": 35184719427283,
+          "areaM2": 28,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338449",
+          "id": 35184719427281,
+          "areaM2": 26,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338450",
+          "id": 35184719427282,
+          "areaM2": 16,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338455",
+          "id": 35184719427287,
+          "areaM2": 15,
+          "covered": 1
+        },
+        {
+          "osm": "way/347338445",
+          "id": 35184719427277,
+          "areaM2": 7,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.7,
+      "gapP95": -0.83,
+      "gapMax": -0.7,
+      "zeroMin": -3,
+      "zeroP50": -1,
+      "zeroMax": 1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 204.24,
+      "groundAtAnchor": 205.12,
+      "gapP50": -2.68,
+      "gapMax": -0.72,
+      "zeroMin": -2.68,
+      "zeroP50": -0.98,
+      "zeroMax": 0.98,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan looked at: the cathedral covers its mapped outline and parts with overlap 0.942 and an offset of 0.2 m, with the two-tower front to the west-north-west. The viewer removes the same 21 mapped pieces as the cutout names, and the small mapped annexe on the south side stays outside. The hill is not flat here: the open ground rises up to 3.0 m above the model zero on one side (1.0 m in the middle of the range) and falls 1.0 m below it on the other. The foundation is buried by at least 0.70 m all round, so no wall hangs free, but the low plinth on the high side is partly covered by the coarse terrain."
+}

@@ -1,127 +1,236 @@
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/**
+ * Auditorio GNP Seguros (opened as Acrópolis): a black paneled bowl leaning out under a white roof,
+ * with blue portals between black piers, a white entrance box, a broad stair and round concrete towers.
+ * Local +Z faces the main entrance. Measures: site-controls.json and reference-rights/open-review.md.
+ */
+import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import controls from './site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import {
+  abox,
+  quad4,
+  tri,
+} from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import controls from './site-controls.json' with { type: 'json' };
 
-export const surfaces={
-  footing:{slot:'foundation',graph:'concrete_panel',roughness:.89},
-  deck:{slot:'foundation',graph:'concrete_plain',roughness:.92},
-  roof:{slot:'roof',graph:'metal_standing_seam',roughness:.68},
-  frame:{slot:'trim',graph:'metal_painted',roughness:.72},
-  metal:{slot:'trim',graph:'metal_stainless_beadblasted',roughness:.64},
-  window:{slot:'window',graph:'window_grid',roughness:.58},
-  glass:{slot:'window',localRef:'palette:#416276',name:'Blue charcoal arena curtain wall',roughness:.35,metallic:.12},
+export const surfaces = {
+  concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9 },
+  tower: { slot: 'wall', graph: 'concrete_plain', roughness: 0.88 },
+  render: { slot: 'wall', graph: 'plaster_lime', roughness: 0.84 },
+  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.68 },
+  panel: { slot: 'trim', graph: 'metal_painted', roughness: 0.5 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.3, metallic: 0.12 },
 };
-const c=Object.fromEntries(Object.entries({
-  roof:'d9dfdc',trim:'e8edeb',back:'c8cdca',wall:'a4a6a5',concrete:'aeaeaa',landing:'c4c1b9',
-  base:'a3a8aa',glass:'274d60',glassLight:'365a66',glassBright:'436773',door:'375363',silver:'b5c2ca',
-  fascia:'465863',shadow:'394957',ivory:'e2e2d9',white:'e6edf0',
-}).map(([key,value])=>[key,rgb(value)]));
-const {siteGrade,entries,entranceDeck,footing,roofHeight}=controls;
-const ring=siteGrade.map(([x,y,z])=>({p:[x,z],grade:y}));
-const lerp=(a,b,t)=>a+(b-a)*t;
-const mix=(a,b,f)=>a.map((n,i)=>lerp(n,b[i],f));
-const up=[0,1,0], down=[0,-1,0];
-const point=([x,z],r,y)=>[x*r,y,z*r];
-function facing(out,slot,points,tint,wanted) {
-  const n=normalFor(points[0],points[1],points[2]);
-  const dot=n.reduce((d,x,i)=>d+x*wanted[i],0);
-  quad(out,slot,points,dot>=0?n:n.map(v=>-v),tint);
-}
-const flat=y=>()=>y;
-const visor=s=>19.5+1.6*s.p[1]/54;
-const roofEdge=s=>visor(s)+1.22;
-const low=s=>Math.min(entranceDeck-0.18,s.grade+1.26);
-const terrace=s=>Math.max(s.grade+.05,Math.min(entranceDeck-.03,s.grade+.45));
-const upperWall=s=>Math.min(entranceDeck+2.25,Math.max(s.grade+2.16,entranceDeck-.65));
-function band(out,slot,a,b,r0,r1,h0,h1,tint,direction){
-  facing(out,slot,[point(a.p,r0,h0(a)),point(b.p,r0,h0(b)),point(b.p,r1,h1(b)),point(a.p,r1,h1(a))],tint,direction);
-}
-function beam(out,a,b,width,tint) {
-  const dx=b[0]-a[0],dz=b[2]-a[2],hyp=Math.hypot(dx,dz);
-  const along=hyp>1e-8?[-dz/hyp*width,dx/hyp*width]:[width,0];
-  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
-  const ring=p=>corners.map(([x,z])=>[p[0]+along[0]*x+along[1]*z,p[1],p[2]+along[1]*x-along[0]*z]);
-  const start=ring(a),end=ring(b);
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4;
-    const n=normalFor(start[i],end[i],end[j]);
-    quad(out,'frame',[start[i],end[i],end[j],start[j]],n,tint);
+const black = rgb('2c2f32');
+const seam = rgb('5b6165');
+const lattice = rgb('4a4f53');
+const blue = rgb('1f4a94');
+const blueDeep = rgb('163567');
+const dark = rgb('1d2023');
+const cream = rgb('e4dfd0');
+const white = rgb('e6e8ea');
+const whiteShade = rgb('c2c6ca');
+const roofPaint = rgb('dfe3e1');
+const stone = rgb('bdbab1');
+const joint = rgb('8f8d86');
+const paving = rgb('c6c2b8');
+const wallBase = rgb('b5b2a9');
+
+const { center, roofRadius, roofEdge, roofTop, shell, terrace, footing } = controls;
+const portalTop = shell.portalTop[1];
+const shellTop = shell.top[1];
+/** Radius of the leaning shell at a height. */
+const lean = (y) =>
+  shell.portalTop[0] +
+  ((y - portalTop) * (shell.top[0] - shell.portalTop[0])) / (shellTop - portalTop);
+const at = (degrees, r, y) => {
+  const a = (degrees * Math.PI) / 180;
+  return [center[0] + r * Math.sin(a), y, center[1] + r * Math.cos(a)];
+};
+/** A strip round the arena between two (radius, height) circles; angles grow toward +X. */
+function band(out, slot, [a0, a1], step, [r0, y0], [r1, y1], paint) {
+  const count = Math.max(1, Math.round((a1 - a0) / step));
+  for (let i = 0; i < count; i++) {
+    const a = a0 + ((a1 - a0) * i) / count;
+    const b = a0 + ((a1 - a0) * (i + 1)) / count;
+    quad4(out, slot, at(a, r0, y0), at(b, r0, y0), at(b, r1, y1), at(a, r1, y1), paint);
   }
 }
-function bowl(out,tier){
-  const ringSamples=tier===0?ring.filter((_,i)=>i%2===0):ring;
-  const roofs=[2,3,5,8][tier];
-  for(let i=0;i<ringSamples.length;i++) {
-    const a=ringSamples[i], b=ringSamples[(i+1)%ringSamples.length];
-    const outward=[a.p[0]+b.p[0],0,a.p[1]+b.p[1]];
-    const publicFace=(a.p[1]+b.p[1])*.5>42;
-    band(out,'footing',a,b,1,1,flat(footing),terrace,c.wall,outward);
-    band(out,'deck',a,b,1,.865,terrace,low,c.landing,up);
-    band(out,'footing',a,b,.865,.865,low,upperWall,c.concrete,outward);
-    if(tier>=1) {
-      const plinth=s=>lerp(low(s),upperWall(s),.53);
-      band(out,'frame',a,b,.867,.867,plinth,s=>plinth(s)+.10,c.base,outward);
-      const glassBand=s=>lerp(upperWall(s),visor(s),.50);
-      band(out,'glass',a,b,.866,.874,upperWall,glassBand,i%4===0?c.glassBright:c.glass,outward);
-      band(out,'glass',a,b,.874,.88,glassBand,visor,i%5===0?c.glassLight:c.glass,outward);
-      band(out,'metal',a,b,.8805,.881,glassBand,s=>glassBand(s)+.12,c.silver,outward);
-    } else {
-      band(out,'glass',a,b,.866,.88,upperWall,visor,c.glass,outward);
+const all = [0, 360];
+
+function platform(out, tier, step) {
+  const edge = roofRadius + 0.4;
+  band(out, 'concrete', all, step, [edge, footing], [edge, terrace], wallBase);
+  band(out, 'concrete', all, step, [edge, terrace], [40, terrace], paving);
+  // The stair in front of the main entrance.
+  const [x0, x1] = [center[0] - 12, center[0] + 17];
+  const [near, far] = [center[1] + 58.6, center[1] + 50.6];
+  const risers = [2, 5, 10][Math.min(tier, 2)];
+  const run = 3.6;
+  for (let j = 0; j < risers; j++) {
+    const z = near - (run * j) / risers;
+    const y0 = (terrace * j) / risers;
+    const y1 = (terrace * (j + 1)) / risers;
+    const back = j === risers - 1 ? far : near - (run * (j + 1)) / risers;
+    quad4(out, 'concrete', [x0, j ? y0 : footing, z], [x1, j ? y0 : footing, z], [x1, y1, z], [x0, y1, z], j ? wallBase : stone);
+    quad4(out, 'concrete', [x0, y1, z], [x1, y1, z], [x1, y1, back], [x0, y1, back], paving);
+  }
+  for (const [x, turn] of [[x0, 1], [x1, 0]]) {
+    const side = [[x, footing, near], [x, footing, far], [x, terrace, far], [x, terrace, near - run], [x, terrace / risers, near]];
+    const ring = turn ? side.toReversed() : side;
+    for (let k = 1; k < ring.length - 1; k++) tri(out, 'concrete', ring[0], ring[k], ring[k + 1], wallBase);
+  }
+}
+
+/** Half angles of the entrance portal and of its piers, at the terrace and at the portal's head. */
+const pierAngles = [
+  [26, 38.5],
+  [22, 37],
+];
+const pierAxes = [0, 60, 120, 180, 240, 300];
+function shellWall(out, tier, step) {
+  const rows = [1, 3, 12][Math.min(tier, 2)];
+  // The closed ring.
+  band(out, 'panel', all, step, [lean(portalTop), portalTop], [lean(28.2), 28.2], black);
+  band(out, 'panel', all, step, [lean(28.2), 28.2], [lean(shellTop), shellTop], tier > 1 ? lattice : black);
+  band(out, 'panel', all, step, [45.7, portalTop], [lean(portalTop), portalTop], dark);
+  band(out, 'panel', all, step, [lean(shellTop), shellTop], [49.6, shellTop], black);
+  // The piers: each leans with the ring and grows a little narrower upward.
+  for (const [n, axis] of pierAxes.entries()) {
+    const mid = axis + 30;
+    const lowHalf = (pierAngles[0][1] - pierAngles[0][0]) / 2;
+    const highHalf = (pierAngles[1][1] - pierAngles[1][0]) / 2;
+    const shift = (portal) => (n === 0 ? portal : n === 5 ? -portal : 0);
+    const half = (t) => lowHalf + (highHalf - lowHalf) * t;
+    const axisAt = (t) => mid + shift(2.25 - 2.75 * t);
+    const count = [2, 3, 5][Math.min(tier, 2)];
+    const p = (u, t, inset = 0) => {
+      const y = terrace + (portalTop - terrace) * t;
+      return at(axisAt(t) + half(t) * u, lean(y) - inset, y);
+    };
+    for (let i = 0; i < count; i++) {
+      const [u0, u1] = [-1 + (2 * i) / count, -1 + (2 * (i + 1)) / count];
+      quad4(out, 'panel', p(u0, 0), p(u1, 0), p(u1, 1), p(u0, 1), black);
     }
-    band(out,'frame',a,b,.88,1.0,visor,visor,c.shadow,down);
-    band(out,'metal',a,b,1,1,visor,roofEdge,c.trim,outward);
-    if(tier>=2) band(out,'frame',a,b,.992,1, s=>visor(s)+.25,s=>visor(s)+.36,c.fascia,outward);
-    const roofProfile=(s,r)=>lerp(roofHeight,roofEdge(s),Math.pow(r,2));
-    for(let k=0;k<roofs;k++) {
-      const r0=1-k*(.965/roofs),r1=1-(k+1)*(.965/roofs);
-      band(out,'roof',a,b,r0,r1,s=>roofProfile(s,r0),s=>roofProfile(s,r1),i%7===0?c.back:c.roof,up);
+    quad4(out, 'panel', p(-1, 0, 2.2), p(-1, 0), p(-1, 1), p(-1, 1, 1.4), dark);
+    quad4(out, 'panel', p(1, 0), p(1, 0, 2.2), p(1, 1, 1.4), p(1, 1), dark);
+    if (tier < 2) continue;
+    for (let i = 0; i <= count; i++) {
+      const u = -1 + (2 * i) / count;
+      const w = 0.012;
+      const [u0, u1] = [Math.max(-1, u - w), Math.min(1, u + w)];
+      quad4(out, 'panel', p(u0, 0, -0.05), p(u1, 0, -0.05), p(u1, 1, -0.05), p(u0, 1, -0.05), seam);
     }
-    const tip=[0,roofHeight,0];
-    const ar=point(a.p,.035,roofProfile(a,.035)), br=point(b.p,.035,roofProfile(b,.035));
-    const n=normalFor(ar,br,tip);
-    out.addTriangle('roof','rooftop', [ar,br,tip],n[1]>=0?n:n.map(v=>-v),[[0,0],[0,1],[1,0]],c.roof);
-    if ((tier>=1&&i%2===0)||(tier===0&&i%3===0)) {
-      const floor=Math.max(a.grade+.18,low(a));
-      beam(out,point(a.p,.93,floor),point(a.p,.974,visor(a)-.13),tier===0?.45:.34,c.white);
-      if(tier>=2) {
-        beam(out,point(a.p,.882,upperWall(a)+.035),point(a.p,.883,visor(a)-.05),.085,c.silver);
-        if(publicFace){
-          const doorBottom=entranceDeck+.05;
-          const doorTop=doorBottom+3.25;
-          const [left,right]=[.20,.81].map(t=>mix(a.p,b.p,t));
-          facing(out,'window',[point(left,.876,doorBottom),point(right,.876,doorBottom),point(right,.876,doorTop),point(left,.876,doorTop)],c.door,outward);
-        }
+    for (let j = 1; j < 13; j++) {
+      const [t0, t1] = [j / 13, j / 13 + 0.007];
+      for (let i = 0; i < count; i++) {
+        const [u0, u1] = [-1 + (2 * i) / count, -1 + (2 * (i + 1)) / count];
+        quad4(out, 'panel', p(u0, t0, -0.09), p(u1, t0, -0.09), p(u1, t1, -0.09), p(u0, t1, -0.09), seam);
       }
     }
   }
+  // Panel seams on the ring.
+  for (let j = 0; j <= rows; j++) {
+    if (tier === 0) break;
+    const y = portalTop + ((28.2 - portalTop) * j) / rows;
+    const thick = tier > 1 ? 0.1 : 0.2;
+    band(out, 'panel', all, step, [lean(y) + 0.09, y], [lean(y + thick) + 0.09, y + thick], seam);
+  }
+  if (tier < 2) return;
+  const columns = 120;
+  for (let i = 0; i < columns; i++) {
+    const a = (i * 360) / columns;
+    band(out, 'panel', [a - 0.05, a + 0.05], 1, [lean(portalTop) + 0.05, portalTop], [lean(shellTop) + 0.05, shellTop], seam);
+  }
 }
-function forecourt(out,tier){
-  const top=entries.map(([x,,z,back])=>[x,entranceDeck,back-5.52]);
-  const mid=entries.map(([x,,z,back])=>[x,entranceDeck,back]);
-  for(let i=0;i<entries.length-1;i++){
-    const [a,b]=[entries[i].slice(0,3),entries[i+1].slice(0,3)];
-    const [p,q]=[mid[i],mid[i+1]];
-    const [u,v]=[top[i],top[i+1]];
-    facing(out,'deck',[p,q,v,u],c.landing,up);
-    if(tier===0) facing(out,'deck',[a,b,q,p],c.landing,up);
-    else {
-      const steps=tier===1?3:5;
-      for(let j=0;j<steps;j++){
-        const f=j/steps, g=(j+1)/steps;
-        const tread=(from,to,t,elevation)=>[lerp(from[0],to[0],t),lerp(from[1],to[1],elevation),lerp(from[2],to[2],t)];
-        const t0=tread(a,p,f,f),t1=tread(b,q,f,f);
-        const s0=tread(a,p,g,f),s1=tread(b,q,g,f);
-        const r0=tread(a,p,g,g),r1=tread(b,q,g,g);
-        facing(out,'deck',[t0,t1,s1,s0],c.landing,up);
-        facing(out,'footing',[s0,s1,r1,r0],c.concrete,[0,0,1]);
-      }
+
+/** Blue glass behind the portals, the white entrance boxes and the doors. */
+function portals(out, tier, step) {
+  band(out, 'glass', all, step, [40.9, 7.4], [45.7, portalTop], blue);
+  band(out, 'glass', all, step, [40, terrace], [40.9, 7.4], blueDeep);
+  const [cx, cz] = center;
+  const box = (slot, x0, x1, z0, z1, y0, y1, paint) =>
+    abox(out, slot, [cx + x0, y0, cz + z0], [cx + x1, y1, cz + z1], paint, { bottom: y0 > terrace });
+  box('render', -18.4, 18.4, 30, 41.4, terrace, 7.4, whiteShade);
+  box('glass', -13, 9, 41, 41.5, terrace, 4.9, dark);
+  if (tier < 2) box('render', -15.6, 11.6, 41.4, 44.6, 4.9, 7, white);
+  else {
+    box('render', -9.8, 11.6, 41.4, 44.6, 4.9, 7, white);
+    for (const x of [-15.6, -14.1, -12.6, -11.1]) box('render', x, x + 1.05, 41.4, 44.6, 4.9, 7, white);
+    for (let x = -13; x <= 9; x += 2.2) box('panel', x - 0.05, x + 0.05, 41.5, 41.56, terrace, 4.9, seam);
+  }
+  if (tier === 0) return;
+  // The smaller entrances beside the piers.
+  for (const side of [-1, 1]) {
+    const span = (a, b) => (side > 0 ? [a, b] : [-b, -a]);
+    band(out, 'render', span(39, 53), 2.8, [43, terrace], [43, 7.4], white);
+    band(out, 'render', span(39, 53), 2.8, [43, 7.4], [40.9, 7.4], whiteShade);
+    band(out, 'glass', span(45, 49.5), 2.25, [43.06, terrace], [43.06, 4.7], dark);
+  }
+}
+
+function roof(out, tier, step) {
+  band(out, 'render', all, step, [49.6, shellTop - 0.3], [49.6, 30.9], cream);
+  band(out, 'render', all, step, [49.6, 30.9], [roofRadius, roofEdge[0]], cream);
+  band(out, 'render', all, step, [roofRadius, roofEdge[0]], [roofRadius, roofEdge[1]], white);
+  const rings = [2, 3, 6][Math.min(tier, 2)];
+  const height = (r) => roofTop + (roofEdge[1] - roofTop) * (r / roofRadius) ** 2;
+  for (let k = 0; k < rings; k++) {
+    const r0 = roofRadius * (1 - k / rings);
+    const r1 = roofRadius * (1 - (k + 1) / rings);
+    if (k < rings - 1) {
+      band(out, 'roof', all, step, [r0, height(r0)], [r1, height(r1)], roofPaint);
+      continue;
+    }
+    for (let a = 0; a < 360; a += step) {
+      tri(out, 'roof', at(a, r0, height(r0)), at(a + step, r0, height(r0)), at(0, 0, roofTop), roofPaint);
+    }
+  }
+  if (tier === 0) return;
+  // Brackets under the overhang.
+  const every = tier === 1 ? 30 : 15;
+  for (let a = every / 2; a < 360; a += every) {
+    const w = 0.17;
+    const foot = (d) => at(a + d, 50.4, shellTop + 0.05);
+    const head = (d) => at(a + d, roofRadius - 0.35, roofEdge[0] - 0.1);
+    quad4(out, 'render', foot(-w), foot(w), head(w), head(-w), white);
+    for (const s of [-w, w]) {
+      const inner = at(a + s, 49.7, 30.8);
+      const face = [foot(s), head(s), inner];
+      tri(out, 'render', ...(s > 0 ? face : face.toReversed()), white);
     }
   }
 }
-function build(out,tier){bowl(out,tier);forecourt(out,tier);}
-export const buildSkyline=outward(out=>build(out,0), { grade: -14 });
-export const buildDistrict=outward(out=>build(out,1), { grade: -14 });
-export const buildStreet=outward(out=>build(out,2), { grade: -14 });
-export const buildCloseup=outward(out=>build(out,3), { grade: -14 });
+
+/** Round concrete towers beside the entrance front. */
+function towers(out, tier) {
+  const sides = [8, 14, 24][Math.min(tier, 2)];
+  for (const angle of [-62, 62]) {
+    const [cx, , cz] = at(angle, 50, 0);
+    const p = (i, r, y) => {
+      const t = (i / sides) * Math.PI * 2;
+      return [cx + r * Math.sin(t), y, cz + r * Math.cos(t)];
+    };
+    const wall = (r, y0, y1, paint) => {
+      for (let i = 0; i < sides; i++) quad4(out, 'tower', p(i, r, y0), p(i + 1, r, y0), p(i + 1, r, y1), p(i, r, y1), paint);
+    };
+    wall(5, footing, 23.6, stone);
+    for (let i = 0; i < sides; i++) tri(out, 'tower', p(i, 5, 23.6), p(i + 1, 5, 23.6), [cx, 23.6, cz], stone);
+    if (tier > 1) for (let y = 4.4; y < 23; y += 2.75) wall(5.04, y, y + 0.09, joint);
+  }
+}
+
+function build(out, tier) {
+  const step = [15, 9, 5, 3][tier];
+  platform(out, tier, step);
+  shellWall(out, tier, step);
+  portals(out, tier, step);
+  roof(out, tier, step);
+  towers(out, tier);
+}
+const level = (tier, maxTriangles) =>
+  layered(outward((out) => build(out, tier), { grade: -14, maxTriangles }));
+export const buildSkyline = level(0, 1000);
+export const buildDistrict = level(1, 4000);
+export const buildStreet = level(2, 16000);
+export const buildCloseup = level(3, 64000);

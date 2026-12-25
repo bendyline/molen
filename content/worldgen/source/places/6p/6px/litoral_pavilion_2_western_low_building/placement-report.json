@@ -1,196 +1,71 @@
 {
-  "format": "molen/native-placement-review@1",
-  "status": "passed",
-  "asset": "molen.worldgen.structure.litoral_pavilion_2_western_low_building",
-  "placement": "litoral-pavilion-2-western-low-building",
-  "placementHash": "sha256:f28d863c74eaa593a230537f9afb85f2260b3615f575ce5a39370293e8d8e81b",
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.litoral_pavilion_2_western_low_building",
+  "inputHash": "sha256:36f1b5a002c949d76f58da8e4bc7899bd1e6f584410f0050d3164a769ebe6f90",
   "sourceHash": "sha256:1450afd60eac95ede9175fe63c4ec8c85328e7a00a21d5ebbf832c011dee93f9",
   "runtimeHash": "sha256:a0efcd623c6a2af8b6b88a5f8352a3e9d184c01e82169043482de5f8ce8c2c5a",
-  "firstModelCheck": "07ee2e1ebb8b0977",
-  "modelCheck": "07ee2e1ebb8b0977",
-  "reviewedBy": "Codex",
-  "reviewedOn": "2026-12-23",
-  "notes": "The canopy and gray door remain distinct in the corner between the long roofs. Shrubs pierced this roof in the High rear view after lowering the sill. Excluding generated vegetation within its four wall corners clears the roof. Scatter nearby changes and a separate unreviewed roof across the gap still has foliage. The four corners reproduce the original ODbL numerical roof 6792W3X3+MX38 inside OSM way 46012320 v5. The relative display offset is -0.44 m. The largest measured step to the rendered cover is 0.128 m. The original floor, roof, reference point and source terrain remain fixed. This dated exterior is an estimate. Its historical presence, use and absolute level are unverified.",
-  "scope": "Approximate 2023 exterior using original licensed numerical outlines. Four-corner match is a conversion check only. The 3.5 m height is a generic estimate without qualified samples. The closed entry is generic. No evidence of historical use or exact construction is inferred.",
-  "method": "World Explorer with the archived map and terrain in Economy z14 and High z15. Depth probes use the geometry drawn in the native entry frames. The plant exclusion beneath Pavilion 2 western low building affects nearby scatter. Five samples across the modeled door on each of two lines at the wall and 0.30 m out measure the visible sill. Twenty wall controls check support against the raw height field and rendered landcover. No grade or neighboring footprint changes. This checks exterior placement only. It does not certify walkability or access.",
-  "previous": {
-    "placementHash": "sha256:3ef0ed2ea835ea2ad0f29df154bf3951171774bb87cc3dbea5a419f9d7d16067",
-    "review": "sha256:f771729f434483bbc38867e93bbfb0dcd7882bd3d92eda68ac8eba4bfedbeedd",
-    "qa": "sha256:2fcb40a6e22804977a658ae0b711f223d8ee7a3dbd38bdedb87b119f95b2e431"
-  },
-  "references": "sha256:df3dbb76660189ed6f067b8b9f5a5d44b55e673af3c79a80257f00993045e5bf",
-  "offsetM": -0.44,
-  "originalNumericalRecord": "sha256:b8b3e35c881d1630379379e3f209aff3f53ec9d055a35062492a5a41b2948707",
-  "map": {
-    "osm": "way/46012320 v5",
-    "osmHash": "sha256:552d04e94ab444ffc05f5381368361eb416a5db4b8ebdc8e4a5cb493ad549e07",
-    "maximumConversionErrorM": 0.011,
-    "horizontalUncertaintyM": 15,
-    "nearestBody": "litoral_northwest_central_building",
-    "nearestBodyGapM": 0.009,
-    "nearestMappedBuildingM": [
-      32.109,
-      32.087
+  "placementHash": "sha256:ffd29fbe4236d7ec061e3b43393b38c948cbcb31d276d3afa1920671b3c5c3e4",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "litoral-pavilion-2-western-low-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "litoral-pavilion-2-western-low-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 13.9,
+    "baseElevation": 10.05,
+    "groundAtAnchor": 10.05,
+    "siteGrades": [
+      "Litoral Penitentiary, Guayaquil"
     ],
-    "filteredDtmWindow": "sha256:e5164bc718b746fc431e0d57e93bd136b3d58533ebb6cc07e8a244160eae5545",
-    "filteredGroundM": 7.152,
-    "verticalDatum": "EGM2008 EPSG:3855"
-  },
-  "terrain": [
-    {
-      "z": 15,
-      "x": 9107,
-      "y": 16570,
-      "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16570.png",
-      "terrainSha256": "0707423bf56f02562c30ecfb2c0153a52a1a3f731096f410c54e0b0d67be0954",
-      "mapSha256": "863171052c330d5fc176d951051897ab268eea529e8c1a7e9de093f0c633ad43"
+    "planM2": 326,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.504,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 7.8,
+      "buildings": [
+        {
+          "osm": "way/1235550052",
+          "id": 35185607638884,
+          "areaM2": 646,
+          "covered": 0.5
+        }
+      ]
     },
-    {
-      "z": 15,
-      "x": 9107,
-      "y": 16571,
-      "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9107/16571.png",
-      "terrainSha256": "5563326804c70fc7b9448cf52785689177a79e95a314977108602155b59714a7",
-      "mapSha256": "f9442aeb7353bf4911c58680353be56786e147d928c93cbd6f6c50edd23a622e"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
     },
-    {
-      "z": 14,
-      "x": 4553,
-      "y": 8285,
-      "terrainSource": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/4553/8285.png",
-      "terrainSha256": "c5c123b9a2bf696dcd6a026a04312748686f06d632636f1083022a7010195257",
-      "mapSha256": "8f58b5ef8c52e87a226e45ec3c4ba028d1580d2bee305a599f7daa2f936e8db0"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.1,
+      "gapMax": -1.1,
+      "zeroMin": -0.1,
+      "zeroP50": 0,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.05,
+      "groundAtAnchor": 10.05,
+      "gapP50": -1.2,
+      "gapMax": -1.1,
+      "zeroMin": -0.1,
+      "zeroP50": 0,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
     }
-  ],
-  "environment": {
-    "siteGrades": "sha256:b5bb640805bf7667c789294fc4385c8bec2a225fa153e21bf52bf9fe089c1b74",
-    "paving": "sha256:7a30d19cda809d9b46e7af2613597d36700f9516f74a5d582bc17479a7985900",
-    "water": "sha256:4616dbc4ef30a72f145ebe40b890a44b49c3b04e7e3e4cdff664969cd7da9b13"
   },
-  "observations": [
-    {
-      "mode": "Economy",
-      "level": 14,
-      "base": {
-        "capture": "sha256:3d58f55cf3c7c4b8a51f20d97715dd3052f43721505c8a463c2bc241c2d16a37",
-        "images": {
-          "door": "sha256:1343a16df262ac3d8b51e483f2297ab4c5f0b5167a3e51f5ed57555e308f36ef"
-        },
-        "triangles": 152,
-        "datumM": 10.782,
-        "sillAboveCoverM": [
-          0.55,
-          0.568
-        ],
-        "sillAboveSourceFieldM": [
-          0.897,
-          1.002
-        ],
-        "foundationEmbedM": [
-          0.257,
-          1.682
-        ]
-      },
-      "seat": {
-        "capture": "sha256:b1c5f7ca7b1291cb01f05e30ae7414b0b10aec8b28ff1c178e0a2f48a9b7dca8",
-        "images": {
-          "door": "sha256:bc579d0b1ea1031a791b05c92cefd1d7b55444a3ca0ebcb97caa216eb35d2445",
-          "context": "sha256:b4e832d83b23cbec00269a326a868dc2bd752fd0c127479982cf5443671efd64",
-          "axis": "sha256:f88397ec8b7594ea5170cf402af45ebda02b8b4180579d747572a1cf30ca82d5",
-          "rear": "sha256:818ebcb0b01754ba81053d5a4c9dd0b5f60cfced7066c2ff85f33fd68566c955"
-        },
-        "triangles": 152,
-        "datumM": 10.342,
-        "sillAboveCoverM": [
-          0.11,
-          0.128
-        ],
-        "sillAboveSourceFieldM": [
-          0.457,
-          0.562
-        ],
-        "foundationEmbedM": [
-          0.697,
-          2.122
-        ]
-      },
-      "maxGroundMovementM": 0,
-      "beforePlantExclusion": {
-        "capture": "sha256:9ec939f6d1d1d0df269c5b4ad813ddc3a80f9e3ebd017a0f37c9855bb40c48c1",
-        "environment": {
-          "siteGrades": "sha256:b5bb640805bf7667c789294fc4385c8bec2a225fa153e21bf52bf9fe089c1b74",
-          "paving": "sha256:bba2140c21b334566345f74d8914a642bd88c9a867d52576ed3f77cf410a6e06",
-          "water": "sha256:4616dbc4ef30a72f145ebe40b890a44b49c3b04e7e3e4cdff664969cd7da9b13"
-        },
-        "images": [
-          "sha256:b11f098e33b1de08416e8bcd82021fec28a72476716d39cf669ce192fbb4eb4e",
-          "sha256:2d026d1b11d4669756849fb85e6a1c22954411993425be067e9c4cc637254df0",
-          "sha256:a6e25e62c2e67508c2f363f98b11e3137c34161e46aaebc604bbb8689b32b795",
-          "sha256:743f58867b3ec3abc33c95691341309de4219450353dbfd83c7493ad093cdc65"
-        ]
-      }
-    },
-    {
-      "mode": "High",
-      "level": 15,
-      "base": {
-        "capture": "sha256:18b46dbb19b20fbeb1b1a3fe3bade87b51c11d6ad03f026f34fa285570ebacd8",
-        "images": {
-          "door": "sha256:69a7c85784a82694491d875704a4e36497412f060e7ed9ca99cc23ef98bc3703"
-        },
-        "triangles": 152,
-        "datumM": 10.869,
-        "sillAboveCoverM": [
-          0.453,
-          0.534
-        ],
-        "sillAboveSourceFieldM": [
-          0.716,
-          0.82
-        ],
-        "foundationEmbedM": [
-          0.471,
-          1.727
-        ]
-      },
-      "seat": {
-        "capture": "sha256:7a8f273e0eb1e0fb0ca319b490677a23d1698158d4022e33f99b9572a9b64fcb",
-        "images": {
-          "door": "sha256:4b27a0684f474d9885af14e7523e14d192540a3d979febb0157cebc81bcaf233",
-          "context": "sha256:11136059c0f28c724970f2053d5325a218a2d459e328c6cbbb98fc5aedba2fd2",
-          "axis": "sha256:b93b9c2354a839eb652389a3f2ffaf75b3255b41a0d22a4283b687e01365aa9e",
-          "rear": "sha256:be408e7ae7645540872c5a6a7e5aa9fef00a9dd53e525dcadcba7d61721c1487"
-        },
-        "triangles": 152,
-        "datumM": 10.429,
-        "sillAboveCoverM": [
-          0.013,
-          0.094
-        ],
-        "sillAboveSourceFieldM": [
-          0.276,
-          0.38
-        ],
-        "foundationEmbedM": [
-          0.911,
-          2.167
-        ]
-      },
-      "maxGroundMovementM": 0,
-      "beforePlantExclusion": {
-        "capture": "sha256:e5ea10319e6967045a988ffbf3df4d5faa598e1a12c7a1d4828928a902a47ba6",
-        "environment": {
-          "siteGrades": "sha256:b5bb640805bf7667c789294fc4385c8bec2a225fa153e21bf52bf9fe089c1b74",
-          "paving": "sha256:bba2140c21b334566345f74d8914a642bd88c9a867d52576ed3f77cf410a6e06",
-          "water": "sha256:4616dbc4ef30a72f145ebe40b890a44b49c3b04e7e3e4cdff664969cd7da9b13"
-        },
-        "images": [
-          "sha256:71e421b9ceb63e76b00aad45324d250aed03ded450627189de5dbb6c2fb9e838",
-          "sha256:206189b2fc927610cb7df6f580b68d771fade61d3ff1ec44150181c729f1a6a6",
-          "sha256:f5607d2c0ae18f318011ec95325532916391cb3a4e5c783f8a9c544e9ee49c11",
-          "sha256:7c10c41d9f31a2db18ae38c1931ae31231fe1c1fade46b19ef127493f3e84029"
-        ]
-      }
-    }
-  ]
+  "notes": "The building lies in the western half of the mapped way/1235550052 and covers 50% of it; the record now removes the whole mapped building. About a third of the mapped building then has no model on it, mostly at its east end; that is better than a mapped block with this model inside it. Base 1.1 m in the ground on both terrains, east sill 0.35 m above it, road 16 m to the west. The height is now fixed at 10.05 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero -0.1 to 0.1 m, largest gap -1.1 m)."
 }

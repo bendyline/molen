@@ -98,6 +98,8 @@ const sections = {
     [-1.25, -0.46],
   ],
 };
+// Both toes of a bank run this far on below ground, because the open terrain falls away under the southern works.
+const footing = 2.6;
 const majorColor = { masonry: stone, coping: stoneBand, grass: turf, earth: fadedTurf };
 const outerColor = { masonry: dryStone, coping: stoneBand, grass: turf, earth: fadedTurf };
 function renderingRanges(wall, i, len, clearance) {
@@ -122,8 +124,18 @@ function wall(out, name, detail) {
     name === 'westShoulder' || name === 'southRavelin' || name === 'outerCurtain' ? -1 : 1;
   const height = name === 'bastions' ? 6 : name === 'outerCurtain' ? 2.7 : 2.2;
   const colors = name === 'bastions' ? majorColor : outerColor;
-  const profile =
+  const crown =
     detail === 0 && name !== 'bastions' ? section.filter((_, i) => i !== 1 && i !== 3) : section;
+  const [outer, inner] = [crown[0], crown.at(-1)];
+  const [outerFoot, innerFoot] = [
+    [outer[0], outer[1] - footing / height, 'masonry'],
+    [inner[0], inner[1] - footing / height],
+  ];
+  // The far level has no triangles to spare: its toes slope down to the footings.
+  const profile =
+    detail === 0
+      ? [outerFoot, ...crown.slice(1, -1), innerFoot]
+      : [outerFoot, ...crown.slice(0, -1), [...inner, 'earth'], innerFoot];
   const faces = points.map((p, i) =>
     profile.map(([distance, heightFactor]) => {
       const [x, z] = sideAt(points, i, distance, closed, side);
@@ -157,7 +169,7 @@ function wall(out, name, detail) {
       ]) {
         const atOuterEnd = !closed && ((i === 0 && start) || (j === points.length - 1 && !start));
         if (!atOuterEnd && (t === 0 || t === 1)) continue;
-        const edge = faces[i].map((p, m) => step(p, faces[j][m], t));
+        const edge = faces[i].slice(0, detail === 0 ? undefined : -1).map((p, m) => step(p, faces[j][m], t));
         const bottom = [edge.at(-1)[0], edge[0][1] - 0.17, edge.at(-1)[2]];
         for (let m = 0; m < edge.length - 1; m++) {
           const a = edge[m],

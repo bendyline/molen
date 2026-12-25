@@ -1,151 +1,184 @@
-/** Sawtooth black pixels and slope-legged steel supports at the OCAD addition. */
-import { beam, loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+/** A white box with scattered black squares on six pairs of leaning colored steel legs. */
+import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import {
   abox,
   facade,
-  fbox,
   quad4,
   rgb,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import site from './site-controls.json' with { type: 'json' };
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
+import site from './site-controls.json' with { type: 'json' };
 
 export const surfaces = {
-  metal: { slot: 'wall', graph: 'metal_painted', roughness: 0.81, metallic: 0.18 },
-  column: { slot: 'trim', graph: 'metal_painted', roughness: 0.68, metallic: 0.16 },
-  paving: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9, metallic: 0 },
-  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.36, metallic: 0.13 },
+  metal: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.72, metallic: 0.08 },
+  column: { slot: 'trim', graph: 'metal_painted', roughness: 0.55, metallic: 0.12 },
+  glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.3, metallic: 0.15 },
 };
 
-const white = rgb('dedfd4');
-const silver = rgb('c1c4bd');
-const mutedWhite = rgb('d1d1c2');
-const charcoal = rgb('333937');
-const slate = rgb('435052');
-const darkGlass = rgb('465955');
-const paleGlass = rgb('52645f');
-const paving = rgb('a4a293');
-const yellow = rgb('c6a73e');
-const scarlet = rgb('a04b43');
-const blue = rgb('627692');
-const green = rgb('6f8a69');
-const violet = rgb('786b80');
+const white = rgb('eeefec');
+const black = rgb('1d2023');
+const charcoal = rgb('2b2f33');
+const red = rgb('c5262a');
+const panes = ['7f9fb4', '93aab6', '5f8098', '86a3b0'].map(rgb);
+const paint = {
+  yellow: rgb('e3b21c'),
+  lemon: rgb('dcc540'),
+  navy: rgb('232c3b'),
+  purple: rgb('54366d'),
+  white: rgb('e4e4dd'),
+  maroon: rgb('6b2029'),
+  blue: rgb('2d6f9b'),
+};
 
 const table = { left: -42, right: 42, back: -15.5, front: 15.5, soffit: 26, top: 35 };
+// Squares follow a grid of fourteen rows on the published height of nine metres.
 const levels = {
-  skyline: { samples: 0.39, sides: 8, cladding: 0, glass: 3 },
-  district: { samples: 0.65, sides: 12, cladding: 0, glass: 6 },
-  street: { samples: 1, sides: 16, cladding: 20, glass: 11 },
-  closeup: { samples: 1, sides: 22, cladding: 36, glass: 15 },
+  skyline: { grid: 9 / 7, sides: 4, rings: 1 },
+  district: { grid: 9 / 14, sides: 6, rings: 1 },
+  street: { grid: 9 / 14, sides: 12, rings: 3 },
+  closeup: { grid: 9 / 14, sides: 18, rings: 3 },
 };
 
-const legs = [
-  { to: [-31.7, 26.13, 8.45], color: yellow },
-  { to: [-39.1, 26.13, 5.8], color: green },
-  { to: [-23.33, 26.13, 5.8], color: yellow },
-  { to: [-9.5, 26.13, 10.65], color: charcoal },
-  { to: [6.0, 26.13, 7.1], color: yellow },
-  { to: [-6.6, 26.13, 9.5], color: scarlet },
-  { to: [20.3, 26.13, 9.4], color: blue },
-  { to: [15.7, 26.13, 6.2], color: yellow },
-  { to: [-19.2, 26.13, -10.9], color: charcoal },
-  { to: [-35.1, 26.13, -5.52], color: yellow },
-  { to: [35.1, 26.13, -7.8], color: violet },
-  { to: [25.4, 26.13, -13.02], color: green },
-];
-
-function supports(out, options) {
-  const ring = ([x, y, z], radius) =>
-    Array.from({ length: options.sides }, (_, i) => {
-      const a = (-2 * Math.PI * i) / options.sides;
-      return [x + radius * Math.cos(a), y, z + radius * Math.sin(a)];
-    });
-  for (const [index, { to, color }] of legs.entries()) {
-    const { bottom, pad } = site.footings[index];
-    const [x, , z] = bottom;
-    if (pad) abox(out, 'paving', [x - .64, pad[0], z - .62], [x + .64, pad[1], z + .62], paving);
-    loft(out, 'column', [ring(bottom, pad ? .55 : .45), ring(to, .34)], color, { cap: false });
-  }
+/** Repeatable value from 0 to 1 for one grid cell. */
+function noise(i, j, k) {
+  let h = (i * 374761393 + j * 668265263 + k * 1274126177) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1103515245) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 2654435761) >>> 0;
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 }
 
-function pixellate(out, F, run, index, options) {
-  const columns = Math.max(3, Math.round(run * 0.88 * options.samples));
-  const pitch = run / columns;
-  const rows = 7;
-  const step = (table.top - table.soffit - 0.75) / rows;
-  for (let row = 0; row < rows; row++) {
-    for (let n = 0; n < columns; n++) {
-      const value = (n * 19 + row * 23 + n * n * 9 + index * 31) % 49;
-      if (value > 13) continue;
-      const stripe = (value % 3 === 0 ? 1.85 : 0.82) * pitch;
-      const x = (n + 0.07) * pitch;
-      const y = table.soffit + 0.3 + row * step;
-      const right = Math.min(run - 0.045, x + stripe);
-      if (right <= x) continue;
-      const top = Math.min(34.94, y + step * (value % 5 === 0 ? 1.64 : 0.85));
-      const u = 0.008 + (value % 4) * 0.005;
-      quad4(
-        out,
-        'metal',
-        F.P(x, y, u),
-        F.P(right, y, u),
-        F.P(right, top, u),
-        F.P(x, top, u),
-        value % 7 === 0 ? slate : charcoal,
-      );
-    }
-  }
-  if (options.cladding) {
-    for (let i = 1; i < options.cladding; i++) {
-      const u = (run * i) / options.cladding;
-      fbox(out, 'metal', F, u - 0.014, u + 0.014, 26.035, 34.94, 0.002, 0.019, silver);
-    }
-  }
-  if (index % 2 === 0)
-    for (const y of [28.0, 31.96])
-      for (let i = 0; i < options.glass; i++) {
-        const stride = run / options.glass;
-        const x = (i + 0.4) * stride + ((7 * i + index) % 8) * 0.11;
-        const width = 1.02 + ((3 * i + index) % 4) * 0.31;
-        fbox(
-          out,
-          'glass',
-          F,
-          x,
-          x + width,
-          y,
-          y + 1.56,
-          0.025,
-          0.042,
-          i % 4 === 0 ? paleGlass : darkGlass,
-        );
+/**
+ * Scatters black squares over a rectangle that P(u, v, offset) describes, after the windows.
+ * Squares seldom touch along an edge, as on the building.
+ */
+function squares(out, P, width, height, grid, index, windows, share) {
+  const columns = Math.round(width / grid),
+    rows = Math.round(height / grid);
+  const du = width / columns,
+    dv = height / rows;
+  const taken = Array.from({ length: rows }, () => new Uint8Array(columns));
+  const free = (i, j, w, h) => {
+    for (let y = j; y < j + h; y++)
+      for (let x = i; x < i + w; x++) if (y >= rows || x >= columns || taken[y][x]) return false;
+    return true;
+  };
+  const put = (slot, i, j, w, h, tint, gap = 0) => {
+    for (let y = j; y < j + h; y++) for (let x = i; x < i + w; x++) taken[y][x] = 1;
+    const [a, b, c, d] = [i * du + gap, (i + w) * du - gap, j * dv + gap, (j + h) * dv - gap];
+    quad4(out, slot, P(a, c), P(b, c), P(b, d), P(a, d), tint);
+  };
+  // Two storeys of windows of several sizes: mostly two cells square, some single, some tall.
+  if (windows) {
+    const step = grid > 1 ? 4 : 6;
+    for (const [storey, row] of (grid > 1 ? [1, 4] : [3, 9]).entries())
+      for (let i = 1; i < columns - 2; i += step) {
+        const n = noise(i, row, index + 11),
+          m = noise(i, row, index + 29);
+        const at = i + Math.floor(m * (step - 2)),
+          lift = grid > 1 ? 0 : Math.floor(noise(i, row, index + 43) * 3) - 1;
+        const [w, h] = grid > 1 ? [1, 1] : n < 0.56 ? [2, 2] : n < 0.78 ? [1, 1] : n < 0.9 ? [1, 2] : [1, 3];
+        if (free(at, row + lift, w, h))
+          put('glass', at, row + lift, w, h, panes[Math.floor(m * 97 + storey) % panes.length], 0.04);
       }
+  }
+  for (let j = 0; j < rows; j++)
+    for (let i = 0; i < columns; i++) {
+      if (taken[j][i]) continue;
+      const beside = (i && taken[j][i - 1] === 1) || (j && taken[j - 1][i] === 1);
+      if (noise(i, j, index) > (beside ? share * 0.3 : share * 1.25)) continue;
+      const n = noise(i, j, index + 71);
+      const [w, h] = n < 0.07 && free(i, j, 2, 1) ? [2, 1] : n > 0.95 && free(i, j, 1, 2) ? [1, 2] : [1, 1];
+      put('metal', i, j, w, h, black);
+    }
 }
 
-function tabletop(out, options) {
+function tabletop(out, { grid }) {
   const { left, right, back, front, soffit, top } = table;
   abox(out, 'metal', [left, soffit, back], [right, top, front], white);
-  abox(
-    out,
-    'metal',
-    [left + 0.03, soffit - 0.012, back + 0.03],
-    [right - 0.03, soffit + 0.09, front - 0.03],
-    silver,
-  );
+  const height = top - soffit;
   const faces = [
     [facade([left, front], [1, 0]), right - left],
     [facade([right, front], [0, -1]), front - back],
     [facade([right, back], [-1, 0]), right - left],
     [facade([left, back], [0, 1]), front - back],
   ];
-  for (const [index, [F, width]] of faces.entries()) pixellate(out, F, width, index, options);
-  abox(out, 'metal', [4.3, 34.06, -5.45], [17.1, 34.996, 8.2], mutedWhite);
+  for (const [index, [F, width]] of faces.entries())
+    squares(out, (u, v) => F.P(u, soffit + v, 0.035), width, height, grid, index + 1, true, 0.14);
+  squares(
+    out,
+    (u, v) => [left + u, soffit - 0.035, back + v],
+    right - left,
+    front - back,
+    grid,
+    7,
+    false,
+    0.085,
+  );
 }
 
+/** Round steel leg, thickest in its lower half and narrow at the top, like a pencil. */
+function leg(out, foot, head, color, { sides, rings }) {
+  const at = (t, r) =>
+    Array.from({ length: sides }, (_, i) => {
+      const a = (-2 * Math.PI * (i + 0.5)) / sides;
+      return [
+        foot[0] + (head[0] - foot[0]) * t + r * Math.cos(a),
+        foot[1] + (head[1] - foot[1]) * t,
+        foot[2] + (head[2] - foot[2]) * t + r * Math.sin(a),
+      ];
+    });
+  const profile =
+    rings > 1
+      ? [
+          [0, 0.4],
+          [0.16, 0.52],
+          [0.8, 0.5],
+          [1, 0.3],
+        ]
+      : [
+          [0, 0.5],
+          [1, 0.4],
+        ];
+  loft(
+    out,
+    'column',
+    profile.map(([t, r]) => at(t, r)),
+    color,
+    { cap: false },
+  );
+}
+
+function supports(out, options) {
+  for (const { top, legs } of site.pairs)
+    for (const { foot, color } of legs) {
+      // The two heads of a pair stand side by side just under the box.
+      const [dx, dz] = [foot[0] - top[0], foot[2] - top[1]],
+        h = Math.hypot(dx, dz);
+      leg(
+        out,
+        foot,
+        [top[0] + (dx / h) * 0.36, table.soffit + 0.15, top[1] + (dz / h) * 0.36],
+        paint[color],
+        options,
+      );
+    }
+}
+
+/** Dark lift core up to the box, a low dark plant room on the campus roof, and the red stair between them. */
 function connectors(out) {
-  const ring = (y) => site.core.map(([x, z]) => [x, y, z]);
-  loft(out, 'metal', [ring(12.85), ring(26.25)], charcoal);
-  beam(out, 'column', [-7.49, 13.1, 9.6], [-1.37, 26.24, 9.6], 4.4, 1.35, scarlet);
+  const { core, plant, stair } = site;
+  abox(out, 'metal', core.min, core.max, charcoal);
+  abox(out, 'metal', plant.min, plant.max, charcoal);
+  const { low, high, width, depth } = stair;
+  const p = (end, y, z) => [end[0], end[1] + y * depth, end[2] + (z - 0.5) * width];
+  const quad = (a, b, c, d) => quad4(out, 'column', a, b, c, d, red);
+  // low is the south wall of the campus building, high lies inside the box.
+  quad(p(high, 0, 1), p(low, 0, 1), p(low, 1, 1), p(high, 1, 1));
+  quad(p(low, 0, 0), p(high, 0, 0), p(high, 1, 0), p(low, 1, 0));
+  quad(p(high, 1, 1), p(low, 1, 1), p(low, 1, 0), p(high, 1, 0));
+  quad(p(high, 0, 0), p(low, 0, 0), p(low, 0, 1), p(high, 0, 1));
+  quad(p(high, 0, 0), p(high, 0, 1), p(high, 1, 1), p(high, 1, 0));
+  quad(p(low, 0, 1), p(low, 0, 0), p(low, 1, 0), p(low, 1, 1));
 }
 
 function build(out, options) {

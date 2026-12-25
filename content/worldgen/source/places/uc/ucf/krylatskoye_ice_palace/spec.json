@@ -9,29 +9,29 @@
     "longitude": 37.43567135000001,
     "latitude": 55.766863400000005
   },
-  "visualBrief": "A broad fan-shaped skating hall with silver radial roof, blue crescent canopy, raised spectator bridges and a separate 70 m rear pylon.",
+  "visualBrief": "A fan-shaped skating hall 262 m wide. Its high front has a gallery behind round concrete columns, a band of silver louvres and a canopy of deep blue glass on V-shaped struts; straight white stairs and footbridges lead to the entrance deck. The roof hangs from a cable pylon at the rear.",
   "size": [
-    285.94740295410156,
-    70,
-    211.0623893737793
+    282.4085235595703,
+    76,
+    194.97806930541992
   ],
   "actualBounds": {
     "min": [
-      -149.9497528076172,
+      -151.1585235595703,
       0,
       -44.79999923706055
     ],
     "max": [
-      135.99765014648438,
-      70,
-      166.26239013671875
+      131.25,
+      76,
+      150.17807006835938
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X along the long glazed hall",
     "front": "+Z toward the convex glazed apron",
-    "origin": "Ground at the fitted arena fan center and raised approach axis"
+    "origin": "Car park level at the arena fan center"
   },
   "sourceFacts": {
     "completedYear": 2004,
@@ -40,11 +40,14 @@
     "publishedRadialRoofSpanMeters": 117,
     "publishedSupportPylonMeters": 70,
     "mappedHallWidthMeters": 262.5,
-    "measuredPedestrianBridges": 4
+    "mappedPedestrianBridges": 4,
+    "measuredColumnSpacingMeters": 10.6,
+    "measuredCanopyEdgeOverDeckMeters": 29.9,
+    "modelTopWithAerialMeters": 76
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -59,21 +62,22 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://archi.ru/projects/russia/512/krytyi-konkobezhnyi-centr-v-krylatskom",
-    "https://life.ru/p/1486368",
-    "https://gogototour.com/ru/place/ice-palace-krylatskoye/",
-    "https://whc.unesco.org/en/statesparties/RU/"
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-13_-_Krylatskoe_Ice_Palace_-_Photo_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015-03-14_-_Krylatskoe_Ice_Palace_-_Photo_12.jpg",
+    "https://www.openstreetmap.org/way/37759694",
+    "https://archi.ru/projects/russia/512/krytyi-konkobezhnyi-centr-v-krylatskom"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -83,58 +87,75 @@
     ],
     "heading": -0.810669478059698,
     "groundModelY": 0,
-    "source": "https://www.mospromstroy.com/skating/",
-    "note": "The measured fan-shaped enclosure and support pylon face the second-level spectator gallery and bridge approaches on the pond side.",
+    "source": "https://www.openstreetmap.org/way/37759694",
+    "note": "The edge of the canopy follows the mapped outline of the hall and its convex front faces northeast. The entrance deck lies 6.5 m above the car park level; the four mapped footbridges slope from it to the outer ground.",
     "datum": "sea-level",
     "elevation": 123.5
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The signed preview covers the visible arena, pylon, site approaches and gallery. Fine roof cladding and the relative bridge deck details are reconstructed from plans and photos."
+    "Heights and the column spacing come from five photographs of the front and its southeast flank, solved together on the mapped outline, with errors of about 1 m. The other flank repeats them in mirror image.",
+    "No open photograph shows the rear, the roof from above or the foot of the pylon. The rear facade, the two pylon legs, the number of cables and the curve of the hanging roof are estimates; the published pylon height is 70 m.",
+    "The terrain data smooths the sunken car park, so the lower storey is partly under ground at the front and the footbridges slope where the real ones are level.",
+    "Advertising, lettering, flags, lamps, fences and the detached service buildings are left out."
   ],
   "qaCameras": [
     {
-      "name": "glazed-entrance",
+      "name": "bridge-to-the-entrance",
       "position": [
-        54,
-        8,
-        135
+        -25.7,
+        8.1,
+        152
       ],
       "lookAt": [
-        1,
+        -10.7,
         22,
-        1
+        3
       ],
-      "fov": 57
+      "fov": 77
     },
     {
-      "name": "cable-profile",
+      "name": "flank-from-the-forecourt",
       "position": [
-        147,
-        37,
-        -75
+        -125,
+        8.2,
+        159
       ],
       "lookAt": [
-        -1,
+        -45,
         30,
-        -13
+        95
       ],
-      "fov": 49
+      "fov": 74
     },
     {
-      "name": "roof-aerial",
+      "name": "rear-and-pylon",
       "position": [
+        -135,
+        60,
+        -170
+      ],
+      "lookAt": [
+        0,
         26,
-        185,
-        89
+        20
+      ],
+      "fov": 60
+    },
+    {
+      "name": "roof-from-above",
+      "position": [
+        60,
+        190,
+        210
       ],
       "lookAt": [
         0,
         10,
-        -3
+        25
       ],
-      "fov": 55
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -151,9 +172,9 @@
       },
       "wall": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.8,
-        "metallic": 0
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.12
       },
       "roof": {
         "slot": "roof",
@@ -163,28 +184,28 @@
       },
       "trim": {
         "slot": "trim",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.53,
+        "graph": "metal_painted",
+        "roughness": 0.52,
         "metallic": 0.18
       },
-      "stay": {
+      "tube": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.51,
-        "metallic": 0.12
+        "roughness": 0.48,
+        "metallic": 0.2
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#577582",
-        "name": "slate-blue spectator glazing",
+        "localRef": "palette:#ffffff",
+        "name": "grey-green facade glazing",
         "roughness": 0.27,
         "metallic": 0.18
       },
       "canopy": {
         "slot": "roof",
-        "localRef": "palette:#527e9c",
-        "name": "blue glazed perimeter canopy",
-        "roughness": 0.36,
+        "localRef": "palette:#ffffff",
+        "name": "deep blue canopy glass",
+        "roughness": 0.3,
         "metallic": 0.12,
         "doubleSided": true,
         "alphaMode": "BLEND",
@@ -192,7 +213,7 @@
           1,
           1,
           1,
-          0.7
+          0.82
         ]
       }
     },
@@ -209,9 +230,9 @@
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.8,
-            "metallic": 0
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.12
           },
           "roof": {
             "slot": "roof",
@@ -221,28 +242,28 @@
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.53,
+            "graph": "metal_painted",
+            "roughness": 0.52,
             "metallic": 0.18
           },
-          "stay": {
+          "tube": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.51,
-            "metallic": 0.12
+            "roughness": 0.48,
+            "metallic": 0.2
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#577582",
-            "name": "slate-blue spectator glazing",
+            "localRef": "palette:#ffffff",
+            "name": "grey-green facade glazing",
             "roughness": 0.27,
             "metallic": 0.18
           },
           "canopy": {
             "slot": "roof",
-            "localRef": "palette:#527e9c",
-            "name": "blue glazed perimeter canopy",
-            "roughness": 0.36,
+            "localRef": "palette:#ffffff",
+            "name": "deep blue canopy glass",
+            "roughness": 0.3,
             "metallic": 0.12,
             "doubleSided": true,
             "alphaMode": "BLEND",
@@ -250,7 +271,7 @@
               1,
               1,
               1,
-              0.7
+              0.82
             ]
           }
         }
@@ -261,10 +282,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8174,
-    "vertices": 16390,
-    "materials": 7,
-    "bytes": 692252,
-    "sha256": "sha256:6c006124aa9db72c1070d6ff4ee559f6f1db21b59ef1854b7d06bfae96ba67e7"
+    "triangles": 13175,
+    "vertices": 26483,
+    "materials": 6,
+    "bytes": 1115108,
+    "sha256": "sha256:db89cf8a18af400d80e186cddb4f259c0f5882e4befb11cc6acf0903087a804a"
   }
 }

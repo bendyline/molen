@@ -1,17 +1,15 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.c09_brooklyn_bridge",
-  "inputHash": "sha256:ba9bf3594c3286bbeabc98cf182b0743124dd0f54d6e3052480a1c6bf96acec6",
-  "sourceHash": "sha256:26016e61470dd3c4def350071871a26ee61e0727b8dbe2078f47bf403568e55b",
-  "runtimeHash": "sha256:6278d7ff103b485b031d412cd271b92af31cc400dec2efec15825e50a8b8ad3c",
+  "inputHash": "sha256:7651def70522ae13c29d299d6064a077bc0ff0b1327278b82af6faf7558138da",
+  "sourceHash": "sha256:3e89456154067e17b66e14767c9c711511d739010dd9e52ed3147a5fe2726598",
+  "runtimeHash": "sha256:648a09356329c71f159d3b1675e5530902ca500378b94302ecc85de521cd21b8",
   "reviewGroundY": 0,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:ff7b233279e30b338e810727dccbe2237a94ae2ec2b29859d3f3e8ffba0678c0",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:7e3bdb435195c52c6c0fdb86a7938bc98c048d5f4214d1ee8fc5cabd82b6fc3a",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:b64b08812300896d2e6af8930005f28ea09baad3f79baf889ed3fa6a25f9976d",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_limestone": {
       "path": "materials/stone_limestone.matgraph.json",
@@ -24,629 +22,565 @@
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.wood_plain": {
+      "path": "materials/wood_plain.matgraph.json",
+      "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:a92268d416bd79302e9027a1f3110eda9660c8ac37f1bd8027d1d592458904b5",
+      "hash": "sha256:b8009d9c7b300fc589759c5424c4a44e57512858b4b7c845f5bc6e3932309727",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:44964b147207d3c98e6fbd6d688ca3befc4f935ef998672f4ceaa522dcf11cbe",
+      "hash": "sha256:5ea1119f547b1aaf77de38103996c5eb1fccd5bf8b8318c8fb7641330f1587d6",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:ae435a789aeb03d74f6f9f02a132219178a9d3b6e0dc5779c422c5460e3da49e",
+      "hash": "sha256:a99e79390ecd3a3ffc7bd00ee980772ac88d6c5ed36be603ea8d4f8c4f837b5b",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d057697b0fa2298d976763c0e5d8ed7e6991f827b6336f549e24357f33c2efc4",
+      "hash": "sha256:a9847ab92bfae12055d34bcdeab0e9dc1c7ab106c389ee51058ba6b4423d0a8e",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
       "path": "shots/shared/overview.png",
-      "hash": "sha256:c939515c64474ae57c9677f407ca9d09fa2063c0eb96550e63be8f64f7a580fa",
+      "hash": "sha256:dad3fa4ce145dc734b769c7cd5fc3b823555ac67ff61bc2e6860a251801a5f8a",
       "camera": {
         "name": "overview",
         "position": [
-          -1044.9074646881081,
-          441.072,
-          1300.7850731173182
+          -997.06,
+          230,
+          51.68
         ],
         "lookAt": [
-          -3.861980000000017,
-          24.388999999999996,
-          3.695400500000005
+          5,
+          35,
+          1.59
         ],
-        "fov": 48
+        "fov": 62
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
+      }
+    },
+    {
+      "path": "shots/shared/side-view.png",
+      "hash": "sha256:c39f2410516be4122526e5bd1140232fe0a999f06fffd02ed643fa8346b85298",
+      "camera": {
+        "name": "side-view",
+        "position": [
+          -646.56,
+          30,
+          622.45
+        ],
+        "lookAt": [
+          5,
+          45,
+          1.59
+        ],
+        "fov": 72
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 6,
+        "triangles": 48422,
+        "bounds": {
+          "min": [
+            -620.7383422851562,
+            -3,
+            -654.1528930664062
+          ],
+          "max": [
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
+          ]
+        },
+        "reviewGroundY": 0,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
+        },
+        "loads": [
+          "molen.worldgen.structure.c09_brooklyn_bridge"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
       "path": "shots/shared/span-detail.png",
-      "hash": "sha256:7554d64a806a57ca43c4a88726756c4a6e190f3b66868f45f31f94fdde243be3",
+      "hash": "sha256:b5fa9fc7e6960179ddbb1fc089e977f9ab793789d5f56938016d0fd8f60dcea1",
       "camera": {
         "name": "span-detail",
         "position": [
-          -131.73521943989417,
-          59.300999999999995,
-          514.0249393027892
+          -136.21,
+          22,
+          -8.89
         ],
         "lookAt": [
-          -3.861980000000017,
-          26.912,
-          3.695400500000005
+          -148.63,
+          48,
+          -168.33
         ],
-        "fov": 52
+        "fov": 60
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
       "path": "shots/shared/deck-level.png",
-      "hash": "sha256:fda2d1c86711fd1092ba31fafdc8ff2f679abf1b2745cc23e3cf6f90bff20786",
+      "hash": "sha256:37669a86a89b0d7729512a6f4ccc2f2dc51efaad5457e4916143151cf2558122",
       "camera": {
         "name": "deck-level",
         "position": [
-          -385.19597137601085,
-          50.1,
-          -156.32189477710583
+          -97.1,
+          48.2,
+          -105.55
         ],
         "lookAt": [
-          -3.861980000000017,
-          42.550000000000004,
-          3.695400500000005
+          -162.98,
+          56,
+          -174.69
         ],
-        "fov": 61
+        "fov": 55
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 6,
-        "renderedTriangles": 7490
+        "draws": 7,
+        "renderedTriangles": 48424
       }
     },
     {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:8c8b309c1e9a795329ba90132309967bd260bf1ed31f7c9ffce6575b62a7f7e4",
+      "path": "shots/shared/approach.png",
+      "hash": "sha256:37a8124129a8bf22405f1da54ac3f1d0cff1b38206b7004309a4b27b3a3c486c",
       "camera": {
-        "name": "placement",
-        "placement": true
+        "name": "approach",
+        "position": [
+          329.44,
+          16,
+          479.78
+        ],
+        "lookAt": [
+          453.23,
+          16,
+          479.23
+        ],
+        "fov": 62
       },
       "state": {
         "asset": "molen.worldgen.structure.c09_brooklyn_bridge",
-        "mode": "geographic-flat-terrain",
-        "placementId": "c09-brooklyn-bridge",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -678.1189881348982,
           0,
-          -670.5915736802854
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 7488,
+        "meshes": 6,
+        "triangles": 48422,
         "bounds": {
           "min": [
-            -639.7648926759139,
+            -620.7383422851562,
             -3,
-            -660.0311278947629
+            -654.1528930664062
           ],
           "max": [
-            632.0409239744768,
-            84.40875244140625,
-            667.4219761244021
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -639.764892578125,
-            -3,
-            -660.0311279296875
-          ],
-          "max": [
-            632.0408935546875,
-            84.40875244140625,
-            667.4219360351562
+            557.0982055664062,
+            84.80000305175781,
+            577.50537109375
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "48fccea9-79fd-48ce-bb11-c57bd5eb4aea",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4917c029-705f-4ae6-8470-31e372049e35",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "c50d04d3-54fc-43b2-a0a6-b4c27ebe8a5d"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "38fc8f3d-ad3a-4761-9899-c24351db91fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "be33180f-7bd7-4acb-910a-a89c56f3368a",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "4889febf-3d58-49e2-a75b-13b958e7c2b5",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "005f14e2-a088-4839-86fd-64d82e088e4e"
         },
         "loads": [
           "molen.worldgen.structure.c09_brooklyn_bridge"
         ],
-        "selectionBounds": [
-          -74.00443573662108,
-          40.69960984065462,
-          -73.98845579260805,
-          40.71172375415461
-        ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "c09-brooklyn-bridge"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
+          "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.concrete_plain": 1,
           "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.wood_plain": 1
         },
         "draws": 7,
-        "renderedTriangles": 7490
+        "renderedTriangles": 48424
       }
     }
   ],

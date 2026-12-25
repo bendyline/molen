@@ -262,7 +262,7 @@ function enclosure(out, lod) {
   stoneRing(out, gatehouse, -4.1, 10.52, color.gate);
   stoneRing(out, ward, -3.12, 6.82, color.wall);
   stoneRing(out, barbican, -4.28, 5.42, color.gate);
-  stoneRing(out, bastion, -1.6, 3.98, color.wall);
+  stoneRing(out, bastion, -2.7, 3.98, color.wall);
   for (const [perimeter, h] of [
     [gatehouse, 10.52],
     [barbican, 5.42],
@@ -359,6 +359,7 @@ export const castleModel = {
   },
   buildingCutout: {
     outline: curtain,
+    outlines: [curtain, barbican, bastion],
     minimumCoverage: 0.92,
     basis: 'Mapped curtain footprint surrounds the castle mass and gate structures.',
   },

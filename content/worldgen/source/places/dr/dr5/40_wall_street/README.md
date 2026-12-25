@@ -16,11 +16,11 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-15,780 triangles; 39,788 vertices; 4 material groups; 1,624,528 bytes. Native bounds: -35.914, 0.000, -30.328 to 35.914, 282.550, 30.328. Source hash: `sha256:b0a2d2adfd5c440ce75290b51fa5a08aabd26b4b888da2d53f39f653c76f79ec`.
+15,780 triangles; 39,788 vertices; 4 material groups; 1,624,544 bytes. Native bounds: -35.914, -1.800, -30.328 to 35.914, 282.550, 30.328. Source hash: `sha256:618a69207496db92bb2399823f4298279777d179829fa0a2eece28541103efb1`.
 
 {"up":"+Y","longitudinal":"+X southeast","front":"+Z southwest Wall Street","origin":"Ground-level mapped plot center at bank street datum"}
 
-Fresh OSM API on 2026-10-10 confirms unchanged exact Q218305 whole outline 278042253 and twenty-nine separately retained mapped parts, including roof 286057109. Signed heading -0.668872591958 retained: native +X southeast, +Z southwest. Wall Street facade is +Z south/southwest; the longer Pine Street pavilion is -Z north/northeast. Shaft remains east of plot center. Roof rectangle supplies its signed copper-pyramid frame. Ground Y=0 is bank street datum. LPC Pine/Wall elevations and cadastral plan support these asymmetric sides. Mapped part heights are estimates rather than surveyed storey sections. Accept 2 m footprint / 1 degree reconstruction allowance; automatic footprint replacement disabled. Local slope and door thresholds are unmeasured.
+Fresh OSM API on 2026-10-10 confirms unchanged exact Q218305 whole outline 278042253 and twenty-nine separately retained mapped parts, including roof 286057109. Signed heading -0.668872591958 retained: native +X southeast, +Z southwest. Wall Street facade is +Z south/southwest; the longer Pine Street pavilion is -Z north/northeast. Shaft remains east of plot center. Roof rectangle supplies its signed copper-pyramid frame. Ground Y=0 is bank street datum. LPC Pine/Wall elevations and cadastral plan support these asymmetric sides. Mapped part heights are estimates rather than surveyed storey sections. Accept 2 m footprint / 1 degree reconstruction allowance; the placement removes the mapped building (replaceFootprint, on since 24 December 2026). The base goes 1.8 m below Y=0, because Wall Street lies lower than the middle of the block. Door thresholds are unmeasured.
 
 ## Reproduce
 

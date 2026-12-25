@@ -6,14 +6,14 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 85.143886,
-    "latitude": 25.621935
+    "longitude": 85.143881,
+    "latitude": 25.6219269
   },
-  "visualBrief": "Tall ivory and red sandstone civic gateway. Open central arch with flanking passages. Broad steps, round heraldic motifs and a stupa-like lion crown.",
+  "visualBrief": "A cream stone gate, 32 m high with its steps, with red sandstone bands and inscribed panels. A great horseshoe arch on round red columns stands between two small arched rooms; an attic, a low dome and a dark lion capital stand on top.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the landward facade with a provisional south-southeast yaw.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z looks south by west, the landward side with the words of Buddha and Ashoka. +X is the east end.",
+    "origin": "Middle of the gate at the foot of the steps."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 32,
@@ -21,31 +21,23 @@
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
-    "https://bsdma.bihar.gov.in/en/monument/Sabhyata-Dwar",
-    "https://en.wikipedia.org/wiki/Sabhyata_Dwar",
-    "https://whc.unesco.org/en/statesparties/IN",
-    "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/menus/Tourist_Destinationmenu.pdf#page=6",
-    "https://commons.wikimedia.org/wiki/File:Sabhyata_Dwar_,patna.jpg"
+    "https://www.openstreetmap.org/way/875652132",
+    "https://commons.wikimedia.org/wiki/File:Sabhyatadwarpatna.png",
+    "https://commons.wikimedia.org/wiki/File:Sabhyata_Dwar_,patna.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sabhyata_Dwar,patna.jpg",
+    "https://bsdma.bihar.gov.in/en/monument/Sabhyata-Dwar"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      85.143886,
-      25.621935
+      85.143881,
+      25.6219269
     ],
-    "heading": 0.4886921905584123,
+    "heading": -0.2677,
     "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/875652132",
     "sourceDocument": "site-reference.json",
-    "source": "https://en.wikipedia.org/wiki/Sabhyata_Dwar",
-    "terrainReference": {
-      "anchor": [
-        85.143886,
-        25.621935
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "The published structure coordinate identifies the gate inside the larger convention precinct. A southeast frontal photo confirms the general landward view; the exact yaw and outer stair limits need survey."
+    "note": "OpenStreetMap way 875652132 is the outline of the gate, 24.5 by 7 m. The anchor is its middle and its long sides give the heading: +Z looks south by west, away from the river. A photograph with a position from the southeast was solved against the outline; its camera then stands within 4 m of the recorded position."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,17 +61,10 @@
             "roughness": 0.92,
             "metallic": 0
           },
-          "limestone": {
-            "graph": "stone_limestone",
+          "plain": {
+            "localRef": "palette:#ffffff",
             "slot": "wall",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "crown": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.58,
-            "metallic": 0.26
+            "roughness": 0.92
           }
         }
       }
@@ -88,84 +73,86 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "Opening geometry follows official front photography. Capital sculpture and inscriptions are represented by simplified architectural massing; the plaza and grounds are excluded."
+    "The length and depth of the steps are estimates; the photographs cut them off or hide them behind a hedge.",
+    "The river side repeats the landward side. The inscriptions are drawn as plain strokes and cannot be read.",
+    "The relief inside the great passage and the lions of the capital are simplified."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "landward-side",
       "position": [
-        29,
-        33,
-        55
+        0.3,
+        8.3,
+        33
       ],
       "lookAt": [
         0,
         15,
         0
       ],
-      "fov": 43
+      "fov": 64
     },
     {
-      "name": "street-front",
+      "name": "southeast-corner",
       "position": [
-        0,
-        10,
-        54
+        28.9,
+        1.6,
+        19.8
       ],
       "lookAt": [
         0,
-        15,
+        12.5,
         0
       ],
-      "fov": 43
+      "fov": 54
     },
     {
-      "name": "rear-quarter",
+      "name": "end-room-and-columns",
       "position": [
-        -32,
-        28,
-        -48
+        17,
+        3.4,
+        13
       ],
       "lookAt": [
-        0,
-        15,
+        8,
+        9.5,
         0
       ],
-      "fov": 43
+      "fov": 62
     },
     {
-      "name": "roof-and-plan",
+      "name": "river-side-and-dome",
       "position": [
-        9,
-        76,
-        7
+        -30,
+        34,
+        -36
       ],
       "lookAt": [
         0,
-        15,
+        14,
         0
       ],
-      "fov": 43
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    30.799999237060547,
-    32,
-    21.600000381469727
+    29.600000381469727,
+    33.5,
+    16.799999237060547
   ],
   "actualBounds": {
     "min": [
-      -15.399999618530273,
-      0,
-      -10.800000190734863
+      -14.800000190734863,
+      -1.5,
+      -8.399999618530273
     ],
     "max": [
-      15.399999618530273,
+      14.800000190734863,
       32,
-      10.800000190734863
+      8.399999618530273
     ]
   },
   "sharedSurfaces": [
@@ -175,26 +162,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1776,
-    "vertices": 3540,
-    "materials": 4,
-    "bytes": 151616,
-    "sha256": "sha256:32171ca7afd60e3bcc703c97cbc7eedf8ecd2245cc8f9963c81185ae1770f73a"
+    "triangles": 8940,
+    "vertices": 17666,
+    "materials": 3,
+    "bytes": 745568,
+    "sha256": "sha256:74ac87e298e5080a73980dc6bb2e5fe55a892c48c5da47d3a1b5295e1873a1d0"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

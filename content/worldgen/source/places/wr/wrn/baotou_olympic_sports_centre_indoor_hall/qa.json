@@ -1,0 +1,154 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.baotou_olympic_sports_centre_indoor_hall",
+  "status": "pending",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:c2abdd18b62ab53aabf40b1cf76b27d6786926d74b39481417ef7c19f475f380",
+  "sourceHash": "sha256:abd8f6cd48559f7889af3fae736b006a8c4becdc56314e6086f67ad9482a2754",
+  "runtimeHash": "sha256:911d00d1a7123dd63bf76e2953d0916a2e26a7eedc77c0374b71aee36cd5008b",
+  "visualReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:9dd4ee36459a8a90e8e7715182a2efd0194dc434349e1c16c310ff19060d00c3",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-terrace.png",
+      "shots/roof-and-east-ring.png"
+    ],
+    "notes": "The hall is now truly round instead of nineteen-sided, and the bars and roof seams have proper normals, so the uneven light on them is gone. The stair has a front. The turntable shows a closed low dome with a wide eave on all sides. Whether the walls are glass and the roof is silver could not be checked against an open picture."
+  },
+  "sharedSurfaceReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:feb10883a167802b1baf2d3c34bed2b08f4277e87f1c1b1abd1563806af8db29",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-terrace.png",
+      "shots/shared/roof-and-east-ring.png"
+    ],
+    "notes": "With shared materials the dome is a pale cool grey with fine light seams, the ring reads as blue grey glass behind dark bars, and the base has a small stone pattern. The parts are clearly told apart and nothing flickers in the frames."
+  },
+  "mediumFiReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:a153b9ec3d8192d6b7bb12ec67358e6afbad3c92f37ada1568a0ae8278ec328f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-terrace.png",
+      "medium-fi/roof-and-east-ring.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The flat saucer over the dark ring is easy to recognise at street, block and skyline distance in Economy and High. At the skyline level the edge turns into nineteen straight pieces, seen in the transition frame only. The glass gets very dark under the eave at noon."
+  },
+  "captureReportHash": "sha256:9dd4ee36459a8a90e8e7715182a2efd0194dc434349e1c16c310ff19060d00c3",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "pending",
+    "scope": "Indoor hall exterior: round roof, glazed ring, base and the west stair",
+    "notes": "Circular plan, three storeys and the likeness to a saucer and a yurt come from published text, the plan from the map. Height, colors, glass, bars, stair and canopy have no open source, so the model cannot be passed yet."
+  },
+  "imageryReview": {
+    "status": "pending",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two published texts without use of their pictures and OpenStreetMap for the plan; no openly licensed photograph of the hall was found on Commons or Openverse."
+  },
+  "runtimeLodReview": {
+    "status": "pending",
+    "recipeHash": "sha256:f967cbeae5c9ab67e08f1c75aeab58b072509e72b521c77e76f6e0f18177502e",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:3e1f52d58b78642e81bf648b8d8885c146e350c24bbbf0c341864fd9c47dc7ce",
+        "bytes": 40608,
+        "gzipBytes": 10516,
+        "triangles": 437,
+        "cpuBytes": 34340,
+        "gpuBytes": 34340,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:4a7f5f9f7500ffeb3c96fd669ccf5990d7d23d5e08fc50a8a38a9eb7f4906259",
+        "bytes": 108504,
+        "gzipBytes": 28375,
+        "triangles": 1286,
+        "cpuBytes": 101028,
+        "gpuBytes": 101028,
+        "errorMeters": 2.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d489d08d8791148ee0ae0fe8002235a183803f7cf50fe056b744034693a999c3",
+        "bytes": 259196,
+        "gzipBytes": 73600,
+        "triangles": 3200,
+        "cpuBytes": 251688,
+        "gpuBytes": 251688,
+        "errorMeters": 1.2,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5b64d495c503c7de4a4aac8c4380f668086aea777fc45f6146e7a1b812ea4e68",
+        "bytes": 457216,
+        "gzipBytes": 120881,
+        "triangles": 5352,
+        "cpuBytes": 453672,
+        "gpuBytes": 453672,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-terrace.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 32
+  },
+  "limitations": [
+    "No open photograph was found; wall, roof color and height remain estimates.",
+    "Stair and canopy on the west are generic.",
+    "The mapped corners give the size of the circle only within a metre or so."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:c2abdd18b62ab53aabf40b1cf76b27d6786926d74b39481417ef7c19f475f380",
+    "sourceHash": "sha256:abd8f6cd48559f7889af3fae736b006a8c4becdc56314e6086f67ad9482a2754",
+    "runtimeHash": "sha256:911d00d1a7123dd63bf76e2953d0916a2e26a7eedc77c0374b71aee36cd5008b",
+    "placementHash": "sha256:2c4f443dd89ca966d04e2311c58a69cafcdac92f115f8224d3aebbad15a36d1f",
+    "reviewedOn": "2026-12-24",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "baotou.olympic.sports.centre.indoor.hall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:5c6ce2e00ff57dfba541d11c37bf3e8073515c12754022ef2e486a9785e849b9",
+    "notes": "The eave lies on the mapped building, way 479470070, with an overlap of 0.974; the arcs between the mapped corners make up the difference. The rim counts as floating because it is the eave, about 11 m above the ground; the walls below go to 4.15 m under the datum, deeper than the lowest sampled ground at about 3 m. The stair foot stands on the ground on the west side, where a mapped footway arrives. No road crosses the hall."
+  }
+}

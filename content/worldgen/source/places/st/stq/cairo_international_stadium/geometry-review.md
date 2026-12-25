@@ -1,18 +1,14 @@
 # Cairo International Stadium geometry review
 
-Reviewed December 10, 2026. The current track is brick red. The upper seating is blue, with muted warm seating below. The stadium's western entrance wing and localized canopy correspond to the recent documented exterior. Field lines and the outer ring guide the measured pose. The public exterior and athletics bowl use medium-fi detail.
+Reviewed December 24, 2026 against OpenStreetMap and published figures.
 
-The field center shifts 9.24 m from the original map label, and its north-northwest to south-southeast axis follows the painted pitch, about 20.87° from the north-south map axis. The mask covers Protomaps native bowl `52776558464451` including its field opening and the attached west entrance `35185606369161`. Geometry and mask clear the independent surrounding buildings at all four runtime levels.
+- **Pitch and track.** The pitch now lies on the mapped pitch (way 44637021): 5.3 m from the model origin across the field and turned by 2.1 degrees. The track follows it.
+- **Well.** The inner edge of the stands is an ellipse of 118 by 183.4 m fitted to the mapped inner edge (way 44636990). Two notches in that edge, on the east and the south side, are left out.
+- **Outer edge and entrance wing.** They keep to the mapped outlines (ways 24959847 and 1234280329).
+- **Heights.** Pitch 13.25 m below the grounds, rim 9 m and west roof 23 m above them, from a published section.
+- **Inside of the bowl.** Seat colors, the dark blue band between the tiers, both score boards, the masts on the rim, the east gate and the glazed screen with the long display follow an open photograph of February 2020.
+- **Lines.** Turf, stripes, lines and track lie at least three centimeters apart, so they do not flicker.
 
-Historical design research puts the pitch 13.25 m below the surrounding grounds. The retained z15 terrain spans 29.16–57.06 m within the visibly flat field. A tapered grade reconstructs the recess beneath the model and preserves the native terrain outside the stadium. Matching final shots show the full seating tiers, uninterrupted striped turf and red running track. The 42.55 m modeled turf covers the recessed ground underneath it. [Native placement evidence](native-placement-review.json).
+The terrain is graded down to the pitch under the model and keeps its height outside. [Native placement evidence](native-placement-review.json) is older than this change.
 
-| Level | Triangles |
-| --- | ---: |
-| Skyline | 724 |
-| District | 2,504 |
-| Street | 8,668 |
-| Closeup | 8,668 |
-
-Targeted generator, asset import and scene checks validate the current source and all four runtime variants.
-
-Master hash `sha256:fc272f28deefa779a17f02e0c722bb43c644b39f9467b302cb397e09c209484e`.
+Targeted generator, asset import and level checks validate the four runtime levels.

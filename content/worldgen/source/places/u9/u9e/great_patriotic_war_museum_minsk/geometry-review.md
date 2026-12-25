@@ -1,16 +1,9 @@
-# Minsk museum exterior review
+# Minsk war museum geometry review
 
-The museum follows its independent Victory Park footprint. Eleven angled steel fins and the glazed Hall of Glory dome are distinct in the exterior review. Both entrance sills meet their paved approaches. The separately mapped Hero City obelisk, public stairs, surrounding footways and fountain retain their ordinary viewer geometry.
+The walls stand on the mapped outline, and the glass front behind the rays on a shallow arc between the two leaning slab walls. The plateau before the main front lies 1.03 m above the ground at the anchor, and the feet of the ten rays stand on it where the photograph shows them. The park entrance is at the ground of the anchor. The foundation goes 4.5 m below it, because the building stands on a slope.
 
-The façade panel divisions, ray profiles, dome grid and roof planting are medium-fi approximations. The z15 review interpolates retained z13 terrain. The neighboring obelisk and public stairs use their stock World Explorer representations. The modeled scope covers the museum exterior and its two short sills.
+The terrain of the map rises towards the western end of the building, where the photograph shows the ground falling below the plateau. The placement needs a graded site before the western blocks stand free.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 552 |
-| district | 1374 |
-| street | 3326 |
-| closeup | 5562 |
-
-Source sha256:f54456940f67931faef93d77400230ec43f80b54a0c444e8be440f4a39e9bfdd. Runtime sha256:7cabda8b598cc7a07a6bc72095b642568961866719df04eefc2cbde55c0eed7f.
+The four detail levels are drawn by the same recipe: closeup and street keep the ribs of the dome, the glazing bars and the joints of the park front, district keeps the rays with their golden glass, the leaning glass fields, the paved strips and the glass roofs, and skyline keeps the blocks, the rays and the dome with its flag.
 
 [Native geographic placement review](native-placement-review.json)

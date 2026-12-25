@@ -1,0 +1,144 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
+  "inputHash": "sha256:19e787246739dab3f7a209deb0e08d725620e317a9a5d1ac22f55f412fec477e",
+  "sourceHash": "sha256:b644be2d252a8b36c3da926c9bb4359e75decd06243edc68178414e2c38aa232",
+  "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
+  "placementHash": "sha256:3bab440156877ab093673576ede8ece5f1a42e9eac9176a5b2bb8110047c1a79",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "beijing-dongyue-temple",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "beijing-dongyue-temple",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -1.4,
+    "baseElevation": 45.78,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 46.64,
+    "siteGrades": [],
+    "planM2": 10016,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.74,
+      "modelOutsideMapped": 0.26,
+      "centroidOffsetM": 3,
+      "buildings": [
+        {
+          "osm": "way/469512039",
+          "id": 35184841600871,
+          "areaM2": 1778,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512042",
+          "id": 35184841600874,
+          "areaM2": 1489,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512049",
+          "id": 35184841600881,
+          "areaM2": 1469,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512048",
+          "id": 35184841600880,
+          "areaM2": 792,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512045",
+          "id": 35184841600877,
+          "areaM2": 711,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512047",
+          "id": 35184841600879,
+          "areaM2": 136,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512052",
+          "id": 35184841600884,
+          "areaM2": 134,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512043",
+          "id": 35184841600875,
+          "areaM2": 130,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512046",
+          "id": 35184841600878,
+          "areaM2": 123,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512053",
+          "id": 35184841600885,
+          "areaM2": 112,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512050",
+          "id": 35184841600882,
+          "areaM2": 111,
+          "covered": 1
+        },
+        {
+          "osm": "way/469512044",
+          "id": 35184841600876,
+          "areaM2": 103,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184545313793,
+        "osm": "way/173224961",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 85
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.94,
+      "gapP95": 0.17,
+      "gapMax": 1.09,
+      "zeroMin": -8.03,
+      "zeroP50": -1.62,
+      "zeroMax": 2.23,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 45.98,
+      "groundAtAnchor": 46.72,
+      "gapP50": -0.8,
+      "gapMax": 0.19,
+      "zeroMin": -8.25,
+      "zeroP50": -1.6,
+      "zeroMax": 3.57,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The halls, galleries and the two entrance towers lie on their sixteen mapped outlines, turned as mapped, centres 3 m apart. These mapped blocks used to stay inside the model; they now go with the footprint, and the viewer's own rule takes these sixteen and nothing else. The overlap of 0.74 comes from eaves and the paved court. The footway 173224961 is the path through the courts. Pending for two reasons. First, the glazed gateway in the south stands on the southern carriageway of Chaoyangmen Outer Street, between the two mapped trunk lines, although it belongs on the south side of the avenue, at the head of the footpath that runs south from there; it must move about 20 m south. Second, its foot hangs 0.1 to 1.09 m in the air on the planet terrain, and the gallery and hall in the northwest hang up to 0.67 m; on the regional terrain nothing hangs more than 0.19 m. The terrain also carries false slopes of 8 m through courts that are nearly level, and the halls were built to follow them."
+}

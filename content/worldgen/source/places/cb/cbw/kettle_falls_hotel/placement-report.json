@@ -1,617 +1,71 @@
 {
   "format": "molen/structure-placement-review@1",
-  "status": "passed",
-  "candidateId": "kettle_falls_hotel",
   "assetId": "molen.worldgen.structure.kettle_falls_hotel",
-  "placementId": "kettle-falls-hotel",
-  "reviewedOn": "2026-12-22",
-  "placementHash": "sha256:df026cc811b834964a8843435544afd113efb2c8953e0b74aa30fec6582db53b",
-  "previousPlacementHash": "sha256:911cf031c5f0de1a6d63d13d9bae3028d6ee40d369493af2d6b737ff551935dc",
   "inputHash": "sha256:2dd1d33456cb88bf62e4a1c107005912f1892286b2d60e7e6098df03af8bbbf4",
   "sourceHash": "sha256:3be9339ae78503726aad23c4f920a661a94f5f0b258eaca908677ae09f83f36f",
   "runtimeHash": "sha256:cd50cf3c5b51e8454134c3c90e5c4b5f3eaa077df8fc947f465d9dc62bf4217c",
-  "modelStamp": "115157b4293006bc",
-  "scope": "Kettle Falls Hotel after the National Park Service restoration, with the two-storey L-plan body, south veranda, red roof and eastern lean-to.",
-  "anchor": [
-    -92.63991060000001,
-    48.50293715
-  ],
-  "heading": 0.35491312084451876,
-  "datum": "terrain",
-  "terrainReference": {
-    "anchor": [
-      -92.6398717278407,
-      48.502867653128426
+  "placementHash": "sha256:75918959bc9914d9dfdfa8daa6f33115b5fb0ccdcd16ccb8176905753b21095a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kettle-falls-hotel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kettle-falls-hotel",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 20.3,
+    "baseElevation": 341.53,
+    "groundAtAnchor": 342.29,
+    "siteGrades": [
+      "kettle-falls-hotel-usgs-rainy-lake-approach"
     ],
-    "modelHeight": 0.16,
-    "basis": "Open 1 m USGS 3DEP bare-earth survey controls the south approach. Mount the model 0.16 m lower than the original native source sample to fit the lowest stair across the supported terrain resolutions."
-  },
-  "namedOsmControls": [
-    {
-      "way": 585478820,
-      "version": 3,
-      "role": "hotel footprint",
-      "vertexResidual": 0.000007907714892114916
-    }
-  ],
-  "replacementProof": {
-    "tiles": [
-      {
-        "tile": {
-          "level": 13,
-          "x": 1987,
-          "y": 2830
-        },
-        "featuresBefore": 0,
-        "featuresAfter": 0,
-        "siblingProof": []
-      },
-      {
-        "tile": {
-          "level": 14,
-          "x": 3975,
-          "y": 5660
-        },
-        "featuresBefore": 1,
-        "featuresAfter": 0,
-        "siblingProof": [
-          {
-            "id": 35184957567652,
-            "hotelComponentsRemoved": 1,
-            "remainingSiblingCount": 0
-          }
-        ]
-      },
-      {
-        "tile": {
-          "level": 15,
-          "x": 7951,
-          "y": 11321
-        },
-        "featuresBefore": 1,
-        "featuresAfter": 0,
-        "siblingProof": []
-      }
-    ],
-    "generalizedHotelParts": [
-      {
-        "tile": {
-          "level": 14,
-          "x": 3975,
-          "y": 5660
-        },
-        "id": 35184957567652,
-        "index": 0,
-        "class": "building",
-        "coverage": 0.9724558785640485,
-        "size": 325.790594603538
-      }
-    ],
-    "quantizationToleranceMeters": 0.03
-  },
-  "terrain": {
-    "activationMinLevel": 14,
-    "testedTerminalLevels": [
-      13,
-      14,
-      15
-    ],
-    "surveyDatum": "NAVD88 GEOID18",
-    "surveyAnchorElevationMeters": 341.656,
-    "surveyComparison": {
-      "main foundation": {
-        "count": 38,
-        "bareEarthNavd88": {
-          "min": 342.044,
-          "median": 342.7793,
-          "max": 343.5606
-        },
-        "relativeToSurveyAnchor": {
-          "min": 0.388,
-          "median": 1.1233,
-          "max": 1.9046
-        },
-        "modelMinusSurveyGrade": {
-          "min": -2.6546,
-          "median": -1.8733,
-          "max": -1.138
-        }
-      },
-      "north wing siding toe": {
-        "count": 20,
-        "bareEarthNavd88": {
-          "min": 342.716,
-          "median": 343.30445,
-          "max": 344.9738
-        },
-        "relativeToSurveyAnchor": {
-          "min": 1.06,
-          "median": 1.64845,
-          "max": 3.3178
-        },
-        "modelMinusSurveyGrade": {
-          "min": -2.8678,
-          "median": -1.19845,
-          "max": -0.61
-        }
-      },
-      "veranda footing": {
-        "count": 11,
-        "bareEarthNavd88": {
-          "min": 341.8937,
-          "median": 342.0944,
-          "max": 342.8141
-        },
-        "relativeToSurveyAnchor": {
-          "min": 0.2377,
-          "median": 0.4384,
-          "max": 1.1581
-        },
-        "modelMinusSurveyGrade": {
-          "min": -0.7165,
-          "median": -0.3781,
-          "max": -0.1682
-        }
-      },
-      "stair nosing": {
-        "count": 12,
-        "bareEarthNavd88": {
-          "min": 341.8576,
-          "median": 341.91610000000003,
-          "max": 341.9769
-        },
-        "relativeToSurveyAnchor": {
-          "min": 0.2016,
-          "median": 0.2601,
-          "max": 0.3209
-        },
-        "modelMinusSurveyGrade": {
-          "min": 0.2288,
-          "median": 0.5581499999999999,
-          "max": 0.8898
-        }
-      },
-      "south gravel approach": {
-        "count": 5,
-        "bareEarthNavd88": {
-          "min": 341.5047,
-          "median": 341.6732,
-          "max": 341.8576
-        },
-        "relativeToSurveyAnchor": {
-          "min": -0.1513,
-          "median": 0.0172,
-          "max": 0.2016
-        }
-      },
-      "terrain reference": {
-        "count": 1,
-        "bareEarthNavd88": {
-          "min": 341.656,
-          "median": 341.656,
-          "max": 341.656
-        },
-        "relativeToSurveyAnchor": {
-          "min": 0,
-          "median": 0,
-          "max": 0
-        },
-        "modelMinusSurveyGrade": {
-          "min": 0,
-          "median": 0,
-          "max": 0
-        }
-      }
-    },
-    "modelLoweringMeters": 0.16,
-    "gradeId": "kettle-falls-hotel-usgs-rainy-lake-approach",
-    "gradeRecordHash": "sha256:e1268ab97e2b40b4bc32b0f754a3f96e86aca616145001b8b0b8753e9ddc659b",
-    "gradeLocalBounds": [
-      -16,
-      -13,
-      19,
-      11
-    ],
-    "gradeBlendMeters": 15,
-    "gradeStage": "after road fit",
-    "neighboringMapAudit": {
-      "core": [
-        -16,
-        -13,
-        19,
-        11
-      ],
-      "blend": 15,
-      "minimumDistanceSamplingToleranceM": 0.05,
-      "ways": [
+    "planM2": 358,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.884,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.5,
+      "buildings": [
         {
-          "way": 18231293,
-          "version": 4,
-          "tags": {
-            "highway": "service",
-            "tiger:cfcc": "A41",
-            "tiger:county": "St. Louis, MN",
-            "tiger:reviewed": "no"
-          },
-          "minimumDistanceToCore": 15.979,
-          "outsideBlend": true
+          "osm": "way/585478820",
+          "id": 35184957567652,
+          "areaM2": 316,
+          "covered": 1
         }
       ]
     },
-    "nearbyRoadChecks": [
-      {
-        "terminalTerrainLevel": 15,
-        "heightDeltaMeters": [
-          0,
-          0.0042
-        ],
-        "stations": 10
-      },
-      {
-        "terminalTerrainLevel": 14,
-        "heightDeltaMeters": [
-          0,
-          0.0212
-        ],
-        "stations": 10
-      }
-    ],
-    "note": "The 1 m USGS bare-earth data are independent of the native Terrarium tiles. The localized grade follows bilinear samples of that surface. The stock model anchor is sampled natively, so the 0.16 m lowering is an approximate registration adjustment for the lowest tread across terrain tiers."
-  },
-  "sourceRightsPath": "reference-rights/current-earth-placement.json",
-  "sourceRightsHash": "sha256:7c8f9e07dacc03038386dd48e4c994318ad4a38ee3846213656de8804fb5aea9",
-  "inspected": [
-    {
-      "name": "hotel-and-south-approach",
-      "imageHash": "sha256:2a3fdf77cd310b4c39bc5d23d6a30d5e02ffbc096b1a44fc728885df2c55d69e",
-      "camera": {
-        "x": -6832837.890501918,
-        "y": 388.9407,
-        "z": -4101934.2508282783,
-        "yaw": -2.623420955907477,
-        "pitch": -0.3213097825069074
-      },
-      "terrainLevel": 15,
-      "assetLevel": "district",
-      "triangles": 757,
-      "modelTerrainDatum": 341.65838253747677,
-      "lowestTreadOverGroundMeters": [
-        0.2402,
-        0.2764
-      ],
-      "foundationOverGroundMeters": [
-        -2.5768,
-        -1.1506
-      ],
-      "wingOverGroundMeters": [
-        -2.5709,
-        -0.6394
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.6295,
-        -0.2436
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        0.0016,
-        0.9124
-      ],
-      "observation": "The L-plan hotel sits on the rise toward the wooded shore. The mapped service road remains clear south of the landmark."
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
     },
-    {
-      "name": "porch-and-east-lean-to",
-      "imageHash": "sha256:9437539983740af624ce9c13b8fe143c444df01e262cb2f53df5fe518f86c14a",
-      "camera": {
-        "x": -6832930.843148915,
-        "y": 345.456,
-        "z": -4101989.384996004,
-        "yaw": -2.611438958570151,
-        "pitch": 0
-      },
-      "terrainLevel": 15,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 341.65838253747677,
-      "lowestTreadOverGroundMeters": [
-        0.2402,
-        0.2764
-      ],
-      "foundationOverGroundMeters": [
-        -2.5768,
-        -1.1506
-      ],
-      "wingOverGroundMeters": [
-        -2.5709,
-        -0.6394
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.6295,
-        -0.2436
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        0.0016,
-        0.9124
-      ],
-      "observation": "The siding and muted red-brown roof follow the documented palette. The porch supports meet the terrain and the east flank is partly screened by vegetation."
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.02,
+      "gapP95": -1.11,
+      "gapMax": -0.96,
+      "zeroMin": -3.41,
+      "zeroP50": -1.32,
+      "zeroMax": -0.31,
+      "floatingRimShare": 0
     },
-    {
-      "name": "rear-wing-and-slope",
-      "imageHash": "sha256:5b43b44a39ddbc656c30624ae88a23bc7cf66b2830b0fa38a095f1ea66437f6c",
-      "camera": {
-        "x": -6832979.817949298,
-        "y": 348.5407,
-        "z": -4102006.4279493494,
-        "yaw": 0.33401126738496156,
-        "pitch": -0.11751594829269489
-      },
-      "terrainLevel": 15,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 341.65838253747677,
-      "lowestTreadOverGroundMeters": [
-        0.2402,
-        0.2764
-      ],
-      "foundationOverGroundMeters": [
-        -2.5768,
-        -1.1506
-      ],
-      "wingOverGroundMeters": [
-        -2.5709,
-        -0.6394
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.6295,
-        -0.2436
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        0.0016,
-        0.9124
-      ],
-      "observation": "The continuous rear wing meets the higher wooded hillside. The model corners and cross roof stay clear of a duplicate mapped block."
-    },
-    {
-      "name": "south-porch-stair",
-      "imageHash": "sha256:6fb2c63f9a5a5aa33fc129a0b28c95caae82416c938c78812906c3e457e53e39",
-      "camera": {
-        "x": -6832945.075357734,
-        "y": 344.1407,
-        "z": -4101980.911056445,
-        "yaw": -1.9257094476588,
-        "pitch": 0.031485654467598
-      },
-      "terrainLevel": 15,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 341.65838253747677,
-      "lowestTreadOverGroundMeters": [
-        0.2402,
-        0.2764
-      ],
-      "foundationOverGroundMeters": [
-        -2.5768,
-        -1.1506
-      ],
-      "wingOverGroundMeters": [
-        -2.5709,
-        -0.6394
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.6295,
-        -0.2436
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        0.0016,
-        0.9124
-      ],
-      "observation": "The centered stair meets the USGS-derived approach. The short gravel route to the stair is represented by grass at this scale."
-    },
-    {
-      "name": "south-porch-terminal-z14",
-      "imageHash": "sha256:b74f5e4f65482aea3e7a06cd256189e74f0c09075b437fc3b7479e9a8c67f756",
-      "camera": {
-        "x": -6832945.075357734,
-        "y": 344.1407,
-        "z": -4101980.911056445,
-        "yaw": -1.9257094476588,
-        "pitch": 0.031485654467598
-      },
-      "terrainLevel": 14,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 341.4672841680096,
-      "lowestTreadOverGroundMeters": [
-        0.0485,
-        0.0562
-      ],
-      "foundationOverGroundMeters": [
-        -2.7403,
-        -1.3937
-      ],
-      "wingOverGroundMeters": [
-        -2.5592,
-        -0.8331
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.7897,
-        -0.4042
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        -0.1908,
-        0.6593
-      ],
-      "observation": "The single coarse duplicate wall is absent and the approach meets the first stair tread beneath the continuous porch roof."
-    },
-    {
-      "name": "rear-wing-terminal-z14",
-      "imageHash": "sha256:fa4c4ba0e17fd70c3c634023448ff0bf69b0e68c5c160c5a7c1d7b14766d87dd",
-      "camera": {
-        "x": -6832979.817949298,
-        "y": 348.5407,
-        "z": -4102006.4279493494,
-        "yaw": 0.33401126738496156,
-        "pitch": -0.11751594829269489
-      },
-      "terrainLevel": 14,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 341.4672841680096,
-      "lowestTreadOverGroundMeters": [
-        0.0485,
-        0.0562
-      ],
-      "foundationOverGroundMeters": [
-        -2.7403,
-        -1.3937
-      ],
-      "wingOverGroundMeters": [
-        -2.5592,
-        -0.8331
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.7897,
-        -0.4042
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        -0.1908,
-        0.6593
-      ],
-      "observation": "The rear slopes stay in contact with the north wing at the original terminal tier."
-    },
-    {
-      "name": "south-porch-terminal-z13",
-      "imageHash": "sha256:6916405436e0b40f6a54ba1121a5a9a2d24ffecdda62be3d9ff08cdc57d600af",
-      "camera": {
-        "x": -6832945.075357734,
-        "y": 344.1407,
-        "z": -4101980.911056445,
-        "yaw": -1.9257094476588,
-        "pitch": 0.031485654467598
-      },
-      "terrainLevel": 13,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 340.88337783169123,
-      "lowestTreadOverGroundMeters": [
-        0.076,
-        0.1418
-      ],
-      "foundationOverGroundMeters": [
-        -2.8733,
-        -0.7748
-      ],
-      "wingOverGroundMeters": [
-        -2.3345,
-        -0.3416
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.5372,
-        0.0482
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        -0.1385,
-        1.3778
-      ],
-      "observation": "The original activation threshold still shows the hotel. The front stair joins the porch, with grass partly covering the lowest details."
-    },
-    {
-      "name": "south-approach-street-distance",
-      "imageHash": "sha256:8b37047403f325f8a2313206d2ac0b83fd0cc659643f41bf683cc982314d47a1",
-      "camera": {
-        "x": -6832920.313044887,
-        "y": 355.656,
-        "z": -4101958.0941953417,
-        "yaw": -2.2211502847831355,
-        "pitch": -0.20504961993221804
-      },
-      "terrainLevel": 15,
-      "assetLevel": "closeup",
-      "triangles": 1183,
-      "modelTerrainDatum": 341.65838253747677,
-      "lowestTreadOverGroundMeters": [
-        0.2402,
-        0.2764
-      ],
-      "foundationOverGroundMeters": [
-        -2.5768,
-        -1.1506
-      ],
-      "wingOverGroundMeters": [
-        -2.5709,
-        -0.6394
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.6295,
-        -0.2436
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        0.0016,
-        0.9124
-      ],
-      "observation": "The red-brown roof, porch and L-plan volume remain legible in the open approach context."
-    },
-    {
-      "name": "hotel-skyline-rainy-lake",
-      "imageHash": "sha256:834d3c61e2525a47d500b336b228e3c1783ef248641d3ad7274fb9c3bf1c2a0b",
-      "camera": {
-        "x": -6832683.036441257,
-        "y": 428.656,
-        "z": -4101663.169699856,
-        "yaw": -2.2452361361691793,
-        "pitch": -0.19216432943759176
-      },
-      "terrainLevel": 15,
-      "assetLevel": "skyline",
-      "triangles": 281,
-      "modelTerrainDatum": 341.65838253747677,
-      "lowestTreadOverGroundMeters": [
-        0.2402,
-        0.2764
-      ],
-      "foundationOverGroundMeters": [
-        -2.5768,
-        -1.1506
-      ],
-      "wingOverGroundMeters": [
-        -2.5709,
-        -0.6394
-      ],
-      "verandaFootingOverGroundMeters": [
-        -0.6295,
-        -0.2436
-      ],
-      "verandaDeckEdgeOverGroundMeters": [
-        0.0016,
-        0.9124
-      ],
-      "observation": "The small red-roofed volume remains legible above the woodland and toward the mapped shore at skyline distance."
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 341.53,
+      "groundAtAnchor": 342.29,
+      "gapP50": -2.02,
+      "gapMax": -0.96,
+      "zeroMin": -3.41,
+      "zeroP50": -1.32,
+      "zeroMax": -0.31,
+      "floatingRimShare": 0
     }
-  ],
-  "previousGeographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:d2b36d904f1693c71de3ed8a3e13b849c4e2ec36b51db4e64df452d08c551d98",
-    "mapGeometryHash": "sha256:131c3a713ad1d8ed5c4a661f3a08aabe725aa44dc93ae7824d59cb75a195228f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:b3dd98d3ec1fce1e808df20566ca088e013984f792e58ac55aec06137ffc55cc",
-      "descriptorHash": "sha256:b7a16dd579bedf0379a9497de41c1cbfeff4cbfd21cbe21819aa7d9b051c3393",
-      "heightfieldHash": "sha256:1355afd2a0868ebed48750ef144566f9dd9b417c444a00385eae457a932dcd9c",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 256,
-      "rawTiles": 2,
-      "datumElevationMeters": 341.9407,
-      "absoluteHeightRangeMeters": [
-        338.1046,
-        356.5842
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
-    "groundContactVerified": false,
-    "approximateGeographicPreview": true,
-    "notes": "The named six-point outline anchors the hotel. Original elevation rises toward the north wing and reduces exposed wall height at the rear. The south steps, veranda deck and posts are visible on the unchanged original terrain."
   },
-  "notes": "The open mapped hotel matches the named six-point outline and retains the L-plan heading and tier. The bounded cutout removes the duplicate generalized z14 wall. The local surveyed grade preserves the surrounding slopes and service-road surface while supporting the main footing, north wing and southern veranda. Roof, wall and porch colors are consistent with the open National Park Service exterior references at the existing medium-fi scale. The coarse terrain meets or slightly covers the east end of the veranda deck by up to 0.19 m, away from the center stair. The gravel surface and porch details remain approximate."
+  "notes": "The open mapped hotel matches the named six-point outline and retains the L-plan heading and tier. The bounded cutout removes the duplicate generalized z14 wall. The local surveyed grade preserves the surrounding slopes and service-road surface while supporting the main footing, north wing and southern veranda. Roof, wall and porch colors are consistent with the open National Park Service exterior references at the existing medium-fi scale. The coarse terrain meets or slightly covers the east end of the veranda deck by up to 0.19 m, away from the center stair. The gravel surface and porch details remain approximate. The base height is now fixed at 341.53 m (the viewer had placed it at 340.92 m), because the viewer reads a terrain reference before the site grade; measured again on the graded ground: zero -3.41 to -0.31 m, largest gap -0.96 m."
 }

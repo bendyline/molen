@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hong_kong_stadium",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:1dc8e5b5c8c5f748ca336c735a64023bccf9768970a3aec42fd797e61c24b5af",
@@ -38,23 +38,19 @@
   },
   "captureReportHash": "sha256:2996f4a7415b67ad7e5c34513e30301580f144b294de9e2373b2cd45800d72d1",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:995ef2f4f2855de927387e7ac3a45d8dcb7a91cc739e7ccc87d356b38f50daa0",
-    "mapGeometryHash": "sha256:846ded5875f8035c84e326512113701b72eaf4c05264254c3c58bb600dc01bb2",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:e37dcb1984075c711255eafcb37f604b4330191b8d3a963a8e3adbe44e666db6",
-      "descriptorHash": "sha256:75fcfd84ff7a20548d70e3fa2b617eef816596f6211833e91a2542652093ce67",
-      "heightfieldHash": "sha256:07ac22d4361a01f9457905488ace9ce0dcaeaeb675e8f05ff273011366545e72",
-      "originalSamples": 16641,
-      "rawTiles": 1,
-      "frozenBeforeGeometry": true,
-      "actualHostContactVerified": false,
-      "note": "Original terrain grid/PNG/raw tile hashes match pre-geometry checkpoint. No flattening, fitting or reacquisition. Provider27.1763m north-approach datum is not a structural survey."
-    },
+    "inputHash": "sha256:1dc8e5b5c8c5f748ca336c735a64023bccf9768970a3aec42fd797e61c24b5af",
+    "sourceHash": "sha256:4362ab9aebaa53aea1db929f9ae04fcce1129e140df3022938019ef338a4db8d",
+    "runtimeHash": "sha256:8ba4c769e4be8b23f504f71a785f4d7342684d360854dd99cf807aa5f7c500bf",
+    "placementHash": "sha256:4fd19e98b63fcd5f73ee0a448caa9a9364ba11fcccdcd16ba973ab5b69b2d621",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "hong-kong-stadium",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole physical buildingrelation9077109/32-point outerway617144396, 18west/17east roof polygons and full5approach/8hall entrance parts retained.44-point leisure boundary is identity only. Native8pitch polygon fixes centre/heading; official130x74m turf independently sets field dimensions. Fixed north approach datum and frame precede terrain/geometry. Frozen512m129x129raw field/all16641 values/one original tile unchanged. Urban provider elevations may interpolate roof/canopy; they are not measured pitch, stand or street grades. Preview/replaceFootprint=false with actual contact unverified."
+    "report": "placement-report.json",
+    "reportHash": "sha256:06f26aa63023d34d306d72fe91df639c1b519b734919b3e0dcbfa53ca3e39657",
+    "notes": "The setting takes away the mapped stadium (relation 9077109, 21,277 m2, nine tenths under the model), its two grandstand roofs (ways 230843882 and 230843885) and the entry hall in the northwest (relation 10823159). Bowl, stands and hall of the model lie on them, overlap 0.89 and centre offset 0.5 m; the strips beside the model are corners of the pitch opening. The neighbouring buildings stay. Pending because the open terrain runs over the bowl as if it were a hillside: it lies 7 to 24 m above the pitch, so the grass and the lower seats are under ground, and the western stand is covered by 17 to 23 m. At the northeast corner the wall hangs up to 7.3 m. The official ground model shows the bowl level at 16 m above datum and the street to the north at 17 to 20 m; the record starts from terrain of 28.1 m."
   },
   "fidelityReview": {
     "target": "medium-fi",

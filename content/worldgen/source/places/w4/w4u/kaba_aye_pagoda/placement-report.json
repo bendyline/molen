@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kaba_aye_pagoda",
+  "inputHash": "sha256:c7b5148e8009f1e26053f0ae2fa32dafd20cbbf58be2407d515ba7a82222673c",
+  "sourceHash": "sha256:882b887e882c6ea26955c7bf36b72f40d736d5f1cd05b8d1d39d845f4015df20",
+  "runtimeHash": "sha256:932a27f96d62d3f39145ab00d9f6a1a6d3413292c08390e8515027be1002e0c3",
+  "placementHash": "sha256:32f2d61673cba9778e3b3a2481ad0ca11d07ffeac466c4761668b3d66f0dbddc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "kaba-aye-pagoda",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kaba-aye-pagoda",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 30.59,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 30.59,
+    "siteGrades": [],
+    "planM2": 1200,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.71,
+      "gapP95": 0.7,
+      "gapMax": 1.13,
+      "zeroMin": -2.59,
+      "zeroP50": -0.6,
+      "zeroMax": 2.1,
+      "floatingRimShare": 0.2
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 29.58,
+      "groundAtAnchor": 29.58,
+      "gapP50": -1.88,
+      "gapMax": 0.43,
+      "zeroMin": -2.69,
+      "zeroP50": -0.74,
+      "zeroMax": 1.4,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The round hall stands at the centre of the mapped pagoda grounds (way 186911800). The published tiles hold no building there, so nothing is drawn twice, and no road or water runs through it. The ground is not level enough for it. The planet terrain climbs across the hall from about 28.3 m in the north to 33.3 m in the south, with the base at 30.59 m: on the north side 20 percent of the edge hangs, by up to 1.13 m, and the porch on the south side stands up to 2.6 m deep in the ground. The regional terrain slopes the same way (0.43 m of gap, 2.7 m of cover, base 29.58 m). The open bare-ground raster GEDTM30 shows no such slope: 26.8 to 27.7 m over the hall and its porches, under 1 m of difference. A deeper footing would only close the gap in the north, not free the south porch. Needs a level site grade under the hall and its porches, at about 30.6 m to agree with the terrain around it."
+}

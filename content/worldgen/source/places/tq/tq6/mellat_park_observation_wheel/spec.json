@@ -6,32 +6,31 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 59.5348263,
-    "latitude": 36.3202774
+    "longitude": 59.5346983,
+    "latitude": 36.3203106
   },
-  "visualBrief": "An 80-meter open wheel with thin spokes and rim lattice, colorful passenger gondolas and tall paired steel supports.",
+  "visualBrief": "A great wheel with 56 cabins standing outside the rim, blue and orange below and glazed above. A thin net of dark red spokes, six rings and forked braces turns between two tan towers that lean outward; a red and gray mast on the hub reaches above the wheel.",
   "size": [
-    76.33000183105469,
-    79.95508575439453,
-    32.579999923706055
+    69.74984741210938,
+    79.79999852180481,
+    43.72740173339844
   ],
   "actualBounds": {
     "min": [
-      -38.165000915527344,
-      0,
-      -13.5
+      -34.87389373779297,
+      -1.2000000476837158,
+      -21.86370086669922
     ],
     "max": [
-      38.165000915527344,
-      79.95508575439453,
-      19.079999923706055
+      34.875953674316406,
+      78.5999984741211,
+      21.86370086669922
     ]
   },
   "nativeAxes": {
-    "up": "+Y up",
-    "longitudinal": "+X across the wheel diameter",
-    "front": "+Z toward the provisional south-facing viewing side",
-    "origin": "Grade beneath the published wheel center"
+    "up": "+Y",
+    "front": "+Z looks east, toward the eye-shaped pool of the park; the mast stands on this side. +X is north, along the wheel.",
+    "origin": "Ground level below the hub."
   },
   "sourceFacts": {
     "locality": "Mellat Amusement Park, Mashhad",
@@ -47,11 +46,6 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -62,73 +56,88 @@
     }
   ],
   "referencePages": [
-    "https://www.elajouztravel.com/app/webroot/files/original/373.pdf#page=5",
-    "https://www.observationwheeldirectory.com/wheels/mashhad-ferris-wheel/",
-    "https://www.visitingmashhad.ir/what-to-do/entertainment/",
+    "https://commons.wikimedia.org/wiki/File:%D9%BE%D8%A7%D8%B1%DA%A9_%D9%85%D9%84%D8%AA(%D8%A8%D9%87_%DB%8C%D8%A7%D8%AF_%D8%B9%DA%A9%D8%B3_%DA%AF%D8%B0%D8%B4%D8%AA%D9%87)%D8%AFNation_Park_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/23992105",
     "https://en.wikipedia.org/wiki/List_of_Ferris_wheels",
-    "https://mapcarta.com/W52831240",
-    "https://whc.unesco.org/en/statesparties/ir/"
+    "https://www.elajouztravel.com/app/webroot/files/original/373.pdf#page=5"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      59.5348263,
-      36.3202774
+      59.5346983,
+      36.3203106
     ],
-    "heading": 0,
+    "heading": 1.5246,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/List_of_Ferris_wheels",
-    "note": "The ride-specific published coordinate is inside the mapped Mellat amusement area. OSM does not map the wheel itself. +Z south is a provisional viewing heading while the surveyed wheel plane and boarding side remain unresolved. Exact retained terrain z15 21802/12831 is absent."
+    "source": "https://www.openstreetmap.org/way/23992105",
+    "note": "The wheel is not mapped. On an openly licensed photograph it stands behind the eye-shaped pool of the park, which is OpenStreetMap way 23992105; the outline of that pool fixes the camera, the line of sight to the hub and the plane of the wheel, which runs from south to north. The published point of the ride, 59.5348263, 36.3202774, lies 3 m from that line. The distance along the line follows from the height: with the published 80 m at the tip of the mast the hub is 252 m from the camera, 12 m beyond the published point. Along the line the place is good to about 15 m, across it to about 3 m."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Metal color, support dimensions and gondola details are an original representative exterior. Motion, park improvements and adjacent rides are outside scope.",
-    "The published size and 56-cabin count are maintained in the master. Outer rim and cabin details are simplified at distance.",
-    "Wheel location, actual plane and footings need native visual confirmation."
+    "Only the part above the trees is on a photograph: the lower legs are continued in a straight line, and the footings, the boarding deck, its stair and its rails are assumptions.",
+    "On the photograph 26 cabins in a row are blue and the next four orange; the colors of the hidden ones are assumed, a quarter of the wheel in orange.",
+    "Other rides, fences and ticket booths around the wheel are left out. The wheel does not turn."
   ],
+  "mediumFiContext": {
+    "groundY": 0
+  },
   "qaCameras": [
     {
-      "name": "wheel-rim-and-cabins",
+      "name": "from-the-eye-shaped-pool",
       "position": [
-        -24,
-        27,
-        81
+        -123.4,
+        1.8,
+        219.7
       ],
       "lookAt": [
         0,
         40,
         0
       ],
-      "fov": 64
+      "fov": 30
     },
     {
-      "name": "boarding-and-frame",
+      "name": "tower-and-boarding-deck",
       "position": [
-        25,
-        7,
-        43
+        22,
+        3,
+        52
       ],
       "lookAt": [
         0,
-        19,
+        15,
         0
       ],
-      "fov": 63
+      "fov": 62
     },
     {
-      "name": "rim-lattice-and-hub",
+      "name": "net-and-hub",
       "position": [
-        82,
-        66,
-        -71
+        -34,
+        58,
+        50
       ],
       "lookAt": [
         0,
-        40,
+        42,
         0
       ],
-      "fov": 53
+      "fov": 58
+    },
+    {
+      "name": "cabins-and-rim",
+      "position": [
+        -44,
+        62,
+        17
+      ],
+      "lookAt": [
+        -20,
+        60,
+        0
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -137,43 +146,37 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
+      "net": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.15
+      },
+      "tower": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.66,
+        "metallic": 0.12
+      },
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
         "roughness": 0.9,
         "metallic": 0
       },
-      "metal": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.65,
-        "metallic": 0.17
-      },
-      "structure": {
-        "slot": "wall",
-        "graph": "metal_painted",
-        "roughness": 0.65,
-        "metallic": 0.14
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.66,
-        "metallic": 0.12
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#647f82",
-        "name": "Cabin glazing",
-        "roughness": 0.43,
-        "metallic": 0.13
-      },
       "cabin": {
         "slot": "wall",
         "localRef": "palette:#ffffff",
         "name": "Cabin paint",
-        "roughness": 0.67,
-        "metallic": 0.13
+        "roughness": 0.6,
+        "metallic": 0.05
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#aebfc4",
+        "name": "Cabin glazing",
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -181,43 +184,37 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
+          "net": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.15
+          },
+          "tower": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.66,
+            "metallic": 0.12
+          },
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.9,
             "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.65,
-            "metallic": 0.17
-          },
-          "structure": {
-            "slot": "wall",
-            "graph": "metal_painted",
-            "roughness": 0.65,
-            "metallic": 0.14
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.66,
-            "metallic": 0.12
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#647f82",
-            "name": "Cabin glazing",
-            "roughness": 0.43,
-            "metallic": 0.13
-          },
           "cabin": {
             "slot": "wall",
             "localRef": "palette:#ffffff",
             "name": "Cabin paint",
-            "roughness": 0.67,
-            "metallic": 0.13
+            "roughness": 0.6,
+            "metallic": 0.05
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#aebfc4",
+            "name": "Cabin glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       }
@@ -227,10 +224,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 10864,
-    "vertices": 22176,
-    "materials": 6,
-    "bytes": 932304,
-    "sha256": "sha256:6fe7b022e4d2f5204929f521d7744acf15236deace11e697283c77bc4f0fb6bf"
+    "triangles": 14842,
+    "vertices": 28716,
+    "materials": 5,
+    "bytes": 1215048,
+    "sha256": "sha256:758d4b4122235cba23165c1b009252fd4f112b0af8f8cd6a8ca7096d551c2e35"
   }
 }

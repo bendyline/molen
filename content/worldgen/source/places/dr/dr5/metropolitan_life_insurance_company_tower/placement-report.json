@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.metropolitan_life_insurance_company_tower",
   "inputHash": "sha256:bb8f832c5dbc46596100d4582a9e5a363fdae77c09fbb76938b675ad14fd1f75",
-  "placementHash": "sha256:8ed295a0542f75565bede0dd5023250a072c50f4757f9634381bcf03159f51cf",
+  "sourceHash": "sha256:0cb4ee699ff6d2568e28ada1c6d0889f175898f6c05fe17c8d5f50ee9974877e",
+  "runtimeHash": "sha256:323a41176db4a9ea8a634dfb69eb9dfc58d29b5593699a4d3617ad0a27b918ed",
+  "placementHash": "sha256:97b83baed14bb9dfecf8373c0bdd640f4b0a0003d0b9fda7c90948967b3eb28c",
   "entry": {
     "id": "metropolitan.life.insurance.company.tower",
     "title": "Metropolitan Life Insurance Company Tower",
@@ -20,10 +22,171 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "terrainReference": {
+      "anchor": [
+        -73.98735919999999,
+        40.7412668
+      ],
+      "modelHeight": 0,
+      "basis": "The ground at the record's own anchor, as before; stated because a record with bounds needs a terrain reference."
+    },
+    "bounds": [
+      -73.98757809874574,
+      40.7411064994973,
+      -73.98714130664767,
+      40.74142598485044
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -13.317,
+          11.855
+        ],
+        [
+          -13.376,
+          -11.825
+        ],
+        [
+          13.445,
+          -11.798
+        ],
+        [
+          13.39,
+          11.676
+        ]
+      ],
+      "basis": "OpenStreetMap outline of the tower (way/158404390) grown by 0.5 m, which holds its eight mapped crown parts. It clips instead of taking whole buildings, because the mapped block building (way/1193775941) runs under the tower as well: only its corner under the tower goes, the rest of the block stays."
+    },
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/158404390",
-    "note": "Fresh2026-10-10 exact-Q652452 tower way158404390 and eight independent original concentric crown parts retain the source-local anchor[-73.98735919999999,40.7412668] and heading2.6397482317108167. All nine raw geometries match the original independent map-frame exactly; projection matches the six-node native outline within1mm. +X points west-northwest toward MadisonAvenue and MadisonSquarePark; +Z points north-northeast along East24thStreet. LPC1530 street-labelled original block plan and restored elevations sign those axes, and its largest7000lb west bell corresponds to native+X,3000lb east bell to-X,2000lb north to+Z and1500lb south to-Z. Published85x75ft/25.908x22.86m base governs over mapped25.687x22.523m rectangle; half-width differences are0.11/0.17m. Rounded mapped tower-part heights150–213m do not replace the700ft/213.36m primary tip. Real street curb/grade, clock/crown floor elevations and the current hotel door dimensions are reconstructions. OriginalLPC1989 false East24thStreet doors are historical; the contemporary Madison-facing door is an unsurveyed hotel-era approximation, not a map-verified entrance. Accept1m principal-envelope/1degree placement allowance. Adjacent whole-block OneMadison office redevelopment way109280428 is excluded. No footprint replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh2026-10-10 exact-Q652452 tower way158404390 and eight independent original concentric crown parts retain the source-local anchor[-73.98735919999999,40.7412668] and heading2.6397482317108167. All nine raw geometries match the original independent map-frame exactly; projection matches the six-node native outline within1mm. +X points west-northwest toward MadisonAvenue and MadisonSquarePark; +Z points north-northeast along East24thStreet. LPC1530 street-labelled original block plan and restored elevations sign those axes, and its largest7000lb west bell corresponds to native+X,3000lb east bell to-X,2000lb north to+Z and1500lb south to-Z. Published85x75ft/25.908x22.86m base governs over mapped25.687x22.523m rectangle; half-width differences are0.11/0.17m. Rounded mapped tower-part heights150–213m do not replace the700ft/213.36m primary tip. Real street curb/grade, clock/crown floor elevations and the current hotel door dimensions are reconstructions. OriginalLPC1989 false East24thStreet doors are historical; the contemporary Madison-facing door is an unsurveyed hotel-era approximation, not a map-verified entrance. Accept1m principal-envelope/1degree placement allowance. Adjacent whole-block OneMadison office redevelopment way109280428 is excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "metropolitan.life.insurance.company.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "metropolitan.life.insurance.company.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 151.2,
+    "baseElevation": 11.36,
+    "groundAtAnchor": 11.36,
+    "siteGrades": [],
+    "planM2": 624,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.932,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1193775941",
+          "id": 35185565864773,
+          "areaM2": 3048,
+          "covered": 0.2
+        },
+        {
+          "osm": "way/158404390",
+          "id": 35184530493222,
+          "areaM2": 582,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480038",
+          "id": 35184635568870,
+          "areaM2": 478,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480036",
+          "id": 35184635568868,
+          "areaM2": 95,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480040",
+          "id": 35184635568872,
+          "areaM2": 92,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480041",
+          "id": 35184635568873,
+          "areaM2": 91,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480039",
+          "id": 35184635568871,
+          "areaM2": 82,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480042",
+          "id": 35184635568874,
+          "areaM2": 78,
+          "covered": 1
+        },
+        {
+          "osm": "way/263480034",
+          "id": 35184635568866,
+          "areaM2": 40,
+          "covered": 1
+        },
+        {
+          "osm": "way/109280428",
+          "id": 35184481369260,
+          "areaM2": 2480,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/286081077",
+          "id": 35184658169909,
+          "areaM2": 214,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/286081090",
+          "id": 35184658169922,
+          "areaM2": 207,
+          "covered": 0.02
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.01,
+      "gapP95": 0.12,
+      "gapMax": 0.14,
+      "zeroMin": -0.16,
+      "zeroP50": -0.01,
+      "zeroMax": 0.14,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.45,
+      "groundAtAnchor": 11.45,
+      "gapP50": 0.02,
+      "gapMax": 0.12,
+      "zeroMin": -0.11,
+      "zeroP50": 0.02,
+      "zeroMax": 0.12,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "A cutout on the mapped outline of the tower, way/158404390 (582 m2), now takes the shaft and its seven mapped crown parts. The plain setting would have removed the whole office block beside it, way/1193775941 and its parts, and the building across the street side, none of which is modelled. The cutout clips, because the block's outline runs under the tower as well: only that corner goes and the rest stays, wall to wall with the model. Overlap 0.93, centers less than 0.1 m apart; the steps of the base reach about 0.5 m over the outline. No road is touched. The base is flat at 11.36 m and the sidewalk nearly level: the edge lies between 0.16 m in the ground on the north and 0.14 m above it at the south-east, 0.12 m at most on the regional terrain. The record has got a terrain reference at its own anchor, because a cutout needs bounds and bounds need such a reference; the position is unchanged."
 }

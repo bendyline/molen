@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kyiv_metro_bridge",
   "inputHash": "sha256:6e66683e50f239c5a6946032d0e319d489adace956687425e5f40d03113a3acc",
-  "placementHash": "sha256:758770b41554c124366fa63684a19c47e2a3df0f064f16d8ed1012d09ced44a5",
+  "sourceHash": "sha256:0156fb695a0fd578aa2e734d9ef7837f979fca272214d9ec67ae27d52cae4565",
+  "runtimeHash": "sha256:daba32df9b73957233e04e6243cc6a181a1ccc2f7d45e7f58f7b75357590c172",
+  "placementHash": "sha256:1fe633312f29a78954e8992446659f9927094f53b2aa4d34e57c20a6febc233b",
   "entry": {
     "id": "kyiv.metro.bridge",
     "title": "Kyiv Metro Bridge",
@@ -54,7 +56,8 @@
       "bridgeFeatureIds": [
         35184395349610,
         35184790219919,
-        35184790220613
+        35184790220613,
+        35184415291027
       ],
       "deckHeight": 16.2,
       "deckProfile": [
@@ -168,7 +171,8 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35184532772630
+            35184532772635,
+            35184415291027
           ],
           "deckHeights": [
             21.300000000000004,
@@ -251,7 +255,95 @@
       ]
     }
   },
-  "review": "The Earth viewer places the six-arch crossing over the Dnipro, retaining existing mapped terrain, water and independent buildings. Centerline controls match the shaped rail approach to both mapped rail continuations.",
-  "sourceHash": "sha256:0156fb695a0fd578aa2e734d9ef7837f979fca272214d9ec67ae27d52cae4565",
-  "runtimeHash": "sha256:daba32df9b73957233e04e6243cc6a181a1ccc2f7d45e7f58f7b75357590c172"
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kyiv.metro.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kyiv.metro.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 23.6,
+    "baseElevation": 90.65,
+    "groundAtAnchor": 89.95,
+    "siteGrades": [],
+    "planM2": 24599,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184395339460,
+        "osm": "way/23250628",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 63
+      },
+      {
+        "id": 35184404577575,
+        "osm": "way/32488743",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 32
+      },
+      {
+        "id": 35184407187179,
+        "osm": "way/35098347",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 19
+      },
+      {
+        "id": 35184803678319,
+        "osm": "way/431589487",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 34
+      },
+      {
+        "id": 35184395339459,
+        "osm": "way/23250627",
+        "kind": "subway",
+        "level": "ground",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 12,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.78,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 7.49,
+      "gapP95": 17.41,
+      "gapMax": 18.34,
+      "zeroMin": -11.36,
+      "zeroP50": -1.09,
+      "zeroMax": 0.85,
+      "floatingRimShare": 0.82
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 90.65,
+      "groundAtAnchor": 90.02,
+      "gapP50": 7.41,
+      "gapMax": 18.27,
+      "zeroMin": -11.35,
+      "zeroP50": -1.33,
+      "zeroMax": 0.79,
+      "floatingRimShare": 0.82
+    }
+  },
+  "notes": "Plan, elevation and a close look at both ends. The viewer removes the mapped road, path, sidewalk and the metro track (way 160683803) along the whole deck; only stubs of 1 to 4 m beyond the west end stay as joints. The road meets the mapped street at 106.9 m, on ground of 99 to 99.5 m in the west and 101 to 101.5 m in the east, over the approach ramps. The metro leaves at 112.0 m on its mapped viaduct towards Dnipro station and at 105.6 m in the east. The quay and ground streets 23250628, 32488743, 35098347 and the path 431589487 pass under the end spans and rightly stay. The Dnipro is drawn at 90.6 to 91.5 m, so the pier feet at 90.65 m stand at the water surface, with the bed about 0.7 m lower. The 82 % free rim, up to 18.34 m, are the open spans. The plan drawing uses the master model, whose east metro viaduct lies about 4 m south of the tracks; the four levels the viewer loads follow the mapped tracks within 2 m."
 }

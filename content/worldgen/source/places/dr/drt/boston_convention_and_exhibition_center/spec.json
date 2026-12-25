@@ -7,46 +7,48 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -71.04616,
-    "latitude": 42.34574
+    "longitude": -71.0461781,
+    "latitude": 42.3457097
   },
   "visualBrief": [
-    "Lengthwise silver double-curved roof over wide exhibition halls",
-    "Low parallel reception and meeting-room wings",
-    "Raised front canopy over ribbed angled supports and a recessed glass entrance"
+    "One silver roof, curved across and 470 m long, falls from a high canopy at Summer Street to the low south end",
+    "The canopy swells from a thin rim and rests on tall pairs of leaning columns above a raised glass foyer with a white leaning middle bay",
+    "Flat-roofed meeting-room and service wings with stone stair blocks stand on both sides"
   ],
   "sourceFacts": {
-    "heightMeters": 37.5,
-    "heightEstimated": true,
-    "publishedLengthMeters": 610,
-    "typicalHallWidthMeters": 145.39,
-    "interiorRoofRangeMeters": [
+    "heightMeters": 35.4,
+    "heightEstimated": false,
+    "heightBasis": "Highest roof kerb in the public 2021 lidar survey, metres above the model base at 3 m above sea level",
+    "roofLengthMeters": 469.7,
+    "roofWidthMeters": 95.4,
+    "publishedHallWidthMeters": 145.39,
+    "publishedInteriorRoofRangeMeters": [
       23,
       30
-    ],
-    "footprintWidthEstimatedMeters": 216.4
+    ]
   },
   "actualBounds": {
     "min": [
-      -108.75,
-      0,
-      -305
+      -113,
+      -4,
+      -226.40696716308594
     ],
     "max": [
-      108.75,
-      37.5,
-      305
+      113,
+      35.150001525878906,
+      243.3000030517578
     ]
   },
   "size": [
-    217.5,
-    37.5,
-    610
+    226,
+    39.150001525878906,
+    469.70697021484375
   ],
   "nativeAxes": {
-    "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "up": "+Y up",
+    "front": "+Z north-east, toward Summer Street",
+    "right": "+X north-west across the hall",
+    "origin": "Ground behind the south end, 3 m above sea level, on the axis of the roof"
   },
   "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
@@ -58,17 +60,17 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -82,15 +84,15 @@
     "https://www.findlatitudeandlongitude.com/l/Boston%2BConvention%2B%26%2BExhibition%2BCenter%2C%2B415%2C%2BSummer%2BStreet%2C%2BSouth%2BBoston%2BWaterfront%2C%2BBoston%2C%2BSuffolk%2BCounty%2C%2BMassachusetts%2C%2B02210/8833694/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -71.04616,
-      42.34574
+      -71.0461781,
+      42.3457097
     ],
-    "heading": 2.473649496,
+    "heading": 2.42643,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/94482797",
-    "note": "Architect and operator identify the north lobby and Summer Street approach. The named venue footprint center and separate north-side address point give a provisional northeast heading."
+    "note": "The mapped building (way 94482797) and the public 2021 lidar survey fix the long axis; the canopy faces Summer Street to the north-east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -101,8 +103,8 @@
       "roof": {
         "slot": "roof",
         "graph": "metal_painted",
-        "metallic": 0.31,
-        "roughness": 0.57
+        "metallic": 0.3,
+        "roughness": 0.55
       },
       "wall": {
         "slot": "wall",
@@ -110,23 +112,23 @@
         "metallic": 0,
         "roughness": 0.85
       },
+      "panel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "metallic": 0.25,
+        "roughness": 0.55
+      },
       "glazing": {
         "slot": "window",
         "localRef": "palette:#ffffff",
         "metallic": 0.16,
-        "roughness": 0.35
+        "roughness": 0.3
       },
       "steel": {
         "slot": "trim",
-        "graph": "metal_stainless",
-        "metallic": 0.33,
-        "roughness": 0.52
-      },
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_granite",
-        "metallic": 0,
-        "roughness": 0.87
+        "graph": "metal_painted",
+        "metallic": 0.3,
+        "roughness": 0.5
       }
     },
     "authoredLevels": {
@@ -137,8 +139,8 @@
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.31,
-            "roughness": 0.57
+            "metallic": 0.3,
+            "roughness": 0.55
           },
           "wall": {
             "slot": "wall",
@@ -146,23 +148,23 @@
             "metallic": 0,
             "roughness": 0.85
           },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.55
+          },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.16,
-            "roughness": 0.35
+            "roughness": 0.3
           },
           "steel": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.33,
-            "roughness": 0.52
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.87
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.5
           }
         }
       },
@@ -173,8 +175,8 @@
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.31,
-            "roughness": 0.57
+            "metallic": 0.3,
+            "roughness": 0.55
           },
           "wall": {
             "slot": "wall",
@@ -182,23 +184,23 @@
             "metallic": 0,
             "roughness": 0.85
           },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.55
+          },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.16,
-            "roughness": 0.35
+            "roughness": 0.3
           },
           "steel": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.33,
-            "roughness": 0.52
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.87
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.5
           }
         }
       },
@@ -209,8 +211,8 @@
           "roof": {
             "slot": "roof",
             "graph": "metal_painted",
-            "metallic": 0.31,
-            "roughness": 0.57
+            "metallic": 0.3,
+            "roughness": 0.55
           },
           "wall": {
             "slot": "wall",
@@ -218,23 +220,23 @@
             "metallic": 0,
             "roughness": 0.85
           },
+          "panel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "metallic": 0.25,
+            "roughness": 0.55
+          },
           "glazing": {
             "slot": "window",
             "localRef": "palette:#ffffff",
             "metallic": 0.16,
-            "roughness": 0.35
+            "roughness": 0.3
           },
           "steel": {
             "slot": "trim",
-            "graph": "metal_stainless",
-            "metallic": 0.33,
-            "roughness": 0.52
-          },
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.87
+            "graph": "metal_painted",
+            "metallic": 0.3,
+            "roughness": 0.5
           }
         }
       }
@@ -243,76 +245,93 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The architect's length is used. The top, overhang, upper entry deck clearances and peripheral wing width use exterior estimates.",
-    "Model covers the exhibition center only. Adjacent hotel, lower loading roads, Lawn on D and exterior streets are native setting.",
-    "Native footprint and plaza grade require in-world verification."
+    "The front stands on the open terrain. The real entrance plaza is a structure about 3 to 4 m higher, so the lobby glass and the columns reach further down than in reality.",
+    "The elevated ring road, the truck docks under it and the Summer Street plaza are not part of the model.",
+    "Side walls behind the ring road are simplified; open photographs show only the front and parts of the south-west side."
   ],
   "qaCameras": [
     {
-      "name": "north-overview",
+      "name": "summer-street-front",
       "position": [
-        444,
-        200,
-        521
+        -100,
+        10,
+        305
       ],
       "lookAt": [
         0,
-        18,
-        13
+        17,
+        205
       ],
-      "fov": 49
+      "fov": 52
     },
     {
-      "name": "aerial-roof",
+      "name": "under-the-canopy",
       "position": [
-        -414,
-        583,
-        -408
+        34,
+        6.5,
+        266
+      ],
+      "lookAt": [
+        -6,
+        16,
+        192
+      ],
+      "fov": 64
+    },
+    {
+      "name": "aerial-from-the-north",
+      "position": [
+        250,
+        170,
+        420
       ],
       "lookAt": [
         0,
-        14,
-        0
+        8,
+        40
       ],
       "fov": 48
     },
     {
-      "name": "summer-street-lobby",
+      "name": "aerial-from-the-south",
       "position": [
-        84,
-        15.3,
-        375
+        -260,
+        190,
+        -400
       ],
       "lookAt": [
         0,
-        18,
-        284
+        10,
+        -20
       ],
-      "fov": 58
+      "fov": 46
     },
     {
-      "name": "roof-ribs",
+      "name": "side-wing",
       "position": [
-        121,
-        71,
-        254
+        205,
+        30,
+        75
       ],
       "lookAt": [
-        44,
-        26,
-        183
+        95,
+        12,
+        0
       ],
-      "fov": 53
+      "fov": 55
     }
   ],
+  "mediumFiContext": {
+    "groundY": 0
+  },
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 8072,
-    "vertices": 18952,
+    "triangles": 10298,
+    "vertices": 21124,
     "materials": 5,
-    "bytes": 782364,
-    "sha256": "sha256:f89d75ef2a89d0e24c627ec803127f93a6d2169ef9cd1dc7067e622a747af258"
+    "bytes": 887304,
+    "sha256": "sha256:d09f31d74de79b225634b8b8ea08d8f7c48524e5fe5ceabd17e1f2568e3f9223"
   }
 }

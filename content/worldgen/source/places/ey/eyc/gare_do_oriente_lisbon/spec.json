@@ -7,8 +7,8 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -9.09905,
-    "latitude": 38.76782
+    "longitude": -9.0990726,
+    "latitude": 38.7678206
   },
   "sourceFacts": {
     "opened": 1998,
@@ -18,68 +18,88 @@
     "canopyUnits": 60,
     "tracks": 8
   },
-  "visualBrief": "Four longitudinal rows of steel tree canopies. Translucent roof tiles over elevated passenger platforms. Pale bridge deck and supports visible at street level.",
+  "visualBrief": "Sixty white steel trees in four rows carry a field of glass pyramids above eight raised tracks. The tracks lie on a concrete bridge with rows of wide arches; glass walls lean out along both sides. A ribbed glass canopy opens to the east and a covered footbridge with six long leaf-shaped glass canopies reaches over the bus station to the west.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local long axis represents the mapped railway alignment approximately north-northeast. The major modern concourse faces the former Expo site to the east.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "Local +Z points south along the tracks and +X to the east, the Vasco da Gama side.",
+    "origin": "Middle of the platform roof at street level",
+    "note": ""
   },
   "referencePages": [
-    "https://calatrava.com/projects/oriente-station-lisboa.html?view_mode=overview",
-    "https://www.secil-group.com/en/secil/what-we-do/reference-works%20/gare-do-oriente",
+    "https://commons.wikimedia.org/wiki/File:Epic_roof_of_Lisboa_Oriente_station_(41831333110).jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_do_Oriente_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Industrial_02_(51679968998).jpg",
+    "https://commons.wikimedia.org/wiki/File:Portugal,_Lisbon,_Oriente_Station_(Calatrava)_(52594351875).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lissabon_Oriente_3_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Leaving_Lisbon_(28834690418).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lisboa_-i---i-_(25306411558).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lisboa_0716_(19412602729).jpg",
+    "https://www.openstreetmap.org/way/759763392",
     "https://cdnmedia.mapei.com/docs/projects-documents/en-14e543b6-64e9-4710-9c0b-f0ba6dc43c91.pdf.pdf?sfvrsn=d2531c5b_8#page=2",
-    "https://www.ippatrimonio.pt/sites/default/files/Anexos%20Procedimento%20PRQ%20Gare%20Oriente_0.pdf#page=97",
-    "https://whc.unesco.org/en/list/263/maps/",
-    "https://whc.unesco.org/en/statesparties/pt",
-    "https://mapcarta.com/26238926",
-    "https://whc.unesco.org/en/list/263/maps/"
+    "https://calatrava.com/projects/oriente-station-lisboa.html?view_mode=overview"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, OpenStreetMap outlines and published figures.",
   "limitations": [
-    "The supplier dimensions describe the canopy and elevated platform structure. The draft represents that bounded element and immediate supports, leaving bus wings, extraneous tracks and underground passages to a later site model."
+    "The shops, stairs and the metro level under the bridge are left out; four plain glazed rooms stand for them.",
+    "The two footbridges to the shopping center and the station signs are left out.",
+    "The legs of the bus canopies follow one photograph; the western head of the bus station roof follows the map outline only. The two small buildings below that head are plain blocks of estimated height."
   ],
   "qaCameras": [
     {
-      "name": "plaza and elevated canopy",
+      "name": "roof-from-the-north",
       "position": [
-        122,
-        102,
-        182
+        27,
+        47,
+        -290
       ],
       "lookAt": [
-        0,
+        -6,
         18,
-        0
+        -60
       ],
-      "fov": 43
+      "fov": 40
     },
     {
-      "name": "longitudinal rows and track deck",
+      "name": "platforms",
       "position": [
-        -146,
-        112,
-        -167
+        -13,
+        9.2,
+        -108
       ],
       "lookAt": [
-        0,
-        17,
-        0
+        6,
+        21,
+        -40
       ],
-      "fov": 44
+      "fov": 66
     },
     {
-      "name": "steel ribs and glazed squares",
+      "name": "plaza-and-entrance-canopy",
       "position": [
-        54,
-        16,
-        48
+        92,
+        1.7,
+        30
       ],
       "lookAt": [
-        0,
-        18,
-        18
+        36,
+        12,
+        -6
       ],
-      "fov": 51
+      "fov": 68
+    },
+    {
+      "name": "bus-station",
+      "position": [
+        -150,
+        34,
+        -128
+      ],
+      "lookAt": [
+        -82,
+        4,
+        0
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -92,71 +112,135 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.08
+          },
           "concrete": {
+            "slot": "wall",
             "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "paving": {
             "slot": "foundation",
+            "graph": "stone_granite",
             "roughness": 0.9,
             "metallic": 0
           },
-          "pale": {
+          "ballast": {
+            "slot": "foundation",
             "graph": "concrete_plain",
-            "slot": "wall",
-            "roughness": 0.84,
+            "roughness": 0.95,
             "metallic": 0
           },
-          "steel": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.09
-          },
-          "windows": {
-            "localRef": "palette:#c2d5d5",
-            "name": "translucent canopy glass",
-            "slot": "roof",
-            "roughness": 0.29,
-            "metallic": 0.07,
+          "glass": {
+            "localRef": "palette:#a9c9c4",
+            "name": "roof and wall glazing",
+            "slot": "window",
+            "roughness": 0.18,
+            "metallic": 0.05,
             "alphaMode": "BLEND",
             "doubleSided": true,
             "baseColorFactor": [
-              0.76,
-              0.87,
-              0.89,
-              0.37
+              0.6,
+              0.78,
+              0.75,
+              0.42
             ]
           },
-          "opaqueRoof": {
+          "bars": {
             "localRef": "palette:#ffffff",
-            "name": "distant canopy glass tone",
-            "slot": "roof",
-            "roughness": 0.57,
-            "metallic": 0.08
+            "name": "thin steel bars seen from both sides",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.08,
+            "doubleSided": true
           },
-          "rail": {
-            "graph": "metal_painted",
-            "slot": "foundation",
-            "roughness": 0.72,
-            "metallic": 0.14
+          "pane": {
+            "localRef": "palette:#ffffff",
+            "name": "dark shop glazing",
+            "slot": "window",
+            "roughness": 0.3,
+            "metallic": 0.05
           }
         }
+      }
+    },
+    "surfaces": {
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.08
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "paving": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "ballast": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.95,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#a9c9c4",
+        "name": "roof and wall glazing",
+        "slot": "window",
+        "roughness": 0.18,
+        "metallic": 0.05,
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          0.6,
+          0.78,
+          0.75,
+          0.42
+        ]
+      },
+      "bars": {
+        "localRef": "palette:#ffffff",
+        "name": "thin steel bars seen from both sides",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.08,
+        "doubleSided": true
+      },
+      "pane": {
+        "localRef": "palette:#ffffff",
+        "name": "dark shop glazing",
+        "slot": "window",
+        "roughness": 0.3,
+        "metallic": 0.05
       }
     }
   },
   "size": [
-    68.12145233154297,
-    27.989999771118164,
-    238.130126953125
+    316.61937713623047,
+    33.689537048339844,
+    307.6000061035156
   ],
   "actualBounds": {
     "min": [
-      -34.060726165771484,
-      0,
-      -119.0650634765625
+      -231.1999969482422,
+      -3,
+      -153.8000030517578
     ],
     "max": [
-      34.060726165771484,
-      27.989999771118164,
-      119.0650634765625
+      85.41938018798828,
+      30.689537048339844,
+      153.8000030517578
     ]
   },
   "sharedSurfaces": [
@@ -176,16 +260,29 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 9732,
-    "vertices": 19704,
-    "materials": 5,
-    "bytes": 829404,
-    "sha256": "sha256:23af095e9d5daf04a9a923c638950979fa6cd6ab67dd4618e36c29ef98518a6e"
+    "triangles": 15326,
+    "vertices": 31538,
+    "materials": 7,
+    "bytes": 1323284,
+    "sha256": "sha256:2ecebe4b93d849bfb912a710615c349c8e1aba7c09f0f2750c1ffccba85bb53a"
+  },
+  "fidelityStatus": "reviewed-medium-fi",
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      -9.0990726,
+      38.7678206
+    ],
+    "heading": -0.0708,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1437052582",
+    "sourceDocument": "site-reference.json",
+    "note": "OpenStreetMap way 1437052582 is the station. Way 759763392, the roof over its platforms, gives position and heading: 70 m by 254 m with its long axis 4 degrees off north. The bridge below it (way 39735033), the eight tracks, the platforms, the entrance canopy (way 1318924211) and the bus station roof (way 884552859) are modelled as mapped, so local +Z points along the tracks to the south and +X to the Vasco da Gama side. The height is the street level on the bus station side; the rails lie 6.5 m above it. The model carries the eight tracks across the bridge, and the avenues, their sidewalks and the cycleway stay open below it. The open terrain smears the railway embankment into a hill below the station."
   }
 }

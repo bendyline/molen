@@ -10,7 +10,7 @@
     "longitude": 15.28021,
     "latitude": -4.30933
   },
-  "visualBrief": "Two blue glass towers of different heights stand above a pale framed entrance. Two five-storey government wings flank the planted patio. An elongated fountain faces the front across Place de l’Indépendance.",
+  "visualBrief": "Two blue glass towers of different heights stand above a pale framed entrance. Behind them a planted court lies between five-storey blocks with pale concrete frames round narrow blue windows, and a stepped 66 m tower in the same frames closes the north end. An elongated fountain faces the front across Place de l’Indépendance.",
   "sourceFacts": {
     "heightMeters": 107,
     "heightBasis": "Contemporary project reporting supplies the nominal pair of 90 m and 107 m heights. The architect’s completed frontal views establish their geographic order.",
@@ -22,15 +22,19 @@
       35185597502212,
       35185597502211,
       35185597502214,
-      35185597502210
+      35185597502210,
+      35185597502208,
+      35185597502209
     ],
-    "documentedLowerGovernmentWings": 2
+    "documentedLowerGovernmentWings": 2,
+    "modeledNorthTowerMeters": 67.4,
+    "northTowerBasis": "A camera fit of the open garden photograph to OSM ways 1225413376 to 1225413378 gives 54 m for the front part and 66 to 68 m for the top. Wikipedia lists one building of the complex with 66 m."
   },
   "actualBounds": {
     "min": [
-      -58.50381088256836,
-      -3.049999952316284,
-      10.197110176086426
+      -58.61420440673828,
+      -3,
+      -41.00260925292969
     ],
     "max": [
       102.3540267944336,
@@ -39,9 +43,9 @@
     ]
   },
   "size": [
-    160.85783767700195,
-    110.04999995231628,
-    170.7076292037964
+    160.96823120117188,
+    110,
+    221.9073486328125
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -93,7 +97,7 @@
     "groundModelY": 0,
     "datum": "sea-level",
     "elevation": 286.15,
-    "source": "https://www.tabanlioglu.com/project/kinshasa-congress-finance-center/",
+    "source": "https://www.openstreetmap.org/way/1225422631",
     "note": "The native roof outlines establish the independently fitted tower and wing positions. The +Z viewing axis faces the glazed portal, the Place de l’Indépendance fountain and the courthouse approach."
   },
   "runtimeLodOverlay": {
@@ -295,9 +299,11 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The 90 m and 107 m heights are contemporaneous nominal project values. The finished photograph establishes relative height and the taller roof on the east side. The individual tower assignments to ministries are outside the geometric record.",
-    "The twin towers, two five-storey wings, attached portal and public fountain appear at medium fidelity. The exterior model leaves the adjoining Congress Hall, hotel, tax and financial-institution blocks, and courthouse in the native scene.",
-    "The entrance and fountain grades are approximate, using native road-side ground, published as-built views and the regional GEDTM30 slope. No finished floor survey is available."
+    "The 90 m and 107 m heights are published nominal values. Which ministry uses which tower is not recorded here.",
+    "No openly licensed photograph shows the two ministry towers, the portal or the fountain. Their glass fronts with upright fins, the portal and the basin are estimates carried over from the earlier model.",
+    "The garden photograph supports the framed fronts, the storey ledges and the stepped north tower. Its north and east sides, and the sides of the five-storey blocks that face away from the garden, repeat the visible fronts.",
+    "The two podiums, the Congress Hall and the glass hall in front of the north tower stay with the open map.",
+    "The entrance and fountain grades are approximate. No finished floor survey is available."
   ],
   "qaCameras": [
     {
@@ -355,16 +361,30 @@
         40
       ],
       "fov": 60
+    },
+    {
+      "name": "garden-photo-view",
+      "position": [
+        -12.9,
+        2,
+        7.2
+      ],
+      "lookAt": [
+        56.2,
+        16,
+        -4
+      ],
+      "fov": 62
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 5164,
-    "vertices": 10322,
+    "triangles": 14874,
+    "vertices": 29742,
     "materials": 7,
-    "bytes": 437544,
-    "sha256": "sha256:74d86a348f63809b709a60fc022b22679d9178a4cd53eaf477b413a582a88090"
+    "bytes": 1253176,
+    "sha256": "sha256:38bccc6f78cb5cca2eefaa123b79e972252bf99ff0a46bb90472e433f2a7c780"
   }
 }

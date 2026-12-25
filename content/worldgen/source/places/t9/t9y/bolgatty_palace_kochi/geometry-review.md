@@ -1,16 +1,10 @@
-# Bolgatty Palace exterior review
+# Bolgatty Palace geometry review
 
-The columned western verandah, timber windows and tiled hipped roofs sit within the named historic mansion outline. The front stair meets the retained island grade. The restored central approach stays clear of the resort, road, water and pier.
+Rebuilt on 2026-12-24 from an openly licensed photograph. The earlier model had two rows of equal windows on every side, four slim columns, a low terracotta roof, and wall normals that were not of unit length.
 
-Exterior heights and window rhythms follow approximate photographic proportions. The retained marine views use the standard shoreline. The model covers the historic mansion exterior. Grounds, hotel additions and marina structures remain separate.
+- The plan is unchanged: the mapped block with its middle bay on the west side.
+- Ground floor 3.45 m from the porch floor to the gallery floor, main eave at 5.95 m, ridge at 13 m, ridge of the bay at 8.55 m, all above the ground datum.
+- The two flanks of the west front are blind above a thin course and have one arched window each, in a shallow blind arch.
+- The east side and both ends repeat the arched window. The small upper windows of the east side are assumed.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 864 |
-| district | 2316 |
-| street | 3100 |
-| closeup | 3100 |
-
-Source sha256:c910a76af0ad21f70010a0fd299c2144e625187b4ae40a36dae1bcc040b93caf. Runtime sha256:064fd42dcc383de4852e07fad6bdc7d366e96f639cc5a288d82a14b0403c5c11.
-
-[Native geographic placement review](native-placement-review.json)
+Triangle counts and hashes are in `spec.json` and the runtime sidecar.

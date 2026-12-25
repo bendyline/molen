@@ -1,16 +1,8 @@
-# Palacio de Cristal geometry review
+# Palacio de Cristal · Geometry review
 
-Reviewed December 2, 2026. Inspected both shared-material views of the long roof, repeated iron frames, smaller plinth and axial entry. Corrected the orientation of the end glazing before the final render. The two halls retain their central roof joint, and the outer glass fields read as tinted glazing in the portable review.
+2026-12-24. The first model, two barrel-vaulted glass halls, did not match any photograph and was replaced.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 396 |
-| District | 3,468 |
-| Street | 8,156 |
-| Closeup | 11,228 |
-
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Mapped venue way and published northern/southern façades support the draft long axis. Verify occupied perimeter, waterfront threshold and pavement. Native map footprints, elevation and overlap review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:13f044e0af5a991f05631a93a65b10b104de6c221ea112dd8da5ab9aa17dcca9`.
+- Compared with both open photographs from the solved camera positions: columns, rails, porch gable, lantern, louvre strip and rods fall within a few pixels of the pictures.
+- Checked from above, from the river side, from both ends and from under the porch for open faces.
+- Budgets: 1,000, 4,000 and 16,000 triangles for the skyline, district and close levels.
+- Inferred: end walls, river side, thickness of members and the rooms behind the glass.

@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.umananda_temple",
+  "inputHash": "sha256:8c39c23d8e18f653b0d398d83b3a08514cd85b1e07f1e6df869880dc5bd768b4",
+  "sourceHash": "sha256:0cdf5a297f3746b14240617c4f108e100f7356db80077415f626fed2ce9a61b3",
+  "runtimeHash": "sha256:fe57c892015802c32bf410a92921030affafab60d89f695f3073aece4dc556e3",
+  "placementHash": "sha256:3946c2e8066849c6a60f4e0209382ae2567e40b298a923d838968848384cb21e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "umananda-temple",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "umananda-temple",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 35.43,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 35.43,
+    "siteGrades": [],
+    "planM2": 436,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.328,
+      "modelOutsideMapped": 0.67,
+      "centroidOffsetM": 6.6,
+      "buildings": [
+        {
+          "osm": "way/253701794",
+          "id": 35184625790626,
+          "areaM2": 143,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184625790627,
+        "osm": "way/253701795",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.71,
+      "gapP95": 1.54,
+      "gapMax": 1.66,
+      "zeroMin": -3.82,
+      "zeroP50": -0.44,
+      "zeroMax": 2.39,
+      "floatingRimShare": 0.25
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 34.17,
+      "groundAtAnchor": 34.17,
+      "gapP50": -9.54,
+      "gapMax": 1.08,
+      "zeroMin": -9.83,
+      "zeroP50": -6.67,
+      "zeroMax": 0.31,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The hall lies on its mapped outline (way 253701794) on the river island and replaces that building; the overlap of 0.33 comes from the court and the second shrine, which the map does not draw. The other mapped building 5 m to the north stays, as it should. The island itself is wrong in the terrain. It is drawn as a hollow: the ground round the temple lies at 33 to 40 m, while the surface of the Brahmaputra is drawn at 44.6 m on both terrains. The shore line is right in plan, but the land inside it falls away from the water, and the temple stands at 35.43 m (34.17 m regional), 9 to 10 m below the river. Within this hollow 25 percent of the edge, along the south side, also hangs, by up to 1.66 m (1.08 m regional). The open bare-ground raster GEDTM30 shows the hill that belongs there: about 44 m at the shore and 62.8 m at the temple. Needs a site grade for the whole island, above 44.6 m at the shore and about 62 m at the temple, and then the base height read again."
+}

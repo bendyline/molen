@@ -71,103 +71,19 @@
     "notes": "All22current version2views inspected across quality/lighting modes,front/back,two new site detail cameras and all four forced levels. The actual quay/stair surfaces cover both openings on the unchanged native field. The source fixture has no ocean:exposed dark/pale-blue space beneath the seaward masonry is below its retained mean-sea-level context,not an above-water structural gap. No source heights,floors or geographic controls were fitted."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:7cb7271fc5baf46da6a1ac77988355dbaadae3ab97fdec71aa220ff32c3250fa",
-    "mapGeometryHash": "sha256:8125dd7cc0fac915397fa67ef309e4a57cfc902bb8cf4ec761942098e3061405",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:7017bb0720c70898868379205212f3239a2aab34660a142b84df6570a581e461",
-      "descriptorHash": "sha256:a2ae3dae32d3b9c5c122a413e8d2e7fdcd641d022c6415e865cd3319ffb32723",
-      "heightfieldHash": "sha256:ecb7fa3f839e2fa524a4b76d5f3839e9b53151377a964693b844ff5ba857e8fd",
-      "modelDatumElevationMeters": 2.8118,
-      "sourcePixelGroundSpacing": 4.519153516300526,
-      "footprintRelativeRangeMeters": [
-        -5.4700099172465,
-        1.1882000000000001
-      ],
-      "maxPngEncodingErrorMeters": 0.0001684986114502962,
-      "acceptedForPlacement": true,
-      "sourceHeightsUnchanged": true
-    },
-    "notes": "Bounded exterior placement retains anchor[72.834567,18.921965],heading-2.473,dry approach[0,13.5],datum2.8118m and original monument/plinth levels. Three original terrain files are byte-identical. Fresh OSM coastline206817494(version21)provides the actual immediate quay boundary and central projection;only model-owned paving/solid sea stairs open the original ground. All four imported levels cover1178quay and55stair probes with no gaps. Platform masonry reaches-3.4below the retained source mean-sea-level context-2.8118;sea landing isabout16cmabove that context. Host ocean is scene-owned and is omitted from the source/flat diagnostic fixtures,which expose submerged geometry. Coastal terrain still mixes land/bathymetry;no absolute tidal stage,exact buried seabed contact or global terrain survey is certified. Source ground is not flattened or fitted,and no generic pad/whole-building footprint suppression is used.",
-    "siteConstruction": {
-      "status": "passed",
-      "controls": "site-construction-controls.json",
-      "controlsHash": "sha256:9a4ebc1f8da8dc0193c5b6a5d90a9ffd4218bd8cb261cc3fd051b9f7d786b57d",
-      "openings": 2,
-      "sourceValuesChanged": 0,
-      "actualImportedSurfaceChecks": [
-        {
-          "level": "skyline",
-          "triangles": 1000,
-          "drawCalls": 1,
-          "checks": [
-            {
-              "name": "quay deck",
-              "probes": 1178,
-              "missing": 0
-            },
-            {
-              "name": "sea stair",
-              "probes": 55,
-              "missing": 0
-            }
-          ]
-        },
-        {
-          "level": "district",
-          "triangles": 3996,
-          "drawCalls": 4,
-          "checks": [
-            {
-              "name": "quay deck",
-              "probes": 1178,
-              "missing": 0
-            },
-            {
-              "name": "sea stair",
-              "probes": 55,
-              "missing": 0
-            }
-          ]
-        },
-        {
-          "level": "street",
-          "triangles": 14504,
-          "drawCalls": 4,
-          "checks": [
-            {
-              "name": "quay deck",
-              "probes": 1178,
-              "missing": 0
-            },
-            {
-              "name": "sea stair",
-              "probes": 55,
-              "missing": 0
-            }
-          ]
-        },
-        {
-          "level": "closeup",
-          "triangles": 21872,
-          "drawCalls": 4,
-          "checks": [
-            {
-              "name": "quay deck",
-              "probes": 1178,
-              "missing": 0
-            },
-            {
-              "name": "sea stair",
-              "probes": 55,
-              "missing": 0
-            }
-          ]
-        }
-      ],
-      "verification": "node packages/worldgen/scripts/check-gateway-site.mjs"
-    }
+    "inputHash": "sha256:eb48107251e394b0755452cafb5d92d823f2e1dbb5e6db2be65eed923d48befd",
+    "sourceHash": "sha256:083801f75bcb6decd01ab18ef25b3c5e7c92674a34fe6035c3e925ba4fd063d6",
+    "runtimeHash": "sha256:99408dcc275e2cdfe43f3baba0c5085c099b760315850b8ac31e5090c0d55a21",
+    "placementHash": "sha256:8bd3f00f1cba1d59713dd9a32bb04ce0de885f326bd351d9a3db030f12151d82",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "gateway-of-india",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:3d96f3079c76b871d60765a4c7bd0f0aad9a46defa3375942a3186f19ee91a08",
+    "notes": "The mapped gateway goes with its turrets, domes and side halls (way/28845634, 699 m², and some 35 parts), and the model stands on it exactly, with the quay round it and the steps to the water; no other building is near. The only fault is at the west corner of the quay. Its wall ends at sea level, but the planet terrain falls to 0.4 to 1.2 m below that along about 12 m of the edge (5 % of the rim), so the foot does not reach the ground there; on the regional terrain it does. Quay walls 1.5 m deeper would close it. Along the east side the terrain stands up to 1.8 m above the quay floor, because it carries the monument into the water; that hides a little of the quay edge, not the gateway."
   },
   "fidelityReview": {
     "target": "medium-fi",

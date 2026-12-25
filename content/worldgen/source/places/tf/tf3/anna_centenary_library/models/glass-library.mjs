@@ -17,32 +17,55 @@ export const surfaces = {
 };
 
 const color = {
-  frame: rgb('d1cdc1'),
-  column: rgb('c4bfb1'),
-  spandrel: rgb('ddd9ce'),
-  wall: rgb('c7c5b9'),
-  roof: rgb('c7c5b7'),
+  frame: rgb('dcdedd'),
+  column: rgb('8e8f8e'),
+  spandrel: rgb('e2e3e2'),
+  wall: rgb('d3d6d5'),
+  roof: rgb('c3c4c0'),
   floor: rgb('a59f93'),
   tread: rgb('b7b1a6'),
+  granite: rgb('7c7a74'),
   shadow: rgb('7b776e'),
-  glass: rgb('456373'),
-  glassDeep: rgb('304e5e'),
-  glassSoft: rgb('577784'),
-  glassLight: rgb('628791'),
+  soffit: rgb('9b9c9a'),
+  glass: rgb('3f7694'),
+  glassDeep: rgb('1d3149'),
+  glassSoft: rgb('2b4c69'),
+  glassLight: rgb('5a93ad'),
+  glassGreen: rgb('5d7f78'),
   metal: rgb('71848b'),
-  reed: rgb('9d9786'),
+  mullion: rgb('172531'),
+  louver: rgb('9da2a5'),
+  slat: rgb('ded8c4'),
+  letter: rgb('3a3d49'),
+  emblem: rgb('9a7440'),
   greenRoof: rgb('7e8b59'),
 };
 
+// Heights and positions of the upper block were measured in two open photographs, whose cameras were
+// solved from the mapped 69 m sides. Meters, in the model frame.
 const plan = { left: -34.8, right: 34.3, rear: -39.4, front: 29.8 };
-const y = {
-  vestibule: 0.7,
-  podium: 7.95,
-  upperBase: 9.3,
-  upperGlass: 35.2,
-  lattice: 37.1,
-  crown: 38.25,
-};
+const deck = { low: 11.7, top: 13.8 };
+const frame = { low: 34.6, top: 37.6, roof: 37 };
+const windowTop = 34;
+const pierTop = 38.5;
+// Both street fronts have the same parts; `at` runs from the shared corner to the far end.
+const recess = { x: -1.2, z: -4.9 };
+/** Glass of the recessed corner. It steps outward every two floors, seen from below. */
+const layers = [
+  { low: deck.top, high: 19.7, inset: 11, chamfer: 25.2 },
+  { low: 21.1, high: 27, inset: 9, chamfer: 27.9 },
+  { low: 28.4, high: 34.05, inset: 6.9, chamfer: 31.2 },
+];
+
+function cornerPath({ inset, chamfer }) {
+  const [x, z] = [plan.right - inset, plan.front - inset];
+  return [
+    [recess.x, z],
+    [chamfer - z, z],
+    [x, chamfer - x],
+    [x, recess.z],
+  ];
+}
 
 function face(out, surface, points, tint) {
   out.addQuad(
@@ -69,262 +92,451 @@ function strip(out, surface, a, b, bottom, top, tint) {
 function bar(out, surface, a, b, base, height, depth, tint) {
   beam(out, surface, at(a, base + height / 2), at(b, base + height / 2), depth, height, tint);
 }
-function screens(out, a, b, base, top, bayCount, levels, detail, palette = color.glass) {
-  strip(out, 'glass', a, b, base, top, palette);
-  if (!detail) return;
-  const mullions = detail === 2 ? bayCount : Math.ceil(bayCount / 3);
+/** Glass with fine dark joints; `rows` counts the horizontal ones. */
+function screens(out, a, b, base, top, bays, rows, detail, tint = color.glassDeep) {
+  strip(out, 'glass', a, b, base, top, tint);
+  if (detail < 2) return;
   const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
   const span = Math.hypot(dx, dz);
-  const offset = (p) => [p[0] - (0.07 * dz) / span, p[1] + (0.07 * dx) / span];
-  for (let i = 0; i < mullions; i++) {
-    const u = i / mullions,
-      v = (i + 1) / mullions;
-    if (detail === 2 && (i % 4 === 1 || i % 9 === 4)) {
-      const from = offset(alongPlan(a, b, u + 0.01)),
-        to = offset(alongPlan(a, b, v - 0.01));
-      strip(
-        out,
-        'glass',
-        from,
-        to,
-        base + 0.12,
-        top - 0.12,
-        i % 4 === 1 ? color.glassSoft : color.glassDeep,
-      );
-    }
-    const p = offset(alongPlan(a, b, u));
-    beam(out, 'trim', at(p, base + 0.07), at(p, top - 0.07), 0.09, 0.085, color.metal);
-  }
-  for (let l = 1; l < levels; l++) {
-    const h = along(base, top, l / levels);
-    bar(out, 'trim', offset(a), offset(b), h, 0.1, 0.085, color.metal);
+  const lift = (t, d) => [a[0] + dx * t - (d * dz) / span, a[1] + dz * t + (d * dx) / span];
+  const half = 0.045 / span;
+  for (let i = 1; i < bays; i++)
+    strip(out, 'glass', lift(i / bays - half, 0.05), lift(i / bays + half, 0.05), base, top, color.mullion);
+  for (let j = 1; j < rows; j++) {
+    const h = along(base, top, j / rows);
+    strip(out, 'glass', lift(0, 0.05), lift(1, 0.05), h - 0.045, h + 0.045, color.mullion);
   }
 }
-function porch(out, detail) {
-  B(out, 'floor', -0.3, -0.36, -4.8, 69.2, 0.36, 69.7, color.floor);
-  B(out, 'wall', -18.2, 0.02, -7.85, 32.6, 8.13, 60.4, color.wall);
-  B(out, 'wall', 15.5, 0.05, -12.5, 36.65, 8.1, 47.35, color.wall);
-  screens(out, [-33.94, 22.47], [-2.88, 22.47], 0.35, 7.83, 14, 2, detail, color.glassDeep);
-  screens(out, [-1.55, 11.18], [31.75, 11.18], 0.7, 7.9, 15, 2, detail, color.glassDeep);
-  screens(out, [34.12, 10.9], [34.12, -34.95], 0.65, 7.82, 18, 2, detail, color.glassDeep);
-  screens(out, [-34.7, -34.75], [-34.7, 21.5], 1.05, 7.52, 20, 2, detail, color.glassDeep);
-  B(out, 'frame', -0.2, y.podium, 7.68, 69.4, 1.35, 43.8, color.frame);
-  B(out, 'frame', -0.2, y.podium, -25.95, 69.4, 1.35, 23.5, color.frame);
-  B(out, 'frame', 16.5, y.podium, 30.25, 34.99, 1.35, 3.55, color.frame);
-  B(out, 'floor', 15.4, -0.03, 19.3, 36.35, 0.73, 17.25, color.tread);
-  for (const [x, z, w, d] of [
-    [-3.76, 27.8, 2.25, 2.2],
-    [10.55, 26.8, 1.58, 1.7],
-    [23.6, 27.0, 1.5, 1.65],
-    [32.37, 27.32, 3.55, 3.2],
-  ]) {
-    B(out, 'frame', x, 0.55, z, w, 7.63, d, color.column);
-  }
-  B(out, 'frame', -26.25, 0.1, 22.55, 1.18, 7.85, 1.35, color.frame);
-  B(out, 'frame', -11.8, 0.1, 22.55, 1.18, 7.85, 1.34, color.frame);
-  if (detail) {
-    for (const x of [4.7, 9.25, 13.8, 18.35, 22.9, 27.45]) {
-      B(out, 'trim', x, 0.71, 11.35, 0.11, 2.95, 0.13, color.metal);
-    }
-    B(out, 'trim', 16.08, 3.62, 11.35, 23.08, 0.135, 0.115, color.metal);
-    for (const x of [2.5, 8.5, 15, 21, 27.5]) {
-      B(out, 'frame', x, 7.6, 20.5, 0.23, 0.35, 19.7, color.column);
-    }
-    for (const z of [14.5, 19, 24, 28]) {
-      B(out, 'frame', 15.5, 7.6, z, 33.4, 0.35, 0.23, color.column);
-    }
-  }
-  const tiers = detail ? 4 : 2,
-    stepRun = 2.56 / tiers;
-  for (let i = 0; i < tiers; i++)
-    B(
+
+/** Vertical box wall between two plan points, `depth` thick toward the building. */
+function slab(out, surface, a, b, base, top, depth, tint) {
+  const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+  const span = Math.hypot(dx, dz);
+  const back = (q) => [q[0] + (depth * dz) / span, q[1] - (depth * dx) / span];
+  const [c, d] = [back(b), back(a)];
+  for (const [p, q] of [
+    [a, b],
+    [b, c],
+    [c, d],
+    [d, a],
+  ])
+    strip(out, surface, p, q, base, top, tint);
+  for (const [y, ring] of [
+    [top, [a, b, c, d]],
+    [base, [d, c, b, a]],
+  ])
+    face(
       out,
-      'floor',
-      13.75,
-      -0.02,
-      28.02 + (i + 0.5) * stepRun,
-      26.5,
-      0.72 * (1 - i / tiers),
-      stepRun + 0.018,
-      color.tread,
+      surface,
+      ring.map((q) => at(q, y)),
+      tint,
     );
-  face(
-    out,
+}
+
+/** Ground floors, set back below the deck. */
+function base(out, detail) {
+  B(out, 'floor', -0.3, -0.9, -4.8, 69.2, 0.9, 69.7, color.floor);
+  // Solid lower floors; the southeast corner stays open below the deck.
+  B(out, 'wall', -10.2, -0.05, -12.15, 47.8, 11.75, 53.5, color.wall);
+  B(out, 'wall', 22.6, -0.05, -14.9, 18, 11.75, 47.8, color.wall);
+  // East-southeast front: one long window over a pale band, then a facet toward the entrance.
+  const pane = (a, b, bays) => screens(out, a, b, 6.9, 11.65, bays, 2, detail, color.glassSoft);
+  pane([-30.7, 27.6], [-8.3, 27.6], 14);
+  pane([-6.3, 27.6], [1, 27.6], 5);
+  pane([1, 27.6], [6.2, 22.4], 5);
+  strip(out, 'wall', [6.2, 22.4], [13.7, 14.6], 6.2, 11.7, color.wall);
+  B(out, 'frame', -32.4, 5.4, 26.7, 3.8, 6.35, 4.2, color.wall);
+  B(out, 'frame', -7.3, 5.4, 27.6, 2.2, 6.35, 2.4, color.spandrel);
+  B(out, 'frame', -19.45, 5.4, 27.9, 22.3, 1.5, 1.7, color.spandrel);
+  screens(out, [-34, 27.2], [-7.7, 27.2], 0, 5.4, 16, 1, detail, color.glassDeep);
+  strip(out, 'wall', [-34, 14], [-34, 28.7], 0, 5.4, color.wall);
+  B(out, 'wall', -28.1, -0.05, 28.35, 12.9, 6.75, 2.8, color.wall);
+  B(out, 'frame', 6, 6.2, 27.7, 2, 5.55, 1.9, color.spandrel);
+  // Granite retaining wall, with a walk behind its rail and a dark opening below.
+  const walk = [
+    [-7.8, 9],
+    [-7.8, 29.3],
+    [5, 29.3],
+    [9.5, 23],
+    [13.8, 16.4],
+    [13.8, 9],
+  ];
+  for (let i = 0; i < walk.length - 1; i++)
+    strip(out, 'floor', walk[i], walk[i + 1], -0.1, 6.45, color.granite);
+  out.addConvexPolygon(
     'floor',
-    [
-      [28.0, 0, 39.38],
-      [32.73, 0, 39.38],
-      [32.73, 0.7, 27.88],
-      [28.0, 0.7, 27.88],
-    ],
-    color.tread,
-  );
-  face(
-    out,
-    'floor',
-    [
-      [28.0, 0, 39.38],
-      [28.0, 0, 27.88],
-      [28.0, 0.7, 27.88],
-      [28.0, 0.03, 39.38],
-    ],
-    color.shadow,
-  );
-  face(
-    out,
-    'floor',
-    [
-      [32.73, 0, 27.88],
-      [32.73, 0, 39.38],
-      [32.73, 0.03, 39.38],
-      [32.73, 0.7, 27.88],
-    ],
-    color.shadow,
+    'palette:#ffffff',
+    walk.map((q) => at(q, 6.45)),
+    [0, 1, 0],
+    (q) => [q[0], q[2]],
+    color.granite,
   );
   if (detail) {
-    for (const side of [28.12, 32.59]) {
-      beam(out, 'trim', [side, 1.62, 27.88], [side, 0.92, 39.38], 0.08, 0.1, color.metal);
-      for (const atZ of [28.1, 31.7, 35.4, 39.1]) {
-        const footing = (0.7 * (39.38 - atZ)) / 11.5;
-        B(out, 'trim', side, footing, atZ, 0.085, 0.92, 0.085, color.metal);
+    strip(out, 'glass', [-7.5, 29.36], [2.2, 29.36], 0.05, 4.9, color.glassDeep);
+    for (const y of [0.45, 1])
+      for (const [a, b, h] of [
+        [[-7.7, 29.15], [4.9, 29.15], 6.45],
+        [[4.9, 29.15], [9.35, 22.9], 6.45],
+        [[9.35, 22.9], [13.7, 16.3], 6.45],
+        [[-34.4, 29.6], [-21.8, 29.6], 6.7],
+      ])
+        beam(out, 'trim', at(a, h + y), at(b, h + y), 0.07, 0.07, color.metal);
+  }
+  // Entrance side: a dark band over a pale ledge and clear glass.
+  const [x, z] = [31.72, 9.12];
+  for (const [a, b, bays] of [
+    [[14, z], [x, z], 12],
+    [[x, z], [x, -38.4], 24],
+  ]) {
+    screens(out, a, b, 8.2, 11.62, bays, 1, detail, color.glassDeep);
+    screens(out, a, b, 0.7, 7.8, bays / 2, 2, detail, color.glassSoft);
+  }
+  slab(out, 'frame', [13.9, z + 0.35], [x + 0.35, z + 0.35], 7.8, 8.2, 0.5, color.spandrel);
+  slab(out, 'frame', [x + 0.35, z + 0.35], [x + 0.35, -38.6], 7.8, 8.2, 0.5, color.spandrel);
+  // Steps up to the entrance.
+  const tiers = detail ? 4 : 1;
+  for (let i = 0; i < tiers; i++)
+    B(out, 'floor', 22.8, -0.02, 9.6 + (tiers - i) * 0.55, 15, (0.68 * (i + 1)) / tiers, 1.12, color.tread);
+  B(out, 'frame', 30.7, -0.05, 26.4, 3.8, 11.8, 3.8, color.column);
+  // Low rear and west floors.
+  screens(out, [31, -39.02], [-20, -39.02], 8, 11.2, 20, 1, detail);
+  screens(out, [-34.2, -34.75], [-34.2, 20.5], 8, 11.2, 20, 1, detail);
+}
+
+/** Deck, corner column and the stepped glass behind them. */
+function corner(out, detail) {
+  B(out, 'frame', -0.25, deck.low, -4.8, 69.1, deck.top - deck.low, 69.2, color.frame);
+  B(out, 'frame', 30.7, deck.top - 0.02, 26.4, 3.4, frame.low - deck.top + 0.6, 3.4, color.column);
+  for (const [k, layer] of layers.entries()) {
+    const path = cornerPath(layer);
+    const lower = k > 0 ? cornerPath(layers[k - 1]) : undefined;
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1], path[i]];
+      const wide = i === 2;
+      screens(
+        out,
+        a,
+        b,
+        layer.low,
+        layer.high,
+        wide ? 18 : 6,
+        1,
+        detail,
+        wide && k < 2 ? color.glass : wide ? color.glassSoft : color.glassDeep,
+      );
+      if (lower) {
+        // Pale spandrel, flush with the glass above; its soffit runs back to the glass below.
+        const y = layers[k - 1].high;
+        strip(out, 'frame', a, b, y, layer.low, color.spandrel);
+        face(out, 'frame', [at(a, y), at(lower[i - 1], y), at(lower[i], y), at(b, y)], color.soffit);
+        const middle = k === 1 ? 23.9 : 31.2;
+        if (detail) {
+          const [dx, dz] = [b[0] - a[0], b[1] - a[1]];
+          const size = Math.hypot(dx, dz);
+          const off = (q) => [q[0] - (0.12 * dz) / size, q[1] + (0.12 * dx) / size];
+          bar(out, 'trim', off(a), off(b), middle, 0.3, 0.24, color.spandrel);
+        }
+      }
+      if (k === layers.length - 1)
+        strip(out, 'frame', a, b, layer.high, frame.roof, color.frame);
+    }
+  }
+  if (!detail) return;
+  // Rails on the deck edge.
+  for (const h of [0.5, 1]) {
+    beam(out, 'trim', [recess.x, deck.top + h, 29.4], [33.9, deck.top + h, 29.4], 0.07, 0.07, color.metal);
+    beam(out, 'trim', [33.9, deck.top + h, 29.4], [33.9, deck.top + h, recess.z], 0.07, 0.07, color.metal);
+  }
+}
+
+/** Clips the segment a-b to a convex plan polygon. */
+function clip(a, b, ring) {
+  let [from, to] = [0, 1];
+  const inside = ring.reduce((q, p) => [q[0] + p[0] / ring.length, q[1] + p[1] / ring.length], [0, 0]);
+  for (const [i, p] of ring.entries()) {
+    const q = ring[(i + 1) % ring.length];
+    const side = (r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    const sign = Math.sign(side(inside));
+    const [u, v] = [side(a) * sign, side(b) * sign];
+    if (u < 0 && v < 0) return undefined;
+    const t = u / (u - v);
+    if (u < 0) from = Math.max(from, t);
+    else if (v < 0) to = Math.min(to, t);
+  }
+  return to - from > 0.02 ? [alongPlan(a, b, from), alongPlan(a, b, to)] : undefined;
+}
+
+/** Open roof lattice over the corner, inside its deep frame. */
+function lattice(out, detail) {
+  const { right, front } = plan;
+  const height = frame.top - frame.low;
+  B(out, 'frame', (recess.x + right) / 2, frame.low, front - 0.6, right - recess.x, height, 1.2, color.frame);
+  B(out, 'frame', right - 0.6, frame.low, (recess.z + front - 1.2) / 2, 1.2, height, front - 1.2 - recess.z, color.frame);
+  const [x1, z1] = [right - 1.1, front - 1.1];
+  const [, a, b] = cornerPath(layers[2]);
+  const parts = [
+    [[recess.x, a[1]], a, [a[0], z1], [recess.x, z1]],
+    [a, b, [x1, b[1]], [x1, z1], [a[0], z1]],
+    [[b[0], recess.z], [x1, recess.z], [x1, b[1]], b],
+  ];
+  const run = (p, q, y, h, w, tint) => {
+    for (const ring of parts) {
+      const part = clip(p, q, ring);
+      if (part) beam(out, 'frame', at(part[0], y), at(part[1], y), w, h, tint);
+    }
+  };
+  const mains = detail ? [3.6, 11.8, 20] : [3.6, 16];
+  for (const m of mains) {
+    run([-10, front - m], [40, front - m], 35.7, 1.6, detail ? 1 : 2, color.frame);
+    run([right - m, -10], [right - m, 40], 35.7, 1.56, detail ? 0.96 : 1.96, color.frame);
+  }
+  if (!detail) {
+    for (let c = 34; c < 62; c += 5) run([c - 40, 40], [c + 10, -10], 35.7, 0.8, 1.2, color.frame);
+    return;
+  }
+  const pitch = detail === 2 ? 2.9 : 5.8;
+  for (let c = 20; c < 63; c += pitch) run([c - 40, 40], [c + 10, -10], 35.95, 0.8, 0.26, color.soffit);
+  for (let c = -32; c < 40; c += pitch) run([c - 10, -10], [c + 40, 40], 35.95, 0.76, 0.24, color.soffit);
+  if (detail < 2) return;
+  for (let m = 6.3; m < 35; m += 2.75) {
+    if (mains.some((v) => Math.abs(v - m) < 1)) continue;
+    run([-10, front - m], [40, front - m], 35.98, 0.7, 0.18, color.soffit);
+    run([right - m, -10], [right - m, 40], 35.98, 0.66, 0.16, color.soffit);
+  }
+}
+
+/**
+ * One street front beside the open corner. `map` turns (distance from the shared corner line, depth
+ * behind the front) into plan coordinates.
+ */
+function streetWing(out, detail, map, hand, parts) {
+  const { pier, window, end } = parts;
+  // Points run so that the outside lies to the left of a -> b in the helpers' sense.
+  const wall = (surface, u0, u1, d, low, high, tint) => {
+    const [a, b] = hand > 0 ? [map(u1, d), map(u0, d)] : [map(u0, d), map(u1, d)];
+    strip(out, surface, a, b, low, high, tint);
+  };
+  const across = (surface, u, d0, d1, low, high, tint, towardEnd) => {
+    const [a, b] = towardEnd === hand > 0 ? [map(u, d1), map(u, d0)] : [map(u, d0), map(u, d1)];
+    strip(out, surface, a, b, low, high, tint);
+  };
+  const flat = (surface, u0, u1, d0, d1, y, tint, up) => {
+    const ring = [map(u0, d0), map(u1, d0), map(u1, d1), map(u0, d1)].map((q) => at(q, y));
+    const n = normalFor(...ring)[1];
+    face(out, surface, n > 0 === up ? ring : ring.reverse(), tint);
+  };
+  const block = (surface, u0, u1, d0, d1, low, high, tint) => {
+    wall(surface, u0, u1, d0, low, high, tint);
+    across(surface, u0, d0, d1, low, high, tint, false);
+    across(surface, u1, d0, d1, low, high, tint, true);
+    flat(surface, u0, u1, d0, d1, high, tint, true);
+    flat(surface, u0, u1, d0, d1, low, tint, false);
+  };
+  const reveal = 0.9;
+  wall('wall', pier, window, 0, deck.top, frame.top, color.wall);
+  wall('frame', window, end, 0, windowTop, frame.top, color.frame);
+  flat('frame', window, end, 0, reveal, windowTop, color.soffit, false);
+  across('frame', window, 0, reveal, deck.top, windowTop, color.frame, true);
+  across('frame', end, 0, reveal, deck.top, windowTop, color.frame, false);
+  // The return beside the open corner, with its row of small vents.
+  across('wall', pier, 0, 6.9 + 4.1, deck.top, frame.top, color.wall, false);
+  if (detail === 2 && hand < 0)
+    for (const y of [18, 21.7, 25.4, 29.1, 32.9]) {
+      const u = pier - 0.06;
+      across('trim', u, 1.4, 2.2, y - 0.4, y + 0.4, color.mullion, false);
+    }
+  // The pier rises above the frame.
+  block('wall', pier, window, 0, 1.4, frame.top, pierTop, color.wall);
+  const glass = (u0, u1, d, low, high, bays, rows, tint) => {
+    const [a, b] = hand > 0 ? [map(u1, d), map(u0, d)] : [map(u0, d), map(u1, d)];
+    screens(out, a, b, low, high, bays, rows, detail, tint);
+  };
+  // Window, with a greener bay set back behind a sill.
+  const [near, far, sill, head] = [window + 4.2, window + 12, 21, 30.4];
+  if (!detail) {
+    glass(window, end, reveal, deck.top, windowTop, 1, 1, color.glassDeep);
+    glass(near, far, reveal - 0.06, sill, head, 1, 1, color.glassGreen);
+    return;
+  }
+  glass(window, near, reveal, deck.top, windowTop, 4, 11, color.glassDeep);
+  glass(far, end, reveal, deck.top, windowTop, 11, 11, color.glassDeep);
+  glass(near, far, reveal, deck.top, sill, 7, 4, color.glassDeep);
+  glass(near, far, reveal, head, windowTop, 7, 2, color.glassDeep);
+  const back = reveal + 1.5;
+  glass(near, far, back, sill, head, 7, 5, color.glassGreen);
+  across('frame', near, reveal, back, sill, head, color.spandrel, true);
+  across('frame', far, reveal, back, sill, head, color.spandrel, false);
+  flat('frame', near, far, reveal, back, head, color.soffit, false);
+  block('frame', near - 0.25, far + 0.25, 0.3, back, sill - 1.35, sill + 0.05, color.spandrel);
+  if (detail === 2)
+    for (const h of [0.55, 1.05])
+      wall('trim', near, far, 0.42, sill + h - 0.04, sill + h + 0.04, color.metal);
+  // Sun louvers get shorter from the top down.
+  for (const [y, from] of [
+    [29.9, window + 0.2],
+    [26.2, far + 0.1],
+    [22.5, window + 14],
+    [18.9, window + 16.2],
+    [15.4, window + 18.4],
+  ]) {
+    block('trim', from, end - 0.1, -0.9, reveal - 0.06, y, y + 0.14, color.louver);
+    if (detail === 2)
+      for (const d of [-0.9, -0.3, 0.3])
+        block('trim', from, end - 0.1, d, d + 0.16, y - 0.16, y + 0.24, color.louver);
+  }
+  // Slats of the roof terrace.
+  const slats = detail === 2 ? 18 : 9;
+  for (let k = 0; k < slats; k++) {
+    const u = along(window + 0.5, end + 2, k / (slats - 1));
+    block('frame', u - 0.11, u + 0.11, -1.1, 3.4, 38.35, 38.75, color.slat);
+  }
+  block('frame', window + 0.1, end + 2.4, 0.5, 0.75, frame.top, 38.35, color.slat);
+  block('frame', window + 0.1, end + 2.4, 2.9, 3.15, frame.roof, 38.35, color.slat);
+}
+
+const glyphs = {
+  A: [[[0, 0], [0.5, 1], [1, 0]], [[0.2, 0.36], [0.8, 0.36]]],
+  N: [[[0, 0], [0, 1], [1, 0], [1, 1]]],
+  C: [[[1, 0.82], [0.7, 1], [0.25, 1], [0, 0.75], [0, 0.25], [0.25, 0], [0.7, 0], [1, 0.18]]],
+  E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.52], [0.8, 0.52]]],
+  T: [[[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]],
+  R: [[[0, 0], [0, 1], [0.75, 1], [1, 0.8], [0.75, 0.52], [0, 0.52]], [[0.5, 0.52], [1, 0]]],
+  Y: [[[0, 1], [0.5, 0.5], [1, 1]], [[0.5, 0.5], [0.5, 0]]],
+  L: [[[0, 1], [0, 0], [0.9, 0]]],
+  I: [[[0.5, 0], [0.5, 1]]],
+  B: [[[0, 0], [0, 1], [0.75, 1], [0.95, 0.78], [0.72, 0.52], [1, 0.25], [0.75, 0], [0, 0]], [[0, 0.52], [0.72, 0.52]]],
+};
+
+/** English name on the northeast fascia, in flat strokes just before the panels. */
+function sign(out) {
+  const text = 'ANNA CENTENARY LIBRARY';
+  const [start, end, y, height] = [24.6, 0.2, 35.25, 1.55];
+  const step = (start - end) / text.length;
+  const x = plan.right + 0.08;
+  for (const [i, letter] of [...text].entries()) {
+    for (const path of glyphs[letter] ?? []) {
+      const points = path.map(([u, v]) => [start - (i + 0.1 + u * 0.72) * step, y + v * height]);
+      for (let k = 1; k < points.length; k++) {
+        const [[z0, y0], [z1, y1]] = [points[k - 1], points[k]];
+        const size = Math.hypot(z1 - z0, y1 - y0);
+        const [nz, ny] = [(-0.13 * (y1 - y0)) / size, (0.13 * (z1 - z0)) / size];
+        const p = [
+          [x, y0 + ny, z0 + nz],
+          [x, y1 + ny, z1 + nz],
+          [x, y1 - ny, z1 - nz],
+          [x, y0 - ny, z0 - nz],
+        ];
+        face(out, 'trim', normalFor(...p)[0] > 0 ? p : p.reverse(), color.letter);
       }
     }
   }
 }
 
-function readingWings(out, detail) {
-  B(out, 'wall', -17.25, y.upperBase, -0.6, 26.8, 25.77, 55.9, color.wall);
-  B(out, 'wall', 0.5, y.upperBase, -25.8, 62.8, 25.77, 25.8, color.wall);
-  B(out, 'wall', -32.35, y.upperBase, 9.32, 3.16, 25.77, 36.14, color.wall);
-  B(out, 'roof', -17.67, 35.07, -0.8, 32.38, 1.13, 58.55, color.roof);
-  B(out, 'roof', -0.5, 35.07, -25.7, 68.4, 1.13, 26.6, color.roof);
-  screens(out, [-32.8, 28.01], [-5.3, 28.01], 9.4, 35.13, 14, 6, detail, color.glassDeep);
-  screens(out, [32.15, -8.75], [32.15, -36.75], 9.34, 35.17, 14, 6, detail, color.glassDeep);
-  screens(out, [31.65, -39.54], [-16.22, -39.54], 9.35, 35.09, 17, 6, detail);
-  for (const [a, b] of [
-    [
-      [-29.8, 28.38],
-      [-12.1, 28.38],
-    ],
-    [
-      [32.55, -16.4],
-      [32.55, -32.2],
-    ],
-    [
-      [26.4, -39.88],
-      [-11.7, -39.88],
-    ],
-  ]) {
-    for (const level of detail ? [12.0, 16.3, 20.5, 24.8, 29.1, 33.42] : [20.5, 29.1]) {
-      bar(out, 'frame', a, b, level, 0.28, 0.52, color.spandrel);
-    }
-  }
-  for (const [x, z, w, d] of [
-    [-33.95, 24.7, 1.82, 8.2],
-    [-4.05, 26.7, 3.55, 5.45],
-    [32.7, -10.95, 3.18, 4.15],
-    [33.28, -37.65, 1.78, 3.7],
-  ]) {
-    B(out, 'frame', x, 9.29, z, w, 27.81, d, color.frame);
-  }
-  B(out, 'frame', -19.02, 35.7, 28.65, 31.2, 1.4, 2.06, color.frame);
-  B(out, 'frame', 33.31, 35.7, -24.45, 2, 1.4, 27.92, color.frame);
-  if (!detail) return;
-  B(out, 'frame', -20.5, 16.7, 28.32, 8.8, 0.58, 0.7, color.spandrel);
-  B(out, 'frame', -24.6, 17.1, 28.31, 0.57, 9.2, 0.68, color.spandrel);
-  B(out, 'frame', 33.05, 17.4, -25.7, 0.67, 9.4, 0.55, color.spandrel);
-  B(out, 'frame', 33.02, 16.78, -27.94, 0.69, 0.6, 8.5, color.spandrel);
-  if (detail === 2) {
-    for (let x = -32.0; x < -6; x += 1.35)
-      B(out, 'frame', x, 37.05, 28.2, 0.18, 0.29, 2.28, color.column);
-    for (let z = -36.7; z < -13; z += 1.35)
-      B(out, 'frame', 32.24, 37.04, z, 2.28, 0.29, 0.18, color.column);
-  }
-}
-function entranceCorner(out, detail) {
-  const profile = [
-    [-2.35, 22.15],
-    [6.4, 22.15],
-    [16.23, 20.42],
-    [24.53, 14.35],
-    [27.12, 6.3],
-    [27.12, -10.2],
+function upperBlock(out, detail) {
+  // East-southeast front (+Z) and north-northeast front (+X).
+  streetWing(out, detail, (u, d) => [plan.right - u, plan.front - d], 1, {
+    pier: plan.right - recess.x,
+    window: 41.6,
+    end: 65.4,
+  });
+  streetWing(out, detail, (u, d) => [plan.right - d, plan.front - u], -1, {
+    pier: plan.front - recess.z,
+    window: 41.4,
+    end: 65,
+  });
+  // Rounded piers at the far ends.
+  const { left, right, rear, front } = plan;
+  const curve = (cx, cz, r, from) =>
+    Array.from({ length: detail ? 5 : 2 }, (_, i) => {
+      const a = from + (i * Math.PI) / 2 / (detail ? 4 : 1);
+      return [cx + r * Math.cos(a), cz + r * Math.sin(a)];
+    });
+  const ends = [
+    [[right - 65.4, front], ...curve(left + 2.6, front - 2.6, 2.6, Math.PI / 2), [left, 24.5]],
+    [[right - 6, rear], ...curve(right - 2.6, rear + 2.6, 2.6, -Math.PI / 2), [right, front - 65]],
   ];
-  B(out, 'wall', 10.5, 9.25, 2.75, 24.97, 25.98, 23.1, color.wall);
-  B(out, 'wall', 21.55, 9.25, -7.45, 10.38, 25.98, 12.0, color.wall);
-  for (let i = 0; i < profile.length - 1; i++) {
-    const [p, q] = profile.slice(i, i + 2);
-    screens(
-      out,
-      p,
-      q,
-      y.upperBase,
-      y.upperGlass,
-      i === 0 || i === 4 ? 7 : 5,
-      6,
-      detail,
-      color.glass,
-    );
-    for (const level of detail ? [13.06, 17.29, 21.56, 25.83, 30.12] : [17.29, 25.83]) {
-      bar(out, 'frame', p, q, level, 0.84, 0.77, color.spandrel);
+  for (const path of ends)
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i], path[i - 1]];
+      if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01) continue;
+      strip(out, 'wall', a, b, deck.top, frame.top, color.wall);
     }
-  }
-  B(out, 'roof', 10.4, 35.07, 2.72, 25.5, 1.08, 23.35, color.roof);
-  B(out, 'roof', 21.55, 35.07, -7.15, 10.1, 1.08, 17.07, color.roof);
-  B(out, 'frame', -2.66, y.upperBase, 28.6, 2.6, 28.95, 2.9, color.frame);
-  B(out, 'frame', 32.67, y.upperBase, 28.25, 3.55, 28.55, 3.1, color.column);
-  B(out, 'frame', 15.28, 36.66, 28.78, 37.02, 1.57, 2.01, color.frame);
-  B(out, 'frame', 33.24, 36.66, 8.25, 2.09, 1.57, 39.95, color.frame);
-  const span = [-3.07, 33.15],
-    length = [-10.85, 28.7];
-  const countX = detail === 2 ? 12 : detail === 1 ? 8 : 3,
-    countZ = detail === 2 ? 13 : detail === 1 ? 9 : 3;
-  for (let i = 0; i <= countX; i++) {
-    const x = along(...span, i / countX);
-    B(
-      out,
-      'frame',
-      x,
-      36.78,
-      8.93,
-      i % (detail === 2 ? 3 : 2) === 0 ? 0.46 : 0.22,
-      0.45,
-      39.57,
-      color.column,
+  // West wall beside the sloping atrium, with its return.
+  strip(out, 'wall', [left + 3.6, -8.85], [left, -8.85], deck.top, frame.top, color.wall);
+  strip(out, 'wall', [left, -8.85], [left, 24.5], deck.top, frame.top, color.wall);
+  // Rear wall: glass between solid ends.
+  strip(out, 'wall', [right - 6, rear], [27, rear], deck.top, frame.top, color.wall);
+  strip(out, 'frame', [27, rear], [-19.3, rear], windowTop, frame.top, color.frame);
+  strip(out, 'wall', [-16.5, rear], [-19.3, rear], deck.top, windowTop, color.wall);
+  screens(out, [27, rear + 0.6], [-16.5, rear + 0.6], deck.top, windowTop, 26, 10, detail);
+  face(
+    out,
+    'frame',
+    [
+      [27, windowTop, rear],
+      [-16.5, windowTop, rear],
+      [-16.5, windowTop, rear + 0.6],
+      [27, windowTop, rear + 0.6],
+    ].reverse(),
+    color.soffit,
+  );
+  strip(out, 'frame', [27, rear], [27, rear + 0.6], deck.top, windowTop, color.frame);
+  strip(out, 'frame', [-16.5, rear + 0.6], [-16.5, rear], deck.top, windowTop, color.frame);
+  if (detail)
+    for (const y of [15.1, 18.5, 22, 25.8, 29.3])
+      B(out, 'trim', 5.2, y, rear + 0.05, 42.6, 0.16, 1.5, color.louver);
+  // Roofs around the open corner.
+  const [, a, b] = cornerPath(layers[2]);
+  const areas = [
+    [[left + 0.5, rear + 0.5], [recess.x, rear + 0.5], [recess.x, front - 0.5], [left + 0.5, front - 2.6]],
+    [[recess.x, rear + 0.5], [right - 0.5, rear + 2.6], [right - 0.5, recess.z], [recess.x, recess.z]],
+    [[recess.x, recess.z], [b[0], recess.z], b, a, [recess.x, a[1]]],
+  ];
+  for (const ring of areas)
+    out.addConvexPolygon(
+      'roof',
+      'palette:#ffffff',
+      ring.map((q) => at(q, frame.roof)).reverse(),
+      [0, 1, 0],
+      (q) => [q[0], q[2]],
+      color.roof,
     );
+  // Inner faces of the parapet.
+  const rim = [
+    [left + 0.5, front - 2.6],
+    [left + 0.5, rear + 0.5],
+    [right - 0.5, rear + 2.6],
+    [right - 0.5, recess.z],
+    [recess.x, recess.z],
+    [recess.x, front - 0.5],
+  ];
+  for (const [i, j] of [
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [5, 0],
+  ]) {
+    strip(out, 'frame', rim[i], rim[j], frame.roof, frame.top, color.frame);
   }
-  for (let j = 0; j <= countZ; j++) {
-    const z = along(...length, j / countZ);
-    B(
-      out,
-      'frame',
-      15.1,
-      36.78,
-      z,
-      36.27,
-      0.45,
-      j % (detail === 2 ? 3 : 2) === 0 ? 0.46 : 0.22,
-      color.column,
-    );
-  }
+  if (detail === 2) sign(out);
   if (detail) {
-    for (let i = 0; i < countX; i++)
-      for (let j = 0; j < countZ; j++) {
-        if (detail === 1 && (i + j) % 3 !== 0) continue;
-        const p = at([along(...span, i / countX), along(...length, j / countZ)], 36.99);
-        const q = at([along(...span, (i + 1) / countX), along(...length, (j + 1) / countZ)], 36.99);
-        beam(out, 'trim', p, q, 0.15, 0.15, color.reed);
-      }
+    // Round emblem on the pier over the Tamil name side.
+    const ring = Array.from({ length: 12 }, (_, i) => {
+      const t = (i * Math.PI) / 6;
+      return [-4.6 + 1.6 * Math.cos(t), 25.4 + 1.6 * Math.sin(t), front + 0.12];
+    });
+    out.addConvexPolygon('trim', 'palette:#ffffff', ring, [0, 0, 1], (q) => [q[0], q[1]], color.emblem);
+    B(out, 'trim', -4.6, 23, front + 0.08, 4, 0.55, 0.16, color.emblem);
   }
 }
 
 function southwestAtrium(out, detail) {
   const a = [-31.4, -36.7],
     b = [-31.4, -9],
-    atRoofA = [-35.17, -36.7],
-    atRoofB = [-35.17, -9];
-  const base = 8.88,
-    top = 35.17;
+    atRoofA = [-34.75, -36.7],
+    atRoofB = [-34.75, -9];
+  const base = deck.top - 0.1,
+    top = frame.low;
   face(
     out,
     'glass',
@@ -343,8 +555,9 @@ function southwestAtrium(out, detail) {
     [at(b, base), at([-20.05, -8.95], base), at([-20.05, -8.95], top), at(atRoofB, top)],
     color.wall,
   );
-  B(out, 'frame', -21.0, 34.95, -23.7, 28.36, 1.12, 30.2, color.roof);
-  B(out, 'wall', -27.8, 9.1, -9.9, 14.2, 25.94, 2.16, color.wall);
+  // Frame over the slope, closing the roof corner.
+  slab(out, 'frame', [plan.left, plan.rear], [plan.left, -8.8], top, frame.top, 1.2, color.frame);
+  slab(out, 'frame', [-19.3, plan.rear], [plan.left, plan.rear], top, frame.top, 1.2, color.frame);
   if (!detail) return;
   const bars = detail === 2 ? 13 : 8;
   for (let i = 0; i <= bars; i++) {
@@ -410,8 +623,8 @@ function hallPrism(out, polygon, bottom, top, wall, roof) {
 }
 
 function auditorium(out, detail) {
-  hallPrism(out, hallShell, -1.65, 7.07, color.frame, color.roof);
-  hallPrism(out, northLink, -1.6, 6.64, color.wall, color.roof);
+  hallPrism(out, hallShell, -2.4, 7.07, color.frame, color.roof);
+  hallPrism(out, northLink, -2.4, 6.64, color.wall, color.roof);
   B(out, 'wall', -60.7, -1.55, -10.32, 34.3, 7.77, 25.6, color.wall);
   B(out, 'roof', -60.65, 6.22, -9.1, 34.45, 0.19, 25.35, color.greenRoof);
   B(out, 'wall', -39.27, -0.9, -16.15, 8.7, 7.18, 14.2, color.frame);
@@ -497,17 +710,16 @@ function auditorium(out, detail) {
 }
 
 function build(out, detail) {
-  porch(out, detail);
-  readingWings(out, detail);
-  entranceCorner(out, detail);
+  base(out, detail);
+  corner(out, detail);
+  upperBlock(out, detail);
+  lattice(out, detail);
   southwestAtrium(out, detail);
   auditorium(out, detail);
   if (!detail) return;
-  B(out, 'roof', 2.4, 35.96, -22.3, 15.75, 1.08, 5.1, color.wall);
-  B(out, 'roof', -18.95, 35.97, -16.8, 7.2, 1.02, 8.24, color.wall);
-  B(out, 'roof', 11.45, 35.96, -31.45, 7.7, 1.31, 6.11, color.wall);
-  B(out, 'roof', 28.25, 35.95, -28.4, 4.65, 1.11, 8.8, color.wall);
-  B(out, 'roof', -20.1, 9.32, -36.2, 12.6, 0.24, 5.2, color.greenRoof);
+  B(out, 'roof', 2.4, frame.roof - 0.05, -22.3, 15.75, 1.4, 5.1, color.wall);
+  B(out, 'roof', -18.95, frame.roof - 0.05, -16.8, 7.2, 1.3, 8.24, color.wall);
+  B(out, 'roof', 11.45, frame.roof - 0.05, -31.45, 7.7, 1.6, 6.11, color.wall);
 }
 
 export const buildSkyline = (out) => build(out, 0);

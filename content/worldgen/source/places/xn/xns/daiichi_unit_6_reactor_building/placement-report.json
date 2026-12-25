@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.daiichi_unit_6_reactor_building",
+  "inputHash": "sha256:b7c1d709bce460938e0cba70993d5db624c5a440b652ad98889d72a741840414",
+  "sourceHash": "sha256:a873d0469a7cffaba923a89409add7092a2a4aa14342ae28a57d8e407139f260",
+  "runtimeHash": "sha256:90e1d83ef32e1f442b39bfba3c3feb894a628fba7c7ed5e55f69d37aa2d0dabb",
+  "placementHash": "sha256:8a04539644e748141fea23ff359d59dd8dbd50e5ce0ed68b539acff10d8ada2e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "daiichi-unit-6-reactor-building",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "daiichi-unit-6-reactor-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 11.57,
+    "groundAtAnchor": 11.6,
+    "siteGrades": [
+      "Fukushima Daiichi, yard of Units 5 and 6"
+    ],
+    "planM2": 1950,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.979,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/103924993",
+          "id": 35184476013825,
+          "areaM2": 1908,
+          "covered": 1
+        },
+        {
+          "osm": "way/106612589",
+          "id": 35184478701421,
+          "areaM2": 1050,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/743623815",
+          "id": 35185115712647,
+          "areaM2": 651,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/103924991",
+          "id": 35184476013823,
+          "areaM2": 2275,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.23,
+      "gapP95": -1.14,
+      "gapMax": -1.13,
+      "zeroMin": -0.09,
+      "zeroP50": -0.03,
+      "zeroMax": 0.07,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11.57,
+      "groundAtAnchor": 11.6,
+      "gapP50": -1.23,
+      "gapMax": -1.13,
+      "zeroMin": -0.09,
+      "zeroP50": -0.03,
+      "zeroMax": 0.07,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "ExplicitnativeUnit6/福島第一原子力発電所6号機/GERS7bd711f1-dd35-4b75-90f9-45b1080456bb/OSMw103924993@16,all8originalcorners. Native~42.8mNS/~45mEWbodycloselymatchesoperator42.5x45.5mabovegroundbody. Anchor[141.03239175,37.4294247] heading0beforeown256m129x129field16641values/2rawtiles/datum22.0496m;floor.25/concretetop49.05/mainroof55.70fixedafterfieldbeforegeometry.8mhorizontal/3degreeheading/3mheight/2mcomponentuncertainty. Personallyinspectedoriginalownfield:wholebodyvisible, foundation/undersideatleft/westedgehasvisiblegapoversourcegrade; thinbase/toeshadowlineandvariableexposureatothercorners, somethresholdspartlyobscured. CompositeDEMnotactualhistoricgroundsurvey;verticaltie/contactunverified. No field/frame/floor/mainsectionmask/flatten/refit/reframe. Update of 24 December 2026: the open left edge described above no longer exists. On the graded yard of Units 5 and 6 (GSI DEM5A, 11.3 to 12.0 m) the building stands at 11.57 m, the height of the Unit 6 turbine building beside it; zero is within 0.09 m of the ground and the foundation at least 1.13 m deep. It fills way 103924993 (overlap 0.98), and that plain block, which used to stay inside, is now replaced. The mapped neighbours on the west, south and east only touch its walls."
+}

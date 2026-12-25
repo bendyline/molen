@@ -430,10 +430,10 @@ const arcOf = (r, a, b, n) => range(n + 1).map((i) => {
 
 /** The rotunda below its balustrade: one half, from the axis of the door to the wing. */
 function rotunda(out, detail) {
-  const n = pick(detail, 4, 6, 12, 24);
-  const wall = arcOf(R, 0, 118, n);
-  wallRun(out, 'stucco', wall, FLOOR - 0.3, CAP, OCHRE);
-  sweep(out, 'trim', arcOf(R, 25, 118, detail > 2 ? 18 : detail > 1 ? 9 : 5), pick(detail, flush, flush, slim, cornice), STONE, { closed: false });
+  const n = pick(detail, 5, 7, 15, 30);
+  const wall = arcOf(R, 0, 147, n); // on past the wing as far as the choir
+  wallRun(out, 'stucco', wall, -1.2, CAP, OCHRE); // down to the ground, for the light wells beside the choir
+  sweep(out, 'trim', arcOf(R, 25, 147, detail > 2 ? 24 : detail > 1 ? 12 : 6), pick(detail, flush, flush, slim, cornice), STONE, { closed: false });
   const P = (t) => tangent([0, 0], R, t);
   for (const t of [32, 61, 73, 100]) pilaster(out, P(t), 0, 0.85, FLOOR, CAP, 0.45, detail, { color: STONE, tip: PALE, leaf: LEAF, cap: 1.7, base: 0.8, deep: -0.05 });
   for (const t of [46.5, 87]) {
@@ -465,7 +465,9 @@ function niche(out, F, u, half, low, spring, detail) {
 function steps(out, detail) {
   const n = pick(detail, 12, 16, 32, 48);
   const l = [[C0, R + 0.2, R + 0.2], [C0 + 0.3, R - 0.7, R - 0.7], [C0 + 3, R - 0.8, R - 0.8], [C0 + 3.3, R - 1.3, R - 1.3], [D.foot - 0.4, R - 1.6, R - 1.6], [D.foot, R - 1.7, R - 1.7]];
-  lathe(out, 'lead', [0, 0], detail > 1 ? l : [l[0], l[1], l[2], l[5]], n, COPING, { capTop: true });
+  // The walk is lead; the drum's foot over it is the same pale stone as the pedestals.
+  lathe(out, 'lead', [0, 0], l.slice(0, 2), n, COPING, { capTop: true });
+  lathe(out, 'trim', [0, 0], detail > 1 ? l.slice(1) : [l[1], l[2], l[5]], n, STONE, { capTop: true });
 }
 
 /** The drum: eight arched windows between eight pairs of columns, and the attic with its oval lights. */
@@ -565,6 +567,7 @@ function wing(out, detail) {
   const { x0, x1, z0, z1 } = WING;
   const path = [[x0 + 1, z1], [x1, z1], [x1, z0]];
   wallRun(out, 'stucco', [[x0, z1], [x1, z1], [x1, z0]], FLOOR - 0.3, CAP, OCHRE);
+  wallRun(out, 'stucco', [[15.4, z0], [x0 - 2, z0], [x0 - 2, -10.4]], -1.2, C0, OCHRE); // the side toward the light well
   sweep(out, 'trim', path, pick(detail, flush, flush, slim, cornice), STONE, { closed: false });
   const F = wallFace([x0, z1], [x1, z1]),
     S = wallFace([x1, z1], [x1, z0]);
@@ -728,12 +731,11 @@ function terrace(out, detail) {
   const [zs, w] = [33.6, 10.4];
   const F = facade([0, zs], [1, 0]);
   const side = arcOf(20.3, 58, 92, detail > 1 ? 6 : 3);
-  const half = [[36, -15], [36, 1.4], [side.at(-1)[0], side.at(-1)[1] + 2], ...side.slice().reverse().slice(1), [w, 11.5], [w, zs]];
+  const half = [[36, -15], [36, 1.4], [side.at(-1)[0], side.at(-1)[1] + 2], ...side.slice().reverse().slice(1), [w, 14.6], [w, zs]];
   const plan = [...half.map(([x, z]) => [-x, z]), ...half.slice().reverse()];
   const deck = outwardRing(plan);
   for (const i of range(deck.length)) {
     const [a, b] = [deck[i], deck[(i + 1) % deck.length]];
-    if (a[1] < -14 && b[1] < -14) continue;
     wallRun(out, 'trim', [a, b], -1.2, FLOOR, PAVE);
   }
   cap(out, 'trim', plan, FLOOR, PAVE);

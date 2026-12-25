@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_05",
-  "inputHash": "sha256:29ba0ce49aad443b768eaf5459cf14594ba312fcfee0b3067f11c34f3504eab7",
-  "placementHash": "sha256:0301662ebde36901d8e742921d425f6508d70401601fe23859391de46a33306e",
+  "inputHash": "sha256:c2fd76deada5616dac3c342a71b13c99a6a6be35fb2157b71a3ab8804f222d97",
+  "sourceHash": "sha256:100ebd26048bafac883c87539f890544642ee73f079c397a2e44f3c245b80037",
+  "runtimeHash": "sha256:6efafdab5ca9a8525b5364ecd2fdcfe14f267fc7e1f532d5d15a49c0dc76c2ee",
+  "placementHash": "sha256:9cd1ed500442a597acb7a305ca88835b1d23516e8482b2e717c599987c21b667",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.05",
     "title": "Sheikh Jaber Causeway · Main Link viaduct 05",
@@ -336,16 +338,22 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35184844573950,
-        35185059492620,
-        35185059492600,
-        35185059492640,
-        35185059492610,
-        35185059492630
+        35184844573953,
+        35185059492627,
+        35185059492628,
+        35185059492606,
+        35185059492608,
+        35185059492648,
+        35185059492617,
+        35185059492619,
+        35185059492631,
+        35185059492632,
+        35185059492633,
+        35185059492634
       ],
       "deckHeights": [
         8.87244,
-        0.26
+        8
       ],
       "deckEndpoints": [
         [
@@ -530,22 +538,22 @@
         ],
         [
           590.27965,
-          8.60064,
+          8.45029,
           1.12472
         ],
         [
           632.44243,
-          8.60005,
+          8.3002,
           1.26241
         ],
         [
           674.60522,
-          5.14407,
+          8.1501,
           1.4001
         ],
         [
           716.76801,
-          0.26,
+          8,
           1.53779
         ]
       ],
@@ -853,16 +861,21 @@
             ]
           ],
           "bridgeFeatureIds": [
-            35184844573950,
-            35185059492620,
-            35185059492600,
-            35185059492640,
-            35185059492610,
-            35185059492630
+            35184844573953,
+            35185059492627,
+            35185059492606,
+            35185059492608,
+            35185059492648,
+            35185059492617,
+            35185059492619,
+            35185059492631,
+            35185059492632,
+            35185059492633,
+            35185059492634
           ],
           "deckHeights": [
             8.87244,
-            0.26
+            8
           ],
           "deckEndpoints": [
             [
@@ -1037,27 +1050,27 @@
             ],
             [
               532.34111,
-              8.60251,
+              8.59952,
               -17.44748
             ],
             [
               573.97878,
-              8.60104,
+              8.44964,
               -17.54521
             ],
             [
               615.61645,
-              8.60021,
+              8.29976,
               -17.64294
             ],
             [
               657.25412,
-              5.08306,
+              8.14988,
               -17.74067
             ],
             [
               698.89179,
-              0.26,
+              8,
               -17.83839
             ]
           ],
@@ -1070,5 +1083,77 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.05",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.05",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 51.8,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [
+      "Sheikh Jaber Causeway south island motorway embankment",
+      "Sheikh Jaber Causeway south island southern shore road crossing, fine ground"
+    ],
+    "planM2": 49249,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185059492607,
+        "osm": "way/687403775",
+        "kind": "motorway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185212407513,
+        "osm": "way/840318681",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 48
+      }
+    ],
+    "roadsReplaced": 3,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.97,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 5.3,
+      "gapP95": 5.55,
+      "gapMax": 6.06,
+      "zeroMin": -6.61,
+      "zeroP50": -0.08,
+      "zeroMax": 0,
+      "floatingRimShare": 0.99
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 5.38,
+      "gapMax": 6.14,
+      "zeroMin": -6.61,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.99
+    }
+  },
+  "notes": "Plan opened: open water, and the southern island at the north end. The decks follow way 687403795 within 1.5 m, close to main_04 at 8.87 m without a step and land at 8.0 m on the estimated embankment. The shore road 840318681 now passes 4.7 m below the girder; before, the deck lay on it. This road runs so close to the landing that the bank falls away at the deck end, to 3 to 5 m under the middle of the lanes, and is back at full height 10 m on. The viewer's own approach has to close that wedge."
 }

@@ -60,78 +60,27 @@ export const alignment = {
     [621.084, 92.32],
     [688.679, 93.86],
   ],
-  // Generic estimate: ten equal bays between the mapped bridge-way ends (OpenStreetMap ways
-  // 1106895614 and 700357386); the pier that would stand in the LA River channel moves to the
-  // east bank top.
-  archStations: [
-    -215.666, -125.231, -34.797, 90, 146.072, 236.507, 326.941, 417.376, 507.81, 598.245, 688.679,
-  ],
+  // Pier places read from the USGS NAIP orthophoto of 11 May 2022, in which the west end of every
+  // arch shows on both sides of the deck, and from one Commons photograph of the river span. About
+  // four meters of uncertainty. The last arch ends on the mapped end of the bridge.
+  archStations: [-176, -82.5, 3, 90, 183, 275.5, 364.5, 455, 542.5, 625.5, 688.679],
   archRises: [9.144, 18.288, 9.144, 18.288, 9.144, 9.144, 9.144, 9.144, 9.144, 12.192],
-  // Foot grades: Mapzen Terrarium z15 samples minus 1.5 m, the median offset to the native terrain.
+  // The approach is a filled ramp between walls as far as the mapped start of the bridge.
+  abutment: -215.666,
+  fillBase: 73.4,
+  // `gap`: height of the dark joint between leg and base. `feet`: base of the north and south
+  // column, 1.5 m below the lowest Terrarium z14 sample near it.
   piers: [
-    {
-      x: -125.231,
-      feet: [
-        [-125.231, -1, 75.35],
-        [-125.231, 1, 75.21],
-      ],
-    },
-    {
-      x: -34.797,
-      feet: [
-        [-34.797, -1, 73.63],
-        [-34.797, 1, 73.72],
-      ],
-    },
-    {
-      x: 90,
-      feet: [
-        [90, -1, 73],
-        [90, 1, 71.03],
-      ],
-    },
-    {
-      x: 146.072,
-      feet: [
-        [146.072, -1, 73.03],
-        [146.072, 1, 72.99],
-      ],
-    },
-    {
-      x: 236.507,
-      feet: [
-        [236.507, -1, 73.54],
-        [236.507, 1, 73.47],
-      ],
-    },
-    {
-      x: 326.941,
-      feet: [
-        [326.941, -1, 73.94],
-        [326.941, 1, 73.88],
-      ],
-    },
-    {
-      x: 417.376,
-      feet: [
-        [417.376, -1, 74.2],
-        [417.376, 1, 74.26],
-      ],
-    },
-    {
-      x: 507.81,
-      feet: [
-        [507.81, -1, 74.72],
-        [507.81, 1, 74.67],
-      ],
-    },
-    {
-      x: 598.245,
-      feet: [
-        [598.245, -1, 75.3],
-        [598.245, 1, 75.28],
-      ],
-    },
+    { gap: 78.1, feet: [75.2, 75.1] },
+    { gap: 78.4, feet: [75.1, 74.7] },
+    { gap: 75.9, feet: [70.3, 72.7] },
+    { gap: 76.4, feet: [72.7, 69] },
+    { gap: 76.9, feet: [73.2, 73.1] },
+    { gap: 77.4, feet: [73.7, 73.6] },
+    { gap: 77.7, feet: [74, 73.9] },
+    { gap: 78.1, feet: [74.3, 74.3] },
+    { gap: 78.6, feet: [74.9, 74.8] },
+    { gap: 82.6, feet: [78.2, 76.6] },
   ],
   eastHelix: {
     center: [173.4, -20.2],

@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.hazratbal_shrine",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:6c3452b54a84b6174617bdbca638485c014c3abaf0b2985a59bd554acd06f4d1",
@@ -38,33 +38,19 @@
   },
   "captureReportHash": "sha256:234255ec56cfd3e3cb7db662f6947541ecb0806245c26cc2dc69f4ffbfb3e000",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:1cb1f8b30b88e80d0077da566017afa60e20fa62c6c626a55fac3cedf668cece",
-    "mapGeometryHash": "sha256:ec30736f17a35d91a0015991465ddf29de996c54f91f91a72f456e0a2a4b8d0f",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c13a7b8bae55fa9c4511221d866d03c2c9e3bde71c1d4960609fbff1ac53560d",
-      "descriptorHash": "sha256:26e7898be5cf0e9515796a0ce3cf8c3825c3843d6e5cd6df6933b6c99d0feb01",
-      "heightfieldHash": "sha256:e9f4485c00f91830b42b535334acb5b888cc4ef2aa97ef7eb47818fc85d4c28d",
-      "sourceFieldUnchanged": true,
-      "originalHeightValues": 37249,
-      "reviewHeightValues": 37249,
-      "independentSpanMeters": 384,
-      "rawTiles": 1,
-      "source": "Original Terrarium RGB24 elevation tiles",
-      "datumElevationMeters": 1583.5622,
-      "absoluteHeightRangeMeters": [
-        1581.5337,
-        1594.9855
-      ],
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:6c3452b54a84b6174617bdbca638485c014c3abaf0b2985a59bd554acd06f4d1",
+    "sourceHash": "sha256:ea8e94c99b682eeee2161fdb99d75d0b51582b8c4a64036bb3ff1e47072dd3c1",
+    "runtimeHash": "sha256:41fd713487fd2a44d18ec637ae55f08ee6f321c5a35406a6197004c1566ce84a",
+    "placementHash": "sha256:f35aa5dec869a350d1024e4e572ce941b9a62ad53c28ae5657d872355444d75c",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "hazratbal-shrine",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Checked the named shrine footprint and separately traced dome in the fixed map frame. The original field remains unflattened. Inspected the front steps, side walls and lake-facing end against that terrain."
+    "report": "placement-report.json",
+    "reportHash": "sha256:e0d9ce1193d9036e40eb4574c8c99773c414a10151f94bbdfa15d5aa2643ec3d",
+    "notes": "The mapped shrine, way 517005631 (3,372 m2), and its dome (way 648175643) now go; the model has the same stepped outline with the dome on the mapped circle, overlap 0.97, centers 0.1 m apart. The long building in the north stays; the model's northern steps only touch its edge. The ground is wrong: zero is taken before the north front at 1584.5 m, and there it fits, but the open terrain rises over the building to 1588 to 1589 m on the lake side and to 1591 to 1592 m in the south and west. The terrace roof is only 8.6 m above zero, so the south and west fronts are buried 6 to 7 m deep, nearly to the roof, and on the regional terrain even deeper. The northern steps hang up to 0.6 m over 6 m. The site needs a level grade at about 1584.5 m, the height at the north front."
   },
   "fidelityReview": {
     "target": "medium-fi",

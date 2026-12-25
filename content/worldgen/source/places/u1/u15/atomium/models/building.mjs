@@ -18,6 +18,7 @@ import { outward } from '../../../../../../../../packages/worldgen/scripts/outwa
 import {
   abox,
   extrude,
+  fan,
   fbox,
   lathe,
   outwardRing,
@@ -28,7 +29,7 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 
 export const surfaces = {
-  steel: { slot: 'wall', graph: 'metal_stainless_polished', roughness: 0.2, metallic: 0.85 },
+  steel: { slot: 'wall', graph: 'metal_stainless_polished', roughness: 0.2, metallic: 0.6 },
   tube: { slot: 'trim', graph: 'metal_painted', roughness: 0.6 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.25 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.9 },
@@ -44,7 +45,11 @@ const STEEL = rgb('e3e6e8'),
   STAIR = rgb('858c8d'),
   GLASS = rgb('33454f'),
   ROOF = rgb('c3c1b6'),
-  WALL = rgb('a9a79c');
+  WALL = rgb('a9a79c'),
+  FRAME = rgb('c9cdca'),
+  FASCIA = rgb('5d6264'),
+  FROSTED = rgb('b6c0c5'),
+  SOLAR = rgb('42505f');
 
 const R = 9;
 const EDGE = 47.3;
@@ -145,30 +150,41 @@ function seam(out, center, p, q, steps) {
   }
 }
 
-/** Window panes on a sphere: rows of trapezoids between two latitudes, round an azimuth. */
-function panes(out, center, azimuth, half, columns, lat0, lat1, rows, detail) {
-  const at = (a, l) =>
-    add(center, [Math.cos(l) * Math.cos(a), Math.sin(l), Math.cos(l) * Math.sin(a)], R + pick(detail, 0.75, 0.32, 0.12, 0.12));
-  if (detail === 0) {
-    quad4(out, 'glass', at(azimuth + half, lat0), at(azimuth - half, lat0), at(azimuth - half * 0.7, lat1), at(azimuth + half * 0.7, lat1), GLASS);
-    return;
-  }
-  if (detail === 1) {
-    columns = 3;
-    rows = 1;
-  }
-  const w = (2 * half) / columns,
-    h = (lat1 - lat0) / rows;
-  const gap = detail === 1 ? 0 : 0.012;
-  for (let r = 0; r < rows; r++)
-    for (let c = 0; c < columns; c++) {
-      // The glazed fields end along the shell's slanting seams, so the upper row is shorter.
-      if (detail > 1 && r === rows - 1 && (c === 0 || c === columns - 1)) continue;
-      const a = azimuth - half + c * w + gap,
-        b = a + w - 2 * gap,
-        l = lat0 + r * h + gap,
-        L = l + h - 2 * gap;
-      quad4(out, 'glass', at(b, l), at(a, l), at(a, L), at(b, L), GLASS);
+/** A flat outline kept on the inner side of the line through `p` and `q` (inside on the right). */
+function clip(ring, p, q) {
+  const side = ([u, v]) => (q[0] - p[0]) * (v - p[1]) - (q[1] - p[1]) * (u - p[0]);
+  return ring.flatMap((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    const [m, n] = [side(a), side(b)];
+    const cut = [a[0] + ((b[0] - a[0]) * m) / (m - n), a[1] + ((b[1] - a[1]) * m) / (m - n)];
+    return m <= 0 ? (n <= 0 ? [b] : [cut]) : n <= 0 ? [cut, b] : [];
+  });
+}
+/**
+ * One glazed field round the equator of a sphere. It fills the lozenge between four seams of the shell:
+ * the seams cross on the equator every 60 degrees, and meet above and below in the middle of the field, on
+ * one side where a tube of the cube's edge leaves (35.3 degrees), on the other where a tube to the centre
+ * would (19.5 degrees). Two rows of panes, cut slantwise at the ends.
+ */
+function field(out, center, azimuth, tubeAbove, detail) {
+  const deg = Math.PI / 180;
+  const at = ([u, v]) => {
+    const [a, l] = [azimuth + u * deg, v * deg];
+    return add(center, [Math.cos(l) * Math.cos(a), Math.sin(l), Math.cos(l) * Math.sin(a)], R + pick(detail, 0.75, 0.32, 0.12, 0.12));
+  };
+  const [top, low] = tubeAbove ? [35.3, 19.5] : [19.5, 35.3];
+  const share = 0.93;
+  const [w, e, n, b] = [[-30 * share, 0], [30 * share, 0], [0, top * share], [0, -low * share]];
+  const columns = pick(detail, 3, 3, 6, 6);
+  const step = 60 / columns;
+  const gap = detail > 1 ? 0.65 : 0;
+  for (const [v, V] of [[-12.5, 0], [0, 12.5]])
+    for (let i = 0; i < columns; i++) {
+      const [u, U] = [-30 + i * step + gap, -30 + (i + 1) * step - gap];
+      let ring = [[U, v + gap], [u, v + gap], [u, V - gap], [U, V - gap]];
+      for (const [p, q] of [[w, n], [n, e], [e, b], [b, w]]) ring = clip(ring, p, q);
+      ring = ring.filter((p, k) => Math.hypot(p[0] - ring.at(k - 1)[0], p[1] - ring.at(k - 1)[1]) > 0.05);
+      if (ring.length > 2) fan(out, 'glass', ring.map(at), GLASS);
     }
 }
 
@@ -281,7 +297,7 @@ function support(out, turn, detail) {
       beam(out, 'tube', P(lean(foot), foot, t * 1.9), P(lean(25.8), 25.8, t), 0.24, 0.24, LEG);
 }
 
-/** The service building the west and south-east supports stand on. */
+/** The service building at the feet of the west support. */
 function footing(out, turn, y, detail) {
   const c = Math.cos(turn),
     s = Math.sin(turn);
@@ -304,6 +320,48 @@ function footing(out, turn, y, detail) {
     quad4(out, 'glass', G.P(a + 0.12, y - 2.1, 0.06), G.P(a + 1.68, y - 2.1, 0.06), G.P(a + 1.68, y - 0.75, 0.06), G.P(a + 0.12, y - 0.75, 0.06), GLASS);
   }
   fbox(out, 'concrete', G, 0, 15.2, y - 2.45, y - 2.2, 0, 0.12, ROOF, { bottom: true });
+}
+
+/** The glazed service building in front of the south-east support: white lower panes, a door, a dark roof. */
+function lodge(out, detail) {
+  const at = (r, t) => {
+    const [c, s] = [Math.cos(SUPPORTS[2]), Math.sin(SUPPORTS[2])];
+    return [28.87 + r * c - t * s, 50.72 + r * s + t * c];
+  };
+  const plan = (g) => [at(-4.55 - g, -5.32 - g), at(4.55 + g, -5.32 - g), at(4.55 + g, 5.32 + g), at(-4.55 - g, 5.32 + g)];
+  extrude(out, 'concrete', plan(0), -1.4, 4.3, FRAME, { top: false });
+  extrude(out, 'concrete', plan(0.8), 4.3, 5.2, FASCIA, { bottom: true });
+  if (detail === 0) return;
+  const ring = outwardRing(plan(0));
+  for (let i = 0; i < 4; i++) {
+    const F = wallFace(ring[i], ring[(i + 1) % 4]);
+    const [x, , z] = F.P(F.length / 2, 0, 0);
+    const front = Math.hypot(x, z) > 62;
+    const pane = (a, b, y, Y, color) =>
+      quad4(out, 'glass', F.P(a, y, 0.08), F.P(b, y, 0.08), F.P(b, Y, 0.08), F.P(a, Y, 0.08), color);
+    const L = F.length;
+    const parts = front ? [[0.25, 4.25, 3], [6.4, L - 0.25, 4]] : [[0.25, L - 0.25, 6]];
+    for (const [a, b, count] of parts) {
+      const n = detail === 1 ? 1 : count;
+      for (let k = 0; k < n; k++) {
+        const [u, U] = [a + ((b - a) * k) / n + 0.05, a + ((b - a) * (k + 1)) / n - 0.05];
+        pane(u, U, 1.05, 2.45, FROSTED);
+        pane(u, U, 2.5, 4.15, GLASS);
+      }
+    }
+    if (!front) continue;
+    pane(4.55, 5.3, 0.95, 3.1, GLASS);
+    pane(5.35, 6.1, 0.95, 3.1, GLASS);
+    pane(4.55, 6.1, 3.3, 4.15, FROSTED);
+    if (detail < 2) continue;
+    // A row of solar panels tilted up along the front edge of the roof.
+    for (let k = 0; k < 9; k++) {
+      const u = 0.1 + k * 1.17;
+      const q = [F.P(u, 5.3, 0.3), F.P(u + 1.09, 5.3, 0.3), F.P(u + 1.09, 6, -0.7), F.P(u, 6, -0.7)];
+      quad4(out, 'glass', ...q, SOLAR);
+      quad4(out, 'concrete', ...q.slice().reverse(), FASCIA);
+    }
+  }
 }
 
 /** The round pavilion under the lowest sphere and the ticket hall beside it. */
@@ -378,21 +436,15 @@ function build(out, detail) {
       if (!(bits & (1 << k))) tube(out, CORNERS[bits], CORNERS[bits | (1 << k)], 1.5, detail);
   }
   const deg = Math.PI / 180;
-  // Glazing: all round the top sphere, in pairs of fields on the supported ones, a band on the central one.
-  for (let i = 0; i < 6; i++)
-    panes(out, TOP, (i * 60 + 30) * deg, 24 * deg, 7, 7 * deg, 27 * deg, 2, detail);
-  SUPPORTS.forEach((t, k) => {
-    for (const a of detail ? [-98, -25, 25, 98] : [])
-      panes(out, CORNERS[1 << k], t + a * deg, 20 * deg, 6, 3 * deg, 22 * deg, 2, detail);
-    support(out, t, detail);
-  });
-  if (detail > 0)
-    for (let i = 0; i < 6; i++)
-      panes(out, CENTER, (i * 60 + 30) * deg, 15 * deg, 4, -6 * deg, 12 * deg, 2, detail);
+  // Glazing all round the top sphere and the supported ones to the west and north-east. The south-east,
+  // central and other spheres have portholes only, which are left out.
+  for (const [sphere, level] of [[TOP, 0], [CORNERS[1], 1], [CORNERS[2], 1]])
+    if (detail >= level) for (let i = 0; i < 6; i++) field(out, sphere, i * 60 * deg, i % 2 === 1, detail);
+  for (const t of SUPPORTS) support(out, t, detail);
   footing(out, SUPPORTS[0], 2.2, detail);
-  footing(out, SUPPORTS[2], 4.2, detail);
-  // The low plant room behind the south-east support.
-  extrude(out, 'concrete', [[22, 49.4], [31.2, 44.1], [35.7, 52], [26.5, 57.3]], -1.4, 3.4, WALL, { topColor: ROOF });
+  // The mapped ground between the feet of the south-east support is a low plinth.
+  extrude(out, 'concrete', [[30.65, 37.72], [33.48, 42.81], [19.92, 50.53], [17.1, 45.44]], -1.4, 1.1, WALL, { topColor: ROOF });
+  lodge(out, detail);
   pavilion(out, detail);
   flag(out, detail);
 }

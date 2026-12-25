@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_tata_channels",
   "inputHash": "sha256:d425b806d181db6d14de7c5df69ae0ff5934a6ec50784e3d24b7d52bb0a12f76",
-  "placementHash": "sha256:49490b61889a0458211ce1b96eb60263518ece5a35b5481450969a0e2df2ee46",
+  "sourceHash": "sha256:1f7fd0263c7b7fe6f70c212b8aa73e571dfb85549e860ed3eba3093086d849fe",
+  "runtimeHash": "sha256:8ebe5760bc338edcf5041040535819097799e374576d978f5964cd40563b947b",
+  "placementHash": "sha256:b4bc7d3c352903ae40df1401ba64603223bd787661932881d41d845f45f3e2f4",
   "entry": {
     "id": "mumbai.trans.harbour.link.tata.channels",
     "title": "Atal Setu · Tata channels and Pir Pau",
@@ -732,12 +734,19 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185456396180,
-        35185456396170,
+        35185456396181,
+        35185456396183,
+        35185456396184,
+        35185456396187,
+        35185456396188,
+        35185456396179,
         35184622580490,
-        35185711890990,
+        35185711890996,
+        35185711890997,
         35185711891000,
-        35185658324920
+        35185658324922,
+        35185658324924,
+        35185221057522
       ]
     },
     "minLevel": 11,
@@ -745,5 +754,67 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.tata.channels",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.tata.channels",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -9.5,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 96964,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184583708255,
+        "osm": "way/211619423",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 55
+      }
+    ],
+    "roadsReplaced": 10,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 14.93,
+      "gapP95": 23.04,
+      "gapMax": 23.34,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.66
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 15,
+      "gapMax": 23.3,
+      "zeroMin": -0.03,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.66
+    }
+  },
+  "notes": "The deck pair follows the wide bend of way/250491658 south of the Trombay jetties for 2.8 km, all of it over mapped water, and both mapped lines lie on its asphalt and are taken away by exact id. The road starts at 19.29 m at the mudflats joint (0.06 m step) and ends at 19.66 m at the thane_west joint (0.01 m step), without a gap in plan. One other mapped line crosses inside the outline, the pier way/211619423; it stays, because it lies at the water under a deck that is never less than 15.5 m up. The dots are the open spans, up to 23.3 m over the water. All 96 piers end about 7.6 m below the water on both terrains, so none hangs."
 }

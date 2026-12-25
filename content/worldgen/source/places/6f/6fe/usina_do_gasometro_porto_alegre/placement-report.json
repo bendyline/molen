@@ -1,0 +1,101 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.usina_do_gasometro_porto_alegre",
+  "inputHash": "sha256:1e2598c0241aa618c7d5ac72fc90be75da555103407e13bd69c9bd6f3aad184b",
+  "sourceHash": "sha256:090863fa43d4f2cb5aec64ef895ecb7b221296a081654b7e3de58304f8cba349",
+  "runtimeHash": "sha256:a96feda209f54acfb77c19ff250fcb94491fa13c30f6f587ce0b13cea15604d8",
+  "placementHash": "sha256:b498cfdc58996f4b6435d6ee252083c0c039d49cbe6ef7bb747d7be772e8ca5f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "porto.alegre.usina.gasometro",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "porto.alegre.usina.gasometro",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -71.8,
+    "baseElevation": 7.2,
+    "groundAtAnchor": 9.99,
+    "siteGrades": [],
+    "planM2": 3403,
+    "footprint": {
+      "mappedIdentity": "relation/8440037",
+      "overlapIoU": 0.946,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/8440037",
+          "id": 52776566573285,
+          "areaM2": 3192,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8440035",
+          "id": 52776566573283,
+          "areaM2": 2245,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8440036",
+          "id": 52776566573284,
+          "areaM2": 648,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8440033",
+          "id": 52776566573281,
+          "areaM2": 303,
+          "covered": 1
+        },
+        {
+          "osm": "way/253386212",
+          "id": 35184625475044,
+          "areaM2": 21,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184710167282,
+        "osm": "way/338078450",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 113
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.19,
+      "gapP95": -2.57,
+      "gapMax": -2.32,
+      "zeroMin": -3.66,
+      "zeroP50": -1.99,
+      "zeroMax": 0.88,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.2,
+      "groundAtAnchor": 9.43,
+      "gapP50": -5.08,
+      "gapMax": -1.58,
+      "zeroMin": -3.28,
+      "zeroP50": -1.88,
+      "zeroMax": 1.62,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers all four mapped parts of the plant and the mapped chimney, overlap 0.95 and centre 0.4 m apart, with the lettered front towards the lake. No mapped building stays inside and only a tunnel footway passes below. The walls reach at least 2.3 m under the planet terrain and 1.6 m under the regional one. The ground rises from the quay to the east, so it covers up to 3.7 m of the plain base at the east end."
+}

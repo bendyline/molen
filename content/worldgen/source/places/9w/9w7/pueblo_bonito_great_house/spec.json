@@ -12,7 +12,7 @@
     "longitude": -107.96164243726241,
     "latitude": 36.060589200480706
   },
-  "visualBrief": "The D-shaped standing sandstone ruins, open western and eastern plazas, crescent-shaped room bands, and bounded excavated circular chambers of the Great House.",
+  "visualBrief": "The D-shaped sandstone ruin of the Great House: a back wall up to about nine meters high along the northeast of the arc, a high fragment farther west, a block of several storeys with two raised round rooms at the southeast corner, low room bands around two open plazas, and sunken round rooms.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/9w/9w7/pueblo_bonito_great_house/models/bonito.mjs",
     "export": "buildMaster"
@@ -758,7 +758,7 @@
     "surfaces": {
       "wall": {
         "slot": "wall",
-        "graph": "stone_drywall",
+        "graph": "brick_longformat",
         "roughness": 0.95,
         "doubleSided": true
       },
@@ -784,7 +784,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "brick_longformat",
             "roughness": 0.95,
             "doubleSided": true
           },
@@ -808,7 +808,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "brick_longformat",
             "roughness": 0.95,
             "doubleSided": true
           },
@@ -832,7 +832,7 @@
         "surfaces": {
           "wall": {
             "slot": "wall",
-            "graph": "stone_drywall",
+            "graph": "brick_longformat",
             "roughness": 0.95,
             "doubleSided": true
           },
@@ -925,42 +925,70 @@
         -21
       ],
       "fov": 64
+    },
+    {
+      "name": "high-back-wall-from-the-cliff-path",
+      "position": [
+        -8,
+        9.5,
+        -72
+      ],
+      "lookAt": [
+        14,
+        3,
+        -44
+      ],
+      "fov": 60
+    },
+    {
+      "name": "southeast-block-of-several-storeys",
+      "position": [
+        104,
+        22,
+        -22
+      ],
+      "lookAt": [
+        66,
+        4,
+        14
+      ],
+      "fov": 50
     }
   ],
   "limitations": [
-    "The enclosure follows OpenStreetMap way 1143745619; the 24 circular rooms and the central divider follow mapped OpenStreetMap walls; the room-block bands are inset from thirds of the mapped outline by the median depth of the mapped walls (generic estimate). Individual room divisions, masonry heights, and excavation levels are visual estimates. The standing partial walls represent the present ruin.",
-    "The separately mapped Great Kiva remains independent. The three visitor paths, Threatening Rock and the surrounding canyon slopes remain native."
+    "The enclosure follows OpenStreetMap way 1143745619; the 24 circular rooms and the central divider follow mapped OpenStreetMap walls; the room-block bands are inset from thirds of the mapped outline by the median depth of the mapped walls (generic estimate). The back wall and the southeast block are read from openly licensed photographs, good to one or two meters. Individual room divisions elsewhere, masonry heights and excavation levels are visual estimates. The standing partial walls represent the present ruin.",
+    "The separately mapped Great Kiva remains independent. The three visitor paths, Threatening Rock and the surrounding canyon slopes remain native. The wooden props of the back wall and the protective roofs are left out."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -74.8484878540039,
-      -3.532095193862915,
-      -53.920509338378906
+      -75.08789825439453,
+      -5.679360866546631,
+      -53.96165084838867
     ],
     "max": [
-      83.08345794677734,
-      7.193229675292969,
+      83.52386474609375,
+      10.761836051940918,
       41.73776626586914
     ]
   },
   "size": [
-    157.93194580078125,
-    10.725324869155884,
-    95.65827560424805
+    158.61176300048828,
+    16.44119691848755,
+    95.69941711425781
   ],
   "mesh": {
-    "triangles": 16932,
-    "vertices": 34504,
+    "triangles": 17224,
+    "vertices": 35088,
     "materials": 3,
-    "bytes": 1447792,
-    "sha256": "sha256:a0f96b0773e2ad530fa3017696f82e71eaf7878b9f8cc06e97c79c3d8d69e066"
+    "bytes": 1472328,
+    "sha256": "sha256:909952d58ba14fbb15eaa8f661a43db90b296721e20f7aea8625e5a9a017809d"
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
       "slot": "wall",
       "uv": "repeats"
     },

@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-    "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c"
+    "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff"
   },
-  "sourceHash": "sha256:f4594d3333e9938d8b6d1800d15b7c316778de848ac324f7d7b6339d92f01d31",
-  "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:d855fc0b284f8f3fc1c6c4b1c9139abc95f5b2eec713e2433f41c71d16006cd3",
+  "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,33 +42,33 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
-      "bytes": 29628,
-      "gzipBytes": 6133,
-      "triangles": 300,
-      "cpuBytes": 24624,
-      "gpuBytes": 24624,
+      "hash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
+      "bytes": 30656,
+      "gzipBytes": 6329,
+      "triangles": 312,
+      "cpuBytes": 25632,
+      "gpuBytes": 25632,
       "errorMeters": 0.2,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
-      "bytes": 75028,
-      "gzipBytes": 15138,
-      "triangles": 840,
-      "cpuBytes": 69984,
-      "gpuBytes": 69984,
+      "hash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
+      "bytes": 76052,
+      "gzipBytes": 15334,
+      "triangles": 852,
+      "cpuBytes": 70992,
+      "gpuBytes": 70992,
       "errorMeters": 0.12,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:1528611a2cce1c9ce145f661eb836ab94ce70496e4ed4927113d83a8fe747500",
-      "bytes": 88140,
-      "gzipBytes": 17437,
+      "hash": "sha256:e256aca02968a7c1dffc2aac112669c23c02ac02568d78c9cfe472e5faecd9e6",
+      "bytes": 88152,
+      "gzipBytes": 17449,
       "triangles": 996,
       "cpuBytes": 83088,
       "gpuBytes": 83088,
@@ -71,9 +78,9 @@
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
-      "bytes": 100240,
-      "gzipBytes": 19797,
+      "hash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
+      "bytes": 100252,
+      "gzipBytes": 19808,
       "triangles": 1140,
       "cpuBytes": 95184,
       "gpuBytes": 95184,
@@ -97,11 +104,11 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a9ad3ccf91a2d787c5ee08a705c42684ab1a95b649ef9bb59fc673476b95e93a",
+      "hash": "sha256:a630f4be5673a29c29413072c055368beed7414026f92f11ed17f6cce1c78775",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -115,12 +122,12 @@
         },
         "position": [
           48,
-          27.9,
+          27.6,
           83.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -133,17 +140,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:a4e5783dc678a7840db9acf30896bd0300ce3870bb3d93991bff4ec5436321a4",
+      "hash": "sha256:dafc0f0055bd2dfef08c8a74df5beb0481459a99937f2d76d6cccbefac5472a5",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -157,12 +172,12 @@
         },
         "position": [
           48,
-          27.9,
+          27.6,
           83.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -175,17 +190,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:671769f07062615eaa6466e8d2681a82b96cc6e61842f31803044e5fa7b80cc1",
+      "hash": "sha256:3dc0a72af87f8854fc8a476144b9a7b1ddb746e10ea7f35483ffbd9dd423ca16",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -199,12 +222,12 @@
         },
         "position": [
           48,
-          27.9,
+          27.6,
           83.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -217,17 +240,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:170dd2dc66c7d095878f2c9b208453bf8af081da85a7246aa747388398ccfa60",
+      "hash": "sha256:9880cf1f932c156274b2745dd8992e20324fd9489dbeb1cf812a9b9118f4bfd6",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "late",
@@ -241,12 +272,12 @@
         },
         "position": [
           48,
-          27.9,
+          27.6,
           83.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -259,23 +290,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:e656902c7dc931445aa041b5e5905e9498e11815d0b095f18b19d411279e626b",
+      "hash": "sha256:58b436414fe447fa26843bfe3446673db7ce1b1e2926aa6f9415a46cf2080914",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39850,
+        "triangles": 39862,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -283,12 +322,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -301,23 +340,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:fea43896cac25f99aa2f1e0f037e876440803def77f839fda05aaea7751c8317",
+      "hash": "sha256:f8fbbedef723a81bc944f3d30d0b453c3f316e67f4af2d67ac1168160625bb9c",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39850,
+        "triangles": 39862,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -325,12 +372,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -343,23 +390,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:0129f62e0e5d49d9d95334a14090f2e6345b2846fb2e792dae3c984e1012b0a5",
+      "hash": "sha256:e25d309e5c5ea377e3fbd30278876b4f5c6862ce1b867e27d636fa3608ebc825",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39850,
+        "triangles": 39862,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -367,12 +422,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -385,23 +440,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:643a6eb95b30f7a14fe98d4db2464a6ddd8c772a324a7eac4c27af82e142e27d",
+      "hash": "sha256:0390c75131d4a5ef873866d2eb0715853f6f965a857048757c762388f0149a9c",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39850,
+        "triangles": 39862,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -409,12 +472,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -427,23 +490,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:49f78bc0f4840604459a9ca76c7b7607841b070c410992eb57d7b407a4f01c4a",
+      "hash": "sha256:0efd0f08b1aae73a978376c28e84f7b5e65c538b133637df6394bed094c5c856",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39310,
+        "triangles": 39322,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -451,12 +522,12 @@
         },
         "position": [
           194,
-          101.9,
+          101.6,
           336.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -469,23 +540,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:47cab7132b0da9c8b2b054eefda1e65feb1c0dd2493ae37e2f4681d0ed40ef3a",
+      "hash": "sha256:f875d086b62b057b2f2abcd4f5791b6e966f0668db32eed569b1fed7bfaebfee",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39310,
+        "triangles": 39322,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -493,12 +572,12 @@
         },
         "position": [
           194,
-          101.9,
+          101.6,
           336.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -511,23 +590,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:7d43d99e35d991a04b4dcc649dbe4fc60a111852cc871ebfc175248e3d040d7f",
+      "hash": "sha256:0ea49190c7ad14233e4ee045fc0744faa67799badcc12717066187d151dc48e7",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 39310,
+        "triangles": 39322,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -535,12 +622,12 @@
         },
         "position": [
           194,
-          101.9,
+          101.6,
           336.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -553,23 +640,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:75b3d15415fb7a234a93a593a294932e9c9313394b0c18b9aa870737c5bf7f68",
+      "hash": "sha256:1f0c2beb8772598618951f3b196d51a7b9ff60369fa20b96be9d8629d5d4e1dd",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39310,
+        "triangles": 39322,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -577,12 +672,12 @@
         },
         "position": [
           194,
-          101.9,
+          101.6,
           336.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -595,23 +690,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:8eb3bf19f7f0ba8b75b269070c9143b33fb039f278a6e16551bbe85ee819e20c",
+      "hash": "sha256:2d017ac24016d100f5842061ed968d200dd7b0dacb488104fba225433fa6e161",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 33070,
+        "triangles": 33082,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -619,12 +722,12 @@
         },
         "position": [
           194,
-          101.9,
+          101.6,
           336.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -637,17 +740,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-original-roof-and-estimated-south-canopy.png",
-      "hash": "sha256:65dceca0b4b0b8fd811a3c485fae641d435bd853ccbda995be31474a552a8488",
+      "hash": "sha256:bbe66d4f8644d92ab38db178f6eaaa5d3fdc9542627a948c308b63ec352b6eb9",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -679,17 +790,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/opposite-windowed-long-wall-and-flat-roof.png",
-      "hash": "sha256:f7ec5488e55c68efff503b771c481cc0a2c7bd19db5226d4ca6011b98aa4de25",
+      "hash": "sha256:7114e78c79330f73724f6cbe14e3e48cc36259d15a3d1c93424c87cd0dc46798",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -721,23 +840,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-exhibition-hall-skyline.png",
-      "hash": "sha256:86704515225fc4b34038b69f5bf39186c6368045a22cc19a832b62f6869a5fe6",
+      "hash": "sha256:d5b519239f14ddab5b76507f948395d5284fa3bfaa3b1a8fe7ce81ce4d7876a5",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39310,
+        "triangles": 39322,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -763,23 +890,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-exhibition-hall-district.png",
-      "hash": "sha256:e02f4fb5dbdb06f617e0bfd80de721e35c1696b1d05e8b1ebbb66e960b281f1a",
+      "hash": "sha256:b7265642dcdfad3f1e023632385e7c0a5407a354e897fb382f9ef5d74a36aacf",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39850,
+        "triangles": 39862,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -805,17 +940,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-exhibition-hall-street.png",
-      "hash": "sha256:7eda945b771b1f6fd2d64c662a4fc107570a49af6f4b0b0d73b74b62d3111bcb",
+      "hash": "sha256:166efa3e2212f9302b6ad5e15ff04f4c3b0602865fcbe5779482c6e6a9788270",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:1528611a2cce1c9ce145f661eb836ab94ce70496e4ed4927113d83a8fe747500",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:e256aca02968a7c1dffc2aac112669c23c02ac02568d78c9cfe472e5faecd9e6",
         "level": "street",
         "distance": "street",
         "time": "noon",
@@ -847,17 +990,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-exhibition-hall-closeup.png",
-      "hash": "sha256:65dceca0b4b0b8fd811a3c485fae641d435bd853ccbda995be31474a552a8488",
+      "hash": "sha256:bbe66d4f8644d92ab38db178f6eaaa5d3fdc9542627a948c308b63ec352b6eb9",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -889,23 +1040,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5a39cab8bc1dd0ddcc95ec7428e882e2699e4ab22b86e25a7ad0d04c47d5f65a",
+      "hash": "sha256:617b27ce12908f06f47a15828194fc955a303aa620933acf3cd693955e6f11cb",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:a55efd3ca1f32b29d3e4f2c5f464d3c3ebb52bb3ff7424ed076e2b535c4c43ce",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:9384b771dd765e78f9edcb806c0909bb2d3b0a499bf10c33751edd28d0f41a80",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39310,
+        "triangles": 39322,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -913,12 +1072,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -931,23 +1090,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:fea43896cac25f99aa2f1e0f037e876440803def77f839fda05aaea7751c8317",
+      "hash": "sha256:f8fbbedef723a81bc944f3d30d0b453c3f316e67f4af2d67ac1168160625bb9c",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:403462438f8c51436c297443f5b3d93b142c301b7684bd6d5167b639b7ba9fdc",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:dce670a937e9bc13d32a2393491d851f9a5c90b16238542fe9ac1d661d6d8d4e",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 39850,
+        "triangles": 39862,
         "groundY": -19,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wx/wx0/datong_mass_grave_memorial/terrain-review.terrain.json",
@@ -955,12 +1122,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -973,17 +1140,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:36f3d425273eb22e0cd107f9dfd55d26f21c4b5455c6280d889600452d3ced86",
+      "hash": "sha256:8444fc180e2729c8fcf12f9ff21c69816e409cdb828a956ffc683fdd0a24adf3",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:1528611a2cce1c9ce145f661eb836ab94ce70496e4ed4927113d83a8fe747500",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:e256aca02968a7c1dffc2aac112669c23c02ac02568d78c9cfe472e5faecd9e6",
         "level": "street",
         "distance": "block",
         "time": "noon",
@@ -997,12 +1172,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -1015,17 +1190,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:07561d8707758cda374fc84a65001c6e63459b40fba1254f35d4269cfc20a6c5",
+      "hash": "sha256:d86c919faa2067b5b72533ce42910f1c7e9e2b2e5d1301dbf89b7a2b0681b06d",
       "state": {
         "assetId": "molen.worldgen.structure.datong_mass_grave_memorial",
-        "runtimeHash": "sha256:c7b578e24afb796ec4c841ececbc0c337d28da825b544e74221aeb7c557e816c",
-        "lodHash": "sha256:28a4e815b1acfca3b60e2b8dbc4f73e81a0975fe583f3b786519a80cd859bd53",
+        "runtimeHash": "sha256:9da96c50041636a9faed66e08ccb1d306ae880b33f2277eb06d9206a8d5050ff",
+        "lodHash": "sha256:fdb9ce2998f4c20122224754e819c5c306f7e62204626cfdf06d6290ce155857",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
@@ -1039,12 +1222,12 @@
         },
         "position": [
           97,
-          63.9,
+          63.6,
           168.802
         ],
         "lookAt": [
           0,
-          12.9,
+          12.6,
           0.802
         ],
         "graphReads": {
@@ -1057,8 +1240,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
+        "reviewCenter": [
+          0,
+          1.6,
+          0.802
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

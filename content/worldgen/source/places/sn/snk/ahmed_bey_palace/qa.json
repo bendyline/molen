@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.ahmed_bey_palace",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-20",
   "reviewedBy": "Codex",
   "inputHash": "sha256:43c3107069536ff47b61b6460da5370c63c47bb43729cbaeb6b99a77d15488ed",
@@ -66,24 +66,19 @@
   },
   "captureReportHash": "sha256:32da4accb3b24d6d1a370ffbe12be88702236a3830c2c2e4468433c7d8c091db",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:12a9d8bae4741844d263f1c537d52535fbe6962ddb54a983890d1e636f0e7652",
-    "mapGeometryHash": "sha256:4929cef4ab55ad5eeb3fdcdf28839dfb38b5944132613e7728c6c110783be7f0",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:26e0850b90b5b865facd7098cb9484cfa7cbcde663aa72d2a945b2f1e125c9b9",
-      "descriptorHash": "sha256:a15ba0349844ac2bf0d8a53d294864bfcd477164733e513b61916dcc52eebd0f",
-      "heightfieldHash": "sha256:26cd2076819c26424589ec459fb2caf68107f7c2f79c2d1bbb74242731c835c0",
-      "providerDatumMeters": 642.1167,
-      "scopedRelativeRangeMeters": [
-        -9.9618,
-        9.084
-      ],
-      "rangeBasis": "Full 180m independently acquired raw current Terrarium field, frozen before geometry at the southwest approach datum. Two original tiles, grid and encoded PNG preserved unchanged; coarse composite terrain is not a palace elevation survey."
-    },
+    "inputHash": "sha256:43c3107069536ff47b61b6460da5370c63c47bb43729cbaeb6b99a77d15488ed",
+    "sourceHash": "sha256:3ff9e13633a573ec54fc733fd504109f3bcc0ca9a2c30b3abba14e11b127b2a7",
+    "runtimeHash": "sha256:4161c7c75b24207229f7068dcfe4b15fd0f3d683f7784c8b9a466fbf1002c992",
+    "placementHash": "sha256:a4cbb443cb4949437cbd5742902bb779d5420d161a20b95bb8fbe816ac340878",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "ahmed-bey-palace",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original named palace way312325317 defines unchanged 3771m\u00b2 irregular boundary, with anchor at its oriented frame center and heading from its actual plaza-facing edge. Qualla point is on the exterior approach and was not mistaken for building center. The adjacent mosque way699368575 and surrounding properties are excluded. Court sizes/bay counts derive from original1867 text; their local centers, connected gallery cavity and Kiosque footprint are explicit estimates, not native courtyard polygons. Historical5609m\u00b2 textual scope does not justify extending the native parcel. Fixed southwest approach[-24,19.5] precedes independent terrain; exact grade, interior plateau elevations, roof sections and concealed foundations remain approximate. Preview placement is hash-bound, fixed orientation, terrain reference explicit and replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:be7e47b922332422629e0d57f4d22535a52a5c237a50af16aa440b1a935c412f",
+    "notes": "The palace outline is not mapped as a building (way 312325317 is a historic site), but seven mapped buildings reach into it. A cutout of the model's own outline now takes away the four pieces inside it (196, 78, 65 and 14 m²) and trims the neighbors along the northern street, which overlapped the north wing by 149 and 40 m²; their parts outside the palace stay. The model fills the outline and faces the square on the south-south-west. The ground is not right: the site falls about 8 m from north-west to south, the south front ends 0.8 to 2.2 m above the planet terrain (up to 3.6 m on the regional one, 34 % of the rim), and the north and north-west sides are 4 to 6.7 m below it. The palace needs a level site grade near 640.4 m, the height of the approach on the square."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -105,7 +100,7 @@
     "auxiliaryReferencePaths": [],
     "imageryEvidenceHash": "sha256:3df0a28cde0eef6d8cf3466fae8892e2c286bc0549ed451c86a8c72abdc25c96",
     "excludedHistoricalImagery": [],
-    "notes": "Qualla-first: exactly two already-published native originals, both actually inspected and matched to primary native SHA1. ND.Photo217 gallery photograph is independently identified by pinned primary Rijksmuseum RP-F-F01088-AF/200344370 as \u00c9tienne Neurdein, publisherJ.K\u00fchn,1880-1890, explicit Public domain; raw Qualla unknown-author/upload-date metadata was preserved. Waran18 own-work CC0 native2023 photograph used only for blue/cream/ochre architectural tile color, with costumes/mannequins/exhibits/furniture excluded. Other unknown engraving/Hallwyl scans/blogCC0 and attribution-licensed photos were not used. Original1867 F\u00e9raud book used for text-only measured architectural facts; original PDF publication/author/date pinned and relevant text visually checked. No external architectural image, generated bitmap or copied photographic texture."
+    "notes": "Qualla-first: exactly two already-published native originals, both actually inspected and matched to primary native SHA1. ND.Photo217 gallery photograph is independently identified by pinned primary Rijksmuseum RP-F-F01088-AF/200344370 as Étienne Neurdein, publisherJ.Kühn,1880-1890, explicit Public domain; raw Qualla unknown-author/upload-date metadata was preserved. Waran18 own-work CC0 native2023 photograph used only for blue/cream/ochre architectural tile color, with costumes/mannequins/exhibits/furniture excluded. Other unknown engraving/Hallwyl scans/blogCC0 and attribution-licensed photos were not used. Original1867 Féraud book used for text-only measured architectural facts; original PDF publication/author/date pinned and relevant text visually checked. No external architectural image, generated bitmap or copied photographic texture."
   },
   "runtimeLodReview": {
     "status": "passed",
@@ -176,8 +171,8 @@
   },
   "limitations": [
     "Original named palaceway312325317/historiccastle/PalaisduBey identifies the actual irregular palace boundary, not a solidroof. Its unchanged12vertex perimeter defines the bounded exterior envelope; adjacent mosque699368575and unrelated nearbybuildingways remain separate. Three actual principal court voids,20x18m8by7orange garden,20x25mlarge garden and12mpavedcourt, their sequence separatedbytheKiosque, two-level pointed arcades/raised marble galleries, and mostly plain high exterior are explicitly documented in original1867Feraudtext. Court sizes/baycontrols are textual measurements; their localcentres/axes/galleryoffsets within the native boundary are architectural estimates, NOT native surveyed courtyard rings or a measured present-day plan. Complete intrinsic architecture has real court and arcade openings; whole named boundary is never filled by one roof.",
-    "Two native published Qualla originals only: ND217gallery photograph verified to pinned Commons nativeSHA1and primary RijksmuseumRP-F-F01088-AF/200344370namedcreator\u00c9tienneNeurdein/publisherJ.K\u00fchn/1880-90date/explicitPublicdomain; Waran18creatorCC0native2023photo used only for blue/cream/ochrearchitectural tile color. Costumes/mannequins/exhibits/people/furnishings not modeled. Unknown engravedcourtyard/blogCC0/otherlicensedphotos not used. No external image, generatedbitmap or copiedphotographictexture.",
-    "Original1867Feraud text-only measurements checked on native PDF/title and printedpp65/74/87:20x18m/8by7orangegallery,20x25m/10longfacearcades and12mpavedcourt; twolevels,2.5mmaxshafts,varied15-25cmdiameters,raisedsurface,centralKiosque/triplecolonnade/plainhighwalls/graycurvedtile. Courtyard centres/shortface repeats/roofplanes/pavilion footprint and room census inside the unchanged native boundary are inferred, not an archaeological or present-day measured survey. Historical5609m\u00b2site description includes a broader scope than native3771m\u00b2boundary; no unrelated parcels added.",
+    "Two native published Qualla originals only: ND217gallery photograph verified to pinned Commons nativeSHA1and primary RijksmuseumRP-F-F01088-AF/200344370namedcreatorÉtienneNeurdein/publisherJ.Kühn/1880-90date/explicitPublicdomain; Waran18creatorCC0native2023photo used only for blue/cream/ochrearchitectural tile color. Costumes/mannequins/exhibits/people/furnishings not modeled. Unknown engravedcourtyard/blogCC0/otherlicensedphotos not used. No external image, generatedbitmap or copiedphotographictexture.",
+    "Original1867Feraud text-only measurements checked on native PDF/title and printedpp65/74/87:20x18m/8by7orangegallery,20x25m/10longfacearcades and12mpavedcourt; twolevels,2.5mmaxshafts,varied15-25cmdiameters,raisedsurface,centralKiosque/triplecolonnade/plainhighwalls/graycurvedtile. Courtyard centres/shortface repeats/roofplanes/pavilion footprint and room census inside the unchanged native boundary are inferred, not an archaeological or present-day measured survey. Historical5609m²site description includes a broader scope than native3771m²boundary; no unrelated parcels added.",
     "Complete exposed intrinsic forms include realcourt/arcadeopenings, variedstraight/octagonal/spiralmarblecolumns,balustrades/woodties/beams,cedar/grillebays,tilewainscot/originalunletteredmuralinterpretations and two gardenbasins/smallcourtvasque. Representative exterior repeats; 260historic/266storytotalcolumncensus includes rooms/dependencies and is not claimed exact. Hidden interiors/ceilings in rooms/exhibits, natural vegetation/soil/plaza/mosque/neighbors excluded.",
     "Estimated interiorgalleryplateau3.8m/upper7.6m,roofeave11.4m/hiprises13.2m and lowfoundation-.4mare not surveyed elevations. Intrinsic enclosedcisterncover/courtdecks remain1.15mbelowgallery; they are construction inside the palace, not a surrounding terrain slab. Bookrecords raisedgalleries/cisterns and roughly15mfrontprofile; exact concealedsections,currentconservation/groundcontact remain unverified.",
     "Independent180mcurrentTerrariumfield frozenbeforegeometry, not flattened/fitted. Nativeanchor is actualpalaceenvelopecentre; originalstorypoint lies on the externalapproach. Fixedsouthwestentrancedatum remainsapproximate; flatstageY-.58showsstructure ratherthan certifying hillsidefit. Arches/columns/balustrades/roofdetail simplifywithdistance while allthreecourtvoids persist."

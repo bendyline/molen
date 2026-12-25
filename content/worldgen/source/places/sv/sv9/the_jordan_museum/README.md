@@ -1,7 +1,7 @@
 # The Jordan Museum
 
-Low limestone volumes with contrasting finishes, a recessed plaza, a glazed atrium and the stone entrance arch.
+The national museum of Jordan in Ras al-Ain, Amman: stepped galleries of rough and smooth limestone round an open court, a glass tower over the arched entrance, a white gate with four arches, and a low wing along the street.
 
-The Jafar Tukan project archive and JICA plans document the recessed center courtyard, gallery wings and contrasting rough stone, smooth stone and glass. Overall dimensions and heights use approximations from the plan and built exterior photographs.
+The mapped outline gives the plan. Two photographs with a CC BY-SA licence give the volumes, materials and heights. Run `node models/generate.mjs` to rebuild and add `--check` to verify.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+See [geometry-review.md](geometry-review.md), [site-reference.json](site-reference.json) and [reference-rights/open-review.md](reference-rights/open-review.md).

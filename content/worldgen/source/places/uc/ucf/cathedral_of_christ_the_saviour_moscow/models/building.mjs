@@ -573,23 +573,27 @@ function drum(out, detail) {
   if (detail > 0)
     for (let i = 0; i < 24; i++) {
       const F = radial(O, 15.95, (i / 24) * TAU);
-      const m = pick(detail, 0, 4, 4, 8);
-      const outer = head(2.05, 2.8, m, 0.9);
+      // A closed white band with round scallops: they part only in the upper half, each with a slight point.
+      const m = pick(detail, 0, 6, 6, 10);
       const y0 = y(63.5);
+      const spring = y0 + 1.55;
+      const outer = head(2.09, 1.9, m, 0.3);
+      const stem = (points, low) => [[points[0][0], low - spring], ...points, [points.at(-1)[0], low - spring]];
       if (detail < 3) {
-        field(out, 'carving', F, 0, y0, outer, 0, WHITE);
-        if (detail === 2) field(out, 'carving', F, 0, y0 + 0.3, head(1.35, 1.8, 4), 0.12, SHADE);
+        field(out, 'carving', F, 0, spring, stem(outer, y0), 0, WHITE);
+        if (detail === 2) field(out, 'carving', F, 0, spring, stem(head(1.5, 1.35, 6), y0 + 0.5), 0.12, SHADE);
         continue;
       }
-      const inner = head(1.6, 2.35, m);
-      band(out, 'carving', F, 0, y0, inner, outer, -0.9, 0.12, WHITE, { soffit: false, rimSlot: 'gilt', rimColor: GOLD });
-      field(out, 'carving', F, 0, y0, inner, -0.02, detail === 3 ? WHITE : SHADE);
-      if (detail === 3)
-        for (let q = 0; q < 7; q++) {
-          const a = (Math.PI * (q + 0.5)) / 7;
-          const P = (r, b) => F.P(r * Math.cos(b), y0 + 0.3 + r * 1.25 * Math.sin(b), 0.06);
-          tri(out, 'carving', P(0.3, a), P(1.35, a - 0.17), P(1.35, a + 0.17), DEEP);
-        }
+      const inner = head(1.68, 1.5, m);
+      band(out, 'carving', F, 0, spring, inner, outer, -0.9, 0.12, WHITE, { soffit: false, rimSlot: 'gilt', rimColor: GOLD });
+      for (const s of [-1, 1]) flat(out, 'carving', F, s < 0 ? -2.09 : 1.68, s < 0 ? -1.68 : 2.09, y0 + 0.4, spring, 0.12, WHITE);
+      flat(out, 'carving', F, -2.09, 2.09, y0, y0 + 0.4, 0.12, WHITE);
+      field(out, 'carving', F, 0, spring, stem(inner, y0 + 0.4), -0.02, WHITE);
+      for (let q = 0; q < 7; q++) {
+        const a = (Math.PI * (q + 0.5)) / 7;
+        const P = (r, b) => F.P(r * Math.cos(b), y0 + 0.75 + r * 1.35 * Math.sin(b), 0.06);
+        tri(out, 'carving', P(0.3, a), P(1.35, a - 0.17), P(1.35, a + 0.17), DEEP);
+      }
     }
   const top = MAIN.map(([h, r]) => [y(h), r]);
   if (detail === 0) round(out, 'gilt', O, [0, 2, 4, 6, 8, 10, 12].map((i) => top[i]), 12, GOLD, { capTop: false });
@@ -813,17 +817,37 @@ function terrace(out, detail) {
       quad4(out, 'granite', P(122.6, -4, 0), P(122.6, -4, 0.48), P(122.6, 1, 0.48), P(122.6, 1, 0), WALL_GRANITE);
     }
   }
-  flight(out, 'granite', S(3), -13, 13, 73, T, 82, 5.35, steps(14), rgb('9c958c'), true);
+  flight(out, 'granite', S(3), -13.1, 13.65, 73, T, 82, 5.35, steps(14), rgb('9c958c'), true);
   flight(out, 'granite', S(2), -11, 11, 80.5, T, 89.5, 4.6, steps(16), rgb('9c958c'), true);
   // The carriage ramp curling down at the west corner.
   const inner = [[-73.1, -59.9], [-77.5, -63.8], [-81.5, -69.2], [-84.5, -76.9], [-85.1, -81.8], [-83.3, -91.8], [-77.7, -100.3], [-69.7, -106.1]];
   const outer = [[-79, -54], [-86, -59.8], [-90.5, -67.5], [-93.4, -77.6], [-93.6, -84.5], [-90.4, -97.7], [-83.4, -108], [-74.7, -114.7]];
+  const h = (j) => T - (j / 7) * 2.6;
+  const v = (p, y) => [p[0], y, p[1]];
+  const foot = 1.5;
+  // Each side is a wall 0.35 m thick, its parapet 0.9 m above the road.
+  const inset = (p, q) => {
+    const k = 0.35 / Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+  };
   for (let i = 0; i < 7; i++) {
-    const h = (j) => T - (j / 7) * 2.6;
-    const v = (p, y) => [p[0], y, p[1]];
-    quad4(out, 'granite', v(outer[i], h(i)), v(inner[i], h(i)), v(inner[i + 1], h(i + 1)), v(outer[i + 1], h(i + 1)), PAVING);
-    quad4(out, 'granite', v(inner[i], 3), v(inner[i + 1], 3), v(inner[i + 1], h(i + 1) + 0.9), v(inner[i], h(i) + 0.9), WALL_GRANITE);
-    quad4(out, 'granite', v(outer[i + 1], 3), v(outer[i], 3), v(outer[i], h(i) + 0.9), v(outer[i + 1], h(i + 1) + 0.9), WALL_GRANITE);
+    const [a, b, c, d] = [inner[i], inner[i + 1], outer[i], outer[i + 1]];
+    const [ai, bi, ci, di] = [inset(a, c), inset(b, d), inset(c, a), inset(d, b)];
+    const [y, Y] = [h(i), h(i + 1)];
+    quad4(out, 'granite', v(ci, y), v(ai, y), v(bi, Y), v(di, Y), PAVING);
+    quad4(out, 'granite', v(a, foot), v(b, foot), v(b, Y + 0.9), v(a, y + 0.9), WALL_GRANITE);
+    quad4(out, 'granite', v(d, foot), v(c, foot), v(c, y + 0.9), v(d, Y + 0.9), WALL_GRANITE);
+    quad4(out, 'granite', v(bi, Y), v(ai, y), v(ai, y + 0.9), v(bi, Y + 0.9), WALL_GRANITE);
+    quad4(out, 'granite', v(ci, y), v(di, Y), v(di, Y + 0.9), v(ci, y + 0.9), WALL_GRANITE);
+    quad4(out, 'granite', v(ai, y + 0.9), v(a, y + 0.9), v(b, Y + 0.9), v(bi, Y + 0.9), PALE);
+    quad4(out, 'granite', v(c, y + 0.9), v(ci, y + 0.9), v(di, Y + 0.9), v(d, Y + 0.9), PALE);
+  }
+  {
+    // The lower end, below the road and at the two wall heads.
+    const [b, d] = [inner[7], outer[7]];
+    const [bi, di] = [inset(b, d), inset(d, b)];
+    quad4(out, 'granite', v(b, foot), v(d, foot), v(d, h(7)), v(b, h(7)), WALL_GRANITE);
+    for (const [p, q] of [[b, bi], [di, d]]) quad4(out, 'granite', v(p, h(7)), v(q, h(7)), v(q, h(7) + 0.9), v(p, h(7) + 0.9), WALL_GRANITE);
   }
   // White balustrades along every edge but the stairs.
   const ring = outwardRing(TERRACE);

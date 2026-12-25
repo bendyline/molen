@@ -1,14 +1,20 @@
 # State Bank of Pakistan Museum geometry review
 
-Reviewed December 1, 2026. The preserved body has the six-column sandstone portico, arched bays, pronounced cornice and low roof skylight. The revised model continues the stone footing to 2.50 m below its visual datum and the stair plinth to 1.14 m below it. I inspected the portable four-tier comparison and native front, rear and aerial views. The contact surfaces seat against the site's bounded grade cap and cleared terrain.
+2026-12-24. The model was built anew from one open photograph and the mapped outline. The earlier model had a portico of six columns across 30 m, which neither the photograph nor the map shows.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 913 |
-| District | 1,793 |
-| Street | 4,324 |
-| Closeup | 5,272 |
+## Measures
 
-Deterministic regeneration, import and hashes, four runtime variants, source and placement schema checks, scene validation and a 30-tick isolated simulation passed. The native placement review records the exact independent museum outline, preserved neighboring buildings, original map and elevation provenance and the three viewed frames. The 19.57 m datum, fitted scale and local grade cap are approximate visualization controls. A narrow grade break remains visible at the yard edge and exact recesses and paving grades are unsurveyed.
+- Plan in true metres from the mapped outline: porch 12.8 m wide, recesses 10 m, pavilions 10.5 m, whole front 53 m, side bays 3 m deep. Walls stand 0.5 m inside the mapped edge, the cornice reaches it.
+- Heights over the forecourt from the photograph, with the mapped width of the porch as the measure: floor 1.1 m, top of the columns 8.15 m, cornice 10.2 m, parapet 11.9 m, attic 12.45 m, ridge of the gable 13.05 m, middle shell 14.5 m.
+- The foundation goes 4 m down.
 
-Master hash `sha256:d343ea0878fce5c19c65e9ed89a3bf0d436eaad199067656adfa7e8c897cee1c`.
+## Levels
+
+- Closeup: turned columns with base and capital, grilles, doors with panels, teeth under the cornice, bosses, letters and ribbed shells.
+- Street: the same without letter-fine parts of doors and teeth.
+- District: plain columns, flat windows, name panel without letters.
+- Skyline: volumes with columns of the porch and pavilions; the columns in the recesses are left out.
+
+## Estimates
+
+- Side walls, rear wall and roof were not seen in an open picture.

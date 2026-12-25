@@ -14,68 +14,92 @@
     "towerHeightFeet": 442,
     "towerOfficeStories": 28,
     "wingStories": 11,
-    "completed": 1928
+    "completed": 1928,
+    "wingRoofMeters": 46.7,
+    "tierRoofMeters": [
+      61.4,
+      85.1,
+      100.2,
+      110.7
+    ]
   },
-  "visualBrief": "Albert Kahn setback Art Deco tower. Limestone and marble high-rise facade. Distinguishable central roof crown.",
+  "visualBrief": "Albert Kahn's Art Deco office tower in warm Minnesota marble over a gray granite base. The 28-storey tower stands at the corner of West Grand Boulevard and Second Avenue and steps back in four tiers to a steep green tile roof with a gilded ridge. Eleven-storey wings run west along the boulevard and north along the avenue, with paired windows between full-height piers and a row of shop arches below.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "West Grand Boulevard frontage. An 11-story wing extends away from the boulevard and the other west of the main tower.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces West Grand Boulevard, +X faces Second Avenue",
+    "origin": "Sidewalk level at the mapped center of the building"
   },
   "referencePages": [
+    "https://www.openstreetmap.org/way/112057847",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MI_WayneCo_2017_LAS_2018/ept.json",
+    "https://www.flickr.com/photos/kenlund/21559139470",
+    "https://www.flickr.com/photos/kenlund/21124409554",
+    "https://www.flickr.com/photos/ffg/2637979968",
     "https://tile.loc.gov/storage-services/master/pnp/habshaer/mi/mi0100/mi0175/data/mi0175data.pdf#page=2",
-    "https://npgallery.nps.gov/GetAsset/9e610927-b492-4412-82e3-afee4dd4d307#page=2",
-    "https://www.fisherbuilding.city/history",
-    "https://mapcarta.com/W112057847",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://npgallery.nps.gov/GetAsset/9e610927-b492-4412-82e3-afee4dd4d307#page=2"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling. Plan from OpenStreetMap, heights from USGS lidar, façades from openly licensed photographs.",
   "limitations": [
-    "The measured height and L-plan organize the mesh. Window bay spacing, wing depths and minor crest ornament are estimated from exterior photographs.",
-    "The unbuilt additional towers and arcade interiors are outside the exterior model."
+    "Window counts of the courtyard sides and of the north end follow the photographed street sides; no open photograph shows them.",
+    "Carved eagles, figures and finials are plain blocks. The aerial mast is drawn as photographed in 2008 and 2015.",
+    "The parking garage that fills the inner corner is a separate mapped building and is not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "boulevard and green crown",
+      "name": "boulevard-and-green-crown",
       "position": [
-        -137,
-        85,
-        163
+        118,
+        46,
+        176
       ],
       "lookAt": [
-        -11,
-        59,
-        0
+        2,
+        62,
+        10
       ],
-      "fov": 51
+      "fov": 52
     },
     {
-      "name": "north and west wings",
+      "name": "west-wing-end",
       "position": [
-        125,
-        162,
-        -124
+        -190,
+        40,
+        150
       ],
       "lookAt": [
         -10,
-        65,
-        -13
+        58,
+        20
       ],
-      "fov": 52
+      "fov": 46
     },
     {
-      "name": "main marble arcade frontage",
+      "name": "roofs-from-the-northwest",
       "position": [
-        54,
-        25,
-        104
+        -120,
+        150,
+        -150
       ],
       "lookAt": [
-        0,
-        23,
-        0
+        4,
+        48,
+        4
       ],
-      "fov": 52
+      "fov": 50
+    },
+    {
+      "name": "boulevard-portal",
+      "position": [
+        27,
+        9,
+        96
+      ],
+      "lookAt": [
+        11,
+        15,
+        52
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -91,7 +115,7 @@
           "stone": {
             "graph": "stone_marble",
             "slot": "wall",
-            "roughness": 0.79,
+            "roughness": 0.82,
             "metallic": 0
           },
           "base": {
@@ -100,10 +124,10 @@
             "roughness": 0.86,
             "metallic": 0
           },
-          "trim": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.8,
+          "flat": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.88,
             "metallic": 0
           },
           "roof": {
@@ -120,9 +144,8 @@
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "recessed office glazing",
+            "name": "office glazing",
             "slot": "window",
-            "doubleSided": true,
             "roughness": 0.31,
             "metallic": 0.03
           }
@@ -131,20 +154,20 @@
     }
   },
   "size": [
-    100.46999740600586,
-    134.72000122070312,
-    105.52999877929688
+    109.30000305175781,
+    150.60000002384186,
+    118.15999984741211
   ],
   "actualBounds": {
     "min": [
-      -70.19999694824219,
-      0,
-      -70.25
+      -66.30000305175781,
+      -1.600000023841858,
+      -61.90999984741211
     ],
     "max": [
-      30.270000457763672,
-      134.72000122070312,
-      35.279998779296875
+      43,
+      149,
+      56.25
     ]
   },
   "sharedSurfaces": [
@@ -159,12 +182,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.membrane",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -175,10 +198,13 @@
     }
   ],
   "mesh": {
-    "triangles": 4244,
-    "vertices": 8538,
+    "triangles": 10973,
+    "vertices": 20575,
     "materials": 6,
-    "bytes": 361988,
-    "sha256": "sha256:d1a6adff3a9a3ef6d5b3efacfc534faf26108ea39db4a68376c1e4ab180b6ed4"
+    "bytes": 876044,
+    "sha256": "sha256:1be938325cb9faa2878f75c62177e0de534c94572a636b513403deecbfafa8f8"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

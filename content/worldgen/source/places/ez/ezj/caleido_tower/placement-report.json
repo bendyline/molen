@@ -1,0 +1,126 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.caleido_tower",
+  "inputHash": "sha256:cd03948996462d6f21db57f24bf25e70501ba5bffa5be91e3b308999439c4433",
+  "sourceHash": "sha256:94aabc1fef2fdfccd57c84fc95a54b08c6d51411f9c6932737d76adff8da3c72",
+  "runtimeHash": "sha256:a8c509a548b2940899b1dd20f30fc6f3bf5b9afe4a870bda0fd591f8a02bce76",
+  "placementHash": "sha256:e777deac8e20d5421ebff5ecfe1dbc53c6eca9c8df51390d37ade1b900c6d3cf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "madrid.caleido.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "madrid.caleido.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -11.6,
+    "baseElevation": 728.59,
+    "groundAtAnchor": 728.69,
+    "siteGrades": [],
+    "planM2": 18133,
+    "footprint": {
+      "mappedIdentity": "way/762323937",
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/762323937",
+          "id": 35185134412769,
+          "areaM2": 17768,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13057841",
+          "id": 52776571191089,
+          "areaM2": 7155,
+          "covered": 1
+        },
+        {
+          "osm": "relation/13057840",
+          "id": 52776571191088,
+          "areaM2": 6278,
+          "covered": 1
+        },
+        {
+          "osm": "way/970617525",
+          "id": 35185342706357,
+          "areaM2": 1591,
+          "covered": 1
+        },
+        {
+          "osm": "way/970617524",
+          "id": 35185342706356,
+          "areaM2": 1586,
+          "covered": 1
+        },
+        {
+          "osm": "way/969496210",
+          "id": 35185341585042,
+          "areaM2": 1166,
+          "covered": 1
+        },
+        {
+          "osm": "way/969496208",
+          "id": 35185341585040,
+          "areaM2": 265,
+          "covered": 1
+        },
+        {
+          "osm": "way/969496209",
+          "id": 35185341585041,
+          "areaM2": 263,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184403812553,
+        "osm": "way/31723721",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 142
+      },
+      {
+        "id": 35185086712448,
+        "osm": "way/714623616",
+        "kind": "sidewalk",
+        "level": "tunnel",
+        "insideM": 138
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.16,
+      "gapP95": -1.44,
+      "gapMax": -1.38,
+      "zeroMin": -1.65,
+      "zeroP50": -0.16,
+      "zeroMax": 1.62,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 728.59,
+      "groundAtAnchor": 728.43,
+      "gapP50": -3.09,
+      "gapMax": -1.1,
+      "zeroMin": -1.46,
+      "zeroP50": -0.09,
+      "zeroMax": 1.9,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Tower, slabs, podium and courts lie on the mapped parts (overlap 0.98, no offset), turned 11.6 degrees as mapped; the earlier placement stood square to the compass. No generic building is left inside and the shops on the east side stay outside. The ground is nearly level and the base reaches at least 1.1 m into it. The raised plaza toward the Castellana is not in the terrain, so the podium shows its full height there too. Two mapped sidewalks, one of them a tunnel, run through the podium."
+}

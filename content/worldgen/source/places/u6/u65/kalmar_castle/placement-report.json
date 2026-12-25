@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kalmar_castle",
-  "inputHash": "sha256:bf532c30a623769eacc221967b9911834aebb0060fa42e95ddfb2f66c04f43a9",
-  "placementHash": "sha256:aaddc731bb88c1fb00ecac1e7976ef78b97b26cc66cc5998d3205c20bb1d1c8c",
+  "inputHash": "sha256:99490566aa9786fd58aed1cd28a4eccbc215ef5d06e1fe9d9640f48fcb7b9556",
+  "sourceHash": "sha256:a7d9df6d5d7142e1dd2fe4ddd91e5abece7591f899f71585833b50aa01ee5960",
+  "runtimeHash": "sha256:b887a739fd8297b2084a184dea786255000aba7863fcef8164dceb2427a21f5d",
+  "placementHash": "sha256:0284c134b43613fe0314351de8385cd064fe9619e7b9e327d65f5328ec62dfc1",
   "entry": {
     "id": "kalmar.castle",
     "title": "Kalmar Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q648226",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         16.355425549,
@@ -33,5 +35,161 @@
     "source": "https://www.openstreetmap.org/relation/1331955",
     "note": "The inspected aerial picture supports the open court, copper helmets, steep dark roofs, stepped gables and bounded island defenses. Retained east/south map coordinates with heading0 set approximate footprint and western approach. Standard viewer PMTiles supply surrounding terrain; reconstructed court floorY4.7 is above coarse ground and the island/pier toes reach the same sampler at every level. Broad water simulation and terrain cutouts are excluded. Anchor 16.355425549,56.657997261; heading 0; standard PMTiles datum 6.099512477948403m. Floors are reconstructed and foundations extend below the coarse sampled ground. The western bridge deck and railings slope toward the sampled outer approach; its inner end retains the reconstructed court level. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kalmar.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kalmar.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 6.11,
+    "groundAtAnchor": 6.11,
+    "siteGrades": [],
+    "planM2": 27877,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.177,
+      "modelOutsideMapped": 0.82,
+      "centroidOffsetM": 8,
+      "buildings": [
+        {
+          "osm": "relation/1331955",
+          "id": 52776559465203,
+          "areaM2": 3391,
+          "covered": 1
+        },
+        {
+          "osm": "way/90613977",
+          "id": 35184462702809,
+          "areaM2": 546,
+          "covered": 1
+        },
+        {
+          "osm": "way/90613973",
+          "id": 35184462702805,
+          "areaM2": 352,
+          "covered": 1
+        },
+        {
+          "osm": "way/90614026",
+          "id": 35184462702858,
+          "areaM2": 337,
+          "covered": 1
+        },
+        {
+          "osm": "way/90613967",
+          "id": 35184462702799,
+          "areaM2": 302,
+          "covered": 1
+        },
+        {
+          "osm": "way/628144976",
+          "id": 35185000233808,
+          "areaM2": 273,
+          "covered": 1
+        },
+        {
+          "osm": "way/628144757",
+          "id": 35185000233589,
+          "areaM2": 143,
+          "covered": 1
+        },
+        {
+          "osm": "way/628144759",
+          "id": 35185000233591,
+          "areaM2": 126,
+          "covered": 1
+        },
+        {
+          "osm": "way/628144756",
+          "id": 35185000233588,
+          "areaM2": 108,
+          "covered": 1
+        },
+        {
+          "osm": "way/628144758",
+          "id": 35185000233590,
+          "areaM2": 100,
+          "covered": 1
+        },
+        {
+          "osm": "way/1084130848",
+          "id": 35185456219680,
+          "areaM2": 7,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184740288428,
+        "osm": "way/368199596",
+        "kind": "track",
+        "level": "bridge",
+        "insideM": 5
+      },
+      {
+        "id": 35184396544194,
+        "osm": "way/24455362",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 768
+      },
+      {
+        "id": 35184396544195,
+        "osm": "way/24455363",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 48
+      },
+      {
+        "id": 35184462702807,
+        "osm": "way/90613975",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 21
+      },
+      {
+        "id": 35184462702818,
+        "osm": "way/90613986",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 83
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.02,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.37,
+      "gapP95": 0.24,
+      "gapMax": 2.89,
+      "zeroMin": -2.49,
+      "zeroP50": 1.17,
+      "zeroMax": 4.53,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 6.11,
+      "groundAtAnchor": 6.11,
+      "gapP50": -0.52,
+      "gapMax": 2.75,
+      "zeroMin": -2.65,
+      "zeroP50": 1.12,
+      "zeroMax": 4.41,
+      "floatingRimShare": 0.08
+    }
+  },
+  "notes": "The mapped castle (relation 1331955, 3391 m²) goes with its tower parts and the four round corner bastions of the island; the model has each of them, and the overlap of 0.177 only says that its island with the ramparts is not mapped as a building. Neighboring buildings are all across the moat. The walls of the castle and the rampart reach the ground: the rim ends 0.37 m under it at the median, with small gaps of 0.4 to 0.7 m along some 5 m of the northeastern rampart at the water (up to 1.4 m on the regional terrain, along some 30 m). The gaps of 1.7 and 2.9 m in the west are the open spans of the entrance bridge."
 }

@@ -3,22 +3,47 @@
   "name": "Millau Viaduct",
   "seed": "c16_millau_viaduct",
   "tickRate": 30,
-  "physics": { "engine": "none" },
+  "physics": {
+    "engine": "none"
+  },
   "camera": {
     "mode": "fixed",
-    "position": [2217.266514614557, 661.47, -603.6770488891311],
-    "lookAt": [15.84331503779605, 57.419999999999995, -57.868530390915545],
+    "position": [
+      -420,
+      330,
+      1980
+    ],
+    "lookAt": [
+      20,
+      60,
+      0
+    ],
     "fov": 48
   },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.c16_millau_viaduct",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -26,9 +51,17 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
-            "direction": [-0.56, 0.86, -0.42],
+            "direction": [
+              -0.56,
+              0.86,
+              -0.42
+            ],
             "color": "#fff1d3",
             "intensity": 2.2,
             "castShadow": true
@@ -39,19 +72,10 @@
           "shadows": "high"
         }
       }
-    },
-    {
-      "id": "ground",
-      "components": {
-        "transform": { "pos": [0, -0.6, 0], "rot": [0, 0, 0, 1] },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "primitive": { "size": [660, 1.18, 660] },
-          "materialRef": "palette:#576f75",
-          "shadows": { "receive": true }
-        }
-      }
     }
-  ]
+  ],
+  "terrain": {
+    "descriptor": "terrain-review.terrain.json",
+    "heightmap": "terrain-review.height.png"
+  }
 }

@@ -1,0 +1,135 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tel_aviv_museum_of_art",
+  "inputHash": "sha256:49c26d991df249497ec98973208c44c089ac0c445ae5fcb47f868fbb2083ce45",
+  "sourceHash": "sha256:7ab2bb4b4729fd46feae26a3096c99da8fb4566f47d3035a3a951ec5164a1e59",
+  "runtimeHash": "sha256:f650c6b5fe60b7be6ff100138900d3634d07deef4c0a66fa5f7ce03284268d8a",
+  "placementHash": "sha256:9c5ec083da81f583af808d62606ac91e0f03b83180d8db705d5d17ad3f1ba525",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "tel-aviv-museum-of-art",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tel-aviv-museum-of-art",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 111.1,
+    "baseElevation": 23.16,
+    "groundAtAnchor": 20.22,
+    "siteGrades": [],
+    "planM2": 8950,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.949,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "relation/15690216",
+          "id": 52776573823464,
+          "areaM2": 8507,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160236534",
+          "id": 35185532325366,
+          "areaM2": 3554,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230364",
+          "id": 35185532319196,
+          "areaM2": 890,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230363",
+          "id": 35185532319195,
+          "areaM2": 868,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230365",
+          "id": 35185532319197,
+          "areaM2": 836,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230389",
+          "id": 35185532319221,
+          "areaM2": 836,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230366",
+          "id": 35185532319198,
+          "areaM2": 816,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230371",
+          "id": 35185532319203,
+          "areaM2": 614,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230367",
+          "id": 35185532319199,
+          "areaM2": 84,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230369",
+          "id": 35185532319201,
+          "areaM2": 82,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230388",
+          "id": 35185532319220,
+          "areaM2": 76,
+          "covered": 1
+        },
+        {
+          "osm": "way/1160230368",
+          "id": 35185532319200,
+          "areaM2": 60,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.92,
+      "gapP95": -0.82,
+      "gapMax": 2.57,
+      "zeroMin": -1.79,
+      "zeroP50": 2.64,
+      "zeroMax": 9.2,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 23.22,
+      "groundAtAnchor": 19.94,
+      "gapP50": -5.62,
+      "gapMax": 3.22,
+      "zeroMin": -1.78,
+      "zeroP50": 2.92,
+      "zeroMax": 9.11,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The mapped complex goes, the outline (relation/15690216, 8507 m²) and its eleven parts; the model covers them all (overlap 95 %), with the Amir wing on its triangle to the west and the older galleries to the east. One low mapped link of 97 m² in the gap beside the anchor goes too; the model has only its edge. No neighbor is touched. The long walls reach 3 to 10 m into the ground everywhere. Only the entrance terrace on the south does not fit: the plaza falls to the west there, and the western half of the terrace ends 0.7 to 2.6 m above the planet terrain (3.2 m on the regional one). The plaza in front of the entrance needs a small site grade near 23.2 m, or the terrace a deeper skirt."
+}

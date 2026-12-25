@@ -6,44 +6,50 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 39.29952,
-    "latitude": -6.85923
+    "longitude": 39.2995281,
+    "latitude": -6.8592066
   },
-  "visualBrief": "Long creek crossing with pale twin tapering centerline pylons, narrow cable fans and the pair of elevated road approaches.",
+  "visualBrief": "Long low road bridge over the Kurasini creek. Two slender grey concrete pylons stand in the median and carry one plane of white stay cables. Each side has three dark lanes behind a guard rail, a footway with a steel hand rail and a row of lamp posts.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +X points approximately east toward Kigamboni across Kurasini Creek."
+    "origin": "Sea level at the middle of the mapped bridge",
+    "note": "Local +X points along the bridge to Kigamboni, 3.8 degrees south of east. The +Z side is the south carriageway."
   },
   "sourceFacts": {
     "bridgeLengthMeters": 680,
     "mainSpanMeters": 200,
+    "spanSequenceMeters": [
+      40,
+      60,
+      200,
+      60,
+      40
+    ],
     "deckWidthMeters": 32,
+    "trafficLanes": 6,
     "principalTowers": 2,
     "openingYear": 2016
   },
   "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
   "referencePages": [
-    "https://www.nssf.go.tz/pages/daraja-la-nyerere",
-    "https://www.crecg.com/zgztywz/core_business/overseas_business/2025021110100884387/index.html",
-    "https://www.ikulu.go.tz/documents/press-releases?page=34",
-    "https://www.thecitizen.co.tz/tanzania/news/national/kigamboni-bridge-collects-sh66-8-billion-in-six-years-3851544",
-    "https://commons.wikimedia.org/wiki/File:Nyerere_Bridge_detail,_Kigamboni_MC.jpg",
-    "https://mapcarta.com/W531717143",
-    "https://whc.unesco.org/en/statesparties/tz/"
+    "https://www.openstreetmap.org/way/531717143",
+    "https://commons.wikimedia.org/wiki/File:Kigamboni_bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kigamboni_bridge(2).jpg",
+    "https://en.wikipedia.org/wiki/Nyerere_Bridge",
+    "https://www.crec.cn/crecien/projects/infrastructure_construction/bridges/2023092117170558032/index.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      39.29952,
-      -6.85923
+      39.2995281,
+      -6.8592066
     ],
-    "heading": -0.062,
+    "heading": -0.0669,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/531717143",
     "sourceDocument": "site-reference.json",
-    "note": "The named crossing way identifies the Kurasini–Vijibweni structure. NSSF documents the Kurasini and Kigamboni approach sequence. The current near-east draft axis follows that published sequence and a geotagged view from the Kigamboni approach. Confirm pier centers, heading and both abutments against native linework before enabling replacement."
+    "note": "OpenStreetMap fixes the bridge: its outline (way 531717143) gives the two ends, and the two mapped carriageways (ways 399908678 and 445835311) give the axis. The model replaces both carriageways between the abutments. Local +X points to Kigamboni. Heights are above sea level; the road meets the banks at about 10.5 m and 12.6 m."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -92,48 +98,49 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Road level, girder depth, pier stations in the approach spans and the shape of the pylon below the deck are estimates.",
+    "The pylon height of 50 m above the road is measured in a photograph from the known 200 m between the pylons.",
+    "The toll plaza and the approach roads are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "crossing-and-approaches",
+      "name": "crossing-from-the-creek",
       "position": [
-        192,
-        100,
-        466
+        210,
+        62,
+        330
+      ],
+      "lookAt": [
+        10,
+        24,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "driving-to-kigamboni",
+      "position": [
+        -172,
+        19.4,
+        6.5
+      ],
+      "lookAt": [
+        -60,
+        30,
+        -2
+      ],
+      "fov": 62
+    },
+    {
+      "name": "whole-bridge-from-kurasini",
+      "position": [
+        -420,
+        110,
+        -260
       ],
       "lookAt": [
         0,
-        22,
-        0
-      ],
-      "fov": 48
-    },
-    {
-      "name": "single-plane-stays",
-      "position": [
-        31,
-        15,
-        107
-      ],
-      "lookAt": [
-        73,
-        33,
-        0
-      ],
-      "fov": 56
-    },
-    {
-      "name": "kurasini-pale-towers",
-      "position": [
-        -193,
-        99,
-        -263
-      ],
-      "lookAt": [
-        0,
-        25,
+        16,
         0
       ],
       "fov": 52
@@ -143,19 +150,19 @@
     "optimize": false
   },
   "size": [
-    680,
-    76.52456665039062,
+    685,
+    75.21410369873047,
     32
   ],
   "actualBounds": {
     "min": [
-      -340,
-      0,
+      -342.5,
+      -7,
       -16
     ],
     "max": [
-      340,
-      76.52456665039062,
+      342.5,
+      68.21410369873047,
       16
     ]
   },
@@ -177,10 +184,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3876,
-    "vertices": 7608,
+    "triangles": 9420,
+    "vertices": 18620,
     "materials": 3,
-    "bytes": 322772,
-    "sha256": "sha256:5831c454fe1a854d6070730d9c454d85cff12449976746e1ea0624b57d583374"
+    "bytes": 785748,
+    "sha256": "sha256:5b93ea42f6c5d0b18c2ad9ed2c0892b4e0e199171c3ef0dcf531db06908757c7"
   }
 }

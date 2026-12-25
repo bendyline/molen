@@ -19,8 +19,8 @@ export const surfaces = {
   shade: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.85 },
 };
 
-const RED = rgb('a8625c'),
-  PORPHYRY = rgb('7c4d55'),
+const RED = rgb('8f4c43'),
+  PORPHYRY = rgb('6b3c44'),
   LETTER = rgb('b5503f');
 const BLACK = rgb('3a3733'),
   LABRADOR = rgb('4a4b4b'),

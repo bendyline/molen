@@ -1,0 +1,58 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.eden_hotel",
+  "inputHash": "sha256:c35dfccedb6af0a35dcdcf2704cb9755820bf25315cfe3030057e42fc6a16d99",
+  "sourceHash": "sha256:21aa0d693d016f6fe9c2d4ec8d0aeb9e1a78eca4431cdfc871951226bed85f55",
+  "runtimeHash": "sha256:c1cd212ef81d6c51cfa58d2dab2e626df9f3de85743f623956efa69c7f97c955",
+  "placementHash": "sha256:9d96dc178a9a5775e1a97e00d6c740795df5222d8d6955801397065e0b3b0daf",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "eden-hotel",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "eden-hotel",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 95.4,
+    "baseElevation": 1032.71,
+    "groundAtAnchor": 1030.95,
+    "siteGrades": [],
+    "planM2": 3145,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.918,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/604420826",
+          "id": 35184976509658,
+          "areaM2": 2197,
+          "covered": 1
+        },
+        {
+          "osm": "way/604420827",
+          "id": 35184976509659,
+          "areaM2": 689,
+          "covered": 1
+        }
+      ]
+    },
+    "roadsThroughModel": [],
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.34,
+      "gapP95": -1.35,
+      "gapMax": -0.56,
+      "zeroMin": -0.43,
+      "zeroP50": 2.66,
+      "zeroMax": 7.44,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the main building (way 604420826) and the northern gallery (way 604420827) with an overlap of 0.918 and a centre offset of 0.7 m; both generic buildings are removed, and the separate southern building stays. The front with the stair faces west to the mapped road, which passes about 6 m in front of the lowest step; no road crosses the plan. Before the repair 85% of the rim stood above the falling ground, by up to 7.47 m. Now the whole rim ends at least 0.56 m below the terrain. The plinth looks tall in the north and east, where the open terrain drops up to 7.4 m below the front."
+}

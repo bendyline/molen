@@ -11,28 +11,36 @@ export const surfaces={
   bronze:{slot:'trim',graph:'metal_painted',metallic:.09,roughness:.76},
   glass:{slot:'window',localRef:'palette:#ffffff',roughness:.51,metallic:.12},
 };
-const wall=rgb('cbc2ae');
-const lime=rgb('d5cbb8');
+const wall=rgb('b9b4a9');
+const lime=rgb('cbc4b6');
 const stone=rgb('c5bdac');
 const eave=rgb('b6ac9a');
 const shade=rgb('aa9f8b');
-const baseTone=rgb('a6a397');
+const baseTone=rgb('9f9b92');
 // The 2024 Bavarian orthophoto shows mottled light-green roof panels over the theatre.
 const roof=['82a59a','89a99a','78a398','81a698','8aac9f'].map(rgb);
 const glass=rgb('526265');
-const wood=rgb('494942');
+const wood=rgb('343635');
+const drums=['c5bdac','bcb4a5','cbc2b0','b9afa0','c8bcae'].map(rgb);
 const gold=rgb('b49b6b');
 const mosaic=['bca374','baa274','bca575','bda473','bca576','bba374'].map(rgb);
 const P=([x,z],y)=>[x,y,z];
 const point=({x,z},y)=>[x,y,z];
 const middle=-1.013;
-const wallTop=21.86;
-const Ffront=facade([middle,53.47],[1,0]);
+// Heights come from the state's LoD2 building model, measured from the porch floor.
+const wallTop=17.6;
+const footingFoot=-5.9;
+const plinth=.9;
+const lowerRidge=23.4;
+const block={x0:middle-17.1,x1:middle+17.1,z0:-37.05,z1:38.3,eave:28.85,ridge:35.6};
+const pitch=.35;
+const bay=4.3;
+const Ffront=facade([middle,53.5],[1,0]);
 const sideFace=facade([sideDoor.x,sideDoor.z],[0,-1]);
 const rearFace=facade([rearDoor.x,rearDoor.z],[-1,0]);
-// Keep the approximate rear opening at the retained sidewalk in both viewer tiers.
-const rearThreshold={...rearDoor,ground:.98,step:1.217};
-
+// Both street doors start at the level of the Bavarian 1 m ground survey.
+const sideThreshold={ground:-2.45,step:-2.28};
+const rearThreshold={ground:-4.8,step:-4.62};
 function cap(out,piece,y,slot,color){
   for(let i=0;i<piece.triangles.length;i+=3){
     const [a,b,c]=piece.triangles.slice(i,i+3).map(j=>P(piece.outline[j],y));
@@ -43,44 +51,121 @@ function rectangle(out,F,slot,u0,u1,y0,y1,d,color){
   quad4(out,slot,F.P(u0,y0,d),F.P(u1,y0,d),F.P(u1,y1,d),F.P(u0,y1,d),color);
 }
 function floorWalls(out,tier){
-  const base=tier<2?body.base.filter(p=>p.edge):body.base;
-  for(const [i,a] of base.entries()){
-    const b=base[(i+1)%base.length];
-    const at=a.y+.54,bt=b.y+.54;
-    quad4(out,'footing',point(a,a.y-.65),point(a,at),point(b,bt),point(b,b.y-.65),baseTone);
-    quad4(out,'plaster',point(a,at),point(a,wallTop),point(b,wallTop),point(b,bt),wall);
+  const faces=body.outline.map((a,i)=>wallFace(body.outline[(i+1)%body.outline.length],a));
+  for(const F of faces){
+    rectangle(out,F,'footing',0,F.length,footingFoot,plinth,0,baseTone);
+    rectangle(out,F,'plaster',0,F.length,plinth,wallTop,0,wall);
   }
-  cap(out,body,wallTop,'tile',roof[1]);
-  if(tier===0)return;
-  const largeFaces=body.outline.flatMap((a,i)=>{
-    const b=body.outline[(i+1)%body.outline.length];
-    const F=wallFace(b,a);
-    return F.length>2.6?[F]:[];
-  });
-  for(const F of largeFaces){
-    const openFront=F.normal[1]>.91&&F.origin[1]>53;
+  for(const F of faces.filter(({length})=>length>2.6)){
     const W=F.length;
-    rectangle(out,F,'stone',0,W,20.62,21.51,.080,lime);
-    rectangle(out,F,'stone',0,W,3.65,3.97,.046,eave);
-    if(tier>=2)rectangle(out,F,'stone',0,W,13.12,13.31,.048,stone);
-    if(openFront)continue;
+    const front=F.normal[1]>.91;
+    // The deep bracketed cornice runs round the whole body.
+    fbox(out,'stone',F,-.02,W+.02,16.35,wallTop,-.04,.42,lime,{bottom:true});
+    if(tier===0)continue;
+    rectangle(out,F,'stone',0,W,13.65,14.25,.07,lime);
+    rectangle(out,F,'stone',0,W,5.28,5.98,.06,eave);
+    rectangle(out,F,'footing',0,W,plinth-.16,plinth+.02,.05,stone);
+    if(tier===3)
+      for(const y of [1.6,2.3,3,3.7,4.4])rectangle(out,F,'plaster',0,W,y,y+.05,.012,shade);
+    if(tier>=2)
+      for(let u=.5;u<W-.4;u+=tier===3?1.1:2.2)
+        if(!front||Math.abs(F.P(u,0)[0]-middle)>16.8)rectangle(out,F,'stone',u,u+.42,15.72,16.35,.2,stone);
+    if(front)continue;
     const N=Math.max(1,Math.round(W/(tier===1?7.1:5.67)));
     for(let j=0;j<N;j++){
       const u=(j+.5)*W/N;
-      const center=F.P(u,0,0);
-      const sideAccess=F.normal[0]>.90&&Math.abs(center[2]-sideDoor.z)<4.0;
-      const rearAccess=F.normal[1]<-.9&&Math.abs(center[0]-rearDoor.x)<3.1;
-      const width=Math.min(2.12,W/N*.57);
-      if(!sideAccess&&!rearAccess)
-        opening(out,F,u,5.10,width,5.9,{head:'round',frameSlot:'stone',glass,frame:lime,
-          frameWidth:tier===1?0:.14,frameDepth:.092,mullions:tier>=2?2:0,transoms:tier===3?2:0,sill:tier>=2});
-      if(tier>=2){
-        rectangle(out,F,'glass',u-width*.49,u+width*.49,15.08,18.31,.018,glass);
-        rectangle(out,F,'stone',u-width*.58,u+width*.58,18.24,18.56,.045,lime);
-        rectangle(out,F,'stone',u-width*.60,u+width*.60,14.88,15.16,.037,eave);
-      }
+      // The portal on the long side takes the place of the lower windows beside it.
+      const z=F.P(u,0)[2];
+      const portal=F.normal[0]>.9&&Math.abs(z-sideDoor.z)<3.4;
+      windowBay(out,F,u,tier,!portal);
+    }
+    // Small kinks in the mapped outline split the long sides; only true corners get a pilaster.
+    for(const u of [.8,W-.8]){
+      const [x,,z]=F.P(u,0);
+      if((x<-28||x>26.5)&&(z<-56||z>52))pilaster(out,F,u,.78,plinth);
     }
   }
+}
+/** One bay of the wing fronts: square window, tall arched window and a dark attic slot. */
+function windowBay(out,F,u,tier,lower=true){
+  if(lower)opening(out,F,u,1.12,1.62,3.1,{frameSlot:'stone',frameWidth:tier===1?0:.14,frameDepth:.09,
+      frame:stone,glass,mullions:tier>=2?1:0,transoms:tier===3?1:0,d:.03,sill:tier===3});
+  opening(out,F,u,6.1,1.86,5.2,{head:'round',frameSlot:'stone',frameWidth:tier===1?0:.2,
+    frameDepth:.11,frame:lime,glass,mullions:tier>=2?2:0,transoms:tier===3?1:0,d:.03,sill:false});
+  if(tier>=2)rectangle(out,F,'glass',u-.75,u+.75,14.42,15.1,.03,wood);
+}
+
+/** The copper roof of the body, with a cross gable over the porch and another at the rear. */
+function lowerRoof(out,tier){
+  const X0=body.outline[0][0],X1=body.outline[1][0],Z0=-57.49,Z1=53.47;
+  const e=wallTop,{x0,x1,z0,z1}=block;
+  const rear=(lowerRidge-.2-e)/(z0-Z0),peak=lowerRidge-.2;
+  const frontDepth=Z1-z1,rearDepth=z0-Z0;
+  const frontHalf=(lowerRidge-e)/pitch,rearHalf=16.5;
+  const headY=e+pitch*frontDepth,headHalf=(lowerRidge-headY)/pitch;
+  const face=(slot,color,points)=>{
+    // Both halves share the same corner lists; wind every slope towards the sky.
+    const [a,b,c]=points;
+    const up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);
+    fan(out,slot,up>0?points:points.toReversed(),color);
+  };
+  for(const [i,[edge,wallX]] of [[X0,x0],[X1,x1]].entries()){
+    const s=Math.sign(edge-middle);
+    const y=x=>e+pitch*Math.abs(edge-x);
+    const depth=Math.abs(edge-wallX);
+    const hipFront=[edge-s*frontDepth,headY,z1],hipRear=[edge-s*(peak-e)/pitch,peak,z0];
+    const cutFront=[wallX,y(wallX),Z1-depth],cutRear=[wallX,y(wallX),Z0+depth*pitch/rear];
+    const tone=roof[i?1:3];
+    face('tile',tone,[[edge,e,Z1],[edge,e,Z0],cutRear,cutFront]);
+    face('tile',tone,[cutFront,[wallX,y(wallX),z1],hipFront]);
+    face('tile',tone,[cutRear,[wallX,y(wallX),z0],hipRear]);
+    face('tile',roof[2],[[edge,e,Z1],hipFront,[middle+s*headHalf,headY,z1],[middle+s*frontHalf,e,Z1]]);
+    face('tile',roof[4],[[edge,e,Z0],hipRear,[middle,peak,z0],[middle+s*rearHalf,e,Z0]]);
+    face('tile',roof[i?0:2],[[middle,peak,Z0],[middle,peak,z0],[middle+s*rearHalf,e,Z0]]);
+    // The porch roof runs back over the front slope to the high block.
+    const span=17.72,front=60.4;
+    const porch=roof[i?0:3],porchEdge=lowerRidge-pitch*span;
+    face('tile',porch,[[middle,lowerRidge,front],[middle+s*span,porchEdge,front],
+      [middle+s*span,porchEdge,Z1],[middle,lowerRidge,Z1]]);
+    face('tile',porch,[[middle,lowerRidge,Z1],[middle+s*frontHalf,e,Z1],
+      [middle+s*headHalf,headY,z1],[middle,lowerRidge,z1]]);
+    if(tier>=2){
+      beam(out,'bronze',[edge,e+.04,Z1],[hipFront[0],headY+.04,z1],.16,.1,eave);
+      beam(out,'bronze',[edge,e+.04,Z0],[hipRear[0],peak+.04,z0],.16,.1,eave);
+    }
+  }
+  const back=facade([middle,Z0],[-1,0]);
+  tri(out,'plaster',back.P(-rearHalf,e,.0),back.P(rearHalf,e,.0),back.P(0,peak,.0),wall);
+  if(tier===0)return;
+  for(const s of [-1,1]){
+    const low=back.P(s*rearHalf,e,.12),high=back.P(0,peak,.12);
+    beam(out,'stone',s<0?low:high,s<0?high:low,.34,.3,lime);
+  }
+}
+
+/** One long gabled block carries the auditorium and the stage under a single ridge. */
+function highBlock(out,tier){
+  const {x0,x1,z0,z1,eave:y,ridge}=block;
+  const foot=wallTop+.6;
+  fbox(out,'plaster',facade([x0,z1],[1,0]),0,x1-x0,foot,y,z0-z1,0,wall);
+  const over=.85,drop=over*(ridge-y)/((x1-x0)/2);
+  gable(out,{x0:x0-over,x1:x1+over,z0:z0-over,z1:z1+over,y:y-drop,ridge,gabled:false},tier);
+  const half=(x1-x0)/2;
+  for(const F of [facade([middle,z1],[1,0]),facade([middle,z0],[-1,0])]){
+    tri(out,'plaster',F.P(-half,y,0),F.P(half,y,0),F.P(0,ridge,0),lime);
+    if(tier===0)continue;
+    fbox(out,'stone',F,-half-over,half+over,y-.8,y-drop,-.02,over,lime,{bottom:true});
+    raking(out,F,half+over,y-drop,ridge,over,.8,tier,14);
+  }
+  if(tier>=1){
+    for(const F of [facade([x0,z0],[0,1]),facade([x1,z1],[0,-1])])
+      rectangle(out,F,'stone',0,z1-z0,y-.75,y-.1,.12,lime);
+  }
+  // The flagpole stands on the front apex in both daylight photographs.
+  const mast=tier<2?.16:.1;
+  beam(out,'bronze',[middle,ridge-.2,z1+.2],[middle,42.4,z1+.2],mast,mast,shade);
+  if(tier===0)return;
+  mosaicGable(out);
 }
 
 function gable(out,section,tier){
@@ -94,44 +179,16 @@ function gable(out,section,tier){
     tri(out,'plaster',lowerB,lowerA,peakA,lime);
     tri(out,'plaster',lowerD,lowerC,peakB,lime);
   }
-  if(tier>=2){
-    for(const run of [z0+.37,z1-.37]) {
-      beam(out,'bronze',[x0+.1,y+.075,run],[xm,ridge-.046,run],.074,.071,eave);
-      beam(out,'bronze',[xm,ridge-.046,run],[x1-.1,y+.075,run],.074,.071,eave);
-    }
+  if(tier>=2)
     beam(out,'bronze',[xm,ridge-.047,z0],[xm,ridge-.047,z1],.11,.064,eave);
-  }
 }
-function setBackRoof(out,tier){
-  const sections=[
-    {x0:-22.95,x1:21.04,z0:-8.29,z1:53.48,y:26.01,ridge:34.27,gabled:true},
-    {x0:-21.24,x1:19.17,z0:-42.74,z1:-8.21,y:34.78,ridge:42,gabled:true},
-    {x0:-24.39,x1:21.62,z0:-56.84,z1:-42.43,y:24.88,ridge:29.87,gabled:true},
-  ];
-  for(const [i,section] of sections.entries()){
-    const {x0,x1,z0,z1,y}=section;
-    fbox(out,'plaster',facade([x0,z1],[1,0]),0,x1-x0,wallTop-.08,y,z0-z1,0,i===1?lime:wall);
-    gable(out,section,tier);
-    if(tier===0)continue;
-    for(const side of [0,1]){
-      const F=side===0?facade([x0,z0],[0,1]):facade([x1,z1],[0,-1]);
-      const width=z1-z0;
-      rectangle(out,F,'stone',0,width,y-.30,y-.02,.055,lime);
-      if(i!==1)continue;
-      const n=tier===1?4:6;
-      for(let j=0;j<n;j++){
-        const u=(j+.5)*width/n;
-        rectangle(out,F,'glass',u-.63,u+.63,y-3.68,y-1.26,.022,glass);
-        if(tier>=2)rectangle(out,F,'stone',u-.77,u+.77,y-3.83,y-3.64,.051,stone);
-      }
-    }
-  }
-  if(tier===0)return;
-  const crest=facade([middle,53.52],[1,0]);
+function mosaicGable(out){
+  const plane=facade([middle,block.z1],[1,0]);
+  // The gold ground and its figures keep their drawing, fitted to the measured upper gable.
+  const crest={P:(u,v,d)=>plane.P(u*.715,29.15+(v-26.31)*.76,d+.01)};
   const cycle=13;
   const bandY=26.31,peak=33.49;
   const left=-21.38,right=21.38;
-  tri(out,'stone',crest.P(-21.96,25.79,.012),crest.P(21.96,25.79,.012),crest.P(0,34.12,.012),stone);
   for(let i=0;i<cycle;i++){
     const u=left+(right-left)*i/cycle,v=left+(right-left)*(i+1)/cycle;
     const U=peak-(peak-bandY)*Math.abs(u)/right,V=peak-(peak-bandY)*Math.abs(v)/right;
@@ -167,25 +224,7 @@ function setBackRoof(out,tier){
     const oriented=signed>0?ring:ring.toReversed();
     fan(out,'plaster',oriented.map(([u,v])=>crest.P(u,v,.047)),rgb(color));
   }
-  beam(out,'stone',crest.P(-22.06,26.02,.13),crest.P(0,34.19,.13),.37,.31,lime);
-  beam(out,'stone',crest.P(0,34.19,.13),crest.P(22.06,26.02,.13),.37,.31,lime);
 }
-function plazaKerb(out){
-  const edge=facade([-.60,67.0],[1,0]);
-  const left=-1.15,right=1.15,bottom=-2.15,outer=-1.85,top=-1.70;
-  const shelf=0,bevel=1.17,front=1.40;
-  const vertex=(x,y,z)=>edge.P(x,y,z);
-  const at=(a,b,c,d)=>quad4(out,'footing',vertex(...a),vertex(...b),vertex(...c),vertex(...d),baseTone);
-  at([left,outer,front],[right,outer,front],[right,top,bevel],[left,top,bevel]);
-  at([left,top,bevel],[right,top,bevel],[right,top,shelf],[left,top,shelf]);
-  at([left,bottom,front],[right,bottom,front],[right,outer,front],[left,outer,front]);
-  at([right,bottom,shelf],[left,bottom,shelf],[left,top,shelf],[right,top,shelf]);
-  at([left,bottom,shelf],[left,bottom,bevel],[left,top,bevel],[left,top,shelf]);
-  at([left,bottom,bevel],[left,bottom,front],[left,outer,front],[left,top,bevel]);
-  at([right,bottom,bevel],[right,bottom,shelf],[right,top,shelf],[right,top,bevel]);
-  at([right,bottom,front],[right,bottom,bevel],[right,top,bevel],[right,outer,front]);
-}
-
 function staircase(out,tier){
   const n=[4,7,13,13][tier];
   const floor=stairs.skirt;
@@ -220,126 +259,134 @@ function staircase(out,tier){
   }
 }
 
+/** Stone cheeks close both ends of the stair; each carries a cast candelabrum. */
+function stairCheeks(out,tier){
+  const F=facade([middle,60.1],[1,0]);
+  for(const s of [-1,1]){
+    const inner=s*15.25,outer=s*17.95;
+    fbox(out,'footing',F,Math.min(inner,outer),Math.max(inner,outer),stairs.skirt-.6,.02,0,5.1,stone);
+    if(tier===0)continue;
+    const at=F.P(s*16.6,0,1.5);
+    const sides=[4,4,6,8][tier];
+    lathe(out,'bronze',[at[0],at[2]],[[.02,.72,.72],[.5,.72,.72],[.62,.4,.4],[1.5,.3,.3],[1.7,.16,.16],
+      [4.1,.11,.11],[4.35,.3,.3],[4.5,.22,.22]],sides,wood);
+    lathe(out,'glass',[at[0],at[2]],[[4.5,.2,.2],[5.2,.33,.33]],sides,rgb('9da39f'),{capTop:false});
+    lathe(out,'bronze',[at[0],at[2]],[[5.2,.4,.4],[5.55,.12,.12],[5.8,.04,.04]],sides,wood);
+  }
+}
+
 function porchDeck(out,tier){
-  const ring=tier<2?portico.base.filter(p=>p.edge):portico.base;
+  const ring=portico.base.filter(p=>p.edge);
   for(const [i,a] of ring.entries()){
     const b=ring[(i+1)%ring.length];
-    quad4(out,'footing',point(a,a.y-.65),point(a,stairs.top),point(b,stairs.top),point(b,b.y-.65),baseTone);
+    quad4(out,'footing',point(a,stairs.skirt-.6),point(a,stairs.top),point(b,stairs.top),point(b,stairs.skirt-.6),baseTone);
   }
   cap(out,portico,stairs.top,'stone',stone);
 }
 
+/** Eight smooth columns of stacked drums, standing 1.6 m behind the cornice edge. */
 function porchColumns(out,tier){
+  const n=[6,9,14,18][tier];
+  const z=58.2;
   for(let i=0;i<8;i++){
-    const x=middle+(i-3.5)*4.77;
-    const z=59.05;
-    const n=[6,9,14,18][tier];
-    const shaft=tier===0?
-      [[.055,.88,.88],[.56,.79,.79],[14.34,.61,.61],[16.37,.79,.79]]:
-      [[.055,.93,.93],[.29,.93,.93],[.43,.80,.80],[.74,.77,.77],[2.48,.727,.727],
-        [9.2,.677,.677],[13.98,.596,.596],[14.76,.616,.616],[15.12,.68,.68],[15.42,.79,.79],[16.34,.86,.86]];
-    lathe(out,'stone',[x,z],shaft,n,stone);
-    if(tier>=2){
-      const detail=tier===3?12:8;
-      for(let j=0;j<detail;j++){
-        const a=j/detail*2*Math.PI;
-        const at=(y,r)=>[x+Math.cos(a)*r,y,z+Math.sin(a)*r];
-        beam(out,'stone',at(15.04,.65),at(15.93,.84),.13,.12,i%2?lime:stone);
-        if(tier===3)beam(out,'stone',at(1.04,.74),at(14.48,.60),.038,.037,eave);
-      }
-      fbox(out,'stone',facade([x,z+.64],[1,0]),-.73,.73,15.95,16.49,-1.28,0,stone);
-    }
-  }
-}
-function entablature(out,F,span){
-  const courses = [
-    { low: 16.26, high: 17.30, back: -6.56, front: .12, color: stone },
-    { low: 17.30, high: 17.66, back: -6.57, front: .27, color: lime },
-    { low: 17.66, high: 18.59, back: -6.56, front: .12, color: stone },
-    { low: 18.59, high: 19.01, back: -6.57, front: .30, color: lime },
-  ];
-  const cap = (y, back, front, color, up) => {
-    if (back >= front) return;
-    const corners = [F.P(-span,y,back), F.P(span,y,back), F.P(span,y,front), F.P(-span,y,front)];
-    quad4(out,'stone',...(up ? corners.toReversed() : corners),color);
-  };
-  // The exposed returns are divided by height. Only the exposed ledges are capped.
-  for (let i=0; i<courses.length; i++) {
-    const { low, high, back, front, color } = courses[i];
-    const a=F.P(-span,low,back), b=F.P(span,low,back);
-    const c=F.P(span,high,back), d=F.P(-span,high,back);
-    const A=F.P(-span,low,front), B=F.P(span,low,front);
-    const C=F.P(span,high,front), D=F.P(-span,high,front);
-    quad4(out,'stone',A,B,C,D,color);
-    quad4(out,'stone',b,a,d,c,color);
-    quad4(out,'stone',a,A,D,d,color);
-    quad4(out,'stone',B,b,c,C,color);
-    const before=courses[i-1];
-    if (!before) {
-      cap(low,back,front,color,false);
+    const x=middle+(i-3.5)*bay;
+    const ring=(layers,color,capTop=false)=>lathe(out,'stone',[x,z],layers,n,color,{capTop});
+    if(tier===0){
+      ring([[.055,.95,.95],[.56,.76,.76],[12.1,.62,.62],[13.95,1,1]],stone);
       continue;
     }
-    cap(low,back,before.back,color,false);
-    cap(low,before.front,front,color,false);
-    cap(low,before.back,back,before.color,true);
-    cap(low,front,before.front,before.color,true);
+    ring([[.055,1,1],[.3,1,1],[.45,.86,.86],[.75,.76,.76]],stone);
+    const cuts=tier===1?[.75,12.1]:[.75,2.7,4.6,6.5,8.4,10.3,12.1];
+    const radius=y=>.76-.14*((y-.75)/11.35)**1.4;
+    for(let k=0;k+1<cuts.length;k++)
+      ring([[cuts[k],radius(cuts[k]),radius(cuts[k])],[cuts[k+1],radius(cuts[k+1]),radius(cuts[k+1])]],
+        drums[(i*3+k)%drums.length]);
+    ring([[12.1,.67,.67],[12.25,.67,.67],[12.9,.7,.7],[13.5,.88,.88],[13.8,.95,.95]],stone,true);
+    if(tier>=2){
+      const leaves=tier===3?12:8;
+      for(let j=0;j<leaves;j++){
+        const a=j/leaves*2*Math.PI;
+        const at=(y,r)=>[x+Math.cos(a)*r,y,z+Math.sin(a)*r];
+        beam(out,'stone',at(12.3,.68),at(13.2,.9),.16,.12,j%2?lime:stone);
+      }
+    }
+    fbox(out,'stone',facade([x,z+.92],[1,0]),-.92,.92,13.72,14.06,-1.84,0,stone,{bottom:true});
   }
-  const top=courses.at(-1);
-  cap(top.high,top.back,top.front,top.color,true);
+}
+/** Both sloping cornices of a pediment as a wedge: front face and soffit under the roof edge. */
+function raking(out,F,half,eaveY,peakY,depth,thick,tier,steps){
+  const run=half*(1-thick/(peakY-eaveY));
+  for(const s of [-1,1]){
+    const front=[[s*half,eaveY],[s*run,eaveY],[0,peakY-thick],[0,peakY]].map(([u,y])=>F.P(u,y,depth));
+    const soffit=[F.P(s*run,eaveY,0),F.P(0,peakY-thick,0),F.P(0,peakY-thick,depth),F.P(s*run,eaveY,depth)];
+    fan(out,'stone',s>0?front.toReversed():front,lime);
+    fan(out,'stone',s>0?soffit.toReversed():soffit,eave);
+    if(tier<3)continue;
+    for(let k=1;k<steps;k++){
+      const u=s*run*k/steps;
+      const y=peakY-thick-(peakY-eaveY)*Math.abs(u)/half;
+      fbox(out,'stone',F,u-.17,u+.17,y-.3,y+.1,.02,depth*.72,stone,{bottom:true});
+    }
+  }
 }
 function porchRoof(out,tier){
-  const F=facade([middle,59.97],[1,0]);
-  const span=17.76, porchY=18.96, porchPeak=26.14;
-  entablature(out,F,span);
-  const x0=middle-span,x1=middle+span;
-  gable(out,{x0,x1,z0:53.42,z1:60.13,y:porchY,ridge:porchPeak,gabled:true},tier);
-  tri(out,'stone',F.P(-span,porchY,.20),F.P(span,porchY,.20),F.P(0,porchPeak,.20),shade);
-  beam(out,'stone',F.P(-span,porchY,.27),F.P(0,porchPeak,.27),.36,.29,lime);
-  beam(out,'stone',F.P(0,porchPeak,.27),F.P(span,porchY,.27),.36,.29,lime);
+  const F=facade([middle,59.05],[1,0]);
+  const span=17.72,edge=lowerRidge-pitch*span,inner=15.95;
+  // Architrave on the columns, frieze with the ceiling behind it, then the wide cornice.
+  fbox(out,'stone',F,-inner,inner,14.05,15,-1.75,.02,lime,{bottom:true});
+  for(const s of [-1,1])
+    fbox(out,'stone',F,s>0?inner-1.75:-inner,s>0?inner:-inner+1.75,14.05,15,-5.6,-1.75,lime,{bottom:true});
+  fbox(out,'stone',F,-inner+.04,inner-.04,14.9,16.1,-5.6,-.02,stone,{bottom:true});
+  fbox(out,'stone',F,-inner-.75,inner+.75,16.1,16.5,-5.6,.6,stone,{bottom:true});
+  fbox(out,'stone',F,-span,span,16.5,edge,-5.6,1.35,lime,{bottom:true});
+  tri(out,'stone',F.P(-inner,edge,.06),F.P(inner,edge,.06),F.P(0,lowerRidge-.5,.06),lime);
+  raking(out,F,span,edge,lowerRidge,1.35,.85,tier,16);
   if(tier===0)return;
-  const figures=tier===1?7:10;
-  for(let j=0;j<figures;j++){
-    const u=(j-(figures-1)/2)*27.1/figures;
-    const h=3.14-Math.abs(u)*.17+(j%2?.26:0);
-    const lower=porchY+.47;
-    const at=F.P(u,0,.23);
-    lathe(out,'stone',[at[0],at[2]],[[lower,.44,.20],[lower+h*.43,.37,.21],
-      [lower+h*.76,.48,.24],[lower+h*.92,.22,.17],[lower+h,.14,.11]],tier===1?5:7,j%2?lime:stone);
+  const figures=[[-7.2,1.9],[-5.3,2.55],[-4.1,2.6],[-2.35,1.85],[0,3.35],[2.3,1.8],[4,2.65],[5.2,2.55],[7.1,1.9]];
+  for(const [j,[u,h]] of figures.entries()){
+    const at=F.P(u,0,.2),low=edge+.02,wide=h<2?1.35:1;
+    lathe(out,'stone',[at[0],at[2]],[[low,.5*wide,.24],[low+h*.4,.44*wide,.25],
+      [low+h*.72,.42,.26],[low+h*.84,.17,.15],[low+h*.93,.2,.18],[low+h,.1,.1]],tier===1?5:8,j%2?stone:drums[1]);
   }
-  if(tier>=2){
-    for(let u=-17.1;u<17.3;u+=.63)
-      fbox(out,'stone',F,u,u+.224,18.32,18.64,.13,.31,lime);
-    rectangle(out,F,'bronze',-9.15,9.15,17.79,17.96,.137,gold);
-  }
+  if(tier<2)return;
+  for(let u=-15.9;u<16;u+=tier===3?1.06:2.12)
+    fbox(out,'stone',F,u-.2,u+.2,15.98,16.3,.02,1.05,lime,{bottom:true});
+  if(tier<3)return;
+  // The gold inscription is only hinted at by separate strokes in four groups.
+  for(const [from,to] of [[-13.3,-9.2],[-6.3,-1],[1.1,6.3],[8.4,13.3]])
+    for(let u=from;u<to;u+=.52)rectangle(out,F,'bronze',u,u+.2,15.36,15.72,.004,gold);
 }
 function entrances(out,tier){
   if(tier===0)return;
-  for(const u of [-12.76,-8.51,-4.25,0,4.25,8.51,12.76]){
-    opening(out,Ffront,u,.10,2.55,5.25,{frameSlot:'stone',frameWidth:tier===1?0:.16,
-      frameDepth:.12,frame:lime,glass:wood,d:.092,sill:false});
-    opening(out,Ffront,u,7.88,2.64,6.5,{head:'round',frameSlot:'stone',frameWidth:tier===1?0:.14,
-      frameDepth:.12,frame:lime,glass,mullions:tier>=2?2:0,transoms:tier===3?1:0,d:.088,sill:tier>=2});
+  for(let i=-3;i<=3;i++){
+    const u=i*bay;
+    opening(out,Ffront,u,.07,1.95,5.05,{frameSlot:'stone',frameWidth:tier===1?0:.2,
+      frameDepth:.12,frame:lime,glass:wood,d:.03,sill:false,mullions:tier===3?1:0,mullionColor:shade});
+    opening(out,Ffront,u,6.1,1.86,5.2,{head:'round',frameSlot:'stone',frameWidth:tier===1?0:.22,
+      frameDepth:.12,frame:lime,glass,mullions:tier>=2?2:0,transoms:tier===3?1:0,d:.03,sill:false});
   }
-  for(const x of [-24.6,22.5]){
-    const facadeWing=facade([x,53.52],[1,0]);
-    opening(out,facadeWing,0,7.88,2.65,6.42,{head:'round',frameSlot:'stone',frameWidth:tier===1?0:.14,
-      frameDepth:.12,frame:lime,glass,mullions:tier>=2?2:0,transoms:tier===3?1:0,d:.088,sill:tier>=2});
-    opening(out,facadeWing,0,.10,2.05,5.0,{frameSlot:'stone',frameWidth:tier===1?0:.13,
-      frameDepth:.12,frame:stone,glass:wood,d:.088,sill:false});
-  }
-  for(const [F,door,w,h] of [[sideFace,sideDoor,2.58,3.4],[rearFace,rearThreshold,3.33,4.19]]){
+  if(tier>=2)
+    for(let i=0;i<8;i++)pilaster(out,Ffront,(i-3.5)*bay,.62,.06);
+  for(const u of [-20.1,20.1])windowBay(out,Ffront,u,tier);
+  for(const u of [-27.2,27.8])pilaster(out,Ffront,u,.8,.3);
+  for(const [F,door,w,h] of [[sideFace,sideThreshold,2.9,5.7],[rearFace,rearThreshold,3.33,3.95]]){
     opening(out,F,0,door.step,w,h,{head:'round',frameSlot:'stone',frameWidth:.14,frameDepth:.12,
-      frame:stone,glass,mullions:tier>=2?2:0,transoms:tier===3?2:0,d:.054,sill:false});
+      frame:stone,glass:wood,mullions:tier>=2?2:0,transoms:tier===3?2:0,d:.054,sill:false});
     fbox(out,'footing',F,-w*.57,w*.57,door.ground-.43,door.step,-.23,.29,baseTone);
   }
 }
+/** A flat pilaster with a plain spreading capital. */
+function pilaster(out,F,u,half,foot){
+  fbox(out,'stone',F,u-half,u+half,foot,12.3,-.1,.3,wall);
+  fbox(out,'stone',F,u-half-.12,u+half+.12,12.3,13.62,-.1,.46,stone,{bottom:true});
+}
 function build(out,tier){
   floorWalls(out,tier);
-  setBackRoof(out,tier);
+  lowerRoof(out,tier);
+  highBlock(out,tier);
   porchDeck(out,tier);
+  stairCheeks(out,tier);
   staircase(out,tier);
-  // A shallow granite kerb joins the surveyed plaza crossing to the side of the stair.
-  if(tier>0)plazaKerb(out);
   porchColumns(out,tier);
   porchRoof(out,tier);
   entrances(out,tier);

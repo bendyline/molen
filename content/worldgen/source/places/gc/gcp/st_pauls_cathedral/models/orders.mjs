@@ -143,7 +143,7 @@ export function balustrade(out, F, a, b, y, Y, detail, color, dark, { d = -0.25,
 
 /** A round-headed window: glass with its iron grid, stone architrave, keystone and sill. */
 export function archWindow(out, F, u, half, low, spring, detail, { glass, stone, bar = stone, frame = 0.42, d = 0.05 } = {}) {
-  const n = pick(detail, 2, 2, 4, 10);
+  const n = pick(detail, 2, 3, 4, 10);
   const o = rounded(u, half, low, spring, n);
   pane(out, 'glass', F, o, d, glass);
   if (detail < 2) return;

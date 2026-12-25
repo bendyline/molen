@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.pleasure_park_ropes_course_port_harcourt",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:c756f5122db6d5ceab045fbc475c5da771a87d4a1839a7462cb3a346a4cc9d33",
+  "sourceHash": "sha256:b69ab7ff801157b3a551b3586d101eac538b5fdbaa0ae5b5235aca97e62d7df8",
+  "runtimeHash": "sha256:3a1ca3fc5142c3519d3681d2b9effddf52e47abb63ef8227cff5d77a964d8934",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d9dc12e5f9a6379344319dd52684427a87ed8a5e8c71a5952b2bfd1052b7b9e4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-park-road.png",
+      "shots/obstacles-and-deck.png",
+      "shots/from-above.png"
+    ],
+    "notes": "The course shows two hexagons of tall gray poles side by side, the railed wooden deck on the right one and the stair with two landings on its outer side, as in the photographs along the park road and from the lawn. The yellow rickshaw, the blue boat, the curtain of green and brown boards and the rows of tyres hang between the hexagonal stands. From above the deck is one closed floor with the pole tops in its corners."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f406f6570820aa9b49a53aef7428f057787083bd0848bdcc20df13217a9e96f7",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-park-road.png",
+      "shots/shared/obstacles-and-deck.png",
+      "shots/shared/from-above.png"
+    ],
+    "notes": "Steel is pale gray, wood is brown with a fine grain, and the pickets of the railing are cream. The underside of the deck and of the stands is dark in the shade. The ropes stay thin and separate from each other."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:323b91de104c384644e54849c991f7fdc205c89ee125bf99c117601cbf6f747f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-park-road.png",
+      "medium-fi/obstacles-and-deck.png",
+      "medium-fi/from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Street and block views show poles, stands, deck, stair and the colored objects at noon and late. The district level drops the hanging steps and most ropes but keeps frame, stands, rickshaw, boat and board curtain. The skyline level replaces the obstacles with flat bands, which look darker than the real beams, and the railing with a closed band; the outline of poles, deck and stair stays the same."
+  },
+  "captureReportHash": "sha256:d9dc12e5f9a6379344319dd52684427a87ed8a5e8c71a5952b2bfd1052b7b9e4",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The whole ropes course in the southern corner of the park: both groups of poles, three storeys of obstacles, the deck and the outside stair",
+    "notes": "The height of 15 m is the published size of this type of course. Pole spacing, storeys and deck height are measured in photographs against it. Which obstacle hangs in which bay is a repeating pattern, except for the rickshaw, the boat and the board curtain. The far side is not in any open photograph and follows the visible side."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four photographs from Wikimedia Commons (CC BY-SA 4.0) from 2021 and 2022, the published height of the manufacturer, and OpenStreetMap for the park, its road, fence and path. Other pages of the first draft were not used."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2a48901cb08eb2b06256fdca82e3ed94e67cf48463438ffa3b8ccc9e3d434e81",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:7f27b45941e0873190d243db593cc990f3979d1c6f26f7a6b9b2e03b232e31de",
+        "bytes": 75816,
+        "gzipBytes": 12563,
+        "triangles": 992,
+        "cpuBytes": 72048,
+        "gpuBytes": 72048,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a23bae153e8d0941e3c341e218206e1d923ca55c691155f8db3f9c2515e0a707",
+        "bytes": 301028,
+        "gzipBytes": 47308,
+        "triangles": 4000,
+        "cpuBytes": 296016,
+        "gpuBytes": 296016,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:de936745403000f137c075d2b75996a15709e477c8ac01afdef5883639381d39",
+        "bytes": 1227864,
+        "gzipBytes": 185999,
+        "triangles": 15992,
+        "cpuBytes": 1222824,
+        "gpuBytes": 1222824,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:81f9e010fa5555fb355c5d70d13581617ed2d3e74909ac42772216a0758416bf",
+        "bytes": 1339836,
+        "gzipBytes": 225035,
+        "triangles": 15992,
+        "cpuBytes": 1337208,
+        "gpuBytes": 1337208,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/obstacles-and-deck.png, shots/shared/from-above.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The position follows a photograph and not a mapped outline; it may be about 10 m off.",
+    "The order of most obstacles is a pattern.",
+    "The inflatable slide and other rides beside the course are not part of the model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:c756f5122db6d5ceab045fbc475c5da771a87d4a1839a7462cb3a346a4cc9d33",
+    "sourceHash": "sha256:b69ab7ff801157b3a551b3586d101eac538b5fdbaa0ae5b5235aca97e62d7df8",
+    "runtimeHash": "sha256:3a1ca3fc5142c3519d3681d2b9effddf52e47abb63ef8227cff5d77a964d8934",
+    "placementHash": "sha256:e644079a32e85a398257175df306a966104c2ae8c124adf749b7548e2d81864d",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "pleasure.park.ropes.course.port.harcourt",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ad7fa8f8275a88e7093c7bb925719f3b0e4fe51b24398fe3ff9fd02fe593f264",
+    "notes": "The course is not mapped, so it stands by a written rule: a photograph along the park road shows it just behind the fence where the road turns, which is the southern corner of the park. It stands between the fence and the mapped path without touching the path, a road or a mapped building. The error may be about 10 m and 20 degrees. The ground is nearly level, and all poles go into it on both terrains. The two marked spots are the flying outside stair."
+  }
+}

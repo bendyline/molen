@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.wartburg",
-  "inputHash": "sha256:3ca7801ac06952e205069b650643d349fbe2730a916ab73e40a6d131b1526db8",
-  "placementHash": "sha256:e7b9e6878b62d91d214a3e9a47d768280431980d0e268ea256b40fa19ab8764e",
+  "inputHash": "sha256:759f17052956385c699df50c6f4fb94b589560e9cfd52a5ae2fcef436f3474ad",
+  "sourceHash": "sha256:454ebff90f26342831c28192c85b7123db0815f25655df82d704a04b48cb0354",
+  "runtimeHash": "sha256:74d180642d41c40e3bd614f4f73b052c4aeb66c5c58af37107635db974a158b8",
+  "placementHash": "sha256:01213c002aee6e9ba9a8b5b469a7e98c8fd9f42d86f6105254470b4ddad17ff1",
   "entry": {
     "id": "wartburg",
     "title": "Wartburg",
@@ -19,7 +21,7 @@
       "wikidata": "Q151545",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         10.306257237521605,
@@ -31,7 +33,155 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=10.3035,50.9640,10.3090,50.9680",
-    "note": "Fresh exact-Q151545 node2272817622 and21 individual occupied ways match original coordinates within1.3mm. Native+X348.48deg follows South Tower to north gate,+Z78.48deg faces Palas east exterior. Both courtyards remain open and precinct replacement stays disabled. Retained Thüringen DGM1 November2022 bare-earth1mXYZ values sampled into a3m native grid establish relative contact. Y0 is court reference[-20,0] at406.905m DHHN2016,used relatively; no absolute height is imposed. Southern court declines3.3m,keep court rises2.7m,northern entrance drops5.3m. Separate range floors and long gallery gradients are photographic working reconstructions; foundations extend below the sampled hillside. The viewer must supply fine local terrain and neither model nor fixture substitutes a floor survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact-Q151545 node2272817622 and21 individual occupied ways match original coordinates within1.3mm. Native+X348.48deg follows South Tower to north gate,+Z78.48deg faces Palas east exterior. Both courtyards remain open. Retained Thüringen DGM1 November2022 bare-earth1mXYZ values sampled into a3m native grid establish relative contact. Y0 is court reference[-20,0] at406.905m DHHN2016,used relatively; no absolute height is imposed. Southern court declines3.3m,keep court rises2.7m,northern entrance drops5.3m. Separate range floors and long gallery gradients are photographic working reconstructions; foundations extend below the sampled hillside. The viewer must supply fine local terrain and neither model nor fixture substitutes a floor survey. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "wartburg",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "wartburg",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 78.5,
+    "baseElevation": 388.07,
+    "groundAtAnchor": 389.2,
+    "siteGrades": [],
+    "planM2": 2395,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.15,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/217972867",
+          "id": 35184590061699,
+          "areaM2": 517,
+          "covered": 1
+        },
+        {
+          "osm": "way/217972836",
+          "id": 35184590061668,
+          "areaM2": 232,
+          "covered": 1
+        },
+        {
+          "osm": "way/1325467878",
+          "id": 35185697556710,
+          "areaM2": 232,
+          "covered": 1
+        },
+        {
+          "osm": "way/218083099",
+          "id": 35184590171931,
+          "areaM2": 201,
+          "covered": 1
+        },
+        {
+          "osm": "way/636506075",
+          "id": 35185008594907,
+          "areaM2": 188,
+          "covered": 1
+        },
+        {
+          "osm": "way/217973920",
+          "id": 35184590062752,
+          "areaM2": 186,
+          "covered": 1
+        },
+        {
+          "osm": "way/218083100",
+          "id": 35184590171932,
+          "areaM2": 149,
+          "covered": 1
+        },
+        {
+          "osm": "way/1325291781",
+          "id": 35185697380613,
+          "areaM2": 142,
+          "covered": 1
+        },
+        {
+          "osm": "way/1325291780",
+          "id": 35185697380612,
+          "areaM2": 118,
+          "covered": 1
+        },
+        {
+          "osm": "way/217973918",
+          "id": 35184590062750,
+          "areaM2": 117,
+          "covered": 1
+        },
+        {
+          "osm": "way/217972835",
+          "id": 35184590061667,
+          "areaM2": 79,
+          "covered": 1
+        },
+        {
+          "osm": "way/217973919",
+          "id": 35184590062751,
+          "areaM2": 71,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396430894,
+        "osm": "way/24342062",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 20
+      },
+      {
+        "id": 35184404395402,
+        "osm": "way/32306570",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 23
+      },
+      {
+        "id": 35184418908458,
+        "osm": "way/46819626",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.95,
+      "gapP95": -0.58,
+      "gapMax": 2.46,
+      "zeroMin": -2.63,
+      "zeroP50": 0.48,
+      "zeroMax": 5.6,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 387.88,
+      "groundAtAnchor": 388.97,
+      "gapP50": -4.67,
+      "gapMax": 2.36,
+      "zeroMin": -2.77,
+      "zeroP50": 0.72,
+      "zeroMax": 5.72,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The whole mapped castle goes, 33 pieces from the Palas (way 217972867, 517 m2) and the keep (way 217972837, 40 m) to the gate house, the long galleries and the South Tower (way 42440072); the model has each of them on its outline, overlap 0.85, centers 0.5 m apart. The large building north of the gate stays. Both courtyards are open, with the mapped stairs and the path through the gate. The rock falls to the south-west and the north: there the ground lies 3 to 5.6 m below the court and the walls follow it down, 0.3 m or more in the ground. The few red dots, together 1% of the rim, are undersides of stairs and of the bridge parts between keep and range, up to 2.5 m open below."
 }

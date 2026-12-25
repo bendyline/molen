@@ -1,16 +1,11 @@
 # National Ecumenical Centre geometry review
 
-The main roof and separate cross tower follow five retained map features. The northwest stairs reach the retained forecourt. Roads and other building footprints remain clear. The reused standard shared surfaces bind on both sampled angles.
+Rebuilt on 2026-12-24 from openly licensed photographs. The earlier model had a flat hipped roof, a tapering 55 m obelisk for the bell tower and wall normals that were not of unit length.
 
-Roof folds and localized riser heights are approximated for the retained terrain. The site model covers the church exterior and its detached cross tower. Visitor grounds, landscape and interiors are outside its scope.
+- The plan is unchanged: the mapped outline with its fins and valleys, the mapped square of the lantern and the mapped position of the tower.
+- Each fin leans in to a point and sends a ridge up to the spine; each valley sends a trough. Pointed arches span the valleys, with a window in the recess behind.
+- The entrance gable is a flat triangle with a brown edge. Its two roof planes run back to the spine, and a ribbed fan with leaded glazing below closes each side.
+- The tower is a cross in plan, as mapped, but 13.4 m across instead of the mapped 10 m, because every photograph that shows it needs that width at this height.
+- The porch floors stand 2.5 m above the datum, near the middle of the terrain along the walls. The entrance is 2.1 m lower, as in the photograph from the front drive.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 824 |
-| district | 1368 |
-| street | 1376 |
-| closeup | 1664 |
-
-Source sha256:3820b6ae51cc1f790b08b518939110ce6ca8fa5dfd99551cfafd4873adbb53cc. Runtime sha256:1f627716fe99379c5c6a38a8c24083eef8754cc757ee7037d5213e43f2f47540.
-
-[Native geographic placement review](native-placement-review.json)
+Triangle counts and hashes are in `spec.json` and the runtime sidecar.

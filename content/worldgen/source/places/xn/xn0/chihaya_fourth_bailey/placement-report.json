@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chihaya_fourth_bailey",
+  "inputHash": "sha256:32bb8b30d82645496c76736e623bdde4c45574d6f3e63a70b2b238fc0a1450b7",
+  "sourceHash": "sha256:d5c92e248bf2b706a66f61252ab35ca65836b81bf91bddd0c8d177f7f1ede7d6",
+  "runtimeHash": "sha256:43c2937e58e1178e493f408663e3c5443d39c40764ca37400c3dcbd0edb30492",
+  "placementHash": "sha256:d3e7f956921cfcbe44e7e6cc0b398d55973471569b77e703806fef45b88ab63a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chihaya-fourth-bailey",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chihaya-fourth-bailey",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 617.52,
+    "groundAtAnchor": 617.52,
+    "siteGrades": [
+      "Chihaya Castle ridge from the shrine approach to the main bailey"
+    ],
+    "planM2": 1930,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.09,
+      "modelOutsideMapped": 0.91,
+      "centroidOffsetM": 6,
+      "buildings": [
+        {
+          "osm": "way/397584407",
+          "id": 35184769673239,
+          "areaM2": 47,
+          "covered": 1
+        },
+        {
+          "osm": "way/397584408",
+          "id": 35184769673240,
+          "areaM2": 40,
+          "covered": 1
+        },
+        {
+          "osm": "way/397584403",
+          "id": 35184769673235,
+          "areaM2": 37,
+          "covered": 1
+        },
+        {
+          "osm": "way/397584400",
+          "id": 35184769673232,
+          "areaM2": 32,
+          "covered": 1
+        },
+        {
+          "osm": "way/397584399",
+          "id": 35184769673231,
+          "areaM2": 16,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [
+      {
+        "osm": "way/397584399",
+        "areaM2": 16,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/397584400",
+        "areaM2": 32,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/397584403",
+        "areaM2": 37,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/397584407",
+        "areaM2": 47,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/397584408",
+        "areaM2": 40,
+        "coveredByModel": 1
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/397584399",
+        "areaM2": 16,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/397584400",
+        "areaM2": 32,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/397584403",
+        "areaM2": 37,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/397584407",
+        "areaM2": 47,
+        "outsideModelM2": 0
+      },
+      {
+        "osm": "way/397584408",
+        "areaM2": 40,
+        "outsideModelM2": 0
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184998062640,
+        "osm": "way/625973808",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 65
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.71,
+      "gapP95": -2.26,
+      "gapMax": -0.89,
+      "zeroMin": -13.6,
+      "zeroP50": -11.57,
+      "zeroMax": -3.75,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 617.52,
+      "groundAtAnchor": 617.52,
+      "gapP50": -8.71,
+      "gapMax": -0.89,
+      "zeroMin": -13.6,
+      "zeroP50": -11.57,
+      "zeroMax": -3.75,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Official village2018newsletter identifies the levelled area reached by the long stairs as fourth bailey. Original lower20point OSM boundary, ridge approach and exact published Qualla2009fourth-bailey photograph support this constituent identity/appearance; boundary remains a contextual approximation, not a surveyed medieval bank edge. Original current GSI terrain supplies actual surviving ground shape, with10m archaeological-edge and2m ground authoring allowances, not measured accuracy. Later modifications and exact medieval extent/age are unverified. Entire Chihaya Castle remains unfinished: upper enclosures and ridge ditch need their own controls. Source preparation/checkpoint files retain the first authoring snapshot; mesh-topology-correction.json and currentQA supersede that unaccepted draft geometry/count. No earlier accepted model reopened. Current full original512m/257x257GSI numerical ground-field image personally inspected at close level. All66049original height values,13raw numerical tiles, original geographic anchor/heading/axes and source datum remain unchanged.589outlying field values use original published coarser datasets only where finer data are absent; no synthetic fill. Original0.045m display separation retained; no field flattening/mask/cutout, terrain replacement, vertical fitting or placement relocation. Model follows source field triangle topology. No surveyed live-host/Terrarium vertical tie or certified medieval grade is claimed. Update of 24 December 2026: the piece hung up to 13 m over the drawn slope, because the elevation data miss this narrow ridge. A site grade now gives the whole ridge the open GSI laser survey, and all nine castle pieces share the zero height of 617.52 m. In the plan the terrace lies at the head of the long steps, at 631 m the lowest of the ridge enclosures, 6 m under the third bailey. No edge hangs: the lowest rim is 0.9 m in the ground, and the surface stands about 0.5 m clear of the drawn slope at its edges. Five small mapped buildings of today stand on the terrace as generic blocks, and the shrine path crosses it; the model shows only the ground."
+}

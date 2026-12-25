@@ -2,11 +2,11 @@
   "id": "azuri_towers_lagos",
   "title": "Azuri Towers",
   "category": "skyscraper",
-  "visualBrief": "Three separate Marina District towers share a low waterside podium. Pale concrete fins, darker glazing, warm red accent panels and stacked residential terraces articulate the ensemble.",
+  "visualBrief": "Three towers rise from one white podium in Eko Atlantic. The tallest carries pale green glass balconies across its long sides and an orange stripe down its cream end wall, ending in a stone portal. A cream residential tower with small windows and orange corner stripes stands to the south, and a blue glass office tower to the west.",
   "axes": {
     "up": "+Y up",
-    "longitudinal": "+X from Oban toward Orun, about east-northeast",
-    "front": "+Z toward Zuna and the southern terrace side",
+    "longitudinal": "+X about east-northeast (25.8 degrees north of east)",
+    "front": "+Z toward the south-southeast; the photographed fronts face -Z and +X",
     "origin": "Mapped Azuri Peninsula complex reference point"
   },
   "facts": {
@@ -14,11 +14,20 @@
     "residentialTowerCount": 2,
     "officeTowerCount": 1,
     "documentedTallResidenceHeightMeters": 146,
-    "towerNames": [
-      "Oban",
-      "Orun",
-      "Zuna"
-    ]
+    "documentedTallResidenceFloors": 33,
+    "solvedSouthTowerHeightMeters": 130.1,
+    "solvedGlassTowerHeightMeters": 141.8,
+    "solvedPodiumDeckMeters": 21.6,
+    "mappedLevels": {
+      "way/743462616": 32,
+      "way/743462617": 32,
+      "way/743462618": 28
+    },
+    "mappedNames": {
+      "way/743462616": "Orun Azuri Tower",
+      "way/743462617": "Oban Azuri Tower",
+      "way/743462618": "Zuna Azuri Tower"
+    }
   },
   "geographic": {
     "status": "draft",
@@ -30,73 +39,89 @@
     "groundModelY": 0,
     "source": "https://mapcarta.com/W743462619",
     "featureId": "way/743462619",
-    "note": "Three named outline controls now set individual shaft bearings, footprints and centers. The five-level podium is an approximate shape conservatively bounded within W743462619. The surrounding public roads and marina stay independent."
+    "note": "The three towers stand on their mapped outlines. An open photograph solved against these outlines shows which tower stands where: the 146 m balcony tower on way 743462616, the residential tower with small windows on way 743462618 and the glass tower on way 743462617. The podium rim is estimated inside the mapped Azuri parcel; its north and east fronts follow the photograph."
   },
   "limitations": [
-    "Oban follows the engineer’s published 146 m height. Orun 98 m and Zuna 130 m use retained mapped height estimates. The operator describes Orun as the smaller residential tower and the current registry gives 29 floors without a measured height. Podium perimeter and facade details are approximate.",
-    "Reconstruction includes the two residential towers and distinct third tower, without the marina, boats, landscaped surroundings or interior.",
-    "Native retained zoom-15 shore and roads with effective zoom-13 elevation support standard World Explorer fit on reclaimed land."
+    "Shape and heights come from one open photograph taken from the north-northeast. It shows the north and east fronts of the balcony tower, the east front and a strip of the north front of the southern tower, and the north-east front of the glass tower. All other fronts repeat these.",
+    "The top of the glass tower is partly covered by palm leaves in the photograph, so its crown is approximate. The height of 146 m of the balcony tower is published; the other heights follow from it.",
+    "OpenStreetMap gives the names and a height of 145 m to other towers than the photograph suggests. The model follows the photograph and does not settle which name belongs to which tower.",
+    "The podium rim to the south and west, its fronts there and the pools on the deck are assumed. The marina, the grounds and the interior are left out."
   ],
   "documents": [
     "geometry-review.md",
+    "reference-rights/open-review.md",
     "preview.png",
     "coordinate-control.json"
   ],
   "preview": {
     "position": [
-      179,
-      154,
-      237
+      291.5,
+      48,
+      -147.8
     ],
     "lookAt": [
-      4,
-      56,
-      26
+      1.1,
+      66,
+      16.1
     ],
-    "fov": 40
+    "fov": 25
   },
   "cameras": [
     {
       "name": "waterside-podium",
       "position": [
-        85,
-        11,
-        150
+        59.8,
+        16,
+        -109.9
       ],
       "lookAt": [
-        5,
-        33,
-        28
+        31.0,
+        25,
+        -27.2
       ],
-      "fov": 53
+      "fov": 52
     },
     {
       "name": "three-tower-spacing",
       "position": [
-        91,
-        239,
-        -151
+        219.7,
+        215,
+        39.6
       ],
       "lookAt": [
-        4,
-        60,
-        29
+        0.2,
+        58,
+        17.9
       ],
       "fov": 42
     },
     {
       "name": "frames-and-terraces",
       "position": [
-        -92,
-        103,
-        49
+        136.5,
+        96,
+        -25.0
       ],
       "lookAt": [
-        -6,
-        83,
-        2
+        50.1,
+        110,
+        -2.4
       ],
       "fov": 46
+    },
+    {
+      "name": "stone-portal",
+      "position": [
+        117.4,
+        9,
+        14.6
+      ],
+      "lookAt": [
+        58.3,
+        17,
+        12.7
+      ],
+      "fov": 52
     }
   ]
 }

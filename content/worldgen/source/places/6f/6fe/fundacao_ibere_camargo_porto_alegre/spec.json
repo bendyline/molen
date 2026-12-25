@@ -15,7 +15,7 @@
     "projectSiteAreaSquareMeters": 7107.29,
     "projectGrossFloorAreaSquareMeters": 9363.59
   },
-  "visualBrief": "White concrete gallery block against the hillside. Enclosed cantilevered ramps with asymmetric return bends. Sparse openings and a recessed low entrance.",
+  "visualBrief": "White concrete gallery on a low terrace beside the lakeside avenue. A tall corner pier runs into an S-curved wall; three enclosed ramps, stained grey, bend around the open void in front of it from the pier to the avenue side. The other walls are plain, and glass closes the ground floor under the curve.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the Guaíba waterfront and Avenida Padre Cacique.",
@@ -31,12 +31,13 @@
   ],
   "geometrySource": "Original deterministic exterior, with the main platform following the retained museum relation and a short rising access apron.",
   "limitations": [
-    "Entrance facade, curved concrete envelope and cantilever details use medium-fi interpretation.",
-    "Public terrace and quarry placement follow retained terrain and the architect’s documented geography."
+    "The plan follows the mapped outline and the mapped void between the ramps and the curved wall. Heights are measured in one open photograph over that plan, within about a metre.",
+    "The rear and the south-west side are plain walls: no open photograph shows them.",
+    "The terrace around the platform is level through a site grade; its height is fitted, not surveyed."
   ],
   "qaCameras": [
     {
-      "name": "riverfront silhouette",
+      "name": "riverfront-silhouette",
       "position": [
         52,
         32,
@@ -50,7 +51,7 @@
       "fov": 48
     },
     {
-      "name": "rear escarpment edge",
+      "name": "rear-escarpment-edge",
       "position": [
         -43,
         38,
@@ -64,18 +65,18 @@
       "fov": 45
     },
     {
-      "name": "low entry and elevated ramps",
+      "name": "low-entry-and-elevated-ramps",
       "position": [
-        0,
-        7.5,
-        40
+        -50,
+        2.6,
+        13
       ],
       "lookAt": [
-        0,
-        6,
-        5
+        -9,
+        9.5,
+        2
       ],
-      "fov": 47
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -194,20 +195,20 @@
     }
   },
   "size": [
-    43.59869956970215,
-    27.379999697208405,
-    33.89999961853027
+    41.1973991394043,
+    24.31999921798706,
+    24.487930297851562
   ],
   "actualBounds": {
     "min": [
-      -23,
-      -0.8100000023841858,
-      -13
+      -20.59869956970215,
+      -2.5999999046325684,
+      -10.6879301071167
     ],
     "max": [
       20.59869956970215,
-      26.56999969482422,
-      20.899999618530273
+      21.719999313354492,
+      13.800000190734863
     ]
   },
   "sharedSurfaces": [
@@ -222,21 +223,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 651,
-    "vertices": 1303,
-    "materials": 5,
-    "bytes": 57948,
-    "sha256": "sha256:de128af4d7bef3a59ea95456f7bc0207ace02d56b7dc8ab1e96cfcf67137029e"
+    "triangles": 239,
+    "vertices": 591,
+    "materials": 4,
+    "bytes": 26932,
+    "sha256": "sha256:e5391296ba379383bda9ba80958b6ad4ba96fe145f7a806a426deb5572df8aca"
   }
 }

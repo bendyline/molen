@@ -1,0 +1,84 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.berlin_futurium",
+  "inputHash": "sha256:4ee128f76afa1c21d56de3eb42a3736e7f2cbc1e7d85e8a16a4ac6f667497578",
+  "sourceHash": "sha256:e8b1e4cc3b21a4fceb5116137d5f219f89520fe1be335d93c004a305d02d48fe",
+  "runtimeHash": "sha256:bb4c6944027a335ab48696faac1a0afa84f5dca71fe5adacbbb7f883faaf267a",
+  "placementHash": "sha256:82ee460b414d982e3bacd81e13b3bc08d933c50c528ad9d3a0c0fd39a1354dad",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "berlin.futurium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "berlin.futurium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0.3,
+    "baseElevation": 32.14,
+    "groundAtAnchor": 33.33,
+    "siteGrades": [],
+    "planM2": 4059,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.983,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/500735910",
+          "id": 35184872824742,
+          "areaM2": 3992,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400971699,
+        "osm": "way/28882867",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185787451880,
+        "osm": "way/1415363048",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 17
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.56,
+      "gapP95": 6.49,
+      "gapMax": 6.6,
+      "zeroMin": -2.41,
+      "zeroP50": -1.18,
+      "zeroMax": 0.52,
+      "floatingRimShare": 0.39
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 32.14,
+      "groundAtAnchor": 33.41,
+      "gapP50": -1.7,
+      "gapMax": 6.41,
+      "zeroMin": -2.35,
+      "zeroP50": -1.25,
+      "zeroMax": 0.31,
+      "floatingRimShare": 0.39
+    }
+  },
+  "notes": "The plan covers the mapped outline (overlap 0.98, same centre) and no mapped building is left inside. The World's ground falls about 3 m across the site; the feet run 1.2 m under the model's zero and stay in the ground, and only the two overhangs are off it, as in reality. Two short mapped footways end under the canopies. The house stands 2.8 m lower than the real one, with the World's ground."
+}

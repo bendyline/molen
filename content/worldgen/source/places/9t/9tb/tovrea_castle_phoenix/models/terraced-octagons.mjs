@@ -39,8 +39,10 @@ const tierDims = [
   [5.62, 7.98, 2.24, 0.48, 3.8],
   [4.26, 6.02, 1.82, 3.8, 6.8],
   [2.96, 3.93, 1.32, 6.8, 9.48],
-  [1.76, 2.06, 0.73, 9.48, 11.05],
 ];
+// The 2021 north and southeast photographs show a narrow windowed drum under a half-round dome,
+// without a parapet of its own. Its size is scaled from the terrace spacing in those pictures.
+const drum = { half: 1.24, low: 9.48, high: 11.62, dome: 1.47, rise: 1.5 };
 
 function octagon(x, z, chamfer) {
   return [
@@ -60,7 +62,7 @@ function coping(out, a, b, y, width, height, tint) {
   beam(out, 'trim', [a[0], y, a[1]], [b[0], y, b[1]], width, height, tint);
 }
 
-function battlements(out, footprint, y, detail, last) {
+function battlements(out, footprint, y, detail) {
   for (let edge = 0; edge < footprint.length; edge++) {
     if (edge % 2 !== 0 && detail === 0) continue;
     const a = footprint[edge];
@@ -69,7 +71,7 @@ function battlements(out, footprint, y, detail, last) {
     const along = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     coping(out, a, b, y + 0.22, 0.28, 0.44, cream);
     if (detail > 0) coping(out, a, b, y + 0.055, 0.296, 0.068, darkGreen);
-    const count = detail === 0 ? 2 : Math.max(1, Math.round(length / (last ? 0.72 : 1.16)));
+    const count = detail === 0 ? 2 : Math.max(1, Math.round(length / 1.16));
     for (let t = 0; t < count; t++) {
       const start = along((t + 0.09) / count);
       const end = along((t + 0.57) / count);
@@ -84,7 +86,7 @@ function battlements(out, footprint, y, detail, last) {
           [x + dx * 0.151, y + 0.59, z + dz * 0.151],
           [x + dx * 0.174, y + 0.59, z + dz * 0.174],
           0.062,
-          last || (edge + t) % 2 === 0 ? darkGreen : mutedRed,
+          (edge + t) % 2 === 0 ? darkGreen : mutedRed,
           6,
         );
       }
@@ -133,7 +135,7 @@ function tower(out, detail) {
     const footprint = octagon(x, z, corner);
     prism(out, 'stucco', footprint, lo, hi, cream);
     prism(out, 'trim', octagon(x + 0.1, z + 0.1, corner + 0.08), hi - 0.18, hi + 0.06, cap);
-    if (index < 3 || detail > 0) battlements(out, footprint, hi, detail, index === 3);
+    battlements(out, footprint, hi, detail);
     if (detail === 0) continue;
     for (const edge of [0, 2, 4, 6]) {
       const a = footprint[edge],
@@ -142,34 +144,37 @@ function tower(out, detail) {
         recess(out, a, b, 0.5, lo, 1.18, 2.13, detail, true);
         for (const u of [0.427, 0.573]) recess(out, a, b, u, lo + 0.42, 0.42, 1.55, detail);
       }
-      const centers =
-        index === 3 ? [0.5] : edge % 4 === 0 ? [0.18, 0.34, 0.66, 0.82] : [0.23, 0.5, 0.77];
+      const centers = edge % 4 === 0 ? [0.18, 0.34, 0.66, 0.82] : [0.23, 0.5, 0.77];
       for (const u of centers) {
         if (index === 0 && edge === 4 && u > 0.25 && u < 0.75) continue;
-        recess(
-          out,
-          a,
-          b,
-          u,
-          lo + (index === 3 ? 0.34 : 0.78),
-          index === 3 ? 0.49 : 0.8,
-          index === 3 ? 0.78 : 1.25,
-          detail,
-        );
+        recess(out, a, b, u, lo + 0.78, 0.8, 1.25, detail);
       }
     }
   }
 }
 
+function cupola(out, detail) {
+  const { half, low, high } = drum;
+  const footprint = octagon(half, half, half * (2 - Math.SQRT2));
+  prism(out, 'stucco', footprint, low, high, cream);
+  prism(out, 'trim', octagon(half + 0.13, half + 0.13, (half + 0.13) * (2 - Math.SQRT2)), high - 0.2, high, cap);
+  if (detail === 0) return;
+  for (const [edge, a] of footprint.entries())
+    recess(out, a, footprint[(edge + 1) % 8], 0.5, low + 0.82, 0.5, 0.96, detail);
+}
+
 function dome(out, detail) {
+  const rings = detail === 0 ? 4 : 5;
   const layers = [
-    [11.06, 1.83, 1.46],
-    [11.24, 1.84, 1.47],
-    [11.64, 1.68, 1.33],
-    [12.0, 1.32, 1.05],
-    [12.26, 0.82, 0.64],
-    [12.4, 0.17, 0.17],
+    [drum.high, drum.dome, drum.dome],
+    [drum.high + 0.1, drum.dome, drum.dome],
+    ...Array.from({ length: rings }, (_, i) => {
+      const angle = ((i + 1) / rings) * (Math.PI / 2 - 0.08);
+      const radius = drum.dome * Math.cos(angle);
+      return [drum.high + 0.1 + (drum.rise - 0.1) * Math.sin(angle), radius, radius];
+    }),
   ];
+  const crown = layers.at(-1)[0];
   const sides = detail === 2 ? 32 : 16;
   const point = ([y, x, z], angle) => [x * Math.cos(angle), y, z * Math.sin(angle)];
   for (let j = 1; j < layers.length; j++) {
@@ -191,12 +196,18 @@ function dome(out, detail) {
       );
     }
   }
-  tube(out, 'roof', [0, 12.38, 0], [0, 12.4 + 8 * 0.3048, 0], 0.048, zinc, 6);
+  // A flat soffit closes the dome's small overhang above the drum.
+  const eave = Array.from({ length: sides }, (_, i) => {
+    const angle = (i / sides) * 2 * Math.PI;
+    return [drum.dome * Math.cos(angle), drum.high, drum.dome * Math.sin(angle)];
+  });
+  out.addConvexPolygon('trim', 'palette:#ffffff', eave, [0, -1, 0], (p) => [p[0], p[2]], cap);
+  tube(out, 'roof', [0, crown - 0.02, 0], [0, crown + 8 * 0.3048, 0], 0.048, zinc, 6);
   if (detail === 0) return;
   const x = 1.55;
-  const upper = 14.68,
-    middle = 14.14,
-    lower = 13.55;
+  const upper = crown + 2.28,
+    middle = crown + 1.74,
+    lower = crown + 1.15;
   const flagSurface = [0, 0, 1];
   quad(
     out,
@@ -249,7 +260,7 @@ function dome(out, detail) {
 
 function retainingBase(out, detail) {
   const footprint = octagon(6.48, 9.18, 2.26);
-  const bottom = -2.2;
+  const bottom = -3;
   const top = 0.2;
   if (detail === 0) {
     prism(out,'grade',footprint,bottom,top,grade);
@@ -331,10 +342,11 @@ function build(out, detail) {
       const front = 9.16 + step * 0.275;
       const top = 0.35 - step * 0.18;
       const lower = top - .18;
-      easedTread(out,2.29,3.75,-2.2,lower,top,front,front+.275);
+      easedTread(out,2.29,3.75,-3,lower,top,front,front+.275);
     }
   }
   tower(out, detail);
+  cupola(out, detail);
   dome(out, detail);
 }
 

@@ -9,7 +9,7 @@
     "longitude": -38.48973925,
     "latitude": -13.007755
   },
-  "visualBrief": "Low terracotta roof and garden veranda. White entry wall with blue decorative tiles. Asymmetric single-level domestic wings.",
+  "visualBrief": "Street wall on Rua Alagoinhas under a blue openwork course: dark rubble, then a white part with a light-blue sign board, lettering and a black dancer holding up a white mask, a doorway and a large photo mural framed in blue-and-white tiles. At number 33 a tiled opening, a tiled pier and mosaic steps. Behind the wall a low L-shaped house under red clay tiles, and a patio with a tiled lean-to and a pool with a broad yellow kerb.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z is the modeled street entry on the northern end, with yaw inferred from the mapped long walls.",
@@ -21,14 +21,19 @@
       22.9,
       29.2
     ],
-    "museumOpened": 2014
+    "museumOpened": 2014,
+    "streetWall": "Drawn from open photographs of 2014 and 2017; the wall is not mapped. It stands on the mapped north edge of the garden.",
+    "mappedPoolWay": 1248723539
   },
   "geometrySource": "Original meter-scale deterministic exterior geometry.",
   "referencePages": [
     "https://www.casaguilhermedealmeida.org.br/guia-de-museus-casas/images/GUIADEMUSEUS-CASAS_N01_2025.pdf#page=37",
     "https://www.openstreetmap.org/way/474260844",
     "https://whc.unesco.org/en/list/309/maps/",
-    "https://antigotransparencia.sefaz.salvador.ba.gov.br/Arquivos/DemoContabeis/RelGestao/2017/Desenvolvimento%20Urbano%20e%20Econ%C3%B4mico.pdf#page=37"
+    "https://antigotransparencia.sefaz.salvador.ba.gov.br/Arquivos/DemoContabeis/RelGestao/2017/Desenvolvimento%20Urbano%20e%20Econ%C3%B4mico.pdf#page=37",
+    "https://commons.wikimedia.org/wiki/File:A_Casa_do_Rio_Vermelho_-_Jorge_Amado_e_Z%C3%A9lia_Gattai._Fotos_Tatiana_Azeviche_Setur_(15712981000).jpg",
+    "https://commons.wikimedia.org/wiki/File:Casa_do_Rio_Vermelho_Salvador_Bahia_2017-993.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_Casa_do_Rio_Vermelho_-_Jorge_Amado_e_Z%C3%A9lia_Gattai._Fotos_Tatiana_Azeviche_Setur_(15280753793).jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -40,7 +45,7 @@
     "groundModelY": 0,
     "sourceDocument": "site-reference.json",
     "source": "https://www.openstreetmap.org/way/474260844",
-    "note": "The tiled entry faces Rua Alagoinhas. The floor follows the native entrance grade and the retaining skirt meets the downhill edge. The exact map mask affects only the museum building.",
+    "note": "The street wall with the two entrances faces Rua Alagoinhas. The floor follows the native entrance grade and the retaining skirt meets the downhill edge. The exact map mask affects only the museum building.",
     "elevationMeters": 35.52032
   },
   "runtimeLodOverlay": {
@@ -77,6 +82,12 @@
             "roughness": 0.88,
             "metallic": 0
           },
+          "rubble": {
+            "graph": "stone_drywall",
+            "slot": "foundation",
+            "roughness": 0.95,
+            "metallic": 0
+          },
           "wood": {
             "graph": "wood_plain",
             "slot": "trim",
@@ -102,62 +113,79 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "exterior-review",
   "limitations": [
-    "The decorative tile pattern, thresholds and garden vegetation are medium-fi interpretations. The house silhouette follows the source footprint."
+    "The street wall is not mapped. Its line follows the mapped north edge of the garden; where the sign, the mural and entrance 33 stand along it, and how far it runs, are estimates of a few meters. The order along the street comes from the photographs.",
+    "The photo mural is drawn as large light and dark parts, the tile figures as two simple shapes, and the lobby behind the doorway as a plain recess.",
+    "No open photograph shows the roofs from above, the south veranda or the west side. Their forms and windows are estimates on the mapped outline. The lean-to, the window band, the plinth, the red door, the green wall and the pool follow one photograph of the patio.",
+    "The garden with its paths and pavilion, and the trees behind the street wall, are left to the map."
   ],
   "qaCameras": [
     {
       "name": "front-quarter",
       "position": [
-        25,
-        17,
-        31
+        33,
+        15,
+        38
       ],
       "lookAt": [
+        6,
         0,
-        3,
-        0
+        10
       ],
       "fov": 46
     },
     {
       "name": "street-front",
       "position": [
-        0,
-        5,
-        35
+        18.6,
+        0.6,
+        28
       ],
       "lookAt": [
-        0,
-        3,
-        0
+        15.6,
+        0.9,
+        16.6
+      ],
+      "fov": 46
+    },
+    {
+      "name": "service-entrance",
+      "position": [
+        -4.4,
+        2.5,
+        24.5
+      ],
+      "lookAt": [
+        -6.1,
+        2.1,
+        14.5
       ],
       "fov": 46
     },
     {
       "name": "rear-quarter",
       "position": [
-        -22,
-        13,
-        -33
+        -14,
+        10,
+        -27
       ],
       "lookAt": [
-        0,
-        3,
-        0
+        -5,
+        0.5,
+        -3
       ],
       "fov": 46
     },
     {
       "name": "roof-and-plan",
       "position": [
-        3,
-        55,
-        4
+        7,
+        60,
+        6
       ],
       "lookAt": [
+        7,
         0,
-        3,
-        0
+        2
       ],
       "fov": 46
     }
@@ -166,20 +194,20 @@
     "optimize": false
   },
   "size": [
-    23.032999992370605,
-    7.797590017318726,
-    30.1200008392334
+    38.15000057220459,
+    9.746000289916992,
+    31.869999885559082
   ],
   "actualBounds": {
     "min": [
-      -12.012999534606934,
-      -2.1675899028778076,
+      -11.949999809265137,
+      -4.031000137329102,
       -14.8100004196167
     ],
     "max": [
-      11.020000457763672,
-      5.630000114440918,
-      15.3100004196167
+      26.200000762939453,
+      5.715000152587891,
+      17.059999465942383
     ]
   },
   "sharedSurfaces": [
@@ -209,16 +237,21 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1452,
-    "vertices": 3154,
-    "materials": 7,
-    "bytes": 135132,
-    "sha256": "sha256:9ad8e6df071a33d5ff11d2389fd34fcaaa923944b665cd5624c6f4d5f5081962"
+    "triangles": 8135,
+    "vertices": 16773,
+    "materials": 8,
+    "bytes": 706100,
+    "sha256": "sha256:16a847f0e4703a59cac528466c0849e16d1c095b3338eec0eb5a27978d2218df"
   }
 }

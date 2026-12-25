@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.eltz_castle",
   "inputHash": "sha256:e3442d32dcbe0b677f2c052b92b7ad4dc98a3256259f035180e9dadff6d6cd14",
-  "placementHash": "sha256:79864b2629c01636b39dee3e562b940b5220c70afab086b56eda715c53f8d022",
+  "sourceHash": "sha256:203ba5b668c8b4e71b240035fdffb6e7295a22871eaf459afb3bfdf0390837ab",
+  "runtimeHash": "sha256:85bb432e22022c093abb24a44dd012f51ea105594b4f707690133966bfb47bf8",
+  "placementHash": "sha256:84ae7b613be45ae3e4416cec4ab6d6beabd20ad843e8e27f1c68e5fd1ba0e662",
   "entry": {
     "id": "eltz.castle",
     "title": "Eltz Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q153426",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         7.336610781,
@@ -33,5 +35,110 @@
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=7.3357,50.2043,7.3381,50.2065",
     "note": "Fresh exact way238981197 v12/Q153426 main footprint agrees within0.000719m rounding. Anchor[7.336610781,50.205058905], heading1.510444051141: +X N3.457931 degrees to north outer gate, +Z E93.457931 degrees to Coach House. Owner numbered plan, section and actual south/east/gate/court/west-aerial photographs sign frame. Fresh mapped outbuildings238981207/232357192/232357193 and bridge531706381 correct draft offsets and extend approach to27.565m. Retained official one-meter Float32 DGM1 crop in EPSG25832/DHHN2016, reference date2024-03-15 with acquisition unknown, working datum140.498m. Court1.6368m; inner gate1.2934m; north gate-7.0034m; outer bridge-8.4437m, separate outbuilding floors. Bounded foundations extend below sampled ground. No survey accuracy, full-site slab or terrain cutout. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "eltz.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "eltz.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 86.5,
+    "baseElevation": 131.07,
+    "groundAtAnchor": 131.07,
+    "siteGrades": [],
+    "planM2": 2031,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.755,
+      "modelOutsideMapped": 0.24,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/238981197",
+          "id": 35184611070029,
+          "areaM2": 1338,
+          "covered": 1
+        },
+        {
+          "osm": "way/238981207",
+          "id": 35184611070039,
+          "areaM2": 101,
+          "covered": 0.85
+        },
+        {
+          "osm": "way/232357192",
+          "id": 35184604446024,
+          "areaM2": 65,
+          "covered": 1
+        },
+        {
+          "osm": "way/232357193",
+          "id": 35184604446025,
+          "areaM2": 56,
+          "covered": 1
+        },
+        {
+          "osm": "way/604621401",
+          "id": 35184976710233,
+          "areaM2": 106,
+          "covered": 0.06
+        },
+        {
+          "osm": "way/836414678",
+          "id": 35185208503510,
+          "areaM2": 17,
+          "covered": 0.23
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184406691779,
+        "osm": "way/34602947",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 16
+      },
+      {
+        "id": 35184447965248,
+        "osm": "way/75876416",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 7
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.65,
+      "gapP95": 0.55,
+      "gapMax": 1.41,
+      "zeroMin": -0.57,
+      "zeroP50": 1.14,
+      "zeroMax": 3.58,
+      "floatingRimShare": 0.08
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 130.86,
+      "groundAtAnchor": 130.86,
+      "gapP50": -1.92,
+      "gapMax": 1.77,
+      "zeroMin": -0.98,
+      "zeroP50": 1.26,
+      "zeroMax": 3.4,
+      "floatingRimShare": 0.09
+    }
+  },
+  "notes": "The ring of houses (way 238981197, 1,338 m2) and the three outbuildings of the lower bailey (ways 238981207, 232357192, 232357193) now go; the model has all four, the main ring exactly on its outline, centers 0.5 m apart. The viewer also drops two tiny mapped structures (ways 836414678 and 836414679, 17 and 6 m2) that touch the bailey. The building beside the outbuildings (way 604621401) and the small shapes to the south and west stay. The bridge and path come in from the north as mapped. On the rock's north-west side the foot of the walls does not reach the ground: 24 m hang 0.4 to 1.4 m over the published terrain, 34 m up to 1.8 m over the regional one, and near the southern end another 6 m by 0.5 m. The walls there need about 2 m more foundation."
 }

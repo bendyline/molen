@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.la_moneda_palace",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-12-19",
   "reviewedBy": "Claude",
   "inputHash": "sha256:987e1276ceabaa4896a21832ce692bbb722e655d81de3abcb38dff77445d6824",
@@ -103,47 +103,19 @@
     "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Opened all 26 context images. The gray roof reads consistently in noon and late day, with brighter standing-seam highlights on sunlit planes. The front pediment remains visible through the four levels, and the wing blocks and enclosed open courtyards survive the silhouette and transitions."
   },
   "geographicReview": {
-    "status": "passed",
+    "inputHash": "sha256:987e1276ceabaa4896a21832ce692bbb722e655d81de3abcb38dff77445d6824",
+    "sourceHash": "sha256:a678b25c5770e01f2d810d7c380092d9440b6b6efa1cd4e4ea7fffc9c3430e36",
+    "runtimeHash": "sha256:03611f1e6fa86af723a3e4088d75ee79bf35b3286802920067d42a95aa283ac1",
+    "placementHash": "sha256:66d088676359f5d72b63dd7f9b56949054b92ede2805d3150c0b414d742a77e9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
     "placementId": "la-moneda-palace",
-    "placementHash": "sha256:ce76c94695f1e2781ab78bd01a13b03139adf1e23e2c414b09c54d0dd3c0077c",
-    "mapGeometryHash": "sha256:fcf785ef57b10f8780a72a50fe6e1720146b3d863b6940ab488f0ecbe520f295",
-    "boundErrorMeters": 0.0000036619603633880615,
-    "nativeSource": {
-      "path": "native-map/palace-context.json",
-      "hash": "sha256:06b30d140ca819dd5262aed2f7d24c3fc7dbb335eb9c594d8fd21d44d78de00d",
-      "feature": "relation/394238",
-      "version": 19,
-      "license": "ODbL-1.0"
-    },
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:c8c629a98c9be05866d494676718d8ae201fa3fb3bc583c138a8fc0ec1871239",
-      "descriptorHash": "sha256:0dc234a73a701f689d87869fbd84067e7b0433a0cd3adcc4d5b2538c99920805",
-      "heightfieldHash": "sha256:6e2168923263ac9f50910a8ebac34a0dfe017f80055cd570de6c948796ef5ac2",
-      "datumElevationMeters": 567.8444,
-      "rawTiles": 2,
-      "rawTileEvidence": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9952/19617.png",
-          "hash": "sha256:443c06b9f2c85b1c70abb4c11cca5db5479ffd7309476638d1afa88653af03e7",
-          "localBytesVerified": false
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/9953/19617.png",
-          "hash": "sha256:d2888abbd6d5d71bb026dcc54a1e6a60248cb7cdaf264c69b787bc62d47dfe73",
-          "localBytesVerified": false
-        }
-      ],
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false,
-      "observedSourceGrade": "The original Mapzen/USGS field and datum remain hash-verified. This review uses the deliberate synthetic flat context for color and appearance because the retained source field conflicts with independent palace and court floors. Precise street thresholds and foundation contacts remain unverified."
-    },
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "The bounded target-only preview and current hashes bind to mapped OSM relation/394238 version 19, its native outer way and four inner ways, fixed heading and exterior north datum. The footprint and the retained 400 m field remain independent. The geographic flat-ground image tests registration; the older diagnostic documented urban DEM mismatch at thresholds and courtyards."
+    "report": "placement-report.json",
+    "reportHash": "sha256:3f8d4cc86ae43566be03c353b11e1b9f8880cc0a1882957329ea942ec1a3f6b2",
+    "notes": "The mapped palace (relation 394238, 7693 m²) and the two raised blocks around its small courts go; the model repeats the outline and all four open courts, overlap 0.945, centres 0.2 m apart, clear of the four streets. The ground is wrong: the open terrain bends across the level palace. With the floor at 568.9 m, taken just north of the main front, the ground rises to 7.1 m above it at the northeast corner and 2.5 to 4.4 m along the east wall, and falls to 5 m below it on the south, where the base hangs up to 4.15 m above the ground over 34 % of the rim. The open plazas north and south of the palace lie at about 568 and 564 m; a nearly level grade at about 568 m under the palace would settle both sides."
   },
   "fidelityReview": {
     "status": "passed",

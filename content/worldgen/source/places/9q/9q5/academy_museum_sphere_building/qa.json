@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.academy_museum_sphere_building",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:1a50b691d7e65187424d83aeb3b274a8c469d80033be3bda6bcdba9c0e1bbbea",
+  "sourceHash": "sha256:72fa7d834600498b18f3e8a648a2e1470a5bc5fcfaafe49f5d520b603f2257c9",
+  "runtimeHash": "sha256:c25bfeab4f7f43a55f74bed6045ff0d0643bb63e11d21b8279aacb6c3d210f98",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ea7f97d8df513d5f6d1ac8f4826d5b2ee0df69c7b7d1ec591599e06ba09c13d6",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/fairfax-and-dolby-terrace.png",
+      "shots/piazza-and-piers.png",
+      "shots/fairfax-avenue.png"
+    ],
+    "notes": "The old model was a round bowl under a low canopy without the south block. The new one is a concrete sphere cut flat over the plaza, a clear shingled glass dome on pale ribs that hangs over it, the square concrete block, open steel stairs on both sides, four piers with dark bearings, red doors and three bridges. The four shared turntable views and the close views show no holes or stray faces. In the portable turntable, angles 1 to 3 come out washed out with parts missing; a forced repeat gave the same, and other models show the same effect, so these three frames were not used."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:82aa7fbab361eecfd2771cddb856f8a763dfc66ecf87d1f217b236c82d7b298b",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/fairfax-and-dolby-terrace.png",
+      "shots/shared/piazza-and-piers.png",
+      "shots/shared/fairfax-avenue.png"
+    ],
+    "notes": "Grained concrete, clear glass with pale ribs, dark steel landings and red doors stay clearly apart. The terrace and the edge of the concrete show through the dome."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:27ad7cd8c41630156defc43156c6106af97b45eb6bdda739743ab0c870581b35",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/fairfax-and-dolby-terrace.png",
+      "medium-fi/piazza-and-piers.png",
+      "medium-fi/fairfax-avenue.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Dome, block, stairs and piers stay readable to the district level. At the skyline level the dome becomes a pale faceted cap and the stairs drop away; height and outline hold. With shadows the sphere reads as raised above the plaza."
+  },
+  "captureReportHash": "sha256:ea7f97d8df513d5f6d1ac8f4826d5b2ee0df69c7b7d1ec591599e06ba09c13d6",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole Sphere Building: concrete sphere, glass dome, south block, stairs, piers, doors and three bridges",
+    "notes": "The west side follows one photograph fitted to mapped bridges and walls; the fitted dome radius is 21.3 m against 21.5 m on the map. The north opening of the glass, the east stair and the places of the piers are estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Two Commons photographs under CC BY-SA 4.0 by Downtowngal and Fred Cherrygarden, OpenStreetMap way 1360732450 with its parts, and the engineering texts already listed for the piers and stairs."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:3821105b84971e3e32876ad60bdf546be06e65a1ee6abd2af4acb67695038a3c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:55676419a7746cd5fc22fe468a727600744ed07de8963dbc0b0c7eb1953249f3",
+        "bytes": 66220,
+        "gzipBytes": 13891,
+        "triangles": 766,
+        "cpuBytes": 61296,
+        "gpuBytes": 61296,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:fb21bc794a0856eac9106e071164aac1ec57afced3af16e3d9d7e710e8889e25",
+        "bytes": 268668,
+        "gzipBytes": 53685,
+        "triangles": 3314,
+        "cpuBytes": 262524,
+        "gpuBytes": 262524,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:c57c43dc52b4ca419f8317f49e3d16f11e9ebaea0b23b9b5ccbd260327e20c27",
+        "bytes": 804880,
+        "gzipBytes": 165753,
+        "triangles": 10124,
+        "cpuBytes": 798708,
+        "gpuBytes": 798708,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:947aafb1e0292852ea33b8036f2ae8e7c1d97d926f3e6386a17cbdf5961c2ced",
+        "bytes": 3515312,
+        "gzipBytes": 630602,
+        "triangles": 34550,
+        "cpuBytes": 3512256,
+        "gpuBytes": 3512256,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/fairfax-avenue.png, medium-fi/piazza-and-piers.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "The arched north opening of the glass, the east stair, the places of the four piers and the height of the lowest bridge are assumed.",
+    "Portable turntable angles 1 to 3 are washed out by the capture tool.",
+    "geometry-review.md and native-placement-review.json describe the earlier model."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:1a50b691d7e65187424d83aeb3b274a8c469d80033be3bda6bcdba9c0e1bbbea",
+    "sourceHash": "sha256:72fa7d834600498b18f3e8a648a2e1470a5bc5fcfaafe49f5d520b603f2257c9",
+    "runtimeHash": "sha256:c25bfeab4f7f43a55f74bed6045ff0d0643bb63e11d21b8279aacb6c3d210f98",
+    "placementHash": "sha256:2559af61ddca342957b1b9c79b14836d572fdc50eb0c89284a5eb7ea7f6efcfb",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "los.angeles.academy.museum.sphere",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:bd4f27e66afe7e8a4041aa64f0fa4ab0646e58b72b31522b6669d20df9a80ba8",
+    "notes": "The model lies on way 1360732450 and its parts with an overlap of 0.869 and an offset of 1.2 m; the rest is the two outside stairs, which are not mapped. All mapped parts are covered and no generic building is left inside. The marked gaps are the undersides of the sphere, the block, the bridges and the stair landings, which stand free over the plaza. The piers and stair posts reach the ground, which is level within 0.3 m on both terrains. A mapped footway runs along the plaza under the block and the bridges, as in reality; the way stays free below 5 m."
+  }
+}

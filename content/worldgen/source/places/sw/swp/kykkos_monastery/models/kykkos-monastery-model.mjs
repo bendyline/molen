@@ -67,6 +67,9 @@ const average = (ring) =>
 const lerp = (a, b, t) => a + (b - a) * t;
 const midpoint = (a, b) => [lerp(a[0], b[0], 0.5), lerp(a[1], b[1], 0.5)];
 
+/** Metres of plain wall below the visible foot, for terrain that lies lower than the bundle's field. */
+const FOOTING = 4.7;
+
 function relativeGround(x, z) {
   const u = (x - grade.origin[0]) / grade.stepMeters;
   const v = (z - grade.origin[1]) / grade.stepMeters;
@@ -194,10 +197,11 @@ function shell(out, ring, top, lod, { basilica = false } = {}) {
       const yp = top(p),
         yq = top(q);
       const base = ([gx, gz], y) => Math.min(y - 5.4, relativeGround(gx, gz) - 0.95);
-      const floor0 = base(p, yp),
-        floor1 = base(q, yq);
-      const ledge0 = Math.min(yp - 3.45, floor0 + 2.8),
-        ledge1 = Math.min(yq - 3.45, floor1 + 2.8);
+      // The footing goes on below the ledge: open terrain models differ by up to 4.2 m here.
+      const floor0 = base(p, yp) - FOOTING,
+        floor1 = base(q, yq) - FOOTING;
+      const ledge0 = Math.min(yp - 3.45, floor0 + FOOTING + 2.8),
+        ledge1 = Math.min(yq - 3.45, floor1 + FOOTING + 2.8);
       const x0 = u * length,
         x1 = v * length;
       if (lod === 0) {
@@ -270,7 +274,7 @@ function shell(out, ring, top, lod, { basilica = false } = {}) {
         const h = relativeGround(...at(t));
         const w = t * length;
         if (h + 2.8 < top(at(t))) {
-          box(facade, 'rubble', [w - 0.51, h - 0.5, 0], [w + 0.51, h + 2.4, 0.54], tone.retaining);
+          box(facade, 'rubble', [w - 0.51, h - 0.5 - FOOTING, 0], [w + 0.51, h + 2.4, 0.54], tone.retaining);
         }
       }
     }
@@ -364,13 +368,13 @@ function westernBellTower(out, lod) {
   const native = map.features.find(({ role }) => role === 'western-bell-tower').points;
   const angle = -Math.atan2(native[1][1] - native[0][1], native[1][0] - native[0][0]);
   const tower = transform(out, angle, [center[0], courts.campanile.base, center[1]]);
-  box(tower, 'rubble', [-5.82, -1.4, -3.44], [5.82, 5.83, 3.44], tone.rubble);
+  box(tower, 'rubble', [-5.82, -1.4 - FOOTING, -3.44], [5.82, 5.83, 3.44], tone.rubble);
   box(tower, 'dress', [-5.91, 5.79, -3.5], [5.91, 6.08, 3.5], tone.cream);
   for (const x of [-3.5, 3.5]) {
     const opening = transform(tower, 0, [x, 0, 0]);
     portal(opening, 1.43, 6.08, 7.96, 1.17, 9.62, 2.25, lod);
-    box(opening, 'rubble', [-1.95, 6.06, -3.25], [-1.43, 9.63, 3.25], tone.rubble);
-    box(opening, 'rubble', [1.43, 6.06, -3.25], [1.95, 9.63, 3.25], tone.rubble);
+    box(opening, 'rubble', [-1.95, 6.06, -3.25], [-1.48, 9.63, 3.25], tone.rubble);
+    box(opening, 'rubble', [1.48, 6.06, -3.25], [1.95, 9.63, 3.25], tone.rubble);
     box(opening, 'dress', [-2.07, 9.62, -3.34], [2.07, 9.83, 3.34], tone.cream);
     cap(opening, 0, 0, 9.8, 2.22, 3.5, 0.94);
     if (lod > 0) {

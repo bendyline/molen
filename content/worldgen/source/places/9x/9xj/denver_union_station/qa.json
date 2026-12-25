@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.denver_union_station",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:0b20961a994f2a59a3ed6c86ce84dc4156306cd07e2d4113ee35cd083e9cdac7",
+  "sourceHash": "sha256:ebafd07a91382a104508f607ca990dcb0faace0fd5a6992e9d99e9323996bb84",
+  "runtimeHash": "sha256:e7f4a7e2bf6bdc16f1943e780351f2e7d64277861cf2a3c95b81ea5b934509be",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:826d2fb8b33e4eb80f13992978c6ad9328df98aca2de0eed42e062125558551b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/wynkoop-front.png",
+      "shots/left-wing-from-the-street.png",
+      "shots/track-side.png",
+      "shots/roofs-from-above.png"
+    ],
+    "notes": "Preview and the four spec cameras show the pale hall between projecting piers with three tall arched windows, the clock under the arched orange sign, TRAVEL BY TRAIN below it, the green canopy and the two long wings with slate roofs and dormers. No holes or flicker seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c8df94eff9c7566b0b641cc9a3843527330cc4fb553911c385bf3a99fc2fb620",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/wynkoop-front.png",
+      "shots/shared/left-wing-from-the-street.png",
+      "shots/shared/track-side.png",
+      "shots/shared/roofs-from-above.png"
+    ],
+    "notes": "Shared stone, slate and metal surfaces separate the pale hall from the brown rubble wings and their light trim. The letters of both signs are legible and read the right way round from outside; mirrored only from behind, as open letters do."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d616212335fac3f57a2602324bed21c4b2f59e13872a02bb642bcb8de562ad56",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/wynkoop-front.png",
+      "medium-fi/left-wing-from-the-street.png",
+      "medium-fi/track-side.png",
+      "medium-fi/roofs-from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late afternoon the block frames keep hall, clocks, canopy and wings. The district and skyline levels draw the sign as one curved band and the skyline level drops the dormers and turns the wing windows into bands; no part jumps or disappears otherwise."
+  },
+  "captureReportHash": "sha256:826d2fb8b33e4eb80f13992978c6ad9328df98aca2de0eed42e062125558551b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Station head house with both wings and the street canopy",
+    "notes": "Compared with the named photographs: arch count and grids, piers with cartouche reliefs, cornices, round pediment openings, four window bays on the hall's side, paired arched windows and dormers of the wing agree. Roof heights agree with the 2020 lidar within about 0.6 m on the main roofs."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap parts, public-domain USGS lidar and NAIP, and openly licensed Flickr photographs, each with link and licence in the open review."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e723e878df38ccfd0fa79fa39b5fe97a83071f20f2a3dee6c6945521c70ce79c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:e6e9111944ae1b1b8323e614f57f104ef64a75ce8e045d08bf4dae0278352dfa",
+        "bytes": 43896,
+        "gzipBytes": 6866,
+        "triangles": 494,
+        "cpuBytes": 42492,
+        "gpuBytes": 42492,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:756031b16152f7fe0da93c3caaa2f164e8e21279bf5fad1f435fc4e2923c27cb",
+        "bytes": 158228,
+        "gzipBytes": 30265,
+        "triangles": 1960,
+        "cpuBytes": 149892,
+        "gpuBytes": 149892,
+        "errorMeters": 2,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:54242b92ecbc752781eaadaf5991d7698f98f53c952b2f54958bf11c6f216393",
+        "bytes": 1476712,
+        "gzipBytes": 276574,
+        "triangles": 15158,
+        "cpuBytes": 1472928,
+        "gpuBytes": 1472928,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:54242b92ecbc752781eaadaf5991d7698f98f53c952b2f54958bf11c6f216393",
+        "bytes": 1476712,
+        "gzipBytes": 276574,
+        "triangles": 15158,
+        "cpuBytes": 1472928,
+        "gpuBytes": 1472928,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, shots/shared/left-wing-from-the-street.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The track side repeats the street front's arches without a photograph of it.",
+    "Window positions along the wings are evenly spaced from the photograph of the left wing.",
+    "Ornament is reduced to plain reliefs."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:0b20961a994f2a59a3ed6c86ce84dc4156306cd07e2d4113ee35cd083e9cdac7",
+    "sourceHash": "sha256:ebafd07a91382a104508f607ca990dcb0faace0fd5a6992e9d99e9323996bb84",
+    "runtimeHash": "sha256:e7f4a7e2bf6bdc16f1943e780351f2e7d64277861cf2a3c95b81ea5b934509be",
+    "placementHash": "sha256:9bc795101267254622f47ef2ef9e7b318461502588666d37e391d8e6873f9f59",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "denver.union.station",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:f22f1b2fa2609fead9eebf4918b0586cf025dbf2078337b344feb35fe4ad18a5",
+    "notes": "The plan lies on way 25650822 with an overlap of 0.955; the rest is the street canopy, which the building outline leaves out. The red rim is that canopy, 6 m up on hangers. Terrain runs from 0.37 m above to 0.48 m below level 0 and the walls go 1.5 m deeper. Only mapped footways cross the plan. The track canopy and the pavilion behind stay as mapped, and no generic building is left inside."
+  }
+}

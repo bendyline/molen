@@ -1,150 +1,78 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.state_theatre_centre_perth",
-  "inputHash": "sha256:e4815d00fc0eee0e43e9d5956246dca9cea79a43187bc7d66845e52aaf17343c",
-  "sourceHash": "sha256:1a7d557ce2a2ea649fa5d89c83f6476f8652e40ecce03107d749c1ef3860814a",
-  "runtimeHash": "sha256:56e8e8c345b9d695445f028329b65c83020917a60015fd70ffe75a3bf5ee5c27",
+  "inputHash": "sha256:81d88076adaa0272a683a3f59043a82736fb2be8be275e291884195a5bf6a551",
+  "sourceHash": "sha256:7e7eb115cede0f14f9a90a657b8cfd042437e05ae768a90274a31c3ec8229ff3",
+  "runtimeHash": "sha256:4f714f56f0443938b781b2a90070419981e4d8958685384b2951dc8818535b2d",
   "placementHash": "sha256:2f87a3b7b97f294effb2d3ef5fe5b4c67642714443c34f494bfad27126102d4b",
   "reviewedOn": "2026-12-24",
-  "reviewedBy": "Codex",
-  "status": "pending",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "state.theatre.centre.perth",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "sourceRecord": "reference-rights/open-review.md",
-  "notes": "Reseated the wall skirts, rear reveals and front door on the active viewer grades. The elevated crossing above the corner is separate from the underlying terrain. The street deck rises through the corner approach. The rear view also shows a narrow vertical face projecting into the lane. Inspect the transport geometry before approving this placement. Support was measured against the drawn surface. This checks the exterior, without an indoor or walkability claim.",
-  "method": "Front glass door base. Stock World Explorer WebGL High, 2026-12-24 at 04:00 UTC. Check selected footing and frontage stations in the current viewer. Use the highest of the surface, visible ground drape and transport. Positive differences are above the surface. Measurements refer to the rendered terrain.",
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
-    "nativePackageHash": "sha256:0656a23728d6296c4ea0c065318c479b8b7e31be33b7645a6e7bd3fc590c1be6",
-    "priorEdgeMinusSurfaceM": [
-      0.54523,
-      0.51514,
-      0.48505
-    ],
-    "edgeMinusSurfaceM": [
-      0.12309,
-      0.093,
-      0.06291
-    ],
-    "controls": [
+    "placement": "state.theatre.centre.perth",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -28.8,
+    "baseElevation": 15.92,
+    "groundAtAnchor": 16,
+    "siteGrades": [],
+    "planM2": 3274,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.993,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/194941644",
+          "id": 35184567030476,
+          "areaM2": 3249,
+          "covered": 1
+        },
+        {
+          "osm": "way/563455631",
+          "id": 35184935544463,
+          "areaM2": 1313,
+          "covered": 1
+        },
+        {
+          "osm": "way/1528953959",
+          "id": 35185901042791,
+          "areaM2": 145,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "x": -38.050000000000004,
-        "z": 24.172,
-        "edgeY": -0.62014,
-        "drawn": -0.74323,
-        "layer": "semantic:landcover"
-      },
-      {
-        "x": -36.1,
-        "z": 24.172,
-        "edgeY": -0.62014,
-        "drawn": -0.71314,
-        "layer": "semantic:landcover"
-      },
-      {
-        "x": -34.15,
-        "z": 24.172,
-        "edgeY": -0.62014,
-        "drawn": -0.68305,
-        "layer": "semantic:landcover"
+        "id": 35184860947790,
+        "osm": "way/488858958",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 30
       }
     ],
-    "minimumPerimeterEmbedM": 0.55,
-    "footingSamples": 124,
-    "approachSamples": 138,
-    "plan": [
-      {
-        "role": "outer",
-        "url": "https://www.openstreetmap.org/way/194941644/history/11",
-        "pointCount": 16,
-        "maxVertexToOpposingSegmentM": 0.16844
-      }
-    ]
-  },
-  "frames": [
-    {
-      "name": "2-entry",
-      "imageHash": "sha256:86914728b822bfd9bd2186abc6c0f0728e89acd3ad0a867876eeda2fc78dd5d9",
-      "camera": {
-        "x": 10943034.795561425,
-        "y": 17.750333564281462,
-        "z": 3187485.1924809543,
-        "yaw": -1.188225252813234,
-        "pitch": -0.24517156045575272
-      },
-      "triangles": [
-        3155
-      ]
-    },
-    {
-      "name": "2-roe-and-william",
-      "imageHash": "sha256:648e802db46a64e221ff5987b0cc35922f6cda7502074dd7c3ddad0bad2632ad",
-      "camera": {
-        "x": 10943020.714637887,
-        "y": 38.920333564281464,
-        "z": 3187489.440658022,
-        "yaw": -0.2423253848069943,
-        "pitch": -0.264634618397638
-      },
-      "triangles": [
-        3155
-      ]
-    },
-    {
-      "name": "2-cultural-centre",
-      "imageHash": "sha256:5c09409faec8ebcb32abd21c453eba11e7b55454ddb0b150af37d558d3bebfa6",
-      "camera": {
-        "x": 10943174.65333129,
-        "y": 46.920333564281464,
-        "z": 3187431.351909731,
-        "yaw": 2.706093708094227,
-        "pitch": -0.22081764399445963
-      },
-      "triangles": [
-        3155
-      ]
-    },
-    {
-      "name": "2-site",
-      "imageHash": "sha256:65740d0a9bcf4578fcc6405759b7f0495f7e34cc48566edff23a5bf307c6a036",
-      "camera": {
-        "x": 10943076.434348721,
-        "y": 143.92033356428146,
-        "z": 3187483.52330516,
-        "yaw": -1.0687963267948966,
-        "pitch": -1.5
-      },
-      "triangles": [
-        3155
-      ]
-    },
-    {
-      "name": "2-rear-lane",
-      "imageHash": "sha256:158cd42a3d3ed223923dbf8af7e1e93e714f8032ecdd8aab549920bd332669a0",
-      "camera": {
-        "x": 10943117.628372945,
-        "y": 33.920333564281464,
-        "z": 3187447.959692517,
-        "yaw": 2.512638909610633,
-        "pitch": -0.6052826605040602
-      },
-      "triangles": [
-        3155
-      ]
-    },
-    {
-      "name": "2-foyer",
-      "imageHash": "sha256:bcba7eec04dc85ab5567c56e12856bf2d9a28c301e3cfd1b3742d9d5aef4ae2d",
-      "camera": {
-        "x": 10943048.712716348,
-        "y": 22.920333564281464,
-        "z": 3187494.542670759,
-        "yaw": -2.2724188197715742,
-        "pitch": -0.212146459641211
-      },
-      "triangles": [
-        3155
-      ]
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.56,
+      "gapP95": -0.88,
+      "gapMax": -0.74,
+      "zeroMin": -4.6,
+      "zeroP50": -0.08,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
     }
-  ]
+  },
+  "notes": "The plan lies on the outline of way 194941644 with an overlap of 0.993 and no centre offset, and covers its two parts 563455631 and 1528953959, which the record removes. The front tick points to Roe Street; the glazed corner stands at the crossing with William Street and no surface street enters the walls. The only way beneath is footway 488858958, a tunnel, for 30 m. The south-east and east walls had stood up to 2.33 m above the open terrain along a quarter of the rim; the skirts now reach at least 0.74 m into the ground everywhere. The raised deck an earlier viewer check saw at the corner fits William Street, mapped as a bridge about 25 m away. The narrow vertical face it saw in the rear lane cannot be judged in this plan."
 }

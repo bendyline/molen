@@ -10,21 +10,21 @@
     "longitude": 77.23304450511932,
     "latitude": 28.612755386625352
   },
-  "visualBrief": "Sandstone obelisk and circular floor, a sunken colonnaded gallery, paired granite walls across eight sectors and a planted outer ring.",
+  "visualBrief": "A red obelisk with the national emblem in the middle of a sunken round court of grey stone, reached by a wide western stair. A pale open gallery under a planted roof rings the court; outside it two rings of low walls carry rows of red granite name tablets on their outer faces, with lawns, a promenade and an outer ring of trees.",
   "size": [
-    210,
-    15.6899995803833,
-    244.25
+    196,
+    17.40000009536743,
+    237.25
   ],
   "actualBounds": {
     "min": [
-      -105,
-      -3.2899999618530273,
-      -105
+      -98,
+      -3.4000000953674316,
+      -98
     ],
     "max": [
-      105,
-      12.399999618530273,
+      98,
+      14,
       139.25
     ]
   },
@@ -42,6 +42,11 @@
   },
   "materialMethod": "Shared sandstone, granite, bronze, exposed concrete and wood. Local colors mark landscape and trees.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "wall",
@@ -69,6 +74,9 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Glimpse_of_National_War_Memorial_India.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_section_of_the_National_War_Memorial.jpg",
+    "https://en.wikipedia.org/wiki/National_War_Memorial_(India)",
     "https://webedesignlab.com/works/national-war-memorial",
     "https://nationalwarmemorial.gov.in/concept",
     "https://www.mea.gov.in/Images/attach/IP-Jan-Mar.pdf#page=63",
@@ -91,7 +99,8 @@
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
     "The scope covers the central memorial ensemble. Adjacent India Gate, the nearby canopy, statuary gardens and utility buildings are separate.",
-    "The court widths, slopes and levels are reconstructed from the architect’s diagrams and pictures. Bronze plates are indicative volumes and plaques carry no inscriptions."
+    "Rings, wall arcs, stair and lawns follow the map; the depth of the court, the gallery height and the wall height are estimates from the 21 mapped steps and two photographs.",
+    "The name tablets carry no inscriptions, the murals are plain bronze plates and the four flagpoles stand within about ten metres of their real places."
   ],
   "qaCameras": [
     {
@@ -123,18 +132,32 @@
       "fov": 62
     },
     {
-      "name": "central-court",
+      "name": "court-from-the-stair",
       "position": [
-        16,
-        -0.8,
-        19
+        6,
+        1.7,
+        39
       ],
       "lookAt": [
         0,
-        3.6,
+        1,
         0
       ],
-      "fov": 54
+      "fov": 68
+    },
+    {
+      "name": "name-walls",
+      "position": [
+        17,
+        1.7,
+        -75
+      ],
+      "lookAt": [
+        -3,
+        3,
+        0
+      ],
+      "fov": 58
     },
     {
       "name": "opposite-terraces",
@@ -164,6 +187,12 @@
             "slot": "wall",
             "graph": "stone_sandstone",
             "roughness": 0.83,
+            "metallic": 0
+          },
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.88,
             "metallic": 0
           },
           "granite": {
@@ -217,10 +246,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9352,
-    "vertices": 19166,
-    "materials": 8,
-    "bytes": 806632,
-    "sha256": "sha256:7503305608c1ad01f39953899d014db444f97d90ef173c85073fd8688942ca42"
+    "triangles": 11906,
+    "vertices": 24242,
+    "materials": 9,
+    "bytes": 1020464,
+    "sha256": "sha256:012d3767e648a884780ca85964262f4bdd1a34fa16ee13f2a9835abeab5af6b8"
   }
 }

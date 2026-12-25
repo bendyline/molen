@@ -371,10 +371,13 @@ function tower(o, id, lod) {
         plane(o, 'dark', p, k * dx, (k + 1) * dx, y + j * dy, y + (j + 1) * dy, -dep, col);
       }
     if (lod > 0) {
-      const draw = (l, r, y, Y) =>
-        lod === 1
-          ? plane(o, 'trim', p, l, r, y, Y, 0.012)
-          : bar(o, 'trim', p, l, r, y, Y, 0.035, dep + 0.035);
+      // Near levels end the glazing bars at the marble corner strips, which are 0.12 m wide.
+      const draw = (from, to, y, Y) => {
+        if (lod === 1) return plane(o, 'trim', p, from, to, y, Y, 0.012);
+        const l = Math.max(from, 0.12),
+          r = Math.min(to, p.L - 0.12);
+        if (l < r) bar(o, 'trim', p, l, r, y, Y, 0.035, dep + 0.035);
+      };
       for (let j = 0; j <= rows; j++) {
         const q = y + j * dy;
         draw(
@@ -408,47 +411,17 @@ function tower(o, id, lod) {
   towerEvidence.push({ id, top, storeys: A.towerStoreys, glassFaces });
 }
 function platformRoof(o, lod) {
-  const r = plans[825499918],
-    lo = [9, 10, 13, 14].reduce((s, i) => s + r[i][0] / 4, 0),
-    hi = [1, 2, 5, 6].reduce((s, i) => s + r[i][0] / 4, 0),
-    front = (r[0][1] + r[15][1]) / 2,
-    back = (r[7][1] + r[8][1]) / 2;
-  solid(o, 'roof', rect(lo, hi, front, back), A.podiumRoofBottom, A.podiumRoofTop, C.roof, lod > 0);
-  const P = (q, top) => [q[0], top ? A.podiumRoofTop : A.rampStartY, q[1]],
-    polys = [
-      [[hi, front], true, 0, false, 1, true],
-      [2, true, 3, false, 4, false, 5, true],
-      [6, true, 7, false, [hi, back], true],
-      [[lo, back], true, 8, false, 9, true],
-      [10, true, 11, false, 12, false, 13, true],
-      [14, true, 15, false, [lo, front], true],
-    ];
-  for (const list of polys) {
-    const q = [];
-    for (let i = 0; i < list.length; i += 2)
-      q.push(P(typeof list[i] === 'number' ? r[list[i]] : list[i], list[i + 1]));
-    for (let i = 1; i < q.length - 1; i++) T(o, 'roof', [q[0], q[i], q[i + 1]], [0, 1, 0]);
-    if (lod > 0) {
-      for (let i = 0; i < q.length; i++) {
-        const a = q[i],
-          b = q[(i + 1) % q.length],
-          n = [b[2] - a[2], 0, a[0] - b[0]];
-        Q(
-          o,
-          'roof',
-          [a, b, [b[0], b[1] - A.rampThickness, b[2]], [a[0], a[1] - A.rampThickness, a[2]]],
-          n,
-        );
-      }
-      for (let i = 1; i < q.length - 1; i++)
-        T(
-          o,
-          'roof',
-          [q[0], q[i], q[i + 1]].map((v) => [v[0], v[1] - A.rampThickness, v[2]]),
-          [0, -1, 0],
-        );
-    }
-  }
+  // The four corner points and the two short links stay level with the roof and run out to the
+  // avenues: a photograph of 2015 and an undated aerial view show it, and OpenStreetMap gives the whole outline 11 m.
+  solid(
+    o,
+    'roof',
+    plans[825499918],
+    A.podiumRoofBottom,
+    A.podiumRoofTop,
+    C.roof,
+    lod > 0,
+  );
 }
 function podium(o, lod) {
   const native = plans[124198934],
@@ -758,7 +731,7 @@ export const nationalCongressPalaceModel = {
     p.nativePlanInterpretation,
     p.sectionBasis,
     'Qualla-first46families screened; localeligibleAnexoIV is a differentbuilding and archival mainpalace references unbound, unselected. Three distinct exact creator-ownPD/CC0 originals guide wholepalace and glazing:Alex982015CC0/AlexPereira2007PDself/MarioRobertoDuránOrtiz2006PDself. No source pixels embedded or protectedsigns/art copied.',
-    'All157 native XZ controls retained across11 physical components. Nativeendprojections interpreted as six sloped intrinsic sideaccess planes using already fixed0.15/11m ramp levels, rather than flying horizontalcanopies; centralroofplate bounded from their native inner edges. Original bounded smooth cupola profiles/closed shallow bowl innerroof/28-storey glazing groups/pilotis/windowframe census/topconnector/frontentryramp/hidden roof/currentfinish. Native92m towerroof retained; ownernews rounded100m differs. Bridge40–50/nativefixme originalbounded. No exact roof/interior/repair survey claim. SeparateAnexoII/III/IV/plaza/pools/lawns/flags/statues/roads excluded.',
+    'All157 native XZ controls retained across11 physical components. The roof plate, its four corner points and the two short links to the avenues form one level slab at 11 m. Original bounded smooth cupola profiles/closed shallow bowl innerroof/28-storey glazing groups/pilotis/windowframe census/topconnector/frontentryramp/hidden roof/currentfinish. Native92m towerroof retained; ownernews rounded100m differs. Bridge40–50/nativefixme originalbounded. No exact roof/interior/repair survey claim. SeparateAnexoII/III/IV/plaza/pools/lawns/flags/statues/roads excluded.',
     'Original independent512mfield/floor/sections fixed beforegeometry, exactcontactunverified, preview/replacementfalse. Flatground/context neighbors are review fixtures.',
   ],
 };

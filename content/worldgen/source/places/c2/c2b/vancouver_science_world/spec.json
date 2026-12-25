@@ -6,38 +6,39 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -123.10366,
-    "latitude": 49.27345
+    "longitude": -123.1039114,
+    "latitude": 49.2733508
   },
-  "visualBrief": "A silvery geodesic sphere with a white triangular structural grid above an attached public exhibit pavilion and cylindrical base.",
+  "visualBrief": "A silver panelled sphere inside a white open geodesic frame, on a red drum over a low round building of red and silver panels, ringed by guyed steel masts with flags. A pale panelled wing with a tall glass entrance window joins it to the shore. The round part stands on a pier on piles in False Creek.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z is the draft landward public entrance. Verify shoreline setbacks, base contact and current attached entry footprints."
+    "origin": "Centre of the mapped dome at the level of the pier deck",
+    "note": "x points east and z south: the outlines are the OpenStreetMap rings, so the heading is 0. The entrance window looks east-southeast to Quebec Street."
   },
   "sourceFacts": {
-    "modelScope": "dome and main attached pavilion"
+    "modelScope": "sphere, drum, ring building, land-side wing and the pier under them",
+    "mappedDomeRadiusMeters": 20,
+    "mappedRingHeightMeters": 10,
+    "mappedWingHeightMeters": 14
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original model on the mapped outlines of the building and its parts, with the look of open photographs.",
   "referencePages": [
-    "https://www.scienceworld.ca/about-us/",
-    "https://www.destinationvancouver.com/things-to-do/listings/science-world",
-    "https://www.seabc.ca/wordpress/files/notable_structures/Vancouver_Notable_Structures_IABSE_SEABC_2017.pdf#page=18",
-    "https://mapcarta.com/27550112",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/37084312",
+    "https://commons.wikimedia.org/wiki/Category:Science_World_(Vancouver)",
+    "https://en.wikipedia.org/wiki/Science_World_(Vancouver)"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -123.10366,
-      49.27345
+      -123.1039114,
+      49.2733508
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/27550112",
+    "source": "https://www.openstreetmap.org/way/37084312",
     "sourceDocument": "site-reference.json",
-    "note": "Published WGS84 is the Expo-built dome at the head of False Creek. It is independent from the similarly named SkyTrain station and bike facility."
+    "note": "The model keeps the mapped outlines, so position and heading come from OpenStreetMap."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,32 +53,37 @@
           "panel": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.77
+            "roughness": 0.52
           },
           "frame": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.83
+            "roughness": 0.7
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.83
+            "graph": "membrane",
+            "roughness": 0.9
           },
-          "masonry": {
+          "cladding": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.91
+            "graph": "metal_painted",
+            "roughness": 0.72
           },
-          "ground": {
+          "ribbed": {
+            "slot": "wall",
+            "graph": "metal_standing_seam",
+            "roughness": 0.74
+          },
+          "deck": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.95
+            "graph": "concrete_plain",
+            "roughness": 0.93
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.23
+            "roughness": 0.2
           }
         }
       }
@@ -86,86 +92,106 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "Exterior only. Panel colours, stairs, masts and railings are simplified.",
+    "The height of the sphere is read from a photograph, not measured.",
+    "The piles stand in a regular rhythm along the mapped edge of the pier; their real places are not known."
   ],
   "qaCameras": [
     {
-      "name": "expo-dome-and-foyer",
+      "name": "sphere-over-false-creek",
       "position": [
-        61,
-        34,
-        85
+        -112,
+        8,
+        78
       ],
       "lookAt": [
-        0,
-        18,
+        6,
+        17,
+        8
+      ],
+      "fov": 38
+    },
+    {
+      "name": "entrance-window-and-wing",
+      "position": [
+        122,
+        10,
+        92
+      ],
+      "lookAt": [
+        14,
+        14,
         0
       ],
-      "fov": 46
+      "fov": 40
     },
     {
-      "name": "geodesic-grid-and-entry",
+      "name": "frame-drum-and-masts",
       "position": [
-        21,
-        9,
-        41
-      ],
-      "lookAt": [
-        0,
-        16,
-        5
-      ],
-      "fov": 54
-    },
-    {
-      "name": "dome-over-false-creek-back",
-      "position": [
-        -43,
-        62,
-        -63
+        -8,
+        17,
+        82
       ],
       "lookAt": [
         0,
         20,
         0
       ],
-      "fov": 47
+      "fov": 44
+    },
+    {
+      "name": "ring-and-pier-from-northwest",
+      "position": [
+        -70,
+        58,
+        -104
+      ],
+      "lookAt": [
+        6,
+        10,
+        0
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    54.84000015258789,
-    42.161163330078125,
-    45.05267524719238
+    107.39271926879883,
+    53.008544921875,
+    103.88996887207031
   ],
   "actualBounds": {
     "min": [
-      -29.229999542236328,
-      0,
-      -20.252676010131836
+      -35.89271926879883,
+      -8,
+      -58.599998474121094
     ],
     "max": [
-      25.610000610351562,
-      42.161163330078125,
-      24.799999237060547
+      71.5,
+      45.008544921875,
+      45.28997039794922
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -175,16 +201,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 10186,
-    "vertices": 20726,
-    "materials": 6,
-    "bytes": 872104,
-    "sha256": "sha256:9bf46d7a9a4856617b15572bef1494fe7ac83f267bb2b90bb6c612407822abc2"
+    "triangles": 13204,
+    "vertices": 26716,
+    "materials": 7,
+    "bytes": 1124396,
+    "sha256": "sha256:1a8cdfb1979d0bc0f10b00fb2b73ae27e62e485fde260bbe3b0f9792b6e1bfff"
+  },
+  "mediumFiContext": {
+    "groundY": -5.4
   }
 }

@@ -1,72 +1,83 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "torre_ejecutiva_pemex",
+  "assetId": "molen.worldgen.structure.torre_ejecutiva_pemex",
+  "inputHash": "sha256:5a0140719b7fb692f071976d6558c12e0a443f3bd78c188c9c136c7cfe54e2fb",
+  "sourceHash": "sha256:356a3d1ba3b71eee5cca37124f8fbb75ab438c360629a5205ed67998fbc1bf43",
+  "runtimeHash": "sha256:f9a62b0dbc99165573172a2b318974c9ce2d1ac5203ea8da2ab61d1c1902e3de",
+  "placementHash": "sha256:28eb053951095e49dec3332174b9977c3b5b3a58961736002b74c844ab7650e3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
   "placementId": "torre-ejecutiva-pemex",
-  "placementHash": "sha256:8c39a483b5e2a7f68562fcfd818e72dfea9fa536477a01b592aa29e159fc0f63",
-  "anchor": [
-    -99.174897,
-    19.439073
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261128.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7356,
-        "y": 14579,
-        "hash": "sha256:f6fb279c820c4c4c5af992a0802f768995528e462665b64f8dd6110a0b47cb2d"
-      },
-      "replaced": [
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre-ejecutiva-pemex",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 2247.7,
+    "groundAtAnchor": 2247.5,
+    "siteGrades": [
+      "Torre Ejecutiva Pemex, Marina Nacional and the blocks beside it"
+    ],
+    "planM2": 2342,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
         {
-          "id": 181713097,
-          "coverage": 0.9969
+          "osm": "way/181713097",
+          "id": 35184553801929,
+          "areaM2": 2299,
+          "covered": 1
         },
         {
-          "id": 1185609790,
-          "coverage": 1
+          "osm": "way/1187396041",
+          "id": 35185559484873,
+          "areaM2": 2299,
+          "covered": 1
         },
         {
-          "id": 1187396041,
-          "coverage": 0.9969
+          "osm": "way/1185609790",
+          "id": 35185557698622,
+          "areaM2": 1077,
+          "covered": 1
         }
-      ],
-      "preserved": 46
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7357,
-        "y": 14579,
-        "hash": "sha256:ca4b9b37ea6c42310b4dc43d2982dd17aae28c87af8e9fd3584d33ca49fd5c7c"
-      },
-      "replaced": [],
-      "preserved": 16
-    }
-  ],
-  "osmId": 181713097,
-  "namedArea": 181713097,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7356,
-        "y": 14579
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7356/14579.png",
-      "sha256": "sha256:8c3cd02a10e10848f41f9693ff8e312c1e184945fa4e57a6499f2ac8eeadd066"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 7357,
-        "y": 14579
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/7357/14579.png",
-      "sha256": "sha256:273f563034b5cfa96f37373665599c315e6317ad899317994ef97cb68b41242f"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -15.75,
+      "gapP95": -15.35,
+      "gapMax": -15.33,
+      "zeroMin": 0.01,
+      "zeroP50": 0.24,
+      "zeroMax": 0.66,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2247.7,
+      "groundAtAnchor": 2247.5,
+      "gapP50": -15.75,
+      "gapMax": -15.33,
+      "zeroMin": 0.01,
+      "zeroP50": 0.24,
+      "zeroMax": 0.66,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 2266.467014,
-  "notes": "The 211 m glass slab and the 220 m crown follow the two native outlines. Nearby Pemex annexes retain their mapped footprints."
+  },
+  "notes": "The tower's rectangle lies on the mapped outline of way 181713097 (overlap 0.98, no offset), parallel to Marina Nacional with about 20 m between them, and clear of the Pemex annex to the south-west. Its floor was at 2,266.5 m on a hill of rooftops; a new site grade, shaped by INEGI's 5 m terrain model and raised to the surrounding streets, now gives 2,247.1 to 2,247.7 m round the tower, and the floor stands at 2,247.7 m, 0.0 to 0.7 m above it. The foundation reaches 15 m into the ground on both terrains, also as the viewer draws them."
 }

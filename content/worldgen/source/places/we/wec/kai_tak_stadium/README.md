@@ -1,5 +1,7 @@
 # Kai Tak Stadium
 
-Original medium-fi main stadium at the former airport site. The iridescent triangular bowl surrounds a roof opening with two retracted leaves and visible rails. The model includes the immediate stepped threshold.
+The main stadium of Kai Tak Sports Park in Hong Kong, on the site of the old airport, by Populous: a lilac metal shell with a great glass front to the harbour and a roof that opens.
 
-The proposal uses the main stadium map feature and the nominal east-west truss and south harbour axes. Native levels and exact orientation await review.
+The plan follows the outline in OpenStreetMap. Shape, windows and colours come from openly licensed photographs, the roof from the engineers’ published figures. See the [open review](reference-rights/open-review.md).
+
+`node content/worldgen/source/places/we/wec/kai_tak_stadium/models/generate.mjs`

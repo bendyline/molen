@@ -9,39 +9,41 @@
     "longitude": -90.51775,
     "latitude": 14.62695
   },
-  "visualBrief": "Recinos's hilltop theater combines a tall blue sloping stage volume, white sinuous concrete galleries, cantilevered ledges and broad stepped terraces.",
+  "visualBrief": "A wide white theatre on a hill: an arched front with an eye-shaped window band, folded sun hoods and leaning slabs, a low canopy with blue bands over the entrance steps, and a fan roof that climbs to the hall like a volcano. Toward the city the stage house slopes down like the side of a pyramid, blue mosaic above and white below.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Front +Z proposes the eastern Civic Centre approach. Fit the stair axes against topography and paths."
+    "origin": "Plaza level below the middle of the mapped outline",
+    "note": "+Z faces the entrance plaza in the north, +X runs west along the front. The ground falls toward the south."
   },
   "sourceFacts": {
     "openedYear": 1978,
-    "estimatedBuildingWidthMeters": 105,
-    "estimatedBuildingDepthMeters": 83,
-    "estimatedStageVolumeHeightMeters": 36
+    "publishedHeightMeters": 20.3,
+    "modeledHallTopMeters": 20,
+    "modeledRoofCapTopMeters": 22.4,
+    "modeledMastTopMeters": 28.6,
+    "mappedOutlineWidthMeters": 85,
+    "mappedOutlineLengthMeters": 126
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original model over the mapped outline. The front is measured in three public-domain photographs taken from the plaza; the rear follows the words of a published thesis and a newspaper report.",
   "referencePages": [
-    "https://noticias.mcd.gob.gt/2026/06/15/a-48-anos-de-su-inauguracion-el-centro-cultural-miguel-angel-asturias-continua-inspirando-a-generaciones/",
-    "https://biblioteca.usac.edu.gt/tesis/02/02_3392.pdf#page=66",
-    "https://www.prensalibre.com/hemeroteca/de-fuerte-militar-a-centro-cultural/",
+    "https://www.openstreetmap.org/way/608486878",
+    "https://commons.wikimedia.org/wiki/Category:Centro_Cultural_Miguel_%C3%81ngel_Asturias",
+    "https://biblioteca.usac.edu.gt/tesis/02/02_3392.pdf",
     "https://dca.gob.gt/noticias-guatemala-diario-centro-america/un-paseo-por-el-santuario-del-arte/",
-    "https://mapcarta.com/W608486878",
-    "https://whc.unesco.org/en/statesparties/gt/"
+    "https://www.prensalibre.com/hemeroteca/de-fuerte-militar-a-centro-cultural/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -90.51775,
       14.62695
     ],
-    "heading": 1.15,
+    "heading": 3.0107,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/608486878",
     "sourceDocument": "site-reference.json",
-    "note": "Use the separate named main theater building way. Register only the Gran Sala's exterior and immediate podium. Survey which approach is aligned, the uphill terrace levels, retaining boundaries and adjacent venue clearances in World Explorer."
+    "note": "The arched front lies on the mapped front wall and faces the plaza in the north. The base stands 3.2 m above the terrain at the anchor, because the plaza is higher than the middle of the site."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,28 +57,35 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.89
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           },
           "wall": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.86
-          },
-          "tile": {
-            "slot": "trim",
-            "graph": "tile_ceramic",
-            "roughness": 0.82
+            "graph": "plaster_lime",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.8
+            "graph": "plaster_lime",
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "trim": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Painted mosaic",
+            "roughness": 0.7,
+            "metallic": 0
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#ffffff",
-            "roughness": 0.33
+            "localRef": "palette:#fffffe",
+            "name": "Dark glass",
+            "roughness": 0.3,
+            "metallic": 0
           }
         }
       }
@@ -85,100 +94,124 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph shows the sides, the rear or the roof from above. Walls, windows, terraces and the stage wall there follow published words and are estimates in place and size.",
+    "The mosaic of small tiles is drawn as plain color and its pattern on the stage wall is free.",
+    "The plaza with its fountains and sculptures is not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "terraces-and-blue-stage-house",
+      "name": "entrance-front",
       "position": [
-        90,
-        65,
-        124
+        -9,
+        1.8,
+        97
       ],
       "lookAt": [
-        0,
-        15,
-        2
+        -1,
+        8,
+        45
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "curves-and-rear-massing",
+      "name": "eye-window-and-hoods",
       "position": [
-        -88,
-        84,
-        -126
+        -30,
+        1.8,
+        74
       ],
       "lookAt": [
-        0,
-        17,
-        0
+        -25,
+        6,
+        43
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "cantilever-and-arrival",
+      "name": "canopy-and-steps",
       "position": [
-        43,
-        16,
-        78
+        14,
+        2.2,
+        80
+      ],
+      "lookAt": [
+        1,
+        5,
+        52
+      ],
+      "fov": 48
+    },
+    {
+      "name": "fan-roof-from-the-plaza-side",
+      "position": [
+        62,
+        44,
+        104
       ],
       "lookAt": [
         0,
-        13,
-        21
+        6,
+        16
       ],
-      "fov": 52
+      "fov": 42
+    },
+    {
+      "name": "sloping-stage-wall",
+      "position": [
+        -62,
+        44,
+        -104
+      ],
+      "lookAt": [
+        2,
+        5,
+        -14
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    101,
-    36.060001373291016,
-    82.95000076293945
+    86.36661911010742,
+    40.60000038146973,
+    127.9000015258789
   ],
   "actualBounds": {
     "min": [
-      -50,
-      0,
-      -40
+      -42.86661911010742,
+      -12,
+      -62.900001525878906
     ],
     "max": [
-      51,
-      36.060001373291016,
-      42.95000076293945
+      43.5,
+      28.600000381469727,
+      65
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 825,
-    "vertices": 1755,
+    "triangles": 3645,
+    "vertices": 9501,
     "materials": 5,
-    "bytes": 76280,
-    "sha256": "sha256:516abd3a6ddd0bfa9da7bbaafee36d0adac91b5f2475cdbdf8115e9f432cc536"
+    "bytes": 388888,
+    "sha256": "sha256:60d483e99b09016c8557de8d71fd0f8d4deb1c9c3b4194e01693acd19258def8"
   }
 }

@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.azuri_towers_lagos",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:fc19c726ffa42687562e8c992619a2559d7848ef372e58d5617270136ebf9cd6",
+  "sourceHash": "sha256:d69a886807c8ba3fa681a126420ed042077e855ff5d8443070caf13d7b77a3d6",
+  "runtimeHash": "sha256:b5ce1af2a84892c9cb799dccfa6171529f4aad1b61982d82c72f589aa54ba55e",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f016cc444fb883ecd58660d84e672c91fe4ac1a519381cd6ed5fe5c99f609774",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/waterside-podium.png",
+      "shots/three-tower-spacing.png",
+      "shots/frames-and-terraces.png",
+      "shots/stone-portal.png"
+    ],
+    "notes": "The three towers now differ as in the photograph: pale green glass balconies between cream walls, small windows with orange corner stripes, and a plain blue glass wall. The former model had three nearly equal glass towers and the tallest one on the wrong outline. No face is open in the four turntable views, and the railings run on round the northern corner."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:63f20d1ee81544625d86a9c9b4fc48a3c9c7232c2ca297913f612e32943ae978",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/waterside-podium.png",
+      "shots/shared/three-tower-spacing.png",
+      "shots/shared/frames-and-terraces.png",
+      "shots/shared/stone-portal.png"
+    ],
+    "notes": "Cream walls, orange stripes, pale green railings, blue glass and the white podium stay clearly apart in the shared materials. Slabs, posts, windows and the bars of the portal lie clean on their walls in the near frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:828b47d70421771b7430308f993db8488fe30e50cebac132d12d023ecd8c2856",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/waterside-podium.png",
+      "medium-fi/three-tower-spacing.png",
+      "medium-fi/frames-and-terraces.png",
+      "medium-fi/stone-portal.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Each tower can be told from the others at block and skyline distance, at noon and late, in both modes. District keeps every floor and window. The skyline level draws the windows of the southern tower as upright strips, which shows only when it is seen as near as in the transition frame."
+  },
+  "captureReportHash": "sha256:f016cc444fb883ecd58660d84e672c91fe4ac1a519381cd6ed5fe5c99f609774",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The three Azuri towers and their podium: balcony tower with orange stripe and stone portal, cream tower with small windows, blue glass tower with white crown, and the white podium with shops, windows, brown strips and parking decks",
+    "notes": "One open photograph was solved against the mapped outlines; five wall edges agree within 3.7 pixels of 1280. With the published 146 m for the balcony tower it gives 130 m for the southern tower, about 142 m for the glass tower and 21.6 m for the podium deck. The south and west fronts, the podium rim there, the pools and the partly hidden crown of the glass tower are assumed."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "One open photograph from Wikimedia Commons (CC BY-SA 4.0) for shape and color, OpenStreetMap for outlines and parcel, and the text of project pages for height and floors."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:fd2002c7d3c155faf6f19936ea36b3d90e42f0f41f70ad2049486c51fa208057",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:cd4ef870e61401a1c42f87706b115a1822cb5093c9678a395a371a6ccb85ba7e",
+        "bytes": 68600,
+        "gzipBytes": 17285,
+        "triangles": 840,
+        "cpuBytes": 64836,
+        "gpuBytes": 64836,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:3dd8fd0b443dd217392aaf02a3a5880892379dde26d48d4aab5c1bc9044fe3a9",
+        "bytes": 289320,
+        "gzipBytes": 64075,
+        "triangles": 3680,
+        "cpuBytes": 284376,
+        "gpuBytes": 284376,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:9f818645fe8c80fa945e21fc62a43715be3d186cc677171adf695e3e2444a28c",
+        "bytes": 648844,
+        "gzipBytes": 130896,
+        "triangles": 8440,
+        "cpuBytes": 642696,
+        "gpuBytes": 642696,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:bd4d394f8cc4607f44dc32889f2e1b96a8cd4d8e48f10051ac7bfabbf5e68643",
+        "bytes": 1056148,
+        "gzipBytes": 204938,
+        "triangles": 12442,
+        "cpuBytes": 1053120,
+        "gpuBytes": 1053120,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/frames-and-terraces.png, shots/shared/three-tower-spacing.png, medium-fi/stone-portal.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Only the north and east fronts are documented; the other fronts repeat them.",
+    "The podium rim to the south and west and the pools on the deck are assumed.",
+    "The names in OpenStreetMap do not fit the use of the towers seen in the photograph; the model leaves the names open.",
+    "The crown of the glass tower is partly hidden by palm leaves in the photograph."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:fc19c726ffa42687562e8c992619a2559d7848ef372e58d5617270136ebf9cd6",
+    "sourceHash": "sha256:d69a886807c8ba3fa681a126420ed042077e855ff5d8443070caf13d7b77a3d6",
+    "runtimeHash": "sha256:b5ce1af2a84892c9cb799dccfa6171529f4aad1b61982d82c72f589aa54ba55e",
+    "placementHash": "sha256:be138867822e103e2c309951a62669364a3b7612725a2688e6044a5b3eb9ffa6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "azuri.towers.lagos",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:59accf8a6d37669ecfec10aba9af3d646428399ae571feefd1891c93f5ed29d6",
+    "notes": "The three towers stand on their three mapped outlines, all covered completely. The overlap is only 0.32 because the map has no outline for the podium that joins them. The podium stays inside the mapped parcel, about 14 m from the road in the east, and no road or generic building lies inside. The ground floor stands 0.3 to 0.4 m over the open terrain and the walls run at least 0.76 m into the ground on both terrains."
+  }
+}

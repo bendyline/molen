@@ -9,38 +9,39 @@
     "longitude": 75.81549,
     "latitude": 26.89216
   },
-  "visualBrief": "A white marble temple raised on stepped platforms with a tiered temple roof, a tall curved shikhara and a low rounded rear dome.",
+  "visualBrief": "A white marble Hindu temple on a balustraded terrace: a tall curved tower over the sanctum, a stepped pyramid over the hall and a low dome over the entrance, in one row, with pillared porches under stone awnings.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional approach from the temple entry side. The bearing needs site verification.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the street side (west by south), where the main stair and the entrance porch are.",
+    "origin": "Middle of the mapped outline, on the open terrain at the anchor. The terrace floor is 2.3 m above it."
   },
   "sourceFacts": {
-    "domes": 3,
+    "roofs": "Curved tower over the sanctum, stepped pyramid over the hall, dome over the entrance",
     "material": "White marble",
-    "platform": "Elevated terrace at the base of Moti Dungri"
+    "terraceMeters": [
+      72,
+      37.4
+    ]
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original construction in meters, measured on open photographs and the OpenStreetMap outline.",
   "referencePages": [
-    "https://www.tourism.rajasthan.gov.in/birla-temple.html",
-    "https://commons.wikimedia.org/wiki/File:LAXMI_NARAYAN_TEMPLE.._JAIPUR.jpg",
-    "https://commons.wikimedia.org/wiki/File:Birla_Mandir_front.JPG",
-    "https://mapcarta.com/W230927032",
-    "https://whc.unesco.org/en/documents/176277",
-    "https://whc.unesco.org/document/176193",
-    "https://whc.unesco.org/document/123790"
+    "https://www.openstreetmap.org/way/230927032",
+    "https://commons.wikimedia.org/wiki/File:Jaipur-Birla_Mandir-General_View-20131016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jaipur-Birla_Mandir-Torana-20131016.jpg",
+    "https://commons.wikimedia.org/wiki/File:Birla_mandir_jaipur_from_nehru_marg.JPG",
+    "https://commons.wikimedia.org/wiki/File:Birla_Mandir_front.JPG"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       75.81549,
       26.89216
     ],
-    "heading": 1.62,
+    "heading": -1.8178,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/230927032",
     "sourceDocument": "site-reference.json",
-    "note": "OSM way 230927032 is the named temple building. It is south of the inscribed walled city and far from Amber Fort. The ICOMOS assessment includes adjacent Moti Dungri fort in the Jaipur buffer. The temple outline has not been resolved against the precise buffer edge. Keep draft while confirming that edge and the approach direction, grade and neighboring geometry."
+    "note": "The mapped outline, 72 by 37.4 m, is the marble terrace. Its long axis gives the heading; open photographs show the entrance and the main stair at its street end and the tower toward the hill."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,8 +55,8 @@
         "surfaces": {
           "marble": {
             "slot": "wall",
-            "graph": "plaster_lime",
-            "roughness": 0.77
+            "graph": "stone_marble",
+            "roughness": 0.72
           },
           "carving": {
             "slot": "trim",
@@ -64,18 +65,26 @@
           },
           "roof": {
             "slot": "roof",
-            "graph": "plaster_lime",
-            "roughness": 0.8
+            "graph": "stone_marble",
+            "roughness": 0.78
           },
           "stair": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
+            "graph": "stone_limestone_raw",
             "roughness": 0.92
           },
           "shade": {
-            "slot": "wall",
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.92
+            "name": "Shaded opening",
+            "roughness": 0.9
+          },
+          "gilt": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "Gilded finial",
+            "roughness": 0.4,
+            "metallic": 0.5
           }
         }
       }
@@ -84,95 +93,110 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model covers the secular exterior shape, marble plinth and axial stair. Temple grounds, adjacent fort, interior and ritual detail remain separate.",
-    "The three forms and elevated white marble architecture follow tourism and photographic observations. Proportions, stair grade and entry bearing are estimated."
+    "The model covers the temple, its terrace, the street stair with the two memorial pavilions and the landing below. The gardens, the lower street walls and the fort on the hill are left out.",
+    "Lengths and heights were read from two photographs and are right to about one meter. The place of the temple along the terrace is an estimate.",
+    "Figures, carving and window glass are drawn as plain shapes."
   ],
   "qaCameras": [
     {
-      "name": "marble-stair",
+      "name": "garden-side",
       "position": [
-        22,
-        14,
-        65
+        -72,
+        4,
+        6
+      ],
+      "lookAt": [
+        0,
+        11,
+        5
+      ],
+      "fov": 42
+    },
+    {
+      "name": "street-front",
+      "position": [
+        16,
+        4,
+        74
+      ],
+      "lookAt": [
+        0,
+        10,
+        8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "street-corner",
+      "position": [
+        -34,
+        5,
+        60
       ],
       "lookAt": [
         0,
         10,
         4
       ],
-      "fov": 52
+      "fov": 46
     },
     {
-      "name": "three-roof-profiles",
+      "name": "hill-side",
       "position": [
-        58,
-        27,
-        12
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "upper-side",
-      "position": [
-        -39,
-        48,
-        -38
-      ],
-      "lookAt": [
-        0,
-        12,
-        0
-      ],
-      "fov": 54
-    },
-    {
-      "name": "plinth-arrival",
-      "position": [
-        -7,
-        4,
-        43
+        38,
+        34,
+        -52
       ],
       "lookAt": [
         0,
         9,
-        13
+        2
       ],
-      "fov": 66
+      "fov": 48
+    },
+    {
+      "name": "porch-arch",
+      "position": [
+        -3,
+        4.3,
+        36
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        20
+      ],
+      "fov": 58
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    29.399999618530273,
-    29.190000534057617,
-    49.64999961853027
+    37.70000076293945,
+    40.5,
+    83.33000183105469
   ],
   "actualBounds": {
     "min": [
-      -14.699999809265137,
-      0,
-      -22.149999618530273
+      -18.850000381469727,
+      -8,
+      -36.150001525878906
     ],
     "max": [
-      14.699999809265137,
-      29.190000534057617,
-      27.5
+      18.850000381469727,
+      32.5,
+      47.18000030517578
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -182,16 +206,19 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2836,
-    "vertices": 5536,
-    "materials": 5,
-    "bytes": 236556,
-    "sha256": "sha256:57ce385e6607677d75a7ff670412ced0cfa53fda86a16badda899be3c8e7c57d"
+    "triangles": 11216,
+    "vertices": 22192,
+    "materials": 6,
+    "bytes": 937092,
+    "sha256": "sha256:539c0f9d3826b6d04ee0c0688f938b7c6fbd6f4c0f1ad8a49404d429700b457b"
+  },
+  "mediumFiContext": {
+    "groundY": -3.5
   }
 }

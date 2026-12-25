@@ -148,7 +148,7 @@ await emit('scene.json', {
       components: {
         environment: {
           ambient: { sky: '#c4dcec', ground: '#7a7258', intensity: 2 },
-          sun: { direction: [-8, 14, 9], color: '#fff1d8', intensity: 3.5, castShadow: true },
+          sun: { direction: [-8, 14, -9], color: '#fff1d8', intensity: 3.5, castShadow: true },
           background: '#c4dcec',
           toneMapping: 'neutral',
           exposure: 1,

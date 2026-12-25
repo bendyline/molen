@@ -1,7 +1,6 @@
-/** Entire two-storey former Customs House, true central passage and flat-roof museum exterior. */
+/** The former customs house on the Royal Wharf as the Brunei Energy Hub: wings, street lobby, wharf entrance. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
-import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import {
   beam,
   normalFor,
@@ -19,14 +18,25 @@ export const surfaces = {
   door: { slot: 'door', graph: 'metal_painted', roughness: 0.8, metallic: 0.15 },
 };
 const colors = {
-  wall: rgb('e1dfd2'),
+  wall: rgb('e6e0cf'),
   foundation: rgb('b9b7a9'),
-  roof: rgb('9daca8'),
-  trim: rgb('b0c1bf'),
-  window: rgb('536f78'),
-  door: rgb('5e706d'),
+  roof: rgb('cfcbbf'),
+  trim: rgb('d3d0c4'),
+  window: rgb('3d4d52'),
+  door: rgb('6d6b61'),
 };
-export const componentEvidence = [];
+/** Underside of the footings: open terrain falls to 5 m below the model datum on the river side. */
+const footing = -6.1;
+const panelTone = rgb('cfcbbc'),
+  bandTone = rgb('d8d5c7'),
+  grooveTone = rgb('a9a698'),
+  canopyTone = rgb('d9d4c6'),
+  bronze = rgb('a08b69'),
+  turquoise = rgb('35abb0'),
+  glassTone = rgb('42696a'),
+  doorTone = rgb('26393a'),
+  screenTone = rgb('1b2023'),
+  signTone = rgb('3a4a4d');
 function face(o, k, p, n, tint = colors[k]) {
   let a = normalFor(...p);
   if (n && a.reduce((s, v, i) => s + v * n[i], 0) < 0) {
@@ -35,169 +45,11 @@ function face(o, k, p, n, tint = colors[k]) {
   }
   o.addConvexPolygon(k, 'palette:#ffffff', p, a, (q) => [q[0], q[1]], tint);
 }
-function cap(o, k, r, y, up) {
-  const t = new MeshBufferBuilder();
-  if (
-    !t.addCap(
-      k,
-      'palette:#ffffff',
-      r,
-      [],
-      () => y,
-      [0, up, 0],
-      (p) => p,
-      colors[k],
-    )
-  )
-    throw Error('Invalid complete CustomsHouse cap');
-  const m = t.finalize();
-  for (let i = 0; i < m.indices.length; i += 3)
-    face(
-      o,
-      k,
-      Array.from(m.indices.slice(i, i + 3)).map((j) =>
-        Array.from(m.positions.slice(j * 3, j * 3 + 3)),
-      ),
-      [0, up, 0],
-    );
-}
-function polygon(o, k, r, y0, y1) {
-  const sign = Math.sign(
-    r.reduce((s, p, i) => {
-      const q = r[(i + 1) % r.length];
-      return s + p[0] * q[1] - p[1] * q[0];
-    }, 0),
-  );
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length];
-    face(
-      o,
-      k,
-      [
-        [a[0], y0, a[1]],
-        [b[0], y0, b[1]],
-        [b[0], y1, b[1]],
-        [a[0], y1, a[1]],
-      ],
-      [(b[1] - a[1]) * sign, 0, -(b[0] - a[0]) * sign],
-    );
-  }
-  cap(o, k, r, y0, -1);
-  cap(o, k, r, y1, 1);
-}
-export const projectU = (p) => (p[0] - B.center[0]) * B.U[0] + (p[1] - B.center[1]) * B.U[1],
-  at = (u, v, y) => [
+const at = (u, v, y) => [
     B.center[0] + B.U[0] * u + B.V[0] * v,
     y,
     B.center[1] + B.U[1] * u + B.V[1] * v,
   ];
-function clip(r, u, sign) {
-  const out = [],
-    d = (p) => (projectU(p) - u) * sign;
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      A = d(a),
-      C = d(b);
-    if (A >= -1e-8) out.push(a);
-    if (A >= 0 !== C >= 0) {
-      const t = A / (A - C);
-      out.push(a.map((v, k) => v + t * (b[k] - v)));
-    }
-  }
-  return out;
-}
-export const lowerRings = [
-    clip(P.nativeBuildingRing, -P.passage.width / 2, -1),
-    clip(P.nativeBuildingRing, P.passage.width / 2, 1),
-  ],
-  passageRing = clip(clip(P.nativeBuildingRing, -P.passage.width / 2, 1), P.passage.width / 2, -1);
-function strip(o, k, a, b, width, y0, y1) {
-  const dx = b[0] - a[0],
-    dz = b[1] - a[1],
-    l = Math.hypot(dx, dz),
-    n = [-dz / l, dx / l],
-    r = [
-      [a[0] - (n[0] * width) / 2, a[1] - (n[1] * width) / 2],
-      [b[0] - (n[0] * width) / 2, b[1] - (n[1] * width) / 2],
-      [b[0] + (n[0] * width) / 2, b[1] + (n[1] * width) / 2],
-      [a[0] + (n[0] * width) / 2, a[1] + (n[1] * width) / 2],
-    ];
-  polygon(o, k, r, y0, y1);
-}
-export const facadeEvidence = [];
-function opening(o, edge, index, count, storey, lod) {
-  const r = P.nativeBuildingRing,
-    a = r[edge],
-    b = r[(edge + 1) % 4],
-    dx = b[0] - a[0],
-    dz = b[1] - a[1],
-    L = Math.hypot(dx, dz),
-    U = [dx / L, dz / L],
-    N = [U[1], -U[0]],
-    t = (index + 0.5) / count,
-    c = a.map((v, k) => v * (1 - t) + b[k] * t),
-    long = edge % 2 === 0,
-    w = long ? P.windows.width : 2.35,
-    h = P.windows.height,
-    y = P.floor + storey * H.storeyHeight + P.windows.sillAboveFloor;
-  if (storey === 0 && Math.abs(projectU(c)) < P.passage.width / 2 + w / 2 + 0.3) return;
-  const p = (u, Y, d) => [c[0] + U[0] * u + N[0] * d, Y, c[1] + U[1] * u + N[1] * d],
-    normal = [N[0], 0, N[1]];
-  face(
-    o,
-    'window',
-    [p(-w / 2, y, 0.025), p(w / 2, y, 0.025), p(w / 2, y + h, 0.025), p(-w / 2, y + h, 0.025)],
-    normal,
-  );
-  facadeEvidence.push({ edge, storey, index, center: c });
-  if (!lod) return;
-  const frameBar = (u0, Y0, u1, Y1, width) => {
-    if (lod > 1) {
-      beam(o, 'trim', p(u0, Y0, 0.08), p(u1, Y1, 0.08), width, 0.1, colors.trim);
-      return;
-    }
-    const du = u1 - u0,
-      dy = Y1 - Y0,
-      L = Math.hypot(du, dy),
-      x = ((-dy / L) * width) / 2,
-      z = ((du / L) * width) / 2;
-    face(
-      o,
-      'trim',
-      [
-        p(u0 + x, Y0 + z, 0.08),
-        p(u1 + x, Y1 + z, 0.08),
-        p(u1 - x, Y1 - z, 0.08),
-        p(u0 - x, Y0 - z, 0.08),
-      ],
-      normal,
-    );
-  };
-  for (const side of [-1, 1]) frameBar((side * w) / 2, y, (side * w) / 2, y + h, 0.12);
-  for (const Y of [y, y + h]) frameBar(-w / 2, Y, w / 2, Y, 0.12);
-  frameBar(0, y, 0, y + h, 0.08);
-  const blades = [0, 3, 5, P.windows.louvreBlades][lod];
-  for (let j = 0; j < blades; j++) {
-    const Y = y + 0.15 + ((j + 0.5) * (h - 0.3)) / blades,
-      A = p(-w / 2 + 0.1, Y, 0.1),
-      C = p(w / 2 - 0.1, Y, 0.1);
-    beam(o, 'trim', A, C, ((h - 0.3) / blades) * 0.37, 0.15, colors.trim);
-  }
-  if (lod > 1 && storey === 0) {
-    const bars = lod === 2 ? 3 : P.windows.gridBars;
-    for (let j = 1; j <= bars; j++) {
-      const u = -w / 2 + (j * w) / (bars + 1);
-      beam(o, 'door', p(u, y + 0.15, 0.18), p(u, y + h - 0.15, 0.18), 0.045, 0.045, colors.door);
-    }
-    if (lod === 3)
-      for (let j = 0; j < 3; j++) {
-        const Y = y + 0.5 + j * 0.55;
-        beam(o, 'door', p(-w / 2 + 0.1, Y, 0.18), p(w / 2 - 0.1, Y, 0.18), 0.04, 0.04, colors.door);
-      }
-  }
-}
 const glyph = {
   H: [
     [
@@ -334,129 +186,285 @@ const glyph = {
     ],
   ],
 };
-function museumVolume(o, material, u0, u1, v0, v1, y0, y1) {
-  const outline = [[u0,v0], [u1,v0], [u1,v1], [u0,v1]].map(([u,v]) => {
-    const [x,,z] = at(u,v,0);
-    return [x,z];
-  });
-  polygon(o,material,outline,y0,y1);
+/** Half length and half depth of the mapped block in its own axes: u along it, v toward the river. */
+const halfL = B.length / 2,
+  halfD = B.depth / 2;
+const W = P.wings,
+  E = P.lobby,
+  Q = P.wharfEntrance;
+export const componentEvidence = [];
+export const facadeEvidence = [];
+/** A closed box in the axes of the building, without the sides named in `skip`. */
+function block(o, k, [u0, u1], [v0, v1], [y0, y1], tint = colors[k], skip = '') {
+  const c = (u, v, y) => at(u, v, y);
+  const { U, V } = B;
+  const sides = {
+    w: [[c(u0, v0, y0), c(u0, v1, y0), c(u0, v1, y1), c(u0, v0, y1)], [-U[0], 0, -U[1]]],
+    e: [[c(u1, v0, y0), c(u1, v1, y0), c(u1, v1, y1), c(u1, v0, y1)], [U[0], 0, U[1]]],
+    n: [[c(u0, v0, y0), c(u1, v0, y0), c(u1, v0, y1), c(u0, v0, y1)], [-V[0], 0, -V[1]]],
+    s: [[c(u0, v1, y0), c(u1, v1, y0), c(u1, v1, y1), c(u0, v1, y1)], [V[0], 0, V[1]]],
+    b: [[c(u0, v0, y0), c(u1, v0, y0), c(u1, v1, y0), c(u0, v1, y0)], [0, -1, 0]],
+    t: [[c(u0, v0, y1), c(u1, v0, y1), c(u1, v1, y1), c(u0, v1, y1)], [0, 1, 0]],
+  };
+  for (const [name, [points, normal]] of Object.entries(sides))
+    if (!skip.includes(name)) face(o, k, points, normal, tint);
 }
-
-function museumGlass(o,u0,u1,y0,y1,v,side,tint) {
-  face(o,'window',[at(u0,v,y0),at(u1,v,y0),at(u1,v,y1),at(u0,v,y1)],
-    [side*B.V[0],0,side*B.V[1]],tint);
+/** One long or short front as a plane: `a` runs along it, `y` up and `d` out of the wall. */
+function front(side) {
+  const long = side === 'street' || side === 'wharf';
+  const sign = side === 'street' || side === 'west' ? -1 : 1;
+  const point = (a, y, d) =>
+    long ? at(a, sign * (halfD + d), y) : at(sign * (halfL + d), a, y);
+  const axis = long ? B.V : B.U;
+  return { point, normal: [axis[0] * sign, 0, axis[1] * sign] };
 }
-
-function museumEntrance(o,lod) {
-  const glass = rgb('426d6a');
-  const upperGlass = rgb('5a8480');
-  const doors = rgb('324c4a');
-  const display = rgb('263a3d');
-  const sill = P.floor + 0.04;
-  const doorTop = sill + 2.74;
-  const north = -B.depth / 2 - 1.85;
-  const south = B.depth / 2 + 1.20;
-  const northGlass = 8.37;
-  const southGlass = 8.94;
-
-  museumVolume(o,'foundation',-12.5,12.5,north-0.34,-B.depth/2+0.10,P.floor-0.21,P.floor+0.025);
-  museumVolume(o,'foundation',-8.1,8.1,B.depth/2-0.10,south+0.43,P.floor-0.21,P.floor+0.023);
-  museumVolume(o,'roof',-12.56,12.56,north-0.13,-B.depth/2+0.13,northGlass-0.11,northGlass+0.14);
-  museumVolume(o,'roof',-5.85,5.85,north-0.31,-B.depth/2+0.26,9.00,9.24);
-  museumVolume(o,'roof',-8.27,8.27,B.depth/2-0.18,south+0.54,southGlass-0.12,southGlass+0.14);
-  museumVolume(o,'foundation',-8.06,8.06,B.depth/2-0.14,south+0.28,4.25,4.47);
-  for (const u of [-5.37,5.37]) {
-    museumVolume(o,'foundation',u-0.15,u+0.15,north-0.18,north+0.11,sill,9.0);
-  }
-  museumVolume(o,'foundation',-5.53,5.53,north-0.16,north+0.09,8.72,8.93);
-  for (const u of [-3.58,3.58]) {
-    museumVolume(o,'foundation',u-0.11,u+0.11,north-0.22,north+0.11,4.78,8.66);
-  }
-  museumVolume(o,'foundation',-3.79,3.79,north-0.19,north+0.09,4.79,4.99);
-  for (const u of [-7.91,7.91]) {
-    museumVolume(o,'foundation',u-0.13,u+0.13,south-0.10,south+0.14,sill,4.18);
-  }
-
-  for (const [front,side,limit,top] of [[north,-1,12.5,northGlass],[south,1,8.0,southGlass]]) {
-    museumGlass(o,-limit,-1.39,sill,4.23,front,side,glass);
-    museumGlass(o,1.39,limit,sill,4.23,front,side,glass);
-    museumGlass(o,-1.39,1.39,doorTop,4.23,front,side,upperGlass);
-    museumGlass(o,-1.33,-0.045,sill,doorTop-0.08,front-side*0.24,side,doors);
-    museumGlass(o,0.045,1.33,sill,doorTop-0.08,front-side*0.24,side,doors);
-    museumVolume(o,'trim',-1.51,-1.31,front-0.19,front+0.19,sill,doorTop+0.11);
-    museumVolume(o,'trim',1.31,1.51,front-0.19,front+0.19,sill,doorTop+0.11);
-    museumVolume(o,'trim',-1.51,1.51,front-0.19,front+0.19,doorTop+0.063,doorTop+0.25);
-    if(side<0){
-      museumGlass(o,-limit,-3.57,4.27,top-0.12,front,side,upperGlass);
-      museumGlass(o,3.57,limit,4.27,top-0.12,front,side,upperGlass);
-      museumGlass(o,-3.51,3.51,4.93,8.68,front-side*0.025,side,display);
-      museumGlass(o,-3.50,3.50,4.28,4.82,front,side,glass);
-    } else {
-      museumGlass(o,-limit,limit,4.52,top-0.12,front,side,upperGlass);
-    }
-    for(const u of [-limit,limit]){
-      const back = side*(B.depth/2-0.14);
-      const corners = [at(u,front,sill),at(u,back,sill),at(u,back,top-0.11),at(u,front,top-0.11)];
-      const direction = Math.sign(u);
-      face(o,'window',corners,[direction*B.U[0],0,direction*B.U[1]],glass);
-    }
-    for(const u of lod?[-limit,-limit*0.76,-limit*0.48,-limit*0.25,limit*0.25,limit*0.48,limit*0.76,limit]:[-limit,-limit*0.25,limit*0.25,limit]){
-      if(side<0&&Math.abs(u)<3.53)continue;
-      museumVolume(o,'trim',u-0.045,u+0.045,front-0.07,front+0.07,sill,top-0.12);
-    }
-  }
-  componentEvidence.push('museum-era-central-tinted-glazing-and-recessed-public-doors');
+function pane(o, wall, slot, [a0, a1], [y0, y1], d, tint = colors[slot]) {
+  const { point, normal } = wall;
+  face(o, slot, [point(a0, y0, d), point(a1, y0, d), point(a1, y1, d), point(a0, y1, d)], normal, tint);
 }
-
+/** A part that stands out from a front; from far away only its face is drawn. */
+function raised(o, wall, slot, [a0, a1], [y0, y1], d, lod, tint = colors[slot], back = 0) {
+  pane(o, wall, slot, [a0, a1], [y0, y1], d, tint);
+  if (lod < 2) return;
+  const { point, normal } = wall;
+  const along = [point(1, 0, 0), point(0, 0, 0)];
+  const right = along[0].map((v, i) => v - along[1][i]);
+  const quad = (points, n) => face(o, slot, points, n, tint);
+  quad([point(a0, y1, d), point(a1, y1, d), point(a1, y1, back), point(a0, y1, back)], [0, 1, 0]);
+  quad([point(a0, y0, d), point(a1, y0, d), point(a1, y0, back), point(a0, y0, back)], [0, -1, 0]);
+  quad(
+    [point(a1, y0, d), point(a1, y0, back), point(a1, y1, back), point(a1, y1, d)],
+    right.map((v) => v + normal[0] * 0),
+  );
+  quad(
+    [point(a0, y0, d), point(a0, y0, back), point(a0, y1, back), point(a0, y1, d)],
+    right.map((v) => -v),
+  );
+}
+/** The window that fills an upper bay: four panes wide, with a short row on top. */
+function upperWindow(o, wall, center, half, lod) {
+  const [low, high] = W.window;
+  pane(o, wall, 'window', [center - half, center + half], [low, high], 0.03);
+  if (lod === 0) return;
+  const bar = lod === 1 ? 0.05 : 0.035;
+  for (let i = 0; i <= 4; i++) {
+    const a = center - half + (i * half) / 2;
+    raised(o, wall, 'trim', [a - bar, a + bar], [low, high], 0.09, lod);
+  }
+  const rows = lod === 1 ? [W.windowRow] : [low + bar, W.windowRow, high - bar];
+  for (const y of rows)
+    raised(o, wall, 'trim', [center - half, center + half], [y - bar, y + bar], 0.075, lod);
+}
+/** A closed ground-floor bay: a strip window over boards and louvres, or a hooded door with slits. */
+function lowerBay(o, wall, center, half, kind, lod) {
+  const { strip, louvre, hood, slits } = W;
+  if (kind === 'strip') {
+    pane(o, wall, 'window', [center - half, center + half], strip, 0.03);
+    if (lod > 0)
+      for (const i of lod === 1 ? [2] : [1, 2, 3]) {
+        const a = center - half + (i * half) / 2;
+        raised(o, wall, 'trim', [a - 0.035, a + 0.035], strip, 0.08, lod);
+      }
+    raised(o, wall, 'wall', [center - half, center + half], [strip[1] + 0.05, strip[1] + 0.19], 0.13, lod);
+    pane(o, wall, 'door', [center - half, center + half], louvre, 0.03);
+    if (lod > 1)
+      for (let i = 0; i < 4; i++) {
+        const y = louvre[0] + ((i + 0.5) * (louvre[1] - louvre[0])) / 4;
+        raised(o, wall, 'wall', [center - half, center + half], [y - 0.028, y + 0.028], 0.08, lod, panelTone);
+      }
+  } else {
+    raised(o, wall, 'wall', [center - half, center + half], hood, 0.27, lod);
+    for (const share of slits.places) {
+      const a = center + (share - 0.5) * 2 * half;
+      pane(o, wall, 'window', [a - slits.width / 2, a + slits.width / 2], slits.y, 0.03);
+    }
+  }
+  if (lod < 3) return;
+  const [low, high] = kind === 'strip' ? [louvre[1] + 0.03, strip[0] - 0.05] : [P.floor + 0.1, slits.y[0] - 0.1];
+  for (let i = 1; i < 6; i++) {
+    const a = center - half + (i * half) / 3;
+    pane(o, wall, 'wall', [a - 0.012, a + 0.012], [low, high], 0.025, grooveTone);
+  }
+}
+/** The bays of one front between pilasters, without the ones an entrance stands before. */
+function wing(o, side, span, count, clear, kinds, lod) {
+  const wall = front(side);
+  const pitch = (2 * span) / count;
+  const half = pitch / 2 - W.pilasterWidth / 2 - 0.07;
+  for (let i = 0; i <= count; i++) {
+    const a = -span + i * pitch;
+    if (Math.abs(a) < clear) continue;
+    const inset = i === 0 ? W.pilasterWidth / 2 : i === count ? -W.pilasterWidth / 2 : 0;
+    if (lod > 0)
+      raised(
+        o,
+        wall,
+        'wall',
+        [a + inset - W.pilasterWidth / 2, a + inset + W.pilasterWidth / 2],
+        [-0.6, W.soffit],
+        W.pilasterDepth,
+        lod,
+      );
+  }
+  if (lod === 0) {
+    // From far away the windows of one wing join into one dark band under the roof.
+    for (const [a0, a1] of clear ? [[-span, -clear], [clear, span]] : [[-span, span]]) {
+      pane(o, wall, 'window', [a0 + 0.3, a1 - 0.3], W.window, 0.04);
+      pane(o, wall, 'window', [a0 + 0.3, a1 - 0.3], [W.strip[0], W.strip[1]], 0.04);
+    }
+    return;
+  }
+  for (const [a0, a1] of clear ? [[-span, -clear], [clear, span]] : [[-span, span]])
+    raised(o, wall, 'wall', [a0, a1], W.band, 0.15, lod, bandTone);
+  for (let i = 0; i < count; i++) {
+    const center = -span + (i + 0.5) * pitch;
+    if (Math.abs(center) + half < clear) continue;
+    upperWindow(o, wall, center, half, lod);
+    // The bays are counted from the entrance outward, alike on both sides of it.
+    const outward = Math.floor((Math.abs(center) - clear + pitch * 0.5) / pitch);
+    lowerBay(o, wall, center, half, kinds[outward % kinds.length] === 'B' ? 'door' : 'strip', lod);
+    facadeEvidence.push({ side, bay: i, center });
+  }
+}
+/** An entrance box stands higher than the main roof: its plain rear wall shows from the other side. */
+function rearWall(o, half, v, top, sign) {
+  const low = W.soffit;
+  face(
+    o,
+    'wall',
+    [at(-half, v, low), at(half, v, low), at(half, v, top), at(-half, v, top)],
+    [sign * B.V[0], 0, sign * B.V[1]],
+  );
+}
+/** The glass street lobby with its bronze portal, dark screen and four turquoise panels. */
+function streetLobby(o, lod) {
+  const wall = front('street');
+  const { half, depth, top } = E;
+  const v = [-halfD - depth, -halfD + 0.4];
+  const ground = P.floor + 0.03;
+  block(o, 'foundation', [-half - 0.1, half + 0.1], [v[0] - 0.3, v[1]], [footing, ground]);
+  block(o, 'window', [-half, half], v, [ground, top], glassTone, 'sbt');
+  block(o, 'trim', [-half - 0.04, half + 0.04], [v[0] - 0.04, v[1]], [top, top + 0.1], bronze);
+  rearWall(o, half, v[1], top, 1);
+  const bar = (a, y, d = 0.07, tint = bronze) => raised(o, wall, 'trim', a, y, depth + d, lod, tint, depth);
+  for (const [a0, a1] of E.panels) bar([a0, a1], [P.floor + 0.3, top + 0.02], 0.16, turquoise);
+  pane(o, wall, 'window', E.screen.a, E.screen.y, depth + 0.24, screenTone);
+  if (lod > 0) {
+    const thin = lod === 1 ? 0.06 : 0.04;
+    for (const y of E.rails)
+      for (const s of [-1, 1]) {
+        const ends = [s * E.portal[0], s * half].sort((a, b) => a - b);
+        bar(ends, [y - thin, y + thin], 0.06);
+        const inner = [s * E.frame[1], s * E.portal[0]].sort((a, b) => a - b);
+        bar(inner, [y - thin, y + thin], 0.06);
+      }
+    for (const a of E.posts) for (const s of [-1, 1]) bar([s * a - thin, s * a + thin], [ground, top], 0.08);
+  }
+  for (const s of [-1, 1]) {
+    const pair = ([a, b]) => [s * a, s * b].sort((p, q) => p - q);
+    bar(pair(E.portal), [ground, E.canopy.y[0]], 0.5);
+    bar(pair(E.frame), [ground, E.canopy.y[0]], 0.34);
+    bar(pair(E.door), [ground, E.doorTop], 0.3);
+  }
+  bar([-E.portal[1], E.portal[1]], [E.canopy.y[0] - 0.34, E.canopy.y[0]], 0.46);
+  bar([-E.frame[1], E.frame[1]], [E.screen.y[0] - 0.36, E.screen.y[0]], 0.36);
+  bar([-E.door[1], E.door[1]], [E.doorTop - 0.3, E.doorTop], 0.32);
+  pane(o, wall, 'window', [-E.door[0], E.door[0]], [ground, E.doorTop - 0.3], depth + 0.03, doorTone);
+  if (lod > 1) bar([-0.03, 0.03], [ground, E.doorTop - 0.3], 0.09);
+  block(
+    o,
+    'roof',
+    [-E.canopy.half, E.canopy.half],
+    [-halfD - depth - E.canopy.reach, -halfD + 1.2],
+    E.canopy.y,
+    canopyTone,
+  );
+  componentEvidence.push('street lobby: glass, bronze portal, screen, four panels, canopy');
+}
+/** The entrance on the wharf: a deep box of two storeys under two wide flat canopies. */
+function wharfEntrance(o, lod) {
+  const wall = front('wharf');
+  const { half, depth, lower, upper, canopyHalf, reach } = Q;
+  const ground = P.floor + 0.03;
+  const v = [halfD - 0.2, halfD + depth];
+  block(o, 'foundation', [-half - 0.3, half + 0.3], [v[0], v[1] + 0.3], [footing, ground]);
+  block(o, 'window', [-half + 0.12, half - 0.12], [v[0], v[1] - 0.12], [ground, upper[0]], glassTone, 'nbt');
+  block(o, 'wall', [-half, half], v, [lower[1], upper[0]], colors.wall, 'nbt');
+  rearWall(o, half, v[0], upper[0], -1);
+  block(o, 'roof', [-canopyHalf, canopyHalf], [halfD - 0.2, halfD + reach], lower, canopyTone);
+  block(o, 'roof', [-canopyHalf, canopyHalf], [halfD - 1.2, halfD + reach], upper, canopyTone);
+  for (const s of [-1, 1]) {
+    const sides = (a, b) => [s * a, s * b].sort((p, q) => p - q);
+    // The wall beside the wing and the pier at the outer corner of the open ground floor.
+    block(o, 'wall', sides(half - 0.3, half), [v[0], halfD + 1], [ground, lower[0]], colors.wall, 'nt');
+    block(o, 'wall', sides(half - 0.75, half), [v[1] - 0.95, v[1]], [ground, lower[0]], colors.wall, 't');
+    const edge = s * (half + 0.03);
+    const [a, b] = [halfD + 2.3, v[1] - 0.35];
+    const y = Q.glass;
+    face(o, 'window', [at(edge, a, y[0]), at(edge, b, y[0]), at(edge, b, y[1]), at(edge, a, y[1])], [
+      s * B.U[0],
+      0,
+      s * B.U[1],
+    ]);
+    if (lod > 1)
+      for (const t of [0, 1 / 3, 2 / 3, 1]) {
+        const c = a + (b - a) * t;
+        block(o, 'trim', sides(half, half + 0.08), [c - 0.035, c + 0.035], y, bronze, 'bt');
+      }
+  }
+  pane(o, wall, 'window', [-half + 0.4, half - 0.4], Q.glass, depth + 0.03);
+  const thin = lod === 1 ? 0.06 : 0.04;
+  if (lod > 0) {
+    const steps = [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75];
+    for (const t of steps) {
+      const a = t * (half - 0.4);
+      raised(o, wall, 'trim', [a - thin, a + thin], Q.glass, depth + 0.09, lod, bronze, depth);
+      raised(o, wall, 'trim', [a - thin, a + thin], [ground, lower[0]], depth, lod, bronze, depth - 0.12);
+    }
+    const mid = (Q.glass[0] + Q.glass[1]) / 2;
+    raised(o, wall, 'trim', [-half + 0.4, half - 0.4], [mid - thin, mid + thin], depth + 0.08, lod, bronze, depth);
+    raised(o, wall, 'trim', [-half + 0.75, half - 0.75], [E.doorTop, E.doorTop + 0.12], depth, lod, bronze, depth - 0.12);
+  }
+  pane(o, wall, 'window', [-1.4, 1.4], [ground, E.doorTop], depth - 0.08, doorTone);
+  componentEvidence.push('wharf entrance: deep two-storey box, corner piers, two canopies');
+}
+/** Plain letters of the old customs sign, on the wall above the lower wharf canopy. */
 function sign(o, lod) {
+  if (lod < 2) return;
   const h = P.signs.letterHeight,
     w = h * 0.62,
     advance = w * 1.35,
-    text = P.signs.text,
-    start = (-(text.length - 1) * advance) / 2,
-    y = P.passage.top + 0.13,
-    depth = B.depth / 2 + 1.39;
-  if (!lod) return;
+    { text } = P.signs,
+    start = (-(text.length - 1) * advance - w) / 2;
+  const stroke = 0.055;
+  const depth = halfD + Q.depth + 0.07;
   for (let i = 0; i < text.length; i++)
     for (const [a, b] of glyph[text[i]] ?? []) {
-      const point = (p) => at(start + i * advance + p[0] * w, depth, y + p[1] * h);
-      beam(o, 'door', point(a), point(b), 0.026, 0.026, colors.door);
+      const point = (p) => at(start + i * advance + p[0] * w, depth, Q.signBase + p[1] * h);
+      beam(o, 'door', point(a), point(b), stroke, 0.05, signTone);
     }
 }
 export function buildHouse(o, _f, lod = 3) {
   componentEvidence.length = 0;
   facadeEvidence.length = 0;
-  for (const r of lowerRings) {
-    polygon(o, 'foundation', r, P.floor - H.plinthDepth, P.floor);
-    polygon(o, 'wall', r, P.floor, H.upperFloor);
-  }
-  componentEvidence.push(
-    'whole-original-four-control-two-storey-building-both-full-long-facades-and-ends',
+  const u = [-halfL, halfL],
+    v = [-halfD, halfD];
+  block(o, 'foundation', u, v, [footing, P.floor], colors.foundation, 't');
+  block(o, 'wall', u, v, [P.floor, W.soffit], colors.wall, 'bt');
+  block(
+    o,
+    'roof',
+    [-halfL - W.endReach, halfL + W.endReach],
+    [-halfD - W.reach, halfD + W.reach],
+    [W.soffit, W.roofTop],
   );
-  polygon(o, 'wall', P.nativeBuildingRing, P.passage.top, H.wallTop);
-  componentEvidence.push('historic-vehicle-passage-volume-retained-behind-museum-glazing');
-  polygon(o, 'foundation', passageRing, P.floor - 0.14, P.floor);
-  componentEvidence.push('complete-intrinsic-passage-floor-and-lintel-not-a-black-facade-panel');
-  polygon(o, 'roof', P.nativeBuildingRing, H.wallTop, H.roofTop);
-  for (let i = 0; i < 4; i++) {
-    const a = P.nativeBuildingRing[i],
-      b = P.nativeBuildingRing[(i + 1) % 4];
-    strip(o, 'wall', a, b, H.parapetThickness, H.roofTop, H.parapetTop);
-    if (lod)
-      strip(o, 'foundation', a, b, H.parapetThickness + 0.08, H.parapetTop, H.parapetTop + 0.07);
-    strip(o, 'foundation', a, b, 0.15, H.upperFloor - 0.13, H.upperFloor + 0.05);
-  }
-  componentEvidence.push('whole-flat-roof-and-continuous-four-sided-parapet');
-  for (let edge = 0; edge < 4; edge++)
-    for (let storey = 0; storey < 2; storey++)
-      for (let j = 0; j < (edge % 2 === 0 ? H.longFacadeBays : 2); j++)
-        opening(o, edge, j, edge % 2 === 0 ? H.longFacadeBays : 2, storey, lod);
-  componentEvidence.push('both-storeys-all-four-facades-with-estimated-louvre-and-grille-census');
-  museumEntrance(o, lod);
+  componentEvidence.push('mapped block of two storeys under a wide flat roof');
+  wing(o, 'street', halfL, H.longFacadeBays, E.half, W.streetBays, lod);
+  wing(o, 'wharf', halfL, H.longFacadeBays, Q.half, W.wharfBays, lod);
+  for (const side of ['west', 'east']) wing(o, side, halfD, 3, 0, 'ABA', lod);
+  streetLobby(o, lod);
+  wharfEntrance(o, lod);
   sign(o, lod);
-  componentEvidence.push(
-    'plain-original-procedural-exterior-customs-house-replica-lettering-no-copied-sign-art',
-  );
 }
 export const houseSkyline = (o, f) => buildHouse(o, f, 0),
   houseDistrict = (o, f) => buildHouse(o, f, 1),
@@ -481,10 +489,11 @@ export const houseModel = {
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   groundContactBasis: P.sectionBasis,
-  brief: 'The whole former Royal Customs and Excise Building in its 2022–2023 Brunei Energy Hub configuration. The original mapped two-storey shell, flat parapet and louvred wings retain the former customs passage volume behind the museum entrance. Two tinted glazed assemblies enclose the former passage, with separate street and wharf elevations. Glazing measurements, interior envelope, fittings and grade are approximate. The model covers the former Customs House exterior.',
+  brief:
+    'The former Royal Customs and Excise building on the Royal Wharf as the Brunei Energy Hub of 2022 and 2023: a long cream block of two storeys with pilasters, bay-wide windows upstairs, closed panels below and a wide flat roof; a street lobby of glass in bronze frames with a dark screen and four turquoise panels; and a deep entrance box under two canopies on the wharf.',
   camera,
   lookAt: look,
-  portableGroundY: P.floor - H.plinthDepth - 0.04,
+  portableGroundY: P.floor - 0.36,
   mediumFiContext: {
     scale: 1,
     groundY: 0,
@@ -493,18 +502,10 @@ export const houseModel = {
   },
   embeddedCanonicalGraphs: ['stucco', 'concrete_plain', 'metal_painted'],
   qaCameras: [
-    { name: 'whole-customs-house-two-storeys-and-full-flat-roof', position: camera, lookAt: look },
-    {
-      name: 'genuine-central-through-passage-and-customs-sign',
-      position: [12, 8, 28],
-      lookAt: [0, 3.8, 0],
-    },
-    {
-      name: 'whole-rear-facade-and-preserved-louvre-forms',
-      position: [-105, 35, -85],
-      lookAt: look,
-    },
-    { name: 'front-louvre-and-grille-section', position: [31, 5.3, 16], lookAt: [29, 3.6, 0] },
+    { name: 'long-river-front-and-wharf-entrance', position: camera, lookAt: look },
+    { name: 'wharf-entrance-under-two-canopies', position: [21, 6.5, 33], lookAt: [0, 4.4, 9] },
+    { name: 'street-front-with-lobby-and-panels', position: [-14, 5, -42], lookAt: [0, 4.6, -6] },
+    { name: 'wing-bays-along-the-wharf-walk', position: [-36, 2.6, 16], lookAt: [-16, 4.1, 5.5] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `whole-brunei-customs-${reviewLod}`,
@@ -526,5 +527,5 @@ export const houseModel = {
   },
   limitations: P.limitations,
   sourceLicense:
-    'Original procedural entire customs-house/museum exterior under repository license. Exact whole native four-control/2storey building ODbL, independently bound to institutionalQ115946015identity. The colonial shell uses the mapped plan and documented flat roof and passage. Independently licensed Yu Chu Chin exterior photographs from December 2022, February 2023 and January 2026 establish the museum glazing and approaches. The model uses original interpreted geometry without photo pixels or copied graphics. Floors/roof/bay census/fittings/finish/grade explicit estimates. Basic new procedural letter strokes, no copied historic sign artwork, borrowed meshes or texture pixels. No surveyed/photographic/current-world replacement approval.',
+    'Original procedural geometry under the repository license. Mapped outline from OpenStreetMap under ODbL. The photographs of Pangalau (Wikimedia Commons, CC BY-SA 4.0) were read for form and color; no photograph, logo or lettering of the panels is copied.',
 };

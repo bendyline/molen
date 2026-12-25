@@ -1,16 +1,5 @@
 # Geometry review
 
-The limestone galleries and western Light Box cantilever follow the retained museum and four built parts. The reflecting pools flank a grade-fitted bridge that meets the mapped north entrance path. The adjoining buildings, driveway, paths and surrounding streets remain visible.
+Rebuilt on 2026-12-24 from open photographs. The gallery walls had shown a checkerboard of small brown courses without the building's large panels, dark joints and windows; the Light Box stood 5 m above roofs drawn 1.5 to 2.6 m too high and did not hang below them at the cantilever; the pool stood 0.9 m proud of the ground, away from the wall. The mapped plan is unchanged.
 
-The limestone panel patterns, glazing, reflecting-pool contours and tree spacing use representative exterior proportions. The approach preserves the retained paths and uses the published circulation layout.
-
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 453 |
-| district | 701 |
-| street | 1927 |
-| closeup | 3591 |
-
-Source sha256:3b3056c61d81bc089250e1d2eb22faae7839b805447d90f0296ce9fcc5ba6092. Runtime sha256:08d13ff2ff8d47db7e07aa443e1fdb22452f1c66ad66d2f38ab573a674e9d98a.
-
-[Native geographic placement review](native-placement-review.json)
+Sources, licences and estimates are in [reference-rights/open-review.md](reference-rights/open-review.md); the review record is `qa.json`. The [native placement review](native-placement-review.json) of 2026-12-02 shows the earlier model.

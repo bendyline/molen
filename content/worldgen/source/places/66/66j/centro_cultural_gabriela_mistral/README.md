@@ -1,7 +1,7 @@
 # Centro Cultural Gabriela Mistral
 
-Two glazed halls share a serrated canopy and an open passage to Alameda. Perforated weathering-steel screens, pale concrete piers and schematic rooftop solar banks depict the occupied Phase I building.
+Cultural centre on the Alameda in Santiago, built in 1972 and reopened in 2010: a flat roof as deep as a storey, edged in dark perforated steel, on thick concrete columns over closed blocks of weathering steel, with an open plaza between them.
 
-[Site reference](site-reference.json) records the open footprint, proposed orientation and unresolved terrain transition. [Source rights](reference-rights/sources.json) lists the licensed architecture photographs, open data and published facts. Geographic review remains pending.
+OpenStreetMap sets the roof outline, position, heading and both passages. The front on the Alameda follows open photographs; heights are measured against the mapped tower behind. The rear between the passages is simplified.
 
-`node content/worldgen/source/places/66/66j/centro_cultural_gabriela_mistral/models/generate.mjs`
+See [the open review](reference-rights/open-review.md), [site-reference.json](site-reference.json) and [sources.json](reference-rights/sources.json).

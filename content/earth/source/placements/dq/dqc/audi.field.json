@@ -3,13 +3,82 @@
   "title": "Audi Field",
   "asset": "molen.worldgen.structure.audi_field",
   "anchor": [
-    -77.01257,
-    38.8683
+    -77.0125769,
+    38.8683081
   ],
   "heading": 0,
   "orientation": "fixed",
   "datum": "terrain",
-  "status": "draft",
-  "source": "https://mapcarta.com/W910656537",
-  "note": "OSM stadium way 910656537 gives the nominal estate center. +Z south and +X east match the public seating plan compass and north-south pitch. Exact field center, footprint and grade require native alignment. Standard terrain tile 15/9374/12538 is absent locally."
+  "terrainReference": {
+    "anchor": [
+      -77.0125769,
+      38.8692179
+    ],
+    "modelHeight": 0,
+    "basis": "The reference point is the paving north of the bowl between scoreboard and shop. The open lidar survey of 2018 gives 6.4 m there, level with the pitch at 6.3 m, which is model zero. The ground falls to about 4.7 m on 2nd Street in the west and along the southern front, and the foundation reaches 2.6 m below zero."
+  },
+  "bounds": [
+    -77.0135415,
+    38.8674027,
+    -77.0116233,
+    38.8693725
+  ],
+  "status": "preview",
+  "replaceFootprint": true,
+  "groundCutout": {
+    "outline": [
+      [
+        -66.5,
+        -60
+      ],
+      [
+        -62,
+        -74.8
+      ],
+      [
+        -14.2,
+        -75.4
+      ],
+      [
+        -20.5,
+        -94
+      ],
+      [
+        25,
+        -93.5
+      ],
+      [
+        25,
+        -76
+      ],
+      [
+        24,
+        -68
+      ],
+      [
+        24,
+        58
+      ],
+      [
+        -62,
+        58
+      ],
+      [
+        -66.5,
+        52
+      ]
+    ],
+    "basis": "The model draws the pitch and its surround. The open lidar survey of 2018 gives a level field at 6.3 m, while the coarse open terrain stands up to 0.7 m higher at its northern end. The outline runs under the first rows of the stands and inside the walls of the pavilion."
+  },
+  "mapIdentity": {
+    "featureIds": [
+      "910656537"
+    ],
+    "wikidata": "Q5203387",
+    "names": [
+      "Audi Field"
+    ]
+  },
+  "source": "https://www.openstreetmap.org/way/910656537",
+  "note": "OpenStreetMap way 910656537 fixes plan and position; its long sides run along the meridian, so that the model axes are the map axes with +X east and +Z south. Heights come from the open lidar survey of the District of Columbia of 2018."
 }

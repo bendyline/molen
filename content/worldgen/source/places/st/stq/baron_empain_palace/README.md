@@ -1,6 +1,6 @@
 # Baron Empain Palace
 
-The restored Heliopolis palace with a high tapered tower, lower dome, deep arcades, warm carved exterior and ornamental rooftop pavilion.
+The restored Heliopolis palace in terracotta and carved stone: a high ribbed tower on the west corner, a low garden dome, two floors of open galleries on a raised basement, a great arch over the street entrance and two roof pavilions with bell pinnacles.
 
 ![Molen preview](preview.png)
 
@@ -8,10 +8,12 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Baron Empain Palace](https://qualla.com/baron-empain-palace/)
 
-The 2024 reconstruction follows the restored garden elevation and exact outer mapped perimeter. Minor fenestration and the unphotographed northwest decoration are estimates.
+The garden side, the street side, the tower and the roof follow open photographs of 2020, 2024 and 2025. The northeast side and the back rooms of the galleries are estimates in the same rhythm.
 
-Carved relief is represented by simplified molded bands, piers, corbels, panels and finials. Gardens, freestanding statuary and interiors are outside the structure scope.
+Carved figures and reliefs are simplified to piers, cups, bands, corbels and finials. The raised garden terraces, their balustrades and statues are not part of the model, so the street stair starts at garden level.
 
-Ground controls come from the independent GEDTM30 bare-earth window. The original Terrarium field remains unchanged and can obscure the palace on hosts that use that coarse surface raster.
+The mapped outline draws the tower 6 m wide. The photograph shows a hall of about 8.6 m under it with porches in front, and a round stair bay on the southwest side; the model follows the photograph there.
 
-Build: `node content/worldgen/source/places/st/stq/baron_empain_palace/models/generate-baron-empain-palace.mjs`. Add `--check` to verify exact regeneration. 17776 triangles; 5 materials; no embedded photographs.
+A site grade gives the palace its ground at 59.6 m. The raw terrain here is a blurred model of the roofs around the garden.
+
+Build: `node content/worldgen/source/places/st/stq/baron_empain_palace/models/generate-baron-empain-palace.mjs`. Add `--check` to verify exact regeneration. 25456 triangles; 5 materials; no embedded photographs.

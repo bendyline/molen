@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.spanish_steps_rome",
-  "inputHash": "sha256:2e34b4c5eca5876ac51b1b37d0336f5be73f2e07c1724729480240db4d303a54",
+  "inputHash": "sha256:c324b15b1e8dddbd19f4f27756f471e8611e08d9cf17b92f13c5458495d72114",
+  "sourceHash": "sha256:dd6b785bc370175f45a281609f95d391c0db750d4bc7d1973bbcf776b808b1f0",
+  "runtimeHash": "sha256:7ab0b2842e173d9ca1a7c63385ca12a474ea114869024d5ae2f4eef4dd8f7539",
   "placementHash": "sha256:05cdcbbf84b3c53a9ec59a8a0bba3a21441001e8fa9b43c9466392381d3ec5e8",
   "entry": {
     "id": "spanish.steps.rome",
@@ -523,5 +525,143 @@
     "source": "https://www.openstreetmap.org/",
     "note": "The anchor lies on the middle terrace; the heading runs down the stair to the Barcaccia. The outline takes in the stair, the obelisk's terrace and the church, and leaves the convent, the Palazzetto and the houses beside the stair. One grade with a profile restores the bank under the stair. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "spanish.steps.rome",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "spanish.steps.rome",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -63.6,
+    "baseElevation": 31.5,
+    "groundAtAnchor": 42.23,
+    "siteGrades": [
+      "Spanish Steps, Rome"
+    ],
+    "planM2": 4117,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.295,
+      "modelOutsideMapped": 0.7,
+      "centroidOffsetM": 49.2,
+      "buildings": [
+        {
+          "osm": "way/54044477",
+          "id": 35184426133309,
+          "areaM2": 1253,
+          "covered": 0.98
+        },
+        {
+          "osm": "relation/541124",
+          "id": 52776558674372,
+          "areaM2": 3272,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/202079171",
+          "id": 35184574168003,
+          "areaM2": 269,
+          "covered": 0.04
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184398873710,
+        "osm": "way/26784878",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184426660873,
+        "osm": "way/54572041",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 19
+      },
+      {
+        "id": 35184574199254,
+        "osm": "way/202110422",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 49
+      },
+      {
+        "id": 35184377038481,
+        "osm": "way/4949649",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 150
+      },
+      {
+        "id": 35184396187274,
+        "osm": "way/24098442",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 72
+      },
+      {
+        "id": 35184426660867,
+        "osm": "way/54572035",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 55
+      },
+      {
+        "id": 35184574199256,
+        "osm": "way/202110424",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35185608199258,
+        "osm": "way/1236110426",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184399768442,
+        "osm": "way/27679610",
+        "kind": "crossing",
+        "level": "ground",
+        "insideM": 11
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.05,
+      "gapP95": -0.92,
+      "gapMax": -0.03,
+      "zeroMin": -25.77,
+      "zeroP50": -21.18,
+      "zeroMax": 0.29,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 31.5,
+      "groundAtAnchor": 42.23,
+      "gapP50": -4.93,
+      "gapMax": -0.03,
+      "zeroMin": -25.36,
+      "zeroP50": -20.8,
+      "zeroMax": 0.29,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The stair lies on the mapped steps between Piazza di Spagna and the church, the fountain on its mapped basin, and the church covers 98 percent of its mapped outline, way 54044477. The overlap measure of 0.3 is low only because the stair is not a mapped building. With the corrected site grade \"Spanish Steps, Rome\" the drawn ground covers none of the 8800 one-metre cells of the model; before, it lay up to 0.42 m over a strip of the upper landing. No wall or step ends above the drawn ground on the planet or the regional terrain; the smallest depth is 0.24 m, 33 m east and 12 m south of the anchor. No generic building is left inside. The mapped steps and footways run on the stair itself."
 }

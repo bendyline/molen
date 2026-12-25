@@ -1,0 +1,92 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.qeysarieh_bazaar_isfahan",
+  "inputHash": "sha256:c621e23a25f89eac15b479be26b4624ecb27bddb3bb58f17d69a6fce30be675c",
+  "sourceHash": "sha256:72e882f4a2430a303050c00959d06b81a72c1f1acd5336eb6a11f3b1d168fc75",
+  "runtimeHash": "sha256:8f0948e5b289e1ae28405280c15d55140aa883bd095664d1d7bf4ac2315e8960",
+  "placementHash": "sha256:9346d6f575ad28c8e7a343e9f5089bb1aeaf917f821493563e9e61368194051b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "qeysarieh-bazaar-isfahan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "qeysarieh-bazaar-isfahan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 1572.5,
+    "groundAtAnchor": 1572.5,
+    "siteGrades": [
+      "Bazaar quarter north of Naqsh-e Jahan Square, Isfahan",
+      "Naqsh-e Jahan Square with the Shah Mosque, Isfahan"
+    ],
+    "planM2": 12114,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.966,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "relation/3366393",
+          "id": 52776561499641,
+          "areaM2": 11705,
+          "covered": 1
+        },
+        {
+          "osm": "way/384856909",
+          "id": 35184756945741,
+          "areaM2": 1872,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/384856915",
+          "id": 35184756945747,
+          "areaM2": 2356,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184756945826,
+        "osm": "way/384856994",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 73
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.5,
+      "gapP95": -0.5,
+      "gapMax": -0.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1572.5,
+      "groundAtAnchor": 1572.5,
+      "gapP50": -0.5,
+      "gapMax": -0.5,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The bazaar lies on its mapped outline, relation 3366393, with an overlap of 0.966, and the portal faces south to Naqsh-e Jahan Square. A site grade now makes the ground level at 1572.5 m under the whole building; before, the elevation data held the roofs and buried the outer sides by 2.2 m at the median and up to 6 m. Every wall ends 0.5 m deep in the ground on both elevation sets, the portal and the north exit open 0.2 m above the ground, and the covered passage in the north continues at the same floor height, 2 cm behind the exit. Nothing mapped stays inside. The height is now fixed at 1572.5 m instead of being read from the terrain, because the viewer reads such a reference before the site grade; the fit was measured again and is the same (zero 0 to 0 m, largest gap -0.5 m)."
+}

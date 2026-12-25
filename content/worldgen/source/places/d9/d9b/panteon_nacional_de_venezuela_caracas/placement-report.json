@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.panteon_nacional_de_venezuela_caracas",
+  "inputHash": "sha256:1bbfb08b7740b7c0ccbed257669adb0f6353f12c44e948066416a0a4eca339b5",
+  "sourceHash": "sha256:39f6f1b7574df8c573317c374f9b16eeeacfd8c56cd2a052129470509f4d7c8b",
+  "runtimeHash": "sha256:ec0ed27006091c506529092fac7c60f44d1597e78a222ba86e2900127db210f6",
+  "placementHash": "sha256:2849ac6fb1ce3cda252fe3189f38ea5fe7ea91d786392ba67ea5193a47d9e51f",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "panteon.nacional.de.venezuela.caracas",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "panteon.nacional.de.venezuela.caracas",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -12.6,
+    "baseElevation": 952.3,
+    "groundAtAnchor": 949.33,
+    "siteGrades": [],
+    "planM2": 2976,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.937,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 1.5,
+      "buildings": [
+        {
+          "osm": "way/253790141",
+          "id": 35184625878973,
+          "areaM2": 2790,
+          "covered": 1
+        },
+        {
+          "osm": "way/451195292",
+          "id": 35184823284124,
+          "areaM2": 333,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/366320332",
+          "id": 35184738409164,
+          "areaM2": 2220,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.35,
+      "gapP95": -1.59,
+      "gapMax": -1.28,
+      "zeroMin": -2,
+      "zeroP50": 1.97,
+      "zeroMax": 7.84,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 952.3,
+      "groundAtAnchor": 946.49,
+      "gapP50": -4.88,
+      "gapMax": -0.68,
+      "zeroMin": -0.68,
+      "zeroP50": 3.8,
+      "zeroMax": 8.44,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 253790141 with an overlap of 0.94; what reaches past it are the steps on the plaza. The drive on the west side passes close to the south-west corner without crossing. The white mausoleum behind and the small buildings on the east stay mapped buildings. No part of the rim hangs free on either terrain; the ground falls about ten metres from the rear to the south, so the steps run deep into it."
+}

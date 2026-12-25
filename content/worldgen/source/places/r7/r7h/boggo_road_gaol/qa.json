@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.boggo_road_gaol",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-20",
   "reviewedBy": "Codex",
   "inputHash": "sha256:a772381d8293af56f7594e468023581a4373da945737138290d7851e96ec2d84",
@@ -69,24 +69,19 @@
   },
   "captureReportHash": "sha256:4ac20ec8632392fbf77421e6e06d6daadf3436b3cb11030b6a65865de7729711",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:46fcd324c995f385df2716cebca417e6f7a9432f265c427157bd98c4f9e7b31c",
-    "mapGeometryHash": "sha256:737a824fc3fea4275e74c1ef5d9b3e44c0effc8255d5ae58df64b2be89514399",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:02edec9dad0c969795b80e265067e3303d7646f28e8a656704abb0a793b5b91c",
-      "descriptorHash": "sha256:9be6251ed293925498296e987ec787f504c89b1a6479688a07bee0235c48a3a6",
-      "heightfieldHash": "sha256:2baac8e225795acc653ef5a67a0fc52f0fca2279a6828f099d6f93b5a39a08a2",
-      "providerDatumMeters": 36.6026,
-      "scopedRelativeRangeMeters": [
-        -9.5241,
-        3.0498
-      ],
-      "rangeBasis": "Whole independently acquired240m field,161x161 samples at1.5m;25921 samples from two original Terrarium tiles. Fixed western approach[30.462559308045734,48.310764444045375] chosen before terrain and geometry. Original grid02edec9dad0c969795b80e265067e3303d7646f28e8a656704abb0a793b5b91c and height PNG2baac8e225795acc653ef5a67a0fc52f0fca2279a6828f099d6f93b5a39a08a2 unchanged, without fitting or flattening. Provider composite resolution is not survey accuracy; wall foot, floor, threshold and host contact remain unverified."
-    },
+    "inputHash": "sha256:39a94899614cde0fb0b4e25ba7dcd7f62317c7c462d15f67d69db0cd4d1a25fa",
+    "sourceHash": "sha256:9b3b036234dedadb2cf072eb35c1dbb1d61ea7413917b395dfbe5c08a008be06",
+    "runtimeHash": "sha256:757e97cc6c4c9931fffcfd6b014ae7beec2adba450a905343146af19183be287",
+    "placementHash": "sha256:0dbe6a223b4c6ac65c0df931a9410cdaa515bf62c9469e57a9d4b6ea6101f481",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "boggo-road-gaol",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original named property way35841181/Q4937584 retains all34 nonduplicate vertices as an identity boundary only. Actual brick wall way1563719295 retains all19 vertices. All seven current building/roof footprints retain their full native4/4/4/6/8/4/12 vertices and positions. Actual western wall edge5to6 establishes heading-1.7647581634901301rad at anchor[153.02879034411765,-27.494977773529413]; southwest booth follows the mapped rounded corner. Modern Boggo Road Village and Ecosciences buildings are excluded. Active geographic preview uses fixed orientation, elevation0 and replaceFootprint=false, with independent terrain reference. Exact ground contact and architectural vertical dimensions are approximate."
+    "report": "placement-report.json",
+    "reportHash": "sha256:db914236bda8f887bd7e62e05da38125eac21f5e99afbd08d6597169903699c4",
+    "notes": "The published tiles draw the walled yard as one solid block (way 35841181, about 5,500 m2) with six buildings inside it. With the simple setting only half of that block went, so a building cutout on its outline takes all of it: the model shows the brick wall, the open yards, the three cell blocks (ways 1002265560, 1002265561, 1002265565), two auxiliary blocks, the shelter and the northern block. The strip of the grounds outside the wall in the north-east becomes open ground; OpenStreetMap has no building there today. Position and direction fit, the western wall lies about 3 m outside the old outline. The ground does not fit: the site falls from west to east, and the eastern wall, the cell blocks and the northern block are 0.4 to 2.9 m free over more than 400 m of rim on the planet terrain, up to 1.9 m on the regional one. The foundations should go about 3 m deeper."
   },
   "fidelityReview": {
     "target": "medium-fi",

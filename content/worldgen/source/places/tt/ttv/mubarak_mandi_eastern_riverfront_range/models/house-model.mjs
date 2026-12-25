@@ -265,7 +265,7 @@ export const houseModel = {
   mediumFiContext: {
     scale: 1,
     groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    terrain: { descriptor: 'terrain-placed.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   embeddedCanonicalGraphs: ['plaster_lime', 'stone_limestone_raw', 'concrete_plain', 'wood_plain'],
   qaCameras: [

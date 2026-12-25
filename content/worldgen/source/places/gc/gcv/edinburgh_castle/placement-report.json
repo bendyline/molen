@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.edinburgh_castle",
-  "inputHash": "sha256:c1f9ee3db87e5c7844dc0239c114cea3391e4e04a25fdcc59807d1601ffce674",
-  "placementHash": "sha256:2eaa35cf1dd225095677e4f2826273793459e5e55db654508996b3976d777cea",
+  "inputHash": "sha256:c86be3de0f5586435e963176a0bc10ae7b0ad80a5c1506b2ed091fcf5e6207d4",
+  "sourceHash": "sha256:6fcdb75a9e099cf9300d5396f1dc8af2df771add40810557f6ef834584ec7f82",
+  "runtimeHash": "sha256:5b046dbd76e078174c0436a38357037d125c4d7d737ac8a5ca7bd72a9978c5cb",
+  "placementHash": "sha256:3ddf1511e28954453e48ebade19f1591c2feadd1cc7cacb19d2f165d8b69aa42",
   "entry": {
     "id": "edinburgh.castle",
     "title": "Edinburgh Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q212065",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "groundCutout": {
       "outline": [
         [
@@ -472,7 +474,197 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://api.openstreetmap.org/api/0.6/map?bbox=-3.205,55.947,-3.196,55.952",
-    "note": "Fresh exact-Q212065 precinct way4301292 and116individual mapped parts match original coordinates within1.7mm. Native+X76.35deg follows the east gate/esplanade;+Z166.35deg faces southern palace/barracks. Whole-precinct replacement is disabled. Retained Scottish Public Sector LiDAR Phase5OGL3 bare-earth0.5mF32 crop and OSTN15 grid conversion establish a3m native relative fixture. Y0 references the east gate[106.54,-25.61],source height111.547m,used relatively; no absolute vertical datum is asserted. CrownSquare floor20m,chapel21.8m,NewBarracks11m,HospitalSquare3.8m and Portcullis7m are photographic working elevations adjusted to this evidence,not a floor survey. Separate foundations extend beneath slopes; the model supplies defensive masonry but no second CastleRock hill. Host must supply fine terrain. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh exact-Q212065 precinct way4301292 and116individual mapped parts match original coordinates within1.7mm. Native+X76.35deg follows the east gate/esplanade;+Z166.35deg faces southern palace/barracks. The mapped castle buildings under the model are replaced; the precinct way itself is no building. Retained Scottish Public Sector LiDAR Phase5OGL3 bare-earth0.5mF32 crop and OSTN15 grid conversion establish a3m native relative fixture. Y0 references the east gate[106.54,-25.61],source height111.547m,used relatively; no absolute vertical datum is asserted. CrownSquare floor20m,chapel21.8m,NewBarracks11m,HospitalSquare3.8m and Portcullis7m are photographic working elevations adjusted to this evidence,not a floor survey. Separate foundations extend beneath slopes; the model supplies defensive masonry but no second CastleRock hill. Host must supply fine terrain. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "edinburgh.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "edinburgh.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -13.7,
+    "baseElevation": 98.06,
+    "groundAtAnchor": 88.34,
+    "siteGrades": [],
+    "planM2": 13247,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.538,
+      "modelOutsideMapped": 0.45,
+      "centroidOffsetM": 8.4,
+      "buildings": [
+        {
+          "osm": "way/41294347",
+          "id": 35184413383179,
+          "areaM2": 1186,
+          "covered": 1
+        },
+        {
+          "osm": "way/934778550",
+          "id": 35185306867382,
+          "areaM2": 1094,
+          "covered": 1
+        },
+        {
+          "osm": "way/290611982",
+          "id": 35184662700814,
+          "areaM2": 769,
+          "covered": 1
+        },
+        {
+          "osm": "way/467503845",
+          "id": 35184839592677,
+          "areaM2": 681,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/41299976",
+          "id": 35184413388808,
+          "areaM2": 617,
+          "covered": 0.89
+        },
+        {
+          "osm": "way/467503849",
+          "id": 35184839592681,
+          "areaM2": 509,
+          "covered": 1
+        },
+        {
+          "osm": "way/511343921",
+          "id": 35184883432753,
+          "areaM2": 512,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/53532876",
+          "id": 35184425621708,
+          "areaM2": 437,
+          "covered": 1
+        },
+        {
+          "osm": "way/1362947349",
+          "id": 35185735036181,
+          "areaM2": 434,
+          "covered": 1
+        },
+        {
+          "osm": "way/934552941",
+          "id": 35185306641773,
+          "areaM2": 383,
+          "covered": 1
+        },
+        {
+          "osm": "way/41299975",
+          "id": 35184413388807,
+          "areaM2": 491,
+          "covered": 0.77
+        },
+        {
+          "osm": "way/41299978",
+          "id": 35184413388810,
+          "areaM2": 372,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184924955802,
+        "osm": "way/552866970",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 8
+      },
+      {
+        "id": 35184396060141,
+        "osm": "way/23971309",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 29
+      },
+      {
+        "id": 35184396060202,
+        "osm": "way/23971370",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 64
+      },
+      {
+        "id": 35184577065407,
+        "osm": "way/204976575",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 267
+      },
+      {
+        "id": 35184577065408,
+        "osm": "way/204976576",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 9
+      },
+      {
+        "id": 35184662700753,
+        "osm": "way/290611921",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 78
+      },
+      {
+        "id": 35184677062339,
+        "osm": "way/304973507",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35184693939016,
+        "osm": "way/321850184",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184883432744,
+        "osm": "way/511343912",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 14.11,
+      "gapP95": 27.05,
+      "gapMax": 32.39,
+      "zeroMin": -1.03,
+      "zeroP50": 11.6,
+      "zeroMax": 23.26,
+      "floatingRimShare": 0.91
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 97.18,
+      "groundAtAnchor": 88.44,
+      "gapP50": 13.59,
+      "gapMax": 31.8,
+      "zeroMin": -1.4,
+      "zeroP50": 10.95,
+      "zeroMax": 25.12,
+      "floatingRimShare": 0.91
+    }
+  },
+  "notes": "All mapped castle buildings and parts that the model shows now go (some sixty, among them the New Barracks, the Royal Palace, the Great Hall and the War Memorial); without that every one of them stood inside its modeled twin. A few small sheds that the model does not show go with them because they touch its walls: the largest is way 761574427 with 71 m2 on the northern terrace. The buildings below the esplanade gate stay. The plan is right (outlines agree, centre 8 m off only because of the walls), but the ground is not: both terrains smooth the Castle Rock away. The base is taken at the east gate, 98.1 m, and the terrain under the upper ward lies 9 to 15 m lower, so 91% of the rim floats, half of it by more than 14 m and at most 32 m. The survey named in the record gives 111.5 m at the east gate and about 131 m in Crown Square."
 }

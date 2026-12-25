@@ -15,7 +15,7 @@ const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, imp
 const plan = read('plan-controls'),
   s = plan.section;
 const {
-  polygons: [, , southwest],
+  polygons: [, , chapelPlan],
   centerlines: [retaining],
 } = read('map-frame').geometry;
 const terrain = read('terrain-grid');
@@ -38,7 +38,8 @@ const c = Object.fromEntries(
     soil: '8c8875',
     moss: '85876a',
     iron: '4b4c44',
-    cross: 'bbb8aa',
+    marble: 'c4bfb1',
+    paving: 'a7a195',
   }).map(([name, hex]) => [name, rgb(hex)]),
 );
 const white = 'palette:#ffffff',
@@ -47,6 +48,8 @@ const white = 'palette:#ffffff',
 const p3 = ([x, z], y) => [x, y, z];
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const [arenaX, arenaZ] = s.arenaCenter;
+/** Meters the free-standing walls go on below their sampled foot, for terrain that lies lower. */
+const footing = 0.9;
 
 function face(out, slot, points, expected, tint) {
   let normal = normalFor(...points);
@@ -86,16 +89,17 @@ function ground([x, z]) {
   );
 }
 
-function wallStrip(out, a, b, low, high, depth, slot, tint, lod, coursed = false) {
+function wallStrip(out, a, b, low, high, depth, slot, tint, lod, coursed = false, dig = 0) {
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const normal = [(b[1] - a[1]) / length, 0, (a[0] - b[0]) / length];
   const A = (y, inset = 0) => [a[0] - normal[0] * inset, y, a[1] - normal[2] * inset];
   const B = (y, inset = 0) => [b[0] - normal[0] * inset, y, b[1] - normal[2] * inset];
-  face(out, slot, [A(low[0]), B(low[1]), B(high[1]), A(high[0])], normal, tint);
+  const foot = low.map((y) => y - dig);
+  face(out, slot, [A(foot[0]), B(foot[1]), B(high[1]), A(high[0])], normal, tint);
   face(
     out,
     slot,
-    [A(low[0], depth), A(high[0], depth), B(high[1], depth), B(low[1], depth)],
+    [A(foot[0], depth), A(high[0], depth), B(high[1], depth), B(foot[1], depth)],
     normal.map((v) => -v),
     tint,
   );
@@ -115,18 +119,134 @@ function wallStrip(out, a, b, low, high, depth, slot, tint, lod, coursed = false
   }
 }
 
-function retainingWall(out, lod) {
-  const parts =
+/** The cut end of a wall that runs from `a` to `b`, at the end `p`. */
+function wallEnd(out, a, b, p, low, high, depth) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const back = [(a[1] - b[1]) / length, (b[0] - a[0]) / length];
+  const q = [p[0] + back[0] * depth, p[1] + back[1] * depth];
+  const way = p === a ? -1 : 1;
+  face(
+    out,
+    'rubble',
+    [p3(p, low), p3(q, low), p3(q, high), p3(p, high)],
+    [(way * (b[0] - a[0])) / length, 0, (way * (b[1] - a[1])) / length],
+    c.rubble,
+  );
+}
+
+/** The same mesh sink with everything turned about [x, z], so that +Z looks along `inward`. */
+function turned(out, [x, z], [nx, nz]) {
+  const spin = ([a, y, b]) => [a * nz + b * nx, y, b * nz - a * nx];
+  const move = ([a, y, b]) => {
+    const [u, , v] = spin([a - x, y, b - z]);
+    return [x + u, y, z + v];
+  };
+  const pass = (name) => (slot, ref, points, normal, uv, color) =>
+    out[name](slot, ref, points.map(move), spin(normal), uv, color);
+  return Object.fromEntries(
+    ['addTriangle', 'addQuad', 'addConvexPolygon'].map((name) => [name, pass(name)]),
+  );
+}
+
+/**
+ * Three arched openings in the wall: a wide open one and a narrow one in the west, and one with a
+ * dark door in the southeast. The views of 1950, 2017 and 2026 were fitted to the mapped chapel and
+ * wall; the openings stand where those sight lines meet the wall, good to about 5 m.
+ */
+const wallArches = [
+  {
+    at: [29.3, -37.5],
+    inward: [-0.849, 0.529],
+    width: 2.9,
+    spring: 1.2,
+    crown: 2.6,
+    over: 0.75,
+    open: true,
+  },
+  {
+    at: [33.7, -27.2],
+    inward: [-0.942, 0.335],
+    width: 1.25,
+    spring: 1.32,
+    crown: 1.95,
+    over: 0.76,
+    open: true,
+  },
+  { at: [-8.0, -40.2], inward: [0.799, 0.601], width: 2.6, spring: 1.8, crown: 3.1, over: 0.43 },
+];
+/** Where the approach from the northeast comes in through a break in the wall. */
+const northBreak = { at: [10.4, 33.4], reach: 2.1 };
+
+/** The mapped wall, and the unmapped western quarter carried on along the same oval. */
+function wallLines(lod) {
+  const steps = [4, 9, 13, 18][lod];
+  const quarter = Array.from({ length: steps + 1 }, (_, i) => {
+    const t = (-(5 + (77.5 * i) / steps) * Math.PI) / 180;
+    return [9.85 + 27 * Math.cos(t), -8.4 + 41.9 * Math.sin(t)];
+  });
+  const mapped =
     lod === 0 ? retaining.filter((_, i) => i % 2 === 0 || i === retaining.length - 1) : retaining;
+  const gaps = [northBreak, ...wallArches.map((a) => ({ at: a.at, reach: a.width / 2 + 0.4 }))];
+  const lines = [];
+  for (const points of [mapped, [...quarter.toReversed(), retaining[0]]]) {
+    let line = [points[0]];
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1],
+        b = points[i],
+        length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const cuts = gaps
+        .flatMap(({ at, reach }) => {
+          const along = ((at[0] - a[0]) * (b[0] - a[0]) + (at[1] - a[1]) * (b[1] - a[1])) / length;
+          const away =
+            Math.abs((at[0] - a[0]) * (b[1] - a[1]) - (at[1] - a[1]) * (b[0] - a[0])) / length;
+          if (away >= reach) return [];
+          const half = Math.sqrt(reach * reach - away * away);
+          const from = Math.max(0, along - half),
+            to = Math.min(length, along + half);
+          return from < to ? [[from / length, to / length]] : [];
+        })
+        .sort((x, y) => x[0] - y[0]);
+      for (const [from, to] of cuts) {
+        if (from > 0) line.push(mix(a, b, from));
+        if (line.length > 1) lines.push(line);
+        line = to < 1 ? [mix(a, b, to)] : [];
+      }
+      if (cuts.at(-1)?.[1] !== 1) line.push(b);
+    }
+    if (line.length > 1) lines.push(line);
+  }
+  return lines;
+}
+
+function retainingWall(out, lod) {
+  for (const parts of wallLines(lod)) wallRun(out, parts, lod);
+  for (const { at, inward, width, spring, crown, over, open } of wallArches) {
+    const depth = 1.25,
+      center = [at[0] + inward[0] * 0.4, at[1] + inward[1] * 0.4];
+    const local = turned(out, center, inward);
+    arch(local, ...center, width, -0.4, spring, crown, depth, lod, !open, footing, over);
+  }
+}
+
+function wallRun(out, parts, lod) {
   const base = (p) => Math.min(s.arenaFloor - 0.23, ground(p) - 0.35);
+  // Over the grass about 2.2 m in the north, 3.3 m beside the arches and 2.1 m at the southern
+  // entrance, read from the fitted views.
+  const share = (v) => Math.min(1, Math.max(0, v));
   const height = (p, i) =>
-    Math.max(s.retainingCrown - 0.55, ground(p) + 0.83) + (((i * 11) % 9) - 4) * 0.072;
+    ground(p) +
+    2.2 +
+    1.1 * share((30 - p[1]) / 57) -
+    1.2 * share((-40 - p[1]) / 10) +
+    (((i * 11) % 9) - 4) * 0.036;
   for (let i = 1; i < parts.length; i++) {
     const a = parts[i - 1],
       b = parts[i];
     const lo = [base(a), base(b)],
       hi = [height(a, i - 1), height(b, i)];
-    wallStrip(out, a, b, lo, hi, 0.79, 'rubble', i % 5 ? c.wall : c.rubble, lod, true);
+    wallStrip(out, a, b, lo, hi, 0.79, 'rubble', i % 5 ? c.wall : c.rubble, lod, true, footing);
+    if (i === 1) wallEnd(out, a, b, a, lo[0] - footing, hi[0], 0.79);
+    if (i === parts.length - 1) wallEnd(out, a, b, b, lo[1] - footing, hi[1], 0.79);
     if (lod < 2 || i % 3 !== 0) continue;
     const p = mix(a, b, 0.37),
       q = mix(a, b, 0.62),
@@ -152,7 +272,7 @@ function retainingWall(out, lod) {
 
 function arenaFootings(out, lod) {
   const [width, depth] = s.arenaSize;
-  const count = [12, 18, 30, 44][lod];
+  const count = [8, 18, 30, 44][lod];
   const ellipse = (theta) => [
     arenaX + (width / 2) * Math.cos(theta),
     arenaZ + (depth / 2) * Math.sin(theta),
@@ -180,23 +300,10 @@ function arenaFootings(out, lod) {
         'rubble',
         i % 2 ? c.rubble : c.wall,
         lod,
+        false,
+        footing,
       );
     }
-  }
-  for (let i = 0; i < southwest.length; i++) {
-    const a = southwest[i],
-      b = southwest[(i + 1) % southwest.length];
-    wallStrip(
-      out,
-      a,
-      b,
-      [ground(a) - 0.3, ground(b) - 0.3],
-      [ground(a) + 0.58, ground(b) + 0.64],
-      0.43,
-      'rubble',
-      c.wall,
-      lod,
-    );
   }
   if (!lod) return;
   for (const [x, z, w, d, h] of [
@@ -206,14 +313,120 @@ function arenaFootings(out, lod) {
     [3.42, -21.1, 1.93, 0.97, 0.49],
     [0.15, 23.4, 1.67, 1.1, 0.43],
   ]) {
-    box(out, 'rubble', x, ground([x, z]) - 0.16, z, w, h + 0.16, d, c.rubble);
+    box(out, 'rubble', x, ground([x, z]) - 0.9, z, w, h + 0.9, d, c.rubble);
   }
 }
 
-function arch(out, x, z, width, low, spring, crown, depth, lod, blocked = false) {
+/**
+ * The chapel over the south end of the passage, on its own mapped outline: a low walled block with a
+ * paved top. At its south end the twisted column stands on a pedestal between two short stairs.
+ * Heights are read from the 2026 view along the axis, scaled by the mapped width of the block.
+ */
+function chapel(out, lod) {
+  const xs = chapelPlan.map(([x]) => x),
+    zs = chapelPlan.map(([, z]) => z);
+  const x0 = Math.min(...xs),
+    x1 = Math.max(...xs),
+    south = Math.min(...zs),
+    north = s.hypogeum.lowZ;
+  const top = 0.9,
+    edge = 0.42,
+    foot = -2.1,
+    axis = (x0 + x1) / 2,
+    middle = (south + north) / 2;
+  for (const x of [x0 + edge / 2, x1 - edge / 2])
+    box(out, 'rubble', x, foot, middle, edge, top - foot, north - south, c.wall);
+  for (const z of [south + edge / 2, north - edge / 2])
+    box(out, 'rubble', axis, foot, z, x1 - x0 - 2 * edge, top - foot, edge, c.rubble);
+  const paved = [x0 + edge, x1 - edge, south + edge, north - edge];
+  face(
+    out,
+    'raw',
+    [
+      [paved[0], top - 0.14, paved[2]],
+      [paved[1], top - 0.14, paved[2]],
+      [paved[1], top - 0.14, paved[3]],
+      [paved[0], top - 0.14, paved[3]],
+    ],
+    up,
+    c.paving,
+  );
+  const plinthZ = south - 0.17;
+  box(out, 'stone', axis, foot, plinthZ, 1.24, 0.42 - foot, 1.0, c.face);
+  box(out, 'stone', axis, 0.42, plinthZ, 0.94, 0.92, 0.72, c.marble);
+  box(out, 'stone', axis, 1.34, plinthZ, 1.16, 0.16, 0.92, c.face);
+  if (lod > 0)
+    for (const side of [-1, 1])
+      for (const [rise, reach] of [
+        [0.02, 0.86],
+        [0.33, 0.44],
+      ])
+        box(
+          out,
+          'stone',
+          axis + side * 1.47,
+          foot,
+          south - reach / 2,
+          1.55,
+          rise - foot,
+          reach,
+          c.crown,
+        );
+  if (lod > 1)
+    for (const x of [x0, x1])
+      for (const z of [south + 2.6, south + 7.6]) {
+        box(out, 'local', x, -0.42, z, 0.08, 0.6, 0.86, c.shadow);
+        for (const y of [-0.47, 0.18]) box(out, 'stone', x, y, z, 0.18, 0.09, 1.06, c.face);
+      }
+  twistedColumn(out, axis, 1.5, plinthZ, lod);
+}
+
+/** A plain lower drum, a shaft with turning flutes and a spreading capital, 2.75 m in all. */
+function twistedColumn(out, x, base, z, lod) {
+  const sides = [5, 8, 12, 16][lod],
+    rows = [1, 3, 8, 14][lod];
+  const ring = (y, radius, turn, flute) =>
+    Array.from({ length: sides }, (_, i) => {
+      const t = (2 * Math.PI * i) / sides,
+        r = radius * (1 + flute * Math.cos(4 * (t - turn)));
+      return [x + r * Math.cos(t), base + y, z + r * Math.sin(t)];
+    });
+  const rings = [ring(0, 0.27, 0, 0), ring(0.1, 0.27, 0, 0), ring(0.13, 0.185, 0, 0)];
+  rings.push(ring(0.72, 0.18, 0, 0));
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
+    rings.push(ring(0.76 + 1.48 * t, 0.178 - 0.018 * t, 3.4 * t, lod > 1 ? 0.13 : 0));
+  }
+  rings.push(ring(2.28, 0.18, 0, 0), ring(2.62, 0.29, 0, 0));
+  for (let j = 1; j < rings.length; j++)
+    for (let i = 0; i < sides; i++) {
+      const k = (i + 1) % sides,
+        [a, b, d, e] = [rings[j - 1][i], rings[j - 1][k], rings[j][k], rings[j][i]];
+      const out0 = [(a[0] + b[0]) / 2 - x, 0, (a[2] + b[2]) / 2 - z];
+      const lean = j > rings.length - 2 ? -0.05 : 0.001;
+      face(out, 'stone', [a, b, d], [out0[0], lean, out0[2]], c.marble);
+      face(out, 'stone', [a, d, e], [out0[0], lean, out0[2]], c.marble);
+    }
+  box(out, 'stone', x, base + 2.62, z, 0.66, 0.13, 0.66, c.face);
+}
+
+function arch(
+  out,
+  x,
+  z,
+  width,
+  low,
+  spring,
+  crown,
+  depth,
+  lod,
+  blocked = false,
+  dig = 0,
+  over = 0.43,
+) {
   const radius = width / 2,
-    top = crown + 0.43;
-  const count = [5, 8, 11, 15][lod];
+    top = crown + over;
+  const count = [4, 8, 11, 15][lod];
   const ring = Array.from({ length: count + 1 }, (_, i) => {
     const t = (Math.PI * i) / count;
     return [x - radius * Math.cos(t), spring + (crown - spring) * Math.sin(t)];
@@ -225,7 +438,8 @@ function arch(out, x, z, width, low, spring, crown, depth, lod, blocked = false)
     [x - radius - frame, x - radius],
     [x + radius, x + radius + frame],
   ]) {
-    box(out, 'rubble', (left + right) / 2, low, z, right - left, top - low, depth, c.wall);
+    const foot = low - dig;
+    box(out, 'rubble', (left + right) / 2, foot, z, right - left, top - foot, depth, c.wall);
   }
   for (let i = 1; i < ring.length; i++) {
     const [a, y] = ring[i - 1],
@@ -296,8 +510,8 @@ function arch(out, x, z, width, low, spring, crown, depth, lod, blocked = false)
       out,
       'local',
       [
-        [x - radius, low, backZ - 0.013],
-        [x + radius, low, backZ - 0.013],
+        [x - radius, low - dig, backZ - 0.013],
+        [x + radius, low - dig, backZ - 0.013],
         [x + radius, spring, backZ - 0.013],
         [x - radius, spring, backZ - 0.013],
       ],
@@ -334,6 +548,51 @@ function railing(out, a, b, low, lod, count) {
   }
 }
 
+/** The sloping shoulder beside an arch, from its flat top at `inner` down to the grass at `outer`. */
+function wing(out, inner, outer, z, depth, low, top) {
+  const [f, b] = [z + depth / 2, z - depth / 2];
+  const corners = (at) => [
+    [inner, top, at],
+    [inner, low, at],
+    [outer, low, at],
+  ];
+  face(out, 'rubble', corners(f), front, c.wall);
+  face(out, 'rubble', corners(b), [0, 0, -1], c.wall);
+  face(
+    out,
+    'raw',
+    [
+      [inner, top, f],
+      [outer, low, f],
+      [outer, low, b],
+      [inner, top, b],
+    ],
+    [Math.sign(outer - inner), 1, 0],
+    c.crown,
+  );
+}
+
+/** The broad stair in the mapped chamber southeast of the passage. It climbs along +Z to the grass. */
+function stair(out, x0, x1, z0, z1, top, lod) {
+  const { floor } = s.hypogeum;
+  const count = [2, 5, 9, 9][lod],
+    tread = (z1 - z0) / count;
+  for (let i = 0; i < count; i++) {
+    const y = floor + ((top - floor) * (i + 1)) / count;
+    box(
+      out,
+      'stone',
+      (x0 + x1) / 2,
+      floor - 0.1,
+      z0 + tread * (i + 0.5),
+      x1 - x0,
+      y - floor + 0.1,
+      tread,
+      i % 2 ? c.paving : c.crown,
+    );
+  }
+}
+
 function passage(out, lod) {
   const { axis, lowZ, highZ, floor, wallTop, sidePassages } = s.hypogeum;
   const [, rightCut] = s.groundCutout.outline;
@@ -341,14 +600,16 @@ function passage(out, lod) {
     right = rightCut[0];
   const width = right - left,
     center = (right + left) / 2;
-  const surface = (p) => Math.max(wallTop, ground(p) + 0.05);
-  const pathWall = (a, b) =>
+  // Rubble rims stand a hand above the grass; the published terrain lies up to 0.35 m higher here
+  // than the grid of the model.
+  const surface = (p, rim) => Math.max(wallTop, ground(p) + 0.05) + rim;
+  const pathWall = (a, b, rim = 0) =>
     wallStrip(
       out,
       a,
       b,
       [floor - 0.3, floor - 0.3],
-      [surface(a), surface(b)],
+      [surface(a, rim), surface(b, rim)],
       0.42,
       'rubble',
       c.rubble,
@@ -375,9 +636,17 @@ function passage(out, lod) {
   );
   for (let i = 0; i < sidePassages.length; i++) {
     const [a, b] = sidePassages[i],
-      west = s.groundCutout.additionalOutlines[i][0][0];
-    for (const z of [a, b]) pathWall([west, z], [left, z]);
-    pathWall([west, b], [west, a]);
+      cut = s.groundCutout.additionalOutlines[i],
+      west = cut[0][0],
+      near = Math.min(a, cut[0][1] - 0.01),
+      far = Math.max(b, cut[2][1] - 0.41),
+      rim = i ? 0.12 : 0.4;
+    // Both walls lie against the edge of the ground opening, so that no strip stays open there.
+    // The stair comes up to the grass at the far wall of the first chamber, so its rim is low.
+    pathWall([west, near], [left, near], rim);
+    pathWall([west, far], [left, far], 0.36);
+    if (!i) stair(out, west + 0.42, left, near + 1.1, far, surface([west, far], 0.3), lod);
+    pathWall([west, cut[2][1]], [west, cut[0][1]], rim);
     box(
       out,
       'local',
@@ -391,33 +660,28 @@ function passage(out, lod) {
     );
     railing(out, [west - 0.2, a], [west - 0.2, b], wallTop, lod, 2);
   }
-  arch(out, axis, 0.65, width - 0.41, floor, -1.95, -0.24, 0.73, lod);
-  arch(out, axis, -16.86, width - 0.63, floor, -1.62, 0.02, 1.53, lod, true);
-  const crossZ = -17.01;
-  box(out, 'stone', axis, 0.33, crossZ, 0.71, 0.24, 0.67, c.face);
-  box(out, 'stone', axis, 0.56, crossZ, 0.16, 1.31, 0.15, c.cross);
-  box(out, 'stone', axis, 1.48, crossZ, 0.65, 0.13, 0.14, c.cross);
-  arch(out, axis + 9.63, -35.95, 2.16, -0.91, 0.55, 1.75, 1.24, lod, true);
-  arch(out, axis - 14.6, -33.4, 2.68, -0.66, 0.56, 1.96, 1.31, lod, true);
-  for (const [a, b, crown] of [
-    [[-10.4, -34.2], [axis - 16.55, -33.66], 1.87],
-    [[axis - 12.57, -33.67], [1.73, -34.79], 1.83],
-    [[1.73, -34.79], [axis + 7.91, -36.2], 1.65],
-    [[axis + 11.37, -36.16], [28.31, -34.04], 1.77],
-  ]) {
-    wallStrip(
-      out,
-      a,
-      b,
-      [ground(a) - 0.37, ground(b) - 0.37],
-      [crown, crown - 0.13],
-      0.88,
-      'rubble',
-      c.wall,
-      lod,
-      true,
-    );
-  }
+  // One arch spans the passage just past the stair, the other holds the opening at its north end.
+  const lawn = ground([axis, 5.6]),
+    span = width - 0.41;
+  arch(out, axis, 5.6, span, floor, lawn - 1.4, lawn - 0.05, 0.73, lod, false, 0, 1.05);
+  for (const side of [-1, 1])
+    wing(out, axis + side * (span / 2 + 0.69), axis + side * 3.7, 5.6, 0.73, lawn - 0.5, lawn + 1);
+  const north = highZ - 0.35;
+  arch(
+    turned(out, [axis, north], [0, -1]),
+    axis,
+    north,
+    span,
+    floor,
+    -1.95,
+    -0.24,
+    0.73,
+    lod,
+    true,
+  );
+  // The chapel front closes the south end of the passage.
+  arch(out, axis, lowZ + 0.36, width - 0.63, floor, -1.62, 0.02, 0.72, lod, true);
+  box(out, 'rubble', axis, 0.45, lowZ + 0.36, width + 0.75, 0.45, 0.72, c.wall);
   railing(out, [right + 0.17, highZ], [right + 0.17, lowZ], wallTop, lod, 9);
   for (const [a, b] of run) {
     railing(out, [left - 0.17, a], [left - 0.17, b], wallTop, lod, Math.ceil((b - a) / 4.7));
@@ -428,7 +692,6 @@ function passage(out, lod) {
     [10.31, 12.1, -2.92, 1.05, 1.75],
     [11.05, 5.55, -2.85, 1.25, 1.43],
     [10.54, -8.12, -2.81, 1.45, 2.1],
-    [4.29, 0.37, -2.89, 1.27, 1.23],
     [10.98, -21.85, -2.88, 1.27, 2.1],
   ]) {
     box(out, 'local', x, y - 0.12, z, w, 0.13, d, c.moss);
@@ -439,9 +702,10 @@ function build(out, lod) {
   retainingWall(out, lod);
   arenaFootings(out, lod);
   passage(out, lod);
+  chapel(out, lod);
 }
 
-export const amphitheatreSkyline = outward((out) => build(out, 0), { grade: -2 });
+export const amphitheatreSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
 export const amphitheatreDistrict = outward((out) => build(out, 1), { grade: -2 });
 export const amphitheatreStreet = outward((out) => build(out, 2), { grade: -2 });
 export const amphitheatreCloseup = outward((out) => build(out, 3), { grade: -2 });
@@ -473,7 +737,7 @@ export const amphitheatreModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'The excavated amphitheatre at Carthage in 2017, with its low arena walls, exposed underground passages, surviving arches and protective railings.',
+    'The excavated amphitheatre at Carthage in 2017, with its low oval wall, the open passage and its arch, the chapel block with the twisted column, and protective railings.',
   camera,
   lookAt,
   groundCutout: s.groundCutout,
@@ -500,6 +764,11 @@ export const amphitheatreModel = {
       lookAt: [9.6, -0.38, -8.2],
     },
     { name: 'central-openings-from-above', position: [-17, 38, 11.5], lookAt: [9.6, -1.1, -7.5] },
+    {
+      name: 'chapel-and-column-from-the-south',
+      position: [12.5, 5.2, -58],
+      lookAt: [10.2, 0.2, -30],
+    },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: `whole-carthage-amphitheatre-${reviewLod}`,

@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mexico_city_metropolitan_cathedral",
-  "inputHash": "sha256:48f5a6d2d8d2e0e15723b823b57ede4a1e2792efc9307dc37277b8f559cefa22",
+  "inputHash": "sha256:398dd69accbdb14bd2a4a8184402e63a2354cdb3b040a01501990071624d5b6f",
+  "sourceHash": "sha256:6da27db3bc269f74f5ee9940b11e7e37cea95d9801bfc3abc29fb47aa95dd11c",
+  "runtimeHash": "sha256:be0901f8817f8baaa7f336d5bc067f0cad46536d53a0ea04bf20380b953590c1",
   "placementHash": "sha256:c029438e02d5e407b3df8c1115b7848a8312abe249d1515db25f59840da7b601",
   "entry": {
     "id": "mexico.city.metropolitan.cathedral",
@@ -77,5 +79,122 @@
     "source": "https://www.openstreetmap.org/way/862852010",
     "note": "One model for the cathedral, its annexes and the Sagrario against its east side. Y = 0 is the level paving of the atrium. The outline also takes away eight stray footprints in the open atrium. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mexico.city.metropolitan.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mexico.city.metropolitan.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -8,
+    "baseElevation": 2241,
+    "groundAtAnchor": 2241,
+    "siteGrades": [
+      "Mexico City Metropolitan Cathedral and the Zocalo"
+    ],
+    "planM2": 10936,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "way/862852010",
+          "id": 35185234940842,
+          "areaM2": 8112,
+          "covered": 1
+        },
+        {
+          "osm": "way/862873648",
+          "id": 35185234962480,
+          "areaM2": 8112,
+          "covered": 1
+        },
+        {
+          "osm": "way/1050213473",
+          "id": 35185422302305,
+          "areaM2": 2393,
+          "covered": 1
+        },
+        {
+          "osm": "way/862420735",
+          "id": 35185234509567,
+          "areaM2": 2337,
+          "covered": 1
+        },
+        {
+          "osm": "way/1050204077",
+          "id": 35185422292909,
+          "areaM2": 1430,
+          "covered": 1
+        },
+        {
+          "osm": "way/1050213474",
+          "id": 35185422302306,
+          "areaM2": 1018,
+          "covered": 1
+        },
+        {
+          "osm": "way/1050202444",
+          "id": 35185422291276,
+          "areaM2": 822,
+          "covered": 1
+        },
+        {
+          "osm": "way/1050202443",
+          "id": 35185422291275,
+          "areaM2": 813,
+          "covered": 1
+        },
+        {
+          "osm": "way/462287918",
+          "id": 35184834376750,
+          "areaM2": 346,
+          "covered": 1
+        },
+        {
+          "osm": "way/1050204076",
+          "id": 35185422292908,
+          "areaM2": 284,
+          "covered": 1
+        },
+        {
+          "osm": "way/862366582",
+          "id": 35185234455414,
+          "areaM2": 144,
+          "covered": 1
+        },
+        {
+          "osm": "way/862366583",
+          "id": 35185234455415,
+          "areaM2": 131,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.24,
+      "gapP95": -1.24,
+      "gapMax": -1.24,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 862852010, its parts and the Sagrario with an overlap of 0.95 and a centre offset of 0.4 m, and the front faces the square. Nothing generic is left inside, no path crosses the model. With the site grade of the atrium the ground is level at the base and the foundation reaches 1.24 m below it along the whole rim."
 }

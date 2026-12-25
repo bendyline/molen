@@ -10,10 +10,12 @@
   "church": {
     "eave": 7.57,
     "drumCenter": [
-      6,
+      6.7,
       0
     ],
-    "drumBase": 9.14
+    "drumBase": 11.84,
+    "drumBaseHalf": 2.95,
+    "porchEave": 6.7
   },
   "rangeRoofs": [
     {
@@ -35,32 +37,31 @@
       "rise": 3.05
     },
     {
-      "x": 36.4,
-      "z": 0.4,
+      "x": 32.45,
+      "z": 0.9,
       "angle": -1.447,
-      "width": 53.6,
-      "depth": 11.08,
+      "width": 52.6,
+      "depth": 12.4,
       "eave": 7.14,
       "rise": 3.39
     },
     {
-      "x": 39.8,
-      "z": 29.14,
-      "angle": 0.1,
-      "width": 22.9,
-      "depth": 12.9,
+      "x": 31.2,
+      "z": 30.3,
+      "angle": 0.097,
+      "width": 21.6,
+      "depth": 12.0,
       "eave": 7.16,
-      "rise": 3.57
+      "rise": 3.4
     },
     {
-      "x": 43.4,
-      "z": 18.6,
-      "angle": 0.14,
-      "width": 15.5,
-      "depth": 10.4,
+      "x": 45.35,
+      "z": 18.9,
+      "angle": 0.17,
+      "width": 12.0,
+      "depth": 10.5,
       "eave": 7.13,
-      "rise": 2.59,
-      "shortHip": true
+      "rise": 3.5
     },
     {
       "x": -8.6,
@@ -81,78 +82,8 @@
       "rise": 2.75
     }
   ],
-  "riverBank": [
-    [
-      30,
-      -29
-    ],
-    [
-      34,
-      -24
-    ],
-    [
-      38,
-      1
-    ],
-    [
-      41,
-      15
-    ],
-    [
-      50,
-      14
-    ],
-    [
-      51,
-      23
-    ],
-    [
-      47,
-      29
-    ],
-    [
-      41,
-      35
-    ],
-    [
-      31,
-      36
-    ],
-    [
-      20,
-      34
-    ]
-  ],
-  "riverFloor": -12.9,
-  "buttresses": [
-    [
-      34.8,
-      -15,
-      3.35
-    ],
-    [
-      38,
-      -3,
-      2.12
-    ],
-    [
-      39.4,
-      7,
-      2.62
-    ],
-    [
-      47.9,
-      24,
-      2.82
-    ],
-    [
-      41.95,
-      32,
-      2.92
-    ]
-  ],
-  "geometryBasis": "Native triangulated church plan and connected monastery range footprints with modeled masonry retaining walls and river-side piers.",
-  "sectionBasis": "Approximate church eave and 8 m drum/cross section inferred from documented dimensions and Qualla photography. Range and retaining-wall elevations estimated from the river photographs and independent terrain.",
+  "geometryBasis": "Native triangulated church plan and connected monastery range footprints; the river front, its stone buttresses, the pavilion and the two round towers follow the river photographs.",
+  "sectionBasis": "Approximate church eave and 8 m drum/cross section inferred from documented dimensions and Qualla photography. The heights of the river front and the towers are read from one river photograph with a fitted camera.",
   "terrainFrozenBeforeGeometry": {
     "terrain-grid.json": "sha256:def3166f22664dda6d3835b45d36201e8242767948f8c23b9446a124dad09ff4",
     "terrain-review.terrain.json": "sha256:014cd43ff35603d4fe79d2845091668f83362a276634528886254d0ab4c19cce",
@@ -171,7 +102,361 @@
   ],
   "limitations": [
     "Model covers the principal church and contiguous monastery ranges on the Olt riverbank as seen in November 2009. It includes the main retained court and river supports.",
-    "Native church, range and round tower map outlines fix the plan. The church booklet fixes the drum section and the surviving images fix the silhouette. Roof junctions, parapet details, window spacing and repeating ornament are estimates.",
-    "The unmodified public terrain shows a submerged or generalized riverbank surface below the visible monastery court. Model retaining walls support the occupied level above that surface. Foundation toe and absolute grade are approximate."
-  ]
+    "Native church, range and round tower map outlines fix the plan; the low mapped corner south of the river pavilion is left out, because the photographs show the round tower standing free there. The church booklet fixes the drum section and the surviving images fix the silhouette. Roof junctions, parapet details, windows of the court and land sides and repeating ornament are estimates.",
+    "The unmodified public terrain shows a submerged or generalized riverbank surface below the visible monastery court. The river wall, its strip of ground and the stone bank go down below that surface. The bank and its foot are approximate."
+  ],
+  "riverFront": {
+    "basis": "Heights and places along the wall read from Cozia.jpg (Andreistirbu72, 18 November 2009, public domain) with a camera fitted to the mapped outline; the eaves of the ranges at 7.14 m set the scale. Good to about half a meter on the river wall and one meter at the towers. The bank below the strip is a plain estimate.",
+    "corners": {
+      "north": 35,
+      "south": 0,
+      "pavilionNorth": 2,
+      "pavilionSouth": 3
+    },
+    "towerCorner": {
+      "replaces": [
+        4,
+        5
+      ],
+      "point": [
+        40.1,
+        24.8
+      ]
+    },
+    "wallFoot": -5.0,
+    "pavilionStone": -0.67,
+    "highBase": [
+      32,
+      33,
+      34,
+      35
+    ],
+    "highBaseTop": 2.6,
+    "upperWindows": [
+      1.5,
+      3.2,
+      5.1,
+      7.8,
+      10.9,
+      13.9,
+      17.4,
+      20.5,
+      23.1,
+      26.5,
+      29.6,
+      33.2
+    ],
+    "lowerWindows": [
+      17.1,
+      20.1,
+      23.3,
+      26.4,
+      31.9,
+      34.8
+    ],
+    "quay": {
+      "stripY": -5.05,
+      "slopeFoot": -8.8,
+      "inner": [
+        [
+          20,
+          -29
+        ],
+        [
+          31,
+          -27
+        ],
+        [
+          33.6,
+          -23.9
+        ],
+        [
+          37,
+          0
+        ],
+        [
+          39.9,
+          14.5
+        ],
+        [
+          49,
+          13.9
+        ],
+        [
+          50.8,
+          22.3
+        ],
+        [
+          42,
+          25
+        ],
+        [
+          40.6,
+          34.5
+        ]
+      ],
+      "edge": [
+        [
+          20,
+          -32
+        ],
+        [
+          33.5,
+          -31
+        ],
+        [
+          38.5,
+          -26
+        ],
+        [
+          41.6,
+          0
+        ],
+        [
+          44.2,
+          11
+        ],
+        [
+          51.3,
+          12
+        ],
+        [
+          53,
+          23.6
+        ],
+        [
+          48.6,
+          31.5
+        ],
+        [
+          42.6,
+          37.5
+        ]
+      ],
+      "slope": [
+        [
+          0,
+          -1.6
+        ],
+        [
+          1.4,
+          -2.2
+        ],
+        [
+          2.6,
+          -1.2
+        ],
+        [
+          2.7,
+          -0.2
+        ],
+        [
+          2.6,
+          -0.3
+        ],
+        [
+          2.3,
+          -0.4
+        ],
+        [
+          2.5,
+          0.6
+        ],
+        [
+          2.2,
+          1.6
+        ],
+        [
+          1.2,
+          2.2
+        ]
+      ]
+    },
+    "buttresses": [
+      {
+        "note": "The small one in the middle of the wall.",
+        "stations": [
+          {
+            "at": 26.5,
+            "foot": 25.2,
+            "top": 0.5,
+            "reach": 2.4
+          },
+          {
+            "at": 29.8,
+            "foot": 30.1,
+            "top": 0.5,
+            "reach": 2.4
+          }
+        ]
+      },
+      {
+        "note": "The broad one toward the north corner.",
+        "stations": [
+          {
+            "at": 0.3,
+            "foot": -0.6,
+            "top": 3.1,
+            "reach": 3.6
+          },
+          {
+            "at": 1.9,
+            "foot": 1.5,
+            "top": 4.2,
+            "reach": 3.7
+          },
+          {
+            "at": 8.5,
+            "foot": 8.5,
+            "top": 4.5,
+            "reach": 3.6
+          },
+          {
+            "at": 14.6,
+            "foot": 15.1,
+            "top": 4.9,
+            "reach": 3.2
+          }
+        ]
+      }
+    ],
+    "courtY": -0.43,
+    "courtWest": -21,
+    "courtEdge": [
+      [
+        27.2,
+        -29.6
+      ],
+      [
+        31.2,
+        -27.2
+      ],
+      [
+        33.7,
+        -23.9
+      ],
+      [
+        39.95,
+        15
+      ],
+      [
+        40.0,
+        24.8
+      ],
+      [
+        40.2,
+        29
+      ],
+      [
+        41.1,
+        34.7
+      ],
+      [
+        30.9,
+        35.7
+      ]
+    ],
+    "towers": [
+      {
+        "note": "South river tower beside the pavilion, mapped as way 783610165.",
+        "center": [
+          42.5,
+          24.0
+        ],
+        "foot": -17.9,
+        "bands": [
+          {
+            "top": 4.4,
+            "radius": 3.0,
+            "slot": "masonry",
+            "tone": "pier"
+          },
+          {
+            "top": 8.6,
+            "radius": 2.72,
+            "slot": "stone",
+            "tone": "banded",
+            "courses": true
+          }
+        ],
+        "cone": {
+          "eave": 3.15,
+          "top": 10.0,
+          "neck": 1.5
+        },
+        "steps": [
+          {
+            "top": 10.75,
+            "radius": 1.4,
+            "eave": 1.95,
+            "slot": "brick",
+            "tone": "brick"
+          },
+          {
+            "top": 13.05,
+            "radius": 1.25,
+            "eave": 1.82,
+            "openings": true,
+            "slot": "brick",
+            "tone": "brick"
+          }
+        ],
+        "dome": 14.6,
+        "crossHeight": 1.0
+      },
+      {
+        "note": "North river tower, mapped as way 783610164.",
+        "center": [
+          28.2,
+          -24.6
+        ],
+        "foot": -0.76,
+        "bands": [
+          {
+            "top": 5.0,
+            "radius": 3.0,
+            "slot": "plaster",
+            "tone": "plaster"
+          },
+          {
+            "top": 9.2,
+            "radius": 3.0,
+            "slot": "plaster",
+            "tone": "plaster"
+          }
+        ],
+        "cone": {
+          "eave": 3.4,
+          "top": 10.9,
+          "neck": 1.75
+        },
+        "steps": [
+          {
+            "top": 13.9,
+            "radius": 1.5,
+            "eave": 2.0,
+            "openings": true,
+            "slot": "plaster",
+            "tone": "ivory"
+          }
+        ],
+        "dome": 15.75,
+        "crossHeight": 1.5
+      }
+    ],
+    "chimneys": [
+      [
+        32.9,
+        -8
+      ],
+      [
+        33.1,
+        3
+      ],
+      [
+        33.9,
+        11.5
+      ]
+    ]
+  }
 }

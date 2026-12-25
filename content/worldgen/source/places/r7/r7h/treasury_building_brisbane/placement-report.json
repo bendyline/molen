@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.treasury_building_brisbane",
+  "inputHash": "sha256:ca4d3f33d5ea149a37168850eebcfd811aa42a14b6956e68ce106215fc652d3d",
+  "sourceHash": "sha256:9440f84c4ce96964e8793aa008d1ae43180a9cecce8c4aa679339e31a46370f2",
+  "runtimeHash": "sha256:ad856f0be40de54b32b843ecbd8bacf8f041cb78787cf9b6c1eb958a13e7e462",
+  "placementHash": "sha256:c784aae7b9d3ba45a36e3dcac413b85074a3abdfa925409d3ad3892ac04c7c40",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "treasury-building-brisbane",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "treasury-building-brisbane",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 41.7,
+    "baseElevation": 24.09,
+    "groundAtAnchor": 26.08,
+    "siteGrades": [],
+    "planM2": 5743,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.959,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "relation/7772386",
+          "id": 52776565905634,
+          "areaM2": 5510,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6,
+      "gapP95": -2.33,
+      "gapMax": -2.17,
+      "zeroMin": -4.51,
+      "zeroP50": -0.52,
+      "zeroMax": 3.31,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 25.04,
+      "groundAtAnchor": 26.1,
+      "gapP50": -5.34,
+      "gapMax": -1,
+      "zeroMin": -3.51,
+      "zeroP50": 0.14,
+      "zeroMax": 4.48,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the whole Treasury Building (relation 7772386, 5,510 m2) with an overlap of 0.96 and centres 0.1 m apart; the corner pavilions and the setbacks of the walls follow the mapped line, and the mapped building is taken away by the cutout. The front (+Z) with its stepped arched door looks south-east to the footway and carriageway of Elizabeth Street; no street or footway touches the walls. No part of the rim floats: the foot lies at least 2.2 m below the planet terrain. The street block slopes from 29 m at the north corner to 21 m at the south-west side, so the base storey shows in full toward William Street and disappears toward George Street, where the ground stands up to 4.5 m above the floor datum and cuts the lower part of a few ground-floor windows."
+}

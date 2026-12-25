@@ -1,0 +1,98 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.al_jabbar_grand_mosque",
+  "inputHash": "sha256:242ccc084970fc638625117ff45ff6953c4ef432cfd9d61cd641161c91a7671d",
+  "sourceHash": "sha256:4ef992664e7b258c5fd595991b4f04b67f5a2f21fc74b376633d522709392111",
+  "runtimeHash": "sha256:d6a6c3ea597ddc8bcd144011ff9446036493a7b02851bd2ed3c8f98755a1978b",
+  "placementHash": "sha256:143a306e3d83ab0c44bb47e80a69055dea06969fd2f8358a7410436853003ffe",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "al.jabbar.grand.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "al.jabbar.grand.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 65.4,
+    "baseElevation": 665.18,
+    "groundAtAnchor": 664.55,
+    "siteGrades": [],
+    "planM2": 31656,
+    "footprint": {
+      "mappedIdentity": "way/761092783",
+      "overlapIoU": 0.338,
+      "modelOutsideMapped": 0.66,
+      "centroidOffsetM": 51,
+      "buildings": [
+        {
+          "osm": "way/761092783",
+          "id": 35185133181615,
+          "areaM2": 10685,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184764865239,
+        "osm": "way/392776407",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 30
+      },
+      {
+        "id": 35185673221164,
+        "osm": "way/1301132332",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 78
+      },
+      {
+        "id": 35184938608101,
+        "osm": "way/566519269",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 80
+      },
+      {
+        "id": 35185613925512,
+        "osm": "way/1241836680",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 214
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.03,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.84,
+      "gapP95": -1.03,
+      "gapMax": 0.65,
+      "zeroMin": -1.97,
+      "zeroP50": 0.16,
+      "zeroMax": 3.17,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 665.18,
+      "groundAtAnchor": 663.85,
+      "gapP50": -3.7,
+      "gapMax": 1.41,
+      "zeroMin": -2.37,
+      "zeroP50": 0.3,
+      "zeroMax": 3.32,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan was looked at on the map: the hall covers the mapped outline 761092783, the arcade and the four minarets stand on their mapped places and the bridges end at the mapped paths on the eastern shore. Zero height is the lake as the viewer draws it, 665.18 m; no part floats (largest gap 0.65 m at a bridge end), and the platform lies above the open terrain under it. Only the mapped mosque is removed. The lake keeps its level."
+}

@@ -10,36 +10,43 @@
     "longitude": -76.60689,
     "latitude": 39.2804
   },
-  "visualBrief": "Weathered brick industrial museum wing beside a curved mosaic-and-glass lobby under a broad tilted metal canopy.",
+  "visualBrief": "Old brick wing with a rounded corner, eye sign and shuttered windows; a dark mosaic stair tower with a green spiral; a tall curved blue mosaic wall with an eyebrow window over a glazed lower storey; a silver mosaic drum hanging over the entrance yard under a two-part white canopy; and the red, white and blue whirligig mast.",
   "size": [
-    48.80915451049805,
-    15.270000457763672,
-    39
+    30.449999809265137,
+    20.199999570846558,
+    48.409772872924805
   ],
   "actualBounds": {
     "min": [
-      -22.799999237060547,
-      0,
-      -18.100000381469727
+      -14.649999618530273,
+      -1.7999999523162842,
+      -23.589773178100586
     ],
     "max": [
-      26.0091552734375,
-      15.270000457763672,
-      20.899999618530273
+      15.800000190734863,
+      18.399999618530273,
+      24.81999969482422
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X across the main building façade",
-    "front": "+Z approximately north-northeast to the Key Highway approach",
-    "origin": "Grade at the mapped main museum building point"
+    "longitudinal": "+X east to Key Highway",
+    "front": "+Z south to the entrance yard and the whirligig",
+    "origin": "Geographic anchor, 3.2 m above the sea, 0.9 m above the pavement at the northern corner"
   },
   "sourceFacts": {
     "address": "800 Key Highway, Baltimore",
     "buildingOpenedYear": 1995,
     "architects": "Rebecca Swanston and Alex Castro",
     "historicStructureYear": 1913,
-    "material": "brick, recycled mosaic fragments and mirror, blue tint glass"
+    "material": "brick, mosaic of mirror and glass, dark glass",
+    "mainRoofMeters": 13.8,
+    "plantParapetMeters": 16.4,
+    "stairLightWallMeters": 18.4,
+    "easternMosaicHeadMeters": 14.5,
+    "whirligigArmMeters": 10.75,
+    "whirligigTopMeters": 14.1,
+    "foundationBelowDatumMeters": 1.8
   },
   "sharedSurfaces": [
     {
@@ -48,7 +55,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -64,118 +71,174 @@
     }
   ],
   "referencePages": [
-    "https://www.baltimorearchitecturefoundation.org/2021-06-17/the-american-visionary-art-museum-a-beloved-baltimore-institution/",
-    "https://sah-archipedia.org/buildings/MD-01-BC54",
-    "https://www.avam.org/visit",
-    "https://commons.wikimedia.org/wiki/File:American_Museum_of_Visionary_Arts.jpg",
-    "https://mapcarta.com/W138488338",
-    "https://whc.unesco.org/en/statesparties/us/"
+    "https://www.openstreetmap.org/way/138488338",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://commons.wikimedia.org/wiki/File:01.AVAM.BaltimoreMD.30August2016.jpg",
+    "https://commons.wikimedia.org/wiki/File:American_Visionary_Art_Museum_-_2850055756.jpg",
+    "https://www.flickr.com/photos/baltimoreheritage/52142126768",
+    "https://www.flickr.com/photos/baltimoreheritage/52141085807",
+    "https://commons.wikimedia.org/wiki/File:American_Visionary_Art_Museum_-_6182113052.jpg",
+    "https://commons.wikimedia.org/wiki/File:American_Visionary_Art_Museum_-_3517543210.jpg",
+    "https://commons.wikimedia.org/wiki/File:American_Visionary_Arts_Museum,_Baltimore_(ca._2005).jpg",
+    "https://commons.wikimedia.org/wiki/File:28_American_Visionary_Museum_Baltimore_MD_0986.jpg",
+    "https://commons.wikimedia.org/wiki/File:05_American_Visionary_Museum_Baltimore_MD_0961.jpg",
+    "https://commons.wikimedia.org/wiki/File:American_Visionary_Art_Museum_-_3517544350.jpg",
+    "https://commons.wikimedia.org/wiki/File:American_Visionary_Art_Museum,_Au%C3%9Fen.jpg",
+    "https://www.flickr.com/photos/jasoneppink/6337240825",
+    "https://www.flickr.com/photos/daquellamanera/2849228575",
+    "https://www.flickr.com/photos/40423570@N07/48281340846",
+    "https://sah-archipedia.org/buildings/MD-01-BC54"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -76.60689,
       39.2804
     ],
-    "heading": 2.86,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/W138488338",
-    "note": "OpenStreetMap way 138488338 marks the main museum building. Approximate front follows the Key Highway and Federal Hill Park side shown on the museum visitor map. The adjacent Rouse Visionary Center has a separate footprint. Standard-viewer terrain tile 15/9411/12490 is absent locally."
+    "heading": 0,
+    "groundModelY": -0.9,
+    "source": "https://www.openstreetmap.org/way/138488338",
+    "note": "OpenStreetMap way 138488338 fixes plan and position; its axes are the map axes, so that local +Z points south to the entrance yard. The whirligig stands on its own mapped point, node 6852926020. Heights come from the open lidar survey of 2008."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The Main Building keeps copper paint office brick, the curved mosaic entry and deep open canopy. Exact envelope dimensions and masonry bond are interpretive.",
-    "Mosaic geometry uses an original abstract palette and pattern based on the observed range of materials. Museum artworks, sculpture garden and Rouse Visionary Center are outside the asset.",
-    "The native building fit, site levels and exact entry bearing await Earth preview."
+    "The spirals and tile fields of the mosaics are a simplified pattern in the observed colours. The mosaics are works of many hands and are not copied.",
+    "The whirligig keeps mast, arm, the larger wheels, vane and dish; its small figures are left out. Its height of 13.2 m above the plaza is measured; published texts give 55 feet for the work.",
+    "The north-eastern end of the old wing behind the blade is hidden in the photographs; its windows continue the measured spacing.",
+    "Openings behind the terrace, roof devices and recess depths are estimates. The small entrance lettering, garden sculptures, parked art cars, plaza steps and the two other museum buildings are left out."
   ],
   "qaCameras": [
     {
-      "name": "key-highway-and-mosaic",
+      "name": "drum-canopy-and-whirligig",
       "position": [
-        -10,
-        3.1,
-        37
-      ],
-      "lookAt": [
-        0,
-        6,
-        11
-      ],
-      "fov": 61
-    },
-    {
-      "name": "brick-and-cobalt-windows",
-      "position": [
-        -31,
+        -27,
         8,
-        27
-      ],
-      "lookAt": [
-        -9,
-        6,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "canopy-and-roof-mass",
-      "position": [
-        33,
-        31,
-        -30
+        58
       ],
       "lookAt": [
         0,
-        6,
-        0
+        7,
+        12
+      ],
+      "fov": 42
+    },
+    {
+      "name": "key-highway-mosaic-wall",
+      "position": [
+        42,
+        1.4,
+        -6
+      ],
+      "lookAt": [
+        7,
+        6.2,
+        1.5
+      ],
+      "fov": 46
+    },
+    {
+      "name": "brick-nose-with-eye",
+      "position": [
+        -33,
+        1,
+        -37
+      ],
+      "lookAt": [
+        -10,
+        6.4,
+        -12
+      ],
+      "fov": 44
+    },
+    {
+      "name": "covington-street-spiral",
+      "position": [
+        -32,
+        1.4,
+        -7
+      ],
+      "lookAt": [
+        -13,
+        6.6,
+        -3.5
       ],
       "fov": 52
+    },
+    {
+      "name": "entrance-from-the-south-east",
+      "position": [
+        36,
+        1.4,
+        58
+      ],
+      "lookAt": [
+        6,
+        6.6,
+        10
+      ],
+      "fov": 32
+    },
+    {
+      "name": "roof-with-stair-light",
+      "position": [
+        24,
+        40,
+        -42
+      ],
+      "lookAt": [
+        -1,
+        8,
+        -3
+      ],
+      "fov": 42
     }
   ],
+  "mediumFiContext": {
+    "groundY": -0.9
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/dq/dqc/american_visionary_art_museum/models/geometry.mjs",
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
         "roughness": 0.9,
         "metallic": 0
       },
-      "brick": {
-        "slot": "wall",
-        "graph": "brick",
-        "roughness": 0.86,
-        "metallic": 0
-      },
       "roof": {
         "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.57,
-        "metallic": 0.17
+        "graph": "membrane",
+        "roughness": 0.75,
+        "metallic": 0
       },
-      "trim": {
+      "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.63,
-        "metallic": 0.14
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#3a5b74",
-        "name": "cobalt gallery glass",
-        "roughness": 0.29,
-        "metallic": 0.13
+        "roughness": 0.55,
+        "metallic": 0.15
       },
       "mosaic": {
         "slot": "wall",
-        "localRef": "palette:#67878d",
-        "name": "reflective tile field",
-        "roughness": 0.54,
-        "metallic": 0.19
+        "localRef": "palette:#ffffff",
+        "name": "mirror and glass mosaic",
+        "roughness": 0.32,
+        "metallic": 0.25
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.14,
+        "metallic": 0.2
       }
     },
     "authoredLevels": {
@@ -183,43 +246,42 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
+          "brick": {
+            "slot": "wall",
+            "graph": "brick",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
             "roughness": 0.9,
             "metallic": 0
           },
-          "brick": {
-            "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.86,
-            "metallic": 0
-          },
           "roof": {
             "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.57,
-            "metallic": 0.17
+            "graph": "membrane",
+            "roughness": 0.75,
+            "metallic": 0
           },
-          "trim": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.63,
-            "metallic": 0.14
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#3a5b74",
-            "name": "cobalt gallery glass",
-            "roughness": 0.29,
-            "metallic": 0.13
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "mosaic": {
             "slot": "wall",
-            "localRef": "palette:#67878d",
-            "name": "reflective tile field",
-            "roughness": 0.54,
-            "metallic": 0.19
+            "localRef": "palette:#ffffff",
+            "name": "mirror and glass mosaic",
+            "roughness": 0.32,
+            "metallic": 0.25
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.14,
+            "metallic": 0.2
           }
         }
       }
@@ -229,10 +291,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4680,
-    "vertices": 9152,
+    "triangles": 15338,
+    "vertices": 37004,
     "materials": 6,
-    "bytes": 389260,
-    "sha256": "sha256:3dd56ad7d8a2f676e59d8e56b9e448fe7b4755e66eb25903da5e2dbe9e9bca40"
+    "bytes": 1519836,
+    "sha256": "sha256:4ebea91a6d3e0c337cacdc8155c6e9eccf2d66c39428997d66dd785781e63a59"
   }
 }

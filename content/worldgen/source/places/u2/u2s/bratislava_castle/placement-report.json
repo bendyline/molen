@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bratislava_castle",
   "inputHash": "sha256:45292dddc1420070488a17f4c3d8b0220b523fb45182cfd7eaf4693db534a8ed",
-  "placementHash": "sha256:1f692c35bb85bda599a135a2f4266dc6e220457134141fd6752db8e499f6ecde",
+  "sourceHash": "sha256:69b20269695593d5ba6c1f78bf30eb3797d109fd78e6244a5f2cfeb218dbd533",
+  "runtimeHash": "sha256:5052e0c241bad70a3a4d77ece0198f05e39c182fb61187cfd9984ec45450c637",
+  "placementHash": "sha256:9b4d78ac3077a33bcfee64d5683586cc112cfbc7a5f45a162dd752845a9f77e1",
   "entry": {
     "id": "bratislava.castle",
     "title": "Bratislava Castle",
@@ -19,7 +21,7 @@
       "wikidata": "Q593311",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "terrainReference": {
       "anchor": [
         17.100792149,
@@ -31,7 +33,197 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/1128350263",
-    "note": "Fresh grounds way1128350263 v23 identifies Q593311; palace way8160490 identifies Q13425656. Native +X NNE at 31.587323 degrees clockwise from north and +Z ESE at 121.587323 degrees sign heading 1.019493535917 at [17.100792149,48.142390437]. Southwest Crown Tower, south triple portal/Court of Honour and north Baroque garden confirm the frame. Current hedge/path vertices differ from original up to 0.570799 m; derivative uses fresh points while original source remains reproducible. All four gate centers and tunnel directions follow mapped passage/footprint intersections; three original tunnel bearings were transverse to their roads and have been corrected. Public numeric terrain supplies 16641 values on a 4 m native grid. Decoded Y0 working datum 202.3571 m; palace/court floor 5.2147 m above anchor is highest occupied platform sample plus 0.25 m, with rigid -4.7853 m translation. Garden/riding hall retain this interpreted level. Other barracks and gates use separate footprint/entry samples, bounded ramps and buried retaining feet. The broader hillside/park remains exclusively host terrain, with no ground cut or whole-grounds replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh grounds way1128350263 v23 identifies Q593311; palace way8160490 identifies Q13425656. Native +X NNE at 31.587323 degrees clockwise from north and +Z ESE at 121.587323 degrees sign heading 1.019493535917 at [17.100792149,48.142390437]. Southwest Crown Tower, south triple portal/Court of Honour and north Baroque garden confirm the frame. Current hedge/path vertices differ from original up to 0.570799 m; derivative uses fresh points while original source remains reproducible. All four gate centers and tunnel directions follow mapped passage/footprint intersections; three original tunnel bearings were transverse to their roads and have been corrected. Public numeric terrain supplies 16641 values on a 4 m native grid. Decoded Y0 working datum 202.3571 m; palace/court floor 5.2147 m above anchor is highest occupied platform sample plus 0.25 m, with rigid -4.7853 m translation. Garden/riding hall retain this interpreted level. Other barracks and gates use separate footprint/entry samples, bounded ramps and buried retaining feet. The broader hillside/park remains exclusively host terrain, with no ground cut. Mapped buildings under the model are replaced. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "bratislava.castle",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bratislava.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 58.4,
+    "baseElevation": 201.15,
+    "groundAtAnchor": 201.15,
+    "siteGrades": [],
+    "planM2": 21907,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.404,
+      "modelOutsideMapped": 0.59,
+      "centroidOffsetM": 37,
+      "buildings": [
+        {
+          "osm": "relation/14610630",
+          "id": 52776572743878,
+          "areaM2": 3972,
+          "covered": 1
+        },
+        {
+          "osm": "way/1128398716",
+          "id": 35185500487548,
+          "areaM2": 2568,
+          "covered": 1
+        },
+        {
+          "osm": "way/5131401",
+          "id": 35184377220233,
+          "areaM2": 2380,
+          "covered": 0.84
+        },
+        {
+          "osm": "way/1128325902",
+          "id": 35185500414734,
+          "areaM2": 1479,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/369605108",
+          "id": 35184741693940,
+          "areaM2": 1079,
+          "covered": 1
+        },
+        {
+          "osm": "way/244267981",
+          "id": 35184616356813,
+          "areaM2": 1032,
+          "covered": 1
+        },
+        {
+          "osm": "way/244267972",
+          "id": 35184616356804,
+          "areaM2": 976,
+          "covered": 1
+        },
+        {
+          "osm": "way/244267978",
+          "id": 35184616356810,
+          "areaM2": 833,
+          "covered": 1
+        },
+        {
+          "osm": "way/244267974",
+          "id": 35184616356806,
+          "areaM2": 559,
+          "covered": 1
+        },
+        {
+          "osm": "way/369605106",
+          "id": 35184741693938,
+          "areaM2": 244,
+          "covered": 1
+        },
+        {
+          "osm": "way/115596633",
+          "id": 35184487685465,
+          "areaM2": 765,
+          "covered": 0.24
+        },
+        {
+          "osm": "way/115596652",
+          "id": 35184487685484,
+          "areaM2": 139,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184389148387,
+        "osm": "way/17059555",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 39
+      },
+      {
+        "id": 35184409498664,
+        "osm": "way/37409832",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 19
+      },
+      {
+        "id": 35184397206433,
+        "osm": "way/25117601",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1202
+      },
+      {
+        "id": 35184399659211,
+        "osm": "way/27570379",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35184411536265,
+        "osm": "way/39447433",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 39
+      },
+      {
+        "id": 35184392562660,
+        "osm": "way/20473828",
+        "kind": "tram",
+        "level": "tunnel",
+        "insideM": 104
+      },
+      {
+        "id": 35184409498677,
+        "osm": "way/37409845",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 128
+      },
+      {
+        "id": 35184458150209,
+        "osm": "way/86061377",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35185681242092,
+        "osm": "way/1309153260",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 12
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.79,
+      "gapP95": 1.44,
+      "gapMax": 16.56,
+      "zeroMin": -1.8,
+      "zeroP50": 13.47,
+      "zeroMax": 30.34,
+      "floatingRimShare": 0.17
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 202.3,
+      "groundAtAnchor": 202.3,
+      "gapP50": -4.31,
+      "gapMax": 16.83,
+      "zeroMin": -0.6,
+      "zeroP50": 13.28,
+      "zeroMax": 29.06,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "All 24 mapped buildings of the castle hill go: the palace with its four towers, the western wing way 5131401, the barracks in the north, the garden pavilions and gates. The model has a body in each place, also where they stand below its zero level and the plan shows them green. The centre offset of 37 m and the overlap of 0.404 come from the garden, the terrace and the walls, which are not mapped as buildings. The palace meets the ground. The long outer wall does not on the published terrain: along the east, south and southwest edge of the hill it hangs 0.4 to 2.5 m free over some 340 m of its length; on the regional terrain it is within 0.7 m. The two higher gaps in the northwest are eaves over the court of the western wing. The foot of the outer wall should go about 3 m deeper."
 }

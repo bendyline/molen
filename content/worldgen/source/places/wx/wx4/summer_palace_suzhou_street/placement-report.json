@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.summer_palace_suzhou_street",
   "inputHash": "sha256:2458e710dc5664e49460e72d589b55852f51c2ddf82fa99229b0acedba0543c2",
-  "placementHash": "sha256:a860310b36984a8c0d409369c00c9b46ea5a73ee1ffe9d0707f6013e89cebe4f",
+  "sourceHash": "sha256:4a64db68d449df992457d776b9a9147c945dfe354f38ff6d4f7c83586552cecd",
+  "runtimeHash": "sha256:b3657aedbacbf61807e5f5868d3a1efdf05456be2f98f00b02021fd82c5b8fe9",
+  "placementHash": "sha256:9d3a63f80918acc3b4e4c6d12af19d657a8d530af70c0d85df602b8bfbe74cb0",
   "entry": {
     "id": "summer.palace.suzhou.street",
     "title": "Summer Palace · Suzhou Street",
@@ -2186,7 +2188,8 @@
       ],
       "bridgeFeatureIds": [
         35185449462549,
-        35184397303007
+        35184397303007,
+        35184396576461
       ],
       "outline": [
         [
@@ -2212,5 +2215,138 @@
     "source": "https://build.protomaps.com/20261111.pmtiles",
     "note": "The central market uses seven vector building records and the photographed three-arch crossing. The canal floor is reconstructed within the mapped channel. Shop counts and roof partitions beyond the mapped central reaches are approximate. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "summer.palace.suzhou.street",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "summer.palace.suzhou.street",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -85.7,
+    "baseElevation": 52,
+    "groundAtAnchor": 54.45,
+    "siteGrades": [],
+    "planM2": 2136,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.257,
+      "modelOutsideMapped": 0.74,
+      "centroidOffsetM": 19.5,
+      "buildings": [
+        {
+          "osm": "way/1373237227",
+          "id": 35185745326059,
+          "areaM2": 328,
+          "covered": 1
+        },
+        {
+          "osm": "way/722210451",
+          "id": 35185094299283,
+          "areaM2": 48,
+          "covered": 1
+        },
+        {
+          "osm": "way/722210442",
+          "id": 35185094299274,
+          "areaM2": 42,
+          "covered": 1
+        },
+        {
+          "osm": "way/722210441",
+          "id": 35185094299273,
+          "areaM2": 39,
+          "covered": 1
+        },
+        {
+          "osm": "way/722210450",
+          "id": 35185094299282,
+          "areaM2": 34,
+          "covered": 1
+        },
+        {
+          "osm": "way/722210452",
+          "id": 35185094299284,
+          "areaM2": 32,
+          "covered": 1
+        },
+        {
+          "osm": "way/722210449",
+          "id": 35185094299281,
+          "areaM2": 25,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184396915033,
+        "osm": "way/24826201",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35184784834764,
+        "osm": "way/412745932",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185094299276,
+        "osm": "way/722210444",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35185094299276,
+        "osm": "way/722210444",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 68
+      },
+      {
+        "id": 35185094299277,
+        "osm": "way/722210445",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.46,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.49,
+      "gapP95": 0.59,
+      "gapMax": 1.55,
+      "zeroMin": -12.85,
+      "zeroP50": -4.87,
+      "zeroMax": 0.95,
+      "floatingRimShare": 0.06
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 52,
+      "groundAtAnchor": 54.49,
+      "gapP50": -3.69,
+      "gapMax": 1.18,
+      "zeroMin": -10.61,
+      "zeroP50": -4,
+      "zeroMax": 0.58,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "The market lies along the Back Lake north of Longevity Hill: its seven shops replace the seven mapped blocks (25 to 328 m2) without remainder, the quays follow the mapped shore, and the three-arch bridge lies on the Long Bridge (ways 1077373717 and 25214175, 30.5 m), which is no longer drawn twice. Base 52 m; the northern shops have their floors at 55.2 to 56.4 m on ground drawn at 55.7 to 55.9 m. Pending because water and ground do not agree with the model. Its canal lies at 52.6 m, but the Back Lake is drawn at 55.86 m (55.5 m on the regional terrain) right outside the modelled reach, so a step of 3 m stands in the water at both ends; at the east end that lake even lies 3 to 4 m above the drawn ground. The south end of the bridge is at 62.2 m, where the bank is drawn at 55.9 m, so the path would have to climb 6 m within 20 m. Part of the quay east of the shop island hangs, by up to 1.5 m. The Back Lake needs one level, and both banks need ground made for it, before the base can be set."
 }

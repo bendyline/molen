@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.mumbai_trans_harbour_link_nhava_west",
   "inputHash": "sha256:ae4499525f0da693d17491e724b2fe39a109e17b6d92b53beed8e1a0caffbf65",
-  "placementHash": "sha256:1be4d35d5612d3ef46c4d6de7ef6905a6497350c29f300621d2d680959ff8cb0",
+  "sourceHash": "sha256:9bea602e31b4358ca17bf6c1bbde3a7d9137004756ca1d087a4819cad7d0f6e9",
+  "runtimeHash": "sha256:b888959eb629a349250b08d4c0b2d512ee3ee7778517a6c36c67de1f60e05e46",
+  "placementHash": "sha256:7127c3c073093b40a40e1c1b9d80dd5a1633b816074aae4056b8ef6d55628586",
   "entry": {
     "id": "mumbai.trans.harbour.link.nhava.west",
     "title": "Atal Setu · Nhava marine viaduct",
@@ -424,12 +426,19 @@
         ]
       ],
       "bridgeFeatureIds": [
-        35185456396180,
-        35185456396170,
+        35185456396181,
+        35185456396183,
+        35185456396184,
+        35185456396187,
+        35185456396188,
+        35185456396179,
         35184622580490,
-        35185711890990,
+        35185711890996,
+        35185711890997,
         35185711891000,
-        35185658324920
+        35185658324922,
+        35185658324924,
+        35185221057522
       ]
     },
     "minLevel": 11,
@@ -437,5 +446,59 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mumbai.trans.harbour.link.nhava.west",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mumbai.trans.harbour.link.nhava.west",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -38.8,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 59747,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 8,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 13.21,
+      "gapP95": 23.21,
+      "gapMax": 24.54,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.94
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 13.28,
+      "gapMax": 24.61,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.94
+    }
+  },
+  "notes": "The deck pair comes down from 27.10 m to 11.49 m over 1.7 km of open water west of Nhava, first in a slight bend and then straight, 38.8 degrees south of east. Both mapped lines of way/250491658 stay on its asphalt all the way and are taken away by exact id; no other road crosses. The step to the panvel_channel piece is 0.05 m and there is none to the nhava_east piece, and neither joint leaves a gap. The dots along the edges, and the few between the two decks near the middle of the piece, are open spans over the water, 13.2 m at the middle value and 24.5 m at most. The feet of the 68 piers are about 7.6 m under the water on both terrains."
 }

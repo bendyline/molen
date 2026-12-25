@@ -129,8 +129,12 @@ function polygonRoof(out, p, y, slant, color) {
     );
   }
 }
+// Extra depth under halls, posts and fences: the coarser terrain of the planet release lies up to
+// 1.1 m lower than the sampled ground.
+const FOOTING = 0.9;
 function building(out, b, d) {
-  const { ring, center, grade, bottom, height, canopy, main, side } = b,
+  const { ring, center, grade, height, canopy, main, side } = b,
+    bottom = b.bottom - FOOTING,
     top = grade + height;
   const p = closedProfile(ring);
   const roof = p.map((q) => add(center, q, main ? 1.02 : 1.012));
@@ -520,7 +524,7 @@ function connector(out, d) {
     for (let j = 0; j < count; j++) {
       const p0 = j / count,
         p1 = (j + 1) / count;
-      beam(out, 'trim', at(p0, -0.41), at(p0, 2.17), 0.105, 0.137, tint.fence);
+      beam(out, 'trim', at(p0, -FOOTING), at(p0, 2.17), 0.105, 0.137, tint.fence);
       face(out, 'fence', [at(p0, 0.26), at(p1, 0.26), at(p1, 2.06), at(p0, 2.06)], 'fence');
       face(out, 'fence', [at(p0, 2.06), at(p1, 2.06), at(p1, 0.26), at(p0, 0.26)], 'fence');
       if (d >= 2) beam(out, 'trim', at(p0, 2.11), at(p1, 2.11), 0.07, 0.07, tint.fence);

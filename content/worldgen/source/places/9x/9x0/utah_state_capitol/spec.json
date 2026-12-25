@@ -9,22 +9,22 @@
     "longitude": -111.8882,
     "latitude": 40.77735
   },
-  "visualBrief": "A granite capitol with a long Corinthian colonnade, triangular entry pediments and a silver ribbed dome above a tall windowed drum.",
+  "visualBrief": "A long pale granite temple on a hill. Fifty-two free Corinthian columns stand before the south, east and west walls on a rough stone basement, with a pediment in the middle of each front and flat pilasters on the north side. A balustrade hides the flat roofs. In the middle a colonnaded drum of 24 columns carries a dark ribbed dome with a small white lantern and a gilded ball.",
   "size": [
-    124.47000122070312,
-    91.46799612045288,
-    85.82999801635742
+    125.60000228881836,
+    76.80000305175781,
+    79.6823616027832
   ],
   "actualBounds": {
     "min": [
-      -63.720001220703125,
-      -4.599999904632568,
-      -42.97999954223633
+      -64.30000305175781,
+      -4,
+      -43.45000076293945
     ],
     "max": [
-      60.75,
-      86.86799621582031,
-      42.849998474121094
+      61.29999923706055,
+      72.80000305175781,
+      36.23236083984375
     ]
   },
   "nativeAxes": {
@@ -34,8 +34,9 @@
   },
   "sourceFacts": [
     "Richard K. A. Kletting designed the main Capitol building. Its exterior uses Little Cottonwood Canyon granite.",
-    "The National Register nomination reports an overall height of 285 feet and a dome diameter of 64 feet. The operator's tour guide reports 250 feet to the dome. The staged silhouette uses 76.2 m for the main dome crest and 86.87 m for the lantern and finial allowance.",
-    "The original plans and the later operator maps describe four principal wings centered on the rotunda. The south-side granite stair and surrounding Capitol Hill walkways are mapped independently."
+    "The operator counts 52 exterior Corinthian columns: ten on each south wing, eight in each of the three porticos and two on either side of the east and west porticos.",
+    "The mapped outline is about 122 m long; the National Register nomination gives 404 feet. The nomination gives the dome a diameter of 64 feet, which the photographs confirm.",
+    "The nomination gives an overall height of 285 feet (86.9 m) and the operator's guide 250 feet to the dome. Photographs scaled against the mapped length give about 70 m from the lawn to the ball. The model follows the photographs."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -45,12 +46,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -66,11 +67,15 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:2025-05-27-201948_USA_Utah_Salt_Lake_City_1359.4.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-05-27-201805_USA_Utah_Salt_Lake_City_1357.5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol_in_October_2010.JPG",
+    "https://commons.wikimedia.org/wiki/File:2013_Utah_State_Capitol_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Utah_State_Capitol_Building_At_Sunset.jpg",
     "https://archives.utah.gov/research/digital/capitol-plans/",
     "https://npgallery.nps.gov/GetAsset/6a0a347f-d91c-4d5a-a78d-c00c79776d7d/",
     "https://utahstatecapitol.utah.gov/wp-content/uploads/Tour-Flash-Cards-for-Web.pdf",
     "https://historytogo.utah.gov/utah-state-capitol/",
-    "https://www.vcbo.com/insights/articles/vcbo-architecture-celebrates-50-years",
     "https://www.openstreetmap.org/way/32920861",
     "https://whc.unesco.org/en/statesparties/us"
   ],
@@ -89,50 +94,81 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The shell and porticos approximate the documented exterior. Column capitals, window detailing, and historic decorative work are simplified. The authored south stair flights follow the retained stair lanes in plan. Other plaza approaches are rendered from their retained map features."
+    "Heights are scaled from photographs of the south front and may be off by one or two meters.",
+    "The capitals are plain flared blocks, and the carved words, medallions and dentils are left out or drawn as plain bands.",
+    "One photograph shows part of the north side; its window rhythm away from the projecting middle is assumed. The flat roofs behind the balustrades are plain.",
+    "The outer terrace walls, ramps and lamps are left to the map."
   ],
   "qaCameras": [
     {
       "name": "south-front",
       "position": [
-        22,
+        14,
+        8,
+        150
+      ],
+      "lookAt": [
+        0,
+        31,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-east-corner",
+      "position": [
+        104,
+        9,
+        96
+      ],
+      "lookAt": [
+        4,
+        29,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "portico-and-stair",
+      "position": [
         34,
-        157
+        9,
+        66
       ],
       "lookAt": [
-        0,
-        31,
-        0
+        -2,
+        17,
+        20
       ],
-      "fov": 49
+      "fov": 55
     },
     {
-      "name": "east-portico",
+      "name": "north-side",
       "position": [
-        132,
-        55,
-        117
+        -86,
+        9,
+        -104
       ],
       "lookAt": [
-        0,
-        31,
-        0
+        -2,
+        29,
+        -10
       ],
-      "fov": 48
+      "fov": 54
     },
     {
-      "name": "north-plaza",
+      "name": "dome-from-above",
       "position": [
-        -87,
-        48,
-        -145
+        70,
+        82,
+        78
       ],
       "lookAt": [
         0,
-        33,
-        0
+        42,
+        -2
       ],
-      "fov": 49
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -159,17 +195,17 @@
       "dome": {
         "slot": "roof",
         "graph": "metal_painted",
-        "roughness": 0.73,
-        "metallic": 0.16
+        "roughness": 0.62,
+        "metallic": 0.2
       },
-      "slate": {
+      "flat": {
         "slot": "roof",
-        "graph": "slate",
-        "roughness": 0.83
+        "graph": "concrete_plain",
+        "roughness": 0.9
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#53606b",
+        "localRef": "palette:#4a555e",
         "name": "Dark exterior glazing",
         "roughness": 0.39
       }
@@ -196,17 +232,17 @@
           "dome": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.16
+            "roughness": 0.62,
+            "metallic": 0.2
           },
-          "slate": {
+          "flat": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.83
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#53606b",
+            "localRef": "palette:#4a555e",
             "name": "Dark exterior glazing",
             "roughness": 0.39
           }
@@ -234,17 +270,17 @@
           "dome": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.73,
-            "metallic": 0.16
+            "roughness": 0.62,
+            "metallic": 0.2
           },
-          "slate": {
+          "flat": {
             "slot": "roof",
-            "graph": "slate",
-            "roughness": 0.83
+            "graph": "concrete_plain",
+            "roughness": 0.9
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#53606b",
+            "localRef": "palette:#4a555e",
             "name": "Dark exterior glazing",
             "roughness": 0.39
           }
@@ -257,10 +293,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 14906,
-    "vertices": 28432,
+    "triangles": 33759,
+    "vertices": 68125,
     "materials": 6,
-    "bytes": 1206132,
-    "sha256": "sha256:b50791c895ee98e4825c239cb7ae062355eeaaf294ddd1e5e92dcffadcf3f016"
+    "bytes": 2861332,
+    "sha256": "sha256:e9767182c9fec658afc28bb63608c9e47a634fdb9c8b453c966d01ffd689c0b8"
   }
 }

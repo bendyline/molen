@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.yokohama_landmark_tower",
   "inputHash": "sha256:291ea7c0410ac58f3bdb214d4a986ea3984bad4593b81dce1bacd6949e8937a2",
-  "placementHash": "sha256:375238e9aea1e3940ac3403346919cc7c622124e2b389a99433480c0b27fde3b",
+  "sourceHash": "sha256:22a7049643e3797f328cf7b6d9f4fbc6363ed54fb9e4b959a941833694194748",
+  "runtimeHash": "sha256:4a78787dbe69b0572117dbfe7c35fea94c925760c48ae8ef498f89decdb1f089",
+  "placementHash": "sha256:9660f9503dc62687762aef6e107f14fccbb894a4ae0b2f3525c65797569b230e",
   "entry": {
     "id": "yokohama.landmark.tower",
     "title": "Yokohama Landmark Tower",
@@ -19,11 +21,98 @@
       "wikidata": "Q587108",
       "maxDistance": 80
     },
-    "replaceFootprint": false,
+    "replaceFootprint": true,
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/64891750",
-    "note": "Fresh OSM API2026-10-10 confirms exact Q587108 tower64891750, unchanged from independent source-local map-frame; adjacent shopping mall45537790 remains excluded. Signed heading−0.9963155525273629 puts+X southeast and+Z southwest, corroborated by owner20F north arrow pointing native upper-left. Owner19.66+27+19.66=66.32m plan width constrains the20F shaft; mapped roughly74.9m ground envelope and reconstructed74.4m model are distinct. Four similar sides are treated symmetrically: tower-only glazing, doors and canopies are reconstructed on all four faces, not surveyed entrance locations. SourceY0 is reconstructed street entry/grade. CVU296.3m architectural/tip and273m occupied remain distinct from owner rounded296m/70occupied+threepenthouse floors. Accept2m main-envelope/1degree reconstruction allowance; no automatic footprint replacement. Adjacent mall, separate pavilion, interior fit-out and surrounding landscape excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh OSM API2026-10-10 confirms exact Q587108 tower64891750, unchanged from independent source-local map-frame; adjacent shopping mall45537790 remains excluded. Signed heading−0.9963155525273629 puts+X southeast and+Z southwest, corroborated by owner20F north arrow pointing native upper-left. Owner19.66+27+19.66=66.32m plan width constrains the20F shaft; mapped roughly74.9m ground envelope and reconstructed74.4m model are distinct. Four similar sides are treated symmetrically: tower-only glazing, doors and canopies are reconstructed on all four faces, not surveyed entrance locations. SourceY0 is reconstructed street entry/grade. CVU296.3m architectural/tip and273m occupied remain distinct from owner rounded296m/70occupied+threepenthouse floors. Accept2m main-envelope/1degree reconstruction allowance. Adjacent mall, separate pavilion, interior fit-out and surrounding landscape excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "yokohama.landmark.tower",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "yokohama.landmark.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -57.1,
+    "baseElevation": 7.97,
+    "groundAtAnchor": 7.97,
+    "siteGrades": [],
+    "planM2": 5104,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.9,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/64891750",
+          "id": 35184436980582,
+          "areaM2": 4595,
+          "covered": 1
+        },
+        {
+          "osm": "way/45537790",
+          "id": 35184417626622,
+          "areaM2": 11843,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/165141507",
+          "id": 35184537230339,
+          "areaM2": 1570,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184398578234,
+        "osm": "way/26489402",
+        "kind": "pedestrian",
+        "level": "bridge",
+        "insideM": 6
+      },
+      {
+        "id": 35184398033117,
+        "osm": "way/25944285",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 21
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.87,
+      "gapP95": 2.55,
+      "gapMax": 3,
+      "zeroMin": -11.31,
+      "zeroP50": -0.87,
+      "zeroMax": 3,
+      "floatingRimShare": 0.18
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.24,
+      "groundAtAnchor": 10.24,
+      "gapP50": 0.58,
+      "gapMax": 5.09,
+      "zeroMin": -9.49,
+      "zeroP50": 0.58,
+      "zeroMax": 5.09,
+      "floatingRimShare": 0.51
+    }
+  },
+  "notes": "The setting takes away way 64891750 (4,595 m2), the mapped tower, and the model has the same four-cornered plan, turned the same way, with an overlap of 0.9 and a centre offset of 0.1 m. The shopping mall along the northwest side is a separate outline and stays; so does the small block way 165141507, which the model touches with 3 percent. Pending because the terrain rises through the site toward the mall: on the west and northwest sides the ground stands 5 to 11.3 m over the base, above the entrance halls, while along the northeast side it lies 1.2 to 3 m under it, so that side hangs in the air (up to 5.1 m on the regional terrain); only the south side meets the ground. The model has no foundation under its base. The open GSI ground model shows a level quarter of 4.2 to 4.6 m round the tower; the drawn base is 8.0 m."
 }

@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pabellon_m_monterrey",
+  "inputHash": "sha256:000eebee3012084e20fefbbc92e0b447442d74cc432754654c530c49a9c2300f",
+  "sourceHash": "sha256:7c5f2d057d64f7ccc60780ae50e63afceebaf06dc4bd636dbf16a41a1d7a7231",
+  "runtimeHash": "sha256:30f2924abd877fe72abe531de5cba53068f13eee79c3d45eafd9738fa067294d",
+  "placementHash": "sha256:4b407ca38db4d9bccbd3222966ce338ab468318f82b5ba176da2f929225d6009",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "pabellon.m.monterrey",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pabellon.m.monterrey",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -11.3,
+    "baseElevation": 542.99,
+    "groundAtAnchor": 542.99,
+    "siteGrades": [],
+    "planM2": 17581,
+    "footprint": {
+      "mappedIdentity": "way/448523255",
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/448523256",
+          "id": 35184820612088,
+          "areaM2": 12077,
+          "covered": 1
+        },
+        {
+          "osm": "way/678103200",
+          "id": 35185050192032,
+          "areaM2": 3950,
+          "covered": 1
+        },
+        {
+          "osm": "way/448523255",
+          "id": 35184820612087,
+          "areaM2": 1539,
+          "covered": 0.92
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.01,
+      "gapP95": 5.96,
+      "gapMax": 17.01,
+      "zeroMin": -0.55,
+      "zeroP50": 1.7,
+      "zeroMax": 3.96,
+      "floatingRimShare": 0.05
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 543.04,
+      "groundAtAnchor": 543.04,
+      "gapP50": -2.99,
+      "gapMax": 16.48,
+      "zeroMin": -0.8,
+      "zeroP50": 1.84,
+      "zeroMax": 4.35,
+      "floatingRimShare": 0.05
+    }
+  },
+  "notes": "The plan covers the mapped tower, podium and auditorium with an overlap of 0.98 and a centre offset of 0.5 m, and replaces these three buildings. No mapped road runs through it. The front faces south to Avenida Constitucion. The ground falls by up to 3.9 m toward the north and the northwest; there the lower part of the podium wall shows. Only the glass bays of the tower hang free, 16 m above the pavement, and the fins stand on the ground."
+}

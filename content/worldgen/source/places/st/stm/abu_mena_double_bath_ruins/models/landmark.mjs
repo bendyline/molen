@@ -17,6 +17,9 @@ export const surfaces = {
 };
 
 const { block, drum } = fitRuinMasonry(site.gradeFrame);
+// Depth of the wall cores and column blocks below the sampled ground: the coarser planet terrain
+// lies up to 1 m under it at the south-west corner.
+const FOOTING = 1.4;
 const c = palette({
   limestone: 'cab08a',
   pale: 'e4cfaa',
@@ -63,7 +66,7 @@ function lineBlock(out, tier, a, b, width, finish, seed) {
   const role = brick ? 'brick' : dressed ? 'dressed' : 'exposed';
   const span = { ...center(0.5), w: length + 0.052, d: width, angle };
   if (tier < 2) {
-    block(brush(out, role, overall), 0, 'dressed', { ...span, low: -0.36, high: H }, seed);
+    block(brush(out, role, overall), 0, 'dressed', { ...span, low: -FOOTING, high: H }, seed);
     if (tier === 1 && brick) {
       block(
         brush(out, 'mortar', shade(c.mortar, c.warmRender, 0.4)),
@@ -85,7 +88,7 @@ function lineBlock(out, tier, a, b, width, finish, seed) {
       ...span,
       w: brick ? length - 0.06 : span.w,
       d: width * (brick ? 0.84 : 0.94),
-      low: -0.36,
+      low: -FOOTING,
       high: H * (brick ? 0.89 : 0.76),
     },
     seed,
@@ -182,7 +185,7 @@ function bases(out, tier) {
         w: radius * 1.9,
         d: radius * 1.87,
         angle: 0.025,
-        low: -0.21,
+        low: -FOOTING,
         high: tier === 0 ? h : h * 0.47,
       },
       i + 861,

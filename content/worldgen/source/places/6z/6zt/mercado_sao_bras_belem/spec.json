@@ -9,34 +9,34 @@
     "longitude": -48.4683644772,
     "latitude": -1.4514160295
   },
-  "visualBrief": "The restored 1911 market has a cream neoclassical façade and green arched bays, an ornate clock over the west entrance, two dark-patterned end vaults and a glazed central market roof.",
+  "visualBrief": "Long single-storey market of 1911 in cream plaster: brown segmental doors between pilasters under a balustrade, a set-back upper nave with a pale hipped roof and glazed ridge, a clock portal with two marble oxen, and end pavilions with coved diamond-patterned slate roofs and columned galleries.",
   "size": [
-    95.78287124633789,
-    20.100000381469727,
-    39.64405632019043
+    96.09206008911133,
+    20.899999618530273,
+    41.92060852050781
   ],
   "actualBounds": {
     "min": [
-      -46.98163986206055,
+      -47.12784194946289,
       -4.5,
-      -20.39405632019043
+      -21.10833740234375
     ],
     "max": [
-      48.801231384277344,
-      15.600000381469727,
-      19.25
+      48.96421813964844,
+      16.399999618530273,
+      20.812271118164062
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces Floriano Peixoto",
-    "origin": "Centre of historic market at sea level 16.50 m"
+    "origin": "Centre of historic market at sea level 15.30 m"
   },
   "sourceFacts": [
     "The municipality dates the opening to 21 May 1911 and attributes the design to Filinto Santoro.",
-    "The three joined blocks, Ionic details and Roman entrance arch are documented in the municipal heritage description.",
-    "The photographs after the 2024–2025 rehabilitation show the pale façades, dark patterned vaults, restored green fittings and rooftop solar panels.",
-    "The historical and current public frontage faces the Floriano Peixoto forecourt."
+    "Open photographs of 2012 and 2024 show one tall storey with six doors on each side of the arched entrance, the clock, two marble ox busts, the balustrade, the clerestory windows, the glazed ridge and the diamond-patterned slates.",
+    "The end galleries have thirteen columns between arched corner bays.",
+    "The public front faces the Floriano Peixoto forecourt."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -76,7 +76,14 @@
     "https://www.portalcultura.com.br/index.php/pt-br/inauguracao-do-novo-mercado-de-sao-bras-acontece-nesta-quarta-feira-18",
     "https://www.openstreetmap.org/way/265878422",
     "https://www.openstreetmap.org/way/428833208",
-    "https://www.openstreetmap.org/way/265878429"
+    "https://www.openstreetmap.org/way/265878429",
+    "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_-_Mercado_S%C3%A3o_Br%C3%A1s_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_-_Mercado_de_S%C3%A3o_Braz,_LAHCA_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_-_Mercado_de_S%C3%A3o_Braz,_LAHCA_(9).jpg",
+    "https://commons.wikimedia.org/wiki/File:Conjunto_Arquitet%C3%B4nico_e_Paisag%C3%ADstico_do_Mercado_de_S%C3%A3o_Braz_e_Caixa_d%27%C3%81gua_de_Ferro_-_Bel%C3%A9m_-_20240127100418.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mercado_de_s%C3%A3o_bras_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mercado_de_s%C3%A3o_bras_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mercado_de_s%C3%A3o_bras_-_panoramio_(3).jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -88,28 +95,43 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/265878422",
     "orientationPolicy": "approximate-visualization",
-    "note": "The historic central clock and arcade face the western Floriano Peixoto forecourt. The foundation matches the three-block market outline and the entrance joins the retained graded approach."
+    "note": "The clock portal and the long door front face the western Floriano Peixoto forecourt. The foundation follows the mapped outline; the portal steps meet the forecourt."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Roof heights, window spacing and ornamental mouldings use representative exterior dimensions.",
-    "The entrance fits the retained graded paving. Separate extensions and site furnishings remain native map context."
+    "Heights and roof insets are read from a camera solved on the mapped outline, to about half a metre.",
+    "The rear follows the rhythm of the front; no open photograph shows it.",
+    "The slate diamonds, ornament and baluster spacing are simplified."
   ],
   "qaCameras": [
     {
       "name": "historic-front",
       "position": [
-        -31,
-        25,
-        118
+        -22,
+        9,
+        66
       ],
       "lookAt": [
-        0,
-        7,
+        -1,
+        6,
+        8
+      ],
+      "fov": 48
+    },
+    {
+      "name": "north-gallery-and-roofs",
+      "position": [
+        -105,
+        38,
+        72
+      ],
+      "lookAt": [
+        -8,
+        4,
         0
       ],
-      "fov": 43
+      "fov": 40
     },
     {
       "name": "rear-and-vaults",
@@ -159,12 +181,12 @@
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#52686a",
-        "roughness": 0.47,
+        "localRef": "palette:#5f8288",
+        "roughness": 0.4,
         "baseColorFactor": [
-          0.4,
-          0.53,
-          0.53,
+          0.45,
+          0.62,
+          0.64,
           1
         ]
       }
@@ -200,12 +222,12 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#52686a",
-            "roughness": 0.47,
+            "localRef": "palette:#5f8288",
+            "roughness": 0.4,
             "baseColorFactor": [
-              0.4,
-              0.53,
-              0.53,
+              0.45,
+              0.62,
+              0.64,
               1
             ]
           }
@@ -242,12 +264,12 @@
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#52686a",
-            "roughness": 0.47,
+            "localRef": "palette:#5f8288",
+            "roughness": 0.4,
             "baseColorFactor": [
-              0.4,
-              0.53,
-              0.53,
+              0.45,
+              0.62,
+              0.64,
               1
             ]
           }
@@ -260,10 +282,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 12147,
-    "vertices": 26877,
+    "triangles": 18911,
+    "vertices": 40619,
     "materials": 6,
-    "bytes": 1117044,
-    "sha256": "sha256:d54de5b12d752d173c920a14c2fe9c4543fa859f27d778641cc7eb69eec01866"
+    "bytes": 1692936,
+    "sha256": "sha256:ac4c7a4fd8ea44721744ae4b17461f647d762c63ff90f30a5c30110f802985d0"
   }
 }

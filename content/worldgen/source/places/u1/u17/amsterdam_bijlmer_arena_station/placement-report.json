@@ -1,0 +1,186 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.amsterdam_bijlmer_arena_station",
+  "inputHash": "sha256:10d882e6aeb1c9891ff57232b51d79f41db9dcb9b8c635411f337250a9ebda24",
+  "sourceHash": "sha256:0bd43b6db1ac329ab8eb225d3c10444d4e198baf77137db48a636e41240dbd58",
+  "runtimeHash": "sha256:91f8acb8c4cec3d8944745b01459275a46a3b09189363ffcf8152e9e3878a49d",
+  "placementHash": "sha256:8b5d4f393cea3dff7fcb2baad3fba6086950ffd2eaee83d708e4d10ca7ab98fb",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "amsterdam-bijlmer-arena-station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "amsterdam-bijlmer-arena-station",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 30.2,
+    "baseElevation": -0.53,
+    "groundAtAnchor": -0.15,
+    "siteGrades": [],
+    "planM2": 32394,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.321,
+      "modelOutsideMapped": 0.67,
+      "centroidOffsetM": 28.9,
+      "buildings": [
+        {
+          "osm": "way/282372392",
+          "id": 35184654461224,
+          "areaM2": 6087,
+          "covered": 0.97
+        },
+        {
+          "osm": "relation/3748365",
+          "id": 52776561881613,
+          "areaM2": 2685,
+          "covered": 0.9
+        },
+        {
+          "osm": "way/282372455",
+          "id": 35184654461287,
+          "areaM2": 2227,
+          "covered": 1
+        },
+        {
+          "osm": "way/282372082",
+          "id": 35184654460914,
+          "areaM2": 474,
+          "covered": 0.06
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184379140278,
+        "osm": "way/7051446",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 183
+      },
+      {
+        "id": 35184875616882,
+        "osm": "way/503528050",
+        "kind": "rail",
+        "level": "bridge",
+        "insideM": 1271
+      },
+      {
+        "id": 35184875616883,
+        "osm": "way/503528051",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 241
+      },
+      {
+        "id": 35184875616893,
+        "osm": "way/503528061",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 13
+      },
+      {
+        "id": 35184875616895,
+        "osm": "way/503528063",
+        "kind": "rail",
+        "level": "bridge",
+        "insideM": 636
+      },
+      {
+        "id": 35184875616896,
+        "osm": "way/503528064",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 73
+      },
+      {
+        "id": 35184875617256,
+        "osm": "way/503528424",
+        "kind": "rail",
+        "level": "ground",
+        "insideM": 90
+      },
+      {
+        "id": 35184379140166,
+        "osm": "way/7051334",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 174
+      },
+      {
+        "id": 35184379139441,
+        "osm": "way/7050609",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 88
+      },
+      {
+        "id": 35184379140252,
+        "osm": "way/7051420",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 94
+      },
+      {
+        "id": 35184379140311,
+        "osm": "way/7051479",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184385367775,
+        "osm": "way/13278943",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 666
+      },
+      {
+        "id": 35184553750640,
+        "osm": "way/181661808",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 92
+      },
+      {
+        "id": 35184664821082,
+        "osm": "way/292732250",
+        "kind": "path",
+        "level": "ground",
+        "insideM": 40
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 7.68,
+      "gapP95": 10.16,
+      "gapMax": 19.78,
+      "zeroMin": -1.98,
+      "zeroP50": -0.93,
+      "zeroMax": 0.32,
+      "floatingRimShare": 0.98
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0,
+      "gapP50": 8.13,
+      "gapMax": 20.11,
+      "zeroMin": -1.47,
+      "zeroP50": -0.44,
+      "zeroMax": 0,
+      "floatingRimShare": 0.98
+    }
+  },
+  "notes": "Three mapped buildings now go: the long roof over the platforms (way 282372392, 6,087 m2), the hall below it (way 282372455, 2,227 m2) and the northern platform building (relation 3748365, 2,685 m2, of which 270 m2 reach beyond the model). The model shows the whole raised station on their line, with eight track lanes and five roof ribbons; its viaducts are longer than the mapped buildings, hence the overlap of 0.32. The arena, the concert hall and the offices stay. The mapped railway tracks run along the model's own lanes, and the street, cycle track and paths pass underneath. Nearly the whole rim is red because the decks are open below, 7 to 9 m over the ground, as they should be. The piers start 0.4 m below the model's zero, and the ground lies 0 to 2 m above zero, so they stand in it on both terrains."
+}

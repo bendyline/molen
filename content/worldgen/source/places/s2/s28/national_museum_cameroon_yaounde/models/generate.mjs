@@ -98,7 +98,7 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
@@ -110,6 +110,7 @@ await emit('spec.json', {
   fidelityStatus: 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
+  mediumFiContext: meta.mediumFiContext,
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,

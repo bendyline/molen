@@ -1,9 +1,7 @@
 # Depot Boijmans Van Beuningen geometry review
 
-The shell follows the museum’s 40 m base, 60 m roof rim and 39.5 m structural height. Curved metallic panels, a recessed opening and planted roof provide the distinctive silhouette.
+The model was rebuilt on 2026-12-24. The first draft tapered evenly from roof to ground, had thin single trees and no windows, stood 18 m off its place and turned its entrance to the south.
 
-The shared-material browser views verify the shell’s reflection response and changing panel cadence. Roof birch groups keep their contact at every level.
+The photographs show sides that stay almost upright for the upper two thirds and turn in near the ground, a glass railing on the rim, clumps of birches 7 to 9 m above it, square windows in the upper half and an entrance under swinging mirror panels.
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:52b26ba457b3020d3a4410d1288de52713a138f4a5a2ae9ad17120e45d678178`.
-
-The proposed placement remains a draft. Resolve the building-center coordinate, inner foot outline and elevated rim separately. Match the specific entry location to the Museumpark paths and parking access.
+Sources, measurements and estimates are in the [open review](reference-rights/open-review.md).

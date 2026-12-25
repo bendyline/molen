@@ -9,22 +9,22 @@
     "longitude": 18.09014931347704,
     "latitude": 59.334846090665195
   },
-  "visualBrief": "The four pale ochre wings of Stockholm’s 1943 Swedish History Museum. Keep the open grass court, low dark roofs, square northwest tower and bronze Narvavägen entrance identifiable at city scale.",
+  "visualBrief": "A closed, castle-like block of yellow painted brick round a large court: a plain front with eight tall windows in one high row, a pyramid of steps to a granite portal under a bronze ship, a long side towards Linnégatan and a square tower with a gilt orb and cross.",
   "size": [
-    55.092464447021484,
-    22.32200002670288,
-    99.33335494995117
+    55.93159866333008,
+    39.099998474121094,
+    103.47338485717773
   ],
   "actualBounds": {
     "min": [
-      -27.5843448638916,
-      -4.019999980926514,
-      -47.48335647583008
+      -28.00847816467285,
+      -4,
+      -47.94338607788086
     ],
     "max": [
-      27.508119583129883,
-      18.302000045776367,
-      51.849998474121094
+      27.923120498657227,
+      35.099998474121094,
+      55.529998779296875
     ]
   },
   "nativeAxes": {
@@ -32,12 +32,18 @@
     "front": "+Z",
     "origin": "Centre of the four-wing shell at sea level 24.30 m in World Explorer"
   },
-  "sourceFacts": [
-    "Architects Bengt Romare and Georg Scherman and engineer Gösta Nilsson designed the block. The museum was inaugurated in 1943.",
-    "The owner identifies four wings around a large rectangular court with lawn and basin, a square northwest tower with simulated embrasures and a great stair facing Narvavägen.",
-    "The Narvavägen main stair and lift are on the front façade. The northwest tower, sparse upper façade glazing and high Gothic-inspired west window are documented.",
-    "The mapped 1930s building is R93398. The two smaller courts and former barracks footprint sit separately to the south."
-  ],
+  "sourceFacts": {
+    "architects": "Bengt Romare and Georg Scherman",
+    "builtYears": "1934-1939, opened 1943",
+    "wings": "Four wings of two and three storeys round a rectangular court with a lawn and a pool at its western end",
+    "tower": "Square, over the north-western corner, with false embrasures and a gilt orb",
+    "sculptures": "Bronze doors and the figures on the entrance front by Bror Marklund; four stucco reliefs on the southern wall of the court by Robert Nilsson",
+    "mappedPartHeightsMeters": {
+      "wings": 19.5,
+      "tower": 30,
+      "galleries": 7.5
+    }
+  },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
@@ -46,12 +52,12 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -62,19 +68,15 @@
     }
   ],
   "referencePages": [
-    "https://historiska.se/en/about-the-museum/history-of-the-museum/",
-    "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/oevrigt/kvarteret-krubban-stockholm",
-    "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/museer/historiska-museet-i-stockholm",
-    "https://cms.sfv.se/media/npepmdrf/kv2000_4_hel.pdf#page=10",
-    "https://historiska.se/en/visit/museum-map/",
-    "https://historiska.se/en/visit/getting-here/",
-    "https://historiska.se/en/visit/accessibility/",
     "https://commons.wikimedia.org/wiki/File:Historiska_museet,_jan_2021.jpg",
+    "https://commons.wikimedia.org/wiki/File:Statens_Historiska_museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Historiska_museet,_jan_2021a.jpg",
     "https://commons.wikimedia.org/wiki/File:Statens_historiska_museum,_innerg%C3%A5rd.jpg",
-    "https://www.openstreetmap.org/relation/93398",
-    "https://www.openstreetmap.org/way/32137659",
-    "https://www.openstreetmap.org/way/288112942",
-    "https://www.openstreetmap.org/way/118393110"
+    "https://commons.wikimedia.org/wiki/File:Riks%C3%A4pplet,_Statens_historiska_museum,_2021.jpg",
+    "https://sv.wikipedia.org/wiki/Statens_historiska_museum",
+    "https://www.sfv.se/vara-fastigheter/sverige/stockholms-lan/oevrigt/kvarteret-krubban-stockholm",
+    "https://cms.sfv.se/media/npepmdrf/kv2000_4_hel.pdf",
+    "https://www.openstreetmap.org/relation/93398"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -91,38 +93,67 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The retained building plan and open courtyard fix the footprint. Wing eaves and tower heights are representative dimensions informed by the mapped 11 m building tag and historic exterior proportions.",
-    "Exterior steps and lift entry align with the rendered public approach. Bronze relief and ironwork use original simplified shapes.",
-    "The World Explorer fixture uses retained level 15 vectors with terrain resampled from level 13."
+    "The western front, the southern side below its top row of windows and the northern and western walls of the court were not seen in an open photograph; they follow the owner's written description and the rhythm of the visible walls.",
+    "The plan of the tower was measured from one distant photograph and is about nine metres square, a little smaller than the mapped part.",
+    "Bronze doors, figures and stucco reliefs are simplified plates; the museum's letters and the changing banners are left out.",
+    "The street falls and rises along the front, so the foundation reaches four metres below the ground at the anchor."
   ],
   "qaCameras": [
     {
       "name": "narvavagen-front",
       "position": [
-        38,
-        31,
-        101
+        44,
+        5,
+        78
       ],
       "lookAt": [
-        0,
-        5,
-        12
+        9,
+        9,
+        30
       ],
-      "fov": 46
+      "fov": 50
+    },
+    {
+      "name": "steps-and-portal",
+      "position": [
+        14,
+        2.4,
+        66
+      ],
+      "lookAt": [
+        9.5,
+        6,
+        47
+      ],
+      "fov": 52
+    },
+    {
+      "name": "courtyard",
+      "position": [
+        8,
+        5.5,
+        -8
+      ],
+      "lookAt": [
+        -9,
+        8,
+        34
+      ],
+      "fov": 58
     },
     {
       "name": "courtyard-and-tower",
       "position": [
-        -42,
-        44,
-        -84
+        -46,
+        48,
+        -88
       ],
       "lookAt": [
-        0,
-        4,
-        -5
+        2,
+        6,
+        -10
       ],
-      "fov": 47
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -131,136 +162,78 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
-        "graph": "plaster_lime",
+      "brick": {
         "slot": "wall",
-        "roughness": 0.92
-      },
-      "base": {
-        "graph": "stone_granite",
-        "slot": "foundation",
+        "graph": "plaster_lime",
         "roughness": 0.93
       },
-      "cut": {
-        "graph": "stone_limestone",
-        "slot": "trim",
-        "roughness": 0.88
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
       },
       "roof": {
-        "graph": "metal_painted",
         "slot": "roof",
-        "roughness": 0.83,
-        "baseColorFactor": [
-          0.52,
-          0.55,
-          0.535,
-          1
-        ]
+        "graph": "metal_standing_seam",
+        "roughness": 0.72,
+        "metallic": 0.1
       },
-      "lawn": {
-        "localRef": "palette:#598245",
-        "name": "courtyard lawn",
+      "metal": {
         "slot": "trim",
-        "roughness": 1,
-        "baseColorFactor": [
-          0.56,
-          0.72,
-          0.49,
-          1
-        ]
-      },
-      "water": {
-        "localRef": "palette:#354d45",
-        "name": "court basin water",
-        "slot": "trim",
-        "roughness": 0.42
+        "graph": "metal_painted",
+        "roughness": 0.62,
+        "metallic": 0.12
       },
       "glass": {
-        "localRef": "palette:#464645",
-        "name": "dark warm glazing",
         "slot": "window",
-        "roughness": 0.54,
-        "baseColorFactor": [
-          0.48,
-          0.477,
-          0.46,
-          1
-        ]
+        "localRef": "palette:#ffffff",
+        "name": "dark windows",
+        "roughness": 0.3
       },
-      "bronze": {
-        "localRef": "palette:#302a24",
-        "name": "weathered bronze and ironwork",
-        "slot": "door",
-        "roughness": 0.72,
-        "metallic": 0.11
+      "lawn": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "courtyard lawn",
+        "roughness": 1
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
-            "graph": "plaster_lime",
+          "brick": {
             "slot": "wall",
-            "roughness": 0.92
-          },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
+            "graph": "plaster_lime",
             "roughness": 0.93
           },
-          "cut": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.88
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
           },
           "roof": {
-            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.83,
-            "baseColorFactor": [
-              0.52,
-              0.55,
-              0.535,
-              1
-            ]
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.1
           },
-          "lawn": {
-            "localRef": "palette:#598245",
-            "name": "courtyard lawn",
+          "metal": {
             "slot": "trim",
-            "roughness": 1,
-            "baseColorFactor": [
-              0.56,
-              0.72,
-              0.49,
-              1
-            ]
-          },
-          "water": {
-            "localRef": "palette:#354d45",
-            "name": "court basin water",
-            "slot": "trim",
-            "roughness": 0.42
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
           },
           "glass": {
-            "localRef": "palette:#464645",
-            "name": "dark warm glazing",
             "slot": "window",
-            "roughness": 0.54,
-            "baseColorFactor": [
-              0.48,
-              0.477,
-              0.46,
-              1
-            ]
+            "localRef": "palette:#ffffff",
+            "name": "dark windows",
+            "roughness": 0.3
           },
-          "bronze": {
-            "localRef": "palette:#302a24",
-            "name": "weathered bronze and ironwork",
-            "slot": "door",
-            "roughness": 0.72,
-            "metallic": 0.11
+          "lawn": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "courtyard lawn",
+            "roughness": 1
           }
         },
         "errorMeters": 2.2
@@ -268,68 +241,39 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
-            "graph": "plaster_lime",
+          "brick": {
             "slot": "wall",
-            "roughness": 0.92
-          },
-          "base": {
-            "graph": "stone_granite",
-            "slot": "foundation",
+            "graph": "plaster_lime",
             "roughness": 0.93
           },
-          "cut": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.88
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
           },
           "roof": {
-            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.83,
-            "baseColorFactor": [
-              0.52,
-              0.55,
-              0.535,
-              1
-            ]
+            "graph": "metal_standing_seam",
+            "roughness": 0.72,
+            "metallic": 0.1
           },
-          "lawn": {
-            "localRef": "palette:#598245",
-            "name": "courtyard lawn",
+          "metal": {
             "slot": "trim",
-            "roughness": 1,
-            "baseColorFactor": [
-              0.56,
-              0.72,
-              0.49,
-              1
-            ]
-          },
-          "water": {
-            "localRef": "palette:#354d45",
-            "name": "court basin water",
-            "slot": "trim",
-            "roughness": 0.42
+            "graph": "metal_painted",
+            "roughness": 0.62,
+            "metallic": 0.12
           },
           "glass": {
-            "localRef": "palette:#464645",
-            "name": "dark warm glazing",
             "slot": "window",
-            "roughness": 0.54,
-            "baseColorFactor": [
-              0.48,
-              0.477,
-              0.46,
-              1
-            ]
+            "localRef": "palette:#ffffff",
+            "name": "dark windows",
+            "roughness": 0.3
           },
-          "bronze": {
-            "localRef": "palette:#302a24",
-            "name": "weathered bronze and ironwork",
-            "slot": "door",
-            "roughness": 0.72,
-            "metallic": 0.11
+          "lawn": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "courtyard lawn",
+            "roughness": 1
           }
         },
         "errorMeters": 1.2
@@ -340,10 +284,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2146,
-    "vertices": 4294,
-    "materials": 8,
-    "bytes": 184676,
-    "sha256": "sha256:cb013269df6deaa462b6b136753cccd4c3518cb524adfe61bfb999797f3e23c0"
+    "triangles": 14566,
+    "vertices": 29050,
+    "materials": 6,
+    "bytes": 1224200,
+    "sha256": "sha256:086b6f472bcea8019f97579a13d375d15f8ad2f76539d63fa9351fb68c266973"
   }
 }

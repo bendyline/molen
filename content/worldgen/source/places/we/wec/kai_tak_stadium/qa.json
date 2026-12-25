@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kai_tak_stadium",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:80058f9b9c1f6c18a97776ca06475633c6d8f8917e93c25baee45ca9e2b58233",
+  "sourceHash": "sha256:270b51a9421ca81160f30c5eb02a655dbfa291f1e2f18389380155ddae0c88f1",
+  "runtimeHash": "sha256:55a73cfe1b67a0091dc7a77cacd3edbb2e5e86bf5e2df769608ebf16ce742ea8",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:397e0dfe38f78bd2a44aa625561ead560205618fda88a7d4242bff29637321ea",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/glass-front-from-the-south.png",
+      "shots/west-window-and-entrances.png",
+      "shots/open-roof-and-field.png",
+      "shots/shell-from-the-southwest.png"
+    ],
+    "notes": "A rounded egg-shaped bowl in lilac triangular panels with dark joints. A wide blue-green glass front with a ragged edge fills the south end, a long lens-shaped window sits low in the west side, and a dark glazed base stands back under the shell. Two gray roof leaves lie open over a green field between blue and violet seats."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ac97da7bbfa48019a6f68c2632574a8040b4ad6c3479ae1afab83993b5257658",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/glass-front-from-the-south.png",
+      "shots/shared/west-window-and-entrances.png",
+      "shots/shared/open-roof-and-field.png",
+      "shots/shared/shell-from-the-southwest.png"
+    ],
+    "notes": "With the shared materials the panels shimmer from pale lilac at the top to blue-violet at the foot, the glass is blue-green with dark bars, and the base alternates between dark glass and concrete."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:bc263e3b7367a01ec93dd577d96e2ba7842cf990d994aebcff7c5438239bece4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/glass-front-from-the-south.png",
+      "medium-fi/west-window-and-entrances.png",
+      "medium-fi/open-roof-and-field.png",
+      "medium-fi/shell-from-the-southwest.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Shell, glass front, window and open roof stay clear at street, block and skyline distance, at noon and late, in both modes. The district and skyline levels use larger triangles and drop the joints; color and outline do not jump at the transitions. The default street frames stand on the field inside the bowl."
+  },
+  "captureReportHash": "sha256:397e0dfe38f78bd2a44aa625561ead560205618fda88a7d4242bff29637321ea",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The main stadium: the bowl with its shell of triangular panels, the glass front in the south, the long window in the west, the glazed base, the roof with its two leaves parked open, the seats, the field and a simple terrace with steps.",
+    "notes": "Compared with four open photographs from the south-southwest, the west and the northwest: the shape, the color, the ragged edge of the glass front, the window and the set-back base agree. The real panels are smaller and more numerous."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap ways 609099609 and 1037933569; photographs by Qwer132477 (CC BY 4.0) and Ceeseven (CC BY-SA 4.0), looked at on this date; published roof figures of the engineers."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e32bc98affbe67563f9d7404a45e6bcdaa594d896b0aaf3f5045f20220d7c244",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:419462a197183a5c0b6d7d50d8d9bf6abdc31ddf49da42eae3d9bb82770581fc",
+        "bytes": 97532,
+        "gzipBytes": 22559,
+        "triangles": 996,
+        "cpuBytes": 88348,
+        "gpuBytes": 88348,
+        "errorMeters": 5,
+        "drawCalls": 8
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:08396e9b18fdb2214c5811ff2f217dd6a511b7ce79337192b168b44362a4322e",
+        "bytes": 264688,
+        "gzipBytes": 57696,
+        "triangles": 2920,
+        "cpuBytes": 255480,
+        "gpuBytes": 255480,
+        "errorMeters": 2,
+        "drawCalls": 8
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:b354eed1e87e2219234e7296d8bedc1557a71e95cfadd1e9d3f21a5a87c2794e",
+        "bytes": 1505792,
+        "gzipBytes": 436017,
+        "triangles": 16000,
+        "cpuBytes": 1501968,
+        "gpuBytes": 1501968,
+        "errorMeters": 0,
+        "drawCalls": 8
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:b354eed1e87e2219234e7296d8bedc1557a71e95cfadd1e9d3f21a5a87c2794e",
+        "bytes": 1505792,
+        "gzipBytes": 436017,
+        "triangles": 16000,
+        "cpuBytes": 1501968,
+        "gpuBytes": 1501968,
+        "errorMeters": 0,
+        "drawCalls": 8
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/glass-front-from-the-south.png, medium-fi/shell-from-the-southwest.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The west window is copied to the east side, of which no open photograph was looked at.",
+    "The real shell has about ten times as many panels; the terrace is a simple ring."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:80058f9b9c1f6c18a97776ca06475633c6d8f8917e93c25baee45ca9e2b58233",
+    "sourceHash": "sha256:270b51a9421ca81160f30c5eb02a655dbfa291f1e2f18389380155ddae0c88f1",
+    "runtimeHash": "sha256:55a73cfe1b67a0091dc7a77cacd3edbb2e5e86bf5e2df769608ebf16ce742ea8",
+    "placementHash": "sha256:33039bbee89850bfdb0a1c237d67579f00b5ceb3fd0d79af2451d48928506b47",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "kai.tak.stadium",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c09a6042d62529f417695c56ca70c48372dd956cf0d69f72f38024e0f95301f8",
+    "notes": "The site grade makes the ground level at 5.3 m under the stadium and out to the streets, from the spot heights of the Hong Kong Lands Department. The street level of the model lies 0.00 to 0.02 m above the ground on both terrains, and the lowest parts of the terrace reach 5 m into it, so no part of the rim floats. The plan keeps to the outline of way 609099609, with the glass front to the south toward the harbour. The overlap number is low because the mapped shopping deck (way 1328817363) counts as part of the site; the cutout along the terrace takes only the mapped stadium away. The bridge driveway 1328819676 and the bridge footway 1059595251 are mapped along the edge of the terrace. In frames of the viewer with this grade the stadium stands behind the mapped shopping deck, the paths and lawns in the south-west are level, and the edge of the harbour lies where it is mapped."
+  }
+}

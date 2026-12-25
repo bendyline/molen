@@ -1,76 +1,87 @@
 {
   "format": "molen/structure-placement-review@1",
-  "candidateId": "minsheng_bank_building",
+  "assetId": "molen.worldgen.structure.minsheng_bank_building",
+  "inputHash": "sha256:43f046782b587e700c5e3fcc5325331433485f0708d15ab0a2a4c731886d61ba",
+  "sourceHash": "sha256:b658d0d762f57473a143ad6b07f3bd639443909b03702855933c43687f2b39f8",
+  "runtimeHash": "sha256:863d59ecc44b755f2896fa191bbb1ab94856cf08082bffb81111d0a54cb40e0e",
+  "placementHash": "sha256:a5f0d5e17aab0052659ca95ef9b567717d72ddd0b7b2f939b264b353b4485ee7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
   "placementId": "minsheng-bank-building",
-  "placementHash": "sha256:5f18d36acdb9db13843bb83221f139997a430ac5e1331eef0dfbd219a51ecb68",
-  "anchor": [
-    114.267786,
-    30.596805
-  ],
-  "heading": 0,
-  "source": "https://build.protomaps.com/20261127.pmtiles",
-  "perTile": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26784,
-        "y": 13456,
-        "hash": "sha256:293d1c1a09c20b98d5b75ad3a69e378f8254284e90f726033cbece6fc35f6ba8"
-      },
-      "replaced": [
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "minsheng-bank-building",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 29.8,
+    "groundAtAnchor": 30.11,
+    "siteGrades": [],
+    "planM2": 4095,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.979,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
         {
-          "id": 220230357,
-          "coverage": 0.9972
+          "osm": "way/220230357",
+          "id": 35184592319189,
+          "areaM2": 4010,
+          "covered": 1
         },
         {
-          "id": 629167977,
-          "coverage": 1
+          "osm": "way/629167977",
+          "id": 35185001256809,
+          "areaM2": 1759,
+          "covered": 1
         },
         {
-          "id": 773689463,
-          "coverage": 0.9977
+          "osm": "way/773689463",
+          "id": 35185145778295,
+          "areaM2": 1483,
+          "covered": 1
         },
         {
-          "id": 773689464,
-          "coverage": 0.9994
+          "osm": "way/773689464",
+          "id": 35185145778296,
+          "areaM2": 753,
+          "covered": 1
         }
-      ],
-      "preserved": 40
+      ]
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26785,
-        "y": 13456,
-        "hash": "sha256:6faf3db0aae734581baa35e98546ec6657787771b1fe750ac9abe0cd89924b2e"
-      },
-      "replaced": [],
-      "preserved": 19
-    }
-  ],
-  "osmId": 220230357,
-  "namedArea": 220230357,
-  "terrain": [
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26784,
-        "y": 13456
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26784/13456.png",
-      "sha256": "sha256:752e777fc5fd1b2c3516c2319d24dcfc011334940bd0389a52072e1e9ba7535a"
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
     },
-    {
-      "tile": {
-        "zoom": 15,
-        "x": 26785,
-        "y": 13456
-      },
-      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26785/13456.png",
-      "sha256": "sha256:75edba17a01ce259cbca2c51e97ad02c276710fd2526a45cc268f790f3cface5"
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.68,
+      "gapP95": -1.21,
+      "gapMax": -0.98,
+      "zeroMin": -3.17,
+      "zeroP50": -0.01,
+      "zeroMax": 3.69,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 29.8,
+      "groundAtAnchor": 29.85,
+      "gapP50": -4.87,
+      "gapMax": -0.29,
+      "zeroMin": -2.58,
+      "zeroP50": -0.2,
+      "zeroMax": 4.37,
+      "floatingRimShare": 0
     }
-  ],
-  "datum": "sea-level",
-  "approximateBaseElevation": 29.797189,
-  "notes": "The podium and 331.3-metre tower share the mapped axes. The glass crown setbacks and spire profile follow the exterior photos."
+  },
+  "notes": "The podium and the tower follow way 220230357 (4,010 m2) with an overlap of 0.979 and no centre offset; it goes with its three parts, the river bank in the east and the two buildings in the south stay clear, and no road enters. minLevel only sets from which map level the tower is shown. No point of the rim hangs: the foundation lies at least 0.98 m deep on the planet terrain and 0.29 m on the regional one. Pending because the terrain is false: on this level strip between the quay road and the river it rises from 24 m in the north to 33 m beside the east wall and to 38 m on the plots 70 m west. So the ground covers the east side by up to 3.2 m, a whole entrance storey, while in the northwest the foundation shows 3.7 m high. The bare-ground model GEDTM30 has 21 to 23 m for the plot. The site needs level ground, and the fixed base height of 29.8 m set to it."
 }

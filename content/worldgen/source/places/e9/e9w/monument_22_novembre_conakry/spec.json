@@ -6,20 +6,26 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -13.69052,
-    "latitude": 9.5215
+    "longitude": -13.6905197,
+    "latitude": 9.5214975
   },
-  "visualBrief": "Model the pale tapered sculptural shaft, dark finial group, dark shallow relief panels and stepped monument base. Stylize the figures and plaques from public exterior photos without reproducing inscription text. Include only the pedestal's immediate stepped apron.",
+  "visualBrief": "A tapering square shaft of weathered grey-beige stone blocks on a broad pedestal with relief friezes, two inscription panels on the front, a band of carved drapery under the top and a dark cast group of a soldier, a woman with a raised arm and a boy. It stands on a low paved terrace with a wide flight of steps to the front. The inscriptions are shown as rows, not as text.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z faces the plaque side on the screened draft. The mapped monument feature fixes the anchor. Confirm its exact orientation and the steps' relationship to the surrounding esplanade paving."
+    "origin": "Esplanade level at the centre of the mapped pedestal",
+    "note": "+Z is the inscribed front, toward the Palais du Peuple along the axis of the esplanade. The sides are parallel to the outline of OpenStreetMap way 39240323."
   },
   "sourceFacts": {
     "opened": 1971,
     "tallCentralShaft": true,
-    "appearance": "Tapered masonry shaft and attached plaques under a dark figural group on a stepped plinth"
+    "appearance": "Tapered shaft of stone blocks with inscriptions, a frieze on the pedestal and a group of three figures",
+    "pedestalMeters": [
+      8.6,
+      9.6
+    ],
+    "heightAboveTerraceMeters": 22.3,
+    "heightBasis": "proportions of an open photograph scaled by the mapped pedestal"
   },
   "geometrySource": "Original deterministic meter-scale exterior geometry.",
   "referencePages": [
@@ -30,16 +36,16 @@
     "https://www.sitesofconscience.org/wp-content/uploads/2020/03/Pathways-of-Innovation-Toolkit-2.pdf#page=106"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      -13.69052,
-      9.5215
+      -13.6905197,
+      9.5214975
     ],
-    "heading": -0.62,
+    "heading": -1.07554,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/fr/W39240323",
+    "source": "https://www.openstreetmap.org/way/39240323",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z faces the plaque side on the screened draft. The mapped monument feature fixes the anchor. Confirm its exact orientation and the steps' relationship to the surrounding esplanade paving. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The mapped pedestal fixes the anchor and the direction of its sides. The front looks along the esplanade to the Palais du Peuple."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -96,68 +102,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Heights follow the proportions of open photographs with the mapped pedestal as the scale.",
+    "The frieze is photographed on the front only and repeats on the other sides.",
+    "The terrace size is a generic estimate inside the mapped ring of footways: 34 by 31.5 m, 1.5 m high, with one flight to the front."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front",
       "position": [
-        22,
-        20,
-        35
+        1,
+        4,
+        36
+      ],
+      "lookAt": [
+        0,
+        11.5,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "rear-aerial",
+      "position": [
+        -22,
+        26,
+        -34
       ],
       "lookAt": [
         0,
         10,
         0
       ],
-      "fov": 45
+      "fov": 42
     },
     {
-      "name": "reverse-overview",
+      "name": "figures",
       "position": [
-        -21,
-        22,
-        -33
+        -7,
+        16,
+        11
       ],
       "lookAt": [
         0,
-        10,
+        20.5,
         0
       ],
-      "fov": 45
+      "fov": 32
     },
     {
-      "name": "close-detail",
+      "name": "pedestal-and-steps",
       "position": [
-        8,
-        9,
-        16
+        15,
+        6,
+        23
       ],
       "lookAt": [
         0,
-        6.8,
-        3.3
+        4,
+        4
       ],
       "fov": 45
     }
   ],
   "size": [
-    17.700000762939453,
-    23.388933181762695,
-    14.549999713897705
+    34,
+    25.033644914627075,
+    35.20000076293945
   ],
   "actualBounds": {
     "min": [
-      -8.850000381469727,
-      0,
-      -6.929999828338623
+      -17,
+      -1.2000000476837158,
+      -17
     ],
     "max": [
-      8.850000381469727,
-      23.388933181762695,
-      7.619999885559082
+      17,
+      23.83364486694336,
+      18.200000762939453
     ]
   },
   "sharedSurfaces": [
@@ -178,10 +199,13 @@
     }
   ],
   "mesh": {
-    "triangles": 2036,
-    "vertices": 3928,
+    "triangles": 2081,
+    "vertices": 3801,
     "materials": 3,
-    "bytes": 168276,
-    "sha256": "sha256:7c417f2f2fe24b74bf26208f9a6d850d8328436a88577164eea9a18f9aabdc04"
+    "bytes": 164220,
+    "sha256": "sha256:c8d5d3aa1ce20f076871cd4b7c37bb3ed251f2a99cc616d328caefb186de4ac0"
+  },
+  "mediumFiContext": {
+    "groundY": 0
   }
 }

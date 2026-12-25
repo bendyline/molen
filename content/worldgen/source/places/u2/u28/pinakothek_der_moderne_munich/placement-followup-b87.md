@@ -1,5 +1,7 @@
 # Pinakothek der Moderne placement follow-up
 
+This record describes the model before its massing was rebuilt on 2026-12-24. The two stairs that it mentions are gone.
+
 The mapped northwest portico and southeast loggia retain their established locations and stair runs. Both stock qualities walk through the northwest flight onto the landing at the 517.33 m sill elevation. Economy stops at the closed glazing. High is still moving on the level landing when recording ends 2.05 m from the target. Both southeast walks cross the internal steps and are still advancing when the capture ends near the 519.02 m sill. The last recorded feet are 518.89 m in Economy and 518.97 m in High. Separate 18 mm samples of each final street and close-up mesh trace continuous support from both final treads to the existing glazed-entry slabs. The selected duplicate path is clipped only inside the authored southeast stair outline. The retained map path and nearby planting stay outside that clip. No ground or building anchor changes were needed.
 
 The 4.376 m overlap was removed from the owned path feature 35184455818930. The same feature outside the authored stairs, independent paths, neighboring roofs and terrain controls were retained. The 0.14 m eased treads preserve the stairs’ run and approach boundaries.

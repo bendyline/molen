@@ -32,23 +32,19 @@
     "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Actually inspected all nineteen final frames: twelve lighting/distance/mode views, front/back, silhouette and four forced detail transitions. All nineteen report the current asset and actual runtime/LOD hashes. The corrected skyline preserves the curved plan within its declared simplification tolerance; dark glazing and pale bands remain consistent across transitions. Synthetic context buildings are style fixtures, not Washington parcels."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:16c6d40b29376a1264a55e2cf56cc13e3476fae5d3ad78b6c316419a229ce818",
-    "mapGeometryHash": "sha256:e2595fde59594606037d036d99544a629240b4aba86daa44f8a9fb971d981ab5",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:405b4925c0c8cdf3a1a53e468aee06bec0cdcb6dbbfa105854e75fc05ee8f9c5",
-      "descriptorHash": "sha256:905cb0afedfdaf811e4792744ad2de7585e7689ba68c83d2ff13e1349f0df3ca",
-      "heightfieldHash": "sha256:e1d43da7a423a9c941032ca6a02aa3c0d15fd0611a26b08bd3dd4dfb3b5c994e",
-      "modelDatumElevationMeters": 10.4144,
-      "sourcePixelGroundSpacing": 3.7179684467713736,
-      "footprintRelativeRangeMeters": [
-        -5.993462,
-        0.468684
-      ],
-      "maxPngEncodingErrorMeters": 0.00013768672943115234
-    },
-    "notes": "The inspected public-domain Tim1965 schematic plan identifies three residences, the hotel with adjoining northern office, and the southern office. It supplies identity, not geodetic dimensions. The independent mapped features, frame coordinates, anchor, heading, dry reference, terrain and lower closure depths are unchanged. Native mapped high-volume solid/void controls pass at all four actual imported detail levels (1631 each, buffered 3 m from polygon edges). Rounded mapped part 35184818078673 is a rooftop volume. Ground remains the preserved coarse Terrarium field: 4225 samples over 512 m, courtyard datum 10.4144 m, mapped relief -5.993462..0.468684 m and lower closure -6.8 m. Entrance, pool and terrace levels are not surveyed; footprint suppression stays off."
+    "inputHash": "sha256:d0f15cb55cb929611f2aa1c946ea2d03b2c130fe04d47f67cabfed7b8b1dae4c",
+    "sourceHash": "sha256:babd93e9b82ca6e1685f17024dab3a0a410bd9b36069fe6f3663fe6626d7f1f0",
+    "runtimeHash": "sha256:a658aa69172c956cadb0bf3569604f3f31df3d7094022717b93fc5e2df870b01",
+    "placementHash": "sha256:19f49d4a46b64f7c7159548822d664b5b0d65040a6ea3cf9a7b38b348018e7cd",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "watergate-complex",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:089e15adeec81274e208e213b77c80302389a861db2559ebce1a53bbb20a5433",
+    "notes": "The five curved blocks follow way 66417587 and its parts (17,494 m2, overlap 0.88, centers 2.4 m apart); the outline and all parts now go. The building to the north, the Howard Johnson site across the avenue and the block to the south-east stay. Two service drives and a footpath run into the courts under the low links, up to 29 m. The blocks reach the ground everywhere: it falls from about the model's zero on the east to 5.5 m below it on the west (6.4 m on the regional terrain), and the foundation goes 6.8 m down. Two low things in the court do not: the curved arcade hangs 0.4 to 5.6 m above the ground (up to 7.0 m regional) over most of its 111 m of rim, because it ends at a fixed height, and the arrival canopy along the south wing hangs up to 8.9 m up without a base at its west end. The arcade is not on the map either. It must follow the slope of the court or go."
   },
   "fidelityReview": {
     "target": "medium-fi",

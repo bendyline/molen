@@ -9,29 +9,29 @@
     "longitude": -122.46861,
     "latitude": 37.77139
   },
-  "visualBrief": "Three low interlocking copper gallery bands with carved courtyards and cantilevered eaves beside the twisted northeast observation tower.",
+  "visualBrief": "One long low copper roof cut by four pointed courts, with a wide overhang at its west end and a deep entrance recess, and beside it a copper tower that twists as it rises to a glazed lookout floor under a closed crown.",
   "size": [
-    174.38019561767578,
-    48.768001556396484,
-    114.98711395263672
+    157.12581634521484,
+    55.77000045776367,
+    76.13000106811523
   ],
   "actualBounds": {
     "min": [
-      -88.10108184814453,
-      0,
-      -54.71177673339844
+      -73.4000015258789,
+      -7,
+      -51.130001068115234
     ],
     "max": [
-      86.27911376953125,
-      48.768001556396484,
-      60.27533721923828
+      83.72581481933594,
+      48.77000045776367,
+      25
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X northeast along the gallery bands",
+    "longitudinal": "+X northeast along the museum",
     "front": "+Z southeast toward the Music Concourse",
-    "origin": "Grade under the published central museum marker"
+    "origin": "Ground level in the entrance half of the mapped roof outline"
   },
   "sourceFacts": {
     "address": "50 Hagiwara Tea Garden Drive, San Francisco",
@@ -39,12 +39,14 @@
     "openingYear": 2005,
     "towerEnvelopeHeightMeters": 48.768,
     "towerRotationDegrees": 30,
-    "eavesCantileverMeters": 18.9,
-    "galleryBands": 3
+    "mappedRoofMeters": [
+      144.6,
+      76.1
+    ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_copper",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -76,65 +78,79 @@
     "https://whc.unesco.org/en/statesparties/us/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -122.46861,
       37.77139
     ],
-    "heading": 0.6981317007977318,
+    "heading": 0.7335,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/25027254",
-    "note": "GeoNames identifies a central museum point. The municipal site map puts the Music Concourse southeast of the museum. +Z points toward the concourse, using the architect's documented roughly 40-degree departure from the city grid. The tower remains northeast of the origin. Exact footprint, surveyed bearing and retained terrain are unavailable for this model."
+    "source": "https://www.openstreetmap.org/relation/1652482",
+    "note": "The model is drawn over the mapped roof outline, courts and tower levels. The long mapped walls give the heading; +Z faces the Music Concourse."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Published overall tower figures vary. The model follows the enclosure engineer's 160-foot envelope and sets its observation glazing lower.",
-    "The galleries and pergola cuts approximate the architect's three-band plan. Tinted procedural markings represent the copper perforations. No source graphics, landscaping or interior art are incorporated.",
-    "Native gallery edge, terrain fit and plaza contact still need review."
+    "Exterior only. The perforated and dimpled copper skin is reduced to sheets with small changes of tone.",
+    "The service yard side, the walls inside the courts and the glazing under the west overhang are estimated.",
+    "Published heights of the tower vary; the enclosure engineer's 160 feet is used."
   ],
   "qaCameras": [
     {
-      "name": "music-concourse-eaves",
+      "name": "tower-from-the-concourse",
       "position": [
-        19,
-        11,
-        81
+        96,
+        3,
+        58
       ],
       "lookAt": [
-        9,
-        14,
-        10
-      ],
-      "fov": 69
-    },
-    {
-      "name": "tower-curtain-wall",
-      "position": [
-        105,
-        30,
-        39
-      ],
-      "lookAt": [
-        55,
-        27,
-        -21
+        56,
+        20,
+        -20
       ],
       "fov": 58
     },
     {
-      "name": "three-gallery-bands",
+      "name": "east-corner-and-entrance-recess",
       "position": [
-        -34,
-        178,
-        44
+        92,
+        3,
+        64
       ],
       "lookAt": [
-        0,
+        20,
         8,
-        0
+        8
       ],
-      "fov": 64
+      "fov": 62
+    },
+    {
+      "name": "roof-and-courts",
+      "position": [
+        -20,
+        150,
+        110
+      ],
+      "lookAt": [
+        -1,
+        0,
+        -14
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-overhang",
+      "position": [
+        -108,
+        5,
+        30
+      ],
+      "lookAt": [
+        -45,
+        8,
+        -8
+      ],
+      "fov": 58
     }
   ],
   "runtimeLodOverlay": {
@@ -151,35 +167,28 @@
       },
       "copper": {
         "slot": "wall",
-        "graph": "metal_copper",
-        "roughness": 0.75,
-        "metallic": 0.19
+        "graph": "metal_painted",
+        "roughness": 0.78,
+        "metallic": 0.1
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
         "roughness": 0.81,
-        "metallic": 0.12
+        "metallic": 0.1
       },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.72,
-        "metallic": 0.18
+        "roughness": 0.76,
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#4b5147",
+        "localRef": "palette:#ffffff",
         "name": "Museum glazing",
-        "roughness": 0.4,
-        "metallic": 0.14
-      },
-      "door": {
-        "slot": "door",
-        "localRef": "palette:#37362e",
-        "name": "Carved entry vestibule",
-        "roughness": 0.53,
-        "metallic": 0.14
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -195,35 +204,28 @@
           },
           "copper": {
             "slot": "wall",
-            "graph": "metal_copper",
-            "roughness": 0.75,
-            "metallic": 0.19
+            "graph": "metal_painted",
+            "roughness": 0.78,
+            "metallic": 0.1
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.81,
-            "metallic": 0.12
+            "metallic": 0.1
           },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.72,
-            "metallic": 0.18
+            "roughness": 0.76,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#4b5147",
+            "localRef": "palette:#ffffff",
             "name": "Museum glazing",
-            "roughness": 0.4,
-            "metallic": 0.14
-          },
-          "door": {
-            "slot": "door",
-            "localRef": "palette:#37362e",
-            "name": "Carved entry vestibule",
-            "roughness": 0.53,
-            "metallic": 0.14
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       }
@@ -233,10 +235,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6592,
-    "vertices": 13136,
-    "materials": 6,
-    "bytes": 555616,
-    "sha256": "sha256:73973cdd1e59c78eb55980d1bdd0978f3856186b450393b6dbbfe4cab019c6b0"
+    "triangles": 2000,
+    "vertices": 4316,
+    "materials": 5,
+    "bytes": 182608,
+    "sha256": "sha256:763a39c3d3dcc2108f9c612177898a9d0579484598dff0edf6fcb0580fddc33e"
   }
 }

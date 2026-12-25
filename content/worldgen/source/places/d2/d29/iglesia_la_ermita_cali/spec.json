@@ -15,22 +15,22 @@
     "style": "Neo-Gothic",
     "naves": 3,
     "mainTower": 1,
-    "material": "Reinforced concrete with light exterior finish",
-    "modelArchitecturalHeightMeters": 30.57,
+    "material": "Reinforced concrete, plastered blue-gray and white",
+    "modelArchitecturalHeightMeters": 36.5,
     "heightEstimated": true
   },
-  "visualBrief": "Miniature pale neo-Gothic church with three naves, needle-like openwork spire, pinnacles and layered lancet portals.",
+  "visualBrief": "Small neo-Gothic church in blue-gray plaster with white tracery and gray-blue tiles: a slender tower with clocks, open lantern and tiled spire over the front, five gabled bays with curved buttresses, and a gabled transept on a granite base.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces southwest along the approach from Bulevar del Río and Puente Ortiz.",
-    "origin": "Retained terrain at the front steps."
+    "front": "Local -Z faces northeast, where the tower and the three front doors stand; local -X looks to the river boulevard.",
+    "origin": "Middle of the mapped outline at the ground beside the river flank."
   },
-  "geometrySource": "Original meter-scale exterior from the municipal heritage form and retained local building outline.",
+  "geometrySource": "Original meter-scale exterior from open photographs and the mapped outline.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Avenida_Colombia_Kolombio-Avenuo_30.JPG",
+    "https://commons.wikimedia.org/wiki/File:Avenida_Colombia_Kolombio-Avenuo_27.JPG",
+    "https://commons.wikimedia.org/wiki/File:ERMITA_ACTUAL.JPG",
     "https://idesc.cali.gov.co/download/bic_2014/BICN-19.pdf#page=1",
-    "https://www.cali.gov.co/turismo/publicaciones/172405/restauracion-de-iglesia-la-ermita-icono-representativo-y-turistico-de-la-sucursal-del-cielo/",
-    "https://web1.cali.gov.co/tributaria/publicaciones/centro_historico_arquitectonico_y_cultural_pub",
-    "https://commons.wikimedia.org/wiki/File:Iglesia_La_Ermita_de_Cali.JPG",
     "https://www.openstreetmap.org/way/208732806",
     "https://whc.unesco.org/en/statesparties/co/"
   ],
@@ -64,8 +64,8 @@
           },
           "stone": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.87
+            "graph": "plaster_lime",
+            "roughness": 0.82
           },
           "base": {
             "slot": "foundation",
@@ -102,8 +102,8 @@
           },
           "stone": {
             "slot": "trim",
-            "graph": "stone_sandstone",
-            "roughness": 0.87
+            "graph": "plaster_lime",
+            "roughness": 0.82
           },
           "base": {
             "slot": "foundation",
@@ -129,40 +129,89 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "roughness": 0.85
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.82
+      },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.83
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.34
+      },
+      "iron": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.41,
+        "roughness": 0.69
+      }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Play-scale exterior. The tower height, detail carving and shelter grades are approximate. Artwork, interiors and neighboring infrastructure are outside the model.",
-    "The modeled front steps meet the ordinary World Explorer terrain. The renderer’s broader park and road materials may differ from the actual riverside paving."
+    "Heights and plan come from three photographs of one series and may be off by about half a meter. Crockets, moldings and tracery are simplified.",
+    "No open photograph shows the city flank. It repeats the river flank.",
+    "Aisles and cross block stand up to 3 m outside the mapped outline, which follows the nave wall there."
   ],
   "qaCameras": [
     {
-      "name": "boulevard-facade",
+      "name": "tower-and-river-side",
       "position": [
+        -34,
         3,
-        4,
-        46
+        -36
       ],
       "lookAt": [
-        0,
-        12,
-        10
+        -1,
+        14,
+        -6
       ],
-      "fov": 48
+      "fov": 50
     },
     {
-      "name": "apse-and-aisles",
+      "name": "front-doors",
       "position": [
-        24,
-        13,
-        -33
+        -6,
+        2.2,
+        -36
       ],
       "lookAt": [
         0,
-        9,
-        -1
+        14,
+        -12
+      ],
+      "fov": 56
+    },
+    {
+      "name": "chapel-and-cross-block",
+      "position": [
+        -28,
+        2.5,
+        38
+      ],
+      "lookAt": [
+        0,
+        11,
+        4
       ],
       "fov": 48
     }
@@ -171,20 +220,20 @@
     "optimize": false
   },
   "size": [
-    18.399999618530273,
-    32.24999964237213,
-    31.950000762939453
+    17.22000026702881,
+    39.90000009536743,
+    32.584229469299316
   ],
   "actualBounds": {
     "min": [
-      -9.039999961853027,
-      -1.6799999475479126,
-      -14.430000305175781
+      -8.40999984741211,
+      -3.4000000953674316,
+      -14.779999732971191
     ],
     "max": [
-      9.359999656677246,
-      30.56999969482422,
-      17.520000457763672
+      8.8100004196167,
+      36.5,
+      17.804229736328125
     ]
   },
   "sharedSurfaces": [
@@ -204,7 +253,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -215,10 +264,10 @@
     }
   ],
   "mesh": {
-    "triangles": 4342,
-    "vertices": 9296,
+    "triangles": 12166,
+    "vertices": 23088,
     "materials": 6,
-    "bytes": 390484,
-    "sha256": "sha256:bcc67a2268b6a23e67e9b8897acaf9c5bb2e19d5e06aaeb194e8d97c1fe661da"
+    "bytes": 980872,
+    "sha256": "sha256:091c232ee20d0477e637a1be4fff489ea632be218c534a4f2c9fa503e0b3483b"
   }
 }

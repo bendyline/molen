@@ -2,6 +2,6 @@
 
 ![Stadium model](preview.png)
 
-The Kaloor stadium has a segmented red canopy, three seating tiers, four convex light masts, and an open grass field. The procedural model follows the retained map outline and field orientation.
+The Kaloor stadium has a ring of red folded roof plates over three stands, a mint-painted concrete frame outside and four floodlight frames of two curved legs with a wide lamp panel. The model follows the mapped outline and the direction of the field; heights are scaled from open photographs.
 
-[Source references](reference-rights/sources.json) · [Native placement review](native-placement-review.json)
+[Open exterior review](reference-rights/open-review.md) · [Source references](reference-rights/sources.json)

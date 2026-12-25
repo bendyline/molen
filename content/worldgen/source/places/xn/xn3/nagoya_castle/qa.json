@@ -37,36 +37,19 @@
     "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Actually inspected all25 current version2 lighting/quality, architectural, silhouette and forced-distance frames. Canonical intended model/runtime/selected-level identity verifies in every frame. Four explicit980/3452/12496/56741-triangle levels fit strict budgets. Skyline retains two separate keeps, stone bases, connecting bridge and five-tier/gold silhouette. District adds coarse window recesses and gable shapes. Street adds bars, more curved eave segments and native masonry structure; close restores physical tile channels, brackets, varied stone faces, finer gables, fittings and sculpture profile. Both stone entrances retain recessed closures in all levels, exposed bridge remains open sky, and the top-floor row is visible at all window-bearing levels. Exact stone patterns and fine ornament remain medium-fi interpretation; synthetic context does not certify device performance."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:b9465b70d18057a31c13279f1694dbc888be4c236f614105d0fccba4ac303aa9",
-    "mapGeometryHash": "sha256:62e22c4b94e4c65c62c7362c47fa7f80b4fac6d69ada34670a2902db41d098b1",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:cf443ef0c59205938a3dbb583859c61f7371d0abda23a904749b365ab0327bab",
-      "descriptorHash": "sha256:058ef88bf535b3290f50d69ccf118d6c9d88f479e424aa5f8b26286d8fc8f0de",
-      "heightfieldHash": "sha256:5a97cf6d38e962c8acdb5ba37941da9cb4a56694081060711fac99059712f5af",
-      "modelDatumElevationMeters": 14.825,
-      "reviewStepMeters": 1,
-      "reviewSamplesVerified": 25921,
-      "originalFilesVerified": 2,
-      "sampleCounts": {
-        "dem5a_png": 25663,
-        "dem_png": 258
-      },
-      "nativeDatumErrorMeters": 0.000028881227590815683,
-      "maximumRoundingErrorMeters": 0.00004999912977154963,
-      "maxPngEncodingErrorMeters": 0.0001607684135436216,
-      "verificationScript": "terrain-sources/verify-derived-grid.py",
-      "paving": {
-        "samples": 1220,
-        "minimumClearanceMeters": 0.0532089999999979,
-        "maximumClearanceMeters": 6.917194000000004,
-        "missingRuntimeSurfaces": 0,
-        "worst": [],
-        "terrainModified": false
-      }
-    },
-    "notes": "Native main stone-cap/five stacked tier controls, separate slightly rotated small-keep cap and attached modern east access footprint identified from actual dated local images/operator guide. Main+Z follows near north/south ridge toward offset small keep; its upper ridge runs east/west. Article point is about43m west of main center and is not the anchor. Native cap/access vertices are preserved in all4 imported levels below.0001m Float32 error. Magenta main overlay shows mapped stone cap, not inferred lower fan toe or all additional components.25921 held-fixed original GSI-derived samples reproduce from two retained RGB24 PNGs:25663 use5A,258 require coarser official10m fallback;1A and5B requests returned404.1m review grid oversamples approximately3.9m/7.8m pixels; encoding precision is not survey accuracy, and epoch/hidden-ground/foundation classification remain unspecified. Dry east Honmaru court[34,10] fixes14.825m provider-relative datum. No local survey datum transformation or terrain fitting/flattening.1220 actual own bridge/stair points have runtime surfaces and clear fixed terrain by+.0532..+6.9172m. Own bridge floor raised.64m to7.6m and stair start.06m to.16m after independent contact checks; threshold, toe and bridge engineering remain approximate. Terrain can retain/interpolate foundation ground, so hidden-ground and toe contacts are bounded interpretations. Compatible host field required; default coarse Earth terrain not certified. Shared mapped view is flat-ground framing, not additional independent-ground proof. Footprint replacement disabled."
+    "inputHash": "sha256:f4883bf32224768f8823bb752fe608eefc0325fb6f73ee7eb1252dac5b2595eb",
+    "sourceHash": "sha256:c5d8df3b38d1f7d608c43ac23d3d01bba5eb62114802b0509559912e3f4b925e",
+    "runtimeHash": "sha256:bb6b87093296fd041fdc1bac8d68d42428c517c88d8e6736e1ce606ccb5f42e7",
+    "placementHash": "sha256:592e73a9819fef533635d0971a3ef157d1078ffb551867b503d92046133d6524",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "nagoya-castle",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:8718440991af576ca8daf709a205cefa6c15b0a47833379d2ff2e1b45807e14a",
+    "notes": "The setting takes away the mapped castle and nothing else: the main keep (way 45022265, 1,440 m2) with its four stacked tiers, the small keep (way 45022267, 628 m2) and the outside lift tower (way 580087440, 33 m2). The model has all three in place, centre offset 1.7 m; the overlap of 0.747 comes from the battered stone bases, which spread beyond the mapped walls, and the open bridge between the keeps. The Honmaru Palace in the southeast stays. The main keep stands safely, its stone base reaches 9.5 m under the court level and the ground lies 4.3 m under to 1.9 m over that level. Pending because of the small keep: its base is made for the court and ends about 2.5 m down, but the drawn ground falls 4.7 to 6.1 m under the court level there, so its south side hangs up to 3.6 m in the air. The open GSI ground model shows a level court of 14.3 to 14.8 m and moats near 6 m; the drawn base is 27.8 m."
   },
   "fidelityReview": {
     "target": "medium-fi",
@@ -294,7 +277,7 @@
     "Tile pixel spacing and centimetre encoding are not survey accuracy. GSI tiles are interpolated elevation products.",
     "Grid bounds include the building and dry approaches, not the distant city context or distant context. Other host terrain remains host-dependent."
   ],
-  "status": "completed",
+  "status": "pending",
   "imageryReview": {
     "policy": "qualla-public-domain-imagery@1",
     "status": "passed",

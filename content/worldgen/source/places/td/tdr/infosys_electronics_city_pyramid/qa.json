@@ -1,0 +1,158 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.infosys_electronics_city_pyramid",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:b77ccca451acb96b22456d9830e314006e48138eb55a11e3c8f24aef48dd3e78",
+  "sourceHash": "sha256:855100bd225a04b95d6434a229d73f00a249717b0387568e2f1cd6394ab5d328",
+  "runtimeHash": "sha256:2fdfd28350d69debcf7d333bef2c08a82f1b8b7199fc5cc60d583b46f4fc1afa",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9dbf8dbf4cd018c94cb3d167a828ed660308f082c781bc3bf84ab3034e898901",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/pyramid-oblique.png",
+      "shots/reflecting-pool.png",
+      "shots/faceted-roof.png"
+    ],
+    "notes": "A clean square pyramid with four closed glass faces meeting at one point under a thin rod. The lozenge seams run unbroken to the slanting edges, the three framed vents lie flat on each face, and the entrance is a proper recess with closed cheeks and back wall. The turntable shows no hole or torn face."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:32fd9571d3051f80fb4e45fe106f3ad4c5e7d4388d5066fe441d814d1400ab66",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/pyramid-oblique.png",
+      "shots/shared/reflecting-pool.png",
+      "shots/shared/faceted-roof.png"
+    ],
+    "notes": "With the shared materials the panes keep small differences of blue, with three greener rows at the foot, a white sill over a dark joint and lilac-blue basin rims. The sunlit face brightens as one sheet in angle 0; the seams stay thin and steady in all four angles and three views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1bba7bfacdbbf8951a5ecc9ccfe6a9797d76f461990aad3b2b02a5761f16b7fc",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/pyramid-oblique.png",
+      "medium-fi/reflecting-pool.png",
+      "medium-fi/faceted-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late pictures in both modes keep the pyramid readable at street, block and skyline distance. The seams fade out at district distance while the greener foot and the dark entrance stay; the outline and the general color do not change from one level to the next."
+  },
+  "captureReportHash": "sha256:9dbf8dbf4cd018c94cb3d167a828ed660308f082c781bc3bf84ab3034e898901",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Glass pyramid with its entrance, approach path and the rims of the two basins",
+    "notes": "Twenty-one panes along the foot, five over the entrance, seams parallel to the slanting edges, vents hanging point down, trapezoid entrance and dark bands across the path agree with four open photographs. The height of 22.8 m over the foot comes from three solved cameras. The real entrance lies about a metre lower with steps, which the map ground does not allow."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Four Commons photographs under CC BY-SA 2.0 and 3.0, and OpenStreetMap for the corners, the basins and the heading."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d320d6014a9e056d1dd58b87eda8f5b95f28963f3e1788c47c10e3c4e29966ff",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:eb1730f5773251f6953ed5eec09fe97866ccc67306e0bd05c6f0fbd8edcf093e",
+        "bytes": 48844,
+        "gzipBytes": 12369,
+        "triangles": 582,
+        "cpuBytes": 45036,
+        "gpuBytes": 45036,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:30d199abf20a5e2e0fe739d61289be8f4032fd8995259b6ddbbf974ab8a731ca",
+        "bytes": 187696,
+        "gzipBytes": 37865,
+        "triangles": 2326,
+        "cpuBytes": 183876,
+        "gpuBytes": 183876,
+        "errorMeters": 2.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:7581d69c9121fca2e6a1c5d97d7bf37d4e618474ddd3eb64de07480a22b44c97",
+        "bytes": 221404,
+        "gzipBytes": 42673,
+        "triangles": 2758,
+        "cpuBytes": 217572,
+        "gpuBytes": 217572,
+        "errorMeters": 1.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:3ef6c5b4b1aa538850e355536132285a6b4c0b8911e23c1f803ddceeb41dac68",
+        "bytes": 242700,
+        "gzipBytes": 47762,
+        "triangles": 2758,
+        "cpuBytes": 240456,
+        "gpuBytes": 240456,
+        "errorMeters": 0,
+        "drawCalls": 3
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/reflecting-pool.png, medium-fi/pyramid-oblique.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Height from solved photographs, about 0.6 m either way.",
+    "The sunken entrance steps are left out because the map ground does not dip there.",
+    "The rims follow the mapped water; the photographs put the basin tips about 3 m farther out.",
+    "Panes are opaque and do not mirror the sky as the real glass does."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:b77ccca451acb96b22456d9830e314006e48138eb55a11e3c8f24aef48dd3e78",
+    "sourceHash": "sha256:855100bd225a04b95d6434a229d73f00a249717b0387568e2f1cd6394ab5d328",
+    "runtimeHash": "sha256:2fdfd28350d69debcf7d333bef2c08a82f1b8b7199fc5cc60d583b46f4fc1afa",
+    "placementHash": "sha256:dd325f3a4aaf666349c0f9c14c44eb0b31d80ce386151d3989b0e6e9d154ea0b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "bengaluru.infosys.electronics.city.pyramid",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:ca081a77c49d5fe76b728e31e6364624e63b3173303315788dc7fb7da4c5e115",
+    "notes": "The model covers its one mapped building with an overlap of 0.922 and a centre offset of 0.1 m; no other building is left inside and no road crosses it. The base ends at least 0.46 m below the ground on both terrain sources, so nothing floats. The entrance looks southwest over the two mapped basins."
+  }
+}

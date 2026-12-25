@@ -1,0 +1,122 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.philharmonie_de_paris",
+  "inputHash": "sha256:b070d2693857c7afc699b980c7168b0bab3e5e1676703b285c34f99c9c748ebf",
+  "sourceHash": "sha256:ab3184184c277ed8fd478df82663ed4c2eee0f856eea93be720804f8adc1f858",
+  "runtimeHash": "sha256:3e6ce2b179bc862a45ee6dde69dd6b8abeaa1e724f54574762f1ed4fc8ec1201",
+  "placementHash": "sha256:ec9c21ce0e8a560e85ec46c5e48985b591475633a67759b719f0acae93dd34bf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "philharmonie.de.paris",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "philharmonie.de.paris",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 51.3,
+    "groundAtAnchor": 57.11,
+    "siteGrades": [
+      "Philharmonie de Paris lower park entrance",
+      "Philharmonie de Paris lower paved forecourt"
+    ],
+    "planM2": 17630,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.712,
+      "modelOutsideMapped": 0.28,
+      "centroidOffsetM": 31.1,
+      "buildings": [
+        {
+          "osm": "way/21502894",
+          "id": 35184393591726,
+          "areaM2": 12992,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184407481487,
+        "osm": "way/35392655",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 135
+      },
+      {
+        "id": 35184409279713,
+        "osm": "way/37190881",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 1292
+      },
+      {
+        "id": 35184446949907,
+        "osm": "way/74861075",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 35
+      },
+      {
+        "id": 35185381470989,
+        "osm": "way/1009382157",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 115
+      },
+      {
+        "id": 35185546074741,
+        "osm": "way/1173985909",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184447882803,
+        "osm": "way/75793971",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 82
+      },
+      {
+        "id": 35184921250724,
+        "osm": "way/549161892",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.15,
+      "gapP95": -1.72,
+      "gapMax": 14.53,
+      "zeroMin": -8.47,
+      "zeroP50": -4.92,
+      "zeroMax": -0.54,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 51.3,
+      "groundAtAnchor": 56.81,
+      "gapP50": -6,
+      "gapMax": 14.78,
+      "zeroMin": -8.22,
+      "zeroP50": -4.77,
+      "zeroMax": -0.54,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "The podium lies on the mapped outline of way 21502894 (0.98 covered) and no plain building is left in it. The overlap of 0.712 comes from the forecourt, stair and long ramp, which the map does not count as building. A 5 m grid of the drawn ground against the model shows the terrain below the podium, forecourt and ramp everywhere except at the ramp's foot, where it should meet. The 3 percent of the rim above ground are the overhang of the forecourt and the free tip of the screen."
+}

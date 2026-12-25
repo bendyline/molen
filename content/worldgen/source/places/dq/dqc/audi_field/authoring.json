@@ -1,11 +1,163 @@
 {
- "id":"audi_field","title":"Audi Field","category":"stadium","wikidataId":"Q5203387",
- "visualBrief":"Compact rectangular soccer bowl with a tall west stand, long lightweight silver canopies on the sides, and visibly open corners.",
- "axes":{"up":"+Y up","longitudinal":"+X east across the soccer pitch","front":"+Z south along the pitch and toward the Buzzard Point approach","origin":"Grade under the mapped stadium center"},
- "facts":{"address":"100 Potomac Avenue SW, Washington, DC","architect":"Populous","openingYear":2018,"capacity":20000,"fieldDimensionsYards":[115,75]},
- "geographic":{"status":"draft","anchor":[-77.01257,38.8683],"heading":0,"groundModelY":0,"source":"https://mapcarta.com/W910656537","note":"OSM stadium way 910656537 gives the nominal estate center. +Z south and +X east match the public seating plan compass and north-south pitch. Exact field center, footprint and grade require native alignment. Standard terrain tile 15/9374/12538 is absent locally."},
- "limitations":["Pitch dimensions and nominal compass are sourced. West stand, canopies, concourse and interiors reflect the public plan and exterior photography; elevation and bay counts are interpreted.","The bowl excludes stadium sponsors and field artwork. The venue footprint includes small immediate thresholds but excludes surrounding streets.","Exact stadium-to-street ground contact remains unverified."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[158,113,192],"lookAt":[0,8,0],"fov":52},
- "cameras":[{"name":"north-south-pitch","position":[-13,175,24],"lookAt":[0,8,0],"fov":57},{"name":"west-stand-and-canopy","position":[-108,11,93],"lookAt":[-43,18,13],"fov":61},{"name":"open-corner-and-east-stands","position":[88,56,-104],"lookAt":[0,12,0],"fov":58}]
+  "id": "audi_field",
+  "title": "Audi Field",
+  "category": "stadium",
+  "wikidataId": "Q5203387",
+  "visualBrief": "Compact soccer bowl with two unequal stands along the pitch: a single western bank under a narrow canopy on folded columns and a tall eastern stand with red lower tier, suites and grey upper tier under a wide canopy. Seat letters D.C. UNITED on the southern end, open corners with exposed steel, scoreboard and pale standing section in the north, a pavilion with a green-edged roof, and at the north-eastern plaza a tower with a pierced metal screen and a dark frame around a timber lined, glazed hall. On the south an office building with a ribbon window over white masonry and a folded timber entrance.",
+  "axes": {
+    "up": "+Y up",
+    "longitudinal": "+X east across the pitch",
+    "front": "+Z south along the pitch",
+    "origin": "Geographic anchor at the height of the pitch, 6.3 m above the sea"
+  },
+  "facts": {
+    "address": "100 Potomac Avenue SW, Washington, DC",
+    "architect": "Populous",
+    "openingYear": 2018,
+    "capacity": 20000,
+    "fieldDimensionsYards": [
+      115,
+      75
+    ],
+    "easternCanopyMeters": 30.2,
+    "westernCanopyMeters": 25.1,
+    "scoreboardTopMeters": 31.6,
+    "floodLightTopMeters": 33.9,
+    "southernRimMeters": 23.3,
+    "foundationBelowPitchMeters": 2.6
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [
+      -77.0125769,
+      38.8683081
+    ],
+    "heading": 0,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/910656537",
+    "note": "OpenStreetMap way 910656537 fixes plan and position; its long sides run along the meridian, so that the model axes are the map axes with +X east and +Z south. Heights come from the open lidar survey of the District of Columbia of 2018."
+  },
+  "limitations": [
+    "The survey of April 2018 and photographs up to 2023 show both canopies with an open steel edge to the pitch. The model shows them closed with solar panels, as in the later aerial picture and in photographs of 2024 and 2026.",
+    "The decks under the open south-eastern corner, the wing roof over the southern drive, the depth of the gate passage and of the recesses, rows, vomitories and plant are simplified or estimated.",
+    "The stadium name and the club name are set in plain block letters. Emblems, sponsor boards, banners in the screen opening, gate fences on the plaza, turnstiles and street furniture are left out."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "preview.png",
+    "reference-rights/open-review.md"
+  ],
+  "preview": {
+    "position": [
+      132,
+      88,
+      -196
+    ],
+    "lookAt": [
+      2,
+      4,
+      -14
+    ],
+    "fov": 44
+  },
+  "cameras": [
+    {
+      "name": "north-east-above-the-plaza",
+      "position": [
+        132,
+        88,
+        -196
+      ],
+      "lookAt": [
+        2,
+        4,
+        -14
+      ],
+      "fov": 44
+    },
+    {
+      "name": "scoreboard-and-folded-columns",
+      "position": [
+        -112,
+        2,
+        -134
+      ],
+      "lookAt": [
+        -52,
+        13,
+        -78
+      ],
+      "fov": 52
+    },
+    {
+      "name": "eastern-stand-from-the-pitch",
+      "position": [
+        -46,
+        9,
+        24
+      ],
+      "lookAt": [
+        24,
+        11,
+        -30
+      ],
+      "fov": 60
+    },
+    {
+      "name": "lettered-seats-and-western-canopy",
+      "position": [
+        2,
+        8,
+        -58
+      ],
+      "lookAt": [
+        -32,
+        9,
+        50
+      ],
+      "fov": 58
+    },
+    {
+      "name": "portal-and-club-front",
+      "position": [
+        122,
+        5,
+        -122
+      ],
+      "lookAt": [
+        50,
+        11,
+        -62
+      ],
+      "fov": 56
+    },
+    {
+      "name": "southern-front-with-timber-entrance",
+      "position": [
+        -112,
+        3,
+        140
+      ],
+      "lookAt": [
+        -46,
+        11,
+        86
+      ],
+      "fov": 50
+    },
+    {
+      "name": "south-east-with-open-corner",
+      "position": [
+        134,
+        22,
+        74
+      ],
+      "lookAt": [
+        46,
+        9,
+        20
+      ],
+      "fov": 50
+    }
+  ]
 }

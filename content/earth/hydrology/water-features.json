@@ -528,8 +528,19 @@
     {
       "id": 11648753,
       "name": "Lake Sarez near Usoi",
-      "elevation": 3264,
-      "basis": "Use one visualization stage for the mapped lake, rounded from the 3264.00 m median of Terrarium samples inside the western basin."
+      "split": {
+        "anchor": [72.607504, 38.253001],
+        "heading": -1.5272,
+        "negativeZ": 3264,
+        "positiveZ": 3262
+      },
+      "exclude": [
+        [72.60028668, 38.26010426],
+        [72.62054441, 38.26010426],
+        [72.62054441, 38.24608977],
+        [72.60028668, 38.24608977]
+      ],
+      "basis": "Use one visualization stage for the mapped lake, rounded from the 3264.00 m median of Terrarium samples inside the western basin. The published map gives both lakes at the Usoi dam this one exact number, so on 2026-12-24 this entry took the two levels and the cut of the entries for the separate numbers of the daily map."
     },
     {
       "id": 174066933,
@@ -632,6 +643,21 @@
         [42.83341147, 36.62684138]
       ],
       "basis": "The mapped canal line runs down the concrete chute and draws a narrow terrain-draped ribbon over it. Clip the line only through the modeled chute. The mapped apron area and the line outside the chute remain available to the viewer."
+    },
+    {
+      "id": 35185116439363,
+      "name": "Mosul Dam spillway waterway overlay",
+      "exclude": [
+        [42.83525849, 36.6275421],
+        [42.83652341, 36.6277038],
+        [42.8369152, 36.6271019],
+        [42.8346652, 36.62559264],
+        [42.82933686, 36.62364314],
+        [42.82876596, 36.62337362],
+        [42.82848611, 36.62368806],
+        [42.83341147, 36.62684138]
+      ],
+      "basis": "The mapped canal line runs down the concrete chute and draws a narrow terrain-draped ribbon over it. Clip the line only through the modeled chute. The mapped apron area and the line outside the chute remain available to the viewer. Added on 2026-12-24 with the exact number of the published map; entry 35185116439360 is the same feature under the cut number of the daily map."
     },
     {
       "id": 1092823,
@@ -740,6 +766,18 @@
         [42.817437625, 36.627667865]
       ],
       "basis": "The corrected river polygon already covers this portion of the tailrace. Hide the competing draped centerline through the foreground of the powerhouse and preserve its other reaches."
+    },
+    {
+      "id": 35184392261039,
+      "name": "Tigris waterway overlay at the Mosul Dam powerhouse",
+      "exclude": [
+        [42.817661505, 36.628314676],
+        [42.818445086, 36.628278742],
+        [42.820292097, 36.62682341],
+        [42.819486129, 36.626167603],
+        [42.817437625, 36.627667865]
+      ],
+      "basis": "The corrected river polygon already covers this portion of the tailrace. Hide the competing draped centerline through the foreground of the powerhouse and preserve its other reaches. Added on 2026-12-24 with the exact number of the published map; entry 35184392261030 is the same feature under the cut number of the daily map."
     },
     {
       "id": 15733160,
@@ -882,10 +920,36 @@
       "basis": "The mapped canal water polygon covers the reach."
     },
     {
+      "id": 35184383484861,
+      "name": "Winter Canal centerline",
+      "hideLines": true,
+      "basis": "The mapped canal water polygon covers the reach. Added on 2026-12-24 with the exact number of the published map; entry 35184383484860 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 32981113,
       "name": "Griboyedov Canal",
       "elevation": 16.924,
       "basis": "The retained 5 m standard terrain fixture samples 16.923998 m in the mapped channel. A shared level follows the canal polygon through Kokushkin Bridge."
+    },
+    {
+      "id": 15762023,
+      "name": "Griboyedov Canal at Kokushkin Bridge",
+      "elevation": 16.924,
+      "stageOutline": [
+        [30.3148397, 59.9275077],
+        [30.314733, 59.9266329],
+        [30.3141366, 59.9263343],
+        [30.3135091, 59.926041],
+        [30.3112213, 59.9263437],
+        [30.3082556, 59.9266767],
+        [30.3080673, 59.9262563],
+        [30.3110172, 59.9259251],
+        [30.3137487, 59.9255637],
+        [30.3147346, 59.9260244],
+        [30.3155723, 59.9264438],
+        [30.3156986, 59.9275077]
+      ],
+      "basis": "The published map carries this reach of the canal under this id; entry 32981113 holds the same canal further north-east and under the number of the daily map. Same level as that entry: the retained 5 m standard terrain fixture samples 16.923998 m in the mapped channel. Without it the water took its level from the roofs beside the canal, 20.83 m, 0.33 m above the end of the bridge deck. The outline covers the reach from 190 m north of Kokushkin Bridge, at the edge of a map tile, to Voznesensky Bridge. The id also covers other canals further west and the canal at Stone Bridge, whose model is fitted to the level drawn there; they keep the terrain level. Added on 2026-12-24."
     },
     {
       "id": 35184487399288,
@@ -898,6 +962,12 @@
       "name": "Griboyedov Canal centerline",
       "hideLines": true,
       "basis": "The mapped area feature covers the canal. The centerline is omitted where both representations coincide."
+    },
+    {
+      "id": 35184444048175,
+      "name": "Griboyedov Canal centerline",
+      "hideLines": true,
+      "basis": "The mapped area feature covers the canal. The centerline is omitted where both representations coincide. Added on 2026-12-24 with the exact number of the published map; entry 35184444048170 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35184444048178,
@@ -924,6 +994,12 @@
       "basis": "The mapped river area covers this reach. Suppress the terrain-draped duplicate ribbon."
     },
     {
+      "id": 35185101788844,
+      "name": "Kwanza River centerline at Capanda",
+      "hideLines": true,
+      "basis": "The mapped river area covers this reach. Suppress the terrain-draped duplicate ribbon. Added on 2026-12-24 with the exact number of the published map; entry 35185101788840 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 35184574517274,
       "name": "Capanda powerhouse conduit",
       "hideLines": true,
@@ -945,7 +1021,17 @@
       "id": 2543693,
       "name": "Ezequiel Ramos Mejía Reservoir",
       "elevation": 370.65,
-      "basis": "Representative stage from the retained standard reservoir window."
+      "stageOutline": [
+        [-68.75735, -39.228208],
+        [-68.75735, -39.2678],
+        [-68.7559, -39.2687],
+        [-68.752419, -39.274099],
+        [-68.668875, -39.291196],
+        [-68.668875, -39.628632],
+        [-69.336067, -39.628632],
+        [-69.336067, -39.228208]
+      ],
+      "basis": "Representative stage from the retained standard reservoir window. The published map gives the river below the dam the same exact number, so on 2026-12-24 an outline was added that keeps the level to the reservoir."
     },
     {
       "id": 61657753,
@@ -1021,8 +1107,13 @@
     {
       "id": 181553933,
       "name": "Sennar upstream Blue Nile",
-      "elevation": 421.7,
-      "basis": "The retained upstream reach shares the documented representative reservoir level."
+      "split": {
+        "anchor": [33.635197691647626, 13.547626120624546],
+        "heading": -3.0054182806199643,
+        "negativeZ": 421.7,
+        "positiveZ": 410.3
+      },
+      "basis": "The retained upstream reach shares the documented representative reservoir level. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 181553930."
     },
     {
       "id": 181553930,
@@ -1073,8 +1164,13 @@
     {
       "id": 11423863,
       "name": "Tishrin Reservoir",
-      "elevation": 326.550781,
-      "basis": "Retained PMTiles reservoir polygons use their representative stage from the standard height samples."
+      "split": {
+        "anchor": [38.184086288, 36.380875047],
+        "heading": -0.015370903072,
+        "negativeZ": 326.550781,
+        "positiveZ": 316.64306728125
+      },
+      "basis": "Retained PMTiles reservoir polygons use their representative stage from the standard height samples. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 11423860."
     },
     {
       "id": 11424073,
@@ -1166,6 +1262,12 @@
       "basis": "The retained line crosses the dam and ends in the basin. The two mapped polygons depict its water."
     },
     {
+      "id": 35184485668756,
+      "name": "Koyna duplicate river centerline",
+      "hideLines": true,
+      "basis": "The retained line crosses the dam and ends in the basin. The two mapped polygons depict its water. Added on 2026-12-24 with the exact number of the published map; entry 35184485668750 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 19746710,
       "name": "Krishna River at Srisailam Dam",
       "split": {
@@ -1179,8 +1281,13 @@
     {
       "id": 19746713,
       "name": "Srisailam Reservoir reaches",
-      "elevation": 269.75,
-      "basis": "The mapped headwater reaches use a representative full reservoir stage."
+      "split": {
+        "anchor": [78.89679595828056, 16.086618323666798],
+        "heading": 1.7977,
+        "negativeZ": 269.75,
+        "positiveZ": 190
+      },
+      "basis": "The mapped headwater reaches use a representative full reservoir stage. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 19746710, with the line turned so that all mapped arms of the reservoir lie on its upper side."
     },
     {
       "id": 1359531512,
@@ -1193,6 +1300,12 @@
       "name": "Srisailam reservoir crossing centerline",
       "hideLines": true,
       "basis": "This centerline crosses the dam. The mapped reservoir and downstream polygons show the water."
+    },
+    {
+      "id": 35184417163596,
+      "name": "Srisailam reservoir crossing centerline",
+      "hideLines": true,
+      "basis": "This centerline crosses the dam. The mapped reservoir and downstream polygons show the water. Added on 2026-12-24 with the exact number of the published map; entry 35184417163590 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35184750233709,
@@ -1221,8 +1334,13 @@
     {
       "id": 68541873,
       "name": "Wudongde Reservoir",
-      "elevation": 975,
-      "basis": "Representative normal pool below the 988 m arch crest."
+      "split": {
+        "anchor": [102.638196, 26.3244],
+        "heading": 1.0559,
+        "negativeZ": 975,
+        "positiveZ": 873.18
+      },
+      "basis": "Representative normal pool below the 988 m arch crest. The published map gives the stilling basin below the dam the same exact number, so on 2026-12-24 this entry took the level of entry 10358282762 for that basin."
     },
     {
       "id": 9421908422,
@@ -1249,6 +1367,12 @@
       "basis": "The three mapped lines are below grade. The receiving basin has its own water polygon."
     },
     {
+      "id": 35185407924846,
+      "name": "Wudongde buried spill tunnels",
+      "hideLines": true,
+      "basis": "The three mapped lines are below grade. The receiving basin has its own water polygon. Added on 2026-12-24 with the exact number of the published map; entry 35185407924840 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 68549173,
       "name": "Baihetan Reservoir",
       "elevation": 825,
@@ -1267,10 +1391,22 @@
       "basis": "Buried waterway. The mapped surface water polygons remain visible."
     },
     {
+      "id": 35185284304347,
+      "name": "Baihetan spill tunnels",
+      "hideLines": true,
+      "basis": "Buried waterway. The mapped surface water polygons remain visible. Added on 2026-12-24 with the exact number of the published map; entry 35185284304340 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 35185323229340,
       "name": "Baihetan diversion tunnels",
       "hideLines": true,
       "basis": "Buried waterway. The mapped surface water polygons remain visible."
+    },
+    {
+      "id": 35185323229345,
+      "name": "Baihetan diversion tunnels",
+      "hideLines": true,
+      "basis": "Buried waterway. The mapped surface water polygons remain visible. Added on 2026-12-24 with the exact number of the published map; entry 35185323229340 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35185323229348,
@@ -1299,8 +1435,13 @@
     {
       "id": 3708293,
       "name": "Ataturk Dam reservoir",
-      "elevation": 530.4,
-      "basis": "Representative operating level at the retained common height reference."
+      "split": {
+        "anchor": [39.13481220602989, 38.22573566468985],
+        "heading": -0.2531,
+        "negativeZ": 681,
+        "positiveZ": 530.4
+      },
+      "basis": "Representative operating level at the retained common height reference. The published map gives this one exact number to the water on both sides of Karakaya Dam and to the Ataturk reservoir below it, so on 2026-12-24 this entry took the upper level of entry 3708290 and kept its own level for all water below that dam."
     },
     {
       "id": 4830821252,
@@ -1325,6 +1466,12 @@
       "name": "Ataturk Dam obsolete Euphrates through-line",
       "hideLines": true,
       "basis": "The line crosses the dam and duplicates the mapped reservoir and tailrace polygons."
+    },
+    {
+      "id": 35184455202339,
+      "name": "Ataturk Dam obsolete Euphrates through-line",
+      "hideLines": true,
+      "basis": "The line crosses the dam and duplicates the mapped reservoir and tailrace polygons. Added on 2026-12-24 with the exact number of the published map; entry 35184455202330 is the same feature under the cut number of the daily map."
     },
     {
       "id": 74722153,
@@ -1378,6 +1525,12 @@
       "basis": "The authored powerhouse carries the outfall openings and the downstream shoreline supplies the receiving water surface."
     },
     {
+      "id": 35185042164796,
+      "name": "Gibe III powerhouse outfall lines",
+      "hideLines": true,
+      "basis": "The authored powerhouse carries the outfall openings and the downstream shoreline supplies the receiving water surface. Added on 2026-12-24 with the exact number of the published map; entry 35185042164790 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 171299883,
       "name": "Gibe III Reservoir",
       "elevation": 889,
@@ -1396,6 +1549,12 @@
       "basis": "The retained map tags the centerlines under the dam as layer -1."
     },
     {
+      "id": 35184625867422,
+      "name": "Buried Caroní alignments at Guri Dam",
+      "hideLines": true,
+      "basis": "The retained map tags the centerlines under the dam as layer -1. Added on 2026-12-24 with the exact number of the published map; entry 35184625867420 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 72985923,
       "name": "Caroní below Guri Dam",
       "elevation": 124.58,
@@ -1404,8 +1563,13 @@
     {
       "id": 111689693,
       "name": "Kozjak Reservoir",
-      "elevation": 459,
-      "basis": "Representative maximum operating pool below the circular spillway rim."
+      "split": {
+        "anchor": [21.19272217154503, 41.877985095930555],
+        "heading": 0.1384706325548526,
+        "negativeZ": 361.58,
+        "positiveZ": 459
+      },
+      "basis": "Representative maximum operating pool below the circular spillway rim. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 111689690."
     },
     {
       "id": 111689690,
@@ -1486,8 +1650,13 @@
     {
       "id": 44882533,
       "name": "Sanmenxia Reservoir",
-      "elevation": 316.96,
-      "basis": "Representative level from the standard reservoir tiles."
+      "split": {
+        "anchor": [111.345329, 34.828694],
+        "heading": 0.4887,
+        "negativeZ": 316.96,
+        "positiveZ": 281.57
+      },
+      "basis": "Representative level from the standard reservoir tiles. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 44882530, with the line moved and turned so that all mapped arms of the reservoir lie on its upper side."
     },
     {
       "id": 44882530,
@@ -1563,7 +1732,21 @@
       "id": 105517553,
       "name": "Mangla Reservoir",
       "elevation": 334.99723592708335,
-      "basis": "Representative stage at the model’s standard terrain datum."
+      "exclude": [
+        [73.6337353721, 33.1512445615],
+        [73.6382406536, 33.1512445615],
+        [73.6382406536, 33.1463049555],
+        [73.6337353721, 33.1463049555]
+      ],
+      "stageOutline": [
+        [73.639755, 33.151185],
+        [73.639755, 33.09481],
+        [73.850586, 33.09481],
+        [73.850586, 33.391754],
+        [73.496519, 33.391754],
+        [73.496519, 33.151185]
+      ],
+      "basis": "Representative stage at the model’s standard terrain datum. The published map gives the forebay, the stilling basins and the channel below the dam this one exact number, so on 2026-12-24 this entry took the cut of entry 105517550 and an outline that keeps the level to the reservoir."
     },
     {
       "id": 105517550,
@@ -1648,8 +1831,13 @@
     {
       "id": 60930663,
       "name": "Volga mapped tailwater",
-      "elevation": -8.4,
-      "basis": "Below-sea-level representative inland stage downstream of the dam."
+      "split": {
+        "anchor": [44.671849458, 48.825970788],
+        "heading": -0.419222746019,
+        "negativeZ": 7.956383,
+        "positiveZ": -8.4
+      },
+      "basis": "Below-sea-level representative inland stage downstream of the dam. The published map gives the river on both sides of the dam this one exact number, so on 2026-12-24 this entry took the two levels of entry 60930660."
     },
     {
       "id": 16575050,
@@ -1658,10 +1846,27 @@
       "basis": "Part of the downstream branch."
     },
     {
+      "id": 16575053,
+      "name": "Akhtuba near the Volga station",
+      "split": {
+        "anchor": [44.671849458, 48.825970788],
+        "heading": -0.419222746019,
+        "negativeZ": 7.956383,
+        "positiveZ": -8.4
+      },
+      "basis": "Part of the downstream branch. Added on 2026-12-24 with the exact number of the published map; entry 16575050 is the same feature under the cut number of the daily map. The published map gives reservoir water the same number, so the entry has the two levels of entry 60930660."
+    },
+    {
       "id": 2662589290,
       "name": "Volga navigation approaches",
       "elevation": -8.4,
       "basis": "Representative stage outside the lock chambers."
+    },
+    {
+      "id": 2662589292,
+      "name": "Volga navigation approaches",
+      "elevation": -8.4,
+      "basis": "Representative stage outside the lock chambers. Added on 2026-12-24 with the exact number of the published map; entry 2662589290 is the same feature under the cut number of the daily map."
     },
     {
       "id": -5,
@@ -1703,13 +1908,31 @@
       "id": 4524174572,
       "name": "Gezhouba western lock approaches",
       "elevation": 39,
-      "basis": "The mapped water area around the open chamber follows the downstream stage."
+      "stageOutline": [
+        [111.263632, 30.74194],
+        [111.266768, 30.74194],
+        [111.266768, 30.73726],
+        [111.263632, 30.73726]
+      ],
+      "basis": "The mapped water area around the open chamber follows the downstream stage. The published map gives a pond upstream the same exact number, so on 2026-12-24 an outline was added that keeps the level to the lock approaches."
     },
     {
       "id": 4524174560,
       "name": "Gezhouba eastern lock approaches",
       "elevation": 39,
       "basis": "The mapped approaches to locks 2 and 3 have the downstream stage. Chamber levels are set separately."
+    },
+    {
+      "id": 4524174562,
+      "name": "Gezhouba eastern lock approaches",
+      "elevation": 39,
+      "stageOutline": [
+        [111.28105, 30.73634],
+        [111.285649, 30.73634],
+        [111.285649, 30.73166],
+        [111.28105, 30.73166]
+      ],
+      "basis": "The mapped approaches to locks 2 and 3 have the downstream stage. Chamber levels are set separately. Added on 2026-12-24 with the exact number of the published map; entry 4524174560 is the same feature under the cut number of the daily map. The outline keeps the level to the lock approaches, because the published map gives other water the same number."
     },
     {
       "id": 35184824506290,
@@ -1852,6 +2075,18 @@
         [-3.08717392611904, 52.97203522263828]
       ],
       "basis": "Local pool near the mapped bridge, tied to the adjacent LiDAR towpath surface."
+    },
+    {
+      "id": 4069949172,
+      "name": "Llangollen Canal at the Pontcysyllte landings",
+      "elevation": 94.2,
+      "stageOutline": [
+        [-3.0891130666408455, 52.97203522263828],
+        [-3.0891130666408455, 52.96828026318932],
+        [-3.08717392611904, 52.96828026318932],
+        [-3.08717392611904, 52.97203522263828]
+      ],
+      "basis": "Local pool near the mapped bridge, tied to the adjacent LiDAR towpath surface. Added on 2026-12-24 with the exact number of the published map; entry 4069949170 is the same feature under the cut number of the daily map."
     },
     {
       "id": 4211512062,
@@ -2294,6 +2529,19 @@
       "basis": "Only the continuous art pavilion reflecting basin inside the near-exact Protomaps sub-polygon uses a fixed fallback stage below the authored shallow reflecting surface. The rest of the water feature remains on the native canal stage."
     },
     {
+      "id": 181422893,
+      "name": "Tri-Bowl reflecting basin",
+      "elevation": 2.56,
+      "stageOutline": [
+        [126.6348981101799, 37.394684815661655],
+        [126.63541924267967, 37.39394213709344],
+        [126.63500555687861, 37.39360280820725],
+        [126.63446562493091, 37.39437323786089]
+      ],
+      "reference": "https://www.tribowl.kr/_NBoard/page.php?hid=sub_0102",
+      "basis": "Only the continuous art pavilion reflecting basin inside the near-exact Protomaps sub-polygon uses a fixed fallback stage below the authored shallow reflecting surface. The rest of the water feature remains on the native canal stage. Added on 2026-12-24 with the exact number of the published map; entry 181422890 is the same feature under the cut number of the daily map."
+    },
+    {
       "id": 35185099090956,
       "name": "Água Preta culvert under SESC Pompéia",
       "hideLines": true,
@@ -2571,8 +2819,22 @@
         [2.13742, 43.92772],
         [2.1294, 43.92736]
       ],
+      "exclude": [
+        [2.1449294, 43.9310609],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.14648, 43.93293],
+        [2.1464272, 43.9326157],
+        [2.1464428, 43.9325149],
+        [2.1455178, 43.9311793],
+        [2.1454335, 43.9311623],
+        [2.1449294, 43.9310609]
+      ],
       "reference": "https://cartes.gouv.fr/aide/fr/partenaires/ign/generalites-ign/actualites/2025-03-lidarhd-et-produits-derives/",
-      "basis": "Trial of the typical stage of the IGN LiDAR HD survey near Pont Vieux. Median narrow-spread NGF-IGN69 sections, with Chapitre crest known from archived and live ODbL and Gardès registered by the prefecture and corroborated by the 2025 IGN orthophoto. All polygons retain the archived map geometry."
+      "basis": "Trial of the typical stage of the IGN LiDAR HD survey near Pont Vieux. Median narrow-spread NGF-IGN69 sections, with Chapitre crest known from archived and live ODbL and Gardès registered by the prefecture and corroborated by the 2025 IGN orthophoto. All polygons retain the archived map geometry. The published map uses this exact number for the whole reach, so on 2026-12-24 this entry took the cut of entry 13648620."
     },
     {
       "id": 35184695058450,
@@ -2598,6 +2860,31 @@
         [2.1294, 43.92736]
       ],
       "basis": "The distinct Protomaps waterway line duplicates the surveyed river polygon and renders above its fixed ordinary stage. Clip only the portion inside the surveyed mapped reach. The upstream and downstream ODbL line and the independent Caussels tributary remain."
+    },
+    {
+      "id": 35184695058459,
+      "name": "Tarn centerline through the surveyed Albi stage",
+      "exclude": [
+        [2.1294, 43.92736],
+        [2.13742, 43.92772],
+        [2.14187, 43.92854],
+        [2.14503, 43.93044],
+        [2.14516, 43.93072],
+        [2.144989271575281, 43.93097239080653],
+        [2.1479, 43.93065],
+        [2.15008, 43.93340497674419],
+        [2.14999064782097, 43.93342617191224],
+        [2.15038, 43.93371818604651],
+        [2.14891, 43.93406688372093],
+        [2.148520647820967, 43.93377486958666],
+        [2.14715, 43.9341],
+        [2.1454448781187794, 43.933021625621066],
+        [2.1423, 43.9333],
+        [2.1377, 43.9318],
+        [2.1299, 43.93125],
+        [2.1294, 43.92736]
+      ],
+      "basis": "The distinct Protomaps waterway line duplicates the surveyed river polygon and renders above its fixed ordinary stage. Clip only the portion inside the surveyed mapped reach. The upstream and downstream ODbL line and the independent Caussels tributary remain. Added on 2026-12-24 with the exact number of the published map; entry 35184695058450 is the same feature under the cut number of the daily map."
     },
     {
       "id": 35184697885730,
@@ -2705,6 +2992,146 @@
       "hideLines": true,
       "reference": "https://www.openstreetmap.org/way/30363514",
       "basis": "Mapped as an underground pipe (tunnel=pipe, layer=-1). It would draw as a strip of water on the canyon rim."
+    },
+    {
+      "id": 5056310082,
+      "name": "Fuente de los Leones, Parque Centenario, Guayaquil",
+      "elevation": 4.2,
+      "stageOutline": [
+        [-79.8883405, -2.1902752],
+        [-79.8880503, -2.1902752],
+        [-79.8880503, -2.190566],
+        [-79.8883405, -2.190566]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so with the level 15 water the pool would stand 14.7 m high over ground that the site grade sets at 4.5 m. The level is an estimate, 0.3 m below that ground. The published map holds this pool only in its level 15 tiles, and the viewer draws water from level 13, so on 2026-12-24 the entry had no effect there yet."
+    },
+    {
+      "id": 5092238142,
+      "name": "Reflecting pool at Boulevard 9 de Octubre and Calle José Córdova, Guayaquil",
+      "elevation": 2.9,
+      "stageOutline": [
+        [-79.8817074, -2.1918753],
+        [-79.8814145, -2.1918753],
+        [-79.8814145, -2.1921206],
+        [-79.8817074, -2.1921206]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so with the level 15 water the pool would stand 26.4 m high over ground that the site grade sets at 3.3 m. The level is an estimate, 0.4 m below that ground. The published map holds this pool only in its level 15 tiles, and the viewer draws water from level 13, so on 2026-12-24 the entry had no effect there yet."
+    },
+    {
+      "id": 10556231772,
+      "name": "Water beside the Palacio de Cristal, Guayaquil",
+      "elevation": 3.7,
+      "stageOutline": [
+        [-79.8823217, -2.2009238],
+        [-79.8818463, -2.2009238],
+        [-79.8818463, -2.201287],
+        [-79.8823217, -2.201287]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer draws a small pond 0.65 m above the lower part of the ground, so this water stood 4.5 m high over a shore that the site grade sets at 4.0 m. The level is an estimate, 0.3 m below that ground."
+    },
+    {
+      "id": 10550897582,
+      "name": "Pond on the Malecón, Guayaquil, north part",
+      "split": {
+        "anchor": [-79.8787, -2.192],
+        "heading": 0,
+        "negativeZ": 4.27,
+        "positiveZ": 2.9
+      },
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so the water stood 19.7 to 19.9 m high over ground that the site grade sets at 3.2 m. The level is an estimate, 0.3 m below that ground. The published tiles give a second body, 1 km north, the same number; it is held at 4.27 m, near its level without this entry."
+    },
+    {
+      "id": 10551949962,
+      "name": "Pond on the Malecón, Guayaquil, south part",
+      "elevation": 2.9,
+      "stageOutline": [
+        [-79.8807365, -2.1963299],
+        [-79.8803979, -2.1963299],
+        [-79.8803979, -2.1969102],
+        [-79.8807365, -2.1969102]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so with the level 15 water the pond would stand 19.7 m high over ground that the site grade sets at 3.2 m. The level is an estimate, 0.3 m below that ground. The published map holds this part under this number only in its level 15 tiles, and the viewer draws water from level 13, so on 2026-12-24 the entry had no effect there yet. Entries 10550897582 and 109682553 hold the pond at level 13."
+    },
+    {
+      "id": 109682553,
+      "name": "Pond on the Malecón, Guayaquil, second number",
+      "elevation": 2.9,
+      "stageOutline": [
+        [-79.88075, -2.196],
+        [-79.88035, -2.196],
+        [-79.88035, -2.197],
+        [-79.88075, -2.197]
+      ],
+      "reference": "https://doi.org/10.4121/21997565.v4",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so the water stood 19.7 to 19.9 m high over ground that the site grade sets at 3.2 m. The level is an estimate, 0.3 m below that ground. The level 13 tiles of the published map carry the south part of the pond under this number."
+    },
+    {
+      "id": 470669482,
+      "name": "Basin on Hisaya Odori, Nagoya",
+      "elevation": 12.6,
+      "stageOutline": [
+        [136.908218, 35.171872],
+        [136.908598, 35.171872],
+        [136.908598, 35.170991],
+        [136.908218, 35.170991]
+      ],
+      "reference": "https://maps.gsi.go.jp/development/ichiran.html#dem",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold roofs here, so the water stood 21.2 to 22.5 m high over ground that the site grade, medians of a laser survey, sets at 12.4 to 13.7 m. The level is an estimate, 0.5 m below the middle of that shore, so that it stays close to its low south end. The published map gives the roof pool of Oasis 21 the same number; it gets no level here."
+    },
+    {
+      "id": 2442747912,
+      "name": "Pools of Naqsh-e Jahan Square and of Hasht Behesht, Isfahan",
+      "split": {
+        "anchor": [51.674, 32.655],
+        "heading": 0,
+        "negativeZ": 1571.7,
+        "positiveZ": 1574.9
+      },
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.006",
+      "basis": "The viewer reads the level of standing water from the elevation data before site grades are applied. The data hold roofs and trees, so the pool of the square stood 1572.7 or 1566.8 m high, by source, and the pool in front of Hasht Behesht 1578.5 or 1580.1 m. The published map gives both one exact number; the dividing line runs between them, 250 m south of the one and 190 m north of the other. Both levels are estimates, 0.3 m below the ground that the site grades set there: 1572.0 m on the square, from Copernicus DEM GLO-30, and 1575.2 m at Hasht Behesht, from laser heights of the satellite ICESat-2. That ground is itself known to about half a metre; on the square the laser reads about 0.9 m lower."
+    },
+    {
+      "id": 1575220032,
+      "name": "Basin at the A 75 cutting north of the Millau Viaduct",
+      "elevation": 568.2,
+      "stageOutline": [
+        [3.019626, 44.091835],
+        [3.020527, 44.091835],
+        [3.020527, 44.090856],
+        [3.019626, 44.090856]
+      ],
+      "reference": "https://geoservices.ign.fr/lidarhd",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data do not know the motorway earthworks, so the water stood 541.8 to 542.6 m high in a pit, while the site grade, from the airborne laser survey LiDAR HD, sets its rim at 567.6 to 572.0 m. The level is an estimate at the low end of that rim; the survey gives ground heights, not a water level."
+    },
+    {
+      "id": 1575220042,
+      "name": "Basin at the A 75 cutting south of the Millau Viaduct",
+      "elevation": 677.7,
+      "stageOutline": [
+        [3.024314, 44.065383],
+        [3.025129, 44.065383],
+        [3.025129, 44.06435],
+        [3.024314, 44.06435]
+      ],
+      "reference": "https://geoservices.ign.fr/lidarhd",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data do not know the motorway earthworks, so the water stood 680.2 or 683.2 m high, by source, while the site grade, from the airborne laser survey LiDAR HD, sets its rim at 677.8 to 683.6 m. The level is an estimate at the low end of that rim; the survey gives ground heights, not a water level."
+    },
+    {
+      "id": 1942960782,
+      "name": "Pools of Chehel Sotun, Isfahan",
+      "split": {
+        "anchor": [51.6718056, 32.6573611],
+        "heading": 1.5707963,
+        "negativeZ": 1573.05,
+        "positiveZ": 1573.29
+      },
+      "reference": "https://doi.org/10.5067/ATLAS/ATL03.006",
+      "basis": "The viewer reads the level of standing water from the elevation data before the site grade is applied. The data hold the trees and roofs of the garden, so the water stood 1579 to 1580 m high in a garden that the site grade sets at 1573.3 to 1573.8 m. The published map gives the great pool in front of the palace and the smaller one behind it one exact number; the dividing line runs through the palace. Both levels are those of the pools in the model of the palace, 0.26 m below the ground at their rims. The ground rests on laser heights of the satellite ICESat-2 and can be off by about 0.7 m."
     }
   ]
 }

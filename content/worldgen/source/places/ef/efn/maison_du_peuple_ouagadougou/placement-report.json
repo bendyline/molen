@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.maison_du_peuple_ouagadougou",
+  "inputHash": "sha256:4779c6a18049acb18b619857a1a2834bdd3cbd2d3411977cd34bbe29eedceccb",
+  "sourceHash": "sha256:0a12f96a58aba5b380309ba579553c2208350db98c12b018720f4a5c0f6215eb",
+  "runtimeHash": "sha256:b54dc7f43f2f33087d9d1f3bf1e35e3baa8328e59e5ec9df130d30467ec5abfd",
+  "placementHash": "sha256:1f6e99af58e26c42ea269dc8ad8c0c7448798ca28eec623d6b5a6c0bccd92085",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "maison.du.peuple.ouagadougou",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "maison.du.peuple.ouagadougou",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 12.4,
+    "baseElevation": 304.2,
+    "groundAtAnchor": 304.93,
+    "siteGrades": [],
+    "planM2": 2358,
+    "footprint": {
+      "mappedIdentity": "way/312542369",
+      "overlapIoU": 0.924,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/312542369",
+          "id": 35184684631201,
+          "areaM2": 2194,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.34,
+      "gapP95": -1.99,
+      "gapMax": -1.63,
+      "zeroMin": -0.75,
+      "zeroP50": 0.26,
+      "zeroMax": 1.97,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 304.2,
+      "groundAtAnchor": 304.98,
+      "gapP50": -3.95,
+      "gapMax": -2.72,
+      "zeroMin": -0.8,
+      "zeroP50": -0.35,
+      "zeroMax": 0.88,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies on the oval of way 312542369 with an overlap of 0.924 and a centre offset of 0.5 m; only the stairs, the masts and the elephants reach past it. The drive in front passes south of both elephants and no road crosses the model. The foundation ends at least 1.6 m below the open terrain all round. That terrain slopes by about 3 m under the hall where the photographs show level ground, so the plinth shows up to 2 m at the low side."
+}

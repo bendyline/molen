@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.isfahan_city_center_mall",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ab9508884e0b638a2b03d2521a8bf25423bc9b1b72dfae16cec7a4faf0eeed9a",
+  "sourceHash": "sha256:11b9234cc7c663f80c012976d344e651fb260cfd07d349a7efd5136c405a070d",
+  "runtimeHash": "sha256:f6c8ff1a6955a9a72034b370be6d9ccfcf202f5291712d65e84dd26b67230b47",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ef36e2db99970eefc07ede7e127732fdcf21e9783c1d38fbf8e1986eac12439a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/court-and-drum.png",
+      "shots/northwest-corner.png",
+      "shots/court-from-above.png"
+    ],
+    "notes": "Agrees with the aerial photograph of 2022 and three pictures from the ground: long closed pale walls on a yellow stone base, round court with a glass drum under a wide white cap, two round towers of blue glass, low glass halls with metal canopies, stepped front with leaning glass and the letters over the northwest corner."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e65282e23c08e16cb8fa949f986a78f08d2615c580d4018d5d06fdde31701fbf",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/court-and-drum.png",
+      "shots/shared/northwest-corner.png",
+      "shots/shared/court-from-above.png"
+    ],
+    "notes": "Panel tints, stone base and glass read well in the shared pictures. A roof edge that cut through the glass of both corner towers in the first build is gone; no gap or flicker is left in the court."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4a237c3a8769f1989ffeb8098ef9d3a4086c2d32ae65cf914189391abea8ebd3",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/court-and-drum.png",
+      "medium-fi/northwest-corner.png",
+      "medium-fi/court-from-above.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Court, drum with cap and the two glass towers are recognisable at each distance, and the far level keeps the outline and the raised roof. The small house in the court belongs to the test scene."
+  },
+  "captureReportHash": "sha256:ef36e2db99970eefc07ede7e127732fdcf21e9783c1d38fbf8e1986eac12439a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The shopping mall on mapped way 194432899 with its round court. The hotel and the towers next to it are separate mapped buildings.",
+    "notes": "Heights come from a camera fit of the aerial picture to seven mapped corners, within about 2 m; the map tag says 40 m. The south wall and the side toward the hotel are only partly visible in the photographs and are simplified. Advertising is left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Commons photographs by Hamed73b, Namiii8527 and morteza salehi and one night picture without a named author, with way 194432899; links and licences are in open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d4d955cc555da459429b3c1d4e50cfb12783c5bbf26bb8d61c4ce532b7e673ac",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:427f31980d0546cf84bebae2bdf065d021dc29839e93f443797f4dd45b6291d1",
+        "bytes": 57924,
+        "gzipBytes": 14835,
+        "triangles": 716,
+        "cpuBytes": 51888,
+        "gpuBytes": 51888,
+        "errorMeters": 5,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:a4f1c80d714329dcc4f7c39dd4fd1247d668e10fff9538d4ca642a7f31e983e3",
+        "bytes": 213120,
+        "gzipBytes": 46814,
+        "triangles": 2751,
+        "cpuBytes": 207020,
+        "gpuBytes": 207020,
+        "errorMeters": 2.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2f1c8cd8a09146fb26db7ae35c04d7e558dc98dad96cf6961a06df85fc5ac02a",
+        "bytes": 454048,
+        "gzipBytes": 100425,
+        "triangles": 5875,
+        "cpuBytes": 447920,
+        "gpuBytes": 447920,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:879f60b407f4818b5bd38fb2c5526998a166e73d54ff6ea82fcbcd708b70675e",
+        "bytes": 619904,
+        "gzipBytes": 127359,
+        "triangles": 7275,
+        "cpuBytes": 616896,
+        "gpuBytes": 616896,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/court-and-drum.png, medium-fi/court-and-drum.png, medium-fi/northwest-corner.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "Heights are uncertain by about 2 m.",
+    "The south wall and the hotel side are only partly seen in open photographs.",
+    "Shop signs and advertising are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ab9508884e0b638a2b03d2521a8bf25423bc9b1b72dfae16cec7a4faf0eeed9a",
+    "sourceHash": "sha256:11b9234cc7c663f80c012976d344e651fb260cfd07d349a7efd5136c405a070d",
+    "runtimeHash": "sha256:f6c8ff1a6955a9a72034b370be6d9ccfcf202f5291712d65e84dd26b67230b47",
+    "placementHash": "sha256:c93387e0ffef7af048d2179efaed7355c63534fb2990165202291012b719d5f8",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "isfahan.city.center.mall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:349d2213778c4b19b59f3a0d25d51b02e38e8ddd477081a3414addc00d4dc87c",
+    "notes": "Walls follow the mapped outline with the court (overlap 0.981, centres 0.6 m apart). The ground falls from 7.7 m above the model zero at the northwest corner to 3.3 m below it in the court; the stone base and the footing follow, at least 10.9 m deep. Short ends of mapped service roads and a parking tunnel run into or below the walls, as the map draws them; no other building lies inside."
+  }
+}

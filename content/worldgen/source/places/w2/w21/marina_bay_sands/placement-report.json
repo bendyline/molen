@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.marina_bay_sands",
   "inputHash": "sha256:56327abe4639fed08599a46180176146b5b77f9c9400673e55740ab4a0947a31",
-  "placementHash": "sha256:8537f205ea7db5dd92a7c4c90aeafe206412d4a97c1c90d5d2a60a01928bd51b",
+  "sourceHash": "sha256:64daaab61b1a34091e1ea4aab20bf1a8cfa7f1c489f7d4dbc108622463b16fc7",
+  "runtimeHash": "sha256:856bb498f3b3efdc55b82e4a1dbfd400213eb7b03b70a409e03915c1fe865b9e",
+  "placementHash": "sha256:8fe846c7525e17f21d08e48041c1dc8a0ebcdc8d6d00c358675fec49f3b43d9d",
   "entry": {
     "id": "marina.bay.sands",
     "title": "Marina Bay Sands",
@@ -154,7 +156,7 @@
       103.8597964,
       1.2822658,
       103.8612754,
-      1.2851787
+      1.28525458
     ],
     "surfacePassageIds": [
       35184536970831,
@@ -165,5 +167,160 @@
     "source": "https://www.openstreetmap.org/way/116800998",
     "note": "Level of Bayfront Avenue, graded in terrain/site-grades.json: the elevation data carries the towers as hills up to 23 m high. The station building under the free end of the SkyPark (way 172482919) stays as mapped and touches the north tower. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "marina.bay.sands",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "marina.bay.sands",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -115.2,
+    "baseElevation": 4.5,
+    "groundAtAnchor": 4.5,
+    "siteGrades": [
+      "Marina Bay Sands hotel, Singapore"
+    ],
+    "planM2": 14161,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.862,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 11.9,
+      "buildings": [
+        {
+          "osm": "way/116800998",
+          "id": 35184488889830,
+          "areaM2": 12533,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/116801004",
+          "id": 35184488889836,
+          "areaM2": 3062,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/172307472",
+          "id": 35184544396304,
+          "areaM2": 3089,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/827847308",
+          "id": 35185199936140,
+          "areaM2": 2655,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/172307471",
+          "id": 35184544396303,
+          "areaM2": 1584,
+          "covered": 1
+        },
+        {
+          "osm": "way/827847309",
+          "id": 35185199936141,
+          "areaM2": 1554,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/172482919",
+          "id": 35184544571751,
+          "areaM2": 2777,
+          "covered": 0.46
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184513007460,
+        "osm": "way/140918628",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 7
+      },
+      {
+        "id": 35184488889837,
+        "osm": "way/116801005",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 7
+      },
+      {
+        "id": 35184534614540,
+        "osm": "way/162525708",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 15
+      },
+      {
+        "id": 35184536970831,
+        "osm": "way/164881999",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 27
+      },
+      {
+        "id": 35184544396306,
+        "osm": "way/172307474",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 48
+      },
+      {
+        "id": 35184544396309,
+        "osm": "way/172307477",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 38
+      },
+      {
+        "id": 35184513007460,
+        "osm": "way/140918628",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 108
+      },
+      {
+        "id": 35184549190034,
+        "osm": "way/177101202",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 35
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.12,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2,
+      "gapP95": 193.04,
+      "gapMax": 194.49,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.35
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.5,
+      "groundAtAnchor": 4.5,
+      "gapP50": -2,
+      "gapMax": 194.49,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.35
+    }
+  },
+  "notes": "The three towers and the atria cover their mapped outlines with an overlap of 0.86. The SkyPark stands about 12 m farther north than its mapped outline, because the photographs show the longer overhang. The rim dots in the plan are the deck and the leaning edges 190 m above the street; the feet stand 2 m deep in the levelled block at 4.5 m. The station building below the overhang stays. The north edge of the record's bounds had cut off the tip of the deck and now encloses it."
 }

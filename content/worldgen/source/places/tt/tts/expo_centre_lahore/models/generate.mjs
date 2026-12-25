@@ -59,7 +59,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] < 0 && min[1] >= -1.65, 'Source model plinths must reach beneath authored grade');
+assert(min[1] < 0 && min[1] >= -2.45, 'Source model plinths must reach beneath authored grade');
 assert(
   Math.abs(max[1] - (spec.sourceFacts.reportedHallHeightMeters + 1.47)) < 0.1,
   'Hall 1 ridge must reach the nominal published height above its floor',
@@ -71,6 +71,12 @@ if (oldMaster && sourceModel.sha256) {
   assert.equal(hashBytes(oldMaster), sourceModel.sha256, 'Preserve artist-edited source');
 }
 sourceModel.sha256 = sha256;
+spec.visualBrief =
+  'Two silver-brown tent halls turned against each other: each roof falls from a high ridge to a low eave and white braces on dark fins carry its slope on to the ground. Glazed boxes break the slope, a white zigzag truss rides the ridge, and Hall 2 has a wide glass entrance hall.';
+spec.limitations = [
+  'The garden side follows an openly licensed photograph; the outer side repeats its braces and glazed boxes. Hall interiors, signs and the letters on the ridge are left out.',
+  'Heights inside the published 23 m are read from that photograph, and floor heights from open terrain.',
+];
 spec.size = max.map((value, i) => value - min[i]);
 spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>

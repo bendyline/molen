@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_09",
-  "inputHash": "sha256:9fd5c3aec95b6c1e8d67ac82879dddb311518f6001fda19869373e9ca5e8a042",
+  "inputHash": "sha256:ffa474f69cb5254b8efff6b87dfd0e6d04c838d12420d78f0932b2426e2aaf02",
+  "sourceHash": "sha256:fa23153f7709c4a999396ff0d33ce82ea6394f4f2e29f130a5255099658853da",
+  "runtimeHash": "sha256:47f00bab9002c06f5775335f810d21f9f5145aa7c380e44ea7e8258bc4e5f207",
   "placementHash": "sha256:014f330914a6b0b478bc90aea2e6512eaba36aaae5e5501875bb19314d26e97a",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
@@ -192,5 +194,74 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.09",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 41.6,
+    "baseElevation": 0,
+    "groundAtAnchor": 0.08,
+    "siteGrades": [],
+    "planM2": 2255,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184844573953,
+        "osm": "way/472485121",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 30
+      },
+      {
+        "id": 35185010864849,
+        "osm": "way/638776017",
+        "kind": "motorway_link",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 3.49,
+      "gapP95": 8.2,
+      "gapMax": 8.5,
+      "zeroMin": -0.08,
+      "zeroP50": -0.08,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0.77
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 0.02,
+      "gapP50": 3.55,
+      "gapMax": 8.42,
+      "zeroMin": -0.02,
+      "zeroP50": -0.01,
+      "zeroMax": 0,
+      "floatingRimShare": 0.78
+    }
+  },
+  "notes": "Plan opened: the quarter loop leaves main_02 at 10.15 m, 0.02 m from its deck, and comes down to 0.23 m on the flat shore, 0.2 m above it, where the mapped slip road 638776017 goes on along the same loop. It stays within 0.12 m of its mapped way. Near the main bridge it passes 7.5 m or more over that slip road. All seven piers stand in the ground on land, and the red rim ends where the ramp reaches its abutment."
 }

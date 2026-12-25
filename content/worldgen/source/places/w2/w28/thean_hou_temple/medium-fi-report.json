@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.thean_hou_temple",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.thean_hou_temple",
-    "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4"
+    "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e"
   },
-  "sourceHash": "sha256:105d0e3a9073edfcaa0c130526ede37395b487ab2b697a8042c152ca85c449ec",
-  "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:70fa600ab452565b06e724a3fa446b2d765c7c1468427635df9de1de71650938",
+  "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,9 +42,9 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+      "hash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
       "bytes": 84740,
-      "gzipBytes": 19588,
+      "gzipBytes": 19591,
       "triangles": 960,
       "cpuBytes": 77400,
       "gpuBytes": 77400,
@@ -47,36 +54,36 @@
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
-      "bytes": 239284,
-      "gzipBytes": 48920,
-      "triangles": 3034,
-      "cpuBytes": 231900,
-      "gpuBytes": 231900,
+      "hash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
+      "bytes": 239124,
+      "gzipBytes": 48897,
+      "triangles": 3031,
+      "cpuBytes": 231740,
+      "gpuBytes": 231740,
       "errorMeters": 0.63,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:02acf7dff67d5fb368b7f69d86183668fec42af1f4c2553b5719e5943db77298",
-      "bytes": 1225976,
-      "gzipBytes": 306502,
-      "triangles": 15900,
-      "cpuBytes": 1218528,
-      "gpuBytes": 1218528,
+      "hash": "sha256:4a405eec23cbc60edbca587d28000fd05e067fb36ee7941989d9617fa846b2e5",
+      "bytes": 1225816,
+      "gzipBytes": 306448,
+      "triangles": 15897,
+      "cpuBytes": 1218368,
+      "gpuBytes": 1218368,
       "errorMeters": 0.22,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
-      "bytes": 1445040,
-      "gzipBytes": 367505,
-      "triangles": 18846,
-      "cpuBytes": 1437588,
-      "gpuBytes": 1437588,
+      "hash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
+      "bytes": 1444880,
+      "gzipBytes": 367477,
+      "triangles": 18843,
+      "cpuBytes": 1437428,
+      "gpuBytes": 1437428,
       "errorMeters": 0.06,
       "drawCalls": 6
     }
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:2f61f4624dedbbbcd3f985f923dcfe34816bc4b0be077ea48660ef944cf91c78",
+      "hash": "sha256:22881bb90b6d8a19f713cca37f862c4e154e8ed467c12ebb8444b0ed1a71bc49",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           100.6708,
-          57.31380000000001,
+          55.06380000000001,
           175.2466
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:c65eef9d7b2c8767e464b170479d0a1ef2707972e8a88c0146fb997651e7e33f",
+      "hash": "sha256:da9b4e65cfe465e5e1cb4e50eb49a180517bd68165958cd0e37e03e795ee69ab",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -158,12 +173,12 @@
         },
         "position": [
           100.6708,
-          57.31380000000001,
+          55.06380000000001,
           175.2466
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:ec453204670bbb81604b250e9b5715796ef9cce2acdbccbfcd8c6697a07cea15",
+      "hash": "sha256:75676037a15ff6ec756d4b1aa974d8701552e50c4ce7646ff50165a85d0a6920",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -201,12 +224,12 @@
         },
         "position": [
           100.6708,
-          57.31380000000001,
+          55.06380000000001,
           175.2466
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:cea4ddcf44c5f0160db101aa8e3826b138a5963d68aeb9dcf745cd08bb827ac3",
+      "hash": "sha256:64c02d87d1767227a15a2380a7a5462510e74cea61dd075d0f2721fccc9795df",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -244,12 +275,12 @@
         },
         "position": [
           100.6708,
-          57.31380000000001,
+          55.06380000000001,
           175.2466
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:d5280f9b9da0c6ef4877f8606829763526103128438595ca00370ddceeef5bc6",
+      "hash": "sha256:e2f00d4c8430a719514bb4cfe9c50fb9c9dc1e290e3df96b257c2aff08f733ff",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42044,
+        "triangles": 42041,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -287,12 +326,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:d059e281934a7f9e2e42fb2c4252e754aebdb7dba0cdec63b2083ca37c4ec928",
+      "hash": "sha256:26b04df6e91e52f7750678cd90183274e98e39a694050625722edbf6294a2d7a",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42044,
+        "triangles": 42041,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -330,12 +377,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:65d05a83d1b254a190b7ec60db1e3e4e0edb3ceea400a33b1eaa8b269abf462a",
+      "hash": "sha256:8d2d8de5f154af4b1ba34b5e0405323ba6dfc104dc6dd2d415cac1f65ea0e00f",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 42044,
+        "triangles": 42041,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -373,12 +428,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:92b3f5020c8502a3a5cb7888d839deeb5af64bc627a99c3ee0fe562df48882c6",
+      "hash": "sha256:3fc5da70db35d398a5f4f21d74e77efa8cf99e05f3a4d849411c977d5800012e",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42044,
+        "triangles": 42041,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -416,12 +479,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -435,17 +498,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:4a235ea49480670023fc336b11ac0295150c72814fcbdf5768261177f9d6efa5",
+      "hash": "sha256:634741468467de7ddfb894a6322537d31f61434b8fc1249f4983abfb3f6d1733",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -459,12 +530,12 @@
         },
         "position": [
           410.1908,
-          214.1938,
+          211.9438,
           711.6066000000001
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -478,17 +549,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:6cd69896fe2554b4f3635e9957be5b9b6e9e3cb6e3f4dab306d00e4ebd0bd688",
+      "hash": "sha256:45ccf1fc1463eba87e4b7676ab8dce30b34728594d233c2846b0eee745a60acd",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -502,12 +581,12 @@
         },
         "position": [
           410.1908,
-          214.1938,
+          211.9438,
           711.6066000000001
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -521,17 +600,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:59583aaae1f49925ff8529bea545a9aca48f72f9787b122576cd2a7740e7b298",
+      "hash": "sha256:5de25c8ee2c4d2460489db79f665e454a134f3044f060de834e227597331d969",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -545,12 +632,12 @@
         },
         "position": [
           410.1908,
-          214.1938,
+          211.9438,
           711.6066000000001
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -564,17 +651,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:303f2a2861f1bc1e0c76ac813c87b585f984ec76dce8312c1fb62c618ccb976b",
+      "hash": "sha256:440147b91feb32458d3f4934c21882f7f43b7feb4b3e714e2cdda7db7f84bd2f",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
@@ -588,12 +683,12 @@
         },
         "position": [
           410.1908,
-          214.1938,
+          211.9438,
           711.6066000000001
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -607,17 +702,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:44eb4870959194958812f5e07668c9a3d323daacbbcd168ecf18a4a719f42d04",
+      "hash": "sha256:797bc2d677b119b6925ae89e8088fa230abefbcba1a989914877bb3a45c73794",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
@@ -631,12 +734,12 @@
         },
         "position": [
           410.1908,
-          214.1938,
+          211.9438,
           711.6066000000001
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gate-and-stepped-hill-approach.png",
-      "hash": "sha256:3e8ce51ba5418ea211abfbc5681cd32746ef77e72a28f2950b63f0df2aac453d",
+      "hash": "sha256:a4d3195ae2112a5ad19d6ba8e5332451d24fb9c75e3bc8d8109e4fdb203336ff",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/upper-court-and-prayer-hall.png",
-      "hash": "sha256:f53e68adca70ee9eb07844f0f88c23dd1aee5b1067cfdd4b4993b7b633e0e3d2",
+      "hash": "sha256:e341971b7e3960bf114c93a92db52dceeb3eeeb575126cd2045f49ad7a3bf4bb",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/west-podium-and-swept-roof-ranges.png",
-      "hash": "sha256:2d3be29d599fe058c07f8925c1359dda0fcc53bea5802a11baccd6ab522070ee",
+      "hash": "sha256:3c407daea73e98ac0f1f4eaa6bcd26e523da475cf3fa0c3ae69135c67ea52bfb",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -779,17 +906,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-thean-hou-temple-skyline.png",
-      "hash": "sha256:3f1be252cc5929b0fcb4681cb4749cc22f7cfd422574a13d1bfe78dd94b46e2b",
+      "hash": "sha256:cb74798f794cb4c28b90969c78bd08197b4ff01e662ce61dba7daa6459f6f6e7",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-thean-hou-temple-district.png",
-      "hash": "sha256:8ff794527776399674ec0e6178bfcda51cf90be50f3279ab971d4ce841f28c37",
+      "hash": "sha256:adbd12e81343e3c1b27606a0c351be2e7858c9bc1eb25e2cf2a956278b2538ca",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42044,
+        "triangles": 42041,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-thean-hou-temple-street.png",
-      "hash": "sha256:3537dd19dbe9ced51e77094c3a4bac795e52ad70ee12dda6aaf4ab950713b099",
+      "hash": "sha256:df116f5c62824ac553fcd21d6b5a658b009f806176ac24f7c5abad5d32d628af",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:02acf7dff67d5fb368b7f69d86183668fec42af1f4c2553b5719e5943db77298",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:4a405eec23cbc60edbca587d28000fd05e067fb36ee7941989d9617fa846b2e5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54910,
+        "triangles": 54907,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-thean-hou-temple-closeup.png",
-      "hash": "sha256:17e8b1407c50365c9e29e5f7f8b6b95e670f691536a9599e1749961b80b0d6b1",
+      "hash": "sha256:900b51dbca3347ecdcf116d6813c27096d6a49f0395acc19056c7444a508ffd9",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -951,17 +1110,25 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:367bb55e9e188cd8853cb34cb42ad3cbf21655684189d428deb192a60e74236b",
+      "hash": "sha256:02dfe49a051f11c9659d42f689964e0f212e2be330efd8c733981b149725d345",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:0671512a774a149f7967953b93fc43f38693231c0aa0ed23e75f84e44ba08f79",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:8066860b82e4d871a15cd7691089037e44de37565cf9580b3ce74a4d019aa2d2",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
@@ -975,12 +1142,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:d059e281934a7f9e2e42fb2c4252e754aebdb7dba0cdec63b2083ca37c4ec928",
+      "hash": "sha256:26b04df6e91e52f7750678cd90183274e98e39a694050625722edbf6294a2d7a",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:6f2483d0f3a134dc9cbfd65f9abd16d97dbe571fba3e8fa828def052ed39ac16",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:abe2439fcc5672cab75b4c77e6cea38b2640704bd023b5170386d849593b8752",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 42044,
+        "triangles": 42041,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -1018,12 +1193,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:34a09a5af60944f9682a0f5d7279989e4c91d11038bebdecf9ae698558262db0",
+      "hash": "sha256:89ec49b0157a63a4fdf9d5e1f113e5de3a08e1feef9bcd6dd0025f41572d40f0",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:02acf7dff67d5fb368b7f69d86183668fec42af1f4c2553b5719e5943db77298",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:4a405eec23cbc60edbca587d28000fd05e067fb36ee7941989d9617fa846b2e5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 54910,
+        "triangles": 54907,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -1061,12 +1244,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:d734c88bbec8319c61979e55949d2ffa78e191371aa72e1bace5c325ce7209e2",
+      "hash": "sha256:c31dcd53d914f8f8407c5a379c325828dae009f9d8af67c4e9138666e73be0c6",
       "state": {
         "assetId": "molen.worldgen.structure.thean_hou_temple",
-        "runtimeHash": "sha256:8d6291b7c75f841402f8b188de8efaa4343089dca1588b072e90cba76cb8eae4",
-        "lodHash": "sha256:41589ad422db07b1fc961a73328467ced272a7a02f5b947e15ef35dbee03eeb7",
+        "runtimeHash": "sha256:47e219619d85c38f9ed170e933c8c276e1bb3bafa9fb06b2e7e743930708bc0e",
+        "lodHash": "sha256:7166bcd38413df59b9f1feb6fa67c678b9192c2521c09372dc4168bf17e3a8e5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 57856,
+        "triangles": 57853,
         "groundY": -42,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/w2/w28/thean_hou_temple/terrain-review.terrain.json",
@@ -1104,12 +1295,12 @@
         },
         "position": [
           204.5508,
-          133.6338,
+          131.3838,
           355.44660000000005
         ],
         "lookAt": [
           -1.0892,
-          25.5138,
+          23.2638,
           -0.7134
         ],
         "graphReads": {
@@ -1123,6 +1314,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.12,
+        "reviewCenter": [
+          -1.0892,
+          -0.0562,
+          -0.7134
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

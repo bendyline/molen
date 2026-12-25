@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.american_visionary_art_museum",
+  "inputHash": "sha256:0bdedb4d9c1126f51b7a9f20ca8080c52b59c30dfc38ccb30cc427717c6d3bf7",
+  "sourceHash": "sha256:4ebea91a6d3e0c337cacdc8155c6e9eccf2d66c39428997d66dd785781e63a59",
+  "runtimeHash": "sha256:dda4da03ebcbcc39ce92113bf926846b3d74273e93f847a82d4513c3096431ee",
+  "placementHash": "sha256:0b32b099a43090cf32d826f4c3f5f6b0f4f3476fcb2c41a85bf04c0f87b45df8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "american.visionary.art.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "american.visionary.art.museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 3.46,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 2.62,
+    "siteGrades": [],
+    "planM2": 1016,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.854,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 1.3,
+      "buildings": [
+        {
+          "osm": "way/138488338",
+          "id": 35184510577170,
+          "areaM2": 887,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.6,
+      "gapP95": 4.04,
+      "gapMax": 10.6,
+      "zeroMin": 0.12,
+      "zeroP50": 0.77,
+      "zeroMax": 1.27,
+      "floatingRimShare": 0.16
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 3.24,
+      "groundAtAnchor": 2.86,
+      "gapP50": -0.87,
+      "gapMax": 9.88,
+      "zeroMin": -0.78,
+      "zeroP50": 0.55,
+      "zeroMax": 1.1,
+      "floatingRimShare": 0.16
+    }
+  },
+  "notes": "Plan overlap with mapped way 138488338 is 0.854 and the centres lie 1.3 m apart. The model takes the place of the mapped building and covers 99 percent of it. The part outside the mapped plan is the north-eastern wall, which follows the lidar survey about 2 m outside the coarse mapped curve, with the stair tower, canopy and whirligig. The base is tied to the pavement at the rounded corner; the open terrain agrees within about 1.3 m and the foundation reaches 1.8 m below zero. The parts without ground contact are the hanging drum, the canopy and the whirligig arm."
+}

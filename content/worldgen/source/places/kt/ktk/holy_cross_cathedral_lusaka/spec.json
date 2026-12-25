@@ -9,22 +9,22 @@
     "longitude": 28.30361,
     "latitude": -15.41878
   },
-  "visualBrief": "Cathedral Hill’s brick-and-concrete nave, ribbed glazing, copper roof and cylindrical brick entrance tower.",
+  "visualBrief": "Tall stone nave under a low folded copper roof with a pointed front that shelters the entrance on two slender concrete legs. Five zigzag bays of tall concrete fins on each flank, low sawtooth aisles and pointed transept roofs.",
   "size": [
-    42.35000038146973,
-    24.450000405311584,
-    87.57999801635742
+    42.20000076293945,
+    29.149999618530273,
+    96.5
   ],
   "actualBounds": {
     "min": [
-      -19.649999618530273,
-      -1.850000023841858,
-      -45.29999923706055
+      -19.5,
+      -5,
+      -46.599998474121094
     ],
     "max": [
       22.700000762939453,
-      22.600000381469727,
-      42.279998779296875
+      24.149999618530273,
+      49.900001525878906
     ]
   },
   "nativeAxes": {
@@ -34,12 +34,17 @@
   },
   "sourceFacts": [
     "Church history documents the 1962 cathedral and copper roof with multicolored glazing.",
-    "The west approach and high pale concrete detail are known from two independent published exterior photographs."
+    "The front, the south flank and the roof line follow four open photographs of 2008 and 2025. The heights come from a camera fit of the 2008 photo against the mapped outline."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick",
+      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -49,7 +54,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -63,6 +68,8 @@
     "https://scielo.org.za/scielo.php?pid=S1017-04992021000100007&script=sci_arttext",
     "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Cross,_Lusaka,_exterior.jpg",
     "https://commons.wikimedia.org/wiki/File:Anglican_Cathedral_of_the_Holy_Cross,_Lusaka.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Cross_in_Lusaka_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Holy_Cross_in_Lusaka_08.jpg",
     "https://mapcarta.com/W1422882767"
   ],
   "geographicProposal": {
@@ -75,57 +82,75 @@
     "groundModelY": 0,
     "source": "https://mapcarta.com/W1422882767",
     "orientationPolicy": "approximate-visualization",
-    "note": "The paired long sides of the named W1422882767 fix the signed nave axis. The western portal and cylindrical tower follow the documented west approach. Attached low wings remain in the same mapped shell."
+    "note": "The paired long sides of the named W1422882767 fix the signed nave axis. The pointed west porch and the pointed transept roofs follow the mapped outline, whose west tip matches the porch roof in open photographs."
+  },
+  "mediumFiContext": {
+    "groundY": -2.7
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Roof flanges, glazing spacing, tower and stair details are approximate from credited exterior views.",
-    "The retained W1422882767 footprint controls the main nave and approximate low wing envelopes. Surrounding buildings, roads and drives remain independent.",
-    "The ordinary terrain has effective native zoom-13 resolution and slopes across the cathedral hill."
+    "The north side repeats the photographed south side. The east end and the vestry are simple estimates.",
+    "Heights are scaled from one photograph and the mapped outline and can be wrong by about 2 m.",
+    "The mapped outline of way 1422882767 controls the plan. Surrounding buildings, roads and drives remain independent.",
+    "The open terrain is coarse and slopes across the cathedral hill."
   ],
   "qaCameras": [
     {
       "name": "western-approach",
       "position": [
-        39,
-        17,
-        61
+        33,
+        2,
+        82
       ],
       "lookAt": [
-        0,
-        8,
-        10
+        3,
+        9.5,
+        18
       ],
-      "fov": 53
+      "fov": 46
     },
     {
-      "name": "copper-nave-and-glazing",
+      "name": "fin-bays-and-aisles",
       "position": [
-        -48,
-        27,
-        18
+        50,
+        7,
+        34
+      ],
+      "lookAt": [
+        8,
+        9,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "entrance",
+      "position": [
+        13,
+        0.5,
+        62
+      ],
+      "lookAt": [
+        1,
+        8,
+        34
+      ],
+      "fov": 56
+    },
+    {
+      "name": "rear-and-roof",
+      "position": [
+        -52,
+        42,
+        -72
       ],
       "lookAt": [
         0,
         9,
         -4
       ],
-      "fov": 47
-    },
-    {
-      "name": "rear-and-roof",
-      "position": [
-        -53,
-        30,
-        -71
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 51
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -137,28 +162,33 @@
       "concrete": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.88
+        "roughness": 0.9
       },
       "wall": {
         "slot": "wall",
-        "graph": "brick",
-        "roughness": 0.87
+        "graph": "brick_longformat",
+        "roughness": 0.92
+      },
+      "rubble": {
+        "slot": "wall",
+        "graph": "stone_drywall",
+        "roughness": 0.94
       },
       "trim": {
         "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.72
+        "graph": "concrete_plain",
+        "roughness": 0.88
       },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.82
+        "roughness": 0.7
       },
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Colored cathedral glazing",
-        "roughness": 0.45
+        "name": "Cathedral glass and doors",
+        "roughness": 0.4
       }
     },
     "authoredLevels": {
@@ -168,28 +198,33 @@
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "wall": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.87
+            "graph": "brick_longformat",
+            "roughness": 0.92
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.72
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.82
+            "roughness": 0.7
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Colored cathedral glazing",
-            "roughness": 0.45
+            "name": "Cathedral glass and doors",
+            "roughness": 0.4
           }
         },
         "errorMeters": 2.2
@@ -200,28 +235,33 @@
           "concrete": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "wall": {
             "slot": "wall",
-            "graph": "brick",
-            "roughness": 0.87
+            "graph": "brick_longformat",
+            "roughness": 0.92
+          },
+          "rubble": {
+            "slot": "wall",
+            "graph": "stone_drywall",
+            "roughness": 0.94
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.72
+            "graph": "concrete_plain",
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.82
+            "roughness": 0.7
           },
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Colored cathedral glazing",
-            "roughness": 0.45
+            "name": "Cathedral glass and doors",
+            "roughness": 0.4
           }
         },
         "errorMeters": 1.2
@@ -232,10 +272,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3742,
-    "vertices": 7304,
-    "materials": 5,
-    "bytes": 311116,
-    "sha256": "sha256:c6bd82c2cdc9b507b347aee4889d30e36f415d23bd747d4844d2ad26e5a02b7d"
+    "triangles": 4507,
+    "vertices": 9167,
+    "materials": 6,
+    "bytes": 387816,
+    "sha256": "sha256:5c442a434fe7cf21146e1d134fbcb4b94bb53eb833f9ee83054bc794453c55bf"
   }
 }

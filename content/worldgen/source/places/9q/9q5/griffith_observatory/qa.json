@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.griffith_observatory",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-25",
   "reviewedBy": "Codex",
   "inputHash": "sha256:ddca8ea376116e6f77be0fb817bfd6e9fbf374f25fa71d22d38c508b6e20a540",
@@ -72,50 +72,19 @@
   },
   "captureReportHash": "sha256:8ce30faa07073bb626996a113f649bd144d66d88528b63bfd008ba1533992eb8",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:abad82ceb7345bf1ccee670bc3722fe3a1c3c0b90e49b0940a4985e80e21a4f3",
-    "mapGeometryHash": "sha256:3795eee66fb4dfe95423027655cb8a78cd51b513f39a6cf29858d1e93bb64ada",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:350a736c38389498a74aabf5f859af1abd19d7c4ba0fc5eeb074c59787b042c5",
-      "descriptorHash": "sha256:beb72004279b2d6216914d1a2bd50a4f5ad46c74d9b56f24a3b04633cfcbd2bb",
-      "heightfieldHash": "sha256:41fec2b44bb063d94af15decb58bdded386ab38a760cf859c542a179400e9c5d",
-      "frozenBeforeGeometry": true,
-      "gridHash": "sha256:350a736c38389498a74aabf5f859af1abd19d7c4ba0fc5eeb074c59787b042c5",
-      "sampleCount": 16641,
-      "rawTiles": [
-        {
-          "path": "terrain-sources/terrarium-15-5615-13076.png",
-          "hash": "sha256:eeba66eea8ddda7fb4fc5443a0326d76d96bb020bbb4d69a3e5e5d4a8e400062"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-5615-13077.png",
-          "hash": "sha256:b4d30633f9825d2e01cc900b79f0dc2c95a5f45ec7af8e9d6804ae3fe43401f7"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-5616-13076.png",
-          "hash": "sha256:6397f2700d4cbd88590b2739b43d91ab287922dbf06e2b33735837eea9985c6d"
-        },
-        {
-          "path": "terrain-sources/terrarium-15-5616-13077.png",
-          "hash": "sha256:d13cb3175d87072ef59d1e104fa03b9b7d3a6534e2967d171c648095c3eefc8f"
-        }
-      ],
-      "extentMeters": 600,
-      "datum": 325.7447,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/griffith-observatory-source-terrain.png",
-        "hash": "sha256:995f90d12ac8e511c037c83458707d60d7d79f6836bb9925c41bb65647acd411",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Current unchanged600m hill field inspected. Whole observatory remains visible, with unresolved local threshold/foundation/terrace gaps or intersections and buried construction.16641samples/heightPNG/four originalrawtiles/fixedSW325.7447m datum unchanged. Main lawn floor20.9099m fixed from original grid before geometry; no late model raising or terrain fitting/flattening/reacquisition. Preview/replaceFootprint=false."
-      }
-    },
+    "inputHash": "sha256:ddca8ea376116e6f77be0fb817bfd6e9fbf374f25fa71d22d38c508b6e20a540",
+    "sourceHash": "sha256:d1219b47e75c71781bab5ce27f777a4fe7ec77b745416318eb10e7d594f63cf5",
+    "runtimeHash": "sha256:98b08c8bd96c2503cbd06be6af15d70c6b95106c6031d2b41b712aedc88642ff",
+    "placementHash": "sha256:b05ad1968b544a23598463567821d84c33472421dea17cbc9e556aad8d0314c9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "griffith-observatory",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Whole actual Griffith Observatory native way422130705/Q575901/seventy-eight-control wall envelope, native lower construction volume plus partitioned long front wings/central rear/eastern low wing; no generic property slab or facade-only substitution. Fixed native bbox anchor[-118.30037225,34.11821345], heading0/+Xeast/+Zsouth agrees with official cardinal-axis description. Native71.56x53.73m plan retained unscaled, close to operator236x176ft aboveground body. Operator77ft main and55ft telescope heights above lawn; engineer85ft exterior copper dome separated from internal75/76ft projection screen. Original independent600m129x12916641sample/four rawtile/fixedSW325.7447m provider-relative hill field frozen before all floors/sections/geometry. North entrance/lawn point sampled once from original grid to fix model floor20.9099m BEFORE geometry, not tuned after rendering; lower construction volume extends4.8m beneath lawn as original estimate. Current original-field render inspected: whole building stays visible on hill; local entrance/foundation/terrace gaps or intersections and buried details remain unverified. No terrain fitting/flattening/reacquisition/late model raising. Separate sculpture/lawn/roads/tank/Greek Theatre/landscape structures excluded. Individual regional placement compiled; preview/replaceFootprint=false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:f7eeb463803e7ce3b2523f84179f47b035ed5223a96225d10e96f200f398bb80",
+    "notes": "The mapped observatory way 422130705 (2247 m²) goes and the model covers its outline with both small domes and the planetarium, overlap 0.951, centres 0.5 m apart; the front stairs reach out to the lawn in the north. The paths on the roof and around the drum are the ones people walk on the building. The height is taken from a point on the steep slope southwest of it, and the two terrains disagree there by 2.7 m. On the regional terrain the lawn meets the entrance; on the published one the lawn lies 2.4 to 2.7 m above the entrance level and covers the front steps, while the south side of the drum hangs up to 3.05 m free (regional 3.6 m). The datum should be the front lawn (346.3 m on the published terrain, 20.9 m above the model's zero), and the drum wall in the south needs about 6 m more depth."
   },
   "fidelityReview": {
     "target": "medium-fi",

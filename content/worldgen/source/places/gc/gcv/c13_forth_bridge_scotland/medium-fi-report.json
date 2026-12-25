@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-    "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6"
+    "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b"
   },
-  "sourceHash": "sha256:91b3377d9407c3cbe9d2bc06bc41ac967dbea7851d8341761988eb6922fb0f17",
-  "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:bf4a05a5e13b39ba08b7eb9ce81678f749a268f78a9489d3276667674c6cd53b",
+  "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
-      "bytes": 78704,
-      "gzipBytes": 21583,
-      "triangles": 944,
-      "cpuBytes": 73632,
-      "gpuBytes": 73632,
+      "hash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
+      "bytes": 80932,
+      "gzipBytes": 26241,
+      "triangles": 984,
+      "cpuBytes": 75888,
+      "gpuBytes": 75888,
       "errorMeters": 10,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:dcaffdc39ae371fd11bb23090442e5094cb4cbb266718a7d02e84fd3ea521e95",
-      "bytes": 262936,
-      "gzipBytes": 70895,
-      "triangles": 3542,
-      "cpuBytes": 257844,
-      "gpuBytes": 257844,
+      "hash": "sha256:3a55ddd985b07dda49a64650d04d2855af784a5daa918dde472fbcb31654d1d0",
+      "bytes": 289240,
+      "gzipBytes": 91242,
+      "triangles": 3706,
+      "cpuBytes": 284172,
+      "gpuBytes": 284172,
       "errorMeters": 3,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:321375027c6c8097e185b1c39884c801ed365817d92682985cb5a2fb0bfb09cc",
-      "bytes": 888148,
-      "gzipBytes": 249937,
-      "triangles": 11868,
-      "cpuBytes": 881856,
-      "gpuBytes": 881856,
+      "hash": "sha256:8429b157955e9ebe87418af544d9ce42440741a13a5a0260b8c36712a79f2c44",
+      "bytes": 1220324,
+      "gzipBytes": 392964,
+      "triangles": 15862,
+      "cpuBytes": 1214016,
+      "gpuBytes": 1214016,
       "errorMeters": 0.8,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
-      "bytes": 2841784,
-      "gzipBytes": 868738,
-      "triangles": 38778,
-      "cpuBytes": 2835468,
-      "gpuBytes": 2835468,
+      "hash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
+      "bytes": 4479280,
+      "gzipBytes": 1428576,
+      "triangles": 54482,
+      "cpuBytes": 4472952,
+      "gpuBytes": 4472952,
       "errorMeters": 0.1,
       "drawCalls": 5
     }
@@ -108,17 +115,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:8c774629ef0fc59b67b83e3a9abd4b4394ac1c5b2107f46b8185e87fa534630f",
+      "hash": "sha256:a7b1c31cbd4c9888908c3b7dbb98ff1676dfb6a2bf3e10be40c1d9faf6048193",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -163,7 +170,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -171,17 +178,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:2ffbb869c33cfa2b395a94c509076ecaa5d117bf013c8321e3891f7765efa19c",
+      "hash": "sha256:b1128b06d2fde6905d545d08a40165c12953d4e177864cb085c3f3cd749e792e",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -226,7 +233,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -234,17 +241,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:47dcc35cad8b5b0635f2699f796bf379b53084d80491840b27933c6515cdb5bf",
+      "hash": "sha256:8b4dc6b575a7cfd2b149140af326bc24bdd15b3a1b8361213f1fd021d8070645",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -289,7 +296,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -297,17 +304,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:648289d6773203d4127adda83f1c08078427df5103622fae0e1ea3c9f9ad66fe",
+      "hash": "sha256:d501195c45cc1de6e599f3760fb845ea0ebf92aa7bcdb5bc6ff4c85a7c9772e2",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -352,7 +359,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -360,17 +367,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:0b105e63c8c92484352efee038f649c87416ee9b04aeac0c75256bf627d7cc54",
+      "hash": "sha256:dfe219f26a49603a6edc1bfb5e90162c4bc1c88bafe9b108771c75ddc1459c94",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:dcaffdc39ae371fd11bb23090442e5094cb4cbb266718a7d02e84fd3ea521e95",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:3a55ddd985b07dda49a64650d04d2855af784a5daa918dde472fbcb31654d1d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45809,
+        "triangles": 47333,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -403,7 +410,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -415,7 +422,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -423,17 +430,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:9afaa5c97f06d82a966cc101c5f94214152e5516e942d823e732e5be312a64fa",
+      "hash": "sha256:60580ea6aeca0a6023aec9f8ff9e13164b2f797762d594915d7a5c5234155302",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:dcaffdc39ae371fd11bb23090442e5094cb4cbb266718a7d02e84fd3ea521e95",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:3a55ddd985b07dda49a64650d04d2855af784a5daa918dde472fbcb31654d1d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45809,
+        "triangles": 47333,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -466,7 +473,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -478,7 +485,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -486,17 +493,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:f2d2002c62b9907f42d34c9cca13928d8d47d7cfb1578ee36aa94c5672919d5f",
+      "hash": "sha256:f0c73826965847f2f1e9f989d632e71d7af1e2ac6b067f2a23736853f94dc31d",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:dcaffdc39ae371fd11bb23090442e5094cb4cbb266718a7d02e84fd3ea521e95",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:3a55ddd985b07dda49a64650d04d2855af784a5daa918dde472fbcb31654d1d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 45809,
+        "triangles": 47333,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -529,7 +536,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -541,7 +548,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -549,17 +556,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:611377416de4b3a6fc5e16bddc4e11d40d918c061e7e6169e049fc3dc5c2ef5f",
+      "hash": "sha256:271feced2e8bc582d97e1f11021299a2f0ffb0269e7755e3e08173b46ca67922",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:dcaffdc39ae371fd11bb23090442e5094cb4cbb266718a7d02e84fd3ea521e95",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:3a55ddd985b07dda49a64650d04d2855af784a5daa918dde472fbcb31654d1d0",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45809,
+        "triangles": 47333,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -592,7 +599,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -604,7 +611,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -612,17 +619,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:2a21e0e99ba6491ebfed126a8223ec2614da715944bf2f657b8888fb4d79926f",
+      "hash": "sha256:ace5f04bac98fb3673e1c9d6b8d1a648c28c0d1774dbdd157e05c1216693c254",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43211,
+        "triangles": 44611,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -655,7 +662,7 @@
           51,
           0
         ],
-        "cameraFar": 4822.13191817506,
+        "cameraFar": 4826.866918175059,
         "cameraNear": 0.11941846590875298,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -667,7 +674,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -675,17 +682,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:ce120d1cd3ff673849751b6f83f847f3b205772a3b7c0f8dbee83d657080d722",
+      "hash": "sha256:1364b2be3d84709d3256bc6b6d83637b15d0dfdf0a8aac4140e5d93e8acaea79",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43211,
+        "triangles": 44611,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -718,7 +725,7 @@
           51,
           0
         ],
-        "cameraFar": 4822.13191817506,
+        "cameraFar": 4826.866918175059,
         "cameraNear": 0.11941846590875298,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -730,7 +737,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -738,17 +745,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:0ebe54327ed1177703f68959caaff3e96a409dc8d50399a808f27bd545c3d53b",
+      "hash": "sha256:22ee76de0b1e7c6697ea92695e619bd9c5b460a43edef0dc221a2e919f5e512a",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 43211,
+        "triangles": 44611,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -781,7 +788,7 @@
           51,
           0
         ],
-        "cameraFar": 4822.13191817506,
+        "cameraFar": 4826.866918175059,
         "cameraNear": 0.11941846590875298,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -793,7 +800,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -801,17 +808,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:c371460de2ffa91fbac4bbd236bb1c6847b72c0a6632636e468a3ec201c3e83a",
+      "hash": "sha256:cf74e2477208c7871d908e365f39031c998dc1bba1adf4a603d9fdb033d88569",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43211,
+        "triangles": 44611,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -844,7 +851,7 @@
           51,
           0
         ],
-        "cameraFar": 4822.13191817506,
+        "cameraFar": 4826.866918175059,
         "cameraNear": 0.11941846590875298,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -856,7 +863,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -864,17 +871,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:4a7423f6bb0106b45d84350ea5387fd7fd298cc19992e0df7efc95be45ae0e40",
+      "hash": "sha256:ed901494260da2395e5d3ac3551c4167269b3e272fdd15e56f9439c775de437f",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 8,
-        "triangles": 36971,
+        "triangles": 38371,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -907,7 +914,7 @@
           51,
           0
         ],
-        "cameraFar": 4822.13191817506,
+        "cameraFar": 4826.866918175059,
         "cameraNear": 0.11941846590875298,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -919,7 +926,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -927,17 +934,17 @@
     },
     {
       "path": "medium-fi/full-crossing.png",
-      "hash": "sha256:7dfcf6a32e8b80c853b391f8233384a94465d877c2b454356b7245f9ffd7313f",
+      "hash": "sha256:53b75ca21288a48824fb7e2abf01465314b118585ed852d0b4d028449f017458",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -970,7 +977,7 @@
           51,
           0
         ],
-        "cameraFar": 4224.989553794521,
+        "cameraFar": 4229.724553794521,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -982,7 +989,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -990,17 +997,17 @@
     },
     {
       "path": "medium-fi/three-tower-sequence.png",
-      "hash": "sha256:7097be4116544a0fae1c577a1017ce523a71a83cdc3fa59d0292830fcf80caa0",
+      "hash": "sha256:6583d20227563d54ef5473bcf808087c5edfc24fcf2329cdb2af5a6caf3ade6a",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1045,7 +1052,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1053,17 +1060,17 @@
     },
     {
       "path": "medium-fi/waterline-and-cantilevers.png",
-      "hash": "sha256:e21b4a237c0c56a6b70a3d54a42a6c4098a547fd323b986d1ace30ae15f952e5",
+      "hash": "sha256:71675269150515d5a8287a4a902984f96b97cc97a28a0f3919896c236cdb9465",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1108,7 +1115,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1116,17 +1123,17 @@
     },
     {
       "path": "medium-fi/inchgarvie-four-footings.png",
-      "hash": "sha256:10fc2b3455904bc723381f3f0ca56d5c9a207a86f39763ad0b1853bfb9ccb638",
+      "hash": "sha256:45edafedfffd87374a876ff483a1c39e31a1291c32054e1e4a3b9e15a8050c34",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1171,7 +1178,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1179,17 +1186,17 @@
     },
     {
       "path": "medium-fi/queensferry-portal.png",
-      "hash": "sha256:5f79c84e95f9212ff6f57dd43963326960f4274433c78296177a9c7eb38e3370",
+      "hash": "sha256:a8320dfd6c082ba2aaf11da1e506686e8a04b4b652cca6cf156ca86dbadfdeb0",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1234,7 +1241,70 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
+        },
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/inchgarvie-side-on.png",
+      "hash": "sha256:25613a7853ca0576173ef15117543121a42e8e35458c5f04a4c24926917ff78a",
+      "state": {
+        "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 13,
+        "triangles": 98109,
+        "groundY": -242,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
+          "heightmap": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.height.png"
+        },
+        "position": [
+          -690.6,
+          45,
+          116.3
+        ],
+        "lookAt": [
+          -14.5,
+          54,
+          -65
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_basalt_raw": 1,
+          "molen.worldgen.material.stone_granite": 1,
+          "molen.worldgen.material.metal_stainless": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 6,
+        "reviewCenter": [
+          0,
+          51,
+          0
+        ],
+        "cameraFar": 3600,
+        "cameraNear": 0.1,
+        "waterFixture": {
+          "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
+          "layers": 1,
+          "elevations": [
+            2.15
+          ],
+          "polygons": 3,
+          "holes": 1,
+          "triangles": 424,
+          "shorelineCutouts": true,
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1242,17 +1312,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:a6c59618a1a2c3c1be928314669252c41b52517789924531a31131b64c5eb793",
+      "hash": "sha256:16953a636c5feaea8c65d51650a8461cfe98c77d80ae526be3dad7bd163e431d",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:e6971cf362e9777c6f14b7cb5f38ec49f922367156c360d98a765bdd7d05f47c",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:933f68fd8aa017b4cb2b1ed25aa06b313176f618b534e5e5635b05190c7f8408",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 43211,
+        "triangles": 44611,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1285,7 +1355,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -1297,7 +1367,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1305,17 +1375,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:9afaa5c97f06d82a966cc101c5f94214152e5516e942d823e732e5be312a64fa",
+      "hash": "sha256:60580ea6aeca0a6023aec9f8ff9e13164b2f797762d594915d7a5c5234155302",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:dcaffdc39ae371fd11bb23090442e5094cb4cbb266718a7d02e84fd3ea521e95",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:3a55ddd985b07dda49a64650d04d2855af784a5daa918dde472fbcb31654d1d0",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 45809,
+        "triangles": 47333,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1348,7 +1418,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -1360,7 +1430,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1368,17 +1438,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:11a1a65a05288011d2da4bd22e66b2d2fde979cbd4c4eb5344776762c78fc810",
+      "hash": "sha256:1aeb7708886c6f7f4d880d63810260ec98effe93eb1506137433615c797ada59",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:321375027c6c8097e185b1c39884c801ed365817d92682985cb5a2fb0bfb09cc",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:8429b157955e9ebe87418af544d9ce42440741a13a5a0260b8c36712a79f2c44",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 54135,
+        "triangles": 59489,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1411,7 +1481,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -1423,7 +1493,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"
@@ -1431,17 +1501,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:e00bcff812753508039407d265ff70a61bf0b1d4d5756251dc0c980e2221f8e3",
+      "hash": "sha256:68114a197935780953fff5100a22e55f00b084297d08c6548330f96dde148b80",
       "state": {
         "assetId": "molen.worldgen.structure.c13_forth_bridge_scotland",
-        "runtimeHash": "sha256:496b0d207f130b3a9d3e0e6a90634618a1e171317e6896d94dc61010f3624cd6",
-        "lodHash": "sha256:09b563d2b9c9b8dce2a0c25e0ccbe9ade96dc85a417226c427105d9354166851",
+        "runtimeHash": "sha256:580920d2dc996a37c5aee42c6863ff7a574791ecbe1f46fa7f4bdc60745b3a7b",
+        "lodHash": "sha256:a5659bcea3e5d88907e560169b3756ddd7850f617e90496c8517ce914d839848",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 13,
-        "triangles": 81045,
+        "triangles": 98109,
         "groundY": -242,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/terrain-review.terrain.json",
@@ -1474,7 +1544,7 @@
           51,
           0
         ],
-        "cameraFar": 3637.2674815854466,
+        "cameraFar": 3642.0024815854467,
         "cameraNear": 0.1,
         "waterFixture": {
           "path": "content/worldgen/source/places/gc/gcv/c13_forth_bridge_scotland/review-water.json",
@@ -1486,7 +1556,7 @@
           "holes": 1,
           "triangles": 424,
           "shorelineCutouts": true,
-          "bankTriangles": 4260
+          "bankTriangles": 6748
         },
         "cameraYaw": 0,
         "reflections": "none"

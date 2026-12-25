@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.netaji_indoor_stadium",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:64dbfcbc5fa15c01b27ddc13387b0d71cbd5b847cbbc2fa86e660ed71e67388f",
+  "sourceHash": "sha256:27befdc88b9a74f4676978f7afe6a4b904ef14de6b4e50bc2ca2e50424de3f10",
+  "runtimeHash": "sha256:d8787105ba7fac122312fc98dfcb9171a2f2de17509462cbe60615c2ee990042",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c02449c5a340f8788dcd7fcbcbd759876198949aa25ebed22dfd02ae7c8f893e",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/north-side-entrance.png",
+      "shots/north-east-corner.png",
+      "shots/overview-from-north-west.png",
+      "shots/roof-plan.png",
+      "shots/south-side.png"
+    ],
+    "notes": "The old model was a stretched ellipse with a canopy that no open source shows. The new one is built at true size on the mapped outline. The turntable shows a closed low roof, an even row of leaning blue frames on all sides and one stair tower with zigzag parapets at the north-east corner."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:7425a463b3f985c3f540763802907142bdebc5f43c51a74720a7b9a01c2f7746",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/north-side-entrance.png",
+      "shots/shared/north-east-corner.png",
+      "shots/shared/overview-from-north-west.png",
+      "shots/shared/roof-plan.png",
+      "shots/shared/south-side.png"
+    ],
+    "notes": "With the shared materials the pale-blue band, the open concrete truss and the thin dark roof edge read clearly, and the porch stands on stone-faced piers with its blue name board. The view along the entrance side repeats the composition of the photographs of 2022."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:53326b3d2f738409eb769b32d6e5feec4dbc879521783463642accc03f140c73",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/north-side-entrance.png",
+      "medium-fi/north-east-corner.png",
+      "medium-fi/overview-from-north-west.png",
+      "medium-fi/roof-plan.png",
+      "medium-fi/south-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance the blue frames and the pale band stay clear at noon and late, in both modes. At skyline distance the frames merge into a dark zone below the band while the outline stays the same in all four transition frames. The south side lies in shade at noon and stays readable."
+  },
+  "captureReportHash": "sha256:c02449c5a340f8788dcd7fcbcbd759876198949aa25ebed22dfd02ae7c8f893e",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "The exterior of the Netaji Indoor Stadium: straight long sides and bowed ends, blue frames under the raked stand, cladding band, roof truss, low dark roof, corner stair tower, carriage porch and ducts",
+    "notes": "Frame spacing, band, truss, roof edge and porch follow a camera solved on one of the daylight photographs, and the stair tower follows a photograph of 2013. The roof rise to 21 m, the south side and the ends are estimates. The hall is not round: the mapped outline and the photographs inside show straight sides with curved ends."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Three daylight photographs of 2022 and four inside views (CC BY-SA 4.0), one photograph of the gate and corner of 2013 (CC BY 3.0), and OpenStreetMap way 102784451 for outline, size and direction."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:0f69e1ed21b3d880e924451176cf0479d0228565482c30fa5ba4c1d33bbf77e2",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:fb45233d3507623fd35344afa8ebe5f04d82b61986f686a3d5506266b5f3f40f",
+        "bytes": 45544,
+        "gzipBytes": 8520,
+        "triangles": 572,
+        "cpuBytes": 44112,
+        "gpuBytes": 44112,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:7796735429e3ccf5463941e92cf796c03eeba85805c11c7422b086ebb3305dac",
+        "bytes": 198440,
+        "gzipBytes": 47255,
+        "triangles": 2540,
+        "cpuBytes": 193440,
+        "gpuBytes": 193440,
+        "errorMeters": 3,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:1d79283e3a1952ceecd2d3c702070f8fa1432ec130b081e1af3362645d149931",
+        "bytes": 367860,
+        "gzipBytes": 86710,
+        "triangles": 4354,
+        "cpuBytes": 365232,
+        "gpuBytes": 365232,
+        "errorMeters": 0,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:1d79283e3a1952ceecd2d3c702070f8fa1432ec130b081e1af3362645d149931",
+        "bytes": 367860,
+        "gzipBytes": 86710,
+        "triangles": 4354,
+        "cpuBytes": 365232,
+        "gpuBytes": 365232,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/north-east-corner.png, shots/shared/north-side-entrance.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "Until the site grade exists, the brick foundation shows on the low sides and the porch piers stand in uneven ground.",
+    "No open photograph shows the roof from above or the south side.",
+    "The name board carries light bars in place of its lettering."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:64dbfcbc5fa15c01b27ddc13387b0d71cbd5b847cbbc2fa86e660ed71e67388f",
+    "sourceHash": "sha256:27befdc88b9a74f4676978f7afe6a4b904ef14de6b4e50bc2ca2e50424de3f10",
+    "runtimeHash": "sha256:d8787105ba7fac122312fc98dfcb9171a2f2de17509462cbe60615c2ee990042",
+    "placementHash": "sha256:5af07c8be218592ac63171fcae747bf762229b7ec5a93d0b5f0b2165525ec906",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "netaji.indoor.stadium",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c02b2ced38be103cdc7721c953fa4ced7ef974212e807e14a15668f547cf5ea7",
+    "notes": "The hall lies on way 102784451 with an overlap of 0.972 and a center offset of 0.4 m. The mapped service way passes under the porch through its 6 m opening, as in the photographs; the red marks in the plan are the porch roof and the ducts, which hang above the ground by design. The site needs a grade: beside the hall the drawn ground lies between 6.0 m below and 2.5 m above the model's zero height of 12 m on the planet terrain, while the photographs show level paving all round. A level area at about 12 m under the hall and some 12 m around it would fit."
+  }
+}

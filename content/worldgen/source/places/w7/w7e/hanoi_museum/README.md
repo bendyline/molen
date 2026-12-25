@@ -1,9 +1,9 @@
 # Hanoi Museum
 
-Four square gallery levels widen above a shaded base, capped by a pinwheel of roof lights with shallow water gardens at the plaza.
+Three hanging gallery storeys of white lattice panels, each wider than the one below, stand over a recessed glass ground floor. A sloping brim of open metal louvers runs round the roof.
 
-The exterior includes the broad overhangs, glazing, raised skylights, south stairs and schematic water gardens. The larger historic exhibition park and interior spiral ramp are separate.
+The model covers the building, the stairs on its four sides and the roof lights. The exhibition park, the ponds and the interior spiral ramp are separate.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+The [open review](reference-rights/open-review.md) lists the sources this model rests on. The older [geometry review](geometry-review.md) describes the first version.
 
 `node content/worldgen/source/places/w7/w7e/hanoi_museum/models/generate.mjs`

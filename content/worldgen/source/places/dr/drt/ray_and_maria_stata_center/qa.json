@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ray_and_maria_stata_center",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:693fa3986dc1eed5af2b0ab46d90a37eda67a1ccb2bb18c7c0fe338993bce61d",
+  "sourceHash": "sha256:e0f0178bd2190a558a943c7000d386cc703b3b9b8a4b5b7d1ce44bc6bfb88fbc",
+  "runtimeHash": "sha256:5f3fa6f318314e61ef83583e735cecd45d5c730ae4fbf6675571c73cc71e3f4b",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6045112f095445c173a657eef97c0c9f505896b6c5cb7f0c7391b6e22e7113b9",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/vassar-street.png",
+      "shots/campus-and-roofs.png",
+      "shots/gates-corner.png",
+      "shots/folded-stainless.png"
+    ],
+    "notes": "The center reads at once from Vassar Street: plain leaning brick towers with rows of square windows, and between them a white waisted tower, a slanted gray block, the cone and the drum, with folded canopies over dark entrances. On the campus side a raised brick terrace holds the round steps of the amphitheater, lawns, the bent metal barrel and a yellow body between the towers. No holes or stray faces were seen from any side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:adf7b320934df7f7fe453f9e2b28ac231b5f198c972adaa3bc3018ee5685eb84",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/vassar-street.png",
+      "shots/shared/campus-and-roofs.png",
+      "shots/shared/gates-corner.png",
+      "shots/shared/folded-stainless.png"
+    ],
+    "notes": "With the shared materials the towers are warm brick with joints, and the metal is smooth light gray in flat facets that take the light differently. The metal is drawn with the painted graph, because the stainless graph turned black in the plain light of the review scene. Glass is dark blue with thin bars, and nothing overlaps or flickers."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:edc658c3f067543d147933453103fe8d5f6730db988ecc99abce8a37c9783ab5",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/vassar-street.png",
+      "medium-fi/campus-and-roofs.png",
+      "medium-fi/gates-corner.png",
+      "medium-fi/folded-stainless.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "All levels keep the crowd of brick and metal bodies, the leaning outlines and the canopies. District keeps all windows as flat openings; skyline drops them and keeps masses, glass bay and colors. Metal and brick stay clearly apart at noon and late in both modes."
+  },
+  "captureReportHash": "sha256:6045112f095445c173a657eef97c0c9f505896b6c5cb7f0c7391b6e22e7113b9",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Ray and Maria Stata Center: brick towers, leaning metal boxes, folded strips, drums and cones, folded canopies on Vassar Street, low metal hall, raised brick terrace with amphitheater, garden and barrel-shaped auditorium",
+    "notes": "Plans were drawn on open orthoimagery and fitted to the mapped outline. Heights follow story counts on open photographs and may be off by a story in places. Curved metal is made of flat facets, and the garden side and the roofs are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs and open state orthoimagery listed in reference-rights, and OpenStreetMap way 27078002 with its building parts."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b6ee589e30766d663d03091228e79bf750f8ef45f24830127c3af04d7066a1fd",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d0ffb3c3708ec59248343042108e98c5246b209d96d1934e45063f479ff294d1",
+        "bytes": 94316,
+        "gzipBytes": 34655,
+        "triangles": 1000,
+        "cpuBytes": 88224,
+        "gpuBytes": 88224,
+        "errorMeters": 3.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:432181767f0c441fdbbf2aea18b4db2dcb65601da3c6cce86d98e9a15172f15e",
+        "bytes": 305608,
+        "gzipBytes": 101523,
+        "triangles": 3686,
+        "cpuBytes": 298312,
+        "gpuBytes": 298312,
+        "errorMeters": 2.5,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:07756765c44ffb6c7cb1c29ea96d7802015c53fcd9283d53b167b39ba1733b68",
+        "bytes": 890060,
+        "gzipBytes": 295523,
+        "triangles": 11296,
+        "cpuBytes": 882712,
+        "gpuBytes": 882712,
+        "errorMeters": 2.3,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:07756765c44ffb6c7cb1c29ea96d7802015c53fcd9283d53b167b39ba1733b68",
+        "bytes": 890060,
+        "gzipBytes": 295523,
+        "triangles": 11296,
+        "cpuBytes": 882712,
+        "gpuBytes": 882712,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/vassar-street.png, shots/shared/campus-and-roofs.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights follow story counts and may be off by a story in places.",
+    "Curved metal walls are made of flat facets, and the metal is drawn less mirrorlike than it is.",
+    "The garden side and the roofs are simplified, and the glass is opaque."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:693fa3986dc1eed5af2b0ab46d90a37eda67a1ccb2bb18c7c0fe338993bce61d",
+    "sourceHash": "sha256:e0f0178bd2190a558a943c7000d386cc703b3b9b8a4b5b7d1ce44bc6bfb88fbc",
+    "runtimeHash": "sha256:5f3fa6f318314e61ef83583e735cecd45d5c730ae4fbf6675571c73cc71e3f4b",
+    "placementHash": "sha256:39d957e87340f934d198d3f30412fde0f88c48889195cbd00f84528dea68047f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ray.and.maria.stata.center",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:c6018560de870ee8395c890f40e1597c30b3644c1280575f1e437dba09b2f825",
+    "notes": "The plan drawing shows the center on the mapped outline of way 27078002 with an overlap of 0.943 and Vassar Street along its north front. Red dots lie only under the folded canopies, which stand out over the sidewalk. The mapped garage entrance, footway and indoor corridors that cross the plan belong to the building, and no generic building is left inside."
+  }
+}

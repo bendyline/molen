@@ -9,44 +9,50 @@
     "longitude": 101.71869237221091,
     "latitude": 3.141808014848516
   },
-  "visualBrief": "A slim, slightly tapered blue glass tower with clipped corners, narrow silver mullions and a distinct 48 m faceted crystal crown.",
+  "visualBrief": "A square tower of deep blue glass with slightly bowed sides that narrows evenly from 61 m to 46 m, ruled by a thin line at every floor. Under the top each side has a tall framed gate of two pale wedges and a beam, with an open deck behind it. Above stands a narrower crown of folded pale glass diamonds in thirteen staggered rows, with bright upper and grey lower facets. At the foot a barrel-shaped drum behind curved fins on the south side and two leaf-shaped glass wings lifted over the drives on the west and east.",
   "size": [
-    138.66476440429688,
-    456.50297236442566,
-    119.16547393798828
+    138.20368194580078,
+    453.5,
+    118.91146087646484
   ],
   "actualBounds": {
     "min": [
-      -69.53596496582031,
-      -2.799999952316284,
+      -69.40351104736328,
+      -8,
       -35
     ],
     "max": [
-      69.12879943847656,
-      453.7029724121094,
-      84.16547393798828
+      68.8001708984375,
+      445.5,
+      83.91146087646484
     ]
   },
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z along the longer tower edges toward the southeast, +X toward the east curb",
-    "origin": "Tower footprint rectangle center at the Gallery entrance elevation fit."
+    "origin": "Centre of the podium at plaza level."
   },
   "sourceFacts": [
-    "The Skyscraper Center measures 453.6 m to the architectural top. Mulia describes a 48 m, 12-storey triangulated glazed crown and a 15 m lobby.",
-    "IEM describes upper floor area reducing toward 2600 m² and annexes at east, south and west.",
-    "Developer imagery and archived individual polygons place the open porte cochere to local west and the Gallery at the southeast corner."
+    "The Skyscraper Center gives 453.6 m to the architectural top today, counted from the lowest open entrance, and gave 445.5 m before. The model starts at the plaza around the tower and reaches 445.5 m above it.",
+    "Published: 95 storeys above ground, highest occupied floor at 405.4 m, crown of 12 storeys and 48 m, column-free floors of 2,600 to 3,150 square metres, main lobby 15 m high.",
+    "OpenStreetMap gives the outlines of the podium, the drum, the west porte cochere, the east wing and the Gallery canopy.",
+    "Photographs under open licences from west, north-west and south-east give the taper, the floor lines, the gates, the crown and the heights of the podium."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
@@ -69,7 +75,7 @@
     "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "preview",
+    "status": "draft",
     "anchor": [
       101.71869237221091,
       3.141808014848516
@@ -78,57 +84,70 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/503451214",
     "orientationPolicy": "approximate-visualization",
-    "datum": "sea-level",
-    "referenceElevation": 41,
-    "note": "Aligned to the five-sided tower podium and adjacent native canopy geometry. Covers the signature tower, occupied attached podium and public Gallery and porte cochere. The independent mall and rail connections remain native."
+    "note": "Aligned to the five-sided podium. The model covers the tower, the fin-clad drum on the south side, the west and east wings and the Gallery canopy. The mall and the rail connections stay in the base map."
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "reviewed-medium-fi",
+  "fidelityStatus": "pending",
   "limitations": [
-    "The daytime exterior represents the signature glazed crown, tapered shaft, curved podiums and three public entry approaches.",
-    "Native terrain provides approximate visual contacts around the covered west arrival, Gallery and south annex.",
-    "The surrounding mall, city park, MRT links, artwork and programmable night lighting remain outside the model scope."
+    "Heights come from three solved cameras and may be off by one to three metres; the level of the plaza is the least certain.",
+    "The south and north sides of the east wing, the hall towards the mall and the rooms behind the glass are simplified.",
+    "The roof garden of the west wing, the sculptures, tenant signs and the lighting of the crown are left out.",
+    "The deck of the Tun Razak Exchange is not in the base map, so roads and paths around the tower lie on natural ground."
   ],
   "qaCameras": [
     {
       "name": "the-full-tower",
       "position": [
-        545,
-        290,
-        620
+        -620,
+        150,
+        330
       ],
       "lookAt": [
         0,
-        220,
+        215,
         0
       ],
       "fov": 45
     },
     {
-      "name": "covered-west-lobby",
+      "name": "crown-and-gates",
       "position": [
-        -77,
-        7,
-        -12
+        -95,
+        372,
+        -120
       ],
       "lookAt": [
-        -28,
-        5,
-        3
+        0,
+        398,
+        0
       ],
       "fov": 48
     },
     {
-      "name": "gallery-pedestrian-entry",
+      "name": "drum-and-east-wing",
       "position": [
-        67,
-        5,
-        60
+        165,
+        24,
+        135
       ],
       "lookAt": [
-        31,
-        4,
-        39
+        12,
+        20,
+        25
+      ],
+      "fov": 50
+    },
+    {
+      "name": "west-wing",
+      "position": [
+        -150,
+        34,
+        -52
+      ],
+      "lookAt": [
+        -30,
+        14,
+        12
       ],
       "fov": 48
     }
@@ -139,76 +158,86 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
-        "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.81
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.46,
-        "metallic": 0.33
+      "footing": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.9
       },
       "shaft": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Deep blue office curtain wall",
-        "roughness": 0.42,
-        "metallic": 0.26
+        "name": "blue office glass",
+        "roughness": 0.3,
+        "metallic": 0.3
+      },
+      "podium": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "dark podium glass",
+        "roughness": 0.32,
+        "metallic": 0.2
       },
       "crown": {
         "slot": "window",
-        "localRef": "palette:#b8d9e6",
-        "name": "Folded clear glazing at the architectural crown",
-        "baseColorFactor": [
-          0.9,
-          0.96,
-          1,
-          0.83
-        ],
-        "alphaMode": "BLEND",
-        "doubleSided": true,
-        "roughness": 0.28,
-        "metallic": 0.32
+        "localRef": "palette:#ffffff",
+        "name": "folded crown glass",
+        "roughness": 0.42,
+        "metallic": 0.25
+      },
+      "cladding": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.25
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.35
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.81
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.46,
-            "metallic": 0.33
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
           },
           "shaft": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Deep blue office curtain wall",
-            "roughness": 0.42,
-            "metallic": 0.26
+            "name": "blue office glass",
+            "roughness": 0.3,
+            "metallic": 0.3
+          },
+          "podium": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "dark podium glass",
+            "roughness": 0.32,
+            "metallic": 0.2
           },
           "crown": {
             "slot": "window",
-            "localRef": "palette:#b8d9e6",
-            "name": "Folded clear glazing at the architectural crown",
-            "baseColorFactor": [
-              0.9,
-              0.96,
-              1,
-              0.83
-            ],
-            "alphaMode": "BLEND",
-            "doubleSided": true,
-            "roughness": 0.28,
-            "metallic": 0.32
+            "localRef": "palette:#ffffff",
+            "name": "folded crown glass",
+            "roughness": 0.42,
+            "metallic": 0.25
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.25
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.35
           }
         },
         "errorMeters": 2.2
@@ -216,38 +245,43 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "wall": {
-            "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.81
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.46,
-            "metallic": 0.33
+          "footing": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.9
           },
           "shaft": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Deep blue office curtain wall",
-            "roughness": 0.42,
-            "metallic": 0.26
+            "name": "blue office glass",
+            "roughness": 0.3,
+            "metallic": 0.3
+          },
+          "podium": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "dark podium glass",
+            "roughness": 0.32,
+            "metallic": 0.2
           },
           "crown": {
             "slot": "window",
-            "localRef": "palette:#b8d9e6",
-            "name": "Folded clear glazing at the architectural crown",
-            "baseColorFactor": [
-              0.9,
-              0.96,
-              1,
-              0.83
-            ],
-            "alphaMode": "BLEND",
-            "doubleSided": true,
-            "roughness": 0.28,
-            "metallic": 0.32
+            "localRef": "palette:#ffffff",
+            "name": "folded crown glass",
+            "roughness": 0.42,
+            "metallic": 0.25
+          },
+          "cladding": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.25
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.35
           }
         },
         "errorMeters": 1.2
@@ -258,10 +292,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 10940,
-    "vertices": 26460,
+    "triangles": 37813,
+    "vertices": 76447,
     "materials": 4,
-    "bytes": 1086568,
-    "sha256": "sha256:3f1197ccee535951261ab8d9e0c1f74ad18f718f9f8035c4f7143897c750c914"
+    "bytes": 3208616,
+    "sha256": "sha256:ad66a933bcf31fd2768ac1d7eae300492deb03420d48fcb09f37235e83781747"
   }
 }

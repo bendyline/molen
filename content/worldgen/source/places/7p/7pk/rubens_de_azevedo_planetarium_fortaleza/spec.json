@@ -1,234 +1,202 @@
 {
-  "id": "rubens_de_azevedo_planetarium_fortaleza",
-  "assetId": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
-  "title": "Planetário Rubens de Azevedo",
-  "category": "planetarium pavilion",
-  "collectionName": "Urban areas 101–200",
-  "quality": "medium-fi",
-  "referenceCoordinate": {
-    "longitude": -38.52024,
-    "latitude": -3.72153
-  },
-  "visualBrief": "A pale, faceted hemispherical dome sits on a round pavilion above a column-supported checkered terrace linked by a blue-railed access bridge.",
-  "nativeAxes": {
-    "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named planetarium node identifies the individual pavilion. The circular volume is axial only at its steps and approach bridge. Local positive Z faces the public checkered deck provisionally. Native review requires the immediate elevated plaza and grade."
-  },
-  "sourceFacts": {
-    "publishedInteriorDomeDiameterMeters": 10.5,
-    "publicOpening": 1999
-  },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
-  "referencePages": [
-    "https://dragaodomar.org.br/historico/",
-    "https://planetarios.org.br/planetarios/planetario-rubens-de-azevedo/",
-    "https://mapcarta.com/N11014315906",
-    "https://commons.wikimedia.org/wiki/File:Planet%C3%A1rio_Rubens_de_Azevedo_03.jpg",
-    "https://mais.opovo.com.br/reportagens-especiais/raio-x-espacos-culturais-fortaleza/2023/08/28/o-entorno-o-eterno-dilema-do-dragao-do-mar.html"
-  ],
-  "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      -38.52024,
-      -3.72153
-    ],
-    "heading": -1.4,
-    "groundModelY": 0,
-    "source": "https://mapcarta.com/N11014315906",
-    "sourceDocument": "site-reference.json",
-    "note": "The named planetarium node identifies the individual pavilion. The circular volume is axial only at its steps and approach bridge. Local positive Z faces the public checkered deck provisionally. Native review requires the immediate elevated plaza and grade. Pending native viewer footprint, terrain contact and overlap review."
-  },
-  "runtimeLodOverlay": {
-    "level": "skyline",
-    "module": "content/worldgen/source/places/7p/7pk/rubens_de_azevedo_planetarium_fortaleza/models/geometry.mjs",
-    "export": "buildSkyline",
-    "errorMeters": 5,
-    "surfaces": {
-      "concrete": {
-        "graph": "concrete_plain",
-        "slot": "foundation",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "panel": {
-        "graph": "metal_stainless_beadblasted",
-        "slot": "roof",
-        "roughness": 0.59,
-        "metallic": 0.33
-      },
-      "wall": {
-        "graph": "plaster_lime",
-        "slot": "wall",
-        "roughness": 0.88,
-        "metallic": 0
-      },
-      "rail": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "roughness": 0.7,
-        "metallic": 0.17
-      },
-      "wood": {
-        "graph": "wood_plain",
-        "slot": "wall",
-        "roughness": 0.87,
-        "metallic": 0
-      },
-      "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "warm dark entry glazing",
-        "slot": "window",
-        "roughness": 0.44,
-        "metallic": 0.08
-      }
-    },
-    "authoredLevels": {
-      "district": {
-        "export": "buildDistrict",
-        "errorMeters": 2,
-        "surfaces": {
-          "concrete": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "panel": {
-            "graph": "metal_stainless_beadblasted",
-            "slot": "roof",
-            "roughness": 0.59,
-            "metallic": 0.33
-          },
-          "wall": {
-            "graph": "plaster_lime",
-            "slot": "wall",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "rail": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.7,
-            "metallic": 0.17
-          },
-          "wood": {
-            "graph": "wood_plain",
-            "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "warm dark entry glazing",
-            "slot": "window",
-            "roughness": 0.44,
-            "metallic": 0.08
-          }
-        }
-      }
-    }
-  },
-  "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
-  "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
-  ],
-  "qaCameras": [
-    {
-      "name": "front-overview",
-      "position": [
-        31,
-        21,
-        37
-      ],
-      "lookAt": [
-        0,
-        4.9,
-        1.6
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -33,
-        23,
-        -35
-      ],
-      "lookAt": [
-        0,
-        4.9,
-        1.6
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        13,
-        5.2,
-        22
-      ],
-      "lookAt": [
-        1,
-        5.8,
-        1.9
-      ],
-      "fov": 45
-    }
-  ],
-  "size": [
-    25.600000381469727,
-    13.800000190734863,
-    28.829999923706055
-  ],
-  "actualBounds": {
-    "min": [
-      -12.800000190734863,
-      0,
-      -11.149999618530273
-    ],
-    "max": [
-      12.800000190734863,
-      13.800000190734863,
-      17.68000030517578
-    ]
-  },
-  "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
-      "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
-    }
-  ],
-  "mesh": {
-    "triangles": 2226,
-    "vertices": 5178,
-    "materials": 6,
-    "bytes": 216860,
-    "sha256": "sha256:e071e5336486da3bf3ef2d11cec025cfa8c55d2a61ffd7d9962d6d0bc038b8eb"
-  }
+	"id": "rubens_de_azevedo_planetarium_fortaleza",
+	"assetId": "molen.worldgen.structure.rubens_de_azevedo_planetarium_fortaleza",
+	"title": "Planetário Rubens de Azevedo",
+	"category": "planetarium pavilion",
+	"collectionName": "Urban areas 101–200",
+	"quality": "medium-fi",
+	"referenceCoordinate": {
+		"longitude": -38.5202364,
+		"latitude": -3.7215277
+	},
+	"visualBrief": "A geodesic dome of blue-gray mirror panels, 12 m across, on a white drum. Below it a wider raised ring with bands of dark concrete and white plaster and small triangular openings stands on round columns over the garden. A short red steel foot bridge with white lattice railings joins it to the upper terrace of the arts center.",
+	"nativeAxes": {
+		"up": "+Y",
+		"front": "+Z runs along the foot bridge to the arts center, west-northwest.",
+		"origin": "Middle of the dome, ground level under the raised ring"
+	},
+	"sourceFacts": {
+		"drumDiameterMeters": 11.9,
+		"ringDiameterMeters": 14.4,
+		"ringTopMeters": 7.3,
+		"drumTopMeters": 9.4
+	},
+	"geometrySource": "Original deterministic meter-scale exterior geometry.",
+	"referencePages": [
+		"https://www.openstreetmap.org/way/1170436270",
+		"https://www.openstreetmap.org/relation/15828990",
+		"https://www.openstreetmap.org/way/1170435019",
+		"https://commons.wikimedia.org/wiki/File:Planet%C3%A1rio_-_Centro_Drag%C3%A3o_do_Mar_de_Arte_e_Cultura_(3121967479).jpg",
+		"https://commons.wikimedia.org/wiki/File:Planet%C3%A1rio_-_Centro_Drag%C3%A3o_do_Mar_de_Arte_e_Cultura_(3122797022).jpg"
+	],
+	"geographicProposal": {
+		"status": "preview",
+		"anchor": [-38.5202364, -3.7215277],
+		"heading": -2.206,
+		"groundModelY": 0,
+		"sourceDocument": "site-reference.json",
+		"source": "https://www.openstreetmap.org/way/1170436270",
+		"note": "Anchor: middle of the mapped drum. Heading: the mapped foot bridge from the arts center."
+	},
+	"runtimeLodOverlay": {
+		"level": "skyline",
+		"module": "content/worldgen/source/places/7p/7pk/rubens_de_azevedo_planetarium_fortaleza/models/geometry.mjs",
+		"export": "buildSkyline",
+		"errorMeters": 5,
+		"surfaces": {
+			"white": {
+				"slot": "wall",
+				"graph": "stucco",
+				"roughness": 0.82,
+				"metallic": 0
+			},
+			"concrete": {
+				"slot": "foundation",
+				"graph": "concrete_boardformed",
+				"roughness": 0.92,
+				"metallic": 0
+			},
+			"paving": {
+				"slot": "foundation",
+				"graph": "stone_granite",
+				"roughness": 0.8,
+				"metallic": 0
+			},
+			"panel": {
+				"slot": "roof",
+				"localRef": "palette:#ffffff",
+				"roughness": 0.24,
+				"metallic": 0.35
+			},
+			"joint": {
+				"slot": "roof",
+				"localRef": "palette:#ffffff",
+				"roughness": 0.7,
+				"metallic": 0.1
+			},
+			"steel": {
+				"slot": "trim",
+				"graph": "metal_painted",
+				"roughness": 0.6,
+				"metallic": 0.1
+			}
+		},
+		"authoredLevels": {
+			"district": {
+				"export": "buildDistrict",
+				"errorMeters": 2,
+				"surfaces": {
+					"white": {
+						"slot": "wall",
+						"graph": "stucco",
+						"roughness": 0.82,
+						"metallic": 0
+					},
+					"concrete": {
+						"slot": "foundation",
+						"graph": "concrete_boardformed",
+						"roughness": 0.92,
+						"metallic": 0
+					},
+					"paving": {
+						"slot": "foundation",
+						"graph": "stone_granite",
+						"roughness": 0.8,
+						"metallic": 0
+					},
+					"panel": {
+						"slot": "roof",
+						"localRef": "palette:#ffffff",
+						"roughness": 0.24,
+						"metallic": 0.35
+					},
+					"joint": {
+						"slot": "roof",
+						"localRef": "palette:#ffffff",
+						"roughness": 0.7,
+						"metallic": 0.1
+					},
+					"steel": {
+						"slot": "trim",
+						"graph": "metal_painted",
+						"roughness": 0.6,
+						"metallic": 0.1
+					}
+				}
+			}
+		}
+	},
+	"fidelityTarget": "medium-fi",
+	"fidelityStatus": "pending",
+	"limitations": [
+		"The top of the dome, 15.4 m, is read from a photograph: half a sphere on the mapped drum.",
+		"The number of columns and of triangular openings is estimated.",
+		"The arts center around the planetarium stays with the map buildings."
+	],
+	"qaCameras": [
+		{
+			"name": "garden-quarter",
+			"position": [-26, 9, 22],
+			"lookAt": [0, 7.4, 1],
+			"fov": 42
+		},
+		{
+			"name": "bridge-and-gate",
+			"position": [13, 12.5, 19],
+			"lookAt": [0.2, 9.4, 3],
+			"fov": 46
+		},
+		{
+			"name": "dome-panels",
+			"position": [-11, 11, -14],
+			"lookAt": [0, 12, 0],
+			"fov": 48
+		},
+		{
+			"name": "ring-and-columns",
+			"position": [-14, 1.8, -15],
+			"lookAt": [0, 5.4, 0],
+			"fov": 56
+		},
+		{
+			"name": "roof-and-plan",
+			"position": [-14, 40, 20],
+			"lookAt": [0, 5, 2],
+			"fov": 40
+		}
+	],
+	"size": [15.399999618530273, 18.443007469177246, 22.800000190734863],
+	"actualBounds": {
+		"min": [-7.699999809265137, -3, -7.699999809265137],
+		"max": [7.699999809265137, 15.443007469177246, 15.100000381469727]
+	},
+	"sharedSurfaces": [
+		{
+			"ref": "matgraph:molen.worldgen.material.stucco",
+			"slot": "wall",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.metal_painted",
+			"slot": "trim",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+			"slot": "foundation",
+			"uv": "repeats"
+		},
+		{
+			"ref": "matgraph:molen.worldgen.material.stone_granite",
+			"slot": "foundation",
+			"uv": "repeats"
+		}
+	],
+	"mesh": {
+		"triangles": 3906,
+		"vertices": 7098,
+		"materials": 5,
+		"bytes": 305664,
+		"sha256": "sha256:89b19ad4229f8cfaad60f31da1ebd33a794890999ba0c99e001d9b71b77a4b47"
+	}
 }

@@ -1,6 +1,6 @@
 {
   "format": "molen/structure-qa@1",
-  "status": "completed",
+  "status": "pending",
   "assetId": "molen.worldgen.structure.sun_yat_sen_memorial_hall_taipei",
   "date": "2026-10-17",
   "reviewedBy": "Codex",
@@ -184,33 +184,19 @@
     "scope": "Actual geometry attributes and independent native/roof/terrace/clear-passage controls. Sampled exterior checks; not manifold, structural engineering, unseen interior or survey certification."
   },
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:5f00c43711ca6dd74dec2359c4119445871ff498541cca6e3ae8a38580e009ef",
-    "mapGeometryHash": "sha256:3329674dfc973b4deb27df9c65d364b3fed92852ee22b3c6417efcd7e4c870cc",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:de56b983c71a235f40dc724a7eccb01e556dd105d250d4c0f2883c3477b54d14",
-      "descriptorHash": "sha256:0546ca649ec86b07315125c37d5f0f1d638d3c30d7ea6e924c787594fb1a0a63",
-      "heightfieldHash": "sha256:1549e8da92d532e4d8b9bdb50f191e60ab450e5268145b61c8fed5883b4c9292",
-      "modelDatumElevationMeters": 7.9795,
-      "sourcePixelGroundSpacing": 17.31322343953395,
-      "sourceFilesVerified": 1,
-      "reviewValuesVerified": 66049,
-      "sourceHeightsUnchanged": true,
-      "frozenBeforeGeometry": true,
-      "originalOfficialRasterCompared": false,
-      "footprintRelativeRangeMeters": [
-        -0.020400000000000418,
-        2.2584999999999997
-      ],
-      "exteriorUncutGroundRange": [
-        -0.020400000000000418,
-        1.1753
-      ],
-      "coveredNativeProbes": 451,
-      "terrainProbes": 745
-    },
-    "notes": "Native mainbuilding andsameIDnamedPOI35184561877024 plus8lower14mparts control site; articlepoint/restaurantPOI notusedasidentity. Anchor121.56029284000397,25.04001963802705 heading-.03362646374,+Xeast,+Zsouth entrance. Dryfront-west datum[-25,64] chosen before ground/geometry;7.9795m. Exact public third-party claimedNLSC2024 20mDTM PNG frozen before geometry, independently decoded66049values; original government raster/private encoding unavailable.17.3m outputpixels interpolated at1m, notsurveyaccuracy. Photo-guided own terrace floor1.5/base-.4 precededgroundchecks; rawfieldinsideownhall/terrace reaches2.2585m. Nativeeaves footprint clips onlycoveredgroundunderactualmasonry/stairs; no raised/fittedplatformorflattenedfield.745walk/terraceprobes include451masked/294external; uncutexternalground-.0204..1.1753m staysbetweenexistingbase/floor. Park/fountain/externalrelief retained. Compatible source preview only; no genericfootprintreplacement or anotherDEM certification."
+    "inputHash": "sha256:bcd3759232cae5040529910ed349eccef092f08e6ef6b26e017a3a36651d3bfe",
+    "sourceHash": "sha256:09da275b59e66670137957afd7498584aef1af7ba71d343200cc53b792ec0b5e",
+    "runtimeHash": "sha256:a73841d2361cf3f40833f756fad478951bc0148e897214d0d2c6215bd4e9c516",
+    "placementHash": "sha256:a654f84934863819a10ec8592f68419071033df9a7d274f66b95581ebbf9747f",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "sun-yat-sen-memorial-hall-taipei",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:b60d8ba06da3f258c27d00677d01a525bc53045fb501d74f75f94b3bce757d0f",
+    "notes": "The setting takes away the mapped hall (way 189788192, 10,908 m2, 30 m high) with its eight roof parts. The model covers it completely with an overlap of 0.881 and a centre offset of 0.5 m; its own terraces and stairs make the difference. No other building stands in the park near it. The ground opening clears the terrain under the hall, so only its edge counts. Pending because the ground along that edge is not level: it lies 3 to 4 m under the base on the southwest side and 10 to 12.5 m under it at the northwest corner, where the terrace hangs up to 12.4 m in the air, and it covers the front and eastern stairs by 1 to 3 m. The open Taiwan 20 m bare-ground model shows the park around the hall level at about 8 m; the drawn base is 14.9 m."
   },
   "validation": {
     "schemas": [

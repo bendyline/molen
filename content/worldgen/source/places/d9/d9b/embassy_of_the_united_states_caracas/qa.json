@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-10-23",
   "reviewedBy": "Codex",
   "inputHash": "sha256:23347148215c993ee6be7075b52ca6e280f193084a00d12aadf81e4f325d158c",
@@ -72,67 +72,19 @@
   },
   "captureReportHash": "sha256:7aad90adb20c52809db612c84a671592ef75f6a6665289c1f09cd694f3096b0e",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:2c54990eff44a0c2d7d1d96e852430789e210fa737ea919001fdb1e3f04d75d7",
-    "mapGeometryHash": "sha256:7ac8c72f154a64852807dd3bebbce01532894b22d3099da3507bc4916d837cd1",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:db28c9df45169f442fc61426f107a3a2cb9f788a2223efc50b54ba918991cc27",
-      "descriptorHash": "sha256:8e25e261a99b3ce43981df14a9b9252c211269443b2e1ed1c48631f43abfd32b",
-      "heightfieldHash": "sha256:23b46265c718c95292835b6144306b348618febdba360e27951de710ce1b6daa",
-      "gridHash": "sha256:db28c9df45169f442fc61426f107a3a2cb9f788a2223efc50b54ba918991cc27",
-      "rawSources": [
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10296/15424.png",
-          "sha256": "sha256:e91c8fea37eff2e59fa4887eff22db1bdf4bf967a62cd18bac30787090c32d84",
-          "zoom": 15,
-          "x": 10296,
-          "y": 15424,
-          "path": "terrain-sources/terrarium-15-10296-15424.png"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10296/15425.png",
-          "sha256": "sha256:d4a5dbe390618b6fadebd5d9049693470fd5ed81858a683c57388d24db310ff0",
-          "zoom": 15,
-          "x": 10296,
-          "y": 15425,
-          "path": "terrain-sources/terrarium-15-10296-15425.png"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10297/15424.png",
-          "sha256": "sha256:3d4fc2f06eb4b9c41f09599115942b33d5f7b78ecb24ec985ea4ece4b890e558",
-          "zoom": 15,
-          "x": 10297,
-          "y": 15424,
-          "path": "terrain-sources/terrarium-15-10297-15424.png"
-        },
-        {
-          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/10297/15425.png",
-          "sha256": "sha256:df8d71753b574a802b3a66a82281a93e95aa911ba61e1640674ffa6975c63eb7",
-          "zoom": 15,
-          "x": 10297,
-          "y": 15425,
-          "path": "terrain-sources/terrarium-15-10297-15425.png"
-        }
-      ],
-      "independentSamples": 16641,
-      "modelDatumElevationMeters": 994.0135,
-      "immutable": true,
-      "frozenBeforeGeometry": true,
-      "datum": 994.0135,
-      "sourceChanged": false,
-      "sourceGradeContactResolved": false,
-      "sourceTerrainEvidence": {
-        "path": ".artifacts/qualla-batch/next-300/caracas-embassy-source-terrain.png",
-        "hash": "sha256:35fd8a817a1bbaf14dd19c626bb28f7141150d2257c175a69ca3d3e5cc21c084",
-        "inspected": true,
-        "contactPassed": false,
-        "observation": "Main south end and roof masses exposed on unchanged original coarse steep urban field, with central/western lower architecture partly embedded. Flat diagnostic ground cannot represent separate structural floors. Exact contact unsurveyed; grid/PNG/four raw tiles unchanged; no artificial site plate or source fitting."
-      }
-    },
+    "inputHash": "sha256:c20cafa428689fe9dc79be0ddee5b6a36bc82489998cb10056e3533b584b5368",
+    "sourceHash": "sha256:984bb1c896cd433a3dfcf83c073ba4106e04c62bcfa0e72453914801de2af83e",
+    "runtimeHash": "sha256:7df0cb573ad01761051274a1db156e3542a08141e3f651a481abb9184de7d444",
+    "placementHash": "sha256:f0e39de0f2f81895927dcea3ffa3d5e452f61a2d0d04fc29b6bc519377f74996",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "us-embassy-caracas",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Actual modern CalleF/ColinasdeValleArriba US embassy Q20994812, compound way342998158 used only for context. Architecture consists of main way330875684 with18 controls, northern way153825282 and western way816348036 with4 controls each; all26 original native base/top stations retained. This is not the historical1958 premises. Personally inspected final native-placement and unchanged600m source-ground images. Original coarse urban hillside partly embeds central/western lower architecture; the main south end and northern stepped roofs remain exposed. Structural floors main-10m/north-6m/west+3m relative to fixed994.0135m datum are original unsurveyed section estimates made after the field was frozen. Exact footing/threshold grade contact unresolved; no field fitting. Geographic preview/replacementfalse explicit."
+    "report": "placement-report.json",
+    "reportHash": "sha256:0ee9d355aadb3adfbf9fbe80be7f477af0417a63d1cdc6941d606b73c2f6eebb",
+    "notes": "The three blocks follow ways 330875684, 153825282 and 816348036 (overlap 0.97, centers 0.3 m apart); all three now go, nothing mapped is left inside, and the compound roads stay clear. The floor levels do not fit the hillside. The west block, whose walls run from 3 to 9.6 m above the model's zero, stands in ground 6 to 9.8 m above zero, so only its roof shows. The main block's west wall is buried by up to 18 m of its height, while its south-east corner hangs up to 4.2 m above the planet ground (1.7 m on the regional one). The floors were estimates; the slope drops about 15% to the east. The west block would need its floor near 1002 m and the main block one near 998 m on the west side, or a graded terrace."
   },
   "fidelityReview": {
     "target": "medium-fi",

@@ -1,9 +1,9 @@
 # Casa do Cantador
 
-A low glazed volume on pilotis with three exposed white concrete shells. The largest shelters the sunken performance area, and the smaller shells cover circulation.
+Oscar Niemeyer's house of the northeastern singers and poets in Ceilândia, 1986: a long two-storey block on pilotis with rounded window corners, and three thin concrete waves in front of it. The largest covers the stage of a sunken theatre.
 
-The asset visualizes the public external form, low halls and the modeled depression below the big shell. Site fencing, sculpture and grounds remain separate.
+The outline, height and position come from OpenStreetMap; the shapes come from three open photographs. The poet statue, fence and grounds are left out.
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
+[Sources and estimates](reference-rights/open-review.md)
 
-`node content/worldgen/source/places/6v/6vj/casa_do_cantador/models/generate.mjs`
+Rebuild: `node content/worldgen/source/places/6v/6vj/casa_do_cantador/models/generate.mjs`

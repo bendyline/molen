@@ -1,25 +1,19 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.curia_of_sabratha",
-  "inputHash": "sha256:b7c4dc699ef4223ede8ad61bfd1a98d5943e84056d299fe9450624dcea12854c",
-  "sourceHash": "sha256:9af185051f1ba037e4fc8900d1903b6e06046c545d6892d70c21d3e07e3b355e",
-  "runtimeHash": "sha256:f4ccd3012b0dc64d4e9c94b0ac2e20ddb87bdd998356bfddf03d3803f9ec37e1",
-  "reviewGroundY": 6.5924830000000005,
-  "fixtureHash": "sha256:ba9d82c254852e65e6c8bfd10c48e92f57dc23243a86fcea80787ae9789621fc",
-  "footprintEvidenceHash": "sha256:5784079209b4eb6bbf33e8f6f62ff4565569b114e127b4d9e79c0d38d5a7e27a",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:f581c8d92d6ad93684ec361b034ee0217e75f8834fdc446b3b8a5d0d2cfd3bad",
+  "inputHash": "sha256:bf50e539124a416fa840acba7518b044b8c56cc28b6972b1ec0fae533f0949b3",
+  "sourceHash": "sha256:0346a38eb9d0c806c5807ff50b5fdafb1088eebf791827e02e0cb7e23ed87ea6",
+  "runtimeHash": "sha256:ab1b8976b773e54eda9adbaf0b71dd5ca94384e1a84dde7397dee8c766480ea0",
+  "reviewGroundY": 0,
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
+  "footprintEvidenceHash": "sha256:38e7740e2f56aeec0286c0f9e4b62aa8738d19d8ad20a7b6574c072cf20ef1e3",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:87b166f71052df3e822853eef620b28fa65619b0141eb4703255305d94f260ca",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_limestone_weathered": {
       "path": "materials/stone_limestone_weathered.matgraph.json",
       "hash": "sha256:6ab8dd8c12980ee8c94bee2b015cdbbf4933a760794f2daf3f664de224e6132f"
-    },
-    "matgraph:molen.worldgen.material.stone_ashlar": {
-      "path": "materials/stone_ashlar.matgraph.json",
-      "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
     },
     "matgraph:molen.worldgen.material.earth_rammed": {
       "path": "materials/earth_rammed.matgraph.json",
@@ -33,319 +27,223 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:9fccfce5345b46b8a7c1750aeaca22aef10183155eb1989d3e97c83e6a880bd9",
+      "hash": "sha256:85bceac5544d791452e2565047bbe320b2330c807dc12deea7cf864838ce67e9",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:69b87bae7b1a48ffcce21b2e83b63e18a9dccf7c1e8deed397b5d62f51028219",
+      "hash": "sha256:cf8d50ebb88e4334b1f6b0fe2e007920cc8c8cffedb735a4552768021bb74385",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:243a7208d511b8909b794ffa1155ad883fd17eeda3b55e15c3fa39ab55aedbf9",
+      "hash": "sha256:af07402d19ec40d2a6ab2dd502c9d724ee858b20576de90276821af168822654",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:c2fbfd133997ba82a62177c31f866f41c32e3c9a2c579e59f8067b2a140163c3",
+      "hash": "sha256:1216e8dfffe3b1dbc2b1f7ac66408e92e03025fd3203f3191b7fc9c97d93f0d3",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     },
     {
       "path": "shots/shared/visible-ruins-and-layout.png",
-      "hash": "sha256:42399e0c971d1b414421416c6e9c8daa2671ad8016781507dfc6903054ef6edc",
+      "hash": "sha256:facfc6aaf9262182350c6bfca1d951455465cce448c13c6c65b40d7ccbbeb318",
       "camera": {
         "name": "visible-ruins-and-layout",
         "position": [
@@ -362,78 +260,54 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     },
     {
       "path": "shots/shared/stone-courses-and-open-interior.png",
-      "hash": "sha256:1c95c88723f1965eb16584a3629348eef3343063ecfb238b19987a19b4d8d825",
+      "hash": "sha256:7bde10461427e38cb10050baa6ff6a51abdb42d0ff318ebd0ed7a669232a25ce",
       "camera": {
         "name": "stone-courses-and-open-interior",
         "position": [
@@ -450,78 +324,54 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     },
     {
       "path": "shots/shared/opposite-remains.png",
-      "hash": "sha256:8589e1f557ef2160cbba9daf7a4661a59d18603ded716726dc95f249f690f8c8",
+      "hash": "sha256:485bc8160b925b032a8ce272a751c64a1738a542cce3a07970886a94a1c2c31c",
       "camera": {
         "name": "opposite-remains",
         "position": [
@@ -538,151 +388,49 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -62.50799599988386,
           0,
-          -62.53000465082005
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
+        "meshes": 3,
+        "triangles": 250,
         "bounds": {
           "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
+            -9.798735618591309,
+            -1.1169999837875366,
+            -8.847853660583496
           ],
           "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
+            9.798735618591309,
+            1.3810100555419922,
+            8.847853660583496
           ]
         },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
+        "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "df68ebf0-d9a7-4316-a602-dbd52b02c271",
+          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "4f221d28-032c-4d38-804a-7ef8438846ce",
+          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "0737ebcc-7f89-4bd5-a4b0-d48c517b95f7"
         },
         "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
+          "molen.worldgen.structure.curia_of_sabratha"
         ],
         "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone_weathered": 1,
           "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
+          "molen.worldgen.material.stone_drywall": 1
         },
-        "draws": 5,
-        "renderedTriangles": 696
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:93f76c2422bc62b57ec46dde6c4e4f1647f3caeced2cc7920b33ff5fbc250472",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.curia_of_sabratha",
-        "mode": "geographic-flat-terrain",
-        "placementId": "curia-of-sabratha",
-        "position": [
-          -62.50799599988386,
-          0,
-          -62.53000465082005
-        ],
-        "heading": 0,
-        "meshes": 4,
-        "triangles": 694,
-        "bounds": {
-          "min": [
-            -10.303017057012767,
-            5.424405097961426,
-            -10.074052960146219
-          ],
-          "max": [
-            13.287025057245046,
-            9.031618118286133,
-            13.014077990781516
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -10.303018569946289,
-            5.424405027908326,
-            -10.074051856994629
-          ],
-          "max": [
-            13.287027359008789,
-            9.031618048233032,
-            13.014078140258789
-          ]
-        },
-        "reviewGroundY": 6.5924830000000005,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "a490a7d5-acce-46bf-a507-1617c5d0bab2",
-          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "2ef29047-9311-4545-8b2a-e97855919bf9",
-          "worldgen:matgraph:molen.worldgen.material.earth_rammed": "2fa506ff-dedc-4a2f-8727-6a17a60ba259",
-          "worldgen:matgraph:molen.worldgen.material.stone_drywall": "ffc22d3b-25c8-41f2-a806-3f36230e4348"
-        },
-        "loads": [
-          "molen.worldgen.structure.basilica_of_apuleius_sabratha",
-          "molen.worldgen.structure.curia_of_sabratha",
-          "molen.worldgen.structure.temple_of_serapis_sabratha"
-        ],
-        "selectionBounds": [
-          12.480071721863771,
-          32.80658107107946,
-          12.48143977086405,
-          32.80773091481394
-        ],
-        "terrainSamples": [],
-        "visibleStructures": [
-          "curia-of-sabratha"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.stone_limestone_weathered": 1,
-          "molen.worldgen.material.earth_rammed": 1,
-          "molen.worldgen.material.stone_drywall": 1,
-          "molen.worldgen.material.stone_ashlar": 1
-        },
-        "draws": 6,
-        "renderedTriangles": 696
+        "draws": 4,
+        "renderedTriangles": 252
       }
     }
   ],

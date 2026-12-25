@@ -1,0 +1,148 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.little_island_new_york",
+  "inputHash": "sha256:71891e6fa3d7fced6ed2f53a68daf5e5f7952ee73269c9193325d6cf39699203",
+  "sourceHash": "sha256:239acabba1b7c00231f0c5380fb987f98fe01f481b9be75e1ea5ce16c97c3be7",
+  "runtimeHash": "sha256:8558139df7bef1eb7eac8d425eb679cdf517ba99e6a879f7c1d64adf48c9fdda",
+  "placementHash": "sha256:e1455e89d6ce0cbd632385f5a9d18b006565752899cfe55ddcb1aed726155cbc",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "little.island.new.york",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "little.island.new.york",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 61.2,
+    "baseElevation": 0,
+    "groundAtAnchor": 2.8,
+    "siteGrades": [
+      "Little Island North Bridge esplanade threshold",
+      "Little Island South Bridge esplanade threshold"
+    ],
+    "planM2": 11403,
+    "footprint": {
+      "mappedIdentity": "way/833335529",
+      "overlapIoU": 0.005,
+      "modelOutsideMapped": 0.99,
+      "centroidOffsetM": 24.2,
+      "buildings": [
+        {
+          "osm": "way/1023764876",
+          "id": 35185395853708,
+          "areaM2": 27,
+          "covered": 1
+        },
+        {
+          "osm": "way/1234760721",
+          "id": 35185606849553,
+          "areaM2": 14,
+          "covered": 1
+        },
+        {
+          "osm": "way/1234760719",
+          "id": 35185606849551,
+          "areaM2": 11,
+          "covered": 1
+        },
+        {
+          "osm": "way/1234760720",
+          "id": 35185606849552,
+          "areaM2": 10,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184394998564,
+        "osm": "way/22909732",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 808
+      },
+      {
+        "id": 35184633658141,
+        "osm": "way/261569309",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 203
+      },
+      {
+        "id": 35184650034613,
+        "osm": "way/277945781",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 25
+      },
+      {
+        "id": 35185205424361,
+        "osm": "way/833335529",
+        "kind": "pier",
+        "level": "ground",
+        "insideM": 405
+      },
+      {
+        "id": 35185606849563,
+        "osm": "way/1234760731",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 6
+      },
+      {
+        "id": 35185395965851,
+        "osm": "way/1023877019",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 70
+      },
+      {
+        "id": 35185395965852,
+        "osm": "way/1023877020",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 73
+      },
+      {
+        "id": 35185395965853,
+        "osm": "way/1023877021",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 77
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 1,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 2.68,
+      "gapP95": 11.27,
+      "gapMax": 13.81,
+      "zeroMin": -4.03,
+      "zeroP50": -2.09,
+      "zeroMax": 2.35,
+      "floatingRimShare": 0.61
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 2.7,
+      "gapP50": 2.15,
+      "gapMax": 13.89,
+      "zeroMin": -3.77,
+      "zeroP50": -2.06,
+      "zeroMax": 0,
+      "floatingRimShare": 0.61
+    }
+  },
+  "notes": "The square lies exactly on the mapped pier way/833335529 and both bridges follow their mapped lines to the esplanade. The overlap of 0.005 and the 61 % floating rim in the report only say that a pier is no mapped building and that the pots hang over water; the piles run 5.8 m below the waterline. The four small mapped buildings on the pier are cut out."
+}

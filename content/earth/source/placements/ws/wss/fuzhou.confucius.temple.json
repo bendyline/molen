@@ -3,13 +3,13 @@
   "title": "Fuzhou Confucius Temple",
   "asset": "molen.worldgen.structure.fuzhou_confucius_temple",
   "anchor": [
-    119.29721,
-    26.08152
+    119.2972048,
+    26.0815226
   ],
-  "heading": 0,
+  "heading": 0.1996,
   "orientation": "fixed",
-  "status": "draft",
-  "datum": "terrain",
+  "status": "preview",
+  "datum": "sea-level",
   "replaceFootprint": false,
   "mapIdentity": {
     "osmFeature": "way/585149803",
@@ -22,5 +22,35 @@
     "wikidata": "Q10963197"
   },
   "source": "https://www.openstreetmap.org/way/585149803",
-  "note": "The historic-place OSM way and named provincial cultural property identify the separate Shengmiao Road compound. The main hall, entrance and immediate open courts are represented."
+  "note": "OSM way 585149803 (福州文庙) maps the walled compound as a rectangle of 63.8 by 119.9 m; its middle is the anchor and its long axis the heading. The temple faces south, as published, so +Z runs down that axis to the south gate. The court level is a mean of the two open terrains, which differ by up to 4 m inside this level compound; the ground that stands higher is cut inside the walls and the base reaches 4.2 m down.",
+  "elevation": 15,
+  "minLevel": 14,
+  "bounds": [
+    119.2967732,
+    26.0809351,
+    119.2976364,
+    26.0821101
+  ],
+  "groundCutout": {
+    "outline": [
+      [
+        -31.4,
+        -59.4
+      ],
+      [
+        31.4,
+        -59.4
+      ],
+      [
+        31.4,
+        59.4
+      ],
+      [
+        -31.4,
+        59.4
+      ]
+    ],
+    "minHeight": -0.1,
+    "basis": "Inside the modelled boundary walls only: caps the coarse terrain at the court's level. Outside the walls the ground stays as it is."
+  }
 }

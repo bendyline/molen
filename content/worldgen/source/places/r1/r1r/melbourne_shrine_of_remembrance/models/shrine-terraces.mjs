@@ -1,208 +1,515 @@
-/** Granite terraces, the north and south Doric porticos and the copper pyramid. */
+/**
+ * Shrine of Remembrance: a square granite temple with two eight-column Doric porches and a
+ * stepped pyramid, on a round-cornered terrace with wide steps on all four sides.
+ * Local +Z runs down the northern axis toward the city; y = 0 is 27.4 m above sea level, the
+ * flat top of the grass mound.
+ */
 import {
-  abox,
-  fan,
   quad4,
   rgb,
   tri,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const surfaces = {
-  granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.89, metallic: 0 },
-  plinth: { slot: 'foundation', graph: 'stone_granite', roughness: 0.93, metallic: 0 },
-  roof: { slot: 'roof', graph: 'metal_copper', roughness: 0.78, metallic: 0.16 },
-  recess: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.89, metallic: 0 },
+  granite: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.88 },
+  roof: { graph: 'metal_painted', slot: 'roof', metallic: 0.05, roughness: 0.7 },
+  paving: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.92 },
+  carved: { localRef: 'palette:#ffffff', slot: 'trim', metallic: 0, roughness: 0.85 },
+  door: { localRef: 'palette:#ffffff', slot: 'door', metallic: 0.05, roughness: 0.5 },
 };
 
-const granite = rgb('bdb9a7');
-const nearlyWhite = rgb('d3cbb4');
-const plinth = rgb('aca693');
-const band = rgb('ada794');
-const copper = rgb('777b69');
-const greenCopper = rgb('808471');
-const edge = rgb('6f7261');
-const doorway = rgb('3f4035');
+const stone = rgb('d2c8b0'),
+  pale = rgb('ddd4bf'),
+  shade = rgb('b9ae96'),
+  base = rgb('c4baa3'),
+  tread = rgb('dbd7cb'),
+  floor = rgb('a8a599'),
+  bed = rgb('8d8372'),
+  flat = rgb('9b9a8e'),
+  copper = ['a9b09c', '9fa793'].map(rgb),
+  slab = rgb('b6b89d'),
+  bronze = rgb('4a4a40'),
+  dark = rgb('6d6656');
 
-const levels = {
-  skyline: { columns: 6, steps: 4, seams: 0, relief: 0 },
-  district: { columns: 10, steps: 7, seams: 2, relief: 0 },
-  street: { columns: 14, steps: 13, seams: 4, relief: 5 },
-  closeup: { columns: 20, steps: 18, seams: 8, relief: 10 },
-};
+/** Heights above the mound, from the city point cloud 2018 and building footprints 2023. */
+const TERRACE = 3.2,
+  COURT = 3.7,
+  PORCH = 5.6,
+  BEAM = 11.5,
+  EAVES = 13.75,
+  RIDGE = 16.75,
+  BODY = 17.5,
+  ATTIC = 21.7,
+  DRUM = 24.9,
+  CROWN = 33.1,
+  TOP = 35.4,
+  DEEP = -1.4;
 
-function frustum(out, slot, x, z, w0, w1, d0, d1, y0, y1, tint) {
-  const ring = (w, d, y) => [
-    [x - w, y, z + d],
-    [x + w, y, z + d],
-    [x + w, y, z - d],
-    [x - w, y, z - d],
-  ];
-  const low = ring(w0, d0, y0);
-  const high = ring(w1, d1, y1);
-  for (let i = 0; i < 4; i++) {
-    const j = (i + 1) % 4;
-    quad4(out, slot, low[i], low[j], high[j], high[i], tint);
+const area = (r) =>
+  r.reduce((s, [x, z], i) => s + x * r[(i + 1) % r.length][1] - r[(i + 1) % r.length][0] * z, 0);
+/** Vertical prism over an outline [x, z], closed on top and, on request, below. */
+function prism(out, slot, ring, y0, y1, side, { top = side, topSlot = slot, bottom = false } = {}) {
+  const r = area(ring) < 0 ? ring : [...ring].reverse();
+  r.forEach(([x, z], i) => {
+    const [a, b] = r[(i + 1) % r.length];
+    quad4(out, slot, [x, y0, z], [a, y0, b], [a, y1, b], [x, y1, z], side);
+  });
+  const t = earcut(r.flat());
+  for (let i = 0; i < t.length; i += 3) {
+    let [a, b, c] = [r[t[i]], r[t[i + 1]], r[t[i + 2]]];
+    if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0) [b, c] = [c, b];
+    if (top) tri(out, topSlot, [a[0], y1, a[1]], [b[0], y1, b[1]], [c[0], y1, c[1]], top);
+    if (bottom) tri(out, slot, [a[0], y0, a[1]], [c[0], y0, c[1]], [b[0], y0, b[1]], side);
   }
-  fan(out, slot, high, tint);
+}
+/** The four quarter turns about the middle: q(k)(x, z). */
+const turn = (k) => (x, z) =>
+  [
+    [x, z],
+    [z, -x],
+    [-x, -z],
+    [-z, x],
+  ][k];
+const rect = (q, x0, x1, z0, z1) => [q(x0, z0), q(x1, z0), q(x1, z1), q(x0, z1)];
+const square = (h) => rect(turn(0), -h, h, -h, h);
+const slabBox = (out, slot, q, x0, x1, z0, z1, y0, y1, side, options) =>
+  prism(out, slot, rect(q, x0, x1, z0, z1), y0, y1, side, options);
+/** Low wall between two square outlines. */
+function parapet(out, slot, half, thick, y0, y1, color) {
+  for (let k = 0; k < 4; k++) {
+    const q = turn(k);
+    prism(
+      out,
+      slot,
+      [q(-half, half), q(half, half), q(half - thick, half - thick), q(thick - half, half - thick)],
+      y0,
+      y1,
+      color,
+    );
+  }
 }
 
-function column(out, x, z, segments) {
-  const s = (i, radius, y) => {
-    const a = (-2 * Math.PI * i) / segments;
-    return [x + Math.cos(a) * radius, y, z + Math.sin(a) * radius];
-  };
-  for (let i = 0; i < segments; i++) {
-    const variation = i % 2 === 0 ? 1 : 0.969;
-    const nextVariation = (i + 1) % 2 === 0 ? 1 : 0.969;
+/** Round body from a profile of [radius, height]; `flutes` hollows every second side. */
+function lathe(out, slot, [cx, cz], profile, sides, color, flutes = 1, ends = true) {
+  const ring = ([r, y]) =>
+    Array.from({ length: sides }, (_, i) => {
+      const t = (i / sides) * 2 * Math.PI,
+        s = i % 2 ? r * flutes : r;
+      return [cx + s * Math.sin(t), y, cz + s * Math.cos(t)];
+    });
+  const rings = profile.map(ring);
+  for (let p = 0; p + 1 < rings.length; p++)
+    for (let i = 0; i < sides; i++) {
+      const j = (i + 1) % sides;
+      quad4(out, slot, rings[p][i], rings[p][j], rings[p + 1][j], rings[p + 1][i], color);
+    }
+  if (!ends) return;
+  const [low, high] = [profile[0], profile.at(-1)];
+  for (let i = 0; i < sides; i++) {
+    const j = (i + 1) % sides;
+    if (high[0] > 0.02) tri(out, slot, rings.at(-1)[i], rings.at(-1)[j], [cx, high[1], cz], color);
+    tri(out, slot, rings[0][j], rings[0][i], [cx, low[1], cz], color);
+  }
+}
+
+/** Steps along +z of a quarter turn: from the upper edge z0 down to z1. */
+function steps(out, q, half, z0, z1, y0, y1, count) {
+  if (count < 2) {
+    const p = (x, y, z) => {
+      const [a, b] = q(x, z);
+      return [a, y, b];
+    };
     quad4(
       out,
-      'granite',
-      s(i, 0.93 * variation, 5.25),
-      s(i + 1, 0.93 * nextVariation, 5.25),
-      s(i + 1, 0.68 * nextVariation, 14.72),
-      s(i, 0.68 * variation, 14.72),
-      i % 2 === 0 ? nearlyWhite : granite,
+      'paving',
+      p(-half, y0, z1),
+      p(half, y0, z1),
+      p(half, y1, z0),
+      p(-half, y1, z0),
+      tread,
     );
+    return;
   }
-  frustum(out, 'granite', x, z, 0.71, 1.03, 0.71, 0.96, 14.67, 15.55, nearlyWhite);
-  if (segments > 6) {
-    abox(out, 'granite', [x - 1.05, 15.24, z - 0.99], [x + 1.05, 15.61, z + 0.99], granite);
+  for (let s = 0; s < count; s++) {
+    const z = z0 + ((z1 - z0) * (s + 1)) / count,
+      y = y1 - ((y1 - y0) * s) / count;
+    const p = (x, h, d) => {
+      const [a, b] = q(x, d);
+      return [a, h, b];
+    };
+    const [back, low] = [z0 + ((z1 - z0) * s) / count, y - (y1 - y0) / count];
+    quad4(out, 'paving', p(-half, y, z), p(half, y, z), p(half, y, back), p(-half, y, back), tread);
+    quad4(out, 'paving', p(-half, low, z), p(half, low, z), p(half, y, z), p(-half, y, z), pale);
   }
 }
 
-function terrace(out, steps) {
-  abox(out, 'plinth', [-35.5, 0, -31.5], [35.5, 0.62, 31.5], plinth);
-  abox(out, 'plinth', [-31.3, 0.6, -26.1], [31.3, 2.11, 26.1], granite);
-  abox(out, 'granite', [-29.7, 2.1, -25.6], [29.7, 2.37, 25.6], nearlyWhite);
-  abox(out, 'plinth', [-25.6, 2.35, -23.0], [25.6, 5.23, 23.0], granite);
-  for (const sign of [-1, 1]) {
-    for (let i = 0; i < steps; i++) {
-      const progress = (i + 1) / steps;
-      const a = sign * (37.2 - (i * 14.9) / steps);
-      const b = sign * 23.51;
-      const width = progress < 0.33 ? 18.1 : 16;
-      abox(
-        out,
-        'plinth',
-        [-width, 0, Math.min(a, b)],
-        [width, 5.27 * progress, Math.max(a, b)],
-        i % 3 === 0 ? nearlyWhite : granite,
-      );
+function terrace(out, tier) {
+  const arc = [2, 3, 5, 8][tier],
+    outer = [],
+    inner = [];
+  for (let k = 0; k < 4; k++) {
+    const q = turn(k);
+    // Quarter from the steps on +z round to the steps on +x.
+    const edge = [
+      [8.9, 27.6],
+      [18.9, 27.6],
+    ];
+    const back = [
+      [8.9, 27],
+      [18.4, 27],
+    ];
+    for (let i = 0; i <= arc; i++) {
+      const t = (i / arc) * (Math.PI / 2);
+      edge.push([18.9 + 8 * Math.sin(t), 18.9 + 8 * Math.cos(t)]);
+      back.push([18.7 + 7.7 * Math.sin(t), 18.7 + 7.7 * Math.cos(t)]);
     }
-    for (const x of [-17.25, 17.25]) {
-      abox(
-        out,
-        'granite',
-        [x - 1.08, 2.35, sign * 27.6 - 2.75],
-        [x + 1.08, 4.46, sign * 27.6 + 2.75],
-        band,
-      );
-      abox(
-        out,
-        'granite',
-        [x - 1.16, 4.44, sign * 27.6 - 2.85],
-        [x + 1.16, 4.79, sign * 27.6 + 2.85],
-        nearlyWhite,
-      );
+    edge.push([27.6, 18.9], [27.6, 8.9]);
+    back.push([27, 18.4], [27, 8.9]);
+    outer.push(edge.map((p) => q(...p)));
+    inner.push(back.map((p) => q(...p)));
+  }
+  prism(out, 'granite', outer.flat(), DEEP, TERRACE, stone, { top: floor, topSlot: 'paving' });
+  outer.forEach(
+    (edge, k) =>
+      tier > 0 &&
+      prism(out, 'granite', [...edge, ...[...inner[k]].reverse()], TERRACE, TERRACE + 0.75, pale),
+  );
+  const court = [],
+    bend = [1, 2, 3, 5][tier];
+  for (let k = 0; k < 4; k++)
+    for (let i = 0; i <= bend; i++) {
+      const t = (i / bend) * (Math.PI / 2);
+      court.push(turn(k)(17 + 5.5 * Math.sin(t), 17 + 5.5 * Math.cos(t)));
+    }
+  prism(out, 'paving', court, TERRACE - 0.3, COURT, pale, { top: bed });
+  for (let k = 0; k < 4; k++) {
+    const q = turn(k);
+    steps(out, q, 9, 27.6, 33.6, 0, TERRACE, [1, 1, 10, 19][tier]);
+    slabBox(out, 'paving', q, -9, 9, 27.6, 33.6, DEEP, 0.02, tread);
+    for (const s of [-1, 1]) {
+      const [a, b] = s < 0 ? [-10.2, -9] : [9, 10.2];
+      slabBox(out, 'granite', q, a, b, 27.5, 33.9, DEEP, TERRACE + 0.55, stone);
+      if (tier > 1)
+        slabBox(
+          out,
+          'granite',
+          q,
+          a - 0.1,
+          b + 0.1,
+          27.4,
+          34,
+          TERRACE + 0.55,
+          TERRACE + 0.82,
+          pale,
+        );
     }
   }
 }
 
-function portico(out, sign, options) {
-  const facadeZ = sign * 22.2;
-  const backZ = sign * 15.7;
-  const z0 = Math.min(facadeZ, backZ);
-  const z1 = Math.max(facadeZ, backZ);
-  for (let i = 0; i < 8; i++) column(out, (i - 3.5) * 3.93, sign * 20.56, options.columns);
-  abox(out, 'granite', [-15.4, 15.54, z0], [15.4, 17.06, z1], granite);
-  abox(out, 'granite', [-15.75, 16.9, z0 - 0.17], [15.75, 17.37, z1 + 0.17], nearlyWhite);
-  const A = [-15.72, 17.25, facadeZ];
-  const B = [15.72, 17.25, facadeZ];
-  const C = [0, 21.6, facadeZ];
-  tri(out, 'granite', ...(sign > 0 ? [A, B, C] : [B, A, C]), band);
-  const D = [-15.72, 17.25, backZ];
-  const E = [15.72, 17.25, backZ];
-  const F = [0, 21.6, backZ];
-  quad4(out, 'granite', ...(sign > 0 ? [D, A, C, F] : [A, D, F, C]), nearlyWhite);
-  quad4(out, 'granite', ...(sign > 0 ? [B, E, F, C] : [E, B, C, F]), nearlyWhite);
-  for (let i = 0; i < options.relief; i++) {
-    const x = ((i + 0.5) * 24) / options.relief - 12;
-    const z = facadeZ * 1.004;
-    const height = 0.8 + ((12 - Math.abs(x)) * 1.67) / 12;
-    abox(
-      out,
-      'granite',
-      [x - 0.37, 17.43, z - 0.13],
-      [x + 0.37, 17.43 + height, z + 0.13],
-      granite,
-    );
-  }
-  const entryZ = sign * 16.19;
-  abox(out, 'recess', [-2.68, 5.3, entryZ - 0.14], [2.68, 12.64, entryZ + 0.14], doorway);
-  abox(out, 'granite', [-3.19, 12.65, entryZ - 0.25], [3.19, 13.13, entryZ + 0.25], nearlyWhite);
+const COLUMNS = Array.from({ length: 8 }, (_, i) => -9.8 + 2.8 * i);
+function column(out, x, z, tier) {
+  const sides = [4, 6, 12, 36][tier];
+  const shaft =
+    tier > 2
+      ? [
+          [0.62, PORCH - 0.1],
+          [0.61, PORCH + 2],
+          [0.5, BEAM - 0.72],
+        ]
+      : [
+          [0.6, PORCH - 0.1],
+          [0.5, tier > 1 ? BEAM - 0.4 : BEAM + 0.05],
+        ];
+  lathe(out, 'granite', [x, z], shaft, sides, pale, tier > 2 ? 0.93 : 1, tier > 0);
+  if (tier < 2) return;
+  lathe(
+    out,
+    'granite',
+    [x, z],
+    [
+      [0.5, BEAM - 0.74],
+      [0.54, BEAM - 0.66],
+      [0.72, BEAM - 0.36],
+    ],
+    Math.min(sides, 18),
+    pale,
+  );
+  slabBox(
+    out,
+    'granite',
+    turn(0),
+    x - 0.76,
+    x + 0.76,
+    z - 0.76,
+    z + 0.76,
+    BEAM - 0.36,
+    BEAM + 0.02,
+    pale,
+    { bottom: true },
+  );
 }
-
-function pyramid(out, seams) {
-  frustum(out, 'granite', 0, 0, 19.2, 18.9, 17.1, 16.9, 18.53, 19.24, nearlyWhite);
-  for (let row = 0; row < 9; row++) {
-    const width = 18.36 - row * 1.697;
-    const depth = 16.48 - row * 1.493;
-    const y = 19.22 + row * 1.242;
-    frustum(
-      out,
+/** Porch with steps, columns, entablature, sculpted pediment and gabled roof; k = 0 or 2. */
+function porch(out, k, tier) {
+  const q = turn(k),
+    box = (slot, x0, x1, z0, z1, y0, y1, color, options) =>
+      slabBox(out, slot, q, x0, x1, z0, z1, y0, y1, color, options);
+  const p = (x, y, z) => {
+    const [a, b] = q(x, z);
+    return [a, y, b];
+  };
+  box('paving', -10.7, 10.7, 13, 19, TERRACE - 0.5, PORCH, base, { top: tread });
+  steps(out, q, 9.2, 19, 23.2, TERRACE, PORCH, [1, 1, 7, 14][tier]);
+  for (const s of [-1, 1]) {
+    const [a, b] = s < 0 ? [-10.4, -9.2] : [9.2, 10.4];
+    box('granite', a, b, 18.9, 21.5, TERRACE - 0.5, 5.5, stone);
+    box('granite', a, b, 21.5, 23.3, TERRACE - 0.5, 6.7, stone);
+    if (tier > 1) box('granite', a - 0.1, b + 0.1, 21.4, 23.4, 6.7, 6.95, pale);
+  }
+  for (const x of COLUMNS) {
+    const [a, b] = q(x, 18);
+    column(out, a, b, tier);
+  }
+  // Entablature.
+  box('granite', -10.55, 10.55, 13.4, 18.75, BEAM, EAVES - 0.35, stone, {
+    bottom: true,
+    top: null,
+  });
+  box('granite', -11, 11, 13.4, 19.3, EAVES - 0.35, EAVES, pale, { bottom: true });
+  if (tier > 1) {
+    box('granite', -10.65, 10.65, 18.4, 18.85, BEAM + 0.95, BEAM + 1.08, pale, { bottom: true });
+    for (let i = 0; i < 15; i++) {
+      const x = -9.8 + 1.4 * i;
+      box('carved', x - 0.28, x + 0.28, 18.6, 18.84, BEAM + 1.08, EAVES - 0.35, shade, {
+        top: null,
+      });
+    }
+  }
+  // Gable: roof planes, raking cornice and tympanum.
+  const [w, z0, z1] = [11, 13.4, 19.3],
+    rake = 0.38;
+  for (const s of [-1, 1]) {
+    const face = (a, b, c, d, color, slot = 'granite') =>
+      s > 0 ? quad4(out, slot, a, b, c, d, color) : quad4(out, slot, d, c, b, a, color);
+    face(
+      p(s * w, EAVES + rake, z1),
+      p(s * w, EAVES + rake, z0),
+      p(0, RIDGE + rake, z0),
+      p(0, RIDGE + rake, z1),
+      slab,
       'roof',
-      0,
-      0,
-      width,
-      width - 0.55,
-      depth,
-      depth - 0.5,
-      y,
-      y + 1.243,
-      row % 3 === 0 ? greenCopper : copper,
     );
-    for (let i = 1; i <= seams; i++) {
-      const t = i / (seams + 1) - 0.5;
-      for (const sign of [-1, 1]) {
-        const x = t * width * 1.85;
-        const z = t * depth * 1.85;
-        abox(
+    face(
+      p(s * w, EAVES, z1),
+      p(s * w, EAVES, z0),
+      p(s * w, EAVES + rake, z0),
+      p(s * w, EAVES + rake, z1),
+      pale,
+    );
+    face(
+      p(s * w, EAVES, z1),
+      p(s * w, EAVES + rake, z1),
+      p(0, RIDGE + rake, z1),
+      p(0, RIDGE, z1),
+      pale,
+    );
+    face(
+      p(0, RIDGE, z1),
+      p(0, RIDGE, z1 - 0.95),
+      p(s * w, EAVES, z1 - 0.95),
+      p(s * w, EAVES, z1),
+      shade,
+    );
+  }
+  tri(
+    out,
+    'granite',
+    p(-w, EAVES, z1 - 0.95),
+    p(w, EAVES, z1 - 0.95),
+    p(0, RIDGE, z1 - 0.95),
+    shade,
+  );
+  if (tier < 2) return;
+  const crowd = tier > 2 ? 15 : 9;
+  for (let i = 0; i < crowd; i++) {
+    const x = -8.4 + (16.8 * i) / (crowd - 1),
+      room = (RIDGE - EAVES) * (1 - Math.abs(x) / w) - 0.2,
+      tall = room * (i === (crowd - 1) / 2 ? 0.95 : 0.72 + 0.16 * (i % 2)),
+      wide = Math.min(0.5, 0.24 + tall * 0.13);
+    const [a, b] = q(x, z1 - 0.72);
+    lathe(
+      out,
+      'carved',
+      [a, b],
+      [
+        [wide, EAVES + 0.01],
+        [wide * 0.8, EAVES + tall * 0.5],
+        [wide * 0.55, EAVES + tall * 0.78],
+        [wide * 0.2, EAVES + tall * 0.82],
+        [wide * 0.42, EAVES + tall * 0.9],
+        [wide * 0.3, EAVES + tall * 0.98],
+        [0.03, EAVES + tall],
+      ],
+      tier > 2 ? 7 : 5,
+      pale,
+    );
+  }
+  box('carved', -0.45, 0.45, z1 - 0.7, z1 - 0.1, RIDGE + rake - 0.1, RIDGE + rake + 0.55, pale);
+  // Tall doorway to the sanctuary.
+  box('granite', -2.3, 2.3, 13.5, 13.95, PORCH - 0.1, PORCH + 5.1, pale);
+  box('door', -1.55, 1.55, 13.5, 14, PORCH - 0.1, PORCH + 4.5, bronze);
+}
+
+/** Square temple with its four corner piers. */
+function temple(out, tier) {
+  // Outline of the city footprints: |x| <= 13.6 at the corner piers, 12.5 between them.
+  const outline = (g) => [
+    [13.6 + g, 13.7 + g],
+    [13.6 + g, 9.3 - g],
+    [12.5 + g, 9.3 - g],
+    [12.5 + g, -9.3 + g],
+    [13.6 + g, -9.3 + g],
+    [13.6 + g, -13.7 - g],
+    [-13.6 - g, -13.7 - g],
+    [-13.6 - g, -9.3 + g],
+    [-12.5 - g, -9.3 + g],
+    [-12.5 - g, 9.3 - g],
+    [-13.6 - g, 9.3 - g],
+    [-13.6 - g, 13.7 + g],
+  ];
+  const far = tier === 0;
+  const roof = { top: flat, topSlot: 'roof' };
+  prism(out, 'granite', outline(0), TERRACE - 0.5, far ? BODY : BODY - 0.75, stone, roof);
+  if (far) {
+    prism(out, 'granite', square(9.7), BODY - 1, ATTIC, stone, roof);
+    return;
+  }
+  prism(out, 'granite', outline(0.22), TERRACE - 0.5, PORCH, base);
+  prism(out, 'granite', outline(0.3), BODY - 1.55, BODY - 1.05, pale, { bottom: tier > 1 });
+  const [a, b] = [outline(0), outline(-0.55)];
+  a.forEach((p, i) => {
+    const j = (i + 1) % a.length;
+    prism(out, 'granite', [p, a[j], b[j], b[i]], BODY - 0.75, BODY, pale);
+  });
+  prism(out, 'granite', square(9.7), BODY - 1, ATTIC - 0.8, stone, roof);
+  parapet(out, 'granite', 9.7, 0.6, ATTIC - 0.8, ATTIC, pale);
+  if (tier > 1)
+    prism(out, 'granite', square(9.95), ATTIC - 1.35, ATTIC - 0.95, pale, { bottom: true });
+}
+function pyramid(out, tier) {
+  prism(out, 'granite', square(7.65), ATTIC - 1, DRUM, stone, { top: copper[0], topSlot: 'roof' });
+  const half = (y) => 7.5 - ((7.5 - 2.4) * (y - DRUM)) / (CROWN - DRUM);
+  if (tier === 0)
+    for (let k = 0; k < 4; k++) {
+      const q = turn(k),
+        p = (x, y, z) => {
+          const [a, b] = q(x, z);
+          return [a, y, b];
+        };
+      quad4(
+        out,
+        'roof',
+        p(-7.5, DRUM, 7.5),
+        p(7.5, DRUM, 7.5),
+        p(2.4, CROWN, 2.4),
+        p(-2.4, CROWN, 2.4),
+        copper[0],
+      );
+      if (k === 0)
+        quad4(
           out,
           'roof',
-          [x - 0.024, y + 1.134, sign * (depth - 0.28) - 0.13],
-          [x + 0.024, y + 1.157, sign * (depth - 0.28) + 0.13],
-          edge,
+          p(-2.4, CROWN, 2.4),
+          p(2.4, CROWN, 2.4),
+          p(2.4, CROWN, -2.4),
+          p(-2.4, CROWN, -2.4),
+          copper[1],
         );
-        abox(
+    }
+  else {
+    const count = tier > 1 ? 13 : 7;
+    for (let s = 0; s < count; s++) {
+      const [y0, y1] = [
+        DRUM + ((CROWN - DRUM) * s) / count,
+        DRUM + ((CROWN - DRUM) * (s + 1)) / count,
+      ];
+      const h = tier > 1 ? half(y0) - 0.02 : half((y0 + y1) / 2);
+      prism(out, 'roof', square(h), y0 - 0.05, y1, copper[s % 2], { top: copper[0] });
+    }
+  }
+  // Crown after a Greek choragic monument: drum, spreading leaves and tip.
+  const n = [4, 6, 10, 16][tier];
+  if (tier > 0) prism(out, 'carved', square(1.1), CROWN - 0.05, CROWN + 0.3, pale);
+  lathe(
+    out,
+    'carved',
+    [0, 0],
+    [
+      [0.62, CROWN],
+      [0.55, CROWN + 1.05],
+      [0.95, CROWN + 1.4],
+      [0.5, CROWN + 1.65],
+      [0.3, CROWN + 2],
+      [0.05, TOP],
+    ],
+    n,
+    shade,
+  );
+}
+/** The four groups of figures on stepped blocks at the corners of the temple. */
+function groups(out, tier) {
+  for (const sx of [-1, 1])
+    for (const sz of [-1, 1]) {
+      const box = (x0, x1, z0, z1, y0, y1, color) =>
+        slabBox(
           out,
-          'roof',
-          [sign * (width - 0.34) - 0.15, y + 1.135, z - 0.024],
-          [sign * (width - 0.34) + 0.15, y + 1.157, z + 0.024],
-          edge,
+          'granite',
+          turn(0),
+          Math.min(sx * x0, sx * x1),
+          Math.max(sx * x0, sx * x1),
+          Math.min(sz * z0, sz * z1),
+          Math.max(sz * z0, sz * z1),
+          y0,
+          y1,
+          color,
         );
+      box(13.3, 18, 9.9, 13.5, TERRACE - 0.5, 5.2, base);
+      box(13.3, 16.8, 10.2, 13.2, 5.2, 6.3, stone);
+      const figure = (x, z, y, tall, wide) =>
+        lathe(
+          out,
+          'carved',
+          [sx * x, sz * z],
+          [
+            [wide, y],
+            [wide * 0.85, y + tall * 0.4],
+            [wide * 0.95, y + tall * 0.68],
+            [wide * 0.4, y + tall * 0.8],
+            [wide * 0.42, y + tall * 0.9],
+            [wide * 0.3, y + tall * 0.98],
+            [0.03, y + tall],
+          ],
+          tier > 2 ? 9 : 6,
+          shade,
+        );
+      if (tier === 0) box(14, 16.2, 10.8, 12.6, 6.3, 8.4, shade);
+      else {
+        figure(14.7, 11.7, 6.25, 2.9, 0.62);
+        figure(15.9, 11, 6.25, 1.9, 0.52);
+        figure(15.9, 12.4, 6.25, 1.9, 0.52);
+        if (tier > 1) box(16.2, 17.7, 10.9, 12.5, 5.2, 6, dark);
       }
     }
-  }
-  frustum(out, 'roof', 0, 0, 4.05, 3.64, 3.78, 3.29, 29.49, 30.68, copper);
-  frustum(out, 'granite', 0, 0, 2.05, 2.05, 1.94, 1.94, 30.66, 31.06, granite);
-  frustum(out, 'granite', 0, 0, 1.48, 0.96, 1.38, 0.96, 31.06, 32.23, nearlyWhite);
-  frustum(out, 'granite', 0, 0, 1.18, 0.23, 1.18, 0.23, 32.23, 32.6, nearlyWhite);
+}
+function build(out, tier) {
+  terrace(out, tier);
+  temple(out, tier);
+  for (const k of [0, 2]) porch(out, k, tier);
+  pyramid(out, tier);
+  groups(out, tier);
 }
 
-function build(out, options) {
-  terrace(out, options.steps);
-  abox(out, 'granite', [-18.3, 5.19, -16.04], [18.3, 18.63, 16.04], granite);
-  for (const sign of [-1, 1]) {
-    const x = sign * 18.47;
-    abox(out, 'granite', [x - 0.3, 5.25, -14.91], [x + 0.3, 6.11, 14.91], nearlyWhite);
-    abox(out, 'granite', [x - 0.41, 16.16, -15.63], [x + 0.41, 17.44, 15.63], nearlyWhite);
-    portico(out, sign, options);
-  }
-  pyramid(out, options.seams);
-}
-
-export const buildSkyline = layered((out) => build(out, levels.skyline), { grade: 0 });
-export const buildDistrict = layered((out) => build(out, levels.district), { grade: 0 });
-export const buildStreet = layered((out) => build(out, levels.street), { grade: 0 });
-export const buildCloseup = layered((out) => build(out, levels.closeup), { grade: 0 });
+export const buildSkyline = (out) => build(out, 0);
+export const buildDistrict = (out) => build(out, 1);
+export const buildStreet = (out) => build(out, 2);
+export const buildCloseup = (out) => build(out, 3);

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.southern_bridge",
   "inputHash": "sha256:7b3a3e43e87b2810539ac5f111f7fd401080489dcd9eefd26d558d1dad3a4253",
-  "placementHash": "sha256:0a59d53dfc96fc161e246f93afdaba8b3947bc553da2bd6f2082e663a4741f92",
+  "sourceHash": "sha256:dc733dd68e5a095087ccdffa2a0165bd4e5a52ed8a0233d64c095d175f6d2ca9",
+  "runtimeHash": "sha256:b49bafc20c9f458bac7baa2e6bb88f093793a5d00c54c774c9e7fd06252f5e3e",
+  "placementHash": "sha256:4c32c0f097f40ee98fec9aa350a0f771f2f0ed5571407eeb3d526a1dc7a57cf5",
   "entry": {
     "id": "southern.bridge",
     "title": "Southern Bridge (Dienvidu tilts)",
@@ -30,7 +32,8 @@
       "length": 801.862,
       "width": 12.2,
       "bridgeFeatureIds": [
-        35184409821180
+        35184409821180,
+        35184436980593
       ],
       "outline": [
         [
@@ -197,7 +200,8 @@
           "length": 801.862,
           "width": 12.2,
           "bridgeFeatureIds": [
-            35184409821180
+            35184409821180,
+            35184436980593
           ],
           "outline": [
             [
@@ -364,7 +368,8 @@
           "length": 801.7499,
           "width": 3.3,
           "bridgeFeatureIds": [
-            35184579871430
+            35184579871435,
+            35184436980593
           ],
           "outline": [
             [
@@ -531,7 +536,9 @@
           "length": 801.75,
           "width": 3.3,
           "bridgeFeatureIds": [
-            35184579871430
+            35184579871435,
+            35184579871436,
+            35184436980593
           ],
           "outline": [
             [
@@ -701,5 +708,91 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "The mapped carriageways, sidewalks, bearings and exterior proportions set the placement. The vertical road profile, footing depths and small fittings are visualization estimates from the exterior photos and the viewer terrain. The 803 m crossing is authored. The nearby elevated continuation and interchange use the viewer’s mapped road geometry. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "southern.bridge",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "southern.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 46.6,
+    "baseElevation": 0,
+    "groundAtAnchor": 5.87,
+    "siteGrades": [
+      "Southern Bridge, east approach embankment",
+      "Southern Bridge, west approach embankment"
+    ],
+    "planM2": 29016,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184400539517,
+        "osm": "way/28450685",
+        "kind": "primary_link",
+        "level": "ground",
+        "insideM": 40
+      },
+      {
+        "id": 35184579867417,
+        "osm": "way/207778585",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 42
+      },
+      {
+        "id": 35184376877731,
+        "osm": "way/4788899",
+        "kind": "residential",
+        "level": "ground",
+        "insideM": 36
+      },
+      {
+        "id": 35184436079410,
+        "osm": "way/63990578",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 75
+      }
+    ],
+    "roadsReplaced": 6,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.82,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 11.21,
+      "gapP95": 13.07,
+      "gapMax": 14.45,
+      "zeroMin": -10.8,
+      "zeroP50": -5.87,
+      "zeroMax": -0.84,
+      "floatingRimShare": 0.94
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 5.83,
+      "gapP50": 11.16,
+      "gapMax": 14.37,
+      "zeroMin": -10.8,
+      "zeroP50": -5.84,
+      "zeroMax": -0.69,
+      "floatingRimShare": 0.94
+    }
+  },
+  "notes": "Plan, elevation, both ends and the road clipping looked at again after two site grades were added for the approach embankments. The bridge lies right: the mapped carriageways (37732348) and footways (207782603) are removed along all 802 m, and the link road and the walk under the west end span stay below the deck, on ground of 4.9 m under girders at 8.7 m. The road now arrives on banks: the graded ground is 10.2 to 10.5 m behind the west end, where the deck lies at 10.45 m, and 10.7 m behind the east end, where it lies at 10.8 m; before, it lay at 3.9 and 1.9 m. The drawn trunk road climbs at most 8 % beside the east abutment and 7 % beside the west one. The heights come from the open laser scan of Latvia. The 94 % free rim, up to 14.45 m, are the open spans. What keeps this open is the river, which these grades do not touch: the Daugava (186901583) is drawn at 6.52 m under the western two thirds of the bridge and at 2.15 m from about 110 to 200 m east of the middle onward, so the water has a step of 4.4 m under the deck. The pier feet at 4.0 m lie 1.9 m below the drawn bed; the foot of the pier 275 m east of the middle ends at 2.2 m, at the level of the lower water and up to 1.2 m above the drawn bank beneath it. Other bridges in Riga are set to the same river, so it needs one level for all of them."
 }

@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.elmina_castle",
   "inputHash": "sha256:6b473f5ae47da6c118f14653a2194587b1bab6e77ee49fb296db643c651373e1",
-  "placementHash": "sha256:ea2e72ed9ea4986f416cc1f439c87a66141185ba68a77bbb39fdad93e67b82c5",
+  "sourceHash": "sha256:dc8126dba70741bab8e2c7ad6b4df0412b9d44f9fb3c8412f12a05bccd40fe37",
+  "runtimeHash": "sha256:bba64e996d9460f9d988e3970362dd2fed1ae07cc54e2e622e38f95f21eeff8e",
+  "placementHash": "sha256:1f6fa838b6698e01cb1d60ae1cf470d7c5991a4c1ccdbbb9b6d050db444ece4a",
   "entry": {
     "id": "elmina.castle",
     "title": "Elmina Castle",
@@ -20,6 +22,85 @@
       "maxDistance": 80
     },
     "replaceFootprint": false,
+    "bounds": [
+      -1.3488919055015869,
+      5.081999775754626,
+      -1.347422430628336,
+      5.08331550473727
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -52.412,
+          46.181
+        ],
+        [
+          -54.411,
+          34.732
+        ],
+        [
+          -61.316,
+          -4.726
+        ],
+        [
+          -63.904,
+          -5.006
+        ],
+        [
+          -62.079,
+          -20.878
+        ],
+        [
+          -50.142,
+          -25.483
+        ],
+        [
+          -40.864,
+          -22.054
+        ],
+        [
+          -18.398,
+          -26.765
+        ],
+        [
+          52.202,
+          -43.221
+        ],
+        [
+          51.347,
+          -47.986
+        ],
+        [
+          72.297,
+          -54.565
+        ],
+        [
+          70.432,
+          -38.687
+        ],
+        [
+          72.058,
+          -39.383
+        ],
+        [
+          76.788,
+          -15.125
+        ],
+        [
+          74.999,
+          -14.259
+        ],
+        [
+          83.889,
+          -2.77
+        ],
+        [
+          88.484,
+          15.268
+        ]
+      ],
+      "basis": "Outline of the castle in OpenStreetMap (way/136939031, historic=castle), grown by 1 m: every mapped building inside it is a block of the castle, which the model shows as a whole. The model lies a little off this outline, so its own plan would leave slices of the south-east bastion standing beside it."
+    },
     "terrainReference": {
       "anchor": [
         -1.348211,
@@ -33,5 +114,115 @@
     "source": "https://build.protomaps.com/20261008.pmtiles",
     "note": "Inspected aerial picture confirms battered white bastions, terraced sea battery, open courts and stepped white governor blocks. Standard viewer PMTiles shows the coastal fort buildings and western castle parking. An approximate-.95rad heading and0.9horizontal plan scale fit the entrance toward that parking and sea-end batteries toward the coast. A reconstructed0.8m working rise keeps the court above coarse ground; wall/pier bottoms extend below sampled terrain and bridge deck approaches coarse ground at its outer end. Anchor -1.348211,5.08274; heading -0.95; standard PMTiles datum 10.98536388100999m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "elmina.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "elmina.castle",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -54.4,
+    "baseElevation": 11.06,
+    "groundAtAnchor": 11.06,
+    "siteGrades": [],
+    "planM2": 7151,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.168,
+      "modelOutsideMapped": 0.83,
+      "centroidOffsetM": 17.5,
+      "buildings": [
+        {
+          "osm": "way/541676273",
+          "id": 35184913765105,
+          "areaM2": 1486,
+          "covered": 0.44
+        },
+        {
+          "osm": "way/541676279",
+          "id": 35184913765111,
+          "areaM2": 539,
+          "covered": 1
+        },
+        {
+          "osm": "way/541676277",
+          "id": 35184913765109,
+          "areaM2": 443,
+          "covered": 0.65
+        },
+        {
+          "osm": "way/541676280",
+          "id": 35184913765112,
+          "areaM2": 165,
+          "covered": 1
+        },
+        {
+          "osm": "way/541676281",
+          "id": 35184913765113,
+          "areaM2": 124,
+          "covered": 1
+        },
+        {
+          "osm": "way/541676275",
+          "id": 35184913765107,
+          "areaM2": 259,
+          "covered": 0.46
+        },
+        {
+          "osm": "way/541676276",
+          "id": 35184913765108,
+          "areaM2": 107,
+          "covered": 1
+        },
+        {
+          "osm": "way/541676278",
+          "id": 35184913765110,
+          "areaM2": 159,
+          "covered": 0.32
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184746440219,
+        "osm": "way/374351387",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 2
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.8,
+      "gapP95": -0.96,
+      "gapMax": 14.86,
+      "zeroMin": -1.01,
+      "zeroP50": 1.47,
+      "zeroMax": 6.26,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 11,
+      "groundAtAnchor": 11,
+      "gapP50": -1.48,
+      "gapMax": 13.85,
+      "zeroMin": -0.98,
+      "zeroP50": 2.06,
+      "zeroMax": 5.27,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "A cutout along the castle's outline in OpenStreetMap (way/136939031, grown by 1 m) now takes away all eight mapped castle blocks, ways 541676273 and 541676275 to 541676281. The setting replaceFootprint alone would have left three of them, half covered, cutting through the courts. Nothing that is not the castle lies inside the outline. The position is wrong: the mapped castle's long sides run 42 to 45 degrees south of east, the model's 54, so the model is turned about 11 degrees too far; and the mapped south-east bastion lies 25 to 30 m beyond the model's end, while the model's south bastion stands on open ground outside the castle. The walls reach into the ground nearly all round (1.0 to 2.3 m). Red dots mark 13 m of parapet on the south-west side that hangs over a curtain wall standing further back, and a few cells in the north-east wall: a matter of the model, not of the ground."
 }

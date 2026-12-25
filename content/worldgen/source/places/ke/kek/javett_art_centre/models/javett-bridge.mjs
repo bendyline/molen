@@ -26,7 +26,10 @@ export const surfaces = {
   },
 };
 const concrete = rgb('b4b1a4');
-const vaultConcrete = rgb('c4c0b2');
+const vaultConcrete = rgb('a89e8d');
+const vaultTones = ['a89e8d', 'a2988a', 'ada392', 'a0978a', 'aa9d89'].map(rgb);
+const cladding = rgb('a9b6ae');
+const groove = rgb('8b9891');
 const pale = rgb('bbb8a9');
 const metal = rgb('b4bab8');
 const innerMetal = rgb('a0a8a6');
@@ -99,6 +102,49 @@ function galleryVolume(out, key, ring, lower, upper, color) {
   }
 }
 
+/** Upright ribs of the sheet cladding, a little proud of each wall of a ring. */
+function ribs(out, ring, lower, upper) {
+  for (const [i, a] of ring.entries()) {
+    const b = ring[(i + 1) % ring.length];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const [ux, uz] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+    const n = Math.floor(length / 0.75);
+    for (let j = 1; j < n; j++) {
+      const s = (length * j) / n;
+      const at = (t, y) => [a[0] + ux * t + uz * 0.04, y, a[1] + uz * t - ux * 0.04];
+      const [y, top] = [lower + 0.05, upper - 0.05];
+      plate(
+        out,
+        'screen',
+        [at(s - 0.06, y), at(s + 0.06, y), at(s + 0.06, top), at(s - 0.06, top)],
+        [uz, 0, -ux],
+        groove,
+      );
+    }
+  }
+}
+
+/** A row of tall dark panes with pale posts on a wall that faces west; a and b run north. */
+function shopfront(out, a, b, count, detail) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [ux, uz] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+  const at = (t, y, d) => [a[0] + ux * t + uz * d, y, a[1] + uz * t - ux * d];
+  plate(
+    out,
+    'glazing',
+    [at(0, 0.15, 0.05), at(length, 0.15, 0.05), at(length, 3.3, 0.05), at(0, 3.3, 0.05)],
+    [uz, 0, -ux],
+    tint(window, 0.72),
+  );
+  if (detail < 2) return;
+  for (let i = 0; i <= count; i++) {
+    const s = (length * i) / count;
+    beam(out, 'screen', at(s, 0.15, 0.09), at(s, 3.3, 0.09), 0.05, 0.05, gray);
+  }
+  for (const y of [2.35, 3.3])
+    beam(out, 'screen', at(0, y, 0.09), at(length, y, 0.09), 0.05, 0.05, gray);
+}
+
 function galleries(out, detail) {
   const main = [
     [14.74, 3.1],
@@ -116,7 +162,10 @@ function galleries(out, detail) {
     [-17.17, -64.76],
     [25.3, -53.66],
   ];
-  galleryVolume(out, 'gallery', main, 0, 10.85, concrete);
+  // Ribbed pale green sheet over a concrete ground storey, as the photograph shows beside the vault.
+  galleryVolume(out, 'gallery', main, 0, 4.2, concrete);
+  galleryVolume(out, 'screen', main, 4.2, 10.85, cladding);
+  if (detail === 2) ribs(out, main, 4.2, 10.85);
   prism(out, 'gallery', donor, 0, 8.35, pale);
   galleryVolume(out, 'roof', main, 10.85, 11.07, roof);
   prism(out, 'roof', donor, 8.35, 8.62, roof);
@@ -133,19 +182,15 @@ function galleries(out, detail) {
     12.84,
     rgb('aab0af'),
   );
-  prism(
-    out,
-    'gallery',
-    [
-      [-14.5, -25.29],
-      [-29.73, -28.67],
-      [-32.65, -40.39],
-      [-20.37, -39.61],
-    ],
-    0,
-    7.1,
-    pale,
-  );
+  const lobby = [
+    [-14.5, -25.29],
+    [-29.73, -28.67],
+    [-32.65, -40.39],
+    [-20.37, -39.61],
+  ];
+  galleryVolume(out, 'gallery', lobby, 0, 3.7, pale);
+  galleryVolume(out, 'screen', lobby, 3.7, 7.1, cladding);
+  if (detail === 2) ribs(out, lobby, 3.7, 7.1);
   const front = [
     [-17.56, 2.93, -8.1],
     [-28.91, 2.93, -27.8],
@@ -153,37 +198,51 @@ function galleries(out, detail) {
     [-17.56, 7.1, -8.1],
   ];
   plate(out, 'glazing', front, [-1, 0, 0], window);
-  const entry = [
-    [-31.1, 3.2, -33.6],
-    [-28.4, 3.86, -47.69],
-    [-28.4, 7.11, -47.69],
-    [-31.1, 7.11, -33.6],
-  ];
-  plate(out, 'glazing', entry, [-1, 0, 0], window);
+  // Dark glazed doors under the pergola, in the lobby front and in the gallery wall beyond it.
+  shopfront(out, [-29.83, -29.07], [-32.55, -39.99], 9, detail);
+  shopfront(out, [-30.4, -42.66], [-27.1, -51.1], 8, detail);
   if (!detail) return;
-  for (let i = 0; i < 6; i++) {
-    const t = i / 5;
-    beam(out, 'screen', lerp(entry[0], entry[1], t), lerp(entry[3], entry[2], t), 0.09, 0.1, metal);
-  }
-  const canopy = [
+  pergola(out, detail);
+}
+
+/** Open steel frame beside the vault: thin posts, a grid of beams, and pierced sheets on some bays. */
+function pergola(out, detail) {
+  const corners = [
     [-28.8, 7.58, -32.7],
     [-27.9, 7.2, -47.8],
     [-36.6, 7.58, -49.8],
     [-38.6, 7.99, -34.4],
   ];
-  plate(out, 'roof', canopy, [0, 1, 0], roof);
-  plate(
-    out,
-    'screen',
-    canopy.map(([x, y, z]) => [x, y - 0.23, z]),
-    [0, -1, 0],
-    gray,
-  );
-  for (const [x, z] of [
-    [-36.8, -34.66],
-    [-35.91, -48.3],
+  const [long, wide] = [6, 4];
+  const at = (u, v) =>
+    lerp(lerp(corners[0], corners[1], u), lerp(corners[3], corners[2], u), v);
+  for (const v of [0, 1]) beam(out, 'screen', at(0, v), at(1, v), 0.12, 0.17, gray);
+  for (let i = 0; i <= long; i++)
+    if (detail === 2 || i % 3 === 0)
+      beam(out, 'screen', at(i / long, 0), at(i / long, 1), 0.08, 0.13, gray);
+  if (detail === 2)
+    for (let j = 1; j < wide; j++)
+      beam(out, 'screen', at(0, j / wide), at(1, j / wide), 0.05, 0.07, gray);
+  for (let i = 0; i < long; i++)
+    for (let j = 0; j < wide; j++) {
+      if ((i * 5 + j * 3) % 7 < 3) continue;
+      const sheet = [
+        at((i + 0.05) / long, (j + 0.05) / wide),
+        at((i + 0.95) / long, (j + 0.05) / wide),
+        at((i + 0.95) / long, (j + 0.95) / wide),
+        at((i + 0.05) / long, (j + 0.95) / wide),
+      ].map(([x, y, z]) => [x, y + 0.2, z]);
+      plate(out, 'screen', sheet, [0, 1, 0], metal);
+      plate(out, 'screen', sheet, [0, -1, 0], innerMetal);
+    }
+  for (const [u, v] of [
+    [0.03, 0.97],
+    [0.5, 0.97],
+    [0.97, 0.97],
+    [0.97, 0.05],
   ]) {
-    box(out, 'screen', [x - 0.18, 0, z - 0.18], [x + 0.18, 7.43, z + 0.18], gray);
+    const [x, y, z] = at(u, v);
+    box(out, 'screen', [x - 0.13, 0, z - 0.13], [x + 0.13, y, z + 0.13], gray);
   }
 }
 
@@ -197,53 +256,53 @@ function mountain(out, detail) {
     [-17.78, 0, -27.29],
     [-15.02, 0, -22.2],
   ];
-  const shoulders = [
-    [-16.68, 13.2, -14.92],
-    [-20.11, 14.91, -11.63],
-    [-30.85, 14.93, -14.87],
-    [-32.09, 12.41, -21.6],
-    [-27.7, 11.97, -28.65],
-    [-18.18, 15.05, -26.78],
-    [-16.16, 12.77, -21.42],
+  // Each blunt corner of the foot runs up into a single sharp corner of the flat top.
+  const top = [
+    [-21.3, 17.65, -15.7],
+    [-27.9, 17.45, -17.1],
+    [-29.6, 17.3, -21],
+    [-27, 17.2, -25.4],
+    [-20.1, 17.4, -22.7],
   ];
-  const ridge = [-27.01, 17.65, -17.38];
-  for (let i = 0; i < feet.length; i++) {
-    const j = (i + 1) % feet.length;
-    const mid = lerp(feet[i], feet[j], 0.5),
-      side = [mid[0] + 24, 0, mid[2] + 20.5];
-    plate(
-      out,
-      'gallery',
-      [feet[i], feet[j], shoulders[j]],
-      side,
-      tint(vaultConcrete, 0.94 + 0.023 * (i % 4)),
-    );
-    plate(
-      out,
-      'gallery',
-      [feet[i], shoulders[j], shoulders[i]],
-      side,
-      tint(vaultConcrete, 0.98 + 0.018 * (i % 3)),
-    );
-    plate(
-      out,
-      'gallery',
-      [ridge, shoulders[i], shoulders[j]],
-      [0, 1, 0],
-      tint(vaultConcrete, 0.94 + 0.017 * (i % 4)),
-    );
-    if (detail >= 2 && i !== 3) {
-      for (let index = 1; index < 7; index++) {
-        const u = 0.12 + index * 0.095,
-          v = 0.27 + (index % 4) * 0.12;
-        const lower = lerp(feet[i], feet[j], u),
-          upper = lerp(shoulders[i], shoulders[j], u);
-        const start = lerp(lower, upper, v);
-        const end = lerp(start, lerp(feet[j], shoulders[j], v), 0.095);
-        beam(out, 'gallery', start, end, 0.055, 0.033, tint(vaultConcrete, 0.86));
+  const faces = [
+    [0, 1, 0, 0],
+    [1, 2, 1, 0],
+    [2, 3, 2, 1],
+    [3, 4, 3, 2],
+    [4, 5, 4, 3],
+    [5, 6, 4, 4],
+    [6, 0, 0, 4],
+  ];
+  // The concrete was poured in lifts between upright boards: joints, and boards of uneven tone.
+  const lifts = detail === 0 ? [0, 1] : [0, 0.24, 0.5, 0.79, 1];
+  for (const [f, [a, b, right, left]] of faces.entries()) {
+    const width = Math.hypot(feet[a][0] - feet[b][0], feet[a][2] - feet[b][2]);
+    const boards = detail === 2 ? Math.ceil(width / 1.5) : 1;
+    const mid = lerp(feet[a], feet[b], 0.5);
+    const side = [mid[0] + 24, 1.2, mid[2] + 20.5];
+    const at = (u, v) => lerp(lerp(feet[a], top[left], v), lerp(feet[b], top[right], v), u);
+    for (let k = 0; k + 1 < lifts.length; k++) {
+      for (let j = 0; j < boards; j++) {
+        const [u, w] = [j / boards, (j + 1) / boards];
+        const corners = [at(u, lifts[k]), at(w, lifts[k]), at(w, lifts[k + 1]), at(u, lifts[k + 1])];
+        const tone = detail === 0 ? vaultConcrete : vaultTones[(j * 2 + k * 3 + f + (j % 3) * k) % 5];
+        // The joint of two boards may be a little out of plane: two triangles each.
+        const halves = [
+          [corners[0], corners[1], corners[2]],
+          [corners[0], corners[2], corners[3]],
+        ];
+        for (const half of halves) {
+          const [p, q, s] = half;
+          const flat = [p, q, s].every((c, i) => Math.hypot(...c.map((v, n) => v - half[(i + 1) % 3][n])) > 0.02);
+          if (flat) plate(out, 'gallery', half, side, tone);
+        }
       }
+      if (detail === 2 && k > 0)
+        beam(out, 'gallery', at(0.01, lifts[k]), at(0.99, lifts[k]), 0.045, 0.03, tint(vaultConcrete, 0.72));
     }
   }
+  for (let i = 1; i + 1 < top.length; i++)
+    plate(out, 'gallery', [top[0], top[i], top[i + 1]], [0, 1, 0], tint(vaultConcrete, 1.05));
 }
 
 function screenCell(out, x, lo, hi, from, to, sign, crossHole) {

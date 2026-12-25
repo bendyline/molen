@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.minaret_of_jam",
+  "inputHash": "sha256:dae3afdef5be519f74d7e011ad9dff669171eeaf0c27f1e2d5b6ab0fcce2d2f0",
+  "sourceHash": "sha256:d963d14a83479dd6d7156469af1dca25a2c75b0a9c92987745f0c301e4d22b69",
+  "runtimeHash": "sha256:f8ca84edd3f862ff1cdce6771ad3045008fa987c6898688bdf66e7cb787ae9ed",
+  "placementHash": "sha256:e704dff2b7c01f1a8198463b89c29a6b65b13db4876f4552138f355b5860a220",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "minaret-of-jam",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "minaret-of-jam",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 1864.78,
+    "groundAtAnchor": 1864.78,
+    "siteGrades": [],
+    "planM2": 70,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.719,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/533125855",
+          "id": 35184905214687,
+          "areaM2": 93,
+          "covered": 0.73
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.48,
+      "gapP95": -0.95,
+      "gapMax": -0.9,
+      "zeroMin": -0.37,
+      "zeroP50": -0.14,
+      "zeroMax": 0.44,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1864.55,
+      "groundAtAnchor": 1864.55,
+      "gapP50": -1.63,
+      "gapMax": -0.77,
+      "zeroMin": -0.54,
+      "zeroP50": -0.29,
+      "zeroMax": 0.57,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The octagonal tower stands inside the 16-sided outline of OpenStreetMap way 533125855 (v15, 93 m2): overlap 0.72, centre 0.7 m off. The outline is about 10.9 m across and the model follows the published 9 m base, so a ring of about 1 m stays free all round; that is the whole of the missing overlap. The crown lies about 2.7 m north and 1 m east of the foot, which is the north-north-east lean. An octagon has no front, so the heading of 0 is a convention. The map gives this way a height of 65 m, so its plain block would have stood around the tower: the record now replaces it (replaceFootprint), and nothing mapped is left inside. The nearest road, NH67, passes 23 m to the south-west. Ground: the footing reaches at least 0.90 m into the planet terrain and 0.77 m into Terrarium z14, and 0.94 m into the ground as the viewer draws it at 65 points a tile. The valley shows in both terrains: within 10 m the ground differs by no more than 1.7 m from the foot, and 60 m to the north or south it is 9 to 14 m higher."
+}

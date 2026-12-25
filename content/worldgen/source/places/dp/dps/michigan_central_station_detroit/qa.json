@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.michigan_central_station_detroit",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:3c7feb092e131bdd35d35b92e2aa68863f41881802f7e7a060a5451f4f134d59",
+  "sourceHash": "sha256:ed4fccad6620bdd61e6af0b77cfeb2166060b4c9248e1f4c121b3dd973b7240b",
+  "runtimeHash": "sha256:3676403b48405da1f2e32ac9f44611a979c215d1008667c787272f2c628a3c65",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4372617a3cd7d86de25921fd0504abc26672285c921e0fdf28833d33d4e8bc8b",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/park-front-and-tower.png",
+      "shots/fifteenth-street-corner.png",
+      "shots/concourse-roofs-from-the-rear.png",
+      "shots/great-arched-windows.png"
+    ],
+    "notes": "Three great arched windows with sashes and bronze doors stand between paired columns under a broken cornice and three low pediments, as in the open photographs. The buff office tower behind has the projecting ends, the pier and window rhythm of 3, 18 and 3 bays, the band below the round-headed top row and the bracketed cornice."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:67a6f0c8332c0da585cf7655617a07144242c5feebbf5c80ef57efbf33ecdc8c",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/park-front-and-tower.png",
+      "shots/shared/fifteenth-street-corner.png",
+      "shots/shared/concourse-roofs-from-the-rear.png",
+      "shots/shared/great-arched-windows.png"
+    ],
+    "notes": "With the shared materials the limestone front reads gray and coursed, the tower buff brick with pale spandrels, and the rear roofs as glass. No flicker, gap or floating part in the eight shared views."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:870f0971e6e2b6cfd9605166b6f45481a328a803ab80b34524b02b0d39329fe4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/park-front-and-tower.png",
+      "medium-fi/fifteenth-street-corner.png",
+      "medium-fi/concourse-roofs-from-the-rear.png",
+      "medium-fi/great-arched-windows.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late frames keep the same outline and colors at street, block and skyline distance. The skyline level turns the windows into strips and the front into plain panels without a visible jump in mass."
+  },
+  "captureReportHash": "sha256:4372617a3cd7d86de25921fd0504abc26672285c921e0fdf28833d33d4e8bc8b",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Whole mapped building: waiting-room block with its side wings, the office tower, the rear concourse with its stem and the shed at the west side. The platforms and the park in front are left out.",
+    "notes": "Heights follow the lidar of 2017 and the storey height of 3.62 m was fitted to a photograph. The state of the concourse roofs after the restoration is taken from the steel frames of 2017 and the mapped roof material, not from a photograph."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap plan, USGS lidar of 2017, NAIP and openly licensed photographs, listed with their licences in reference-rights/open-review.md."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2f1e1731f0e13946391625a29c8aca536a1b406fa4c6ee9fc175ad858a68d909",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:59d2a397b9430a32bdba74b1561e29ce7aeb7ba0b1cd1b76baba96b9e9d48c4b",
+        "bytes": 75912,
+        "gzipBytes": 11621,
+        "triangles": 958,
+        "cpuBytes": 74508,
+        "gpuBytes": 74508,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2d38507b18a7fb79ec6a240dba984b4ad3e1e46600bf6387f69f951bdb93262b",
+        "bytes": 278508,
+        "gzipBytes": 55147,
+        "triangles": 3729,
+        "cpuBytes": 271316,
+        "gpuBytes": 271316,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:d64c8988027597659372c570e4d5ceb55241e20bee642af6c2fb4abde7b6b192",
+        "bytes": 783056,
+        "gzipBytes": 178957,
+        "triangles": 13906,
+        "cpuBytes": 775848,
+        "gpuBytes": 775848,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:d64c8988027597659372c570e4d5ceb55241e20bee642af6c2fb4abde7b6b192",
+        "bytes": 783056,
+        "gzipBytes": 178957,
+        "triangles": 13906,
+        "cpuBytes": 775848,
+        "gpuBytes": 775848,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/great-arched-windows.png, shots/shared/concourse-roofs-from-the-rear.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Rear windows of the concourse have no open photograph and are estimated.",
+    "Capitals, brackets and medallions are plain blocks.",
+    "The stack seen on the west roof house in 2011 is absent from the lidar of 2017 and is left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:3c7feb092e131bdd35d35b92e2aa68863f41881802f7e7a060a5451f4f134d59",
+    "sourceHash": "sha256:ed4fccad6620bdd61e6af0b77cfeb2166060b4c9248e1f4c121b3dd973b7240b",
+    "runtimeHash": "sha256:3676403b48405da1f2e32ac9f44611a979c215d1008667c787272f2c628a3c65",
+    "placementHash": "sha256:6849d8b057d309886b8cbaf5cf4d711f650c91ccdcc505281fc9d037b31f7c5c",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "michigan.central.station.detroit",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:369e4630fa9a54c4dd780321f36343494b881ecc1376b1752e0a9d9d52c7b2a5",
+    "notes": "Plan overlap with the mapped building is 0.93, the front faces Roosevelt Park and the sidewalk there sets the height. The open terrain lies 0.1 to 4 m below model zero around the rim because the rear yard is lower, and the foundation reaches below it everywhere. The mapped building is replaced."
+  }
+}

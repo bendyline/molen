@@ -106,6 +106,7 @@ await emit('spec.json', {
     orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
+  ...(meta.groundY === undefined ? {} : { mediumFiContext: { groundY: meta.groundY } }),
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: meta.limitations,

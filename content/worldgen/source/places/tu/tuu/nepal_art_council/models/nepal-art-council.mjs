@@ -1,5 +1,6 @@
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
-import { box, profile } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
+import { loft } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
   painted: { slot: 'wall', graph: 'plaster_lime', roughness: 0.95 },
@@ -16,6 +17,36 @@ const concrete = rgb('a4a7a1'),
   glass = rgb('526861');
 const front = 12.6;
 
+/** Small hip-roofed room on the terrace, square to the house, with its doors to the terrace. */
+function pagoda(out, tier) {
+  const mid = -1.14;
+  const ring = (y, x, z) => [
+    [-x, y, mid + z],
+    [x, y, mid + z],
+    [x, y, mid - z],
+    [-x, y, mid - z],
+  ];
+  loft(out, 'painted', [ring(8.6, 2.85, 3.45), ring(11.3, 2.85, 3.45)], cyan);
+  loft(out, 'trim', [ring(11.22, 3.9, 4.5), ring(11.42, 3.9, 4.5)], pale);
+  // The slope steepens toward the top, as on the pagodas of the valley.
+  loft(
+    out,
+    'roof',
+    [ring(11.42, 3.84, 4.44), ring(11.95, 2.75, 3.3), ring(12.75, 1.55, 1.95), ring(13.75, 0.3, 0.42)],
+    roof,
+  );
+  loft(out, 'trim', [ring(13.7, 0.2, 0.2), ring(14.35, 0.05, 0.05)], pale);
+  if (!tier) return;
+  const face = mid + 3.45;
+  box(out, 'glass', [-1.6, 8.72, face - 0.05], [1.6, 10.85, face + 0.05], glass);
+  for (const x of [-2.85, 2.85])
+    for (const z of [-2, 0, 2])
+      box(out, 'glass', [x - 0.05, 9.6, mid + z - 0.55], [x + 0.05, 10.85, mid + z + 0.55], glass);
+  if (tier === 2)
+    for (const x of [-1.6, -0.8, 0, 0.8, 1.6])
+      box(out, 'trim', [x - 0.04, 8.72, face], [x + 0.04, 10.9, face + 0.1], pale);
+}
+
 function mass(out, tier) {
   // Continue the gallery plinth below grade on the downhill side of the site.
   box(out, 'stair', [-7.73, -3.65, -12.84], [7.73, 0.61, front + 0.2], concrete);
@@ -25,21 +56,7 @@ function mass(out, tier) {
     box(out, 'painted', [x - 0.12, 8.69, -12.72], [x + 0.12, 9.38, front + 0.18], cyan);
   for (const z of [-12.69, front + 0.12])
     box(out, 'painted', [-7.54, 8.68, z - 0.13], [7.54, 9.38, z + 0.13], cyan);
-  box(out, 'painted', [-3.11, 8.68, -4.91], [3.11, 11.37, 2.58], cyan);
-  profile(
-    out,
-    [
-      [11.37, 5.1, 5.84],
-      [11.61, 4.98, 5.72, 'trim', pale],
-      [12.08, 4.2, 4.86, 'roof', roof],
-      [12.79, 3.3, 3.83, 'roof', roof],
-      [13.29, 1.1, 1.32, 'roof', roof],
-    ],
-    4,
-    [0, -1.14],
-    Math.PI / 4,
-  );
-  box(out, 'trim', [-0.24, 13.27, -1.38], [0.24, 13.96, -0.9], pale);
+  pagoda(out, tier);
   box(out, 'painted', [-4.37, 2.79, 12.4], [4.37, 3.93, 13.43], cyan);
   box(out, 'glass', [-2.8, 0.61, front + 0.014], [2.8, 2.78, front + 0.066], glass);
   const count = tier === 2 ? 6 : tier === 1 ? 4 : 3;
@@ -63,7 +80,7 @@ function build(out, tier) {
     const n = tier === 2 ? 9 : 4;
     for (let i = 0; i < n; i++) {
       const x = ((i - (n - 1) / 2) * 11.7) / n;
-      box(out, 'trim', [x - 0.029, 6.81, z - 0.041], [x + 0.029, 7.61, z + 0.041], pale);
+      box(out, 'trim', [x - 0.029, 6.81, z - 0.055], [x + 0.029, 7.61, z + 0.055], pale);
     }
     if (tier === 2 && sign < 0) {
       for (const x of [-4.89, 0, 4.89])

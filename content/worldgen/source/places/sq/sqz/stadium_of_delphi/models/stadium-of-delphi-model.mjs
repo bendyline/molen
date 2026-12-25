@@ -379,6 +379,160 @@ function entrance(out, lod) {
   }
 }
 
+/** The ground is opened over the whole outline, so its open east end needs its own earth cut: from
+ * below the track up to the hillside in the north, and down the slope in the south. */
+function eastEnd(out, lod) {
+  const n = [1, 6, 12, 12][lod];
+  const northTop = q.crepis + q.northRows * q.northRiserEstimate;
+  const line = [];
+  for (let i = 0; i <= n; i++) {
+    const depth = 1 - i / n,
+      p = north(xMax, depth);
+    const seat = q.crepis + Math.min(1, depth / 0.79 + 1 / q.northRows) * (northTop - q.crepis);
+    line.push([p, trackHeight(p[0]) + seat + (depth > 0.94 ? 1.05 : 0)]);
+  }
+  for (let i = 0; i <= n; i++) {
+    const p = mix(track[0], track[9], i / n);
+    line.push([p, trackHeight(p[0]) - 0.02]);
+  }
+  for (const depth of lod === 0 ? [0, 1] : [0, 0.18, 0.6, 1]) {
+    const p = south(track[9][0], depth),
+      inner = trackHeight(p[0]) + 0.6;
+    const bank = blend(inner, ground(...p) + 0.1, Math.max(0, (depth - 0.18) / 0.82));
+    line.push([p, bank]);
+  }
+  const rows = line.map(([p, section]) => ({
+    inner: [p[0] - 0.12, p[1]],
+    outer: [p[0] + 0.2, p[1]],
+    top: Math.max(section, ground(...p) + 0.13),
+    bottom: Math.min(section, ground(...p)) - 2.5,
+  }));
+  for (let i = 1; i < rows.length; i++) {
+    const a = rows[i - 1],
+      b = rows[i];
+    if (b.inner[1] - a.inner[1] < 0.01) continue;
+    for (const [side, look] of [
+      ['inner', -1],
+      ['outer', 1],
+    ])
+      draw(
+        out,
+        'dust',
+        [
+          position(a[side], a.bottom),
+          position(b[side], b.bottom),
+          position(b[side], b.top),
+          position(a[side], a.top),
+        ],
+        [look, 0, 0],
+        colors.bank,
+      );
+    if (lod === 0) continue;
+    draw(
+      out,
+      'dust',
+      [
+        position(a.inner, a.top),
+        position(a.outer, a.top),
+        position(b.outer, b.top),
+        position(b.inner, b.top),
+      ],
+      [0, 1, 0],
+      colors.bank,
+    );
+  }
+}
+
+/** Earth under the seat rows and the south bank, so that no joint between them opens on the sky. */
+function earthUnder(out, lod) {
+  const bed = (path, start, end, count, rows, riser) => {
+    const low = (x) => trackHeight(x) + q.crepis - riser - 0.1;
+    for (let i = 0; i < count; i++) {
+      const a = blend(start, end, i / count),
+        b = blend(start, end, (i + 1) / count);
+      for (const [d0, d1, r0, r1] of [
+        [0, 0.79, 0, rows],
+        [0.79, 0.94, rows, rows + 1.25],
+      ])
+        draw(
+          out,
+          'dust',
+          [
+            [path(a, d0), r0],
+            [path(b, d0), r0],
+            [path(b, d1), r1],
+            [path(a, d1), r1],
+          ].map(([p, r]) => position(p, low(p[0]) + r * riser)),
+          [0, 1, 0],
+          colors.bank,
+        );
+    }
+  };
+  bed(north, xMin, xMax, 1, q.northRows, q.northRiserEstimate);
+  bed(west, 0, 1, lod > 1 ? 12 : 6, q.westRows, q.westRiserEstimate);
+  const n = [0, 22, 41, 65][lod];
+  for (let i = 0; i < n; i++) {
+    const a = blend(track[8][0], track[9][0], i / n),
+      b = blend(track[8][0], track[9][0], (i + 1) / n);
+    draw(
+      out,
+      'dust',
+      [
+        [south(a, 0), 0],
+        [south(b, 0), 0],
+        [south(b, 1), 1],
+        [south(a, 1), 1],
+      ].map(([p, far]) => position(p, far ? ground(...p) - 0.15 : trackHeight(p[0]) + 0.3)),
+      [0, 1, 0],
+      colors.bank,
+    );
+  }
+}
+
+/** Closes the side of a seat block where the next one is lower, down into the ground. */
+function blockSide(out, path, at, rows, riser, normal) {
+  const innerTop = (p) => trackHeight(p[0]) + q.crepis + rows * riser;
+  const side = (d0, d1, y0, y1) => {
+    const a = path(at, d0),
+      b = path(at, d1);
+    const bottom = (p) => Math.min(trackHeight(p[0]), ground(...p)) - 2.5;
+    draw(
+      out,
+      'dust',
+      [position(a, bottom(a)), position(b, bottom(b)), position(b, y1), position(a, y0)],
+      normal,
+      colors.bank,
+    );
+  };
+  for (let j = 0; j < rows; j++) {
+    const y = trackHeight(path(at, 0)[0]) + q.crepis + (j + 1) * riser;
+    side((0.79 * j) / rows, (0.79 * (j + 1)) / rows, y, y);
+  }
+  const p = path(at, 0.94),
+    back = path(at, 1);
+  side(0.79, 0.94, innerTop(path(at, 0.79)), innerTop(p));
+  side(0.94, 1, Math.max(innerTop(p) + 1.05, ground(...p) + 0.45), ground(...back) + 0.13);
+}
+
+/** Carries the outer edge of the banks into the ground. */
+function skirt(out, lod) {
+  const run = (path, start, end, n, lift, normal) => {
+    for (let i = 0; i < n; i++)
+      wall(
+        out,
+        'dust',
+        path(blend(start, end, i / n), 1),
+        path(blend(start, end, (i + 1) / n), 1),
+        (x, z) => ground(x, z) - 2,
+        (x, z) => ground(x, z) + lift,
+        normal,
+        colors.bank,
+      );
+  };
+  run(west, 0, 1, [4, 8, 13, 16][lod], 0.13, [-1, 0, 0]);
+  run(south, track[8][0], track[9][0], [11, 22, 41, 65][lod], 0.1, [0, 0, 1]);
+}
+
 function build(out, lod) {
   course(out, lod);
   seats(out, north, xMin, xMax, q.northStairBreaks, q.northRows, q.northRiserEstimate, lod);
@@ -387,6 +541,14 @@ function build(out, lod) {
   uphillWall(out, west, 0, 1, q.westRows, q.westRiserEstimate, lod, true);
   southRemains(out, lod);
   entrance(out, lod);
+  eastEnd(out, lod);
+  // From afar the joints are too thin to see.
+  if (lod > 0) {
+    earthUnder(out, lod);
+    blockSide(out, west, 1, q.westRows, q.westRiserEstimate, [0.58, 0, 0.81]);
+    blockSide(out, north, xMin, q.northRows, q.northRiserEstimate, [-0.92, 0, 0.39]);
+  }
+  if (lod > 1) skirt(out, lod);
 }
 export const delphiSkyline = outward((out) => build(out, 0), { grade: -8 });
 export const delphiDistrict = outward((out) => build(out, 1), { grade: -8 });

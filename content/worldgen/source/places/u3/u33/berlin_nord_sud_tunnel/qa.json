@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.berlin_nord_sud_tunnel",
-  "status": "completed",
+  "status": "pending",
   "reviewedOn": "2026-11-01",
   "reviewedBy": "Codex",
   "inputHash": "sha256:d8040e4b4a7b71fa651f1a3b72f644ad315f3fc44af66d33a0901a1e20e811ff",
@@ -73,34 +73,19 @@
   },
   "captureReportHash": "sha256:136e8a4a4398e951e51763543de05cab883c1bbc8ec9c2a8d6a8c2f8313b60fa",
   "geographicReview": {
-    "status": "passed",
-    "placementHash": "sha256:1c5e8d1d770f83b88ed8b3600d3110a0c280a3299c773d9d3f2e70953de0e20b",
-    "mapGeometryHash": "sha256:3dd59b0184158669afbac0b4ec44c22e51f64fc255a89d53329ef71bccf3f3de",
-    "terrain": {
-      "path": "terrain-grid.json",
-      "hash": "sha256:9c7853302ff89d6254a24e30f1b5935333a47e9dffa34a21be8499effb156dbb",
-      "descriptorHash": "sha256:0cec1eded5eaba7f1c10df0dff1eb1889ffde2fe9a4fe90f8b73bcee52b5a12a",
-      "heightfieldHash": "sha256:43e9fa735d1ce61462729bbf1469ad5b6e58eb1c0769518c64543c8b7eaa2edf",
-      "sourceFieldUnchanged": true,
-      "originalFrameUnchanged": true,
-      "floorsAndMainSectionsUnchanged": true,
-      "originalHeightValues": 16641,
-      "independentSpanMeters": 8192,
-      "rawTiles": 144,
-      "datumElevationMeters": 40.0238,
-      "absoluteHeightRangeMeters": [
-        24.4375,
-        64.5947
-      ],
-      "heightmapRoundTripMaxErrorMeters": 0.0003293109893789392,
-      "originalUnmaskedFieldPersonallyInspected": true,
-      "groundCutoutApplied": false,
-      "gradeApproximate": true,
-      "verticalRegistrationVerified": false
-    },
+    "inputHash": "sha256:50aabe1f46cf9c5ba415c9ce96aa6049cf3930918058df04a1258fdc77339b45",
+    "sourceHash": "sha256:7edaee3b33fa177836a5ee302cc2c645a6c14486ba5ec9a9f5f0640ceb9557c1",
+    "runtimeHash": "sha256:78e11b9679df27a69e629c67cb3a2c1f97f3ab3e339d8febab2b50ce4c65caeb",
+    "placementHash": "sha256:d693e247c4b5d79043d5eaea29a8b3fc57e9ef627b68d31840096ed095449fd9",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "berlin-nord-sud-tunnel",
     "groundContactVerified": false,
     "approximateGeographicPreview": true,
-    "notes": "Original full 98-way DB750V light-rail network, 765 rail controls, 17 official ALKIS tunnel/station envelopes with2104controls, six actual external main-track heads and both southern branches bind to the fixed north-up frame. Crossing U-Bahn/mainline and new S21 excluded. Current2026numeric data only approximates2021appearance; layered/absent cadastral reaches receive explicitly estimated connecting corridor widths. Original Potsdamer cadastral void is preserved in inputs and is not claimed a physical through-hole on every vertical level. Independent8192m129x129field,16641values/144rawtiles,datum40.0238m/range24.4375..64.5947m fixed before floors/main sections/geometry and unchanged. Personally inspected original unmasked field; most tunnel concealed and some roof fragments exposed by coarse urban composite terrain. All fixed grade nodes/ceilings/wall/roof/invert sections retained. No surveyed rail levels, groundcontact or precise vertical registration; dated2021proposal/currentWorldEligible false."
+    "report": "placement-report.json",
+    "reportHash": "sha256:78b9835203e4db649cd8737ed61efb34f3d9c385396d98169244d22ead0883fa",
+    "notes": "The route follows the mapped tunnel, but the tunnel is not under the ground: its roof lies up to 8 m over the drawn terrain. It crosses the Spree with its roof at 30.9 m over water at 28.2 m, runs through Potsdamer Platz with its roof at 36.4 m over streets at 32.9 m, and stands 2 to 4 m high beside Nordbahnhof. The base is taken from the northern track head at 39.8 m while the city along the route lies at 32 to 35 m. The model needs a vertical profile that stays at least 1 m below the ground and below the river bed between the ramps; one single base height cannot mend it. At the southern heads the floor hangs up to 2.5 m over the ground."
   },
   "fidelityReview": {
     "target": "medium-fi",

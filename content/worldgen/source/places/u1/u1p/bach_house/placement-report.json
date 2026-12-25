@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.bach_house",
+  "inputHash": "sha256:2dbf4d0bcdf7b02cb87beb6fe8e12d783b25d462dd0bbbc7464d7085a6a8e4fc",
+  "sourceHash": "sha256:4a8fd70bfe9fb2b462d8bd5e630b4ffd53aff368e308cc55b34ac4e1ffc96065",
+  "runtimeHash": "sha256:232410d19aca8c6fc3e4667b0cca2085218aebfb364fc07647e1d5418c357711",
+  "placementHash": "sha256:de8e1f52cd2ee31b13fc2005015bd248b592189f3b62a332877912ca9b5aa637",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "bach-house",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "bach-house",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 188,
+    "baseElevation": 243.38,
+    "groundAtAnchor": 243.42,
+    "siteGrades": [],
+    "planM2": 224,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.827,
+      "modelOutsideMapped": 0.17,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/247880441",
+          "id": 35184619969273,
+          "areaM2": 185,
+          "covered": 1
+        },
+        {
+          "osm": "way/247913739",
+          "id": 35184620002571,
+          "areaM2": 291,
+          "covered": 0.02
+        },
+        {
+          "osm": "way/1113273591",
+          "id": 35185485362423,
+          "areaM2": 12,
+          "covered": 0.47
+        },
+        {
+          "osm": "way/247880433",
+          "id": 35184619969265,
+          "areaM2": 47,
+          "covered": 0.08
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.69,
+      "gapP95": -0.09,
+      "gapMax": 0.2,
+      "zeroMin": -1.36,
+      "zeroP50": 0.04,
+      "zeroMax": 1.42,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 243.6,
+      "groundAtAnchor": 243.64,
+      "gapP50": -1.69,
+      "gapMax": 0.21,
+      "zeroMin": -1.42,
+      "zeroP50": 0.04,
+      "zeroMax": 1.38,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The mapped house, way 247880441 (185 m2), now goes; the model has the same slightly turned rectangle, overlap 0.83, centers 0.3 m apart, and is about 0.4 m larger on each side because of its roof edges. The viewer also takes a small mapped piece at the corner (way 1113273591, 12 m2), of which the model covers half. The attached houses on the west and east stay. The front with its door steps looks north to the square, where the map shows the paths. The street falls from west to east by 2.5 m across the front; the walls end 0.4 to 3.2 m in the ground everywhere. Only the outer corner of the door steps is 0.2 m clear, on both terrains."
+}

@@ -1,25 +1,25 @@
 # Copeton Dam, New South Wales (2006)
 
-Complete main1484m embankment and western156m nine-gate spillway, represented in2006 before the separate2013auxiliary spillway. Original54-control main-dam perimeter,11-control spillway perimeter,3-control crossing,17-control crest and16-control connecting road preserved. Native crest1483.76m agrees with operator1484m without scaling. Historical horizontal continuity is approximate; this is not a surveyed2006ground/section reconstruction.
+The rockfill embankment of Copeton Dam, 1,484 m along its crest and 113 m high, and the nine-gate concrete spillway in a cut west of it, as they stood in 2006. A level crest road runs between two hillsides; the pale rock face falls to the river at the foot, crossed by a bench road. The spillway has ten round-nosed piers, nine radial gates, a road bridge and a walled apron. The auxiliary spillway of 2013 is not part of the model.
 
 ![Molen preview](preview.png)
 
-Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.json](qa.json) and the [completion ledger](../../../../qualla-structures/batches/qualla-002.PROGRESS.md).
+Heights are above sea level. The lake is full at 572 m and at most 104 m deep, and the wall is 113 m high; both are published, and together they put the crest at 581 m, which is also the height of the ground where the crest road meets the hillsides (579 to 583 m in both viewer terrains). The downstream face runs from the crest to the mapped toe in one slope, about 1 in 1.9, which agrees with the published base width of 427 m. The upstream face is drawn down to the lake only. Full lake level puts the top of the gates at 572.3 m. The bridge level is an estimate from the 2006 photograph; the river side of the spillway follows a written rule.
+
+Sections are [meters downstream of the middle of the bridge, height]. The rounded pier noses, the bulging gates, the curved upstream side of the weir, the flat approach channel and the wall beside it are read from the 2006 photograph. It shows the lake side: it was taken from the north-eastern end of the bridge, looking west. No photograph of the river side was used; piers, apron, side walls and rock faces there are a generic estimate by the rule written in the plan controls.
+
+The embankment stands on the ground; only the spillway has a ground opening. [Plan controls](plan-controls.json) and [ground controls](ground-controls.json) name the basis of every number, and the [open review](reference-rights/open-review.md) lists the sources and the estimates. The review itself is in [qa.json](qa.json).
 
 - [Copeton Dam](https://qualla.com/copeton-dam/)
 
-Complete main1484m embankment and western156m nine-gate spillway, represented in2006 before the separate2013auxiliary spillway. Original54-control main-dam perimeter,11-control spillway perimeter,3-control crossing,17-control crest and16-control connecting road preserved. Native crest1483.76m agrees with operator1484m without scaling. Historical horizontal continuity is approximate; this is not a surveyed2006ground/section reconstruction.
+The model shows 2006: the auxiliary spillway built in 2013 at Diamond Bay is left out, as are the power station, the outlet works, the lake and the hills.
 
-Independent2048m129x129 original field/16641heights/nine raw Terrarium tiles frozen before these floors and main sections. Main central crest-road control and separate bridge east endpoint supply independent original-field levels.113m maximum wall and427m base nominal primary dimensions; valley taper, submerged upstream section, exposed profiles, bridge clearance and gate mechanics are bounded estimates. Original water/void/canopy artifacts retained; source range includes implausible-8685.84m inland pits and is not bathymetry. Never reframe, flatten, reacquire, move floors or reshape main sections to make render contact pass.
+The crest level follows from published depths and heights and may be off by some meters. The bridge level is an estimate.
 
-2006 dated historical representation; later2013DiamondBay auxiliary spillway absent by date. No current-world activation claim.
+The river side of the spillway is a generic estimate by a written rule, not a record of the real piers, apron and walls.
 
-One clear creator-PD photo directly establishes spillway appearance. Entire main embankment uses operator dimensions and exact native geometry; no whole-dam photogrammetry claim.
+The north-western tip of the mapped outline, 65 m along the shore, lies inside the hillside and is not drawn.
 
-Main mapped perimeter describes exposed body. Submerged upstream slope/foundation, valley taper, material distribution, deck/piers/hoist sizes and rear mechanisms are original engineering estimates.
+The open terrains show the slopes of the built dam blurred by several meters; the rock face lies over them.
 
-Mapzen original field has inland no-data/water artifacts and source spacing4.14m is output spacing, not native accuracy.16m review samples are not a survey. No exact2006terrain or host contact certification.
-
-Separate1996hydroelectric power station is an independently named plant, outside this dam asset. No natural hill, reservoir, water sheet, people or adjacent facilities baked into structure.
-
-Build: `node content/worldgen/source/places/r6/r6e/copeton_dam/models/generate-copeton-dam.mjs`. Add `--check` to verify exact regeneration. 8996 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/r6/r6e/copeton_dam/models/generate-copeton-dam.mjs`. Add `--check` to verify exact regeneration.

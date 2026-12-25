@@ -10,7 +10,7 @@ The yellow castle above the Alpsee that Crown Prince Maximilian of Bavaria had D
 
 ## References
 
-- https://commons.wikimedia.org/wiki/File:Burg_Schwangau.JPG: Paperkat, CC BY-SA 4.0, 2012-08-13. South front between its towers: window rows, balcony, frieze and tiled merlons.
+- https://commons.wikimedia.org/wiki/File:Burg_Schwangau.JPG: Paperkat, CC BY-SA 4.0, 2012-08-13. Court front between its towers: window rows, balcony, frieze and tiled merlons.
 - https://commons.wikimedia.org/wiki/File:Hohenschwangau,_ext,_03.JPG: sailko, CC BY-SA 3.0, 2011-07-12. Gate side: turrets with slate cones, pierced parapet, arms and knights, balcony, buttress arch.
 - https://commons.wikimedia.org/wiki/File:Castelul_Hohenschwangau24.jpg: Cezar Suceveanu, CC BY-SA 4.0, 2016-06-27. Gate side from below: string courses on the round tower feet.
 - https://commons.wikimedia.org/wiki/File:HohenSchwanGauInnenhof.jpg: Lokilech, CC BY-SA 3.0. Court front of the Fürstenbau: bays, painted loggia, porch.

@@ -94,7 +94,8 @@ function ground([x, z]) {
   );
 }
 
-const foot = (p) => Math.min(s.floor - 0.3, ground(p) - 0.27);
+// The published planet terrain (zoom 13) lies up to 0.9 m below this finer field on the south-east slope.
+const foot = (p) => Math.min(s.floor - 0.3, ground(p) - 1.45);
 
 function plane(a, b) {
   const dx = b[0] - a[0],

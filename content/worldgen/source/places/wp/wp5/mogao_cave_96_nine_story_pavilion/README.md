@@ -1,14 +1,14 @@
 # Nine-Story Pavilion, Mogao Cave 96
 
-The standing east-facing timber facade of Mogao Cave96 has seven visible gray-green ceramic eave bands, subdued red columns, galleries and brackets, and pale warm plaster shoulders against the cliff. Its exact named and numbered map shell establishes placement; the immediate rear return tapers into stock terrain within that footprint.
+The standing east-facing timber front of Mogao Cave 96 has seven upswept gray tile eaves under a small six-sided tent roof with a bronze finial, red columns, galleries and bracket bands, and broad pale plaster buttresses against the cliff. The mapped outline of cave 96 gives the position; the rear tapers into the terrain within that footprint.
 
 Four authored levels use five shared metric surfaces. This source covers the standing pavilion facade, entrance and immediate cliff attachment.
 
-Plan width and axis use the exact named Cave96 shell. Seven visible eave bands, height and gallery recession are proportional exterior interpretations of the recorded daylight photos, not a measured survey.
+Plan width and axis use the mapped outline of Cave 96. Eave heights, roof widths and the 40.4 m finial are read from an openly licensed frontal photograph (26 mm full-frame lens) scaled by the mapped 21.5 m front; the reading allows 38 to 42 m.
 
-The independently named and numbered stock-map shell supplies the 21.5m facade width, east-facing axis and 26.2m attachment limit. The 35.3m finial and all gallery heights are proportional exterior interpretations, not measurements.
+The mapped shell supplies the 21.5 m front, the east-facing axis and the 26.2 m depth. Setbacks between the galleries are estimates.
 
-Seven projecting eave bands are visible in the ordinary reference views. The historical Nine-Story Pavilion name is retained; the model does not invent additional visible roof bands.
+The photographs show seven wide eaves and the small tent roof above them. The name Nine-Story Pavilion is kept; no further roof is added.
 
 The immediate rear attachment tapers within the exact building outline to nine unchanged Terrarium west-edge samples. This is a bounded viewer transition, not a reconstruction of the broader Mogao cliff or its unmeasured geological profile.
 

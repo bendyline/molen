@@ -69,9 +69,10 @@ function hueOnce(colors: VertexColors, mean: readonly [number, number, number]):
 
 /**
  * Tint the meshes that took a shared texture so its hue counts once. A geometry drawn with two
- * different textures gets a copy for the second, sharing everything but its colors.
+ * different textures gets a copy for the second, sharing everything but its colors. A geometry no
+ * mesh of the scene draws any more is disposed here: releasing the model only reaches the copies.
  */
-function settleTints(meshes: ReadonlyMap<THREE.Mesh, string>): void {
+function settleTints(scene: THREE.Object3D, meshes: ReadonlyMap<THREE.Mesh, string>): void {
   const tinted = new Map<THREE.BufferGeometry, Map<string, THREE.BufferGeometry>>();
   for (const [mesh, ref] of meshes) {
     const mean = knownTextureMean(ref);
@@ -100,6 +101,12 @@ function settleTints(meshes: ReadonlyMap<THREE.Mesh, string>): void {
     }
     mesh.geometry = geometry;
   }
+  if (tinted.size === 0) return;
+  scene.traverse((object) => {
+    const mesh = object as THREE.Mesh;
+    if (mesh.isMesh) tinted.delete(mesh.geometry);
+  });
+  for (const replaced of tinted.keys()) replaced.dispose();
 }
 
 export interface StructureModelLibraryOptions {
@@ -354,7 +361,7 @@ export class StructureModelLibrary {
       }
       mesh.material = material;
     }
-    settleTints(tinted);
+    settleTints(scene, tinted);
     this.releaseImages(scene, disposeMaterials(original, retained));
   }
 

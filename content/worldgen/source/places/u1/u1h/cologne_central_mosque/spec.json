@@ -25,13 +25,13 @@
     "baseMinMeters": -1.318,
     "buildingWay": 151467218
   },
-  "visualBrief": "Pale curved concrete petals with blue-gray glazed seams, two pencil-thin minarets, an elevated public courtyard and protective wings with oak mullions.",
+  "visualBrief": "A round dome of pale concrete, cut from street to courtyard by a glazed slit, with two curved concrete hoods nested on each side and tall arched glass between them. Two slim round minarets each carry two gold rings and end in a cut quill point. L-shaped wings with close upright concrete fins and wood-framed windows enclose the raised courtyard, reached by two public stairs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z points along the Fuchsstraße frontage toward the Venloer Straße public approach.",
     "origin": "Retained reference in the cultural centre."
   },
-  "geometrySource": "Original medium-fi architectural mesh based on both published design geometry and exact retained native map coverage.",
+  "geometrySource": "Original mesh on the mapped outline; dome, hoods, glazing and minarets measured from four open photographs, wings and stairs from the map and published heights.",
   "referencePages": [
     "https://www.zentralmoschee-koeln.de/wp-content/uploads/2017/04/Ausstellungsbroschuere_zur_Innenraumgestaltung.pdf#page=1",
     "https://boehmarchitektur.de/projekt/zentralmoschee-koeln",
@@ -68,7 +68,7 @@
         "surfaces": {
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_boardformed",
+            "graph": "concrete_plain",
             "roughness": 0.91
           },
           "footing": {
@@ -86,7 +86,7 @@
             "graph": "wood_vertical",
             "roughness": 0.87
           },
-          "copper": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.06,
@@ -106,7 +106,7 @@
         "surfaces": {
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_boardformed",
+            "graph": "concrete_plain",
             "roughness": 0.91
           },
           "footing": {
@@ -124,7 +124,7 @@
             "graph": "wood_vertical",
             "roughness": 0.87
           },
-          "copper": {
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "metallic": 0.06,
@@ -150,16 +150,16 @@
     {
       "name": "domes-and-venloer",
       "position": [
-        65,
-        23,
-        105
+        59,
+        2.4,
+        45.5
       ],
       "lookAt": [
-        5,
-        21,
-        7
+        15,
+        22,
+        17.5
       ],
-      "fov": 45
+      "fov": 56
     },
     {
       "name": "courtyard-and-wing",
@@ -180,25 +180,25 @@
     "optimize": false
   },
   "size": [
-    65.10456657409668,
+    65.48995399475098,
     56.317999958992004,
-    83.70011138916016
+    83.91603469848633
   ],
   "actualBounds": {
     "min": [
-      -27.614999771118164,
+      -27.768999099731445,
       -1.3179999589920044,
-      -37.81407165527344
+      -38.04503631591797
     ],
     "max": [
-      37.489566802978516,
+      37.72095489501953,
       55,
-      45.88603973388672
+      45.87099838256836
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -224,10 +224,10 @@
     }
   ],
   "mesh": {
-    "triangles": 21823,
-    "vertices": 43659,
+    "triangles": 18507,
+    "vertices": 37557,
     "materials": 6,
-    "bytes": 1837364,
-    "sha256": "sha256:57ef3b644f7108a81f6c84bf66157ce8ba386441cd16ef9c41a62463978313a7"
+    "bytes": 1577884,
+    "sha256": "sha256:d2003e1dd54b59ffd74cb09aacc8e931b5307770b92089aa8c3826df961ad958"
   }
 }

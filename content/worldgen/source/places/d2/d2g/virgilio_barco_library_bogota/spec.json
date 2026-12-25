@@ -9,29 +9,29 @@
     "longitude": -74.08845480210653,
     "latitude": 4.657057512212098
   },
-  "visualBrief": "Low curved brick reading rooms surround an inset entry court. Terraced roofs and gently rising circular walks meet a chain of long curved reflecting pools.",
+  "visualBrief": "Library of orange-brown brick and pale concrete. Rings of tiled roofs with zigzag lines rise outward like the rim of a bowl round a middle drum and end in leaning glass bands and concrete gables. In the east a round brick hall stands on columns over a wide pond, joined by two concrete walkways to a fan-shaped wing with three gables. A curved basin with brick promenades surrounds the north half and falls in four steps to the pond. In the south a hall with a sloping roof is the highest block; beside it a pool of eight curved basins falls from the entrance through a court toward two concrete bridges, a garden wall and the forecourt.",
   "size": [
-    137.70551300048828,
-    14.549999833106995,
-    148.85221099853516
+    129.89026641845703,
+    23.999999523162842,
+    139.9970703125
   ],
   "actualBounds": {
     "min": [
-      -72.65164947509766,
-      -1.1799999475479126,
-      -67.15221405029297
+      -63.590415954589844,
+      -2.5999999046325684,
+      -63.097068786621094
     ],
     "max": [
-      65.05386352539062,
-      13.369999885559082,
-      81.69999694824219
+      66.29985046386719,
+      21.399999618530273,
+      76.9000015258789
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X southeast across the curved reading wing",
-    "front": "+Z southwest toward the lower public forecourt",
-    "origin": "Center of the roof oculus at the surveyed lower park datum"
+    "longitudinal": "+X toward the lower pond, a little south of east",
+    "front": "+Z toward the forecourt, a little west of south",
+    "origin": "Middle of the roof drum, 2551.5 m above sea level"
   },
   "sourceFacts": {
     "openedYear": 2001,
@@ -84,28 +84,29 @@
     "datum": "sea-level",
     "elevationMeters": 2551.5,
     "source": "https://www.fundacionrogeliosalmona.org/proyectos/biblioteca-p%C3%BAblica-virgilio-barco",
-    "note": "Bogotá's 2025 orthophoto locates the oculus and approach axis. Municipal terrain and surface profiles calibrate the courtyard steps, roof terraces and basin elevations."
+    "note": "The orthophoto of 2025 gives plan, position and direction. The terrain model of 2025 gives the levels of basins, promenades, courts and forecourt."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The roof terraces and water surfaces use municipal terrain and surface controls. Operating pool levels and architectural details below the resolution of the survey are approximate.",
-    "The exterior scope is the library, sunken public approaches and immediate pools. Park buildings, artworks, signs and reading interiors are outside the reconstruction."
+    "Heights come from five photographs whose cameras were solved with points of the plan; they agree within about one meter. The middle drum, the west wing and the terraces between them are less certain.",
+    "No open photograph shows the north side. Its two rows of windows toward the basin are estimates, as are doors and windows elsewhere that the photographs do not show.",
+    "Water levels, walls below the ground line and the insides of rooms and passages are simplified. Trees and plants are left to the viewer."
   ],
   "qaCameras": [
     {
-      "name": "water-and-brick",
+      "name": "pond-and-walkways",
       "position": [
-        17,
-        14,
-        -95
+        72,
+        6.5,
+        33
       ],
       "lookAt": [
-        0,
-        5,
-        -2
+        29,
+        4.6,
+        11
       ],
-      "fov": 52
+      "fov": 54
     },
     {
       "name": "terraced-roofs",
@@ -116,24 +117,38 @@
       ],
       "lookAt": [
         0,
-        7,
+        4,
         6
       ],
       "fov": 52
     },
     {
-      "name": "concentric-plan",
+      "name": "water-and-brick",
       "position": [
-        46,
-        181,
-        -21
+        52,
+        22,
+        -78
       ],
       "lookAt": [
-        0,
-        3,
-        -1
+        4,
+        5,
+        0
       ],
-      "fov": 55
+      "fov": 52
+    },
+    {
+      "name": "forecourt-and-pool",
+      "position": [
+        -4,
+        3.6,
+        74
+      ],
+      "lookAt": [
+        -10,
+        4.4,
+        40
+      ],
+      "fov": 56
     }
   ],
   "runtimeLodOverlay": {
@@ -160,6 +175,12 @@
         "roughness": 0.91,
         "metallic": 0
       },
+      "gravel": {
+        "slot": "roof",
+        "localRef": "palette:#655a50",
+        "roughness": 0.97,
+        "metallic": 0
+      },
       "trim": {
         "slot": "trim",
         "graph": "metal_painted",
@@ -168,7 +189,7 @@
       },
       "grass": {
         "slot": "foundation",
-        "localRef": "palette:#83906e",
+        "localRef": "palette:#6f8050",
         "roughness": 0.97,
         "metallic": 0
       },
@@ -208,6 +229,12 @@
             "roughness": 0.91,
             "metallic": 0
           },
+          "gravel": {
+            "slot": "roof",
+            "localRef": "palette:#655a50",
+            "roughness": 0.97,
+            "metallic": 0
+          },
           "trim": {
             "slot": "trim",
             "graph": "metal_painted",
@@ -216,7 +243,7 @@
           },
           "grass": {
             "slot": "foundation",
-            "localRef": "palette:#83906e",
+            "localRef": "palette:#6f8050",
             "roughness": 0.97,
             "metallic": 0
           },
@@ -240,10 +267,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6622,
-    "vertices": 13358,
-    "materials": 7,
-    "bytes": 564332,
-    "sha256": "sha256:a2e8e45424c36e32582183bfae5137296d4bdfb5a00e06510103a8f28c7a6fa4"
+    "triangles": 15923,
+    "vertices": 32557,
+    "materials": 8,
+    "bytes": 1367488,
+    "sha256": "sha256:21e95a376f377d5e498ff642683350d70d4326baad32babf805e049d395aa8b4"
   }
 }

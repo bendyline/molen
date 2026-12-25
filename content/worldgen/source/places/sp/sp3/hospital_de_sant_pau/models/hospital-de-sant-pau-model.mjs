@@ -480,6 +480,15 @@ function operations(out, lod) {
         [x + 0.19, deck - 0.12, front + 0.025],
         x === 0.17 ? color.darkBrick : color.stone,
       );
+      // Footings down to the depth of the walls: the ground falls away in front of the porch.
+      if (base < 1)
+        box(
+          facade,
+          'stone',
+          [x - 0.28, -1.4, front - 0.28],
+          [x + 0.28, base, front + 0.13],
+          color.basement,
+        );
       if (lod)
         box(
           facade,

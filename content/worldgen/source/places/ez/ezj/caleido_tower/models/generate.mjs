@@ -34,6 +34,7 @@ const {
   title,
   wikidataId,
   module,
+  axis,
   anchor,
   heading,
   headingBasis,
@@ -119,8 +120,7 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front:
-      "+X follows the tower's elongated west-east axis toward Castellana and +Z follows the base toward the academic south terrace",
+    front: axis,
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:

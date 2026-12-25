@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.mit_kresge_auditorium",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:770ebe96ae1a37078a55cfd6cf2a5c6f666219735ea314243c9094b54d0a909f",
+  "sourceHash": "sha256:2501775883b5b32e08d55d7579faa268bf73ee0ee9e49b1edfcd5980e4536fa5",
+  "runtimeHash": "sha256:697e13638e7faee01c3e88809dab2ca8527b5ab3299fdf6484bea760808328df",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:619f3a9e0561b640c534d6755ebb2a66214de198f43e3f3a3e4f6079efced302",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/from-the-kresge-oval.png",
+      "shots/corner-and-ridge.png",
+      "shots/entrance-side.png",
+      "shots/copper-roof.png"
+    ],
+    "notes": "The auditorium reads at once: a thin green copper shell comes down to three points and three curved glass walls fill the arches between them. From a corner the seams of the roof meet in a ridge above the pale foot, as on the photographs. The regular grid of light bars, the white door frames, the lamps below the edge and the lead-gray border are all in place. No holes or stray faces were seen from any side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:09254c70c43a69bebd5e1eac36ed6ac5b56a9e5546cbdd9f4ebeca4619d375ad",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/from-the-kresge-oval.png",
+      "shots/shared/corner-and-ridge.png",
+      "shots/shared/entrance-side.png",
+      "shots/shared/copper-roof.png"
+    ],
+    "notes": "With the shared materials the copper shows long seams and short cross joints in soft green, the border gray sheets, and the glass is a dark blue-green with thin light bars. The wall takes a pale sheen where it curves away, which is a reflection and not a gap. Nothing overlaps or flickers in the stills."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:53c267e1272f784728ea93b26ab01942ee1ec0e4e08b40bb2dc4d4d5114bcc64",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/from-the-kresge-oval.png",
+      "medium-fi/corner-and-ridge.png",
+      "medium-fi/entrance-side.png",
+      "medium-fi/copper-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "All four levels keep the same three-pointed outline. District keeps the bars of the glass wall; skyline loses bars, doors and lamps and its roof is a little lighter and greener than the level before it. The dome stays easy to recognize at noon and late in both modes, and small in the skyline frames."
+  },
+  "captureReportHash": "sha256:619f3a9e0561b640c534d6755ebb2a66214de198f43e3f3a3e4f6079efced302",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Kresge Auditorium: one-eighth sphere shell with copper roof on three feet, three curved glass walls with bars, light rail and door frames, brick foot course",
+    "notes": "The shell is a true eighth of a sphere over the mapped triangle, with the published geometry of the roof. Bars and rows of the glass were counted on photographs of the entrance side; the two other walls repeat them without doors. The feet stand 0.7 m high so that the glass meets the mapped edge."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed Commons photographs listed in reference-rights, published facts on the shell, and OpenStreetMap way 24494029 with its parts."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:b5b88719e7fb4e878d2a4f49af99ea40adb195b250123359343e175c1cab6df8",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:2b8a887661e9a42d5bb4f41e1b742ca7ac052e348dd2571002fab51b27f76b0d",
+        "bytes": 52304,
+        "gzipBytes": 12135,
+        "triangles": 630,
+        "cpuBytes": 50868,
+        "gpuBytes": 50868,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:cd7d3f8390ced192644f4c423c154a141fbec1f00bc314835e04b5e4ae249d53",
+        "bytes": 151644,
+        "gzipBytes": 39751,
+        "triangles": 1886,
+        "cpuBytes": 145452,
+        "gpuBytes": 145452,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2defa6f19aea0e91f30e0c10d4a32be5f3d43c55c19b53f4fb7cf3c00880d93b",
+        "bytes": 493988,
+        "gzipBytes": 150236,
+        "triangles": 7980,
+        "cpuBytes": 487956,
+        "gpuBytes": 487956,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2defa6f19aea0e91f30e0c10d4a32be5f3d43c55c19b53f4fb7cf3c00880d93b",
+        "bytes": 493988,
+        "gzipBytes": 150236,
+        "triangles": 7980,
+        "cpuBytes": 487956,
+        "gpuBytes": 487956,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/corner-and-ridge.png, medium-fi/from-the-kresge-oval.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The glass walls away from the entrance repeat the bar pattern of the entrance side without doors.",
+    "The brick terrace, its steps and the interior are left out.",
+    "The skyline level has a slightly lighter and greener roof than the nearer levels."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:770ebe96ae1a37078a55cfd6cf2a5c6f666219735ea314243c9094b54d0a909f",
+    "sourceHash": "sha256:2501775883b5b32e08d55d7579faa268bf73ee0ee9e49b1edfcd5980e4536fa5",
+    "runtimeHash": "sha256:697e13638e7faee01c3e88809dab2ca8527b5ab3299fdf6484bea760808328df",
+    "placementHash": "sha256:7357ee034eaf4fb36da8d7ce86fc3164aee532a63fe9b575a331ff7c265d0955",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "mit.kresge.auditorium",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:5f1de79ef3bb611f4d19b00c03920f02cdf039ce41f33a78209ea0bc2196bfc5",
+    "notes": "The plan drawing shows the three-pointed roof on the mapped outline of way 24494029 with an overlap of 0.977 and the corners in the same places. No part floats, the ground lies within 0.2 m of the model base around the plan, no road runs through it and no generic building is left inside."
+  }
+}

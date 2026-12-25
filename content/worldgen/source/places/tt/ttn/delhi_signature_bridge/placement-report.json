@@ -1,0 +1,88 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.delhi_signature_bridge",
+  "inputHash": "sha256:b49fce194d1066b68a6aae36852ee85ea51fe44d6caf064719666b5d405e3d54",
+  "sourceHash": "sha256:b30d384280ac83d69782c6b5caad5809b3d71d6bba63428a5f6dc9ccb8be8cf1",
+  "runtimeHash": "sha256:1bbf750865de52f0642aad64bf63b7f0c6a77aa7324000610c918ac596c718cc",
+  "placementHash": "sha256:c973d5f6b5abe12d86559825a10691e32e0b98cb2fd88ecd9065304338154ca8",
+  "reviewedOn": "2026-12-24",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "delhi.signature.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "delhi.signature.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -19.1,
+    "baseElevation": 205,
+    "groundAtAnchor": 205.69,
+    "siteGrades": [],
+    "planM2": 23729,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184561699140,
+        "osm": "way/189610308",
+        "kind": "trunk_link",
+        "level": "bridge",
+        "insideM": 33
+      },
+      {
+        "id": 35185014800780,
+        "osm": "way/642711948",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 683
+      },
+      {
+        "id": 35184547892740,
+        "osm": "way/175803908",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35185014800780,
+        "osm": "way/642711948",
+        "kind": "trunk",
+        "level": "bridge",
+        "insideM": 596
+      },
+      {
+        "id": 35184670078150,
+        "osm": "way/297989318",
+        "kind": "tertiary",
+        "level": "ground",
+        "insideM": 39
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.65,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 11.16,
+      "gapP95": 13.62,
+      "gapMax": 14.18,
+      "zeroMin": -9.3,
+      "zeroP50": -0.11,
+      "zeroMax": 1.13,
+      "floatingRimShare": 0.94
+    }
+  },
+  "notes": "The pylon now stands where the mapped outline of way 1162564498 widens round its legs, 179 m west of the place where it was drawn before; the long span crosses the mapped water. The rim floats because a bridge deck does: the piers reach 10 m below the model's zero, under the ground all along. The west ramps meet the mapped split."
+}

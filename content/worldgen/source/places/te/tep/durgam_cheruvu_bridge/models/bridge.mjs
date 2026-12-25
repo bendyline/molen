@@ -1,4 +1,4 @@
-/** Single-plane extradosed span and the two sculptural concrete pylons. */
+/** Single-plane extradosed span and its two pylons, each opening around a louvered bud. */
 import {
   loft,
   normalize,
@@ -20,6 +20,9 @@ export const surfaces = {
 };
 
 const concrete = rgb('c2c6c2');
+const whitewash = rgb('dfe1dc');
+const louver = rgb('b9c3c0');
+const louverGap = rgb('7d8a8a');
 const soffit = rgb('b2b4ab');
 const steel = rgb('aeb5b3');
 const stays = rgb('dce6e4');
@@ -65,7 +68,7 @@ function rectangle(y, halfWidth, centerZ, halfLength) {
   ];
 }
 
-function support(out, z, direction) {
+function support(out, z, direction, detail) {
   const footing = direction > 0 ? 0 : 1.55;
   box(out, 'concrete', [-4.6, footing, z - 3.55], [4.6, footing + 1.2, z + 3.55], soffit);
   loft(
@@ -74,20 +77,204 @@ function support(out, z, direction) {
     [rectangle(footing + 0.8, 3.5, z, 2.5), rectangle(deckY - 0.65, 2.25, z, 1.9)],
     soffit,
   );
-  const rings = [
-    [18.85, 1.92, 4.7, 0],
-    [25.0, 1.65, 3.4, 0],
-    [31.8, 1.46, 2.65, 0.25],
-    [42.8, 1.39, 2.35, 0.85],
-    [45.5, 1.23, 2.05, 1.35],
-    [47, 0.59, 1.14, 1.95],
-  ];
-  loft(
-    out,
-    'concrete',
-    rings.map(([y, width, length, bend]) => rectangle(y, width, z + direction * bend, length)),
-    concrete,
+  pylon(out, z, detail);
+}
+
+// Side view of the pylon over the deck, read from the daylight aerial photograph and scaled by
+// the published 28 m of its concrete part: [height, half-length].
+const shaft = [
+  [-0.15, 2.7],
+  [9, 2.6],
+  [15.5, 2.9],
+  [18.4, 3.4],
+  [22, 4.6],
+  [25.2, 6.3],
+  [27.1, 7],
+  [28, 6.75],
+];
+const fork = 18.4; // The shaft opens here and holds the louvered bud.
+const bud = [
+  [fork, 0],
+  [28, 4.45],
+  [30, 4.25],
+  [33, 3.25],
+  [35.8, 1.8],
+  [38, 0.6],
+];
+const armHalf = 1.75;
+const budHalf = 1.5;
+const read = (line, h) => {
+  const i = Math.max(
+    1,
+    line.findIndex(([y]) => y >= h),
   );
+  const [a, b] = [line[i - 1], line[i]];
+  return a[1] + ((b[1] - a[1]) * (h - a[0])) / (b[0] - a[0]);
+};
+
+function pylon(out, z, detail) {
+  const face = (slot, points, toward, color) => {
+    const placed = points.map(([x, h, along]) => [x, deckY + h, z + along]);
+    const n = normalFor(...placed.slice(0, 3));
+    if (n[0] * toward[0] + n[1] * toward[1] + n[2] * toward[2] < 0) placed.reverse();
+    quad(out, slot, placed, normalFor(...placed.slice(0, 3)), color);
+  };
+  const outer = detail.slices > 1 ? shaft : shaft.filter((_, i) => i !== 1 && i !== 2 && i !== 5);
+  for (let i = 1; i < outer.length; i++) {
+    const [low, a] = outer[i - 1];
+    const [high, b] = outer[i];
+    const inner = (h) => (h <= fork ? 0 : read(bud, h));
+    for (const end of [-1, 1]) {
+      // The outer edge that carries the stays, then the arm's two broad sides.
+      face(
+        'concrete',
+        [
+          [-armHalf, low, end * a],
+          [armHalf, low, end * a],
+          [armHalf, high, end * b],
+          [-armHalf, high, end * b],
+        ],
+        [0, 0, end],
+        whitewash,
+      );
+      for (const side of [-1, 1]) {
+        face(
+          'concrete',
+          [
+            [side * armHalf, low, end * inner(low)],
+            [side * armHalf, low, end * a],
+            [side * armHalf, high, end * b],
+            [side * armHalf, high, end * inner(high)],
+          ],
+          [side, 0, 0],
+          whitewash,
+        );
+        if (low < fork) continue;
+        // The step from the arm in to the bud.
+        face(
+          'concrete',
+          [
+            [side * armHalf, low, end * inner(low)],
+            [side * armHalf, high, end * inner(high)],
+            [side * budHalf, high, end * inner(high)],
+            [side * budHalf, low, end * inner(low)],
+          ],
+          [0, 1, -end],
+          whitewash,
+        );
+      }
+    }
+  }
+  for (const end of [-1, 1]) {
+    const [h, b] = shaft.at(-1);
+    face(
+      'concrete',
+      [
+        [-armHalf, h, end * read(bud, h)],
+        [armHalf, h, end * read(bud, h)],
+        [armHalf, h, end * b],
+        [-armHalf, h, end * b],
+      ],
+      [0, 1, 0],
+      whitewash,
+    );
+  }
+  for (let i = 1; i < bud.length; i++) {
+    const [low, a] = bud[i - 1];
+    const [high, b] = bud[i];
+    for (const side of [-1, 1]) {
+      if (a === 0) {
+        const points = [
+          [side * budHalf, deckY + low, z],
+          [side * budHalf, deckY + high, z + b],
+          [side * budHalf, deckY + high, z - b],
+        ];
+        if (normalFor(...points)[0] * side < 0) points.reverse();
+        out.addTriangle(
+          'rails',
+          'palette:#ffffff',
+          points,
+          normalFor(...points),
+          [
+            [0, 0],
+            [1, 0],
+            [1, 1],
+          ],
+          louver,
+        );
+      } else {
+        face(
+          'rails',
+          [
+            [side * budHalf, low, -a],
+            [side * budHalf, low, a],
+            [side * budHalf, high, b],
+            [side * budHalf, high, -b],
+          ],
+          [side, 0, 0],
+          louver,
+        );
+      }
+    }
+    if (a === 0) continue;
+    for (const end of [-1, 1]) {
+      face(
+        'rails',
+        [
+          [-budHalf, low, end * a],
+          [budHalf, low, end * a],
+          [budHalf, high, end * b],
+          [-budHalf, high, end * b],
+        ],
+        [0, 0.2, end],
+        whitewash,
+      );
+    }
+  }
+  const [tip, half] = bud.at(-1);
+  face(
+    'rails',
+    [
+      [-budHalf, tip, -half],
+      [budHalf, tip, -half],
+      [budHalf, tip, half],
+      [-budHalf, tip, half],
+    ],
+    [0, 1, 0],
+    whitewash,
+  );
+  if (detail.slices < 3) return;
+  const gap = detail.slices > 3 ? 1.3 : 2.6;
+  for (let h = fork + 2; h < tip - 1; h += gap) {
+    const reach = Math.min(read(bud, h), read(bud, h + 0.28)) - 0.12;
+    for (const side of [-1, 1]) {
+      face(
+        'rails',
+        [
+          [side * (budHalf + 0.05), h, -reach],
+          [side * (budHalf + 0.05), h, reach],
+          [side * (budHalf + 0.05), h + 0.28, reach],
+          [side * (budHalf + 0.05), h + 0.28, -reach],
+        ],
+        [side, 0, 0],
+        louverGap,
+      );
+    }
+  }
+  // The shallow upright groove in the middle of each broad side.
+  for (const side of [-1, 1]) {
+    face(
+      'concrete',
+      [
+        [side * (armHalf + 0.04), 0.4, -0.16],
+        [side * (armHalf + 0.04), 0.4, 0.16],
+        [side * (armHalf + 0.04), fork - 0.6, 0.16],
+        [side * (armHalf + 0.04), fork - 0.6, -0.16],
+      ],
+      [side, 0, 0],
+      soffit,
+    );
+  }
 }
 
 function deckSection(z) {
@@ -201,18 +388,19 @@ function deck(out, detail) {
 function cableFans(out, detail) {
   for (const shore of [-1, 1]) {
     const z = pylonZ * shore;
-    support(out, z, shore);
+    support(out, z, shore, detail);
     for (const sign of [-1, 1]) {
       const reach = sign === shore ? 91 : 106.5;
       for (let i = 0; i < detail.cables; i++) {
         const fraction = i / (detail.cables - 1);
         const toe = z + sign * (13 + (reach - 13) * fraction);
-        const head = z + shore * (0.27 + fraction * 0.92);
+        const height = 10.8 + fraction * 13;
+        const head = z + sign * (read(shaft, height) - 0.15);
         tube(
           out,
           'cable',
           [0, 19.67, toe],
-          [0, 31.5 + fraction * 12.65, head],
+          [0, deckY + height, head],
           detail.cableRadius,
           stays,
           detail.sides,

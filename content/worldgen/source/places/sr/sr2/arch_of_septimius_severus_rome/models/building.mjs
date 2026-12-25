@@ -625,8 +625,8 @@ function upper(out, detail) {
       else flat(out, 'letter', F, -w / 2, w / 2, y + 0.08, y + 0.27, AZ + 0.13, shade(INK, 1.4));
     });
     if (detail < 3) return;
-    // The window of the attic rooms, on the Capitoline side and the front.
-    flat(out, 'letter', F, side ? -0.9 : -0.35, side ? -0.25 : 0.3, 16.95, 18.1, AZ + 0.16, DARK);
+    // The window of the attic rooms, on the Capitoline side only.
+    if (side) flat(out, 'letter', F, -0.9, -0.25, 16.95, 18.1, AZ + 0.16, DARK);
     grain(out, 'marble', F, -9.6, 9.6, CORNICE + 0.05, 16.15, AZ + 0.2, MARBLE, 24, [2.2, 0.5]);
   });
   for (const F of ENDS) {

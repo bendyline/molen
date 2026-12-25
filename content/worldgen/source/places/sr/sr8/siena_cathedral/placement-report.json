@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.siena_cathedral",
-  "inputHash": "sha256:27a8a79e8a04895efa8b86fbbe7c68f2432fec292bbcd121d3fbc95bcbefe91c",
+  "inputHash": "sha256:d3a24725d3919e95fd1fc623721e56e2300ab25890182a29ee7ac1666aaf76a3",
+  "sourceHash": "sha256:24e1a033c94cd7efe6cc671a9855b0e5f8fe71e2f9bf7bb71e41d7fbae28fa47",
+  "runtimeHash": "sha256:8be2a3245f290fd41b32b7659281ab5071e390bef1fe16e780459f9c26ce58d8",
   "placementHash": "sha256:aa7f788b342f36b4c87f10e47f05f2f303d5461d4c793b73c1e37719b63869d6",
   "entry": {
     "id": "siena.cathedral",
@@ -132,5 +134,156 @@
     "source": "https://www.openstreetmap.org/way/418912842",
     "note": "The dome stands at the anchor; the heading runs from the west front to the choir along the mapped aisle wall. Plan follows the mapped parts (footprint.json). The hill falls about 15 m across the site, so the cathedral square and Piazza San Giovanni are graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "siena.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "siena.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 53,
+    "baseElevation": 352,
+    "groundAtAnchor": 352,
+    "siteGrades": [
+      "Siena, Piazza San Giovanni",
+      "Siena Cathedral square and Duomo Nuovo"
+    ],
+    "planM2": 5366,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.89,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 2.7,
+      "buildings": [
+        {
+          "osm": "way/418938135",
+          "id": 35184791026967,
+          "areaM2": 3452,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/418938142",
+          "id": 35184791026974,
+          "areaM2": 3448,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/422185198",
+          "id": 35184794274030,
+          "areaM2": 3438,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/418912842",
+          "id": 35184791001674,
+          "areaM2": 3384,
+          "covered": 1
+        },
+        {
+          "osm": "way/422185197",
+          "id": 35184794274029,
+          "areaM2": 3383,
+          "covered": 1
+        },
+        {
+          "osm": "way/417853131",
+          "id": 35184789941963,
+          "areaM2": 2431,
+          "covered": 1
+        },
+        {
+          "osm": "way/417908901",
+          "id": 35184789997733,
+          "areaM2": 1372,
+          "covered": 1
+        },
+        {
+          "osm": "way/417853121",
+          "id": 35184789941953,
+          "areaM2": 1165,
+          "covered": 1
+        },
+        {
+          "osm": "way/420227997",
+          "id": 35184792316829,
+          "areaM2": 936,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/417908878",
+          "id": 35184789997710,
+          "areaM2": 968,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/417908875",
+          "id": 35184789997707,
+          "areaM2": 842,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/417908877",
+          "id": 35184789997709,
+          "areaM2": 1030,
+          "covered": 0.76
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184390987563,
+        "osm": "way/18898731",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 19
+      },
+      {
+        "id": 35184648061035,
+        "osm": "way/275972203",
+        "kind": "residential",
+        "level": "tunnel",
+        "insideM": 5
+      },
+      {
+        "id": 35184648061035,
+        "osm": "way/275972203",
+        "kind": "residential",
+        "level": "tunnel",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 9.5,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 352,
+      "groundAtAnchor": 352,
+      "gapP50": -1.6,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 9.71,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers the mapped cathedral, way 418912842, completely, with an overlap of 0.89 and an offset of 2.7 m; the front looks south-west over its steps to the square, as mapped. Two site grades hold the upper square and the lower Piazza San Giovanni. The hill falls away under the north transept and at the west corner of the steps; there the walls ended up to 4 m and 1.5 m above the drawn ground and now go into it. On the whole rim the foot lies at least 0.66 m under the drawn ground, on the planet and on the regional terrain, and no ground stands over the model in 4783 one-metre cells. No generic building is left inside. The way 275972203 is mapped as a tunnel through the end of the new nave."
 }

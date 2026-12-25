@@ -1,0 +1,155 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.la_seine_musicale",
+  "inputHash": "sha256:ef71e3e999ab554e9c70fe54d79fb086d5b4643de04f871601f29f5cd1974210",
+  "sourceHash": "sha256:ee0b1ce2087d1599dc563c30641e5983db07f490d58578d2271cdb14ff802f5d",
+  "runtimeHash": "sha256:81748c880db8ea00af6b6d481b68a02c496fcda78665a071628cac05146d6f16",
+  "placementHash": "sha256:6ca02750a78a9287dda456480350c29ebd2ed12af30ac632a7df4de48823a9d5",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "la.seine.musicale",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "la.seine.musicale",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 40.7,
+    "baseElevation": 36,
+    "groundAtAnchor": 33.22,
+    "siteGrades": [
+      "La Seine Musicale lower tip stair toe",
+      "La Seine Musicale north landward stair apron",
+      "La Seine Musicale landward public threshold",
+      "La Seine Musicale south landward stair apron"
+    ],
+    "planM2": 15683,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.868,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 16.1,
+      "buildings": [
+        {
+          "osm": "way/547024399",
+          "id": 35184919113231,
+          "areaM2": 16733,
+          "covered": 0.9
+        },
+        {
+          "osm": "way/1041475775",
+          "id": 35185413564607,
+          "areaM2": 3663,
+          "covered": 1
+        },
+        {
+          "osm": "way/1041475776",
+          "id": 35185413564608,
+          "areaM2": 3498,
+          "covered": 1
+        },
+        {
+          "osm": "way/547024392",
+          "id": 35184919113224,
+          "areaM2": 3102,
+          "covered": 1
+        },
+        {
+          "osm": "way/1162787545",
+          "id": 35185534876377,
+          "areaM2": 439,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185803834246,
+        "osm": "way/1431745414",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 4
+      },
+      {
+        "id": 35184403564884,
+        "osm": "way/31476052",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
+      },
+      {
+        "id": 35184423652157,
+        "osm": "way/51563325",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 18
+      },
+      {
+        "id": 35184531920628,
+        "osm": "way/159831796",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 231
+      },
+      {
+        "id": 35185097355253,
+        "osm": "way/725266421",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 22
+      },
+      {
+        "id": 35184455741858,
+        "osm": "way/83653026",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 55
+      },
+      {
+        "id": 35184455741866,
+        "osm": "way/83653034",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 24
+      },
+      {
+        "id": 35184500592852,
+        "osm": "way/128504020",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 263
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.84,
+      "gapP95": -1,
+      "gapMax": -0.35,
+      "zeroMin": -0.23,
+      "zeroP50": 5.35,
+      "zeroMax": 7.67,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 36,
+      "groundAtAnchor": 32.9,
+      "gapP50": -2.53,
+      "gapMax": -0.05,
+      "zeroMin": -0.23,
+      "zeroP50": 5.87,
+      "zeroMax": 7.73,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The hull follows way 547024399 edge for edge. The overlap number is 0.87 only because the low promenade toward the tip counts as ground work. Its walls reach at least 0.35 m into the ground along the whole rim on the planet terrain and 0.05 m on the regional one. It does not touch the river, and the shore and the quays stay as mapped. The mapped service road on the west side keeps its course 2 to 4 m beside the wall. No plain mapped building is left inside. The coarse terrain that rose up to 1.4 m through the forecourt is now capped under the model's paving. At its south-east corner the planet terrain still stands about 0.3 m over the paving."
+}

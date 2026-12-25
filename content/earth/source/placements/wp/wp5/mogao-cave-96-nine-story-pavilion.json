@@ -8,8 +8,8 @@
   ],
   "heading": 1.6239377356207518,
   "orientation": "fixed",
-  "datum": "sea-level",
-  "elevation": 1351.85282890692,
+  "datum": "terrain",
+  "elevation": 0,
   "bounds": [
     94.80357176895141,
     40.037142968514544,
@@ -17,14 +17,15 @@
     40.037448325375564
   ],
   "minLevel": 15,
-  "status": "draft",
+  "status": "preview",
   "replaceFootprint": true,
   "mapIdentity": {
     "names": [
       "九层楼",
       "Nine-Story Pavilion"
     ],
-    "maxDistance": 25
+    "maxDistance": 25,
+    "osmFeature": "way/1308425685"
   },
   "buildingCutout": {
     "outline": [
@@ -34,11 +35,11 @@
       ],
       [
         10.759499463026751,
-        4.0433822756646975e-7
+        4.0433822756646975e-07
       ],
       [
         -10.759484277443004,
-        4.0433822767749206e-7
+        4.0433822767749206e-07
       ],
       [
         -10.744913248676086,
@@ -49,7 +50,7 @@
     "basis": "Only exact named OSM way1308425685, address96. Adjacent caves and separately mapped buildings remain stock."
   },
   "source": "https://www.openstreetmap.org/way/1308425685",
-  "note": "The exact named shell supplies the east facade edge, width and signed axis. Heights and setbacks follow daylight photographs. The rear return reaches stock west-edge samples within this footprint; the shallow entrance cap preserves surrounding paths and slopes.",
+  "note": "Position, width and axis come from OSM way 1308425685 (九层楼, cave 96): the anchor is the middle of its east edge and +Z looks east over the forecourt, as in the open photographs. Height follows the terrain at that edge. Eave heights are read from an openly licensed frontal photograph scaled by the mapped width; the rear slope that joins the cliff is a simple wedge.",
   "groundCutout": {
     "outline": [
       [
@@ -72,5 +73,13 @@
     "basis": "The photographed open entrance gallery is wholly inside the exact mapped Cave96 shell; remove only the DEM-smoothed slope from beneath this authored apron. The visible .45m floor closes the opening and no public path or adjacent cliff terrain is removed.",
     "minHeight": 0.3,
     "preservePaving": true
+  },
+  "terrainReference": {
+    "anchor": [
+      94.80393692851067,
+      40.0373018076596
+    ],
+    "modelHeight": 0,
+    "basis": "Open terrain at the middle of the mapped east front edge, so the pavilion stands on whichever terrain the viewer draws; the two open terrains differ by 3.7 m here."
   }
 }

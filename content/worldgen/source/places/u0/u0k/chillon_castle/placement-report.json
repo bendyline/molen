@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.chillon_castle",
-  "inputHash": "sha256:27586bfe6223d38502e20838fd4d782ab2a7c34fafeab1254daa9aedc06b467f",
-  "placementHash": "sha256:69d51319ec0f309b0ff5ece2925962b1d17dc08c6a5b7fc3833615d8d198c01e",
+  "inputHash": "sha256:a12d33477b29bc2e2d0e8021fd5ffb8fcdd5dca1cf80260aea1190d08103e7bc",
+  "sourceHash": "sha256:b1f5dfa49b5b9e9c1c710a4cb7f3d6f3f7bf6163d065c440c566b4831f4f454e",
+  "runtimeHash": "sha256:4b4b0c98bf2d8cc0d4acacbd4958f92332de08489e7e34737c013d8a0fb2c853",
+  "placementHash": "sha256:60e91a92be21be7d5a2d410796bfb15d00d12763682db899b3835dfd9ad41ef1",
   "entry": {
     "id": "chillon.castle",
     "title": "Chillon Castle",
@@ -169,7 +171,8 @@
       ],
       "includeTransverseBridges": true,
       "bridgeFeatureIds": [
-        35184507022669
+        35184507022669,
+        35184405670875
       ]
     },
     "minLevel": 12,
@@ -177,5 +180,156 @@
     "source": "https://www.openstreetmap.org",
     "note": "Origin in the middle of the castle, +Z out over the lake, -Z to the road. replaceRoads takes the mapped footbridge over the moat off, since the model has its own. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chillon.castle",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chillon.castle",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -79,
+    "baseElevation": 371,
+    "groundAtAnchor": 370.3,
+    "siteGrades": [
+      "chillon_castle_shore"
+    ],
+    "planM2": 4711,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.555,
+      "modelOutsideMapped": 0.44,
+      "centroidOffsetM": 4.1,
+      "buildings": [
+        {
+          "osm": "way/987379767",
+          "id": 35185359468599,
+          "areaM2": 501,
+          "covered": 1
+        },
+        {
+          "osm": "way/987361889",
+          "id": 35185359450721,
+          "areaM2": 359,
+          "covered": 1
+        },
+        {
+          "osm": "relation/6501627",
+          "id": 52776564634875,
+          "areaM2": 169,
+          "covered": 1
+        },
+        {
+          "osm": "way/987379768",
+          "id": 35185359468600,
+          "areaM2": 152,
+          "covered": 1
+        },
+        {
+          "osm": "way/987379776",
+          "id": 35185359468608,
+          "areaM2": 153,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/987379773",
+          "id": 35185359468605,
+          "areaM2": 143,
+          "covered": 1
+        },
+        {
+          "osm": "way/987357292",
+          "id": 35185359446124,
+          "areaM2": 135,
+          "covered": 1
+        },
+        {
+          "osm": "way/987361890",
+          "id": 35185359450722,
+          "areaM2": 127,
+          "covered": 1
+        },
+        {
+          "osm": "way/987379769",
+          "id": 35185359468601,
+          "areaM2": 123,
+          "covered": 1
+        },
+        {
+          "osm": "way/987357289",
+          "id": 35185359446121,
+          "areaM2": 114,
+          "covered": 1
+        },
+        {
+          "osm": "way/987354386",
+          "id": 35185359443218,
+          "areaM2": 138,
+          "covered": 0.78
+        },
+        {
+          "osm": "way/987357291",
+          "id": 35185359446123,
+          "areaM2": 94,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184416695913,
+        "osm": "way/44607081",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 80
+      },
+      {
+        "id": 35184451470188,
+        "osm": "way/79381356",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 5
+      },
+      {
+        "id": 35184809769768,
+        "osm": "way/437680936",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 6
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.05,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.37,
+      "gapP95": -1.9,
+      "gapMax": -1.8,
+      "zeroMin": -5.55,
+      "zeroP50": 0.62,
+      "zeroMax": 0.7,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 371,
+      "groundAtAnchor": 370.3,
+      "gapP50": -2.37,
+      "gapMax": -1.8,
+      "zeroMin": -5.55,
+      "zeroP50": 0.62,
+      "zeroMax": 0.7,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The castle stands in the lake with its lowest edge at least 1.8 m under the ground or water surface; the lake keeps its level of 371 m. The overlap with the mapped parts is only 0.56 because these are drawn over leaning roofs, up to 5 m off on the land side, and because the courts and the rock are part of the model. No mapped building is left inside. The bridge ends on the shore path, and the mapped footbridge there is replaced."
 }

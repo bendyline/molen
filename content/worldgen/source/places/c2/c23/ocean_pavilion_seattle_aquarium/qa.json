@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ocean_pavilion_seattle_aquarium",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:6e08b010cf3c51efc892fb44a3580b4ecc8c38445e767b06ca48375ed5e66ba3",
+  "sourceHash": "sha256:00c4292f30ae9a604d81a5414810a9f8cb1489e3ffe48be0e34d8a5e2ea3d10d",
+  "runtimeHash": "sha256:d83efd9f93574cf4a8fbd855a6369c64b3f6ae418b6bab13844b30bf4d67ab10",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ec5059a3d79d5ce2228fbe6104ee3419fc743c2ffb71166c42f7699245050e33",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/entrance-front.png",
+      "shots/land-side.png",
+      "shots/stair-and-cedar.png",
+      "shots/roof-walk.png"
+    ],
+    "notes": "Preview and the four spec cameras show the long curved wall of cedar boards leaning over the glass ground floor, the glass front of nine by four panes with the letters, the slanted pier, the dark lift tower with the open steel stair, the machines and planted beds on the roof and the stair that climbs on its arch along the boards. A separate back-face check of all three levels found a slit at the north corner and a missing riser; both are closed, and no flicker is seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e21a9b92d3ff9365cef63f7d8b99c17b1e7915e56227832db6e88cb5a68a0fab",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/entrance-front.png",
+      "shots/shared/land-side.png",
+      "shots/shared/stair-and-cedar.png",
+      "shots/shared/roof-walk.png"
+    ],
+    "notes": "Shared metal keeps fine ribs on the land side and the tower; boards, gaps and panel joints of the cedar wall read clearly, and concrete, paving and planting stay apart. Both signs SEATTLE AQUARIUM read the right way round."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:16de90c70a97814a2c0f136945d3e2c6964ac08692a4195e0ff40d3a54052133",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/entrance-front.png",
+      "medium-fi/land-side.png",
+      "medium-fi/stair-and-cedar.png",
+      "medium-fi/roof-walk.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late afternoon the block frames keep the curved boards, glass front, soffit, tower, gallery and roof. The skyline level turns the boards into one cedar color and drops the open stair and railings; every volume keeps its place and nothing jumps. The dark metal of the shaded land side comes out nearly black in the noon frame, darker than in the shared frame."
+  },
+  "captureReportHash": "sha256:ec5059a3d79d5ce2228fbe6104ee3419fc743c2ffb71166c42f7699245050e33",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Ocean Pavilion with its roof walk, outer stair, open steel stair, gallery and lift tower",
+    "notes": "Compared with the named photographs from the same viewpoints: slope of head and foot of the boards, panes and letters of the glass front, soffit, pier, roller door, flights of the stair, tower glazing, large window, framed window, canopies, machines and masts agree. Heights read through the fitted cameras agree within about 0.3 m."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap outline and roof paths, and openly licensed Wikimedia Commons photographs of 2024 and 2025, each with link and licence in the open review."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:d25d6a22ab9805d89a20613d19d81214426abfcb59803d6f5350bebf64cbbc4c",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:878d3530881989ea90da881c08b44c6f3e4dc41ee474d770101baa35537ab6bf",
+        "bytes": 39480,
+        "gzipBytes": 8485,
+        "triangles": 470,
+        "cpuBytes": 38064,
+        "gpuBytes": 38064,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:009843b6a5750a68c8d8ef9d3ae6515d6545fbfe626e1815ec06def2471167ec",
+        "bytes": 114592,
+        "gzipBytes": 31859,
+        "triangles": 1423,
+        "cpuBytes": 107432,
+        "gpuBytes": 107432,
+        "errorMeters": 2.5,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:6b2194747a5081b1111db50efab5fa3061659688e8bab07630a783d3ab6ac66b",
+        "bytes": 874256,
+        "gzipBytes": 180162,
+        "triangles": 10295,
+        "cpuBytes": 870936,
+        "gpuBytes": 870936,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:6b2194747a5081b1111db50efab5fa3061659688e8bab07630a783d3ab6ac66b",
+        "bytes": 874256,
+        "gzipBytes": 180162,
+        "triangles": 10295,
+        "cpuBytes": 870936,
+        "gpuBytes": 870936,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/entrance-front.png, shots/shared/land-side.png, shots/shared/roof-walk.png, medium-fi/stair-and-cedar.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The bridge and the broad stairs of the Overlook Walk are separate structures and are left out; the roof walk ends where the bridge begins.",
+    "The outer stair, the north landing and the slope of the roof walk are judged by eye from photographs.",
+    "Trees, benches and the letters on the lift tower are left out.",
+    "The land side stands on level terrain, although Elliott Way really climbs there, so more of its concrete base shows than in the photographs."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:6e08b010cf3c51efc892fb44a3580b4ecc8c38445e767b06ca48375ed5e66ba3",
+    "sourceHash": "sha256:00c4292f30ae9a604d81a5414810a9f8cb1489e3ffe48be0e34d8a5e2ea3d10d",
+    "runtimeHash": "sha256:d83efd9f93574cf4a8fbd855a6369c64b3f6ae418b6bab13844b30bf4d67ab10",
+    "placementHash": "sha256:c736bd2f16c57d56550ad1c18fbe2406ddc2f42c5dd2d5cbbd71b82079cc1ec1",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ocean.pavilion.seattle.aquarium",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:bb48bae974353d63ca9915349fb14ed663f8e6884596a23d90b7c4cb4276cec2",
+    "notes": "The model plan lies on way 1256939021 with an overlap of 0.863 and 0.6 m between the centers; the rest is the outer stair, the canopies and the lift tower, which stand outside the mapped outline. Terrain is level within 0.3 m below and 0.8 m above level 0, and walls go 3 m down. The red rim is the overhang over the set-back ground floor and the arch of the outer stair. The mapped walk and steps on the roof lie inside the model at ground level and are not seen; no generic building is left inside."
+  }
+}

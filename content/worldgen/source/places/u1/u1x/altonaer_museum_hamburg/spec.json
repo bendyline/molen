@@ -9,22 +9,22 @@
     "longitude": 9.9342,
     "latitude": 53.54912
   },
-  "visualBrief": "Altona’s red-brick museum and reconstructed wings around the open inner court. A broad cool-glass 2009 entrance faces Museumstraße, with separate brick bays to either side and a shallow, threshold-free forecourt connection.",
+  "visualBrief": "A long brick museum of several ages on Museumstraße. At the south end stands the red head building of 1901 with pale stone bands, tall arched windows, a canted stone bay and shouldered gables under a steep tiled roof. Beside it a dark brick strip carries the upright name ALTONAER MUSEUM next to a grey three-by-three grid of tall glass, the entrance hall of 2009, below a hipped tile roof. A four-storey post-war wing with concrete ribs, brick bands and long windows runs north, and older wings enclose a small court behind.",
   "size": [
-    54.14156723022461,
-    16.420000076293945,
-    76.18591690063477
+    78.42024421691895,
+    28.719999313354492,
+    68.90510940551758
   ],
   "actualBounds": {
     "min": [
-      -27.093835830688477,
+      -51.150001525878906,
       -2.4200000762939453,
-      -34.56591796875
+      -34.574989318847656
     ],
     "max": [
-      27.047731399536133,
-      14,
-      41.619998931884766
+      27.27024269104004,
+      26.299999237060547,
+      34.33012008666992
     ]
   },
   "nativeAxes": {
@@ -33,25 +33,30 @@
     "origin": "Centre of the historic museum block above retained sea level 30.18 m"
   },
   "sourceFacts": [
-    "The red-brick museum opened at this location in 1901. The original northern Renaissance building was enlarged in 1914 and rebuilt after war and fire damage.",
-    "Störmer Murphy and Partners completed the distinct modern glass entrance in 2009. The owner signs today’s access at the middle of the glass façade facing Museumstraße.",
-    "The nearby Altonaer Theater and Museumstraße 21 are explicitly separate map features.",
-    "R1174380 has a sixteen-vertex outer footprint, a four-vertex roof opening, and a retained 14 metre height tag."
+    "The museum opened here in 1901 in a brick building with gables. It was enlarged in 1914 and rebuilt after war and fire damage.",
+    "Störmer Murphy and Partners completed the glass entrance hall in 2009.",
+    "The cadastre lists Museumstraße 21 and 23 and Braunschweiger Straße 8 as one cultural building of three storeys.",
+    "Hamburg's open building model puts the highest ridge at 55.5 m above sea level, about 25 m above the pavement, and the flat street roofs at 47.5 m."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_flemish",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -62,7 +67,7 @@
     },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "foundation",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
@@ -78,7 +83,12 @@
     "https://www.openstreetmap.org/relation/1174380",
     "https://www.openstreetmap.org/way/33836835",
     "https://www.openstreetmap.org/way/33836817",
-    "https://www.openstreetmap.org/way/32949884"
+    "https://www.openstreetmap.org/way/32949884",
+    "https://www.govdata.de/suche/daten/3d-gebaudemodell-lod2-de-hamburg",
+    "https://commons.wikimedia.org/wiki/File:Altonaer_Museum_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altonaer_Museum_2014-02-10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altonaer_Museum_am_Platz_der_Republik.jpg",
+    "https://commons.wikimedia.org/wiki/File:Altonaer_Museum_Hamburg.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -90,43 +100,43 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/relation/1174380",
     "orientationPolicy": "approximate-visualization",
-    "note": "2009 glass entry spans the centre of the Museumstraße façade. The open courtyard and independent neighboring blocks follow the contemporaneous retained map."
+    "note": "The entrance hall of 2009 stands at the south end of the mapped front on Museumstraße, next to the head building of 1901. The court and the neighbouring theatre follow the map."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The pavilion heights, brick fenestration, roof furniture, and glazing modules represent the current exterior at city scale.",
-    "The entrance meets the rendered World Explorer approach. The surrounding sidewalks and independent buildings remain native context.",
-    "The internal galleries, displays, roofs of adjoining properties, and changing window graphics are outside the model."
+    "The street front follows photographs. Windows on the rear and court walls are evenly spaced estimates.",
+    "Carved reliefs, the bison heads on the side street and the arched window surrounds are plain shapes.",
+    "Interiors, flags, planting and the square in front are outside the model."
   ],
   "qaCameras": [
     {
       "name": "museumstrasse-front",
       "position": [
-        -30,
-        24,
-        97
+        -20,
+        3.5,
+        84
       ],
       "lookAt": [
-        0,
-        6,
-        11
+        -12,
+        10.5,
+        20
       ],
-      "fov": 45
+      "fov": 60
     },
     {
       "name": "rear-and-inner-court",
       "position": [
-        42,
-        39,
-        -87
+        58,
+        46,
+        -72
       ],
       "lookAt": [
-        3,
-        5,
-        -1
+        -6,
+        6,
+        0
       ],
-      "fov": 48
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -136,59 +146,40 @@
     "errorMeters": 5,
     "surfaces": {
       "brick": {
-        "graph": "brick_flemish",
         "slot": "wall",
+        "graph": "brick",
         "roughness": 0.89
       },
       "stone": {
+        "slot": "trim",
         "graph": "stone_limestone",
-        "slot": "foundation",
         "roughness": 0.9
       },
       "concrete": {
-        "graph": "concrete_panel",
         "slot": "trim",
-        "roughness": 0.85
+        "graph": "concrete_plain",
+        "roughness": 0.86
       },
-      "roof": {
-        "graph": "slate",
+      "tiles": {
         "slot": "roof",
-        "roughness": 0.85,
-        "baseColorFactor": [
-          0.68,
-          0.7,
-          0.7,
-          1
-        ]
+        "graph": "tile_flat",
+        "roughness": 0.88
+      },
+      "flat": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.92
       },
       "metal": {
-        "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.7
+        "graph": "metal_painted",
+        "roughness": 0.68
       },
       "glass": {
-        "localRef": "palette:#72949a",
-        "name": "pale blue-green frontage glazing",
         "slot": "window",
-        "roughness": 0.4,
-        "baseColorFactor": [
-          0.53,
-          0.67,
-          0.72,
-          1
-        ]
-      },
-      "innerGlass": {
-        "localRef": "palette:#415055",
-        "name": "historic deep-set glazing",
-        "slot": "window",
-        "roughness": 0.55,
-        "baseColorFactor": [
-          0.45,
-          0.53,
-          0.55,
-          1
-        ]
+        "localRef": "palette:#ffffff",
+        "metallic": 0.12,
+        "roughness": 0.42
       }
     },
     "authoredLevels": {
@@ -196,59 +187,40 @@
         "export": "buildDistrict",
         "surfaces": {
           "brick": {
-            "graph": "brick_flemish",
             "slot": "wall",
+            "graph": "brick",
             "roughness": 0.89
           },
           "stone": {
+            "slot": "trim",
             "graph": "stone_limestone",
-            "slot": "foundation",
             "roughness": 0.9
           },
           "concrete": {
-            "graph": "concrete_panel",
             "slot": "trim",
-            "roughness": 0.85
+            "graph": "concrete_plain",
+            "roughness": 0.86
           },
-          "roof": {
-            "graph": "slate",
+          "tiles": {
             "slot": "roof",
-            "roughness": 0.85,
-            "baseColorFactor": [
-              0.68,
-              0.7,
-              0.7,
-              1
-            ]
+            "graph": "tile_flat",
+            "roughness": 0.88
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
           },
           "metal": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.7
+            "graph": "metal_painted",
+            "roughness": 0.68
           },
           "glass": {
-            "localRef": "palette:#72949a",
-            "name": "pale blue-green frontage glazing",
             "slot": "window",
-            "roughness": 0.4,
-            "baseColorFactor": [
-              0.53,
-              0.67,
-              0.72,
-              1
-            ]
-          },
-          "innerGlass": {
-            "localRef": "palette:#415055",
-            "name": "historic deep-set glazing",
-            "slot": "window",
-            "roughness": 0.55,
-            "baseColorFactor": [
-              0.45,
-              0.53,
-              0.55,
-              1
-            ]
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.42
           }
         },
         "errorMeters": 2.2
@@ -257,59 +229,40 @@
         "export": "buildStreet",
         "surfaces": {
           "brick": {
-            "graph": "brick_flemish",
             "slot": "wall",
+            "graph": "brick",
             "roughness": 0.89
           },
           "stone": {
+            "slot": "trim",
             "graph": "stone_limestone",
-            "slot": "foundation",
             "roughness": 0.9
           },
           "concrete": {
-            "graph": "concrete_panel",
             "slot": "trim",
-            "roughness": 0.85
+            "graph": "concrete_plain",
+            "roughness": 0.86
           },
-          "roof": {
-            "graph": "slate",
+          "tiles": {
             "slot": "roof",
-            "roughness": 0.85,
-            "baseColorFactor": [
-              0.68,
-              0.7,
-              0.7,
-              1
-            ]
+            "graph": "tile_flat",
+            "roughness": 0.88
+          },
+          "flat": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92
           },
           "metal": {
-            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.7
+            "graph": "metal_painted",
+            "roughness": 0.68
           },
           "glass": {
-            "localRef": "palette:#72949a",
-            "name": "pale blue-green frontage glazing",
             "slot": "window",
-            "roughness": 0.4,
-            "baseColorFactor": [
-              0.53,
-              0.67,
-              0.72,
-              1
-            ]
-          },
-          "innerGlass": {
-            "localRef": "palette:#415055",
-            "name": "historic deep-set glazing",
-            "slot": "window",
-            "roughness": 0.55,
-            "baseColorFactor": [
-              0.45,
-              0.53,
-              0.55,
-              1
-            ]
+            "localRef": "palette:#ffffff",
+            "metallic": 0.12,
+            "roughness": 0.42
           }
         },
         "errorMeters": 1.2
@@ -320,10 +273,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2559,
-    "vertices": 5239,
+    "triangles": 9357,
+    "vertices": 19229,
     "materials": 7,
-    "bytes": 223388,
-    "sha256": "sha256:580ec876241c6509fdcf9fbb5a7d84cae043003c1b7ac3063d1d076badc99d73"
+    "bytes": 808684,
+    "sha256": "sha256:3fd4620fe0787a1bfbaf924eb45f273128911c6b3c283ffa0d67063b64a51ed9"
   }
 }

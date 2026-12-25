@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hassan_tower",
+  "inputHash": "sha256:8c8f4e6773dc69b9e12fa96ea8e9561e57b5065d0be952230b563919721c44ef",
+  "sourceHash": "sha256:281bda92f2dccd04ce817ec64ea4f5d5b6835d1713dec9d4b536e2d8eacca955",
+  "runtimeHash": "sha256:a8b7c03b771be158bd5bc7da182c571865e8b9af734098d18a7e624bb3d29d02",
+  "placementHash": "sha256:6efb55f55fe4871071a850f265388d49253a75c4cd5d0ca0d2c98730b4c6a5e3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hassan-tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hassan-tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 33.43,
+    "groundAtAnchor": 32.52,
+    "siteGrades": [],
+    "planM2": 246,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/253426261",
+          "id": 35184625515093,
+          "areaM2": 241,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.29,
+      "gapP95": 0.33,
+      "gapMax": 0.38,
+      "zeroMin": 0.37,
+      "zeroP50": 0.91,
+      "zeroMax": 1.58,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 33.29,
+      "groundAtAnchor": 32.01,
+      "gapP50": 0.09,
+      "gapMax": 0.73,
+      "zeroMin": 0.63,
+      "zeroP50": 1.29,
+      "zeroMax": 1.93,
+      "floatingRimShare": 0.3
+    }
+  },
+  "notes": "The mapped tower, way/253426261 (241 m2), now goes; the model covers all of it. Overlap 0.98, centers 0.1 m apart, and the square lies on the mapped square, turned as on the map. There is no other building within the plan; the mosque's column field and the mausoleum lie outside it. The platform falls to the north: on the planet terrain the plinth reaches up to 0.83 m into the ground on the south side and ends up to 0.38 m above it along the north side (orange dots). On the regional terrain this gap is up to 0.73 m along the north side (30% of the rim). A plinth about 0.8 m deeper would close it on both."
+}

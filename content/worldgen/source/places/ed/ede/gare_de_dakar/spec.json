@@ -9,36 +9,40 @@
     "longitude": -17.43336484938391,
     "latitude": 14.675603355020316
   },
-  "visualBrief": "A restored pale railway hall with three high front arches, a central clock tower, shallow terracotta hips and long public wings.",
+  "visualBrief": "The railway station of 1914 as restored in 2019: three great arches of cream blocks between two tall pavilions with open loggias, red iron frames, gold tile friezes, white stepped parapets, a clock over the middle, and red tile roofs.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the provisional southeast historic forecourt. Local X follows the main facade line.",
-    "origin": "Retained World Explorer terrain at the outside edge of the entrance steps."
+    "front": "+Z faces the forecourt on the south-east side. +X runs to the right of the front.",
+    "origin": "Middle of the mapped building at the level of the forecourt."
   },
   "sourceFacts": {
     "historicYear": 1914,
-    "clockTower": true,
-    "scope": "Historic envelope excluding architecturally detached 2016+ extension"
+    "restored": 2019,
+    "scope": "The building of 1914. The new terminal behind it is a separate building."
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original metre-scale construction from the mapped plan and openly licensed photographs.",
   "referencePages": [
     "https://next.archnet.org/sites/21992",
     "https://www.openstreetmap.org/way/27294596",
-    "https://mapcarta.com/W1016285866",
-    "https://thematicgo.com/fr-sn/places/gare-de-dakar",
-    "https://whc.unesco.org/en/list/26/maps/"
+    "https://whc.unesco.org/en/list/26/maps/",
+    "https://commons.wikimedia.org/wiki/File:Dakar_railway_station.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gare_Ferroviaire_de_Dakar.jpg",
+    "https://commons.wikimedia.org/wiki/File:SN-dakar-bahnhof.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dakar_railway_station_1991_buvette.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dakar-Gare.JPG",
+    "https://commons.wikimedia.org/wiki/File:Central_railway_station_by_Serdiuk.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -17.43335508822312,
-      14.675585484264083
+      -17.43336484938391,
+      14.675603355020316
     ],
-    "heading": 0.4861,
+    "heading": 0.4891,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/27294596",
     "sourceDocument": "site-reference.json",
-    "note": "The exact historic train station way W27294596 is separate from the broader W1016285866 TER station locator and from the harbor Gare Maritime. Its nine-node building ring sets the position and envelope. Terrace, rail-side extension gap and grade need native review."
+    "note": "The U-shaped plan lies on way 27294596 with its open side to the tracks. The front meets the forecourt."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,12 +54,12 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "pale": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.94
+            "roughness": 0.92
           },
-          "stone": {
+          "block": {
             "slot": "trim",
             "graph": "stone_sandstone",
             "roughness": 0.93
@@ -63,17 +67,17 @@
           "tile": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.89
+            "roughness": 0.88
           },
-          "plinth": {
+          "paint": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.94
+            "graph": "metal_painted",
+            "roughness": 0.62
           },
           "glass": {
-            "slot": "wall",
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.46
+            "roughness": 0.5
           }
         }
       },
@@ -81,12 +85,12 @@
         "export": "buildStreet",
         "errorMeters": 1,
         "surfaces": {
-          "pale": {
+          "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
-            "roughness": 0.94
+            "roughness": 0.92
           },
-          "stone": {
+          "block": {
             "slot": "trim",
             "graph": "stone_sandstone",
             "roughness": 0.93
@@ -94,17 +98,17 @@
           "tile": {
             "slot": "roof",
             "graph": "tile_ceramic",
-            "roughness": 0.89
+            "roughness": 0.88
           },
-          "plinth": {
+          "paint": {
             "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.94
+            "graph": "metal_painted",
+            "roughness": 0.62
           },
           "glass": {
-            "slot": "wall",
+            "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.46
+            "roughness": 0.5
           }
         }
       }
@@ -113,85 +117,100 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "This is the historic station building. The modern detached TER station extension, rail platforms, tracks and the harbor terminal stay separate.",
-    "The main envelope uses mapped dimensions. Clock tower height, relief tiles and roof profile are approximate."
+    "Heights are measured on one straight-on photograph against the mapped width, good to about 3 percent.",
+    "The restored platform side is not shown by an open photograph. It follows a picture of 1991.",
+    "The new terminal, the platforms, the tracks and the harbour station stay separate."
   ],
   "qaCameras": [
     {
-      "name": "historic-station-frontage",
+      "name": "forecourt-front",
       "position": [
-        21,
-        13,
-        55
+        -9,
+        1.8,
+        46
       ],
       "lookAt": [
         0,
-        9,
-        4
+        6.6,
+        8
+      ],
+      "fov": 56
+    },
+    {
+      "name": "clock-and-arches",
+      "position": [
+        -9,
+        2,
+        31
+      ],
+      "lookAt": [
+        1,
+        7,
+        13
+      ],
+      "fov": 50
+    },
+    {
+      "name": "left-pavilion",
+      "position": [
+        -32,
+        3,
+        33
+      ],
+      "lookAt": [
+        -17,
+        7.6,
+        11
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roofs",
+      "position": [
+        30,
+        24,
+        38
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
       ],
       "fov": 52
     },
     {
-      "name": "clock-and-three-arches",
+      "name": "platform-side",
       "position": [
-        -11,
-        7,
-        32
-      ],
-      "lookAt": [
-        0,
+        -13,
         10,
-        10
-      ],
-      "fov": 65
-    },
-    {
-      "name": "roof-and-side-wings",
-      "position": [
-        44,
-        40,
-        31
+        -46
       ],
       "lookAt": [
-        0,
-        8,
-        0
+        2,
+        5.5,
+        -4
       ],
-      "fov": 53
-    },
-    {
-      "name": "rail-side-envelope",
-      "position": [
-        -43,
-        36,
-        -37
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 53
+      "fov": 55
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    48.91999816894531,
-    20.87000012397766,
-    30.24000072479248
+    50,
+    17.729999542236328,
+    29.43000030517578
   ],
   "actualBounds": {
     "min": [
-      -24.459999084472656,
-      -1.9500000476837158,
-      -13.880000114440918
+      -25,
+      -3,
+      -14.329999923706055
     ],
     "max": [
-      24.459999084472656,
-      18.920000076293945,
-      16.360000610351562
+      25,
+      14.729999542236328,
+      15.100000381469727
     ]
   },
   "sharedSurfaces": [
@@ -211,16 +230,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1452,
-    "vertices": 3094,
+    "triangles": 12254,
+    "vertices": 24680,
     "materials": 5,
-    "bytes": 132072,
-    "sha256": "sha256:6c1e21b4d6de6d36cf4567fb423f51056a8779c55147ebd6a1b10586b9967c6e"
+    "bytes": 1038760,
+    "sha256": "sha256:5a277a072f19301c2f59de1fde1a9fa0c5afab2867006dfb96e09dba25bd74d9"
   }
 }

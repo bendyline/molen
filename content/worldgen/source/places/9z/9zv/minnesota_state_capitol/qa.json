@@ -1,0 +1,159 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.minnesota_state_capitol",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:ef2b8ad3203a2f340c6a040d02a2e361765cb579878f7102f86d0363b174827f",
+  "sourceHash": "sha256:ca5a6b9e0c47ac37efc99fed4c4d55f9207550a14027713c0912181043a77841",
+  "runtimeHash": "sha256:52e46d2bc22a389986269a23cf70d0767fec4ad0afc04fd66f86dc660822b149",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0c308c6be659da5b18248b0bb96e220db531459985b1b9fd12eab9bc9d4cbdd5",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-front-and-quadriga.png",
+      "shots/east-end-and-steps.png",
+      "shots/dome-and-gilded-horses.png",
+      "shots/north-wing.png"
+    ],
+    "notes": "Preview and the four spec cameras show the white wings with paired pilasters and columns, three rows of windows over a granite base, the south front with three doors, three deep arches, attic and gilded horses, the ribbed dome with two rings of round dormers on its drum with paired columns and pinnacles, the lantern with gold spire and ball, and the open colonnade of the east end. No holes or flicker seen."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:25c7d72562630ffbe5ba04ecd5440170fb2a2feda43e37daef00decc0f734b43",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-front-and-quadriga.png",
+      "shots/shared/east-end-and-steps.png",
+      "shots/shared/dome-and-gilded-horses.png",
+      "shots/shared/north-wing.png"
+    ],
+    "notes": "Shared marble, limestone and granite keep the pale upper floors apart from the gray-brown base. Red roof tiles, dark round roofs with a green band and glass stay distinct, and window bars are thin."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:cf3c246462b0fe535d7d9e926401e44ef1b19f1e3b1724ef6564e66966e2dad4",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-front-and-quadriga.png",
+      "medium-fi/east-end-and-steps.png",
+      "medium-fi/dome-and-gilded-horses.png",
+      "medium-fi/north-wing.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late afternoon the block frames keep dome, drum, horses, arches, window rows and round roofs. The skyline level turns the window rows into pale bands and drops the pilasters; dome, drum, horses, wings and roofs keep their place and color."
+  },
+  "captureReportHash": "sha256:0c308c6be659da5b18248b0bb96e220db531459985b1b9fd12eab9bc9d4cbdd5",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Capitol with its outside stairs on four sides and the balustrade of the south terrace",
+    "notes": "Compared with the named photographs from the same viewpoints: number and rows of windows, doors, arches, columns, attic, buttresses, ribs, dormers, lantern and end colonnade agree. Nearly all roofs agree with the 2022 lidar within about 0.3 m, and the ball stands 68 m above the south drive as in the mapped height of 223 ft."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap outline and parts, public-domain USGS lidar and NAIP, and openly licensed Flickr photographs, each with link and licence in the open review."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:9ea1d01c41f0480000d620ba00ad25e8078cb9d0d5a27155f36e3719bf3fa213",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:2a3c42507274a98c94a95d28c8ecd131030939195e98e4fb88dedf447b6ce5c9",
+        "bytes": 72132,
+        "gzipBytes": 12345,
+        "triangles": 930,
+        "cpuBytes": 70776,
+        "gpuBytes": 70776,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:eca5dd5410aa343a74e6c9a5d3027d7d97fb5c395d4fde9dc8c6a8c39e3fa0a9",
+        "bytes": 318776,
+        "gzipBytes": 55213,
+        "triangles": 3979,
+        "cpuBytes": 310292,
+        "gpuBytes": 310292,
+        "errorMeters": 2,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2d42845c854723f706f8f858a829ed04f9a3786a0a71dec2063ac407977d67e4",
+        "bytes": 1434864,
+        "gzipBytes": 257530,
+        "triangles": 15958,
+        "cpuBytes": 1431120,
+        "gpuBytes": 1431120,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2d42845c854723f706f8f858a829ed04f9a3786a0a71dec2063ac407977d67e4",
+        "bytes": 1434864,
+        "gzipBytes": 257530,
+        "triangles": 15958,
+        "cpuBytes": 1431120,
+        "gpuBytes": 1431120,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/dome-and-gilded-horses.png, medium-fi/street-noon-high.png, shots/shared/east-end-and-steps.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The six marble statues, reliefs, eagles and carved capitals are reduced to plain shapes; balusters are shown as flat fields.",
+    "Windows and doors on the north side and round the north wing are estimates, because no open photograph of them was found."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:ef2b8ad3203a2f340c6a040d02a2e361765cb579878f7102f86d0363b174827f",
+    "sourceHash": "sha256:ca5a6b9e0c47ac37efc99fed4c4d55f9207550a14027713c0912181043a77841",
+    "runtimeHash": "sha256:52e46d2bc22a389986269a23cf70d0767fec4ad0afc04fd66f86dc660822b149",
+    "placementHash": "sha256:65e3005f118adcec65f7f5ed70b9059d58ffbc3e000af5412e73b7104b917083",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "minnesota.state.capitol",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:0552075fa729c40ef734b657d4cf5651983ff43067bab232189b70e055deec2f",
+    "notes": "The walls lie on way 927276507; the overlap is 0.791 because the four stairs, which the map leaves out, count as model outside the outline, and the plan shows walls, dome and both round roofs on the mapped lines. The terrain tiles are 1.5 m above the lidar ground under the dome, so elevation -1.4 brings level 0 to 268.5 m. After that no part of the rim floats and level 0 lies 0.4 m above the terrain at the median. No generic building is left inside; three walks cross only the stairs or run in a tunnel."
+  }
+}

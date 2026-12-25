@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_06",
-  "inputHash": "sha256:b1400bb002ebd8f30a6374a1fc89e2c62a39b50b1886e9ed8c5b1ef5c93f2159",
+  "inputHash": "sha256:f1556c17dd83e3a0b2af8e70e5296ba52b28a7d726e6525969c29a87ec865bf9",
+  "sourceHash": "sha256:8c627b1d9ab7168a9ba0ca19506b8157978038880e16f9e4320469725cf553ca",
+  "runtimeHash": "sha256:f40778dbb688ecca9f6fa07c13be13b37fa0b2df463567975e134caf7d455c20",
   "placementHash": "sha256:224203ee3c94df55343e421f1c3a98d9d135ea4b318fa6a2b3ba9202989a8731",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.06",
@@ -136,5 +138,74 @@
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
     "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.06",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.06",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -58.3,
+    "baseElevation": 0,
+    "groundAtAnchor": 1.21,
+    "siteGrades": [],
+    "planM2": 2614,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184844573953,
+        "osm": "way/472485121",
+        "kind": "motorway",
+        "level": "bridge",
+        "insideM": 28
+      },
+      {
+        "id": 35185063909914,
+        "osm": "way/691821082",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 21
+      }
+    ],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 4.2,
+      "gapP95": 6.39,
+      "gapMax": 6.6,
+      "zeroMin": -4.39,
+      "zeroP50": -1.24,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.83
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 0,
+      "groundAtAnchor": 1.21,
+      "gapP50": 4.43,
+      "gapMax": 6.66,
+      "zeroMin": -3.96,
+      "zeroP50": -1.21,
+      "zeroMax": -0.08,
+      "floatingRimShare": 0.83
+    }
+  },
+  "notes": "Plan opened: the ramp leaves the flat shore at 0.31 m, 0.2 m over the ground, crosses the secondary road 691821082 with 4.0 m of room and joins main_02 at 10.32 m, 0.01 m from its deck and without a gap. It had 1.5 m over that road before. It keeps within 0.27 m of way 638776008. The seven piers stand in the ground, none of them in a road. Over its last 67 m the ramp runs into the outline of main_02, 1.3 m lower at the beginning of that stretch, and ends level in the middle of that deck, as the mapped line does."
 }

@@ -9,7 +9,7 @@
     "longitude": 55.300367325,
     "latitude": 25.23545595
   },
-  "visualBrief": "Two tall gold-clad rhomboidal piers, a wide empty center, a glazed skybridge, low gallery podium and bronze ring ornament on the bright panels.",
+  "visualBrief": "A giant picture frame around an empty opening. One section runs around all four sides and meets in mitered corners: a flat gold outer border, a band of golden rings that slopes inward and a narrow gold inner border. The band is glazed on the sky bridge and on the low gallery between the feet. Each outer flank has two ring bands beside a blue glass strip, and a small vestibule projects at the rear.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -50,16 +50,16 @@
     "errorMeters": 5,
     "surfaces": {
       "cladding": {
-        "graph": "metal_stainless",
+        "graph": "metal_painted",
         "slot": "wall",
-        "roughness": 0.47,
-        "metallic": 0.63
+        "roughness": 0.5,
+        "metallic": 0.18
       },
       "ornament": {
-        "graph": "metal_bronze_cast",
+        "localRef": "palette:#ffffff",
         "slot": "trim",
-        "roughness": 0.55,
-        "metallic": 0.62
+        "roughness": 0.62,
+        "metallic": 0.12
       },
       "base": {
         "graph": "stone_limestone",
@@ -68,17 +68,17 @@
         "metallic": 0
       },
       "roof": {
-        "graph": "metal_stainless_beadblasted",
+        "graph": "metal_painted",
         "slot": "roof",
-        "roughness": 0.68,
-        "metallic": 0.38
+        "roughness": 0.7,
+        "metallic": 0.08
       },
       "glazing": {
         "localRef": "palette:#ffffff",
         "name": "cool observation glazing",
         "slot": "window",
-        "roughness": 0.22,
-        "metallic": 0.18
+        "roughness": 0.24,
+        "metallic": 0.16
       }
     },
     "authoredLevels": {
@@ -87,16 +87,16 @@
         "errorMeters": 2,
         "surfaces": {
           "cladding": {
-            "graph": "metal_stainless",
+            "graph": "metal_painted",
             "slot": "wall",
-            "roughness": 0.47,
-            "metallic": 0.63
+            "roughness": 0.5,
+            "metallic": 0.18
           },
           "ornament": {
-            "graph": "metal_bronze_cast",
+            "localRef": "palette:#ffffff",
             "slot": "trim",
-            "roughness": 0.55,
-            "metallic": 0.62
+            "roughness": 0.62,
+            "metallic": 0.12
           },
           "base": {
             "graph": "stone_limestone",
@@ -105,17 +105,17 @@
             "metallic": 0
           },
           "roof": {
-            "graph": "metal_stainless_beadblasted",
+            "graph": "metal_painted",
             "slot": "roof",
-            "roughness": 0.68,
-            "metallic": 0.38
+            "roughness": 0.7,
+            "metallic": 0.08
           },
           "glazing": {
             "localRef": "palette:#ffffff",
             "name": "cool observation glazing",
             "slot": "window",
-            "roughness": 0.22,
-            "metallic": 0.18
+            "roughness": 0.24,
+            "metallic": 0.16
           }
         }
       }
@@ -124,8 +124,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "review-in-geometry-review.md",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "The entrance apron level is a photographic reconstruction referenced to the native renderer fountain datum. The surrounding terrain remains generalized."
+    "Medium-fi exterior. Border and band widths were measured in open photographs of the southwest face and of the northwest flank; the opposite sides repeat them.",
+    "The ring pattern is simplified to a regular row of three ring sizes, without the irregular links between them.",
+    "The vestibule doors and the entrance apron level come from an earlier review and are not shown in an open photograph. The surrounding terrain remains generalized."
   ],
   "qaCameras": [
     {
@@ -174,7 +175,7 @@
   "size": [
     93,
     150,
-    19.000000476837158
+    18.920000076293945
   ],
   "actualBounds": {
     "min": [
@@ -185,23 +186,18 @@
     "max": [
       46.5,
       150,
-      7.53000020980835
+      7.449999809265137
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -211,10 +207,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8034,
-    "vertices": 16068,
+    "triangles": 14284,
+    "vertices": 28568,
     "materials": 5,
-    "bytes": 678108,
-    "sha256": "sha256:d24a3b7fd90839d3fe08b65ccebadb67486b900391d2f3d86e9965cc48287595"
+    "bytes": 1202976,
+    "sha256": "sha256:4ed8d4c00ec73a673f8f260c9af0262c5ce9a3015602d57870fac1b79ac1ccce"
   }
 }

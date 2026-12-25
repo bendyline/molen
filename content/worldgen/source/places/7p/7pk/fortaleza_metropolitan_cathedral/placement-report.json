@@ -1,0 +1,137 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.fortaleza_metropolitan_cathedral",
+  "inputHash": "sha256:ca81166555bfe2eb180640c78b6b36d9d7642fad85e4599c9daf0ca502e52582",
+  "sourceHash": "sha256:463d0df972f4b01d08de2f806f56704782ceabf07e0d00c41ea9f9ff167d7761",
+  "runtimeHash": "sha256:c504dd9e48fe695bee44456069be0e7e89f572a16370545f247c223e3d686ba5",
+  "placementHash": "sha256:3283a27e5835163d93f4d247b18bfd8fa6562e21fedb390b2b9dc649fbf10865",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "fortaleza.metropolitan.cathedral",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "fortaleza.metropolitan.cathedral",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -105.4,
+    "baseElevation": 14.3,
+    "groundAtAnchor": 13.62,
+    "siteGrades": [
+      "Fortaleza Metropolitan Cathedral, church yard and the streets round it"
+    ],
+    "planM2": 3810,
+    "footprint": {
+      "mappedIdentity": "way/1170435911",
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 4.5,
+      "buildings": [
+        {
+          "osm": "way/1170435911",
+          "id": 35185542524743,
+          "areaM2": 3363,
+          "covered": 0.98
+        },
+        {
+          "osm": "relation/15829056",
+          "id": 52776573962304,
+          "areaM2": 1349,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170436079",
+          "id": 35185542524911,
+          "areaM2": 892,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170435486",
+          "id": 35185542524318,
+          "areaM2": 263,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170435742",
+          "id": 35185542524574,
+          "areaM2": 260,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170435878",
+          "id": 35185542524710,
+          "areaM2": 176,
+          "covered": 1
+        },
+        {
+          "osm": "way/683622347",
+          "id": 35185055711179,
+          "areaM2": 73,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170436315",
+          "id": 35185542525147,
+          "areaM2": 71,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170435318",
+          "id": 35185542524150,
+          "areaM2": 87,
+          "covered": 0.54
+        },
+        {
+          "osm": "way/1170435308",
+          "id": 35185542524140,
+          "areaM2": 81,
+          "covered": 0.56
+        },
+        {
+          "osm": "way/1170435943",
+          "id": 35185542524775,
+          "areaM2": 35,
+          "covered": 1
+        },
+        {
+          "osm": "way/1170435810",
+          "id": 35185542524642,
+          "areaM2": 30,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.31,
+      "gapP95": -5.94,
+      "gapMax": -5.87,
+      "zeroMin": 0.17,
+      "zeroP50": 0.69,
+      "zeroMax": 1.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 14.3,
+      "groundAtAnchor": 13.62,
+      "gapP50": -6.31,
+      "gapMax": -5.87,
+      "zeroMin": 0.17,
+      "zeroP50": 0.69,
+      "zeroMax": 1.13,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading fit: the plan covers 98 percent of mapped way 1170435911 with an overlap of 0.847, and the front steps, which the map leaves out, make up most of the area outside the mapped line. The entrance looks 15.4 degrees north of west on the square, no street or path crosses the model, and no mapped block stays inside it. The city's contour lines of 2016 put the square before the steps between 14 and 15 m and the church yard at 13 to 14 m, so the model's zero went down from 20.5 to 14.3 m and a site grade lays that ground; before, both open terrains raised a hill of up to 31 m here. The ground now lies 0.2 m under the zero at the front and up to 1.1 m at the back, where the dark base shows more of its height. The base reaches at least 5.9 m into the ground on both terrains and nothing floats. Streets farther out still follow the open terrain, which is several meters too high, and climb to it over 60 m."
+}

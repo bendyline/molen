@@ -3,7 +3,7 @@
   "title": "Nilton Santos Olympic Stadium",
   "category": "stadium",
   "wikidataId": "Q17489",
-  "visualBrief": "Four long white suspension arches over a shallow canopy and oval concrete stands, with a blue running track, green pitch, three concourses and west public stair.",
+  "visualBrief": "Four long white steel arches on eight free-standing concrete drums carry a pale ring of roof that is high over the two side stands and low over the open ends. Behind raked concrete frames lie blue seats, a blue running track and a green pitch; two round ramps and a stair stand on the west side.",
   "axes": {
     "up": "+Y up",
     "longitudinal": "+X follows the pitch axis toward Rua das Oficinas",
@@ -22,7 +22,15 @@
       105,
       68
     ],
-    "athleticsLanes": 9
+    "athleticsLanes": 9,
+    "columnCount": 8,
+    "photographicHeightsMeters": {
+      "columnTop": 35,
+      "sideArchCrown": 65.8,
+      "endArchCrown": 58,
+      "roofEdgeOverSideStands": 36,
+      "roofEdgeOverOpenEnds": 23.6
+    }
   },
   "geographic": {
     "status": "preview",
@@ -34,11 +42,12 @@
     "groundModelY": 0,
     "elevationMeters": 24.112,
     "source": "https://www.openstreetmap.org/relation/2339171",
-    "note": "The actual football-pitch center and bearings align four suspension arches and three concourse ramps. The oval practice grounds and rail station keep their independent map geometry."
+    "note": "The mapped pitch center and its bearing set position and heading; the four arches, two round ramps, west landing and the east and north platforms then fall on their mapped outlines. The oval practice grounds and rail station keep their independent map geometry."
   },
   "limitations": [
-    "The four painted steel arches, canopy, color accents and concrete drums are estimated using public engineering material, operator specifications and photographs. North and east sector footprints and roof patterns remain exterior medium-fi approximations. The roof edge is a superellipse fitted to the OpenStreetMap relation 2339171 outer ring, with the outer wall 3 m inside it; the ramp drums and concourse decks fill OSM building parts 11385220, 11385221 and 11385223; the west landing fills part 11385222, with a generic 20-tread stair in front.",
-    "The main athletic bowl, west stair and three attached ramps were reviewed with the surrounding station and practice fields retained. Sponsor art and discrete interior seating are outside scope."
+    "Heights come from camera fits to two open photographs that share one assumption, column tops 35 m above the pitch; the true scale may differ by a few meters. The lattice legs, struts and edge truss are simplified in number.",
+    "Roof edge and roof opening follow OpenStreetMap relation 2339171. The ramp drums, the west landing and the east and north platforms fill its building parts 11385220 to 11385224; the platforms carry plain parapets, and the west stair is generic.",
+    "The south end has an entrance platform with ramps in the 2008 site plan and the 2025 photograph that the map does not outline; it is not modeled. Boards, score screens, lettering and single seats are outside scope."
   ],
   "documents": [
     "geometry-review.md",
@@ -46,13 +55,13 @@
   ],
   "preview": {
     "position": [
-      222,
-      183,
-      227
+      -222,
+      150,
+      -227
     ],
     "lookAt": [
       0,
-      16,
+      14,
       0
     ],
     "fov": 43
@@ -61,16 +70,44 @@
     {
       "name": "four-arches",
       "position": [
-        160,
-        51,
-        162
+        -214,
+        24,
+        -251
       ],
       "lookAt": [
         0,
-        29,
+        22,
         0
       ],
       "fov": 48
+    },
+    {
+      "name": "south-end",
+      "position": [
+        -222,
+        7.6,
+        56
+      ],
+      "lookAt": [
+        -135,
+        28,
+        7
+      ],
+      "fov": 50
+    },
+    {
+      "name": "bowl-interior",
+      "position": [
+        0,
+        27.5,
+        -101
+      ],
+      "lookAt": [
+        0,
+        14,
+        40
+      ],
+      "fov": 75
     },
     {
       "name": "track-and-canopy",
@@ -85,20 +122,6 @@
         0
       ],
       "fov": 57
-    },
-    {
-      "name": "concrete-end-stand",
-      "position": [
-        167,
-        12,
-        24
-      ],
-      "lookAt": [
-        -9,
-        23,
-        0
-      ],
-      "fov": 50
     }
   ]
 }

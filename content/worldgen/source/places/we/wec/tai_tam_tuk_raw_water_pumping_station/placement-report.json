@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station",
+  "inputHash": "sha256:89127679498117ea3ee3292b0c62f36f0e04b4ef1b3f7e3afa90cf253bfebd06",
+  "sourceHash": "sha256:18f301780c8be286928e2621d48746635176de0944f515924c4926608a9a654d",
+  "runtimeHash": "sha256:819bdbbcb8b38f0cccd9e69a969c52e845a19d58dc85bf40b2176e630c9cbc61",
+  "placementHash": "sha256:c87fe5cb42b2a8e881a8cf857bd7ff590133b12afd749a966c511452105452e9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "tai-tam-tuk-raw-water-pumping-station",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "tai-tam-tuk-raw-water-pumping-station",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 4.2,
+    "baseElevation": 18.87,
+    "groundAtAnchor": 18.87,
+    "siteGrades": [],
+    "planM2": 1448,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.938,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/447991538",
+          "id": 35184820080370,
+          "areaM2": 1421,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.73,
+      "gapP95": -2.34,
+      "gapMax": -2.04,
+      "zeroMin": -4.99,
+      "zeroP50": -0.07,
+      "zeroMax": 4.63,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 16.83,
+      "groundAtAnchor": 16.83,
+      "gapP50": -6.71,
+      "gapMax": -2.27,
+      "zeroMin": -3.62,
+      "zeroP50": -0.04,
+      "zeroMax": 4.4,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The setting takes away way 447991538 (1,421 m2), the mapped engine hall with its rear wing. The model lies on it with an overlap of 0.938 and a centre offset of 0.7 m; the staff quarters to the west stay and no way crosses the plan. The base reaches the ground everywhere, at least 2 m deep. Pending because the slope of the open terrain runs through the works yard: the rear wing, whose eaves are 1.6 to 2.2 m over the base, has ground of 3.1 to 5.0 m around it, so only its roof comes out, and in front of the engine hall the ground lies 4 m too low, so a strip of plain foundation shows. The official ground model shows the yard north and west of the hall level at 8 m above datum, with the hill beginning behind the rear wing."
+}

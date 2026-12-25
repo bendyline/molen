@@ -1,0 +1,105 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.isfahan_city_center_mall",
+  "inputHash": "sha256:ab9508884e0b638a2b03d2521a8bf25423bc9b1b72dfae16cec7a4faf0eeed9a",
+  "sourceHash": "sha256:11b9234cc7c663f80c012976d344e651fb260cfd07d349a7efd5136c405a070d",
+  "runtimeHash": "sha256:f6c8ff1a6955a9a72034b370be6d9ccfcf202f5291712d65e84dd26b67230b47",
+  "placementHash": "sha256:c93387e0ffef7af048d2179efaed7355c63534fb2990165202291012b719d5f8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "isfahan.city.center.mall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "isfahan.city.center.mall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 16.5,
+    "baseElevation": 1589.25,
+    "groundAtAnchor": 1590.79,
+    "siteGrades": [],
+    "planM2": 57216,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.981,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/194432899",
+          "id": 35184566521731,
+          "areaM2": 56119,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184796569425,
+        "osm": "way/424480593",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184888938325,
+        "osm": "way/516849493",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 84
+      },
+      {
+        "id": 35185110985276,
+        "osm": "way/738896444",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 54
+      },
+      {
+        "id": 35184914523805,
+        "osm": "way/542434973",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 572
+      },
+      {
+        "id": 35184914523805,
+        "osm": "way/542434973",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 237
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -14.34,
+      "gapP95": -11.4,
+      "gapMax": -10.95,
+      "zeroMin": -7.68,
+      "zeroP50": -0.09,
+      "zeroMax": 3.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1589.25,
+      "groundAtAnchor": 1590.11,
+      "gapP50": -14.47,
+      "gapMax": -10.77,
+      "zeroMin": -8.06,
+      "zeroP50": -0.22,
+      "zeroMax": 3.48,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Walls follow the mapped outline with the court (overlap 0.981, centres 0.6 m apart). The ground falls from 7.7 m above the model zero at the northwest corner to 3.3 m below it in the court; the stone base and the footing follow, at least 10.9 m deep. Short ends of mapped service roads and a parking tunnel run into or below the walls, as the map draws them; no other building lies inside."
+}

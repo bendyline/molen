@@ -1,6 +1,6 @@
 # Madison Square Garden
 
-The round arena over Pennsylvania Station as it stands since its 2011-2013 renovation: a drum of forty-eight bays of tan ribbed precast panels between grey piers, the white compression ring of the cable roof standing clear of the wall on its struts, the brown roof with its center well inside a ring of cooling machinery, four dark glass stair towers on the diagonals with their large screens and the Pennsylvania Station entrances, and the limestone theater block with its curved glass storeys toward Eighth Avenue. Two Penn Plaza and the lobby joining it are separate buildings and are not part of the model.
+The round arena over Pennsylvania Station as it stands since its 2011-2013 renovation: a drum of forty-eight bays of brown aggregate panels with pale ribs between recessed grey piers, the white compression ring of the cable roof standing clear of the wall on its struts, the brown roof with its center well inside a ring of cooling machinery, four dark glass stair towers on the diagonals with their large screens and the Pennsylvania Station entrances, and the limestone theater block with its curved glass storeys toward Eighth Avenue. Two Penn Plaza and the lobby joining it are separate buildings and are not part of the model.
 
 ## Dimensions and sources
 
@@ -19,7 +19,7 @@ The round arena over Pennsylvania Station as it stands since its 2011-2013 renov
 
 ## Limitations
 
-- Panel width follows from forty-eight equal bays round the mapped circle; the ribs of each panel are simplified to eleven.
+- Panel width follows from forty-eight equal bays round the mapped circle; each panel has nine strips between its ribs, as counted in a photograph.
 - Storey heights of the theater block and glass shoulders are read from photographs and scaled between the mapped part heights.
 - Screens show plain colored fields instead of advertising, and the sign wording is set in a simple stroke alphabet.
 - The east side, hidden behind Two Penn Plaza, is drawn from the mapped outline only. The lobby joining the two buildings is left to the map.

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.armenian_cathedral_of_lviv",
+  "inputHash": "sha256:c1e5d32144e55306102949c12de081633c6336d80778e47543c8b10b42b39e29",
+  "sourceHash": "sha256:8f9397049d70943940242b146b075a6c17739ad96a71fd1b369e4920b371c4da",
+  "runtimeHash": "sha256:1f0978726d08e92b2f6bc3b04f4eaf478c052f5172066b238e1b3dfa358cb35d",
+  "placementHash": "sha256:c6d1d4bdf5a6172e5769239e96969611551d4dc3db2750bcba9221dc604ac022",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "armenian-cathedral-of-lviv",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "armenian-cathedral-of-lviv",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 1.5,
+    "baseElevation": 287.57,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 287.11,
+    "siteGrades": [],
+    "planM2": 627,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.883,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "way/179437775",
+          "id": 35184551526607,
+          "areaM2": 661,
+          "covered": 0.91
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.64,
+      "gapP95": -1.12,
+      "gapMax": -1.08,
+      "zeroMin": -1.32,
+      "zeroP50": 0.21,
+      "zeroMax": 0.77,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 287.66,
+      "groundAtAnchor": 287.13,
+      "gapP50": -1.59,
+      "gapMax": -0.55,
+      "zeroMin": -1.59,
+      "zeroP50": 0.26,
+      "zeroMax": 1.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Plan looked at before and after the change. The church covers its mapped outline (way 179437775) with overlap 0.883 and an offset of 1.7 m; the difference is the rounded apses, which the map draws as a plain east end, and the arcade side faces the courtyard to the south. The mapped block stood inside the model because the record removed nothing. It now sets replaceFootprint, and the viewer removes exactly this one building; the separate bell tower and the houses around stay. The ground lies between 1.3 m above and 0.8 m below the model zero. The walls reach 1.85 m down and stay buried by at least 1.08 m, or 0.55 m on the regional terrain. No mapped road runs through the plan."
+}

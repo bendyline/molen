@@ -21,6 +21,17 @@ const outline=[
  [13.57,10.82],[-16.25,9.40],[-16.44,6.25],[-21.88,6.52],[-21.81,-5.98],
  [-16.59,-6.43],[-16.19,-9.88],[16.60,-9.88],[16.86,3.66],[13.50,3.67],
 ];
+/** The outline moved outward by `reach`, corner by corner. */
+function grown(reach){
+ return outline.map(([x,z],i)=>{
+  const [ax,az]=outline[(i+outline.length-1)%outline.length],[bx,bz]=outline[(i+1)%outline.length];
+  const a=Math.hypot(x-ax,z-az),b=Math.hypot(bx-x,bz-z);
+  // Along this ring the outside lies at (dz, -dx).
+  const [n,m]=[[(z-az)/a,(ax-x)/a],[(bz-z)/b,(x-bx)/b]];
+  const share=reach/(1+n[0]*m[0]+n[1]*m[1]);
+  return [x+(n[0]+m[0])*share,z+(n[1]+m[1])*share];
+ });
+}
 function prism(out,slot,input,bottom,top,color){
  const ring=input.slice();
  const signedArea=ring.reduce((sum,p,i)=>sum+p[0]*ring[(i+1)%ring.length][1]-p[1]*ring[(i+1)%ring.length][0],0);
@@ -52,19 +63,21 @@ function window(out,a,b,t,y,h,w){
  const x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;
  const n=[dz,0,-dx];
  const at=(d,y,push=0)=>[x+dx*d+n[0]*push,y,z+dz*d+n[2]*push];
- const panel=[at(-w/2,y,.027),at(-w/2,y+h,.027),at(w/2,y+h,.027),at(w/2,y,.027)];
+ const panel=[at(-w/2,y,.05),at(-w/2,y+h,.05),at(w/2,y+h,.05),at(w/2,y,.05)];
  if(normalFor(...panel.slice(0,3)).reduce((s,v,i)=>s+v*n[i],0)<0)panel.reverse();
  quad(out,'glass',panel,n,glass);
- const lintel=[at(-w/2-.14,y+h-.05,.052),at(w/2+.14,y+h-.05,.052),at(w/2+.14,y+h+.11,.052),at(-w/2-.14,y+h+.11,.052)];
+ const lintel=[at(-w/2-.14,y+h-.05,.1),at(w/2+.14,y+h-.05,.1),at(w/2+.14,y+h+.11,.1),at(-w/2-.14,y+h+.11,.1)];
  if(normalFor(...lintel.slice(0,3)).reduce((s,v,i)=>s+v*n[i],0)<0)lintel.reverse();
  quad(out,'trim',lintel,n,shade);
 }
 function build(out,detail){
- prism(out,'stone',outline,-4.35,.43,stone);
- prism(out,'plaster',outline,.42,5.84,cream);
- prism(out,'plaster',outline,2.95,3.13,rgb('bcab8f'));
- roof(out,-.35,-.20,15.69,9.42,5.71,5.64,true,brick);
- roof(out,-19.10,.10,2.66,6.02,5.71,2.5,false,darkBrick);
+ prism(out,'stone',grown(.05),-4.35,.43,stone);
+ prism(out,'plaster',outline,.4,5.6,cream);
+ prism(out,'plaster',grown(.07),2.95,3.13,rgb('bcab8f'));
+ // Eaves a hand outside the walls; the two side bays have lower roofs of their own.
+ roof(out,-1.35,.42,15.35,10.5,5.71,5.64,true,brick);
+ roof(out,-19.10,.27,3.05,6.5,5.71,2.5,false,darkBrick);
+ roof(out,14.55,-3.1,2.6,7.05,5.71,2.5,false,darkBrick);
  // Front edge slopes slightly in plan. Align the doorway to that actual edge.
  window(out,outline[0],outline[1],.455,.45,2.89,4.68);
  box(out,'stone',[-3.45,-.79,9.8],[3.46,.43,11.15],stone);

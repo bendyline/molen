@@ -4,169 +4,137 @@
   "inputHash": "sha256:8762ddbd8eaf7d3ade6ef6b6ee4ea0802a0bb72c4e9e43cd7607409111f603cc",
   "sourceHash": "sha256:be1cf9e1504a627909ea7cb35619e244a33441921c1cd491726f3e4c086a3c4f",
   "runtimeHash": "sha256:44527df603b89cfbc58368d035fe2d4d685ba45c49100fd5d807a890195594f3",
-  "placementHash": "sha256:2728e8ee26d60ce8c557a870cbcd13b65510a3a5e3758155e44fbf1493d0726c",
+  "placementHash": "sha256:5c930509f8f339d821cc37df71836a85da53f88cc5478da76ebc1fda8a638acd",
   "reviewedOn": "2026-12-24",
-  "reviewedBy": "Codex",
+  "reviewedBy": "Claude",
   "status": "passed",
   "placementId": "selfridges.birmingham",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "sourceRecord": "reference-rights/open-review.md",
-  "notes": "Wrapped the glazing onto the curved base and added an amber entrance band. Matched the exact footbridge alignment in the current grouped vector tile to remove the duplicate lower path. World Explorer at the placement minimum level 15 shows the public frontage meeting its approach. Roof and oblique views retain the separate surroundings. Support was measured against the drawn surface. This checks the exterior, without an indoor or walkability claim.",
-  "method": "Stock World Explorer WebGL High, 2026-12-24. Check selected footing and frontage stations in the current viewer. Use the highest of the surface, visible ground drape and transport. The measured line is the outside edge of the landing or, at Selfridges, the below-grade glazing skirt. Positive differences are above the surface. Measurements refer to the rendered terrain.",
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
-    "priorEdgeMinusSurfaceM": [
-      0.74525,
-      0.73397,
-      0.7898,
-      0.83591,
-      0.85127
-    ],
-    "edgeMinusSurfaceM": [
-      -0.49475,
-      -0.50603,
-      -0.4502,
-      -0.40409,
-      -0.38873
-    ],
-    "controls": [
+    "placement": "selfridges.birmingham",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -30.9,
+    "baseElevation": 111.88,
+    "groundAtAnchor": 111.87,
+    "siteGrades": [],
+    "planM2": 14773,
+    "footprint": {
+      "mappedIdentity": "relation/6102172",
+      "overlapIoU": 0.961,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/17273169",
+          "id": 35184389362001,
+          "areaM2": 14190,
+          "covered": 1
+        },
+        {
+          "osm": "way/44864433",
+          "id": 35184416953265,
+          "areaM2": 7276,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "x": -6.623994501804905,
-        "z": 66.31114877034986,
-        "edgeY": -1.15,
-        "drawn": -0.65525,
-        "layer": "semantic:landcover"
+        "id": 35184382587884,
+        "osm": "way/10499052",
+        "kind": "rail",
+        "level": "tunnel",
+        "insideM": 92
       },
       {
-        "x": -4.531987366194613,
-        "z": 64.16091479597507,
-        "edgeY": -1.15,
-        "drawn": -0.64397,
-        "layer": "semantic:landcover"
+        "id": 35184382148359,
+        "osm": "way/10059527",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 12
       },
       {
-        "x": -2.4399802305843212,
-        "z": 62.01068082160028,
-        "edgeY": -1.15,
-        "drawn": -0.6998,
-        "layer": "semantic:landcover"
+        "id": 35184382565287,
+        "osm": "way/10476455",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 9
       },
       {
-        "x": -0.34797309497402884,
-        "z": 59.86044684722549,
-        "edgeY": -1.15,
-        "drawn": -0.74591,
-        "layer": "semantic:landcover"
+        "id": 35184382568026,
+        "osm": "way/10479194",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 116
       },
       {
-        "x": 1.7440340406362635,
-        "z": 57.7102128728507,
-        "edgeY": -1.15,
-        "drawn": -0.76127,
-        "layer": "semantic:landcover"
+        "id": 35184397183279,
+        "osm": "way/25094447",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 306
+      },
+      {
+        "id": 35184401133497,
+        "osm": "way/29044665",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 97
+      },
+      {
+        "id": 35184779588863,
+        "osm": "way/407500031",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 140
+      },
+      {
+        "id": 35184397183277,
+        "osm": "way/25094445",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35184389593528,
+        "osm": "way/17504696",
+        "kind": "unclassified",
+        "level": "tunnel",
+        "insideM": 53
       }
     ],
-    "minimumPerimeterEmbedM": 2.67356,
-    "footingSamples": 10,
-    "bridgeClearanceM": [
-      16.72158,
-      16.92231,
-      16.94572
-    ],
-    "approachSamples": 230,
-    "plan": [
-      {
-        "role": "building",
-        "url": "https://www.openstreetmap.org/way/17273169/history/33",
-        "pointCount": 52,
-        "maxVertexToOpposingSegmentM": 0.24338
-      }
-    ]
-  },
-  "frames": [
-    {
-      "name": "3-entry",
-      "imageHash": "sha256:215d7f9722de08bc1252a352670a69ed511dc1ed1ea71da52e101ed672457251",
-      "camera": {
-        "x": -128323.22136861157,
-        "y": 112.932,
-        "z": -4194475.370296695,
-        "yaw": -1.5854890090095952,
-        "pitch": -0.09671159884252924
-      },
-      "triangles": [
-        50888
-      ]
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.18,
+      "gapP95": 17.51,
+      "gapMax": 18.11,
+      "zeroMin": -10.64,
+      "zeroP50": -1.98,
+      "zeroMax": 1.11,
+      "floatingRimShare": 0.16
     },
-    {
-      "name": "3-link",
-      "imageHash": "sha256:14cf0bba04f5c26eca8db333057223cdb574d08e33ac7cb653884910ab152835",
-      "camera": {
-        "x": -128251.33749883891,
-        "y": 121.882,
-        "z": -4194576.658286273,
-        "yaw": 1.9202594853147283,
-        "pitch": 0.07539576889962685
-      },
-      "triangles": [
-        50888
-      ]
-    },
-    {
-      "name": "3-raised-approach-and-cladding",
-      "imageHash": "sha256:06c527bf9d55263945e668c0604e7ebb9940ee0e48b67b2cedcfe8339c40b231",
-      "camera": {
-        "x": -128072.63736679261,
-        "y": 189.882,
-        "z": -4194573.401393239,
-        "yaw": 3.050813094367771,
-        "pitch": -0.24477427199954216
-      },
-      "triangles": [
-        12240
-      ]
-    },
-    {
-      "name": "3-bullring-southern-curve",
-      "imageHash": "sha256:de3c070787147094931840aaa6396913493e9472757c47e21301b64a302e9473",
-      "camera": {
-        "x": -128268.79602592235,
-        "y": 166.882,
-        "z": -4194364.50303301,
-        "yaw": -1.929982014785322,
-        "pitch": -0.2274331918836127
-      },
-      "triangles": [
-        50888
-      ]
-    },
-    {
-      "name": "3-under-the-link",
-      "imageHash": "sha256:dc418b5ade0ef4525eadd70f9fcc643ccee1dd4adbf615e50696aa5f03531c51",
-      "camera": {
-        "x": -128245.83408342132,
-        "y": 116.882,
-        "z": -4194560.543157021,
-        "yaw": 2.658797175683972,
-        "pitch": 0.4032596973602698
-      },
-      "triangles": [
-        50888
-      ]
-    },
-    {
-      "name": "3-site",
-      "imageHash": "sha256:fb0d83aafcca97900690050df40f74329b699087f969fb176362bbfe048870eb",
-      "camera": {
-        "x": -128291.76925745266,
-        "y": 432.882,
-        "z": -4194534.431567559,
-        "yaw": -1.0313448803563492,
-        "pitch": -1.5
-      },
-      "triangles": [
-        50888
-      ]
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 111.88,
+      "groundAtAnchor": 112.01,
+      "gapP50": -5.14,
+      "gapMax": 17.63,
+      "zeroMin": -15.4,
+      "zeroP50": -1.94,
+      "zeroMax": 0.63,
+      "floatingRimShare": 0.15
     }
-  ]
+  },
+  "notes": "The store lies on its mapped outline, IoU 0.96, and the curved footbridge reaches the car park over the street. With the invalid id gone, 35184400381298 still takes away the whole mapped bridge, 33.6 m; the street, both sidewalks, the crossing and the car park ramp below it stay. The other lines under the store are tunnels and indoor stairs. The walls stand in the ground all round on both terrains, and the site falls so much that the floor lies up to 15 m below the ground at the north-west. The red dots are the footbridge, 17 to 18 m up, and on the south side the bulge of the façade, whose lowest part there is 2.4 to 2.9 m above the floor."
 }

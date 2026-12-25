@@ -22,7 +22,10 @@ const {
   front,
   shape: { roof, slab, frame, stele },
 } = site;
-const P = (u, y, v) => [u * axis[0] + v * front[0], y, u * axis[1] + v * front[1]];
+const at = (u, y, v) => [u * axis[0] + v * front[0], y, u * axis[1] + v * front[1]];
+/** The open pickets are stretched by `frame.lift`, and everything over them moves up with it. */
+const lift = (y) => y + frame.lift * Math.min(1, Math.max(0, (y - 0.87) / 1.03));
+const P = (u, y, v) => at(u, lift(y), v);
 const F = { P };
 const box = (out, slot, u0, u1, y0, y1, v0, v1, tint, bottom = false) =>
   fbox(out, slot, F, u0, u1, y0, y1, v0, v1, tint, { bottom });
@@ -37,7 +40,8 @@ const ochre = rgb('b18749');
 const paintBorder = rgb('363e39');
 const trace = rgb('c7bc9e');
 const midStone = ['9b907c', 'ac9d85', 'b6a68d', 'a99980', 'a19682'].map(rgb);
-const darkStone = ['35393c', '303537', '3a3d3f'].map(rgb);
+const darkStone = ['4a4f51', '4b5153', '505557'].map(rgb);
+const carved = rgb('666c6d');
 
 function face(out, slot, points, tint, direction, project) {
   const [a, b, c, d] = points.map((point) => P(...point));
@@ -64,18 +68,19 @@ function face(out, slot, points, tint, direction, project) {
 
 function slopedTileRoof(out, level) {
   const { length, depth, eaves, ridge, endLift } = roof;
-  box(
-    out,
-    'timber',
-    -1.685,
-    1.687,
-    frame.upper - 0.074,
-    frame.upper - 0.02,
-    -1.239,
-    1.243,
-    aged,
-    true,
-  );
+  // The ceiling leaves an opening for the cap of the stele, which reaches up under the roof.
+  const [ceiling, sky] = [frame.upper - 0.074, frame.upper - 0.02];
+  const boards =
+    level === 0
+      ? [[-1.685, 1.687, -1.239, 1.243]]
+      : [
+          [-1.685, -0.66, -1.239, 1.243],
+          [0.78, 1.687, -1.239, 1.243],
+          [-0.66, 0.78, -1.239, -0.46],
+          [-0.66, 0.78, 0.4, 1.243],
+        ];
+  for (const [u0, u1, v0, v1] of boards)
+    box(out, 'timber', u0, u1, ceiling, sky, v0, v1, aged, true);
   const tValues = level === 0 ? [0, 0.31, 0.67, 1] : [0, 0.15, 0.31, 0.51, 0.7, 0.858, 1];
   const count = [6, 11, 22, 27][level];
   const lanes = level === 0 ? 1 : 3;
@@ -166,11 +171,12 @@ function slopedTileRoof(out, level) {
         b = T(s, t, 1),
         c = T(s, k, 1),
         d = T(s, k, -1);
-      const at = (p) => [x - s * 0.027, p[1] - 0.021, p[2]];
+      // The boards of the gable reach a little below the top of the tie beam.
+      const board = (p) => [x - s * 0.027, p[1] - (p === a || p === b ? 0.05 : 0.021), p[2]];
       face(
         out,
         'plank',
-        k < 1 ? [at(a), at(b), at(c), at(d)] : [at(a), at(b), at(c)],
+        k < 1 ? [board(a), board(b), board(c), board(d)] : [board(a), board(b), board(c)],
         wood[1],
         [s, 0, 0],
         ([, y, z]) => [z, y],
@@ -184,6 +190,19 @@ function slopedTileRoof(out, level) {
           [f, g, [x + s * 0.005, g[1] - 0.079, g[2]], [x + s * 0.005, f[1] - 0.08, f[2]]],
           tiles[i % tiles.length],
           [s, 0, 0],
+        );
+        // The tiles have no underside, so this strip closes the overhang in front of the gable.
+        face(
+          out,
+          'timber',
+          [
+            [x + s * 0.005, f[1] - 0.012, f[2]],
+            [x + s * 0.005, g[1] - 0.012, g[2]],
+            [x - s * 0.035, g[1] - 0.012, g[2]],
+            [x - s * 0.035, f[1] - 0.012, f[2]],
+          ],
+          aged,
+          [0, -1, 0],
         );
         face(
           out,
@@ -199,18 +218,23 @@ function slopedTileRoof(out, level) {
         );
       }
     }
-    box(
-      out,
-      'timber',
-      Math.min(x - s * 0.176, x - s * 0.017),
-      Math.max(x - s * 0.176, x - s * 0.017),
-      frame.upper - 0.105,
-      eaves + endLift - 0.019,
-      -depth + 0.026,
-      depth - 0.024,
-      aged,
-      true,
-    );
+    // The eave drops behind the tip, so the inner part of the tie beam is lower than its face.
+    for (const [near, far, top] of [
+      [0.017, 0.05, endLift - 0.027],
+      [0.05, 0.176, 0.045],
+    ])
+      box(
+        out,
+        'timber',
+        Math.min(x - s * far, x - s * near),
+        Math.max(x - s * far, x - s * near),
+        frame.upper - 0.105,
+        eaves + top,
+        -depth + 0.026,
+        depth - 0.024,
+        aged,
+        true,
+      );
     const soffitInside = s * (length - 0.166),
       soffitOutside = x - s * 0.025;
     box(
@@ -305,52 +329,61 @@ function base(out, level) {
   box(
     out,
     'foundation',
-    -slab.half - 0.019,
-    slab.half + 0.018,
+    -slab.half - 0.06,
+    slab.half + 0.06,
     slab.top - 0.061,
     slab.top,
-    slab.back - 0.017,
-    slab.front + 0.021,
+    slab.back - 0.06,
+    slab.front + 0.06,
     midStone[4],
     true,
   );
   if (level === 0) return;
-  const n = level === 1 ? 5 : 9;
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < n; i++) {
-      const a = -slab.half + (2 * slab.half * (i + 0.09)) / n;
-      const b = -slab.half + (2 * slab.half * (i + 0.854)) / n;
-      const v = side > 0 ? slab.front + 0.003 : slab.back - 0.004;
-      face(
-        out,
-        'foundation',
-        [
-          [a, -0.391, v],
-          [b - 0.018, -0.394, v],
-          [b, 0.271, v],
-          [a + 0.013, 0.269, v],
-        ],
-        midStone[i % midStone.length],
-        [0, 0, side],
-      );
-      const x = side * (slab.half + 0.004),
-        z = (slab.front - slab.back) / (2 * slab.half);
-      const c = a * z + 0.02,
-        d = b * z - 0.017;
-      face(
-        out,
-        'foundation',
-        [
-          [x, -0.38, c],
-          [x, -0.391, d],
-          [x, 0.267, d + 0.005],
-          [x, 0.271, c - 0.013],
-        ],
-        midStone[(i + 1) % midStone.length],
-        [side, 0, 0],
-      );
-    }
-  }
+  // Dressed stones stand 3 cm proud of the core, in courses down to below the ground.
+  const n = level === 1 ? 4 : 6;
+  const courses = 3;
+  const [low, high] = [slab.bottom + 0.12, slab.top - 0.068];
+  const rise = (high - low) / courses;
+  const z = (slab.front - slab.back) / (2 * slab.half);
+  const mid = (slab.front + slab.back) / 2;
+  for (const side of [-1, 1])
+    for (let row = 0; row < courses; row++)
+      for (let i = 0; i <= n; i++) {
+        const cut = (k) => Math.min(slab.half, Math.max(-slab.half, k));
+        const shift = row % 2 ? 0.5 : 0;
+        const a = cut(-slab.half + (2 * slab.half * (i - shift)) / n + 0.012);
+        const b = cut(-slab.half + (2 * slab.half * (i + 1 - shift)) / n - 0.012);
+        if (b - a < 0.05) continue;
+        const [y, h] = [low + row * rise + 0.012, low + (row + 1) * rise - 0.012];
+        const tint = midStone[(i * 2 + row * 3) % midStone.length];
+        const v = side > 0 ? slab.front + 0.03 : slab.back - 0.03;
+        const x = side * (slab.half + 0.03);
+        const [c, d] = [mid + a * z, mid + b * z];
+        face(
+          out,
+          'foundation',
+          [
+            [a, y, v],
+            [b, y, v],
+            [b, h, v],
+            [a, h, v],
+          ],
+          tint,
+          [0, 0, side],
+        );
+        face(
+          out,
+          'foundation',
+          [
+            [x, y, c],
+            [x, y, d],
+            [x, h, d],
+            [x, h, c],
+          ],
+          tint,
+          [side, 0, 0],
+        );
+      }
 }
 
 function posts(out, level) {
@@ -468,94 +501,209 @@ function facade(out, side, index, level) {
   }
 }
 
+/** Closed solid through rings of [u, y, v] points, its sides turned away from the middle. */
+function solid(out, rings, tint) {
+  const middle = (ring) => [0, 1, 2].map((k) => ring.reduce((n, p) => n + p[k], 0) / ring.length);
+  const side = (points, away) => {
+    const [a, b, c] = points.map((p) => at(...p));
+    const x = b.map((value, i) => value - a[i]);
+    const y = c.map((value, i) => value - a[i]);
+    const normal = [
+      x[1] * y[2] - x[2] * y[1],
+      x[2] * y[0] - x[0] * y[2],
+      x[0] * y[1] - x[1] * y[0],
+    ];
+    if (Math.hypot(...normal) < 1e-9) return;
+    const outward = at(...away);
+    const flip = normal.reduce((n, value, i) => n + value * outward[i], 0) < 0;
+    tri(out, 'stone', a, ...(flip ? [c, b] : [b, c]), tint);
+  };
+  for (const [j, ring] of rings.slice(1).entries()) {
+    const below = rings[j];
+    const [m, n] = [middle(below), middle(ring)];
+    for (let i = 0; i < ring.length; i++) {
+      const k = (i + 1) % ring.length;
+      const center = middle([below[i], below[k], ring[k], ring[i]]);
+      const away = center.map((value, q) => value - (m[q] + n[q]) / 2);
+      side([below[i], below[k], ring[k]], away);
+      side([below[i], ring[k], ring[i]], away);
+    }
+  }
+  for (const [end, inner] of [
+    [rings[0], rings[1]],
+    [rings.at(-1), rings.at(-2)],
+  ]) {
+    const [m, n] = [middle(end), middle(inner)];
+    const away = m.map((value, q) => value - n[q]);
+    for (let i = 0; i < end.length; i++) side([m, end[i], end[(i + 1) % end.length]], away);
+  }
+}
+const ellipse = (u, y, v, ru, rv, n) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = ((i + 0.5) / n) * Math.PI * 2;
+    return [u + Math.cos(a) * ru, y, v + Math.sin(a) * rv];
+  });
+
+/** Turtle base with one body and two heads, inscribed slab, and the cap carved with dragons. */
 function monolith(out, level) {
-  const { u, v, baseWidth, baseDepth, bodyWidth, bodyDepth, bottom, body, total } = stele;
-  box(
+  const { u, v, base, slab: stone, cap } = stele;
+  const foot = slab.top;
+  const n = [6, 10, 16, 24][level];
+  // The body, with lotus petals on its back round the socket of the slab.
+  const shell = [
+    [0, 0.94],
+    [0.42, 1],
+    [0.78, 0.86],
+    [1, 0.6],
+  ];
+  solid(
     out,
-    'foundation',
-    u - baseWidth * 0.629,
-    u + baseWidth * 0.629,
-    bottom - 0.026,
-    bottom + 0.063,
-    v - baseDepth * 0.676,
-    v + baseDepth * 0.676,
-    midStone[3],
-    true,
-  );
-  box(
-    out,
-    'stone',
-    u - baseWidth * 0.5,
-    u + baseWidth * 0.5,
-    bottom + 0.058,
-    bottom + 0.202,
-    v - baseDepth * 0.5,
-    v + baseDepth * 0.5,
+    (level === 0 ? [shell[0], shell[3]] : shell).map(([h, r]) =>
+      ellipse(u, foot + base.height * h, v, (base.width / 2) * r, (base.length / 2) * r, n),
+    ),
     darkStone[2],
-    true,
   );
-  box(
+  for (const side of level === 0 ? [] : [-1, 1]) {
+    // Necks and heads reach forward; only the front feet are carved.
+    solid(
+      out,
+      [
+        [0.4, 0.15, 0.1, 0.09],
+        [0.56, 0.21, 0.09, 0.09],
+        [0.68, 0.25, 0.11, 0.085],
+        [0.8, 0.23, 0.075, 0.055],
+      ].map(([f, y, ru, ry]) =>
+        ellipse(0, 0, 0, ru, ry, Math.max(6, n / 2)).map(([a, , b]) => [
+          u + side * 0.2 + a,
+          foot + y + b,
+          v + f,
+        ]),
+      ),
+      darkStone[0],
+    );
+    solid(
+      out,
+      [
+        [0, 1],
+        [0.07, 0.9],
+        [0.1, 0.5],
+      ].map(([y, r]) => ellipse(u + side * 0.43, foot + y, v + 0.42, 0.11 * r, 0.16 * r, n / 2)),
+      darkStone[0],
+    );
+  }
+  if (level > 1)
+    for (let i = 0; i < 12; i++) {
+      const a = ((i + 0.5) / 12) * Math.PI * 2;
+      const [x, z] = [Math.cos(a), Math.sin(a)];
+      solid(
+        out,
+        [
+          [0, 1],
+          [0.035, 0.8],
+          [0.05, 0.3],
+        ].map(([y, r]) =>
+          ellipse(
+            u + (x * base.width * 0.72) / 2,
+            foot + base.height * 0.84 + y,
+            v + (z * base.length * 0.72) / 2,
+            0.085 * r,
+            0.085 * r,
+            6,
+          ),
+        ),
+        darkStone[2],
+      );
+    }
+  const low = foot + base.height;
+  const top = low + stone.height;
+  const plate = (y, w, d) => [
+    [u - w / 2, y, v - d / 2],
+    [u + w / 2, y, v - d / 2],
+    [u + w / 2, y, v + d / 2],
+    [u - w / 2, y, v + d / 2],
+  ];
+  solid(
     out,
-    'stone',
-    u - bodyWidth * 0.5,
-    u + bodyWidth * 0.5,
-    bottom + 0.19,
-    body,
-    v - bodyDepth * 0.5,
-    v + bodyDepth * 0.5,
+    [plate(low - 0.02, stone.width, stone.depth), plate(top, stone.width, stone.depth)],
     darkStone[1],
-    true,
   );
-  box(
+  // The cap: a rounded block; coiled bodies stand out from it in the near levels.
+  const outline = [
+    [0, 0.9],
+    [0.1, 1],
+    [0.45, 0.99],
+    [0.72, 0.84],
+    [0.9, 0.58],
+    [1, 0.26],
+  ];
+  solid(
     out,
-    'stone',
-    u - bodyWidth * 0.496,
-    u + bodyWidth * 0.496,
-    body - 0.009,
-    total,
-    v - bodyDepth * 0.525,
-    v + bodyDepth * 0.525,
+    (level === 0 ? [outline[0], outline[2], outline[5]] : outline).map(([h, w]) =>
+      plate(top + cap.height * h, cap.width * w, cap.depth * (1 - 0.22 * h * h)),
+    ),
     darkStone[2],
-    true,
   );
   if (level < 2) return;
-  const widths = level === 2 ? 6 : 11;
-  const rows = level === 2 ? 17 : 29;
-  for (const s of [-1, 1]) {
-    const markV = v + s * (bodyDepth * 0.5 + 0.0008);
-    for (let i = 0; i < widths; i++)
-      for (let j = 0; j < rows; j++) {
-        const x = u - bodyWidth * 0.373 + (i * bodyWidth * 0.75) / widths;
-        const y = body - 0.136 - (j * (body - bottom - 0.465)) / rows;
-        const span = 0.011 + ((i * 13) % 7) * 0.0018;
-        const rib = 0.005 + ((j * 7) % 5) * 0.0009;
-        const low = y - rib;
-        const tint = darkStone[(i + j) % 3];
-        face(
+  const coils = level === 2 ? 14 : 26;
+  for (const face of [-1, 1])
+    for (const side of [-1, 1]) {
+      const path = Array.from({ length: coils + 1 }, (_, i) => {
+        const t = i / coils;
+        const a = t * Math.PI * 3.1 - 0.5;
+        const r = 0.05 + 0.165 * t;
+        return [
+          u + side * (0.2 + Math.cos(a) * r * 0.85),
+          top + 0.31 + Math.sin(a) * r * 1.15,
+          v + face * (cap.depth / 2 - 0.02),
+        ];
+      });
+      for (let i = 1; i < path.length; i++)
+        solid(
           out,
-          'stone',
-          [
-            [x, low, markV],
-            [x + span, low, markV],
-            [x + span, y, markV],
-            [x, y, markV],
-          ],
-          tint,
-          [0, 0, s],
+          [path[i - 1], path[i]].map(([x, y, z], k) => {
+            const [a, b] = [path[i - 1], path[i]];
+            const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const [p, q] = [(-(b[1] - a[1]) / len) * 0.032, ((b[0] - a[0]) / len) * 0.032];
+            const e = k ? 0.006 : -0.006;
+            const [dx, dy] = [((b[0] - a[0]) / len) * e, ((b[1] - a[1]) / len) * e];
+            return [
+              [x - p + dx, y - q + dy, z],
+              [x - p * 0.5 + dx, y - q * 0.5 + dy, z + face * 0.055],
+              [x + p * 0.5 + dx, y + q * 0.5 + dy, z + face * 0.055],
+              [x + p + dx, y + q + dy, z],
+            ];
+          }),
+          darkStone[i % 2],
         );
-        if (level === 3 && (i + j) % 3 === 0)
-          face(
-            out,
-            'stone',
-            [
-              [x + 0.006, low - 0.005, markV],
-              [x + 0.012, low - 0.006, markV],
-              [x + 0.012, y + 0.008, markV],
-              [x + 0.007, y + 0.006, markV],
-            ],
-            tint,
-            [0, 0, s],
-          );
+    }
+  // Thin strokes stand for the inscription; they do not copy its text.
+  const [columns, rows] = level === 2 ? [9, 22] : [17, 42];
+  const cell = [(stone.width * 0.88) / columns, (stone.height - 0.2) / rows];
+  // [left, right, low, high] as shares of one sign
+  const strokes = [
+    [-0.34, 0.34, 0.16, 0.26],
+    [-0.05, 0.07, -0.36, 0.38],
+    [-0.36, 0.3, -0.24, -0.14],
+    [-0.3, -0.18, -0.2, 0.3],
+    [0.16, 0.28, -0.3, 0.12],
+  ];
+  const turned = axis[0] * front[1] - axis[1] * front[0] > 0;
+  for (const side of [-1, 1]) {
+    const z = v + side * (stone.depth / 2 + 0.005);
+    for (let i = 0; i < columns; i++)
+      for (let j = 0; j < rows; j++) {
+        const x = u + (i + 0.5 - columns / 2) * cell[0];
+        const y = low + 0.1 + (j + 0.5) * cell[1];
+        for (let k = 0; k < (level === 2 ? 2 : 3); k++) {
+          const [l, r, d, h] = strokes[(i * 3 + j * 2 + k) % strokes.length];
+          const points = [
+            at(x + l * cell[0], y + d * cell[1], z),
+            at(x + r * cell[0], y + d * cell[1], z),
+            at(x + r * cell[0], y + h * cell[1], z),
+            at(x + l * cell[0], y + h * cell[1], z),
+          ];
+          quad4(out, 'stone', ...(turned === side > 0 ? points : points.toReversed()), carved);
+        }
       }
   }
 }

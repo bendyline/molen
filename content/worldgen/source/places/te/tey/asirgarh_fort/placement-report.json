@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.asirgarh_fort",
+  "inputHash": "sha256:0aeb362741a9d2ea7b95ee61963882c22f811e740046c4a36cab24f3a7411770",
+  "sourceHash": "sha256:7f255ced97cd3444721e85de3f0d8eb166fbd006adf2b938ca7297c618f3630c",
+  "runtimeHash": "sha256:3e933258fce6e57ea2c90b616886ce21c4c179fe06a76064f4c50bbf05a45e77",
+  "placementHash": "sha256:a4e37146d4d20fa3988a18dc3077596ed00cb9c3a373503e9ec5867488ed4e32",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "asirgarh-fort",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "asirgarh-fort",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 641.01,
+    "groundAtAnchor": 641.01,
+    "siteGrades": [],
+    "planM2": 5771,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.261,
+      "modelOutsideMapped": 0.7,
+      "centroidOffsetM": 61.1,
+      "buildings": [
+        {
+          "osm": "way/1031942515",
+          "id": 35185404031347,
+          "areaM2": 2567,
+          "covered": 0.67
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.73,
+      "gapP95": 5.78,
+      "gapMax": 16.94,
+      "zeroMin": -27.73,
+      "zeroP50": 42.92,
+      "zeroMax": 202.77,
+      "floatingRimShare": 0.38
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 640.97,
+      "groundAtAnchor": 640.97,
+      "gapP50": -1.35,
+      "gapMax": 5,
+      "zeroMin": -27.11,
+      "zeroP50": 40.76,
+      "zeroMax": 201.13,
+      "floatingRimShare": 0.07
+    }
+  },
+  "notes": "The one mapped building on the hill goes, the mosque (way/1031942515, 2567 m²), and the model has the mosque there. It is narrower than the map: a strip of about 14 m on the west and the gate block on the south have no counterpart in the model. The walls follow the edge of the plateau, clear of the road. Their feet were fitted to the regional terrain (7 % open there, at most 5 m). On the planet terrain the cliff edge runs differently, and 38 % of the wall feet hang in the air, mostly 0.5 to 8 m along the south and south-east edge and up to 17 m at the eastern tip, while the northern walls are 6 to 7 m deeper in the ground than needed. The mosque is in the ground so far that only the upper 4 to 7 m of its walls show. The walls need much deeper feet, or heights taken from the planet terrain."
+}

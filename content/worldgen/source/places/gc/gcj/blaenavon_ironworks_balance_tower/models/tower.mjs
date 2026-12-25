@@ -317,8 +317,8 @@ function stoneArch(out, lod) {
   const { bank, tower, u, width, openingStart, openingEnd } = crossing;
   const L = u - width / 2,
     R = u + width / 2;
-  box(out, 'wall', [L, -0.64, bank], [R, deck, openingStart], wall);
-  box(out, 'wall', [L, -0.64, openingEnd], [R, deck, tower], wall);
+  box(out, 'wall', [L, -0.64, bank], [R, deck - 0.12, openingStart], wall);
+  box(out, 'wall', [L, -0.64, openingEnd], [R, deck - 0.12, tower], wall);
   const segments = [8, 13, 19, 25][lod],
     cx = (openingStart + openingEnd) / 2;
   const profile = Array.from({ length: segments + 1 }, (_, i) => {
@@ -564,7 +564,7 @@ function highBank(out, lod) {
       16.13 +
       1.18 * Math.sin(f * 3.7 + g * 0.9) * smooth(Math.abs(f) * 3) +
       0.27 * Math.sin(g * 22 + f * 12);
-    const h = grade(f, g) - 0.26 + fade * relief;
+    const h = grade(f, g) - 0.26 - 0.55 * (1 - fade) + fade * relief;
     return [u, h, v];
   }
   const rows = rings.map((g) => acrossValues.map((f) => bankPoint(f, g)));
@@ -587,7 +587,7 @@ function highBank(out, lod) {
       b = rows[0][i + 1];
     const foot = (p, index) => {
       const off = smooth((Math.abs(p[0] - 0.6) - 2.6) / 8);
-      return [p[0], grade(acrossValues[index], 0) - 0.48 - off * 0.48, p[2] + off * 11.8];
+      return [p[0], grade(acrossValues[index], 0) - 1.1 - off * 0.48, p[2] + off * 11.8];
     };
     const p = [foot(a, i), foot(b, i + 1), b, a].map((v) => point(...v));
     const masonry = Math.abs((a[0] + b[0]) * 0.5 - 0.6) < 4.1;

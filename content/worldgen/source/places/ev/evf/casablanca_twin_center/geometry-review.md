@@ -1,11 +1,7 @@
-# Casablanca Twin Center exterior review
+# Casablanca Twin Center geometry review
 
-The two 115 m white shafts remain distinct above their shared retail podium. At street level the individual floor/window pattern, blue crown and small triangular upper patterns are legible. Their two base alignments remain provisional.
+The recipe was rewritten on 24 December 2026 from openly licensed photographs and the mapped outlines.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The current model has both towers with their real angle to each other, eleven window fields on three fronts each, the blank walls between them, rows of small holes, the notches below the roof, the aerials of the west tower, and the shopping center in its mapped shape. The recorded review is in `qa.json`, its sources in [open-review.md](reference-rights/open-review.md).
 
-Source hash sha256:c559dd1d0dfdb7e95a9e17d940af61e81fb83b9f68344f2a5ae6f079d24fd80b
-
-Staged runtime hash sha256:8f6bfea378809c4813d5b7e7f1da4a6b56e80ae475440bec5f320bd257eafb0d
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 79 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Reproduce from the repository root with `node content/worldgen/source/places/ev/evf/casablanca_twin_center/models/generate.mjs --check`.

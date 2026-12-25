@@ -278,6 +278,19 @@ function body(o, P, top, d, { bottom = F, glass = true, inset = 0, bands = 0 } =
     });
   }
   for (const f of faces(P)) {
+    // A plain foundation under every wall that starts at floor level: the graded plaza falls up to 0.5 m below it.
+    if (d > 0 && bottom < F + 0.5)
+      Q(
+        o,
+        'wall',
+        [
+          [f.a[0], F - 0.85, f.a[1]],
+          [f.b[0], F - 0.85, f.b[1]],
+          [f.b[0], bottom, f.b[1]],
+          [f.a[0], bottom, f.a[1]],
+        ],
+        f.n,
+      );
     const ya = typeof top === 'function' ? top(...f.a) : top,
       yb = typeof top === 'function' ? top(...f.b) : top;
     const curveN = typeof top === 'function' ? Math.max(1, Math.ceil(f.w / [18, 8, 3, 1.4][d])) : 1;

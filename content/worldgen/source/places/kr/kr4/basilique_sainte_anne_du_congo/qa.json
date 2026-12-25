@@ -1,0 +1,162 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.basilique_sainte_anne_du_congo",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:f928f67ec1c2b295734a5f16b24d0f46df5f0f9c63cefb46d4bc613ff46c2bdd",
+  "sourceHash": "sha256:34965c433019d658d4b04b80ed8503650942cc56baa6d246a1c78d675b942652",
+  "runtimeHash": "sha256:17629c8e404697c2f18944ddba63f46771e2ecf674205ffe1292423df693aeb0",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8afe0113432409c2cfb55cb7df0bacade0d97757aff64d44f0485763ec4d56c7",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/forecourt-front.png",
+      "shots/forecourt-corner.png",
+      "shots/side-gables.png",
+      "shots/rear-lobes.png"
+    ],
+    "notes": "The model shows what the open photographs show: the tall pointed front of brown stone with its deep red pointed portal, the square tower that stands on the ridge just behind the gable, the slender green spire with pointed openings and a cross, the row of small pointed gables along both sides with a pointed window in each, and the short buttresses with green caps. The turntable shows no holes on any side."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1521fe63ab5f27bcedaa49a914ed19adf5809dabe32d30d41485562c60623be0",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/forecourt-front.png",
+      "shots/shared/forecourt-corner.png",
+      "shots/shared/side-gables.png",
+      "shots/shared/rear-lobes.png",
+      "shots/shared/placement.png"
+    ],
+    "notes": "With the shared materials the roof reads as glazed green tile and the walls as rough brown stone, as in the photographs. The plan view shows the nave and the three lobes on the mapped outline."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a0b68bb7c9334201374fd4fa52800415382f8c5ae1e39e97c88cb4962144c409",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/forecourt-front.png",
+      "medium-fi/forecourt-corner.png",
+      "medium-fi/side-gables.png",
+      "medium-fi/rear-lobes.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street distance the portal, the gables and the windows read clearly in both modes and at both times of day. The district level keeps the gables and the spire; the skyline level keeps the front, the spire and the lobes. The transition frames show no jump in outline."
+  },
+  "captureReportHash": "sha256:8afe0113432409c2cfb55cb7df0bacade0d97757aff64d44f0485763ec4d56c7",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Basilica of Sainte-Anne-du-Congo, Brazzaville: gabled front with the tower on the ridge, nave of steep green tiles, and the three rounded lobes of the choir end",
+    "notes": "The plan follows the mapped outline. Portal, tower, spire, side gables and colors follow open photographs from the front and the side. Heights are scaled from them, about 51 m to the tip of the spire; a published 80 m does not fit the pictures. The curve of the lobe roofs is drawn in flat facets, one of which can catch a bright sun glint. The choir end is not on any open photograph and repeats the side gables."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven openly licensed Commons photographs (CC BY-SA 4.0, CC0) for shape and color, OpenStreetMap way 50491968 for the plan, and published text for the history."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:47e8c2c03bdbc73a52de5cc9c023edd75f62e41f508fd1c4d44f5822a4cad4b3",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:c256f788ae536ebe590fb8b8d36f4b981c0cff139a561fcb9cf147b964a7e67e",
+        "bytes": 42152,
+        "gzipBytes": 8064,
+        "triangles": 474,
+        "cpuBytes": 40752,
+        "gpuBytes": 40752,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:04e64beb85b143be5e1761cede87f000da970f3c76c3b3fce49e368ceb6cfcf9",
+        "bytes": 171528,
+        "gzipBytes": 43368,
+        "triangles": 2337,
+        "cpuBytes": 164324,
+        "gpuBytes": 164324,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:5d70fc417e54393b690c27a04b8d422e3f8e762b9f8d481701264085cbd6d721",
+        "bytes": 472492,
+        "gzipBytes": 111668,
+        "triangles": 5459,
+        "cpuBytes": 469104,
+        "gpuBytes": 469104,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5d70fc417e54393b690c27a04b8d422e3f8e762b9f8d481701264085cbd6d721",
+        "bytes": 472492,
+        "gzipBytes": 111668,
+        "triangles": 5459,
+        "cpuBytes": 469104,
+        "gpuBytes": 469104,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/rear-lobes.png, medium-fi/forecourt-front.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 39
+  },
+  "limitations": [
+    "Heights are estimates from photographs.",
+    "No open photograph of the choir end was available.",
+    "The white pattern that the front carried in photographs of 2024 is left out.",
+    "The site needs a graded ground before the placement can pass."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:f928f67ec1c2b295734a5f16b24d0f46df5f0f9c63cefb46d4bc613ff46c2bdd",
+    "sourceHash": "sha256:34965c433019d658d4b04b80ed8503650942cc56baa6d246a1c78d675b942652",
+    "runtimeHash": "sha256:17629c8e404697c2f18944ddba63f46771e2ecf674205ffe1292423df693aeb0",
+    "placementHash": "sha256:9e337bb0c88641a3c83c69d9811c6bcc3e2776bbcd2a6c9dc2797940d5916e92",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "basilique.sainte.anne.du.congo",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:1a66f86e7babf524510cd3b6a21a561e9811c3a24f42b23799cf2ff127715f7a",
+    "notes": "Position and heading rest on OpenStreetMap way 50491968: overlap 0.91 and centre offset 0.4 m, with no mapped building or road inside. The ground holds it back. The published terrain has the roof in it, 287 to 288.5 m under the church and about 285 m on the forecourt, while GEDTM30 reads 283 to 284 m. Needs a site grade at about 284 m."
+  }
+}

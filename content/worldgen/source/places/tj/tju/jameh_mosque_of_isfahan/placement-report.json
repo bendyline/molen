@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.jameh_mosque_of_isfahan",
   "inputHash": "sha256:ddb336a3f6bb57ef2a4d9b669b5cad66e2c7b8a77846bdc181c21f49a0862143",
-  "placementHash": "sha256:b2348a4a7478ce6fa9068d847f45c9ee8a8328fe608394d20305fd09a470ff8f",
+  "sourceHash": "sha256:38c35c54019a0ee03a6089fc8996b9762120cd835e1f242639d4a9f69c133430",
+  "runtimeHash": "sha256:fa20c77f57869532fd211ae747f1c60ca59940c915c398716b92bd641c5485fd",
+  "placementHash": "sha256:0f7b86f76371bc04a8cfb759fce5afd79fc3137e2753a6a3435153e6e0f0e764",
   "entry": {
     "id": "jameh.mosque.of.isfahan",
     "title": "Jameh Mosque of Isfahan",
@@ -12,22 +14,14 @@
       32.669782786
     ],
     "heading": 0.933690517117,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 1566.9,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q1256501",
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "terrainReference": {
-      "anchor": [
-        51.685304841,
-        32.669782786
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer DEM datum1575.420164m;whole perimeter-2.58..1.76m relative to anchor. Floor3.910m clears the maximum retained DEM grid sample affecting the footprint,including an8.5m interpolation margin,plus0.25m. The initial median-perimeter floor allowed coarse DEM to protrude into the court;this explicit working platform plane corrects that visible burial without flattening or deleting terrain. Adaptive brick footings crossY=0 and extend below retained ground. Raw DEM retained without flattening/cutout;coarse building contamination may expose or bury base margins. Exact altitude,ground/court/threshold/stair/street joins and walking unverified;no road replacement."
-    },
     "bounds": [
       51.678,
       32.663,
@@ -37,7 +31,84 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261014.pmtiles",
-    "note": "Retained exact relation/5730508 /Q1256501 matches current PMTiles whole52776563863756 (3×2^44+5730508). One fragment retains29 outer points and two4-point courtyard holes,with all raw properties;there are no separately mapped roof parts or building heights in this extract. Anchor[51.685304841,32.669782786] and heading0.933690517117rad unchanged,no horizontal rescale. Main70×57m court follows its mapped skew quadrilateral;the60m width fact is explicitly courtyard-qualified,not a whole-building dimension. Native−X southwest south/prayer iwan and larger dome,+X northeast north iwan/Taj al-Mulk dome;−Z northwest west iwan/lookout,+Z southeast east iwan/small mapped court. Pictures resolve facing to about3°. Four iwans/domes/minarets/roof vaults/fountain/pavilion are picture-estimated subplans within about4m working uncertainty;unseen roof divisions remain unverified. Adjacent bazaar,roads and separate buildings remain host assets. Standard viewer DEM datum1575.420164m;whole perimeter-2.58..1.76m relative to anchor. Floor3.910m clears the maximum retained DEM grid sample affecting the footprint,including an8.5m interpolation margin,plus0.25m. The initial median-perimeter floor allowed coarse DEM to protrude into the court;this explicit working platform plane corrects that visible burial without flattening or deleting terrain. Adaptive brick footings crossY=0 and extend below retained ground. Raw DEM retained without flattening/cutout;coarse building contamination may expose or bury base margins. Exact altitude,ground/court/threshold/stair/street joins and walking unverified;no road replacement. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Retained exact relation/5730508 /Q1256501 matches current PMTiles whole52776563863756 (3×2^44+5730508). One fragment retains29 outer points and two4-point courtyard holes,with all raw properties;there are no separately mapped roof parts or building heights in this extract. Anchor[51.685304841,32.669782786] and heading0.933690517117rad unchanged,no horizontal rescale. Main70×57m court follows its mapped skew quadrilateral;the60m width fact is explicitly courtyard-qualified,not a whole-building dimension. Native−X southwest south/prayer iwan and larger dome,+X northeast north iwan/Taj al-Mulk dome;−Z northwest west iwan/lookout,+Z southeast east iwan/small mapped court. Pictures resolve facing to about3°. Four iwans/domes/minarets/roof vaults/fountain/pavilion are picture-estimated subplans within about4m working uncertainty;unseen roof divisions remain unverified. Adjacent bazaar,roads and separate buildings remain host assets. The mosque stands on a site grade of its own (\"Jameh Mosque of Isfahan and the end of Stonecutters Market\"): both elevation sources hold the roofs of the old town as ground and stood 3 to 8 m too high here. A laser line of the satellite ICESat-2 (NASA product ATL03, open data, track 1218 of 18 March 2019, read through OpenAltimetry on 24 December 2026) crosses the court and returns its paving at 1570.6 to 1570.9 m above the sea. The record therefore has a fixed height, 1566.9 m, which puts the floor of the model (3.91 m above its origin) at 1570.81 m, 0.26 m above the graded ground at 1570.55 m. The deep brick footings of the model reach below that ground on all sides. Levels at the single gates, steps and thresholds are not surveyed."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jameh.mosque.of.isfahan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jameh.mosque.of.isfahan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 53.5,
+    "baseElevation": 1566.9,
+    "groundAtAnchor": 1570.55,
+    "siteGrades": [
+      "Jameh Mosque of Isfahan and the end of Stonecutters Market"
+    ],
+    "planM2": 19844,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.771,
+      "modelOutsideMapped": 0.23,
+      "centroidOffsetM": 1.7,
+      "buildings": [
+        {
+          "osm": "relation/5730508",
+          "id": 52776563863756,
+          "areaM2": 15294,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184757230783,
+        "osm": "way/385141951",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 224
+      },
+      {
+        "id": 35184757230785,
+        "osm": "way/385141953",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 134
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.8,
+      "gapP95": -3.86,
+      "gapMax": -3.72,
+      "zeroMin": -3.75,
+      "zeroP50": -3.64,
+      "zeroMax": -3.3,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1566.9,
+      "groundAtAnchor": 1570.55,
+      "gapP50": -4.8,
+      "gapMax": -3.72,
+      "zeroMin": -3.75,
+      "zeroP50": -3.64,
+      "zeroMax": -3.3,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position, turn and outline follow the mapped relation 5730508 as before: the outer walls lie on its outline, the great court and the small court at the southeast fall on the mapped holes, no mapped building stays inside, and Stonecutters Market still ends at the south corner. The height is new. Both elevation sources hold the roofs of the old town as ground and put the floor at 1579.6 m, 8 to 9 m too high. An ICESat-2 laser line of 18 March 2019 crosses the court and returns its paving at 1570.6 to 1570.9 m. The mosque now stands on a site grade of its own at 1570.55 m, with a fixed height that puts its floor at 1570.81 m. In the ground as the viewer draws it, on both elevation sets, the ground under the model runs from 1570.2 to 1570.65 m, so it covers no floor, and the footings end 3.7 m or more below it on the whole rim. Steps at the single gates were not measured and the model shows none."
 }

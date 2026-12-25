@@ -38,11 +38,11 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.4 },
 };
 
-const TUFA = rgb('b3a88f'),
-  TUFA_DARK = rgb('958a74'),
-  PALE = rgb('c9bfa8'),
+const TUFA = rgb('c5bdad'),
+  TUFA_DARK = rgb('aba393'),
+  PALE = rgb('d6cfc0'),
   KEEP = rgb('eae6dc'),
-  KEEP_BASE = rgb('d9d2c1'),
+  KEEP_BASE = rgb('e2dccf'),
   CREAM = rgb('d8c9a6'),
   BROWN = rgb('73625a'),
   RED = rgb('a85a43'),
@@ -52,8 +52,8 @@ const TUFA = rgb('b3a88f'),
   DOOR = rgb('3f3129'),
   BRICK = rgb('a3543f'),
   WOOD = rgb('4d4036'),
-  ROCK = [rgb('a39d8f'), rgb('aca698'), rgb('948e80'), rgb('9b9587')],
-  GREEN = rgb('747a5c');
+  ROCK = [rgb('aaa7a2'), rgb('bab7b1'), rgb('918e89'), rgb('a19e98')],
+  GREEN = rgb('5f6349');
 
 const pick = (detail, ...v) => v[detail];
 const noise = (n) => {
@@ -168,12 +168,14 @@ const CRAG = [
   [16.4, -8.4, 10],
   [21, -5.8, 9],
   [21.4, -1.6, 6],
-  [19.4, 3, 4],
-  [17.6, 6.8, 2.6],
-  [12, 7.4, 2.2],
-  [5.8, 7.6, 2.2],
-  [0.2, 7.6, 2.4],
-  [-4.6, 4.6, 3.4],
+  [19.4, 2.6, 3.4],
+  // Behind the forecourt wall and the keep: their masonry stands free down to the grass on this side.
+  [17, 3.4, 0.8],
+  [12, 3.6, 0.6],
+  [6, 3.2, 0.6],
+  [1.8, 2.2, 0.6],
+  [-2.4, 1.6, 1.6],
+  [-5.6, 1.6, 3.4],
 ];
 
 function crag(out, detail) {
@@ -343,8 +345,10 @@ function keep(out, detail) {
   const c = [1.85, 2.2],
     n = pick(detail, 8, 14, 24, 40),
     top = 36;
-  lathe(out, 'white', c, [[-14, 5.4, 5.4], [-3.4, 4.75, 4.75], [-3, 4.45, 4.45], [2.2, 4.2, 4.2]], pick(detail, 6, 8, 8, 8), KEEP_BASE, { rotation: Math.PI / 8 });
-  lathe(out, 'white', c, [[2, 4.05, 4.05], [top - 3.4, 3.72, 3.72]], n, KEEP);
+  // Eight-sided foot, a round drum over the first ledge, the shaft over the second.
+  lathe(out, 'white', c, [[-14, 5.7, 5.7], [0, 5.1, 5.1], [0.5, 4.75, 4.75]], pick(detail, 6, 8, 8, 8), KEEP_BASE, { rotation: Math.PI / 8 });
+  lathe(out, 'white', c, [[0.1, 4.66, 4.66], [7, 4.5, 4.5], [7.45, 4.02, 4.02]], n, KEEP);
+  lathe(out, 'white', c, [[7.2, 4.0, 4.0], [top - 3.4, 3.72, 3.72]], n, KEEP);
   // Corbel table on little arches, then the battlements round an open platform.
   lathe(out, 'white', c, [[top - 3.45, 3.72, 3.72], [top - 2.6, 4.12, 4.12], [top - 0.4, 4.12, 4.12]], n, KEEP, { capTop: false });
   lathe(out, 'white', c, [[top - 1.4, 0, 0], [top - 1.38, 3.7, 3.7]], n, KEEP_BASE, { capTop: true });
@@ -382,8 +386,8 @@ function keep(out, detail) {
   // Lights winding up the shaft, a twin light under red brick toward the court.
   const S = Math.PI / 2;
   for (const [a, y, w, h, k] of [
-    [S - 0.35, 5.4, 0.7, 1.9, 1],
-    [S - 0.35, 10.6, 0.7, 1.9, 1],
+    [S - 0.35, 8.3, 0.7, 1.9, 1],
+    [S - 0.35, 11.8, 0.7, 1.9, 1],
     [S - 0.35, 15.4, 0.7, 1.9, 1],
     [S - 0.35, 21, 0.66, 2.3, 2],
     [S - 0.9, 26.6, 0.6, 1.7, 1],

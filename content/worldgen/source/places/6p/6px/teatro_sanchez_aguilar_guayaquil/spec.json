@@ -6,34 +6,35 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": -79.86746,
-    "latitude": -2.14226
+    "longitude": -79.8674588,
+    "latitude": -2.1422592
   },
-  "visualBrief": "Symmetric pink and pale green theatre frontage. Arched bays and broad entrance stairs. White tensile canopy right of the main building.",
+  "visualBrief": "Large pink theatre with sage green pilasters and cornices. The front has four pale granite piers under the name frieze, three low arched windows over recessed doors, two pedimented pavilions and a row of narrow shuttered slits above. A higher auditorium with tall blind arches and a still higher stage house follow behind.",
   "size": [
-    79.59500122070312,
-    20.69999998807907,
-    48.5
+    47.900001525878906,
+    35.46000063419342,
+    66.8499984741211
   ],
   "actualBounds": {
     "min": [
-      -30.375,
-      -0.44999998807907104,
-      -26.049999237060547
+      -23.950000762939453,
+      -1.600000023841858,
+      -31.549999237060547
     ],
     "max": [
-      49.220001220703125,
-      20.25,
-      22.450000762939453
+      23.950000762939453,
+      33.86000061035156,
+      35.29999923706055
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z follows the nominal theatre entry",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces the forecourt and car park on the east-north-east side",
+    "origin": "Centre of the mapped outline at forecourt level"
   },
   "sourceFacts": [
-    "The venue documents multiple halls and the separate lightweight tensile performance shelter. Operator plans and photos show its raised and arched classical façade."
+    "OpenStreetMap way 301188805 gives a plan of about 61.5 by 46.5 metres. Three open photographs show the front, the right flank and the rear corner, and their common perspective gives the same ratio of length to width.",
+    "The photographs show a lower front block with attic, a higher auditorium and a tall stage house, all in pink plaster with sage green trim."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -58,76 +59,106 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://teatrosanchezaguilar.org/imagenes/descargable/37.pdf#page=1",
-    "https://teatrosanchezaguilar.org/imagenes/descargable/27.pdf#page=1",
-    "https://mapcarta.com/pt/W301188805",
-    "https://whc.unesco.org/en/statesparties/EC"
+    "https://www.openstreetmap.org/way/301188805",
+    "https://commons.wikimedia.org/wiki/File:Teatro_Sanchez_Aguilar.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fachada_Teatro_S%C3%A1nchez_Aguilar_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Teatro_S%C3%A1nchez_Aguilar.JPG"
   ],
   "geographicProposal": {
     "status": "draft",
     "anchor": [
-      -79.86746,
-      -2.14226
+      -79.8674588,
+      -2.1422592
     ],
-    "heading": 0,
+    "heading": 1.8462,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/pt/W301188805",
+    "source": "https://www.openstreetmap.org/way/301188805",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named building way and operator plan support draft footprint. Verify measured rotation, staircase landing and adjoining covered pavilion."
+    "note": "Anchor is the centre of OSM way 301188805. The photographs fix the front: their common perspective makes the front the short side, the recess behind the front pavilion lies on the mapped notch of the north side, and the rear corner is seen from Avenida Rio Esmeraldas."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model simplifies sculptural ornament and interior spaces. Nearby public grounds and unrelated mapped buildings are outside the asset."
+    "Heights are scaled from the photographs with the mapped width and may be off by about a metre, more at the top of the stage house.",
+    "The left flank and the middle of the rear are repeated from the sides that the photographs show.",
+    "The fence, the gate wall, trees, street lamps, sculptures and flagpoles are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-approach",
+      "name": "entrance-front",
       "position": [
-        58.279999999999994,
-        16.2,
-        106.02
+        -9,
+        3.2,
+        66
       ],
       "lookAt": [
         0,
-        8.7075,
-        0
+        10,
+        18
       ],
-      "fov": 55
+      "fov": 52
     },
     {
-      "name": "exterior-profile",
+      "name": "front-and-right-flank",
       "position": [
-        -96.10000000000001,
-        12.15,
-        49.6
+        56,
+        4,
+        72
       ],
       "lookAt": [
-        0,
-        8.7075,
+        6,
+        13,
         0
       ],
-      "fov": 55
+      "fov": 50
     },
     {
-      "name": "opposite-elevation",
+      "name": "stage-house-and-rear",
       "position": [
-        -83.08,
-        26.73,
-        -109.74
+        -46,
+        3,
+        -66
+      ],
+      "lookAt": [
+        -4,
+        16,
+        -14
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roofs-from-above",
+      "position": [
+        62,
+        58,
+        58
       ],
       "lookAt": [
         0,
-        9.1125,
-        0
+        10,
+        -2
       ],
-      "fov": 49
+      "fov": 48
+    },
+    {
+      "name": "piers-and-balconies",
+      "position": [
+        13,
+        3.4,
+        47
+      ],
+      "lookAt": [
+        1,
+        7.6,
+        29
+      ],
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -136,11 +167,6 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_sandstone",
-        "roughness": 0.87
-      },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
@@ -151,32 +177,34 @@
         "graph": "plaster_lime",
         "roughness": 0.82
       },
+      "base": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.84
+      },
       "roof": {
         "slot": "roof",
         "graph": "membrane",
-        "roughness": 0.88
+        "roughness": 0.9
       },
       "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.74
+        "roughness": 0.62,
+        "metallic": 0.15
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#526460",
-        "name": "Foyer glazing and window openings",
-        "roughness": 0.59
+        "localRef": "palette:#ffffff",
+        "name": "dark green shutters and foyer glazing",
+        "roughness": 0.55,
+        "metallic": 0.04
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.87
-          },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
@@ -187,21 +215,28 @@
             "graph": "plaster_lime",
             "roughness": 0.82
           },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.74
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#526460",
-            "name": "Foyer glazing and window openings",
-            "roughness": 0.59
+            "localRef": "palette:#ffffff",
+            "name": "dark green shutters and foyer glazing",
+            "roughness": 0.55,
+            "metallic": 0.04
           }
         },
         "errorMeters": 2.2
@@ -209,11 +244,6 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_sandstone",
-            "roughness": 0.87
-          },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
@@ -224,21 +254,28 @@
             "graph": "plaster_lime",
             "roughness": 0.82
           },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.84
+          },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.88
+            "roughness": 0.9
           },
           "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.74
+            "roughness": 0.62,
+            "metallic": 0.15
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#526460",
-            "name": "Foyer glazing and window openings",
-            "roughness": 0.59
+            "localRef": "palette:#ffffff",
+            "name": "dark green shutters and foyer glazing",
+            "roughness": 0.55,
+            "metallic": 0.04
           }
         },
         "errorMeters": 1.2
@@ -249,10 +286,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2280,
-    "vertices": 5344,
+    "triangles": 16000,
+    "vertices": 31746,
     "materials": 6,
-    "bytes": 223440,
-    "sha256": "sha256:ba631b78dd566734d8026ac9cfc727c2b1517a6b63d83ab211c290aee32034ef"
+    "bytes": 1338596,
+    "sha256": "sha256:738b7e2a2c56b0a2d63c2a0aa689ec943ef53822c2d2a52abb3ea152ee61ccca"
   }
 }

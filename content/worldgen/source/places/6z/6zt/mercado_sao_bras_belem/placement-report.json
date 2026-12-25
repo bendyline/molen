@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mercado_sao_bras_belem",
+  "inputHash": "sha256:b643a474c94aebb056a1f60a1d3005b41f5f72d03c9b1642139e6731445f8012",
+  "sourceHash": "sha256:ac4c7a4fd8ea44721744ae4b17461f647d762c63ff90f30a5c30110f802985d0",
+  "runtimeHash": "sha256:039c27bdd4ed9560d8835aef942de95cc080acad78bf9bfd21d1b2f0257e0215",
+  "placementHash": "sha256:9cad4c4f4119474e62ebeb873c85f7b5f71ff551971a74c1c0b2039d9ede5c89",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mercado.sao.bras.belem",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mercado.sao.bras.belem",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -88.3,
+    "baseElevation": 15.3,
+    "groundAtAnchor": 15.3,
+    "siteGrades": [
+      "Mercado de São Brás, Belém, market and forecourt"
+    ],
+    "planM2": 3388,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.952,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/265878422",
+          "id": 35184637967254,
+          "areaM2": 3225,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.5,
+      "gapP95": -4.5,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.3,
+      "groundAtAnchor": 15.3,
+      "gapP50": -4.5,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers way 265878422 with an overlap of 0.952 and a centre offset of 0.1 m, the clock portal faces the western forecourt, and no road or generic building lies inside. The site grade now holds the ground level at 15.3 m under the whole outline, on the lane before the portal and on the rear lane, so the mound that buried the rear doors is gone. The floor meets the ground on every side on both terrain sources, and the foundation reaches at least 3.0 m below it. The height follows the open bare-earth model plus the offset of the streets around; it is not a surveyed height."
+}

@@ -385,8 +385,10 @@ function headShape(out, item, seed, lod) {
     poly(out, [capB[i], capB[(i + 1) % capB.length], vertex], up, tint(seed + 17));
   const pad = w * 0.7;
   if (lod === 0) {
-    solidRock(out, x, y - 0.29, z, pad * 1.4, 0.33, d * 1.13, seed + 7, lod, colors.rubble);
+    solidRock(out, x, y - 0.95, z, pad * 1.4, 0.99, d * 1.13, seed + 7, lod, colors.rubble);
   } else {
+    // A bed of rock under the head, below the scattered stones.
+    solidRock(out, x, y - 0.95, z, w * 0.8, 0.9, d * 0.8, seed + 7, Math.min(lod, 1), colors.rubble);
     for (let i = 0; i < [0, 4, 8, 17][lod]; i++) {
       const a = i * 2.39996;
       const off = pad * (0.33 + 0.41 * phase(seed, i));
@@ -418,6 +420,28 @@ function terrace(out, lod) {
       poly(out, [a[i], a[k], b[k]], up, tintOut);
       poly(out, [a[i], b[k], b[i]], up, tintOut);
     }
+  }
+  // The edge of the shelf goes into the ground, for terrain that lies lower than the sampled one.
+  const last = (n) => {
+    const picks = [];
+    for (let i = 0; i < n - 1; i += step) picks.push(i);
+    return [...picks, n - 1];
+  };
+  const across = last(s.rows[0].length),
+    along = last(s.rows.length);
+  const rim = [
+    ...across.map((i) => s.rows[0][i]),
+    ...along.slice(1).map((j) => s.rows[j].at(-1)),
+    ...across.slice(0, -1).reverse().map((i) => s.rows.at(-1)[i]),
+    ...along.slice(1, -1).reverse().map((j) => s.rows[j][0]),
+  ];
+  const middle = rim.reduce((sum, p) => [sum[0] + p[0] / rim.length, sum[1] + p[2] / rim.length], [0, 0]);
+  const down = ([x, y, z]) => [x, y - 0.9, z];
+  for (const [i, a] of rim.entries()) {
+    const b = rim[(i + 1) % rim.length];
+    const [ox, oz] = [b[2] - a[2], a[0] - b[0]];
+    const side = Math.sign(ox * ((a[0] + b[0]) / 2 - middle[0]) + oz * ((a[2] + b[2]) / 2 - middle[1]));
+    poly(out, [down(a), down(b), b, a], [ox * side, 0, oz * side], tint(i, colors.back));
   }
   if (lod === 0) return;
   const tally = [0, 7, 36, 92][lod];

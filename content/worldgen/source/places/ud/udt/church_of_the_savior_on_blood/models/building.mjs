@@ -702,7 +702,7 @@ function apses(out, detail) {
   const [ax, ar] = [20, 10.1];
   sweep('granite', ax, 0, [[-1.2, ar + 0.15], [2.5, ar + 0.15]], -108, 108, S, GRANITE);
   sweep('stone', ax, 0, detail > 1 ? [[2.5, ar], [4.7, ar], [4.8, ar + 0.45], [5.2, ar + 0.5]] : [[2.5, ar + 0.15], [5.2, ar + 0.5]], -108, 108, S, STONE_B);
-  sweep('copper', ax, 0, [[5.2, ar + 0.5], [8.1, 6.4]], -108, 108, S, COPPER);
+  sweep('copper', ax, 0, [[5.2, ar + 0.5], [8.1, 6.4], [8.35, 4.6]], -108, 108, S, COPPER);
   if (detail > 1)
     for (let i = -4; i <= 4; i++) {
       const F = face(ax, 0, ar, i * 20 * deg);

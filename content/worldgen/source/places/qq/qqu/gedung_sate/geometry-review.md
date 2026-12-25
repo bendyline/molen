@@ -1,16 +1,7 @@
 # Gedung Sate geometry review
 
-The official building follows its independently mapped T-shaped exterior and straight northern frontage. The revised grade carries the entrance steps into the existing approach and gives the centered rear wing an embedded foundation. The assembly, postal museum, street, service approaches and Gasibu field remain separate.
+The building follows its mapped T-shaped outline and straight northern frontage. The recipe was rewritten in December 2026 from open frontal photographs, which show set-back upper storeys, a tower block, a turret with three stacked roofs and a six-part skewer that the first version did not have. Later the same day photographs of the rear and of the end became readable: the rear wing was rebuilt as a lower block with an open arcade of five arches under one hipped roof, and the upper storey was made as shallow as the end shows it.
 
-Representative exterior. Roof height, bays and stair detailing use visual and retained terrain evidence. West Java reported courtyard work in August 2026. Its modern site layout is represented only where the retained map and terrain cover it.
+The assembly, postal museum, street, service approaches and Gasibu field remain separate. Heights, the porch depth and the roof between the rear wing and the tower are estimates; [open-review.md](reference-rights/open-review.md) gives their rules.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 762 |
-| district | 2268 |
-| street | 3786 |
-| closeup | 4238 |
-
-Source sha256:5c13c2195aa25c2dc2b351b91cf99d24d653d73ab2fe0d52e0a51698bf7dbfee. Runtime sha256:fa56f3c884bbaec1f256174e74cf406aac4a711aa98e6da3c50eab0326057abb.
-
-[Native geographic review](native-placement-review.json)
+[First geographic review](native-placement-review.json)

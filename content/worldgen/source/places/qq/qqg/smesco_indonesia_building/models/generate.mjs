@@ -118,7 +118,7 @@ await json('spec.json', {
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on venue floor plans, dimensions and credited views.',
+    'Original exterior fitted to two CC BY-SA photographs and the OpenStreetMap outline.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for curved roof panels and glazing bays.',
   sharedSurfaces: shared,
