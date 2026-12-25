@@ -32,6 +32,8 @@ function rounded(out, S, P, tips, h, color) {
   const l = tips.map(([e, tip]) => e * (tip - ROUND[0][0] * h)),
     [p, q] = mid ? [0, l[0]] : [Math.min(...l), Math.max(...l)];
   quad(out, 'paint', S.f, P(p, 0, -1), P(q, 0, -1), P(q, 0, 1), P(p, 0, 1), color);
+  const [t, u] = [Math.min(0, ...tips.map(([e, tip]) => e * tip)), Math.max(0, ...tips.map(([e, tip]) => e * tip))];
+  quad(out, 'paint', S.f, P(t, h, 1), P(u, h, 1), P(u, h, -1), P(t, h, -1), color);
 }
 /** An arm across: its underside is cut back at both ends. */
 function cross(out, S, u, half, y, h, d, w, color, detail) {
@@ -42,6 +44,8 @@ function cross(out, S, u, half, y, h, d, w, color, detail) {
   quad(out, 'paint', S.f, S.q(a + c, y, q), S.q(b - c, y, q), S.q(b, y + h, q), S.q(a, y + h, q), color);
   quad(out, 'paint', S.f, S.q(b - c, y, q), S.q(b - c, y, p), S.q(b, y + h, p), S.q(b, y + h, q), color);
   quad(out, 'paint', S.f, S.q(a + c, y, p), S.q(a + c, y, q), S.q(a, y + h, q), S.q(a, y + h, p), color);
+  quad(out, 'paint', S.f, S.q(a, y + h, q), S.q(b, y + h, q), S.q(b, y + h, p), S.q(a, y + h, p), color);
+  quad(out, 'paint', S.f, S.q(a + c, y, p), S.q(b - c, y, p), S.q(b - c, y, q), S.q(a + c, y, q), color);
 }
 /** A bearing block: narrower at the foot. */
 export function block(out, S, u, y, d, w, h, color) {
@@ -64,6 +68,8 @@ function reach(out, S, u, y, h, d, w, color, detail) {
   quad(out, 'paint', S.f, S.q(b, y, 0), S.q(b, y + h, 0), S.q(b, y + h, d), S.q(b, y, d - c), color);
   quad(out, 'paint', S.f, S.q(a, y, d - c), S.q(a, y + h, d), S.q(a, y + h, 0), S.q(a, y, 0), color);
   quad(out, 'paint', S.f, S.q(a, y, d - c), S.q(b, y, d - c), S.q(b, y + h, d), S.q(a, y + h, d), color);
+  quad(out, 'paint', S.f, S.q(a, y + h, d), S.q(b, y + h, d), S.q(b, y + h, 0), S.q(a, y + h, 0), color);
+  if (d > c) quad(out, 'paint', S.f, S.q(a, y, 0), S.q(b, y, 0), S.q(b, y, d - c), S.q(a, y, d - c), color);
 }
 /** A slanting beak from (d0, y0) down to its tip at (d1, y1), cut to a wedge over its last part. */
 function beak(out, S, u, [d0, y0, d1, y1], h, w, color, tip, detail) {
@@ -97,12 +103,12 @@ export function set(out, S, u, y, spec, detail, c) {
     for (const e of [-1, 0, 1]) block(out, S, u + e * (half - 0.12), y + v + h, d, 0.27, 0.15, c.tip);
   }
 }
-/** The wall between the sets: plaster, crossed by the tie beams at heights `ties`. */
+/** The wall between the sets: plaster, crossed by the tie beams at heights `ties`. Its layers reach round the corners. */
 export function band(out, S, u0, u1, y0, y1, ties, h, detail, c) {
-  flat(out, 'plaster', S, u0, u1, y0, y1, 0.02, c.white);
+  flat(out, 'plaster', S, u0 - 0.02, u1 + 0.02, y0, y1, 0.02, c.white);
   for (const v of ties) {
-    if (detail > 2) slab(out, 'paint', S, u0, u1, y0 + v, y0 + v + h, 0, 0.1, c.wood, { ends: false });
-    else flat(out, 'paint', S, u0, u1, y0 + v, y0 + v + h, 0.06, c.wood);
+    if (detail > 2) slab(out, 'paint', S, u0 - 0.1, u1 + 0.1, y0 + v, y0 + v + h, 0, 0.1, c.wood, { ends: false });
+    else flat(out, 'paint', S, u0 - 0.06, u1 + 0.06, y0 + v, y0 + v + h, 0.06, c.wood);
   }
 }
 /**
@@ -115,15 +121,16 @@ export function brackets(out, sides, marks, y, detail, c, { column, between = nu
     if (!keep(k)) return;
     const L = S.length;
     if (detail < 2) {
-      // One leaning belt stands for the sets.
+      // One leaning belt stands for the sets, with a strip above it up to the underside of the eaves.
       flat(out, 'plaster', S, 0, L, y, y + top * 0.36, 0, c.white);
       const o = beams.at(-1)[1],
         e = corners ? o : 0;
-      quad(out, 'paint', S.f, S.q(0, y + top * 0.36, 0.02), S.q(L, y + top * 0.36, 0.02), S.q(L + e, y + top, o), S.q(-e, y + top, o), c.wood);
+      quad(out, 'paint', S.f, S.q(0, y + top * 0.36, 0), S.q(L, y + top * 0.36, 0), S.q(L + e, y + top, o), S.q(-e, y + top, o), c.wood);
+      if (wall > top) flat(out, 'paint', S, -e, L + e, y + top, y + wall - 0.12, o, c.wood);
       return;
     }
     band(out, S, 0, L, y, y + wall, detail > 2 ? ties : ties.filter((_, i) => i % 2 === 0), h, detail, c);
-    for (const [v, d] of beams) slab(out, 'paint', S, corners ? -d : 0, corners ? L + d : L, y + v, y + v + h, d - 0.1, d + 0.1, c.wood, { ends: false, top: false });
+    for (const [v, d] of beams) slab(out, 'paint', S, corners ? -d - 0.1 : 0, corners ? L + d + 0.1 : L, y + v, y + v + h, d - 0.1, d + 0.1, c.wood, { ends: false, top: false });
     const m = marks[k];
     m.forEach((u, i) => {
       if (corners || k === 0 || (i > 0 && i + 1 < m.length)) set(out, S, u, y, column, detail, c);

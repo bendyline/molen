@@ -30,9 +30,9 @@ const REDWALL = rgb('a05a46'),
   CAP = rgb('cdbfa3'),
   PAVE = rgb('b9b0a0'),
   CREAM = rgb('cdb98e'),
-  WOOD = rgb('7a4a38'),
-  PANEL = rgb('865040'),
-  LOW = rgb('5c4035'),
+  WOOD = rgb('77553f'),
+  PANEL = rgb('805c47'),
+  LOW = rgb('5a483c'),
   POST = rgb('5e4a3e'),
   BEAM = rgb('6d5744'),
   PALE = rgb('cfc9bd'),
@@ -45,12 +45,12 @@ const TILES = {
   edge: rgb('6f6c66'),
   ridge: rgb('8b877f'),
   horn: rgb('a09b91'),
-  soffit: rgb('4c3226'),
-  board: rgb('643d2e'),
-  rafter: rgb('6f4736'),
-  tip: rgb('94674f'),
-  gable: rgb('5a3a2c'),
-  barge: rgb('6b4333'),
+  soffit: rgb('4a382c'),
+  board: rgb('604636'),
+  rafter: rgb('6c4f3d'),
+  tip: rgb('8f6d56'),
+  gable: rgb('574032'),
+  barge: rgb('684b3a'),
   verge: 0.5,
 };
 const TIMBER = { wood: rgb('664a39'), tip: rgb('83634b'), white: CREAM, dark: rgb('6a4d3b') };
@@ -71,15 +71,15 @@ const SETS = {
     h: 0.23,
     block: [0.46, 0.27],
     out: [[0.15, 0.46], [0.44, 0.86]],
-    cross: [[0.15, 0.02, 0.5], [0.72, 0.84, 0.56]],
+    cross: [[0.15, 0.02, 0.5], [0.78, 0.84, 0.56]],
     beaks: [[0.2, 0.72, 1.24, 0.72]],
     corner: [],
   },
   ties: [0.42, 0.76],
-  beams: [[1.03, 0.84]],
+  beams: [[1.12, 0.84]],
   h: 0.22,
-  top: 1.25,
-  wall: 1.72,
+  top: 1.34,
+  wall: 1.8,
 };
 
 // ------------------------------------------------------------------------------------- roof ornaments
@@ -167,8 +167,8 @@ function front(out, S, detail) {
     for (const h of [...small, ...tall]) panel(out, S, ...h, PANEL, detail);
     flat(out, 'dark', S, w[0], w[1], w[2], w[3], detail > 2 ? -0.09 : 0.02, PALE);
     if (detail > 2) for (const [p, q, g, h] of [[w[0] - 0.13, w[0], w[2] - 0.08, w[3] + 0.1], [w[1], w[1] + 0.13, w[2] - 0.08, w[3] + 0.1], [w[0], w[1], w[3], w[3] + 0.1], [w[0], w[1], w[2] - 0.08, w[2]]]) slab(out, 'paint', S, p, q, g, h, -0.1, 0.05, WOOD);
-    const n = pick(detail, 0, 0, 6, 9);
-    for (const j of range(n)) { const u = w[0] + ((j + 1) / (n + 1)) * (w[1] - w[0]); if (detail > 2) slab(out, 'paint', S, u - 0.035, u + 0.035, w[2], w[3], -0.08, 0, WOOD, { top: false, bottom: false }); else flat(out, 'paint', S, u - 0.05, u + 0.05, w[2], w[3], 0.035, WOOD); }
+    const n = pick(detail, 0, 0, 5, 7);
+    for (const j of range(n)) { const u = w[0] + ((j + 1) / (n + 1)) * (w[1] - w[0]); if (detail > 2) slab(out, 'paint', S, u - 0.033, u + 0.033, w[2], w[3], -0.08, -0.02, WOOD, { top: false, bottom: false }); else flat(out, 'paint', S, u - 0.05, u + 0.05, w[2], w[3], 0.035, WOOD); }
   }
   // The middle bay: a wide doorway standing open, the leaves folded back inside.
   const [a, b] = [FRONT[1], FRONT[2]],
@@ -186,45 +186,36 @@ function front(out, S, detail) {
   // The reveal, the open leaves and their studs, and the two stone door sockets.
   for (const e of [-1, 1]) {
     const u = m + e * 1.02,
-      q = [S.q(u, door[2], 0), S.q(u, door[2], -0.6), S.q(u, door[3], -0.6), S.q(u, door[3], 0)];
+      q = [S.q(u, door[2], -0.05), S.q(u, door[2], -0.6), S.q(u, door[3], -0.6), S.q(u, door[3], -0.05)];
     if (e > 0) q.reverse();
     quad(out, 'paint', S.f, ...q, LOW);
     slab(out, 'stone', S, u - 0.16 + e * 0.08, u + 0.16 + e * 0.08, FLOOR, y(0.24), 0, 0.28, rgb('6e6358'));
   }
-  quad(out, 'paint', S.f, S.q(door[0], door[3], -0.6), S.q(door[1], door[3], -0.6), S.q(door[1], door[3], 0), S.q(door[0], door[3], 0), LOW);
-  quad(out, 'paint', S.f, S.q(door[0], door[2], 0), S.q(door[1], door[2], 0), S.q(door[1], door[2], -0.6), S.q(door[0], door[2], -0.6), LOW);
+  quad(out, 'paint', S.f, S.q(door[0], door[3], -0.6), S.q(door[1], door[3], -0.6), S.q(door[1], door[3], 0.09), S.q(door[0], door[3], 0.09), LOW);
+  quad(out, 'paint', S.f, S.q(door[0], door[2], -0.05), S.q(door[1], door[2], -0.05), S.q(door[1], door[2], -0.6), S.q(door[0], door[2], -0.6), LOW);
 }
-/** The masonry walls at the ends and behind: red plaster over a painted brick foot, a sloping top under the beam. */
-function masonry(out, S, detail) {
+/**
+ * The masonry walls at the ends and behind: red plaster over a painted brick foot, a sloping top under the beam. `ends`
+ * says how far each end reaches past the frame: null round the corner to the next wall, a number at the front.
+ */
+function masonry(out, S, detail, ends) {
   const L = S.length,
-    a = 0.26,
+    [D, d] = [0.29, 0.23],
     top = HEAD - 0.3,
-    foot = FLOOR + 1.0;
+    foot = FLOOR + 1.0,
+    crown = detail > 1 ? HEAD - 0.14 : HEAD, // no beam covers the head of the wall far away
+    P = (e, y, r) => S.q(e ? L + (ends[1] ?? r) : -(ends[0] ?? r), y, r);
   if (detail < 1) return flat(out, 'plaster', S, 0, L, FLOOR, HEAD, 0, REDWALL);
-  flat(out, 'brick', S, -a, L + a, FLOOR, foot, a + 0.03, FOOT);
-  if (detail > 1) for (const [u, k] of [[-a, 1], [L + a, -1]]) { const q = [S.q(u, FLOOR, 0), S.q(u, FLOOR, a + 0.03), S.q(u, foot, a + 0.03), S.q(u, foot, 0)]; if (k < 0) q.reverse(); quad(out, 'brick', S.f, ...q, FOOT); }
-  quad(out, 'plaster', S.f, S.q(-a, foot, a + 0.03), S.q(L + a, foot, a + 0.03), S.q(L + a * 0.88, top, a * 0.88), S.q(-a * 0.88, top, a * 0.88), REDWALL);
-  quad(out, 'plaster', S.f, S.q(-a * 0.88, top, a * 0.88), S.q(L + a * 0.88, top, a * 0.88), S.q(L, HEAD - 0.14, 0), S.q(0, HEAD - 0.14, 0), REDWALL);
-}
-/** The front end of an end wall, seen beside the corner column. */
-function wallEnds(out, detail) {
-  if (detail < 1) return;
-  const S = around(G, ...H)[0],
-    L = S.length,
-    top = HEAD - 0.3,
-    foot = FLOOR + 1.0;
-  for (const [u, v, w] of [[-0.29, -0.23, 0], [L, L, 1]]) {
-    const [o, i] = w ? [L + 0.29, L + 0.23] : [u, v],
-      z = 0.1;
-    const face = w ? [S.q(L, FLOOR, z), S.q(o, FLOOR, z), S.q(o, foot, z), S.q(L, foot, z)] : [S.q(o, FLOOR, z), S.q(0, FLOOR, z), S.q(0, foot, z), S.q(o, foot, z)];
-    quad(out, 'brick', S.f, ...face, FOOT);
-    const up = w ? [S.q(L, foot, z), S.q(o, foot, z), S.q(i, top, z), S.q(L, top, z)] : [S.q(o, foot, z), S.q(0, foot, z), S.q(0, top, z), S.q(i, top, z)];
-    quad(out, 'plaster', S.f, ...up, REDWALL);
-    // Close the gap between the end wall and this face.
-    const E = w ? [S.q(o, FLOOR, z), S.q(o, FLOOR, -0.3), S.q(o, foot, -0.3), S.q(o, foot, z)] : [S.q(o, FLOOR, -0.3), S.q(o, FLOOR, z), S.q(o, foot, z), S.q(o, foot, -0.3)];
-    quad(out, 'brick', S.f, ...E, FOOT);
-    const F = w ? [S.q(o, foot, z), S.q(o, foot, -0.3), S.q(i, top, -0.3), S.q(i, top, z)] : [S.q(o, foot, -0.3), S.q(o, foot, z), S.q(i, top, z), S.q(i, top, -0.3)];
-    quad(out, 'plaster', S.f, ...F, REDWALL);
+  quad(out, 'brick', S.f, P(0, FLOOR, D), P(1, FLOOR, D), P(1, foot, D), P(0, foot, D), FOOT);
+  quad(out, 'plaster', S.f, P(0, foot, D), P(1, foot, D), P(1, top, d), P(0, top, d), REDWALL);
+  quad(out, 'plaster', S.f, P(0, top, d), P(1, top, d), S.q(L, crown, 0), S.q(0, crown, 0), REDWALL);
+  // The front end of an end wall, beside the corner column.
+  for (const e of [0, 1]) {
+    if (ends[e] === null) continue;
+    const face = (slot, a, b, c, d2, col) => patch(out, slot, S.f, ...(e ? [a, b, c, d2] : [b, a, d2, c]), col);
+    face('brick', P(e, FLOOR, D), P(e, FLOOR, 0), P(e, foot, 0), P(e, foot, D), FOOT);
+    face('plaster', P(e, foot, D), P(e, foot, 0), P(e, top, 0), P(e, top, d), REDWALL);
+    face('plaster', P(e, top, d), P(e, top, 0), S.q(e ? L : 0, crown, 0), S.q(e ? L : 0, crown, 0), REDWALL);
   }
 }
 
@@ -277,8 +268,8 @@ function ground(out, detail) {
 function hall(out, detail) {
   const S = around(G, ...H);
   front(out, S[0], detail);
-  for (const k of [1, 2, 3]) masonry(out, S[k], detail);
-  wallEnds(out, detail);
+  for (const [k, ends] of [[1, [0.1, null]], [2, [null, null]], [3, [null, 0.1]]]) masonry(out, S[k], detail, ends);
+  if (detail === 1) flat(out, 'paint', S[0], 0, S[0].length, FLOOR + 3.55, HEAD, 0, BEAM);
   if (detail > 1) {
     for (const [k, s] of S.entries()) slab(out, 'paint', s, 0, s.length, HEAD - 0.29, HEAD, -0.05, 0.1, BEAM, { ends: false, bottom: k === 0 });
     columns(out, S[0], FRONT, FLOOR, HEAD, 0.21, detail, POST, { d: 0.02 });
@@ -292,15 +283,15 @@ function hall(out, detail) {
     const m = k % 2 ? END : FRONT;
     for (const u of [...m.flatMap((v) => [v - 0.86, v + 0.86]), s.length / 2]) if (u > 0 && u < s.length) block(out, s, u, HEAD + 0.63, 0.04, 0.27, 0.14, TIMBER.tip);
   });
-  const o = shape({ hx: 8.0, hz: 6.9, yE: FLOOR + 4.98, yR: FLOOR + 7.7, tx: 4, gable: 0.41, gv: 4.0, sag: 0.16, lift: 0.24, swing: 0.15, power: 2.4, rise: 0.16 });
-  roof(out, G, o, detail, { wall: [H[0] - 0.02, H[1] - 0.02, FLOOR + 5.52], c: TILES, gap: 0.29, thick: 0.24, ridge: 0.46, hip: 0.36, horn: 1.42, rafters: 0.29, beasts: 0, round: 0.068, ends: owlTail });
+  const o = shape({ hx: 8.0, hz: 6.9, yE: FLOOR + 5.28, yR: FLOOR + 8.0, tx: 3.9, gable: 0.41, gv: 3.9, sag: 0.16, lift: 0.24, swing: 0.15, power: 2.4, rise: 0.16 });
+  roof(out, G, o, detail, { wall: [H[0] - 0.02, H[1] - 0.02, FLOOR + 5.62], c: TILES, gap: 0.29, thick: 0.24, ridge: 0.46, hip: 0.36, horn: 1.42, rafters: 0.29, beasts: 0, round: 0.068, ends: owlTail });
   if (detail < 2) return;
   // The corner beams with their wind bells, and the end tiles of the verge ridges.
   for (const k of [0, 2])
     for (const e of [-1, 1]) {
       const p = o.at(k, 1, e),
         d = [Math.sign(p[0]) * Math.SQRT1_2, Math.sign(p[2]) * Math.SQRT1_2],
-        q = [Math.sign(p[0]) * (H[0] + 0.3), FLOOR + 5.12, Math.sign(p[2]) * (H[1] + 0.3)],
+        q = [Math.sign(p[0]) * (H[0] + 0.3), FLOOR + 5.24, Math.sign(p[2]) * (H[1] + 0.3)],
         t = [p[0] + d[0] * 0.12, p[1] - 0.46, p[2] + d[1] * 0.12];
       bar(out, 'paint', G, q, t, 0.22, 0.26, TILES.rafter, 0.02);
       const v = [o.X(o.gable) * Math.sign(p[0]) - Math.sign(p[0]) * 0.18, o.Y(o.gable), Math.sign(p[2]) * o.hz * o.gable];

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.salar_jung_museum",
+  "kind": "static-structure",
+  "title": "Salar Jung Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.salar_jung_museum",
+        "output": "assets/places/te/tep/salar_jung_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:317b6013d353c8ec3b2a570fde4f41efecec15870b1f2a575bfb52e51a12c4e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "salar_jung_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

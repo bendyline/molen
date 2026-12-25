@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.national_monument_malaysia",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:dc2590c917e2fc4957086720908dfaafa8c836d013652e7d38c4751e1915fabd",
+  "sourceHash": "sha256:aff5baef700260b7697763feaa53b21376c5e20d123005a9ad57629aad7b1962",
+  "runtimeHash": "sha256:2ce54c0f934def75ebbfd368746ff861f622929b0493e175f3edf344e0414f6d",
+  "captureReportHash": "sha256:15a68b8947e9e9946866cae2e53a4bad83ad10c6137125ea79e4a0baa1bdd1fa",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/figures-close.png",
+      "shots/from-pavilion.png",
+      "shots/front.png",
+      "shots/garden-side.png",
+      "shots/left-side.png",
+      "shots/pavilion-end.png",
+      "shots/plinth-close.png",
+      "shots/south-air.png",
+      "shots/south-east-low.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the front, left and rear photographs. The seven bronze figures with the slanting flag, the lettered dark plinth with the arms, the white terrace with dark lines in the blue pool, the bowl with its ring of metal lilies, the crescent pavilion with three ribbed gold domes and the dark paving with white lines agree. The mound under the figures, a set of tall columns before, is now broken into boulders, and the pool is a deeper blue.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=national_monument_malaysia --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/figures-close.png",
+      "medium-fi/from-pavilion.png",
+      "medium-fi/front.png",
+      "medium-fi/garden-side.png",
+      "medium-fi/left-side.png",
+      "medium-fi/pavilion-end.png",
+      "medium-fi/plinth-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-air.png",
+      "medium-fi/south-east-low.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon the pool is a clear blue as in the photographs, and in late light it goes dark; bronze, gold and white keep their tones. The four levels keep figures, terrace, pool and pavilion; the farthest leaves out the lines of the paving and draws it one gray.",
+    "captureReportHash": "sha256:3c5242ca8cf916025b8eb408899ec3127c0d4380bf5756d83f05e24a79c7ecf4",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=national_monument_malaysia"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Five photographs were solved together with the mapped terrace and the published height of 15 metres. Faces and cloth are only suggested, the stones of the mound are placed by eye, and the right-hand side of the group is seen in no photograph, as the limitations say. Water jets and hanging flags are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5a579f0a050e820ad6ce7446a6a2a13f71f4cf1e159ac590e74c19cac4309ab0",
+    "notes": [
+      "The World sheet shows the earlier landing: the monument stands level in its park with its front to the south, and no road or mapped building runs through it, but the map's pale plaza hid the model's dark paving.",
+      "The ground opening now covers the paving as well as the pool, and mapped paving opens over the forecourt; this is checked against the placement rules, not yet in a new World frame.",
+      "The white zigzag line north of the pavilion is a mapped park stream that mirrors the sky, not a part of the model.",
+      "The place check gives ok and clear: 1 feature cleared, nothing left bare."
+    ]
+  }
+}

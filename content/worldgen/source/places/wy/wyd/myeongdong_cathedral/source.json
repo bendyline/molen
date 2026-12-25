@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.myeongdong_cathedral",
+  "kind": "static-structure",
+  "title": "Myeongdong Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.myeongdong_cathedral",
+        "output": "assets/places/wy/wyd/myeongdong_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:d1b2bc9c9f90c26b52c65e315b6d06cc539c0607c1d323cc24d53130aaf4e215"
+      }
+    ],
+    "generators": [
+      {
+        "id": "myeongdong_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

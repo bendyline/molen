@@ -9,7 +9,7 @@
  * Frame (footprint.json): +Z is the entrance front, facing a little east of north; +X runs west; the
  * origin is the middle of the main block. Y = 0 is the paved forecourt. The plan follows the mapped outline,
  * drawn in 0.45 m because that outline follows the cornices; the two halves are drawn alike. Heights are
- * scaled from photographs. Levels: 0 skyline, 1 district, 2 street, 3 closeup.
+ * scaled from photographs; the fountain's garden lies 1.4 m below the forecourt. Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
 import { beam, sphere } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
@@ -36,8 +36,8 @@ const STONE = rgb('cbc6bd'),
   FLUE = rgb('474d49'),
   PIPE = rgb('b9633a'),
   GOLD = rgb('dba640'),
-  GLASS = rgb('5c6a78'),
-  MEAN = rgb('8d97a0'),
+  GLASS = rgb('8f99a6'),
+  MEAN = rgb('a3a9ae'),
   FRAME = rgb('eeebe2'),
   DARK = rgb('3a3733'),
   BRONZE = rgb('4c5a50'),
@@ -370,10 +370,11 @@ function turret(out, detail) {
 /** The square block with an iron crest between the rear range and the garden pavilion. */
 function kiosk(out, detail) {
   const line = [[40.2, -12.6], [46.1, -12.6], [46.1, -17.4], [41.2, -17.4]];
-  course(out, 'stone', line, [[0, FOOT], [0, 18]], STONE);
+  walls(out, 'stone', line, FOOT, 18, STONE, true);
   course(out, 'trim', line, mainCornice(Math.min(detail, 2), 18), PALE);
-  course(out, 'trim', line, [[0, 18], [0, 18.9], [-0.4, 18.9]], PALE);
-  abox(out, 'trim', [40.4, 17.6, -17.3], [46, 18.3, -12.7], SHADE);
+  course(out, 'trim', line, [[0, 18], [0, 18.9], [-0.4, 18.9], [-0.4, 18]], PALE);
+  for (const [x, z] of [[40.2, -13], [41.2, -17.4]]) quad4(out, 'trim', [x, 18, z], [x, 18, z + 0.4], [x, 18.9, z + 0.4], [x, 18.9, z], PALE);
+  quad4(out, 'trim', ...line.toReversed().map(([x, z]) => [x, 18, z]), SHADE);
   if (detail < 2) return;
   course(out, 'trim', line, stringCourse(detail), PALE);
   for (const [a, b] of [[line[0], line[1]], [line[1], line[2]], [line[2], line[3]]]) {
@@ -500,33 +501,55 @@ function porch(out, detail) {
   // Steps to the landing, the landing itself and the last steps to the forecourt.
   const F = wallFace([-5.2, z1 + 0.2], [5.2, z1 + 0.2]),
     n = pick(detail, 0, 1, 4, 9),
-    land = 0.65;
+    land = 0.45;
   for (let i = 0; i < n; i++) fbox(out, 'trim', F, 0, 10.4, FOOT, deck - ((deck - land) * (i + (detail > 1 ? 1 : 0.5))) / (n + (detail > 1 ? 0 : 1)), (3.2 * i) / n, (3.2 * (i + 1)) / n, PAVE);
   for (const s of [-1, 1]) abox(out, 'trim', [s * 5.8 - 0.62, FOOT, z1 + 0.2], [s * 5.8 + 0.62, 1.95, z1 + 3.1], PALE, { bottom: false });
-  const arc = pick(detail, 0, 8, 16, 24),
-    oval = Array.from({ length: arc + 1 }, (_, i) => { const a = ((i / arc) * 1.5 - 0.25) * Math.PI; return [10.7 * Math.cos(a), 43 - 5 * Math.sin(a)]; });
-  fan(out, 'trim', oval.map(([x, z]) => [x, land, Math.min(z, 47.6)]), rgb('c4bfb5'));
   const m = pick(detail, 0, 1, 3, 3);
   for (let i = 0; i < m; i++) fbox(out, 'trim', wallFace([-4.7, 46.6], [4.7, 46.6]), 0, 9.4, FOOT, land - (land * i) / m, 0.5 + 0.36 * i, 0.5 + 0.36 * (i + 1), PAVE);
   const k = pick(detail, 0, 4, 7, 12),
     lines = [[[22.3, 48.6], [21, 44.6], [18.2, 40.4], [14.2, 36.4], [10, 33.4], [6.4, 31.9]], [[9.2, 48.4], [11.1, 45.6], [11.3, 42.6], [10.1, 40.2], [8.4, 38.9], [6.4, 38.6]]];
   const on = (line, t) => { const v = t * (line.length - 1), i = Math.min(line.length - 2, Math.floor(v)); return line[i].map((p, j) => p + (line[i + 1][j] - p) * (v - i)); };
+  const [outer, inner] = lines.map((line) => Array.from({ length: k + 1 }, (_, i) => on(line, i / k))),
+    walled = [[outer, shifted(outer, -0.45), 1], [inner, shifted(inner, 0.45), -1]];
+  // The landing fills the ring wall from side to side and runs forward to the last steps.
+  const brink = 47.1,
+    LAND = rgb('c4bfb5'),
+    first = inner.findIndex(([, z]) => z <= brink),
+    [near0, near1] = [inner[first - 1], inner[first]],
+    cut = [near0[0] + ((near1[0] - near0[0]) * (near0[1] - brink)) / (near0[1] - near1[1]), brink],
+    side = [cut, ...inner.slice(first)],
+    level = ([x, z]) => [x, land, z];
+  fan(out, 'trim', [...side, ...side.map(([x, z]) => [-x, z]).reverse()].map(level), LAND);
+  const wedge = [...inner.slice(0, first), cut, [9.2, brink]];
+  fan(out, 'trim', wedge.map(level), LAND);
+  fan(out, 'trim', wedge.map(([x, z]) => [-x, z]).reverse().map(level), LAND);
+  for (const s of [-1, 1]) abox(out, 'trim', [Math.min(s * 4.6, s * 9.2), FOOT, brink], [Math.max(s * 4.6, s * 9.2), land, 48.7], LAND, { bottom: false });
   both(out, (o) => {
     const rise = (t) => 0.1 + (deck - 0.12) * Math.min(1, t * 1.12);
     for (let i = 0; i < k; i++) {
       const [t, T] = [i / k, (i + 1) / k],
-        [a, b, c, d] = [on(lines[0], t), on(lines[0], T), on(lines[1], T), on(lines[1], t)];
+        [a, b, c, d] = [outer[i], outer[i + 1], inner[i + 1], inner[i]];
       quad4(o, 'trim', [a[0], rise(t), a[1]], [b[0], rise(T), b[1]], [c[0], rise(T), c[1]], [d[0], rise(t), d[1]], PAVE);
-      for (const [p, q, s] of [[a, b, 1], [d, c, -1]]) {
-        const l = Math.hypot(q[0] - p[0], q[1] - p[1]),
-          e = [((q[1] - p[1]) / l) * -0.45 * s, ((q[0] - p[0]) / l) * 0.45 * s],
-          far = (v, y) => [v[0] - e[0], y, v[1] - e[1]],
-          y = rise(t) + 0.5,
-          Y = rise(T) + 0.5;
-        quad4(o, 'trim', [p[0], FOOT, p[1]], [q[0], FOOT, q[1]], [q[0], Y, q[1]], [p[0], y, p[1]], PALE);
-        quad4(o, 'trim', [p[0], y, p[1]], [q[0], Y, q[1]], far(q, Y), far(p, y), PALE);
-        quad4(o, 'trim', far(p, FOOT), far(q, FOOT), far(q, Y), far(p, y), PALE);
+      for (const [path, back, s] of walled) {
+        const y = Math.max(s < 0 ? 0.95 : 0, rise(t) + 0.5),
+          Y = Math.max(s < 0 ? 0.95 : 0, rise(T) + 0.5),
+          at = ([x, z], h) => [x, h, z],
+          [p, q, P, Q] = [path[i], path[i + 1], back[i], back[i + 1]],
+          face = (turned, ...ring) => quad4(o, 'trim', ...(turned ? ring.reverse() : ring), PALE);
+        face(s < 0, at(p, FOOT), at(q, FOOT), at(q, Y), at(p, y));
+        face(s < 0, at(p, y), at(q, Y), at(Q, Y), at(P, y));
+        face(s > 0, at(P, FOOT), at(Q, FOOT), at(Q, Y), at(P, y));
       }
+    }
+    // The low wall goes on round the landing to the lamp beside the steps.
+    const near = [[9.2, 48.4], [8.4, 48.62], [7.4, 48.7], [5.9, 48.5]],
+      rim = [[9.57, 48.65], [8.5, 49.06], [7.4, 49.15], [5.9, 48.95]],
+      up = ([x, z], y) => [x, y, z];
+    for (let i = 0; i < 3; i++) {
+      const [p, q, P, Q] = [near[i], near[i + 1], rim[i], rim[i + 1]];
+      quad4(o, 'trim', up(p, FOOT), up(q, FOOT), up(q, 0.95), up(p, 0.95), PALE);
+      quad4(o, 'trim', up(Q, 0.95), up(P, 0.95), up(p, 0.95), up(q, 0.95), PALE);
+      quad4(o, 'trim', up(Q, FOOT), up(P, FOOT), up(P, 0.95), up(Q, 0.95), PALE);
     }
     for (const x of [5.45, 23]) lamp(o, detail, x, 48.2);
   });
@@ -537,7 +560,7 @@ function lamp(out, detail, x, z) {
   if (detail < 2) return abox(out, 'trim', [x - 0.4, 0.95, z - 0.4], [x + 0.4, 5.4, z + 0.4], PALE, { bottom: false });
   lathe(out, 'trim', [x, z], [[0.95, 0.72, 0.72], [1.3, 0.62, 0.62], [1.5, 0.48, 0.48]], 4, PALE, { capTop: false, rotation: Math.PI / 4 });
   abox(out, 'trim', [x - 0.36, 1.4, z - 0.36], [x + 0.36, 4.35, z + 0.36], PALE, { bottom: false });
-  const lantern = (a, y, b) => lathe(out, 'paint', [a, b], detail === 3 ? [[y - 0.3, 0.04, 0.04], [y, 0.14, 0.14], [y + 0.5, 0.26, 0.26], [y + 0.56, 0.3, 0.3], [y + 0.78, 0.1, 0.1], [y + 0.95, 0, 0]] : [[y - 0.2, 0.05, 0.05], [y + 0.5, 0.28, 0.28], [y + 0.9, 0, 0]], detail === 3 ? 6 : 4, detail === 3 ? rgb('d9d6c4') : rgb('a9b3a0'), { capTop: false });
+  const lantern = (a, y, b) => lathe(out, 'paint', [a, b], detail === 3 ? [[y - 0.3, 0.04, 0.04], [y, 0.14, 0.14], [y + 0.5, 0.26, 0.26], [y + 0.56, 0.3, 0.3], [y + 0.78, 0.1, 0.1], [y + 0.95, 0, 0]] : [[y - 0.2, 0.05, 0.05], [y + 0.5, 0.28, 0.28], [y + 0.9, 0, 0]], detail === 3 ? 6 : 4, rgb('a3a88f'), { capTop: false });
   lathe(out, 'green', [x, z], [[4.35, 0.42, 0.42], [4.55, 0.2, 0.2], [5, 0.12, 0.12]], 6, VERDE, { capTop: false });
   lantern(x, 5, z);
   for (const [a, b] of [[0.95, 0], [-0.95, 0], [0, 0.95], [0, -0.95]]) {
@@ -580,8 +603,8 @@ function globePavilion(out, detail) {
     const m = pick(detail, 0, 5, 7, 12),
       disc = (q, d, h) => Array.from({ length: m }, (_, i) => F.P(1.2 + q * Math.cos((i / m) * 2 * Math.PI), h + q * Math.sin((i / m) * 2 * Math.PI), d));
     fan(out, 'trim', disc(0.95, 0.1, 19.4), PALE);
-    if (detail > 2) {
-      fan(out, 'trim', disc(0.62, 0.2, 19.5), SHADE);
+    if (detail > 2) fan(out, 'trim', disc(0.62, 0.2, 19.5), SHADE);
+    if (detail > 1) {
       const rim = disc(0.95, 0.1, 19.4), hind = disc(0.95, -0.7, 19.4);
       for (let i = 0; i < m; i++) quad4(out, 'trim', hind[i], hind[(i + 1) % m], rim[(i + 1) % m], rim[i], PALE);
     }
@@ -664,9 +687,11 @@ function roofs(out, detail) {
   both(out, (o) => {
     frustum(o, 'copper', [24, 13.1, 56.6, 26.4], y, [30, 19.8, 51, 19.8], 19.4, COPPER);
     frustum(o, 'copper', [44.9, 14, 56.6, 48], y, [50.8, 20, 50.8, 44], 19.1, COPPER);
-    frustum(o, 'copper', [45.5, 38, 54, 51.5], y, [48.4, 42.5, 51.1, 48], 21, COPPER);
+    frustum(o, 'copper', [45.5, 38, 54, 51.5], y, [48.8, 43, 51.7, 49.2], 19.5, COPPER);
     frustum(o, 'copper', [24.6, -10, 39.8, 20], y, [32.4, -4, 32.4, 18], 19.5, COPPER);
-    frustum(o, 'copper', [35.3, -28.7, 44.6, -18.6], y, [39.4, -24.4, 40.4, -23], 20.1, COPPER);
+    frustum(o, 'copper', [35.3, -28.7, 44.6, -18.6], y, [40.6, -24.2, 41.4, -22.9], 20.7, COPPER);
+    // Level gutters from the feet of the roofs to the parapets.
+    if (detail) for (const [x0, z0, x1, z1] of [[42, 44, 57.5, 47.3], [45, 47.3, 54.5, 52], [44.9, 12.7, 57, 44], [40.2, 12.7, 44.9, 14], [39, -18.4, 40.2, 12.7], [34.8, -29.2, 45, -18.4], [9.9, -28.2, 34.8, -27], [9.6, 26, 27.9, 28.2]]) quad4(o, 'trim', [x0, CORNICE, z1], [x1, CORNICE, z1], [x1, CORNICE, z0], [x0, CORNICE, z0], SHADE);
     // The lean-to behind the bend, and the light well it leaves.
     const p = bend(Math.max(1, Math.min(2, detail)));
     for (let i = 0; i + 1 < p.length; i++) {
@@ -699,18 +724,22 @@ function roofs(out, detail) {
     for (const x of [-4.5, 4.5]) for (const z of [21.4, 25.9]) lathe(out, 'green', [x, z], [[22.5, 0.2, 0.2], [23.3, 0.2, 0.2], [23.5, 0.1, 0.1], [23.8, 0.2, 0.2], [24.3, 0, 0]], detail > 2 ? 6 : 4, VERDE, { capTop: false });
   }
   if (!detail) return;
-  // Chimneys on copper feet.
-  for (const [x, z, Y] of [[-29, -20, 23.2], [-17.5, -20, 23.2], [16, -20, 23.2], [27, -20, 23.2], [-10.6, -20.5, 22.8], [9.4, -20.5, 22.8], [-36.5, -13, 22.6], [38, -13, 22.6], [-13.6, 24.4, 22], [13.6, 24.4, 22], [-52.5, 17, 21.6], [52.5, 17, 21.6]]) {
-    abox(out, 'green', [x - 0.95, 17, z - 0.75], [x + 0.95, 19.9, z + 0.75], COPPER, { bottom: false });
-    abox(out, 'paint', [x - 0.78, 19.9, z - 0.58], [x + 0.78, Y - 0.5, z + 0.58], FLUE, { bottom: false });
-    if (detail > 1) abox(out, 'paint', [x - 1, Y - 0.5, z - 0.8], [x + 1, Y - 0.2, z + 0.8], FLUE);
-    if (detail > 2) for (const s of [-0.5, 0, 0.5]) abox(out, 'paint', [x + s - 0.17, Y - 0.2, z - 0.45], [x + s + 0.17, Y + 0.12, z + 0.45], FLUE, { bottom: false });
+  // Chimneys: dark flues with a spreading cap; those in the open roof stand on a copper foot.
+  for (const [x, z, Y, w] of [[-27.4, -24.8, 22.7, 0.68], [-16.6, -24.8, 22.7, 0.68], [16.6, -24.8, 22.7, 0.68], [27.2, -24.8, 22.7, 0.68], [-10, -17, 23.6, 0.6], [10, -17, 23.6, 0.6], [-42.2, -17, 22.4, 0.68], [42.2, -17, 22.4, 0.68], [-13.4, 24.4, 22, 0.52], [13.4, 24.4, 22, 0.52], [-52.5, 17, 21.4, 0.6], [52.5, 17, 21.4, 0.6]]) {
+    const foot = z > 20 ? 18.9 : 19.7;
+    abox(out, 'green', [x - w - 0.1, 16, z - w - 0.1], [x + w + 0.1, foot, z + w + 0.1], COPPER, { bottom: false });
+    abox(out, 'paint', [x - w, foot, z - w], [x + w, Y - 0.75, z + w], FLUE, { bottom: false });
+    if (detail > 1) {
+      abox(out, 'paint', [x - w - 0.1, Y - 0.75, z - w - 0.1], [x + w + 0.1, Y - 0.35, z + w + 0.1], FLUE);
+      abox(out, 'paint', [x - w - 0.24, Y - 0.35, z - w - 0.24], [x + w + 0.24, Y - 0.18, z + w + 0.24], FLUE);
+    }
+    if (detail > 2) for (const s of [-0.36, 0.36]) abox(out, 'paint', [x + s * w - 0.2, Y - 0.18, z - 0.3], [x + s * w + 0.2, Y + 0.12, z + 0.3], FLUE, { bottom: false });
   }
-  if (detail > 2) for (const [x, z, s, y1] of [[-32, -25.2, -1, 17.1], [-23, -25.2, -1, 17.1], [-14, -25.2, -1, 17.1], [13, -25.2, -1, 17.1], [21.5, -25.2, -1, 17.1], [32, -25.2, -1, 17.1], [-5.6, 27.4, 1, 18.9], [5.6, 27.4, 1, 18.9], [-5.8, -26.8, -1, 19.2], [5.8, -26.8, -1, 19.2]]) {
+  if (detail > 2) for (const [x, z, s, y1] of [[-40.8, -26.9, -1, 17.4], [-29.4, -26, -1, 17.1], [-22, -26, -1, 17.1], [-14.6, -26, -1, 17.1], [14.6, -26, -1, 17.1], [22, -26, -1, 17.1], [29.4, -26, -1, 17.1], [40.8, -26.9, -1, 17.4], [-5.6, 27.4, 1, 18.9], [5.6, 27.4, 1, 18.9], [-5.8, -26.8, -1, 19.2], [5.8, -26.8, -1, 19.2]]) {
     // Round-headed dormers.
     const F = s > 0 ? wallFace([x - 0.5, z], [x + 0.5, z]) : wallFace([x + 0.5, z], [x - 0.5, z]),
       o = outline(0.5, 0.5, y1, y1 + 0.45, 6);
-    reveal(out, 'green', F, o, 0, -2.2, VERDE, false);
+    reveal(out, 'green', F, o, -2.2, 0, VERDE, false);
     pane(out, 'glass', F, outline(0.5, 0.46, y1, y1 + 0.42, 6), -0.05, DARK);
   }
 }
@@ -753,8 +782,19 @@ function eastGallery(out, detail) {
 
 // ------------------------------------------------------------------------------------ the fountain
 
+/** `out`, drawn `d` metres lower: the garden lies below the forecourt. */
+function lowered(out, d) {
+  const down = ([x, y, z]) => [x, y - d, z];
+  return {
+    addTriangle: (slot, ref, p, ...more) => out.addTriangle(slot, ref, p.map(down), ...more),
+    addQuad: (slot, ref, p, ...more) => out.addQuad(slot, ref, p.map(down), ...more),
+    addConvexPolygon: (slot, ref, p, ...more) => out.addConvexPolygon(slot, ref, p.map(down), ...more),
+    addCap: (slot, ref, p, ...more) => out.addCap(slot, ref, p.map(down), ...more),
+  };
+}
 /** The basin south of the palace: four lobes of pale stone, granite steps, bronze griffins and three tiers of bowls. */
-function fountain(out, detail) {
+function fountain(above, detail) {
+  const out = lowered(above, 1.4);
   const c = [-0.6, -87.6],
     n = pick(detail, 12, 16, 40, 72);
   const lobe = (k) => Array.from({ length: n }, (_, i) => {
@@ -771,9 +811,9 @@ function fountain(out, detail) {
   const m = pick(detail, 8, 8, 8, 16),
     turn = Math.PI / 8,
     L = (slot, rows, color, k = m, o = {}) => lathe(out, slot, c, rows, k, color, { rotation: turn, ...o });
-  L('trim', [[0.2, 4.6, 4.6], [1.1, 4.6, 4.6], [1.15, 3.2, 3.2], [2.4, 2.9, 2.9], [2.5, 2.1, 2.1], [3.2, 2, 2]], ROSE, 8);
+  L('trim', [[0.2, 5.5, 5.5], [1.1, 5.5, 5.5], [1.15, 3.2, 3.2], [2.4, 2.9, 2.9], [2.5, 2.1, 2.1], [3.2, 2, 2]], ROSE, 8);
   L('green', detail > 1 ? [[3.2, 1.5, 1.5], [3.9, 0.7, 0.7], [4.8, 0.55, 0.55], [5.1, 1.2, 1.2], [5.45, 2.3, 2.3], [5.6, 2.35, 2.35]] : [[3.2, 1, 1], [5, 0.6, 0.6], [5.6, 2.3, 2.3]], BRONZE);
-  L('green', detail > 1 ? [[5.6, 0.6, 0.6], [6.4, 0.45, 0.45], [7.2, 0.6, 0.6], [8.4, 0.3, 0.3], [8.9, 0.45, 0.45], [9.15, 1.15, 1.15], [9.3, 1.25, 1.25]] : [[5.6, 0.5, 0.5], [8.9, 0.4, 0.4], [9.3, 1.2, 1.2]], BRONZE);
+  L('green', detail > 1 ? [[5.6, 0.6, 0.6], [6.4, 0.45, 0.45], [7.6, 0.6, 0.6], [8.9, 0.3, 0.3], [9.5, 0.45, 0.45], [9.8, 1.1, 1.1], [9.95, 1.2, 1.2]] : [[5.6, 0.5, 0.5], [9.5, 0.4, 0.4], [9.95, 1.2, 1.2]], BRONZE);
   if (detail < 2) return;
   for (let k = 0; k < 4; k++) {
     const a = (k * Math.PI) / 2 + Math.PI / 4,
@@ -783,15 +823,25 @@ function fountain(out, detail) {
     lathe(out, 'green', p(2.2), [[2.5, 0.4, 0.4], [4.2, 0.22, 0.22], [4.7, 0.3, 0.3], [5, 1.1, 1.1], [5.1, 1.15, 1.15]], detail > 2 ? 10 : 5, BRONZE);
     const g = p(6.6);
     lathe(out, 'trim', g, [[0.2, 1.3, 1.3], [1.2, 1.3, 1.3]], 4, ROSE, { rotation: a });
-    const P = (r, s, y) => { const q = p(r, s); return [q[0], y, q[1]]; };
-    beam(out, 'green', P(6, 0, 1.6), P(7.3, 0, 2), 0.6, 0.7, BRONZE);
-    beam(out, 'green', P(7.2, 0, 1.9), P(7.6, 0, 2.9), 0.4, 0.4, BRONZE);
-    beam(out, 'green', P(7.5, 0, 2.8), P(8, 0, 2.7), 0.3, 0.3, BRONZE);
+    const P = (r, s, y) => { const q = p(r, s); return [q[0], y, q[1]]; },
+      fine = detail > 2;
+    // The griffin sits facing outward, its wings raised behind the head.
+    sphere(out, 'green', P(6.1, 0, 1.6), [0.62, 0.52, 0.62], BRONZE, fine ? 10 : 5, fine ? 6 : 3);
+    sphere(out, 'green', P(6.75, 0, 2.05), [0.46, 0.68, 0.46], BRONZE, fine ? 10 : 5, fine ? 6 : 3);
+    lathe(out, 'green', p(6.95), [[2.4, 0.3, 0.3], [2.75, 0.2, 0.2], [2.95, 0.25, 0.25], [3.15, 0.16, 0.16], [3.25, 0, 0]], fine ? 8 : 4, BRONZE, { capTop: false });
+    beam(out, 'green', P(7.05, 0, 2.98), P(7.45, 0, 2.86), 0.16, 0.18, BRONZE);
     for (const s of [-1, 1]) {
-      const wing = [P(6.9, s * 0.3, 2), P(6.2, s * 0.7, 3.4), P(5.5, s * 0.9, 3.6), P(5.9, s * 0.4, 2)];
+      beam(out, 'green', P(7.1, s * 0.26, 1.15), P(6.95, s * 0.26, 2), 0.2, 0.2, BRONZE);
+      if (fine) beam(out, 'green', P(6.3, s * 0.45, 1.3), P(6.95, s * 0.45, 1.27), 0.26, 0.24, BRONZE);
+      const wing = [P(6.75, s * 0.35, 2.2), P(6.6, s * 0.75, 2.95), P(6.15, s * 1.1, 3.6), P(5.85, s * 1.05, 3.45), P(5.7, s * 0.8, 2.75), P(6, s * 0.4, 2)];
+      if (s < 0) wing.reverse();
       fan(out, 'green', wing, BRONZE);
       fan(out, 'green', wing.map((q) => [q[0], q[1] - 0.06, q[2]]).reverse(), BRONZE);
     }
+    if (!fine) continue;
+    // A small bronze figure on each side bowl.
+    lathe(out, 'green', p(2.2), [[5.1, 0.24, 0.24], [5.45, 0.14, 0.14], [5.7, 0.26, 0.26], [6.05, 0.2, 0.2], [6.2, 0.1, 0.1], [6.35, 0.16, 0.16], [6.5, 0, 0]], 8, BRONZE, { capTop: false });
+    for (const s of [-1, 1]) beam(out, 'green', P(2.25, s * 0.2, 5.8), P(2.4, s * 0.5, 6.15), 0.12, 0.14, BRONZE);
   }
 }
 
@@ -818,7 +868,7 @@ function skyline(out) {
     course(o, 'stone', p, [[0, FOOT], [0, T]], STONE);
     course(o, 'trim', p, [[0, T], [-0.5, T]], PALE);
     frustum(o, 'copper', [24, 13.1, 56.6, 27.6], 16, [30, 19.8, 51, 19.8], 19.4, COPPER);
-    frustum(o, 'copper', [45.4, 20, 56.6, 51.5], 16, [50.8, 26, 50.8, 46], 20.2, COPPER);
+    frustum(o, 'copper', [45.4, 20, 56.6, 51.5], 16, [50.8, 26, 50.8, 46], 19.5, COPPER);
     frustum(o, 'copper', [24.6, -10, 39.8, 20], 16, [32.4, -4, 32.4, 18], 19.5, COPPER);
     lathe(o, 'stone', [58.7, 13.4], [[FOOT, 2.9, 2.9], [16, 3.2, 3.2], [18, 0.3, 0.3]], 5, STONE);
     abox(o, 'stone', [23, FOOT, 25], [27.9, 17.8, 30], STONE, { bottom: false });

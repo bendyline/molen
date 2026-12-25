@@ -20,23 +20,23 @@ export const surfaces = {
   brick: { slot: 'foundation', graph: 'brick', roughness: 0.95 },
   sand: { slot: 'door', localRef: 'palette:#ffffff', roughness: 1 },
 };
-const SKIN = rgb('b39d7a'),
-  PLEAT = rgb('b09a76'),
-  UNDER = rgb('a08a68'),
-  DEEP = rgb('7a6549'),
-  FACE = rgb('b3a588'),
-  HAIR = rgb('a08d6e'),
-  LINE = rgb('8f7d62'),
-  FLAME = rgb('87785f'),
-  ROCK = [rgb('9a876a'), rgb('8f7c60'), rgb('a39072'), rgb('927a5b')],
-  ROCKD = [rgb('6c5f52'), rgb('62564b'), rgb('746655')],
-  STONE = rgb('90805f'),
-  STONED = rgb('7b6b50'),
-  RIB = rgb('9c8c6c'),
+const SKIN = rgb('b69b77'),
+  PLEAT = rgb('b39874'),
+  UNDER = rgb('a38867'),
+  DEEP = rgb('7c6449'),
+  FACE = rgb('b6a184'),
+  HAIR = rgb('a38b6c'),
+  LINE = rgb('917b61'),
+  FLAME = rgb('8a765d'),
+  ROCK = [rgb('9a8466'), rgb('937c5e'), rgb('a08a6c'), rgb('957c5b')],
+  ROCKD = [rgb('6d5c4c'), rgb('695849'), rgb('716050')],
+  STONE = rgb('937d5d'),
+  STONED = rgb('7e694f'),
+  RIB = rgb('9f896a'),
   TOP = rgb('55504a'),
   BRICK = rgb('846853'),
   SLAB = rgb('8d7d66'),
-  LOTUS = rgb('94815f'),
+  LOTUS = rgb('977f5e'),
   ALTAR = rgb('4f453d'),
   SAND = rgb('bd9767');
 
@@ -205,6 +205,11 @@ function robe(out, d) {
     });
     pleats(out, S(legs), (r, i) => r + across(LEG, legs[i]), floor, legs.map((a) => across(GROIN, a)), 2.9, 8.1, pitch, amp);
   }
+  // Dark cloth close behind the pleats, for the small gaps where two sets of them meet; deeper where the hem flares.
+  if (d > 1) {
+    const flared = [HEM, 3.15, 3.3, 3.45].map((y) => angle.map((a) => body(y, a, -0.12)));
+    sheet(out, 'statue', [...flared, ...spread(0, 1, pick(d, 0, 0, 6, 12)).map((t) => angle.map((a, i) => body(mix(3.5, hi[i], t), a, -0.05)))], DEEP);
+  }
   // Skin above the robe's edge, and the edge itself.
   const m = pick(d, 2, 3, 5, 9);
   sheet(out, 'statue', Array.from({ length: m + 1 }, (_, j) => angle.map((a, i) => body(mix(hi[i], TOP_Y, j / m), a, -0.02))), SKIN);
@@ -250,16 +255,19 @@ function fall(out, d) {
   const lift = T.map((t) => -0.8 * Math.log(1 - Math.min(0.96, 1 - t * 1.02 + 0.0)) - 0.02);
   if (d > 1) pleats(out, (y, i, e) => S(y, T[i], e), (r, i) => r + lift[i], lo, hi, 2.25 - Math.max(...lift), 11.1, pick(d, 0, 0, 0.42, 0.19), pick(d, 0, 0, 0.045, 0.036));
   else sheet(out, 'statue', pick(d, [0, 0.6, 1], [0, 0.3, 0.6, 0.87, 1]).map((t) => T.map((u, i) => S(mix(lo[i], hi[i], t), u))), PLEAT);
+  // Its inner side, seen past the figure's back from beside the cliff.
+  if (d > 1) sheet(out, 'statue', FALL.map(([y, , , xo]) => [back, -0.4, mid].map((z) => [xo - 0.1, y, z])), DEEP);
+  if (d > 1) sheet(out, 'statue', spread(0, 1, pick(d, 0, 0, 7, 14)).map((t) => T.map((u, i) => S(mix(lo[i], hi[i] - 0.02, t), u, -0.05))), DEEP);
   // The flat front edge, and the hollow between the hanging cloth and the body with its upright folds.
   const ys = pick(d, [2.25, 9.93], [2.25, 6.6, 9.93], [2.25, 4.4, 6.6, 8.2, 9.93], [2.25, 3.4, 4.4, 5.5, 6.6, 7.4, 8.2, 9.2, 9.93]);
   sheet(out, 'statue', ys.map((y) => {
     const [xf, zf] = key(FALL, y);
-    return [[xf - 0.03, y, zf - 0.1], [xf, y, zf], [xf + 0.12, y, zf + 0.005]];
+    return [[xf - 0.03, y, zf - 0.1], [xf, y, zf], [xf + 0.12, y, zf + (d > 1 ? 0.04 : 0.005)]];
   }), SKIN);
   const m = pick(d, 1, 2, 4, 10);
-  sheet(out, 'statue', ys.map((y) => {
+  sheet(out, 'statue', [...ys, ...(d > 1 ? [10.3, 10.65, 10.85] : [])].map((y) => {
     const [xf, zf] = key(FALL, y);
-    return Array.from({ length: m + 1 }, (_, i) => [mix(1.0, xf - 0.03, i / m) + (d === 3 ? (i % 2 ? 0.03 : -0.03) : 0), y, mix(0.6, zf - 0.1, i / m)]);
+    return Array.from({ length: m + 1 }, (_, i) => [mix(1.0, xf - 0.03, i / m) + (d === 3 && i < m ? (i % 2 ? 0.03 : -0.03) : 0), y, mix(0.6, zf - 0.1, i / m)]);
   }), d === 3 ? (i) => (i % 2 ? PLEAT : DEEP) : DEEP);
   // The broken lower end.
   const [xf, zf] = key(FALL, 2.25),
@@ -518,7 +526,7 @@ function rock(out, d) {
       const niche = x > -2.3 && x < 2.3 ? 0 : x < 0 ? 0.55 * Math.min(1, (-2.3 - x) / 0.5) : 0.1;
       const X = Math.floor((x + 6) / 0.95),
         Y = Math.floor((y + 2 + rough(X, 3, 9) * 1.2) / 1.5);
-      const cut = d > 1 && y < 13 ? (rough(X, Y) > 0.66 ? 0.28 : rough(X, Y) > 0.42 ? 0.11 : 0) * (y < 10.4 ? 1 : 0.4) + rough(i, j, 1) * 0.07 : 0;
+      const cut = d > 1 && y < 13 ? (rough(X, Y) > 0.66 ? 0.17 : rough(X, Y) > 0.42 ? 0.08 : 0) * (y < 10.4 ? 1 : 0.4) + rough(i, j, 1) * 0.05 : 0;
       p.push([x, y, -0.95 + niche - Math.max(0, y - 9.5) * 0.12 - cut - (i === 0 || i === m ? 0.55 : 0)]);
     }
     const z = deep(y);
@@ -561,7 +569,7 @@ function rock(out, d) {
         const px = w2 * g * Math.sign(sx) * Math.pow(Math.abs(sx), 0.42);
         return [x + px + (d > 1 && j ? (rough(i, j, seed + 1) - 0.5) * 0.16 : 0), f < 0 ? f : (y1 - slope * px) * f, z + b * g * Math.sign(cz) * Math.pow(Math.abs(cz), 0.42)];
       }));
-    sheet(out, 'rock', R, (i, j) => (j < 1 ? ROCK[1] : ROCKD[Math.floor(rough(Math.floor(i / 2), Math.floor(j / 3), seed + 2) * 3)]), true);
+    sheet(out, 'rock', R, (i, j) => (j < 1 ? ROCK[1] : ROCKD[Math.floor(rough(Math.floor(i / 5), 0, seed + 2) * 3)]), true);
     const T = R.at(-1),
       e = [x, y1 + 0.12, z];
     for (let i = 0; i < u; i++) tri(out, 'rock', e, T[i], T[(i + 1) % u], ROCKD[2]);

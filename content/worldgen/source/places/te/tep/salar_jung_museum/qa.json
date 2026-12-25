@@ -1,0 +1,76 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.salar_jung_museum",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e419ad9d017dc4afc05b1186b5cb5da9b4f599fdcb81cff12d8f2101d2cf2b75",
+  "sourceHash": "sha256:317b6013d353c8ec3b2a570fde4f41efecec15870b1f2a575bfb52e51a12c4e1",
+  "runtimeHash": "sha256:8c0fe32d9682545107d5ec80fec5a6e66964dc83af5cbedd9d0089030a429389",
+  "captureReportHash": "sha256:9fa2e5070fb8a9af772b2690edfa9a28da0466b1125d15f83ffab5d3782e27fa",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/across-the-river.png",
+      "shots/air-rear.png",
+      "shots/air.png",
+      "shots/arm-and-end-pavilion.png",
+      "shots/east-block.png",
+      "shots/forecourt.png",
+      "shots/porch-close.png",
+      "shots/portal-below.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "From the forecourt, along the arm and across the river the museum matches photographs 01, 12, 13 and 14: the white crescent hollow to the river, the grey stone ground storey, nine bays of three windows on each arm, the tall glazed arch between paired columns, the net-ribbed grey dome with its gold finial, the smaller domes at the ends and on the two side blocks. The yellow porch columns with violet capitals are really there. Nothing floats, no gap shows from any side, and the hole check lists no spots.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=salar_jung_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/across-the-river.png",
+      "medium-fi/air-rear.png",
+      "medium-fi/air.png",
+      "medium-fi/arm-and-end-pavilion.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/east-block.png",
+      "medium-fi/forecourt.png",
+      "medium-fi/porch-close.png",
+      "medium-fi/portal-below.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "All four levels keep the crescent, the portal, the seven domes and the dark metal canopy on the east block in place. In the skyline level the window rows become grey stripes and the stone ground storey turns white, which is plain but readable at that distance. Noon, low sun and silhouette frames all show the domes clearly.",
+    "captureReportHash": "sha256:c4caca1775950a057c32d8426dbec7aa31ff23262652a26fd156c148826188a1",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=salar_jung_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Widths follow the mapped outlines (crescent about 107 m across its ends, side blocks 46.5 by 48.6 m). Heights, bays and the dome come from cameras fitted to four photographs and beside photographs 12 and 13 the model falls in the same places. The rear ranges and the backs of the side blocks are in no photograph and stay plain, as the limitations say; the carved friezes are reduced to rosettes."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:f4c1d14d744dd2a3a510b519f934b17449e4ce4d5790bd0090d816a85afa0178",
+    "notes": [
+      "The plan lies on the three mapped outlines with their open courts; the hollow front looks north-north-west to the Musi river, as photographed from the other bank.",
+      "The west block stands about 1.4 m off its place in the photograph from across the river; the mapped outline was kept.",
+      "The placement check reads ok: six mapped pieces are replaced, 61 m2 of their outline stay bare, mostly at the front corners of the crescent, and the ground is 0.1 m below the forecourt.",
+      "There was no World sheet for this model on 2026-12-25 at 05:28, so it was not seen in the World."
+    ]
+  }
+}

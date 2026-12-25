@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kawarau_gorge_suspension_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:25bcaad96447a1fb4bfc48b8a7d55446e97c10ec0ab0bf1e7ce344a9a5143e0c",
+  "sourceHash": "sha256:919d7aaa2a59a299c6d40d4d004de2ec0b3ab6f3d2f0b7452b4bc87a88433d43",
+  "runtimeHash": "sha256:83a6b0380a7cbf934e07809398e99e59bb9a270854eeb12447eb40fab2e64022",
+  "captureReportHash": "sha256:5b553cac0af78354e808bb03d8be95916fa8ecffae1a0de427472b8ccedc8931",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/below.png",
+      "shots/from-the-spur.png",
+      "shots/from-the-west-end.png",
+      "shots/platform.png",
+      "shots/pylon.png",
+      "shots/visitor-centre.png",
+      "shots/western-anchorage.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 2 and 8 and the two photo sheets. The four tapering pylons of rough courses with their caps and red housings, the ropes drawn in toward the deck, the red lattice trusses with cross beams between two chords, the plank deck, and the bungy platform with its sloping canopy and hanging loops of cord agree in shape and proportion. The red of the trusses is a little warmer than in the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kawarau_gorge_suspension_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/below.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-spur.png",
+      "medium-fi/from-the-west-end.png",
+      "medium-fi/platform.png",
+      "medium-fi/pylon.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/visitor-centre.png",
+      "medium-fi/western-anchorage.png"
+    ],
+    "notes": "At street and block distance the red truss between grey-brown pylons, the hanging ropes and the rods read in both lights. At skyline distance pylons, truss and rope line stay. The bungy cords drop out from the street level on, without a change of outline.",
+    "captureReportHash": "sha256:c2c24921dfd8777bfe183c84a4930da745d7cc7d86309816f38b43d1e171812b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kawarau_gorge_suspension_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The span of 91.4 m, the deck 3.6 m wide and 42 m over the river and the taper of the pylons are published. The height of the pylons and the depth of the truss are scaled from photographs by the panels of the truss, whose number is counted over a part of the span; this is stated. The two rocks behind the western pylons stand in for a larger rock face."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:a84ab9574d9fe2e911ff331017a8e7122a97826a3d6bc6f3af0331b176518f5e",
+    "notes": [
+      "In the World both ends meet the ground at the height of the deck (41.5 to 41.9 m of ground against 42 m) and the mapped trail runs onto both; the deck lies on the mapped line and no second bridge shows.",
+      "Place check ok: one neighbour of unknown height, the mapped viewing platform 8 m from the eastern end, which the map draws as a tower-like block about as high as the deck. It is a neighbour and was left.",
+      "Two level benches carry the ends, because the ground tiles smooth the gorge."
+    ]
+  }
+}

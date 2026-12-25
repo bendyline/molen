@@ -6,7 +6,7 @@ Singapore's Anglican cathedral of 1861: an all-white plastered Gothic church on 
 
 - Spire rises to 63.1 m; 68.58 m long outside (https://cathedral.org.sg/about-us/architecture-artefacts-exterior/)
 - Plan: nave 11.6 m and aisles 19.6 m wide, transepts 62.6 m across, tower 11.7 m square, five aisle bays (https://www.openstreetmap.org/#map=19/1.29232/103.85224)
-- Tower cornice 25.6 m, belfry sill 19.7 m, corner turrets 34.4 m, spire bands at 39 m and 48 m, nave eaves 14.1 m, ridge 21.3 m, transept gables 16.3 m with turrets to 24.7 m: camera positions solved on this photograph and three others against the mapped plan and the published spire height (https://commons.wikimedia.org/wiki/File:Saint_Andrew%27s_Cathedral,_Singapore_-_20090911.jpg)
+- Tower cornice 25.6 m, belfry sill 19.7 m, corner turrets 34.4 m, spire bands at 39 m and 48 m, nave eaves 14.1 m, ridge 21.3 m, transept gables 15.6 m with turrets to 24.7 m: camera positions solved on this photograph and three others against the mapped plan and the published spire height (https://commons.wikimedia.org/wiki/File:Saint_Andrew%27s_Cathedral,_Singapore_-_20090911.jpg)
 - Tower stands 1.4 m closer to the transepts than the map has it, which gives the published outside length and the distances in the photographs (https://cathedral.org.sg/about-us/architecture-artefacts-exterior/)
 - Designed by Ronald MacPherson, built by convict labour, opened 1861; transept ends enclosed and extended in 1952 and 1983 (https://en.wikipedia.org/wiki/St_Andrew%27s_Cathedral,_Singapore)
 
@@ -28,3 +28,4 @@ Singapore's Anglican cathedral of 1861: an all-white plastered Gothic church on 
 - The Padang side below the trees is not visible in open photographs; its aisle, porch and corner rooms repeat the other side.
 - The west doorway inside the tower porch and the inner walls of the porch are simplified.
 - The marquee beside the nave, covered walkways, plants and the low buildings of the new sanctuary are left out; the map draws the latter.
+- The flat memorial slab on the lawn before the west front is left out.

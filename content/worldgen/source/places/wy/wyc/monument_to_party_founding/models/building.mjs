@@ -136,18 +136,18 @@ const R0 = 9.58,
   hex = (r, s, y) => range(6).map((k) => { const a = ((60 * k + 30) * Math.PI) / 180; return [r + s * Math.cos(a), s * Math.sin(a), y]; });
 
 /** The six-sided handle that runs from the block at the foot through the fist to the tool. */
-function handle(out, at, top, detail, blocks) {
-  const from = detail ? 3.9 : 8.5;
+function handle(out, at, top, blocks) {
+  const from = 3.9;
   solid(out, 'granite', [...hex(R0, SIDE, from), ...hex(R0, SIDE, top)].map(at), HANDLE, blocks, (n) => n[1] < -0.9);
 }
-/** The forearm behind the handle: flared at the foot, a seam at the wrist, a sloping top behind the fist. */
+/** The forearm behind the handle: flared at the foot, where it runs down into the blocks to the floor, a seam at the wrist, a sloping top behind the fist. */
 function arm(out, at, blocks) {
   const both = (l) => l.flatMap(([r, t, y]) => [[r, t, y], [r, -t, y]]).map(at),
     flank = (r, y) => [r, 3.05 - 0.028 * (r - 13.6) - 0.006 * (y - 14), y],
-    foot = [flank(11.6, 9.1), flank(16.9, 9.1), [18.27, 2.45, 9.1]],
+    foot = [flank(12.485, 1.2), flank(16.9, 9.1), [18.27, 2.45, 9.1]],
     wrist = [[10.95, 2.6, 14.9], flank(13.85, 16.4), [15.1, 2.36, 16.4]],
     top = [flank(12.0, 21.5), [12.95, 2.45, 22.4], [11.2, 1.1, 23.6]];
-  solid(out, 'granite', both([...foot, ...wrist]), STONE, blocks, (n) => n[1] < -0.9);
+  solid(out, 'granite', both([...foot, ...wrist]), STONE, blocks, (n) => n[1] < -0.4);
   solid(out, 'granite', both([[10.95, 1.9, 14.95], ...wrist.slice(1), ...top]), STONE, blocks);
 }
 function fist(out, at, detail, blocks) {
@@ -261,39 +261,61 @@ function belt(out, detail) {
   for (const k of range(3)) relief(out, detail, ((120 * k) * Math.PI) / 180, k);
   letters(out, detail);
 }
-/** Busts on the reliefs: place along the panel (0 to 1), size, height of the head (0 to 1), which way they lean. */
+/** The figures of the reliefs, read off three photographs: place along the panel (0 to 1), size (1 is a head 1.1 m high), height of the head (0 to 1). */
 const BUSTS = [
-  [[0.24, 0.8, 0.52, 0], [0.32, 0.95, 0.66, 0], [0.42, 0.95, 0.62, 0], [0.51, 1.12, 0.72, 0], [0.6, 0.98, 0.66, 0], [0.68, 0.92, 0.6, 0], [0.77, 0.88, 0.54, 0]],
-  [[0.06, 0.8, 0.55, 1], [0.13, 0.65, 0.42, 1], [0.18, 0.75, 0.62, 1], [0.21, 0.7, 0.4, 1], [0.42, 1.2, 0.74, 1], [0.5, 1.1, 0.7, 1], [0.55, 1.15, 0.78, 1], [0.66, 0.7, 0.42, -1], [0.73, 0.75, 0.5, 1], [0.78, 0.75, 0.55, 1], [0.86, 0.8, 0.52, 1], [0.92, 0.85, 0.6, 1]],
-  [[0.1, 0.75, 0.55, 1], [0.15, 0.7, 0.45, 1], [0.2, 0.8, 0.48, 1], [0.25, 0.75, 0.52, 1], [0.33, 0.75, 0.5, 1], [0.47, 1.2, 0.7, 1], [0.57, 1.15, 0.72, -1], [0.62, 1.0, 0.62, -1], [0.66, 1.05, 0.62, -1], [0.78, 0.75, 0.5, 1], [0.86, 0.8, 0.62, 1], [0.93, 0.8, 0.56, 1]],
+  [[0.244, 1.09, 0.59], [0.313, 1.4, 0.675], [0.416, 1.16, 0.685], [0.508, 1.34, 0.75], [0.599, 1.28, 0.715], [0.663, 1.24, 0.69], [0.763, 1.15, 0.585]],
+  [[0.056, 1, 0.535], [0.134, 0.84, 0.38], [0.17, 0.93, 0.63], [0.206, 0.96, 0.4], [0.236, 0.87, 0.36], [0.406, 1.46, 0.69], [0.491, 1.3, 0.69], [0.541, 1.3, 0.775], [0.653, 0.78, 0.4], [0.73, 0.99, 0.49], [0.761, 0.93, 0.575], [0.849, 0.93, 0.47], [0.894, 0.96, 0.605]],
+  [[0.1, 0.89, 0.615], [0.149, 0.86, 0.45], [0.19, 0.9, 0.455], [0.238, 0.9, 0.51], [0.288, 0.9, 0.41], [0.328, 0.86, 0.39], [0.464, 1.34, 0.72], [0.576, 1.27, 0.67], [0.628, 1.15, 0.65], [0.663, 1.17, 0.59], [0.769, 0.83, 0.44], [0.794, 0.86, 0.415], [0.861, 0.75, 0.58], [0.9, 0.83, 0.405], [0.966, 0.8, 0.48]],
+];
+/** Raised arms, torches and poles: two ends (along, up) and half the width in metres. */
+const BARS = [
+  [[0.2, 0.3, 0.2, 0.76, 0.2], [0.185, 0.86, 0.24, 0.9, 0.34]],
+  [[0.575, 0.5, 0.69, 0.74, 0.3], [0.685, 0.88, 0.72, 0.88, 0.3], [0.28, 0.1, 0.39, 0.22, 0.3], [0.44, 0.5, 0.455, 0.95, 0.15]],
+  [[0.38, 0.45, 0.41, 0.74, 0.28], [0.405, 0.9, 0.43, 0.1, 0.13], [0.5, 0.42, 0.54, 0.5, 0.26], [0.686, 0.1, 0.692, 0.75, 0.13]],
 ];
 function relief(out, detail, mid, k) {
   const half = (37 * Math.PI) / 180,
     [y0, y1] = [Y0 + 0.62, Y1 - 0.78],
     r = IN - (detail < 2 ? 0.16 : 0.05);
   if (detail < 3) return band(out, 'bronze', pick(detail, 0, 9, 20), [r, y1], [r, y0], BRONZE, [mid - half, mid + half]);
-  const [nu, nv] = [104, 12],
+  const [nu, nv] = [138, 15],
+    rows = range(nv + 1).map((j) => (j < 3 ? 0.1 * j : 0.2 + (0.8 * (j - 2)) / (nv - 2))),
     L = 2 * half * r,
     H = y1 - y0;
   const depth = (i, j) => {
     if (!i || !j || i === nu || j === nv) return 0;
-    const [u, v] = [(i / nu) * L, (j / nv) * H];
+    const [u, v] = [(i / nu) * L, rows[j] * H];
+    // The ground: slight waves, and flags in upright folds at both ends of the middle panel.
     let d = 0.05 + 0.05 * Math.sin(u * 1.3 + v * 0.9 + k) * (v / H);
-    for (const [c, s, h, lean] of BUSTS[k]) {
+    if (!k && v < 0.7 * H && Math.abs(u / L - 0.5) > 0.35) d += 0.09 * (1 + Math.sin(u * 5.2 + v * 0.5));
+    for (const [c, s, h] of BUSTS[k]) {
       const x = u - c * L,
-        head = 1 - Math.pow((x - 0.12 * lean) / (0.42 * s), 2) - Math.pow((v - h * H) / (0.55 * s), 2),
-        body = 1 - Math.pow(x / (1.15 * s), 2) - Math.pow((v - h * H + 2.05 * s) / (1.6 * s), 2);
-      if (head > 0) d = Math.max(d, 0.14 + 0.3 * s * Math.sqrt(head));
-      if (body > 0) d = Math.max(d, 0.08 + 0.26 * s * Math.sqrt(body));
+        y = v - h * H,
+        head = 1 - Math.pow(x / (0.43 * s), 2) - Math.pow(y / (0.56 * s), 2),
+        side = 1 - Math.pow(x / (1.22 * s), 2);
+      if (head > 0) d = Math.max(d, 0.16 + 0.3 * s * Math.sqrt(head));
+      // Shoulders fall away from the neck; the chest goes down to the edge of the panel.
+      if (side > 0 && y < (-0.5 - 0.35 * (1 - side)) * s) d = Math.max(d, 0.1 + 0.24 * s * Math.sqrt(side));
+    }
+    for (const [u0, v0, u1, v1, w] of BARS[k]) {
+      const [ax, ay, bx, by] = [u0 * L, v0 * H, u1 * L, v1 * H],
+        t = Math.max(0, Math.min(1, ((u - ax) * (bx - ax) + (v - ay) * (by - ay)) / (Math.pow(bx - ax, 2) + Math.pow(by - ay, 2)))),
+        near = 1 - (Math.pow(u - ax - t * (bx - ax), 2) + Math.pow(v - ay - t * (by - ay), 2)) / (w * w);
+      if (near > 0) d = Math.max(d, 0.14 + 0.7 * w * Math.sqrt(near));
     }
     return d;
   };
-  const at = (i, j) => on(r - depth(i, j), mid + half - (2 * half * i) / nu, y0 + (H * j) / nv);
+  const at = (i, j) => on(r - depth(i, j), mid + half - (2 * half * i) / nu, y0 + rows[j] * H);
+  // Each cell is split along the diagonal that bends less; what stands out is worn paler than the ground, as in the photographs.
   for (const j of range(nv))
     for (const i of range(nu)) {
-      const [a, b, c, d] = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)];
-      fan(out, 'bronze', [a, b, c], BRONZE);
-      fan(out, 'bronze', [a, c, d], BRONZE);
+      const c = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]],
+        h = c.map((q) => depth(...q)),
+        p = c.map((q) => at(...q)),
+        tone = (...q) => shade(BRONZE, 0.86 + 0.5 * Math.min(0.6, q.reduce((t, n) => t + h[n], 0) / 3)),
+        o = Math.abs(h[0] - h[2]) > Math.abs(h[1] - h[3]) ? 1 : 0;
+      fan(out, 'bronze', [p[o], p[o + 1], p[(o + 2) % 4]], tone(o, o + 1, (o + 2) % 4));
+      fan(out, 'bronze', [p[o], p[(o + 2) % 4], p[(o + 3) % 4]], tone(o, (o + 2) % 4, (o + 3) % 4));
     }
 }
 
@@ -410,7 +432,7 @@ function build(out, detail) {
   belt(out, detail);
   for (const [turn, top, head] of [[0, 41.34, brush], [120, 41.45, (o, at, _, b) => sickle(o, at, b)], [240, 42.5, hammer]]) {
     const at = pier(turn);
-    handle(out, at, top, detail, blocks);
+    handle(out, at, top, blocks);
     arm(out, at, blocks);
     fist(out, at, detail, blocks);
     head(out, at, detail, blocks);

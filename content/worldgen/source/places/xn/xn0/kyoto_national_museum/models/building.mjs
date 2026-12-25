@@ -18,7 +18,7 @@ import { abox, balustrade, band, course, fan, fbox, flat, lathe, outline, pane, 
 export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.93 },
   stone: { slot: 'wall', graph: 'stone_ashlar', roughness: 0.93 },
-  trim: { slot: 'trim', graph: 'stone_sandstone', roughness: 0.93 },
+  trim: { slot: 'trim', graph: 'stone_granite', roughness: 0.93 },
   base: { slot: 'foundation', graph: 'stone_granite', roughness: 0.95 },
   slate: { slot: 'roof', graph: 'slate', roughness: 0.85 },
   copper: { slot: 'roof', graph: 'metal_copper', roughness: 0.72 },
@@ -26,32 +26,34 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.32 },
 };
 
-const BRICK = rgb('c67d5d'),
+const BRICK = rgb('d48a67'),
   RED = rgb('9c5b4b'),
-  SAND = rgb('b8ae9a'),
-  PALE = rgb('c3bfb2'),
-  SHADE = rgb('9b9180'),
+  SAND = rgb('c6bba5'),
+  PALE = rgb('cfcbbe'),
+  GRIT = rgb('ada092'),
+  GRIT2 = rgb('b5afa4'),
+  SHADE = rgb('a69c8a'),
   JOINT = rgb('9f9b90'),
   GRANITE = rgb('b9b7b0'),
   SLATE = rgb('62666b'),
   DUSK = rgb('565b60'),
   COPPER = rgb('93bda6'),
-  DOME = rgb('6b8580'),
+  DOME = rgb('667872'),
   IRON = rgb('4b4f4e'),
   WHITE = rgb('e4e2d8'),
   GLASS = rgb('46555f'),
   MEAN = rgb('7f8a8b'),
   DARK = rgb('2e2f2f');
 const FOOT = -1.5,
-  PLINTH = 1.35,
-  DADO = 2.25,
-  CAP = 6.35,
+  PLINTH = 1.45,
+  DADO = 2.75,
+  CAP = 6.9,
   CORNICE = 8.3,
   RAIL = 9.2,
   PARAPET = 9.5,
   CORNICE2 = 10.1,
   PARAPET2 = 11.2,
-  FLOOR = 1.8,
+  FLOOR = 1.9,
   GATE = -3.4;
 
 // ------------------------------------------------------------------------------------ walls of the ranges
@@ -80,11 +82,11 @@ function pier(out, detail, F, a, b, y, Y, d = 0.12) {
 }
 /** A round-headed window with an iron grille, in a stone surround. */
 function grille(out, detail, F, u, [u0, u1]) {
-  const half = 0.72,
+  const half = 0.86,
     low = DADO + 0.05,
-    spring = 5,
+    spring = 5.75,
     steps = pick(detail, 0, 0, 4, 8);
-  if (detail < 2) return flat(out, 'glass', F, u - half, u + half, low, 5.6, 0.07, MEAN);
+  if (detail < 2) return flat(out, 'glass', F, u - half, u + half, low, 6.4, 0.07, MEAN);
   const hole = outline(u, half, low, spring, steps),
     ring = outline(u, half + 0.3, low, spring, steps);
   if (detail === 2) {
@@ -95,37 +97,37 @@ function grille(out, detail, F, u, [u0, u1]) {
   reveal(out, 'trim', F, hole, 0.1, -0.4, SAND);
   band(out, 'trim', F, hole, ring, 0.1, SAND, true);
   pane(out, 'glass', F, hole, -0.4, GLASS);
-  fbox(out, 'trim', F, u - 0.16, u + 0.16, 5.6, 6.2, 0.05, 0.28, SAND, { bottom: true });
-  for (const s of [-1, 1]) fbox(out, 'trim', F, u + s * 0.87 - 0.2, u + s * 0.87 + 0.2, 4.72, 4.92, 0, 0.2, SAND, { bottom: true });
-  for (let i = 0; i < 7; i++) flat(out, 'paint', F, u - 0.6 + i * 0.2 - 0.025, u - 0.6 + i * 0.2 + 0.025, low, spring + Math.sqrt(0.5 - Math.pow(i * 0.2 - 0.6, 2)), -0.1, WHITE);
-  for (const y of [low + 0.2, 3.9, 4.05, 4.95]) flat(out, 'paint', F, u - half, u + half, y, y + 0.06, -0.09, WHITE);
+  fbox(out, 'trim', F, u - 0.16, u + 0.16, 6.45, 6.85, 0.05, 0.28, SAND, { bottom: true });
+  for (const s of [-1, 1]) fbox(out, 'trim', F, u + s * 1.01 - 0.2, u + s * 1.01 + 0.2, 5.45, 5.65, 0, 0.2, SAND, { bottom: true });
+  for (let i = 0; i < 7; i++) flat(out, 'paint', F, u - 0.72 + i * 0.24 - 0.03, u - 0.72 + i * 0.24 + 0.03, low, spring + Math.sqrt(0.72 - Math.pow(i * 0.24 - 0.72, 2)), -0.1, WHITE);
+  for (const y of [low + 0.2, 4.55, 4.72, 5.7]) flat(out, 'paint', F, u - half, u + half, y, y + 0.06, -0.09, WHITE);
 }
 /** One face of a pavilion: banded piers, brick panels with roundels, paired pilasters and the grated window. */
 function pavilionFace(out, detail, a, b, { roundels = true } = {}) {
   const F = wallFace(a, b),
     L = F.length,
     m = L / 2,
-    p = L * 0.15;
+    p = L * 0.137;
   if (detail < 3) flat(out, 'brick', F, 0, L, DADO, CAP, 0, BRICK);
   else {
     flat(out, 'brick', F, 0, m - 1.1, DADO, CAP, 0, BRICK);
     flat(out, 'brick', F, m + 1.1, L, DADO, CAP, 0, BRICK);
   }
-  pier(out, detail, F, 0, p, DADO, CAP + 1.2);
-  pier(out, detail, F, L - p, L, DADO, CAP + 1.2);
+  pier(out, detail, F, 0, p, DADO, CORNICE - 0.7);
+  pier(out, detail, F, L - p, L, DADO, CORNICE - 0.7);
   grille(out, detail, F, m, [m - 1.1, m + 1.1]);
   for (const s of [-1, 1]) {
-    if (detail === 1) flat(out, 'trim', F, m + s * 1.75 - 0.6, m + s * 1.75 + 0.6, DADO, CAP, 0.08, SAND);
-    else for (const u of [1.36, 2.14]) pilaster(out, detail, F, m + s * u, 0.48);
+    if (detail === 1) flat(out, 'trim', F, m + s * 1.98 - 0.7, m + s * 1.98 + 0.7, DADO, CAP, 0.08, SAND);
+    else for (const u of [1.55, 2.4]) pilaster(out, detail, F, m + s * u, 0.56);
     if (detail < 2) continue;
     const e = m + s * (L / 2 - p - 0.14);
     pilaster(out, detail, F, e, 0.28);
-    const c = m + s * (2.4 + (L / 2 - p - 0.28 - 2.4) / 2),
-      w = (L / 2 - p - 0.28 - 2.4) / 2;
-    flat(out, 'trim', F, c - w, c + w, 4.86, 5.02, 0.03, SAND);
+    const c = m + s * (2.68 + (L / 2 - p - 0.28 - 2.68) / 2),
+      w = (L / 2 - p - 0.28 - 2.68) / 2;
+    flat(out, 'trim', F, c - w, c + w, 5.32, 5.5, 0.03, SAND);
     if (!roundels) continue;
-    fan(out, 'trim', disc(detail, F, c, 5.68, 0.52, 0.06), SAND);
-    if (detail === 3) fan(out, 'trim', disc(detail, F, c, 5.68, 0.38, 0.09), SHADE);
+    fan(out, 'trim', disc(detail, F, c, 6.22, 0.52, 0.06), SAND);
+    if (detail === 3) fan(out, 'trim', disc(detail, F, c, 6.22, 0.38, 0.09), SHADE);
   }
   // The little pediment over the middle.
   const h = m * 0.6,
@@ -152,32 +154,32 @@ function rangeFace(out, detail, a, b, n, { frames = true, medallion = false } = 
   for (let i = 0; i < n; i++) {
     const [p, q] = [w * i + 0.32, w * (i + 1) - 0.32],
       m = (p + q) / 2;
-    flat(out, 'trim', F, p, q, 4.86, 5.02, 0.03, SAND);
+    flat(out, 'trim', F, p, q, 5.32, 5.5, 0.03, SAND);
     if (medallion && i === (n - 1) / 2) {
-      fan(out, 'trim', disc(detail, F, m, 5.45, 0.72, 0.12), SAND);
-      fan(out, 'glass', disc(detail, F, m, 5.45, 0.4, 0.15), MEAN);
-      fbox(out, 'trim', F, m - 0.85, m + 0.85, 6, 6.2, 0, 0.35, SAND, { bottom: true });
+      fan(out, 'trim', disc(detail, F, m, 6, 0.68, 0.12), SAND);
+      fan(out, 'glass', disc(detail, F, m, 6, 0.4, 0.15), MEAN);
+      fbox(out, 'trim', F, m - 0.85, m + 0.85, 6.6, 6.8, 0, 0.35, SAND, { bottom: true });
     } else if (frames) {
-      flat(out, 'trim', F, p + 0.22, q - 0.22, 5.22, 6.08, 0.05, SAND);
+      flat(out, 'trim', F, p + 0.22, q - 0.22, 5.7, 6.56, 0.05, SAND);
       if (detail === 3) {
-        flat(out, 'trim', F, p + 0.38, q - 0.38, 5.36, 5.95, 0.065, SHADE);
-        fbox(out, 'trim', F, m - 0.16, m + 0.16, 5.85, 6.25, 0.03, 0.15, SAND, { bottom: true });
+        flat(out, 'trim', F, p + 0.38, q - 0.38, 5.84, 6.43, 0.065, SHADE);
+        fbox(out, 'trim', F, m - 0.16, m + 0.16, 6.33, 6.73, 0.03, 0.15, SAND, { bottom: true });
       }
     }
   }
 }
 /** The slots that let air under the floor. */
 function vents(out, F, n) {
-  for (let i = 0; i < n; i++) flat(out, 'glass', F, (F.length * (i + 0.5)) / n - 0.2, (F.length * (i + 0.5)) / n + 0.2, 0.45, 0.78, 0.235, DARK);
+  for (let i = 0; i < n; i++) flat(out, 'glass', F, (F.length * (i + 0.5)) / n - 0.2, (F.length * (i + 0.5)) / n + 0.2, 0.85, 1.18, 0.235, DARK);
 }
 
 // ------------------------------------------------------------------------------------ the plan
 
 /** Outer corners of the +X half from the portico round to the middle of the back, and what stands between them. */
 const HALF = [
-  [[8.5, 27.6], ['range', 6]],
-  [[25.9, 27.6], null],
-  [[25.9, 29.2], ['pavilion']],
+  [[8.8, 27.6], ['range', 6]],
+  [[24.7, 27.6], null],
+  [[24.7, 29.2], ['pavilion']],
   [[37, 29.2], ['pavilion']],
   [[37, 16.7], null],
   [[36.3, 16.7], ['range', 5, { frames: false, medallion: true }]],
@@ -195,10 +197,10 @@ const HALF = [
   [[0, -34.6], null],
 ];
 const PATH = HALF.map(([p]) => p);
-const COURT = [[26.2, 17.4], [8.5, 17.4], [8.5, 0.5], [26.2, 0.5]];
+const COURT = [[26.2, 17.4], [8.8, 17.4], [8.8, 0.5], [26.2, 0.5]];
 /** Pavilions of the +X half: walls [x0, z0, x1, z1] and the sides that carry a dormer. */
 const PAVILIONS = [
-  [[25.9, 16.7, 37, 29.2], ['front', 'right']],
+  [[24.7, 16.7, 37, 29.2], ['front', 'right']],
   [[25.7, -9.7, 36.8, 1.2], ['back', 'right']],
   [[6.9, -35.4, 18, -24.4], ['back', 'right']],
 ];
@@ -233,10 +235,10 @@ function ranges(out, detail) {
     if (detail > 1) {
       course(o, 'base', PATH, [[0.22, FOOT], [0.22, PLINTH - 0.12], [0.1, PLINTH]], GRANITE);
       course(o, 'trim', PATH, [[0.1, PLINTH], [0.1, DADO - 0.2], [0.24, DADO - 0.14], [0.22, DADO], [0, DADO + 0.03]], SAND);
-      course(o, 'trim', PATH, [[0, CAP], [0.09, CAP + 0.04], [0.09, CORNICE - 0.72]], SAND);
+      course(o, 'trim', PATH, [[0, CAP], [0.09, CAP + 0.04], [0.09, CORNICE - 0.72]], PALE);
     } else {
       course(o, 'base', PATH, [[0.12, FOOT], [0.12, DADO], [0, DADO]], GRANITE);
-      course(o, 'trim', PATH, [[0.04, CAP], [0.04, CORNICE - 0.6]], SAND);
+      course(o, 'trim', PATH, [[0.04, CAP], [0.04, CORNICE - 0.6]], PALE);
     }
     course(o, 'trim', PATH, profile(detail, CORNICE), SAND);
     if (detail === 3) HALF.forEach(([p, spec], i) => {
@@ -250,7 +252,7 @@ function ranges(out, detail) {
       }
     });
     // Down pipes beside the pavilions.
-    if (detail > 1) for (const [a, b, u] of [[[8.5, 27.6], [25.9, 27.6], 16.9], [[8.5, 27.6], [25.9, 27.6], 0.4], [[36.3, 16.7], [36.3, 1.2], 0.3], [[36.3, 16.7], [36.3, 1.2], 15.2]]) fbox(o, 'paint', wallFace(a, b), u - 0.09, u + 0.09, FOOT, CORNICE - 0.7, 0.24, 0.42, rgb('6f8f80'));
+    if (detail > 1) for (const [a, b, u] of [[[8.8, 27.6], [24.7, 27.6], 15.5], [[8.8, 27.6], [24.7, 27.6], 0.4], [[36.3, 16.7], [36.3, 1.2], 0.3], [[36.3, 16.7], [36.3, 1.2], 15.2]]) fbox(o, 'paint', wallFace(a, b), u - 0.09, u + 0.09, FOOT, CORNICE - 0.7, 0.24, 0.42, rgb('6f8f80'));
     // Balustrades over the ranges.
     const rail = (a, b, n) => balustrade(o, detail, a, b, CORNICE, RAIL - CORNICE, n, PALE, { shade: SHADE, post: 0.28, per: 7 });
     for (const [i, n] of [[0, 6], [5, 5], [10, 3], [11, 5]]) rail(PATH[i], PATH[i + 1], n);
@@ -390,7 +392,7 @@ function dormer(out, detail, F, u, y, r, d, deep, tall = 0) {
 function attic(out, detail, [x0, z0, x1, z1], y, Y) {
   const g = 0.05,
     loop = [[x0 - g, z1 + g], [x1 + g, z1 + g], [x1 + g, z0 - g], [x0 - g, z0 - g]];
-  course(out, 'stone', loop, [[0, y], [0, Y], [-0.5, Y + 0.02]], PALE, { closed: true });
+  course(out, 'stone', loop, [[0, y], [0, Y], [-1.6, Y + 0.02]], PALE, { closed: true });
   if (detail < 2) return;
   for (const [x, z, sx, sz] of [[x0, z1, 1, -1], [x1, z1, -1, -1], [x1, z0, -1, 1], [x0, z0, 1, 1]]) {
     const [a, b] = [[x - sx * 0.15, z - sz * 0.15], [x + sx * 1.55, z + sz * 1.55]];
@@ -403,38 +405,38 @@ function pavilionRoof(out, detail, rect, sides) {
   const [x0, z0, x1, z1] = rect,
     [cx, cz] = [(x0 + x1) / 2, (z0 + z1) / 2];
   attic(out, detail, rect, CORNICE, PARAPET);
-  bulge(out, detail, [x0 + 0.5, z0 + 0.5, x1 - 0.5, z1 - 0.5], [cx - 2.6, cz - 2.7, cx + 2.6, cz + 2.7], PARAPET + 0.05, 12.35);
+  bulge(out, detail, [x0 + 0.7, z0 + 0.7, x1 - 0.7, z1 - 0.7], [cx - 2.5, cz - 2.6, cx + 2.5, cz + 2.6], PARAPET + 0.05, 12.65);
   if (!detail) return;
   for (const s of sides) {
     const F = s === 'front' ? wallFace([x0, z1], [x1, z1]) : s === 'right' ? wallFace([x1, z1], [x1, z0]) : wallFace([x1, z0], [x0, z0]);
-    dormer(out, detail, F, F.length / 2, 10.05, 0.62, -0.75, 1.6);
+    dormer(out, detail, F, F.length / 2, 10.05, 0.62, -0.95, 1.7);
   }
 }
 
 // ------------------------------------------------------------------------------------ the middle
 
 function middle(out, detail) {
-  const [x, zb, zf] = [8.5, -9.5, 29.1],
+  const [x, zb, zf] = [8.8, -9.5, 29.1],
     loop = [[-x, zf], [x, zf], [x, zb], [-x, zb]];
   walls(out, 'stone', loop, FOOT, CORNICE2 - 0.6, PALE, true);
   course(out, 'trim', loop, profile(detail, CORNICE2), SAND, { closed: true });
   attic(out, detail, [-x, 18, x, zf], CORNICE2, PARAPET2);
-  if (detail > 1) for (const [a, b] of [[-8.5, -7.1], [7.1, 8.5]]) pier(out, detail, wallFace([-1, zf], [1, zf]), a + 1, b + 1, DADO, CORNICE - 0.4);
+  if (detail > 1) for (const [a, b] of [[-8.8, -7.1], [7.1, 8.8]]) pier(out, detail, wallFace([-1, zf], [1, zf]), a + 1, b + 1, DADO, CORNICE - 0.4);
   if (detail > 1) for (const s of [-1, 1]) {
-    abox(out, 'base', [Math.min(s * 6.9, s * 8.75), FOOT, 28.2], [Math.max(s * 6.9, s * 8.75), PLINTH, 29.35], GRANITE, { bottom: false });
-    abox(out, 'trim', [Math.min(s * 6.9, s * 8.65), PLINTH, 28.2], [Math.max(s * 6.9, s * 8.65), DADO, 29.25], SAND, { bottom: false });
-    fbox(out, 'trim', wallFace([-1, zf], [1, zf]), Math.min(s * 7, s * 8.55) + 1, Math.max(s * 7, s * 8.55) + 1, CORNICE - 0.5, CORNICE, 0, 0.35, SAND, { bottom: true });
+    abox(out, 'base', [Math.min(s * 6.9, s * 9.05), FOOT, 28.2], [Math.max(s * 6.9, s * 9.05), PLINTH, 29.35], GRANITE, { bottom: false });
+    abox(out, 'trim', [Math.min(s * 6.9, s * 8.95), PLINTH, 28.2], [Math.max(s * 6.9, s * 8.95), DADO, 29.25], SAND, { bottom: false });
+    fbox(out, 'trim', wallFace([-1, zf], [1, zf]), Math.min(s * 7, s * 8.85) + 1, Math.max(s * 7, s * 8.85) + 1, CORNICE - 0.5, CORNICE, 0, 0.35, SAND, { bottom: true });
   }
-  bulge(out, detail, [-7.9, 18.5, 7.9, 28.6], [-4.05, 21.1, 4.05, 25.7], PARAPET2 + 0.05, 15.6, { deck: COPPER, iron: 1.15, tips: 2.9 });
+  bulge(out, detail, [-7.5, 18.7, 7.5, 28.3], [-4, 21.1, 4, 25.7], PARAPET2 + 0.05, 15.4, { deck: COPPER, iron: 1.15, tips: 2.9 });
   if (detail) dormer(out, detail, wallFace([-1, 28.6], [1, 28.6]), 1, 12.1, 0.95, -0.7, 2.2, 0.8);
   // The long hall behind, under a hipped roof with a copper ridge light.
   const [y, Y, r0] = [CORNICE2 + 0.05, 13.7, -4];
-  quad4(out, 'slate', [8.6, y, 18.4], [8.6, y, -9.6], [0, Y, r0], [0, Y, 18.4], SLATE);
-  quad4(out, 'slate', [-8.6, y, -9.6], [-8.6, y, 18.4], [0, Y, 18.4], [0, Y, r0], SLATE);
-  tri(out, 'slate', [8.6, y, -9.6], [-8.6, y, -9.6], [0, Y, r0], SLATE);
+  quad4(out, 'slate', [8.9, y, 18.4], [8.9, y, -9.6], [0, Y, r0], [0, Y, 18.4], SLATE);
+  quad4(out, 'slate', [-8.9, y, -9.6], [-8.9, y, 18.4], [0, Y, 18.4], [0, Y, r0], SLATE);
+  tri(out, 'slate', [8.9, y, -9.6], [-8.9, y, -9.6], [0, Y, r0], SLATE);
   if (!detail) return;
   const w = 2,
-    v = Y - ((Y - y) * w) / 8.6 + 0.4;
+    v = Y - ((Y - y) * w) / 8.9 + 0.4;
   for (const s of [-1, 1]) {
     const q = (z0, z1, a, b, p, P) => (s > 0 ? [[a, p, z1], [a, p, z0], [b, P, z0], [b, P, z1]] : [[-a, p, z0], [-a, p, z1], [-b, P, z1], [-b, P, z0]]);
     quad4(out, 'copper', ...q(-3.6, 12.4, w, 0, v, Y + 0.45), COPPER);
@@ -452,8 +454,8 @@ function portico(out, detail) {
     U = (v) => v + x,
     cap = 7.9;
   const bays = [-3.8, 0, 3.8],
-    half = 1.05,
-    spring = 5.05,
+    half = 1.1,
+    spring = 5.25,
     steps = pick(detail, 0, 3, 5, 12);
   const edge = [[-x, zb], [-x, z], [x, z], [x, zb]];
   // Front with its three arches.
@@ -472,8 +474,8 @@ function portico(out, detail) {
       }
       if (detail < 3) continue;
       flat(out, 'paint', F, U(b) - 0.04, U(b) + 0.04, FLOOR, 4.7, -1.04, rgb('8fa8ad'));
-      for (const s of [-1, 1]) fbox(out, 'trim', F, U(b) + s * 1.22 - 0.26, U(b) + s * 1.22 + 0.26, 4.72, 5, 0, 0.2, SAND, { bottom: true });
-      fbox(out, 'trim', F, U(b) - 0.2, U(b) + 0.2, 6.05, 6.6, 0.05, 0.3, SAND, { bottom: true });
+      for (const s of [-1, 1]) fbox(out, 'trim', F, U(b) + s * 1.27 - 0.26, U(b) + s * 1.27 + 0.26, 4.95, 5.25, 0, 0.2, SAND, { bottom: true });
+      fbox(out, 'trim', F, U(b) - 0.2, U(b) + 0.2, 6.3, 6.75, 0.05, 0.3, SAND, { bottom: true });
       flat(out, 'trim', F, U(b) - 1.15, U(b) + 1.15, 6.72, 7.6, 0.06, SAND);
       flat(out, 'trim', F, U(b) - 0.95, U(b) + 0.95, 6.86, 7.46, 0.075, SHADE);
     }
@@ -503,7 +505,7 @@ function portico(out, detail) {
   if (detail) {
     course(out, 'base', edge, [[0.3, FOOT], [0.3, FLOOR - 0.35], [0, FLOOR - 0.3]], GRANITE);
     for (const [a, b] of [[edge[0], edge[1]], [edge[2], edge[3]]]) if (detail > 1) fbox(out, 'trim', wallFace(a, b), 0, 5.75, FLOOR - 0.35, 3, 0, 0.12, SAND);
-    course(out, 'trim', edge, detail > 1 ? [[0.12, cap], [0.24, cap + 0.12], [0.16, cap + 0.35], [0.16, top]] : [[0.1, cap], [0.1, top]], SAND);
+    course(out, 'trim', edge, detail > 1 ? [[0, cap - 0.02], [0.12, cap], [0.24, cap + 0.12], [0.16, cap + 0.35], [0.16, top]] : [[0, cap - 0.02], [0.1, cap], [0.1, top]], SAND);
   }
   if (detail === 3) {
     // The frieze: a panel of raised characters between two of scrolls.
@@ -552,9 +554,9 @@ function steps(out, detail) {
   if (detail) for (const s of [-1, 1]) abox(out, 'base', [Math.min(s * 6.6, s * 8), FOOT, 34.4], [Math.max(s * 6.6, s * 8), 1.4, 39.8], PALE, { bottom: false });
   if (detail > 1) for (const s of [-1, 1]) {
     // Green iron lamp posts before the front.
-    const c = [s * 13.2, 40.3];
-    lathe(out, 'paint', c, [[FOOT, 0.3, 0.3], [0.7, 0.26, 0.26], [0.8, 0.12, 0.12], [4.4, 0.08, 0.08]], detail === 3 ? 8 : 4, COPPER, { capTop: false });
-    lathe(out, 'paint', c, [[4.4, 0.12, 0.12], [4.6, 0.2, 0.2], [5.15, 0.36, 0.36], [5.2, 0.42, 0.42], [5.4, 0, 0]], detail === 3 ? 8 : 4, WHITE, { capTop: false });
+    const c = [s * 14, 40.3];
+    lathe(out, 'paint', c, [[FOOT, 0.3, 0.3], [0.7, 0.26, 0.26], [0.8, 0.12, 0.12], [5.3, 0.08, 0.08]], detail === 3 ? 8 : 4, COPPER, { capTop: false });
+    lathe(out, 'paint', c, [[5.3, 0.12, 0.12], [5.5, 0.2, 0.2], [6.05, 0.36, 0.36], [6.1, 0.42, 0.42], [6.3, 0, 0]], detail === 3 ? 8 : 4, WHITE, { capTop: false });
   }
 }
 
@@ -565,52 +567,53 @@ function gate(out, detail) {
     F0 = G - 1.6;
   both(out, (o) => {
     // The lodge's square front, its arch of two lattice lights, the drum and dome behind it.
-    const [x0, x1, z0, z1] = [7.4, 11.8, 144.2, 150],
+    const [x0, x1, z0, z1] = [7.4, 11.35, 144.2, 150],
       loop = [[x0, z1], [x1, z1], [x1, z0], [x0, z0]];
-    walls(o, 'brick', loop.slice(1).concat([loop[0]]), G + 1.6, G + 3.8, RED);
+    walls(o, 'brick', loop.slice(1).concat([loop[0]]), G + 1.45, G + 3.4, RED);
     const F = wallFace(loop[0], loop[1]),
-      m = 2.2,
+      m = F.length / 2,
       arch = (r, low, sp) => outline(m, r, G + low, G + sp, pick(detail, 0, 3, 5, 10));
     if (detail > 1) {
-      const hole = arch(1, 1.3, 2.05);
-      pierced(o, 'brick', F, [0, F.length], [G + 1.3, G + 3.8], hole, 0, RED);
-      reveal(o, 'trim', F, hole, 0.06, -0.35, SAND);
+      const hole = arch(0.82, 1.1, 1.77);
+      pierced(o, 'brick', F, [0, F.length], [G + 1.1, G + 3.4], hole, 0, RED);
+      reveal(o, 'trim', F, hole, 0.06, -0.35, GRIT);
       pane(o, 'glass', F, hole, -0.35, detail === 3 ? DARK : MEAN);
-      band(o, 'trim', F, hole, arch(1.35, 1.3, 2.05), 0.06, SAND, detail === 3);
-      fbox(o, 'trim', F, m - 0.14, m + 0.14, G + 1.3, G + 3.05, -0.35, -0.02, SAND);
+      band(o, 'trim', F, hole, arch(1.16, 1.1, 1.77), 0.06, GRIT, detail === 3);
+      fbox(o, 'trim', F, m - 0.14, m + 0.14, G + 1.1, G + 2.57, -0.35, -0.02, GRIT);
       if (detail === 3) for (const s of [-1, 1]) {
-        for (let i = 0; i < 4; i++) flat(o, 'paint', F, m + s * (0.24 + i * 0.22) - 0.03, m + s * (0.24 + i * 0.22) + 0.03, G + 1.35, G + 2.05 + Math.sqrt(1 - Math.pow(0.24 + i * 0.22, 2)) - 0.03, -0.25, WHITE);
-        for (let i = 0; i < 7; i++) flat(o, 'paint', F, Math.min(m + s * 0.14, m + s * 0.92), Math.max(m + s * 0.14, m + s * 0.92), G + 1.42 + i * 0.2, G + 1.47 + i * 0.2, -0.24, WHITE);
-        fan(o, 'trim', disc(detail, F, m + s * 1.65, G + 3.35, 0.24, 0.05), SAND);
+        for (let i = 0; i < 4; i++) flat(o, 'paint', F, m + s * (0.2 + i * 0.18) - 0.025, m + s * (0.2 + i * 0.18) + 0.025, G + 1.12, G + 1.75 + Math.sqrt(0.67 - Math.pow(0.2 + i * 0.18, 2)) - 0.03, -0.25, WHITE);
+        for (let i = 0; i < 7; i++) flat(o, 'paint', F, Math.min(m + s * 0.14, m + s * 0.75), Math.max(m + s * 0.14, m + s * 0.75), G + 1.15 + i * 0.17, G + 1.19 + i * 0.17, -0.24, WHITE);
+        fan(o, 'trim', disc(detail, F, m + s * 1.14, G + 2.87, 0.2, 0.05), GRIT);
       }
     } else {
-      flat(o, 'brick', F, 0, F.length, G + 1.3, G + 3.8, 0, RED);
-      pane(o, 'glass', F, arch(1.1, 1.3, 2.05), 0.06, MEAN);
+      flat(o, 'brick', F, 0, F.length, G + 1.1, G + 3.4, 0, RED);
+      pane(o, 'glass', F, arch(0.95, 1.1, 1.77), 0.06, MEAN);
     }
-    course(o, 'base', loop, [[0.14, F0], [0.14, G + 1.05], [0.05, G + 1.1], [0.05, G + 1.62], [0, G + 1.66]], SAND, { closed: true });
-    course(o, 'trim', loop, [[0.05, G + 3.78], [0.05, G + 4.35], [0.45, G + 4.5], [0.45, G + 4.72], [0, G + 4.86]], PALE, { closed: true });
-    quad4(o, 'base', [x0, G + 4.86, z1], [x1, G + 4.86, z1], [x1, G + 4.86, z0], [x0, G + 4.86, z0], SHADE);
+    course(o, 'base', loop, [[0.14, F0], [0.14, G + 0.95], [0.05, G + 1], [0.05, G + 1.45], [0, G + 1.49]], GRIT, { closed: true });
+    course(o, 'trim', loop, [[-0.02, G + 3.37], [0.05, G + 3.38], [0.05, G + 3.92], [0.42, G + 4.03], [0.42, G + 4.22], [0, G + 4.38]], GRIT2, { closed: true });
+    quad4(o, 'base', [x0, G + 4.38, z1], [x1, G + 4.38, z1], [x1, G + 4.38, z0], [x0, G + 4.38, z0], SHADE);
     if (detail === 3) for (let i = 0; i < 10; i++) {
-      fan(o, 'trim', disc(2, F, 0.62 + i * 0.35, G + 4.08, 0.15, 0.08), SAND);
+      fan(o, 'trim', disc(2, F, 0.62 + (i * (F.length - 1.24)) / 9, G + 3.66, 0.14, 0.08), GRIT);
     }
     // Low wing towards the drive and the return to the garden wall.
-    const wing = [[5.75, 147.2], [7.4, 147.2], [7.4, 144.4], [5.75, 144.4]];
+    const wing = [[5.75, 147.42], [7.4, 147.42], [7.4, 144.2], [5.75, 144.2]];
     walls(o, 'brick', wing, G + 1.6, G + 3.7, RED, true);
-    course(o, 'base', wing, [[0.1, F0], [0.1, G + 1.1], [0.03, G + 1.62], [0, G + 1.66]], SAND, { closed: true });
-    course(o, 'trim', wing, [[0, G + 3.7], [0.12, G + 3.8], [0.12, G + 4], [0, G + 4.02]], SAND, { closed: true });
-    quad4(o, 'base', [5.75, G + 4.02, 147.2], [7.4, G + 4.02, 147.2], [7.4, G + 4.02, 144.4], [5.75, G + 4.02, 144.4], SHADE);
+    course(o, 'base', wing, [[0.1, F0], [0.1, G + 1.1], [0.03, G + 1.62], [0, G + 1.66]], GRIT, { closed: true });
+    course(o, 'trim', wing, [[0, G + 3.7], [0.12, G + 3.8], [0.12, G + 4], [0, G + 4.02]], GRIT, { closed: true });
+    quad4(o, 'base', [5.75, G + 4.02, 147.42], [7.4, G + 4.02, 147.42], [7.4, G + 4.02, 144.2], [5.75, G + 4.02, 144.2], SHADE);
     if (detail > 1) {
       const W = wallFace(wing[0], wing[1]);
-      flat(o, 'trim', W, 0.35, 1.35, G + 1.2, G + 2.6, 0.06, SAND);
+      flat(o, 'trim', W, 0.35, 1.35, G + 1.2, G + 2.6, 0.06, GRIT);
       flat(o, 'glass', W, 0.58, 1.12, G + 1.35, G + 2.4, 0.09, MEAN);
     }
-    abox(o, 'base', [11.8, F0, 146.4], [12.5, G + 1.1, 148.5], SAND, { bottom: false });
-    abox(o, 'brick', [11.8, G + 1.1, 146.5], [12.4, G + 3, 148.4], RED, { bottom: false });
-    abox(o, 'trim', [11.7, G + 3, 146.4], [12.5, G + 3.2, 148.5], SAND);
-    const c = [7.65, 146.1],
+    abox(o, 'base', [11.3, F0, 146.4], [12.2, G + 1.47, 148.5], GRIT, { bottom: false });
+    abox(o, 'brick', [11.3, G + 1.47, 146.5], [12.1, G + 3.4, 148.4], RED, { bottom: false });
+    abox(o, 'trim', [11.3, G + 3.4, 146.45], [12.15, G + 4, 148.45], GRIT2, { bottom: false });
+    abox(o, 'trim', [11.3, G + 4, 146.1], [12.5, G + 4.2, 148.8], GRIT2);
+    const c = [7.95, 145.81],
       n = pick(detail, 6, 8, 14, 28);
-    lathe(o, 'brick', c, [[G + 3.6, 1.6, 1.6], [G + 4.75, 1.6, 1.6]], n, RED, { capTop: false });
-    lathe(o, 'trim', c, detail > 1 ? [[G + 4.75, 1.68, 1.68], [G + 5.3, 1.68, 1.68], [G + 5.42, 1.95, 1.95], [G + 5.56, 1.95, 1.95], [G + 5.62, 1.7, 1.7], [G + 5.95, 1.74, 1.74], [G + 6, 1.55, 1.55]] : [[G + 4.75, 1.68, 1.68], [G + 5.5, 1.9, 1.9], [G + 6, 1.6, 1.6]], n, PALE, { capTop: false });
+    lathe(o, 'brick', c, [[G + 4, 1.6, 1.6], [G + 4.75, 1.6, 1.6]], n, RED, { capTop: false });
+    lathe(o, 'trim', c, detail > 1 ? [[G + 4.72, 1.55, 1.55], [G + 4.75, 1.68, 1.68], [G + 5.3, 1.68, 1.68], [G + 5.42, 1.95, 1.95], [G + 5.56, 1.95, 1.95], [G + 5.62, 1.7, 1.7], [G + 5.95, 1.74, 1.74], [G + 6, 1.55, 1.55]] : [[G + 4.72, 1.55, 1.55], [G + 4.75, 1.68, 1.68], [G + 5.5, 1.9, 1.9], [G + 6, 1.6, 1.6]], n, GRIT2, { capTop: false });
     const k = pick(detail, 2, 3, 4, 7);
     lathe(o, 'copper', c, Array.from({ length: k + 1 }, (_, i) => { const t = (i / k) * (Math.PI / 2 - 0.14); return [G + 5.98 + 1.35 * Math.sin(t), 1.5 * Math.cos(t), 1.5 * Math.cos(t)]; }), n, DOME);
     if (detail > 1) {
@@ -629,13 +632,13 @@ function gate(out, detail) {
     const [p, z] = [3.05, 146.1],
       A = (slot, w, d, y, Y, color, opts) => abox(o, slot, [p - w, y, z - d], [p + w, Y, z + d], color, opts);
     if (detail > 1) {
-      A('base', 1.2, 0.72, F0, G + 1.1, SAND, { bottom: false });
-      A('trim', 1.12, 0.64, G + 1.1, G + 1.6, SAND, { bottom: false });
+      A('base', 1.2, 0.72, F0, G + 1.1, GRIT, { bottom: false });
+      A('trim', 1.12, 0.64, G + 1.1, G + 1.6, GRIT, { bottom: false });
       A('brick', 1.1, 0.55, G + 1.6, G + 3.65, RED, { bottom: false });
-      A('trim', 1.24, 0.66, G + 3.65, G + 3.9, SAND);
+      A('trim', 1.24, 0.66, G + 3.65, G + 3.9, GRIT);
     }
     A('brick', 0.72, 0.72, detail > 1 ? G + 1.1 : F0, G + 4, RED, { bottom: false });
-    A('trim', 0.72, 0.72, G + 4, G + 4.6, SAND, { bottom: false });
+    A('trim', 0.72, 0.72, G + 4, G + 4.6, GRIT, { bottom: false });
     A('trim', 0.98, 0.98, G + 4.6, G + 4.82, SHADE);
     lathe(o, 'trim', [p, z], [[G + 4.82, 0.92, 0.92], [G + 5.2, 0.6, 0.6], [G + 5.45, 0.25, 0.25]], pick(detail, 4, 4, 6, 12), SHADE);
     if (!detail) return;
@@ -643,7 +646,7 @@ function gate(out, detail) {
     if (detail < 2) return;
     for (const s of [-1, 1]) {
       const f = s > 0 ? wallFace([p - 0.72, z + 0.72], [p + 0.72, z + 0.72]) : wallFace([p + 0.72, z - 0.72], [p - 0.72, z - 0.72]);
-      flat(o, 'trim', f, 0.4, 1.04, G + 1.65, G + 3.95, 0.04, SAND);
+      flat(o, 'trim', f, 0.4, 1.04, G + 1.65, G + 3.95, 0.04, GRIT);
       flat(o, 'paint', f, 0.56, 0.88, G + 1.85, G + 3.75, 0.07, DARK);
     }
     // Wrought iron: the wicket beside the pier and a leaf of the great gate, swung in.
@@ -682,7 +685,7 @@ function build(out, detail) {
 }
 /** From far off: plain walls in the mean colour of brick and stone under the same roofs. */
 function skyline(out) {
-  const WALL = rgb('bd9079');
+  const WALL = rgb('c3a78f');
   both(out, (o) => {
     walls(o, 'brick', [PATH[0], PATH[1]], FOOT, RAIL, WALL);
     walls(o, 'brick', [PATH[5], PATH[6]], FOOT, RAIL, WALL);
@@ -704,13 +707,13 @@ function skyline(out) {
   walls(out, 'brick', [[6.9, -34.6], [-6.9, -34.6]], FOOT, RAIL, WALL);
   slopes(out, 0, [-7, -34.6, 7, -25.2], 'x', [0, 0]);
   quad4(out, 'slate', [-7.5, 6.6, -9.4], [7.5, 6.6, -9.4], [7.5, 6.6, -25.2], [-7.5, 6.6, -25.2], DUSK);
-  walls(out, 'stone', [[-8.5, 29.1], [8.5, 29.1], [8.5, -9.5], [-8.5, -9.5]], FOOT, CORNICE2, PALE, true);
-  walls(out, 'stone', [[-8.5, 29.1], [8.5, 29.1], [8.5, 18], [-8.5, 18]], CORNICE2, PARAPET2, PALE, true);
-  tent(out, [-8.5, 18, 8.5, 29.1], PARAPET2, [-5.6, 20.2, 5.6, 26.6], 15.9);
+  walls(out, 'stone', [[-8.8, 29.1], [8.8, 29.1], [8.8, -9.5], [-8.8, -9.5]], FOOT, CORNICE2, PALE, true);
+  walls(out, 'stone', [[-8.8, 29.1], [8.8, 29.1], [8.8, 18], [-8.8, 18]], CORNICE2, PARAPET2, PALE, true);
+  tent(out, [-8.8, 18, 8.8, 29.1], PARAPET2, [-5.6, 20.2, 5.6, 26.6], 15.9);
   const [y, Y] = [CORNICE2 + 0.05, 13.9];
-  quad4(out, 'slate', [8.6, y, 18.4], [8.6, y, -9.6], [0, Y, -4], [0, Y, 18.4], SLATE);
-  quad4(out, 'slate', [-8.6, y, -9.6], [-8.6, y, 18.4], [0, Y, 18.4], [0, Y, -4], SLATE);
-  tri(out, 'slate', [8.6, y, -9.6], [-8.6, y, -9.6], [0, Y, -4], SLATE);
+  quad4(out, 'slate', [8.9, y, 18.4], [8.9, y, -9.6], [0, Y, -4], [0, Y, 18.4], SLATE);
+  quad4(out, 'slate', [-8.9, y, -9.6], [-8.9, y, 18.4], [0, Y, 18.4], [0, Y, -4], SLATE);
+  tri(out, 'slate', [8.9, y, -9.6], [-8.9, y, -9.6], [0, Y, -4], SLATE);
   walls(out, 'brick', [[-7, 29], [-7, 34.85], [7, 34.85], [7, 29]], FOOT, CORNICE2, WALL);
   const [A, B, C] = [[-7.5, CORNICE2, 35.3], [7.5, CORNICE2, 35.3], [0, 13.05, 35.3]];
   tri(out, 'trim', A, B, C, SAND);

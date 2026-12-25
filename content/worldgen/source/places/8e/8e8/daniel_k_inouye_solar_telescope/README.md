@@ -1,13 +1,13 @@
 # Daniel K. Inouye Solar Telescope
 
-A white enclosure about 27 m across on a twelve-sided building. A rounded shutter with a round opening cover runs over it between bands of slats, and leaning side faces carry rows of ventilation gates. A support building with a lift tower stands against the west side.
+A white enclosure about 27 m across on a twelve-sided building. A rounded shutter with a round opening cover runs over it between bands of slats, and leaning side faces, folded down the middle, carry four rows of ventilation gates. A support building with a lift tower stands against the west side.
 
 ## Dimensions and sources
 
 - Enclosure 26.6 m in diameter and about 22 m high (https://www.idom.com/wp-content/uploads/2019/03/DKIST-Daniel-K.Inouye-Solar-Telescope.pdf)
 - Building about 26 m across, support building 23 by 26 m on its west side (https://www.openstreetmap.org/#map=19/20.70677/-156.25616)
-- Gallery about 18 m and crown about 41 m above the ground, lift tower about 23 m, scaled from a photograph by the published diameter (https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg)
-- Radius of the shutter's drum 12.1 m, side planes leaning in by 0.35 m for every metre up, fitted to the edges in the photograph (https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg)
+- Gallery about 18 m and crown about 40 m above the ground, lift tower about 23 m, scaled from a photograph by the published diameter (https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg)
+- Radius of the shutter's drum 12.7 m, side faces folded down the middle and leaning in by 0.31 m for every metre up, fitted to the edges in the photograph (https://commons.wikimedia.org/wiki/File:Haleakala_Observatory_2017.jpg)
 
 ## References
 

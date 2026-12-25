@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.war_remnants_museum",
+  "kind": "static-structure",
+  "title": "War Remnants Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.war_remnants_museum",
+        "output": "assets/places/w3/w3g/war_remnants_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:094213b0aec514aadb4ef88d315659116ed681a9d03be2ae72b1c7c6647bc161"
+      }
+    ],
+    "generators": [
+      {
+        "id": "war_remnants_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "letters",
+        "path": "models/models/letters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

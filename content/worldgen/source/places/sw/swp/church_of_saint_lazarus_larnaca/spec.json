@@ -1,0 +1,392 @@
+{
+  "id": "church_of_saint_lazarus_larnaca",
+  "planId": "church_of_saint_lazarus_larnaca",
+  "title": "Church of Saint Lazarus, Larnaca",
+  "assetId": "molen.worldgen.structure.church_of_saint_lazarus_larnaca",
+  "wikidataId": "Q634112",
+  "category": "church",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 33.634968,
+    "latitude": 34.911534
+  },
+  "visualBrief": "A low Byzantine church of pale limestone with three round-gabled cross arms on each side, the stumps of three lost domes, three tiled apses, a Gothic portico along the south side and a carved square bell tower of 1857 on the south apse.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/sw/swp/church_of_saint_lazarus_larnaca/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/34.91153/33.63497",
+    "https://en.wikipedia.org/wiki/Church_of_Saint_Lazarus,_Larnaca",
+    "https://commons.wikimedia.org/wiki/File:Agios_Lazaros,_Larnaca_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_St._Lazarus_-_Flickr_-_GregTheBusker.jpg",
+    "https://commons.wikimedia.org/wiki/File:Agios_Lazaros,_Larnaca_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Larnaca_(32381159412).jpg",
+    "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_L%C3%A1zaro,_L%C3%A1rnaca,_Chipre,_2021-12-12,_DD_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Larnaca_(32381126132).jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_03_Larnaca_Saint_Lazarus_Church.jpg",
+    "https://commons.wikimedia.org/wiki/File:Agios_Lazaros_Church_Viewed_through_Arch_-_Larnaca_-_Cyprus_(28437262760).jpg",
+    "https://commons.wikimedia.org/wiki/File:Larnaca_20180331_img33.jpg",
+    "https://qualla.com/church-of-saint-lazarus-larnaca/"
+  ],
+  "dimensions": [
+    {
+      "fact": "The church is 31.5 m long; the model is scaled to this from the main apse to the west wall",
+      "source": "https://en.wikipedia.org/wiki/Church_of_Saint_Lazarus,_Larnaca"
+    },
+    {
+      "fact": "Width 16.2 m outside from cameras fitted to four photographs at that scale; the published 14.5 m is less, and the mapped rectangle with the portico is 22.0 m against 22.9 m here",
+      "source": "https://commons.wikimedia.org/wiki/File:Larnaca_(32381159412).jpg"
+    },
+    {
+      "fact": "Bell tower: storeys at 9.1 and 13.05 m, eaves 17.65 m, roof 19.95 m, from the same fit",
+      "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_L%C3%A1zaro,_L%C3%A1rnaca,_Chipre,_2021-12-12,_DD_05.jpg"
+    },
+    {
+      "fact": "North side: lower wall 4.2 m, gables 8.75 m, seven openings below and three windows above",
+      "source": "https://commons.wikimedia.org/wiki/File:Agios_Lazaros,_Larnaca_(2).jpg"
+    },
+    {
+      "fact": "Apses: main one five-sided, 6 m wide with eaves at 5.75 m; side ones three-sided with eaves at 4.1 m",
+      "source": "https://commons.wikimedia.org/wiki/File:Church_of_St._Lazarus_-_Flickr_-_GregTheBusker.jpg"
+    },
+    {
+      "fact": "Portico 5.45 m high with pointed arches; six bays are counted from the piers in the view along its side",
+      "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_L%C3%A1zaro,_L%C3%A1rnaca,_Chipre,_2021-12-12,_DD_05.jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 5.84,
+    "anchor": [
+      33.634968,
+      34.911534
+    ],
+    "heading": 1.570796,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the paving of the square, which photographs show level; walls go down 1.2 m below it.",
+    "bounds": [
+      33.6346416,
+      34.9114028,
+      33.6350096,
+      34.911605
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -14.6,
+          -29.8
+        ],
+        [
+          7.9,
+          -29.8
+        ],
+        [
+          7.9,
+          3.8
+        ],
+        [
+          -14.6,
+          3.8
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped church with its portico, which the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/34.91153/33.63497",
+    "notes": "Origin on the axis of the church at the east gable, so that the model is centred on the mapped rectangle."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/sw/swp/church_of_saint_lazarus_larnaca/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_weathered",
+        "roughness": 0.93
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone",
+        "roughness": 0.9
+      },
+      "tile": {
+        "slot": "roof",
+        "graph": "tile_ceramic",
+        "roughness": 0.86
+      },
+      "floor": {
+        "slot": "foundation",
+        "graph": "stone_limestone",
+        "roughness": 0.92
+      },
+      "paint": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.78
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.4
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_weathered",
+            "roughness": 0.93
+          },
+          "trim": {
+            "slot": "trim",
+            "graph": "stone_limestone",
+            "roughness": 0.9
+          },
+          "tile": {
+            "slot": "roof",
+            "graph": "tile_ceramic",
+            "roughness": 0.86
+          },
+          "floor": {
+            "slot": "foundation",
+            "graph": "stone_limestone",
+            "roughness": 0.92
+          },
+          "paint": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.78
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.4
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "east-end",
+      "position": [
+        -7,
+        1.7,
+        36
+      ],
+      "lookAt": [
+        -3,
+        8.5,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "south-east",
+      "position": [
+        -20,
+        1.7,
+        24
+      ],
+      "lookAt": [
+        -5.5,
+        9,
+        -2
+      ],
+      "fov": 56
+    },
+    {
+      "name": "north-side",
+      "position": [
+        27,
+        1.8,
+        -34
+      ],
+      "lookAt": [
+        3,
+        5.5,
+        -13
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-east",
+      "position": [
+        20,
+        2,
+        24
+      ],
+      "lookAt": [
+        0,
+        7.5,
+        -4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "portico",
+      "position": [
+        -23,
+        1.7,
+        -30
+      ],
+      "lookAt": [
+        -10,
+        5,
+        -10
+      ],
+      "fov": 58
+    },
+    {
+      "name": "air",
+      "position": [
+        30,
+        32,
+        28
+      ],
+      "lookAt": [
+        -3,
+        4,
+        -12
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "Heights are fitted from photographs, about 3 percent.",
+    "The west front was only seen at a sharp angle; its door, balcony and windows are placed from that view.",
+    "The carving of the tower is reduced to frames, columns, brackets and plain panels.",
+    "The cloister buildings south and west of the church are not part of the model."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -15.600000381469727,
+      -1.2000000476837158,
+      -29.520000457763672
+    ],
+    "max": [
+      8.970000267028809,
+      21.5,
+      3.3328487873077393
+    ]
+  },
+  "size": [
+    24.570000648498535,
+    22.700000047683716,
+    32.85284924507141
+  ],
+  "mesh": {
+    "triangles": 30800,
+    "vertices": 61414,
+    "materials": 6,
+    "bytes": 2584180,
+    "sha256": "sha256:cc34043f5c59ca2e99728ac677085f3dc84c5d790fec9e875efc03f0a383ad02"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

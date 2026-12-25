@@ -5,7 +5,7 @@ A ribbed aluminium dome 19 m across on a round white building, with sixteen hood
 ## Dimensions and sources
 
 - Dome about 19 m across, wing 30 by 11 m running east (https://www.openstreetmap.org/#map=19/19.82248/-155.47032)
-- Round wall 8 m high, vents from 10.5 to 13.3 m, crown of the dome 19.6 m, top of the shutter about 20.4 m, wing roof 7.5 m, worked out from the angles of one photograph with the mapped size for scale (https://commons.wikimedia.org/wiki/File:United_Kingdom_Infrared_Telescope_(840A5825-CC).tiff)
+- Round wall 8 m high, vents from 10.5 to 13.3 m, crown of the dome 19.5 m, top of the shutter about 19.8 m, wing roof 7.1 m, worked out from the angles of one photograph with the mapped size for scale (https://commons.wikimedia.org/wiki/File:United_Kingdom_Infrared_Telescope_(840A5825-CC).tiff)
 - Dome of 24 ribs, vents one rib space wide, shutter about 6 m wide (https://commons.wikimedia.org/wiki/File:United_Kingdom_Infrared_Telescope_(840A5825-CC).tiff)
 - Pairs and rows of vents repeat on the far side; the shutter ends short of the back of the dome (https://commons.wikimedia.org/wiki/File:UKIRT.jpg)
 

@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.shimogamo_shrine",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:be66e4f1fe15536e043046fe3e5e20157951a9fc5a1af2aba4ef8a00674c1c10",
+  "sourceHash": "sha256:3d13a57f393258a4c789acf41e20a0535f85ff304d77a675b54bd1263eb0acd3",
+  "runtimeHash": "sha256:f895bf7c0e2254000ca706cec596388e516686eed7830de6b1bf719540f6e3ef",
+  "captureReportHash": "sha256:4f0c7a3405b0ae8b23e32c28daff58917ef7ef96860672f8643d5966f7b26cae",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/tower-gate.png",
+      "shots/dance-stage.png",
+      "shots/inner-court.png",
+      "shots/spring.png",
+      "shots/torii.png",
+      "shots/arched-bridge.png",
+      "shots/air.png",
+      "shots/air-north.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with Commons photographs of the red tower gate and its corridors, the dance stage, the middle gate, the bridging hall over the stream, the spring shrine, the arched bridge and the torii. The gate's three bays, balcony, single bark roof and green window grilles agree, as do the stage's open posts and hem of red and gold cloth, and the spring's small wave-roofed front with its red rails. Weaker: gilt lanterns and crests are left out, and the two main sanctuaries show only what the plan and the orthophoto give.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=shimogamo_shrine --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/tower-gate.png",
+      "medium-fi/dance-stage.png",
+      "medium-fi/inner-court.png",
+      "medium-fi/spring.png",
+      "medium-fi/torii.png",
+      "medium-fi/arched-bridge.png",
+      "medium-fi/air.png"
+    ],
+    "notes": "At street distance the red gate and corridor stand out against the brown bark roofs of the inner halls, at noon and in late light, on high and economy settings. At block and skyline distance the ranks of separate roofs stay readable. The four levels keep the same outline and colours; the skyline level draws the corridors as one red band.",
+    "captureReportHash": "sha256:371953a76ed5159c3bea45146ace1ec5956ca9c34afe9c9059dd1b1910fc38cd",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=shimogamo_shrine"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans follow the mapped roofs. The tower gate's published height of 13 metres is used, and the other heights are estimates scaled from photographs against mapped widths and post spacings. The main sanctuaries, storehouses and small shrines behind the middle gate have estimated heights, and the stream is drawn shallow because its depth is not known; both are listed as limits."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:9306eda3821cbd7787e95734b39d04c877f078040fc60afe9678655462e87ccd",
+    "notes": [
+      "The model covers 49 mapped outlines, and the tower gate faces south to the torii, as mapped.",
+      "The place check reports ok: 46 square metres of bare ground, no bare footings, and seven neighbours that stay the map's, the nearest 3 metres away.",
+      "The gravel court is graded level at 59.9 metres from the national laser survey, because the elevation tiles hold a bulge of trees and roofs there."
+    ]
+  }
+}

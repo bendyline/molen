@@ -201,7 +201,7 @@ export function hipped(out, slot, f, o, detail, { color, under, wall, thick = 0.
  * roof ends in a gable at x = ±gx; below it a skirt runs round all four sides. With `still` its +X end dies
  * into a larger roof: the eave keeps level there.
  */
-export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 0.3, lift = 0.35, verge = 0.5, still = false }, detail, { color, under, wall, thick = 0.4, rafters = 0, face = ['plaster', WHITE], board = EDGE, boardSlot = null, ornament = GOLD, edge = EDGE_OF[slot] ?? EDGE, hipColor = CAP, line = null, fascia = null, beams = ['wood', DEEP] }) {
+export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 0.3, lift = 0.35, verge = 0.5, still = false }, detail, { color, under, wall, thick = 0.4, rafters = 0, face = ['plaster', WHITE], board = EDGE, boardSlot = null, ornament = GOLD, edge = EDGE_OF[slot] ?? EDGE, hipColor = CAP, line = null, fascia = null, beams = ['wood', DEEP], grille = null, barge = 0.55 }) {
   const Y = (s) => yR - (yR - yE) * fall(s, sag);
   const C = pick(detail, 1, 1, 4, 8),
     R = pick(detail, 1, 1, 2, 4),
@@ -221,11 +221,23 @@ export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 
     }
     skin(out, slot, f, up, color);
     if (plain) eaves(out, slot, f, up.at(-1), up.at(-1).map(([x]) => [x, yE - thick + wall[2], s * wall[1]]), thick, edge, under, { rafters: detail === 3 ? rafters : 0, fascia: detail > 1 ? fascia : null });
+    // The underside of the verge, from the board back to the gable wall.
+    if (detail > (plain || hz < 5 ? 2 : 1)) for (const e of [-1, 1]) for (let j = 0; j < U; j++) {
+      const at = (k, x) => [e * x, Y((gable * k) / U) - 0.15, s * hz * ((gable * k) / U)],
+        q = [at(j, gx - 0.1), at(j, gv), at(j + 1, gv), at(j + 1, gx - 0.1)];
+      quad(out, under[0], f, ...(e * s > 0 ? q : q.reverse()), under[1]);
+    }
+    // Under a plain gable the hollow of the eave is closed at both ends.
+    if (plain && detail > 2) for (const e of [-1, 1]) {
+      const x = e * (gv - 0.03),
+        q = [[x, yE - 0.02 + lift, s * hz], [x, yE - thick + lift, s * (hz - thick * 0.45)], [x, yE - thick + wall[2] - 0.02, s * wall[1]], [x, Y(wall[1] / hz), s * wall[1]]];
+      quad(out, under[0], f, ...(e * s > 0 ? q : q.reverse()), under[1]);
+    }
     // The barge boards.
     for (const e of [-1, 1]) {
       const b = up.map((row) => row.find((p) => Math.sign(p[0]) === e && Math.abs(Math.abs(p[0]) - gv) < 0.01));
       for (let j = 0; j + 1 < b.length; j++) {
-        const d = [0, -0.55, 0],
+        const d = [0, -barge, 0],
           q = (p, k) => [p[0] + e * 0.02 * k, p[1] + (k ? d[1] : 0), p[2]];
         const [m, n] = e * s > 0 ? [b[j + 1], b[j]] : [b[j], b[j + 1]];
         quad(out, boardSlot ?? (slot === 'bark' && board === EDGE ? 'bark' : board === EDGE ? 'wood' : 'paint'), f, q(m, 1), q(n, 1), q(n, 0), q(m, 0), board);
@@ -249,6 +261,11 @@ export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 
         else patch(out, face[0], f, A0, B0, B, A, face[1]);
       }
     }
+    if (plain && detail > 2) {
+      // The hollow between the end wall and the gable wall is closed from below.
+      const q = [[e * (gx - 0.04), base + 0.01, half + 0.02], [e * (wall[0] - 0.05), base + 0.01, half + 0.02], [e * (wall[0] - 0.05), base + 0.01, -half - 0.02], [e * (gx - 0.04), base + 0.01, -half - 0.02]];
+      quad(out, under[0], f, ...(e > 0 ? q : q.reverse()), under[1]);
+    }
     if (detail > 1) {
       // A tie beam and the carved pendant under the peak.
       const h = Y(0) - base,
@@ -258,8 +275,22 @@ export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 
         const q = (zz, v) => [x + e * dx, v, zz];
         quad(out, slotName, f, q(e * ww, v0), q(-e * ww, v0), q(-e * ww, v1), q(e * ww, v1), c);
       };
-      beam(base + h * 0.12, base + h * 0.22, w, ...beams, 0);
-      if (detail === 3) beam(base + h * 0.22, base + h * 0.7, 0.14, ...beams, 0);
+      if (grille) {
+        // Upright laths over a dark gable, each as long as the slope above it allows.
+        const n = detail === 3 ? 2 * Math.round(w / 0.24) + 1 : 7;
+        for (let i = 0; i < n; i++) {
+          const z = -w + (2 * w * (i + 0.5)) / n,
+            up = Y(Math.abs(z) / hz) - 0.62,
+            d = detail === 3 ? 0.055 : w / n / 2;
+          if (up < base + 0.25) continue;
+          const q = (zz, v) => [x, v, zz];
+          quad(out, grille[0], f, q(z + e * d, base + 0.05), q(z - e * d, base + 0.05), q(z - e * d, up), q(z + e * d, up), grille[1]);
+        }
+      } else {
+        beam(base + h * 0.12, base + h * 0.22, w, ...beams, 0);
+        if (detail === 3) beam(base + h * 0.22, base + h * 0.7, 0.14, ...beams, 0);
+      }
+      if (barge < 0.4) continue;
       const g = [e * (gv + 0.06), 0, 0];
       const top = Y(0) - 0.45;
       const [a, b, c, d] = [[g[0], top - 0.75, 0], [g[0], top - 0.3, -e * 0.38], [g[0], top, 0], [g[0], top - 0.3, e * 0.38]];
@@ -450,11 +481,11 @@ export function bow(out, slot, f, half, y0, y1, d, lift, color, n, { slant = 0, 
   quad(out, slot, f, b[0], b[1], b[2], b[3], color);
 }
 /** A great myojin torii: leaning posts in black shoes, a tie beam through them, a double curved lintel. */
-export function myojin(out, f, { half, h, r, color = RED, slot = 'paint', cap = rgb('2b2624'), capSlot = slot, shoe = cap, lift = 0.5 }, detail) {
+export function myojin(out, f, { half, h, r, color = RED, slot = 'paint', cap = rgb('2b2624'), capSlot = slot, shoe = cap, lift = 0.5, lean = 0.05, reach = 1.94, tie = 1.68, tieAt = 0.67 }, detail) {
   const n = pick(detail, 4, 6, 10, 18),
     c = pick(detail, 2, 2, 6, 12);
   for (const s of [-1, 1]) {
-    const x = (y) => s * (half - (y / h) * half * 0.05);
+    const x = (y) => s * (half - (y / h) * half * lean);
     const layers = shoe ? [[0.0, 1.12], [r * 1.9, 1.12]] : [];
     if (shoe) lathe(out, slot, f.xz(x(0), 0), [[f.y - 1.4, r * 1.14, r * 1.14], ...layers.map(([y, k]) => [f.y + y, r * k, r * k])], n, shoe);
     const top = h * 0.88,
@@ -463,11 +494,14 @@ export function myojin(out, f, { half, h, r, color = RED, slot = 'paint', cap = 
       Bb = ring(top, 0.9);
     for (let i = 0; i < n; i++) { const k = (i + 1) % n; quad(out, slot, f, A[i], A[k], Bb[k], Bb[i], color); }
   }
-  const over = half * 1.94;
-  box(out, slot, f, [-half * 1.68, h * 0.67, -r * 0.42], [half * 1.68, h * 0.67 + r * 1.5, r * 0.42], color, { bottom: true });
-  if (detail) box(out, slot, f, [-r * 0.6, h * 0.67 + r * 1.4, -r * 0.4], [r * 0.6, h * 0.875, r * 0.4], color);
-  bow(out, slot, f, over * 0.96, h * 0.87, h * 0.93, r * 0.8, lift, color, c, { slant: 0.3 });
-  bow(out, slot, f, over, h * 0.93, h, r * 1.05, lift, color, c, { slant: 0.35, topSlot: capSlot, topColor: cap });
+  const over = half * reach;
+  box(out, slot, f, [-half * tie, h * tieAt, -r * 0.42], [half * tie, h * tieAt + r * 1.5, r * 0.42], color, { bottom: true });
+  if (detail) box(out, slot, f, [-r * 0.6, h * tieAt + r * 1.4, -r * 0.4], [r * 0.6, h * 0.875, r * 0.4], color);
+  // Without a shoe the upper lintel is wrapped in metal, sides and top.
+  const metal = !shoe,
+    seam = metal ? 0.95 : 0.93;
+  bow(out, slot, f, over * (metal ? 0.9 : 0.96), h * 0.87, h * seam, r * 0.8, lift, color, c, { slant: 0.3 });
+  bow(out, metal ? capSlot : slot, f, over, h * seam, h, r * 1.05, lift, metal ? cap : color, c, { slant: 0.35, topSlot: capSlot, topColor: cap });
 }
 /** Steps down along local +Z from (z0, y0) to (z1, y1), with cheeks. */
 export function flight(out, slot, f, half, z0, y0, z1, y1, count, detail, color, { side: cheek = color, wall = 0.5, base = 1 } = {}) {

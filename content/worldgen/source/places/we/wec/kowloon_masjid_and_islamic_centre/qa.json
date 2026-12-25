@@ -1,0 +1,65 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kowloon_masjid_and_islamic_centre",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:f6cf16d99637bc799168e6ab5330e8abec06aa92fbde305ffba5d4d49817318f",
+  "sourceHash": "sha256:5c7f073fd3f90242c6492ce4f81db545a31be7371726275669ec58bbfedd91e7",
+  "runtimeHash": "sha256:0a4ed6833e2d85f5afa9497aee83a4694b01b0987551921a201577f450ad459e",
+  "captureReportHash": "sha256:cee43b3b464eb27bf66fa17c16a0a75e6a9e4a97c3f9d69191660f3f81c10ec4",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-north.png",
+      "shots/air.png",
+      "shots/back.png",
+      "shots/corner-north.png",
+      "shots/corner-south.png",
+      "shots/front-low.png",
+      "shots/front.png",
+      "shots/gate.png",
+      "shots/terrace.png",
+      "shots/windows.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the aerial photographs from the east and north-east, the 2006 front and the 2023 and 2026 corner views. Fifteen pointed lattice windows on the front, three groups of three in the upper hall, three door bays, bud-shaped battlements on both roofs, the four round minarets with open lanterns, the dome with its four seams and the boat-shaped bed in the steps all agree. Weaker: the ground floor on the park side is plain and the sides leave out awnings and plant, as the limitations say; the crescent in the bed is left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kowloon_masjid_and_islamic_centre --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/air.png"
+    ],
+    "notes": "At street and block distance the white box over the dark red ground floor, the four minarets and the dome read clearly at noon and in late light. All four levels keep the outline and the colours. The lowest level drops the lawns and the pale garden walls and shows the plain terrace with a ramp for the steps, which is only seen at skyline distance.",
+    "captureReportHash": "sha256:37851730b46f066f3188424edb120c81830b743428dbf5d6cdb7c8f50dd81d0d",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kowloon_masjid_and_islamic_centre"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The outline is mapped; the minaret height of 11 m and the opening year are published. The other heights are estimates from photographs fitted together and scaled to the mapped depth. In review a separate fit of two aerial views and the 2006 front gave the same cornices, dome tip, minaret tips and window spacing within about 0.2 m. The published dome diameter of 5 m fits neither the map nor the photographs, and the facts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:79ad7432d498a8debbd35cb05b07cb02d0a24c8572c17f9a3ff1039ca262c9c4",
+    "notes": [
+      "The model covers the mapped roof outline and faces Nathan Road to the east. The map draws the upper hall and dome about 2 m off the middle; the photographs show them centred and the model follows the photographs.",
+      "The place check is ok: no bare ground, no bared footing, level ground. A 46 m2 building 3 m away and a shop 14 m away stay as mapped, their heights unknown.",
+      "The ground is taken as level at the street; photographs show public steps climbing beside the north side to the park, so the ground behind may lie higher than the model's back wall suggests."
+    ]
+  }
+}

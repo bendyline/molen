@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.jakarta_cathedral",
+  "kind": "static-structure",
+  "title": "Jakarta Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.jakarta_cathedral",
+        "output": "assets/places/qq/qqg/jakarta_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4c90f6f0889a79357de44b78ce1853116449ca850ed5783b273917ddc6227abd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "jakarta_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

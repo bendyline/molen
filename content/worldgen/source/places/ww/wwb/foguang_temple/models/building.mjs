@@ -40,7 +40,8 @@ const REDWALL = rgb('94432c'),
   GREEN = rgb('5f7f69'),
   PILLAR = rgb('9b9890'),
   WARM = rgb('d8c19a'),
-  WORN = rgb('8b7a60');
+  WORN = rgb('8b7a60'),
+  LIME = rgb('c6cac6');
 const EAST = {
   tile: rgb('7f7b72'),
   rib: rgb('8f8b81'),
@@ -111,6 +112,7 @@ const TANG = {
   beams: [[1.78, 0.98], [2.12, 2.0]],
   top: 2.75,
   wall: 3.2,
+  pale: 1.6,
 };
 function eastHall(out, detail) {
   const H = [17.0, 8.83],
@@ -212,6 +214,7 @@ const JIN = {
   h: 0.24,
   top: 1.95,
   wall: 2.35,
+  pale: 1.1,
   corners: false,
   keep: (k) => k % 2 === 0,
 };
@@ -227,7 +230,7 @@ function northHall(out, detail) {
   box(out, 'stone', f, [-H[0] - 1.2, -3, -H[1] - 1.6], [H[0] + 1.2, fl, H[1] + 2.2], STONE, { topColor: PAVE });
   if (detail) flight(out, 'stone', f, 2.3, H[1] + 2.2, fl, H[1] + 4, 0, 5, detail, STEP, { side: STEP, wall: detail > 1 ? 0.45 : 0 });
   if (detail > 1) around(f, H[0] + 1.2, H[1] + 1.9).slice(0, 1).forEach((s) => slab(out, 'stone', s, 0, s.length, fl - 0.18, fl + 0.02, 0.3, 0.36, STEP, { ends: false }));
-  const o = shape({ hx: 16.5, hz: 11.0, yE: 7.0, yR: 11.0, tx: 16.5, gable: 1, gv: 16.5, sag: 0.3, lift: 0.0 });
+  const o = shape({ hx: 16.5, hz: 11.0, yE: 7.0, yR: 11.0, tx: 16.5, gable: 1, gv: 16.5, sag: 0.3, lift: 0.0, rise: 0.5 });
   if (detail < 1) S.forEach((s, k) => flat(out, k ? 'plaster' : 'paint', s, 0, s.length, fl, 7.2, 0, k ? c.wall : c.wood));
   else {
     S.forEach((s, k) => {
@@ -243,6 +246,8 @@ function northHall(out, detail) {
         const wide = { sill: 1.9, post: 0.3, frame: 0.14, head: 3.85 };
         bayWall(out, s, marks, ['wall', 'bars', 'none', 'none', 'none', 'bars', 'wall'], fl, head, detail, c, wide);
         doors(out, s, marks, fl, head, detail, c);
+        // Limewashed panels in the brick of the end bays.
+        for (const i of [0, 6]) flat(out, 'plaster', s, marks[i] + 0.65, marks[i + 1] - 0.65, fl + 1.4, fl + 3.9, 0.02, LIME);
         if (detail > 1) {
           slab(out, 'paint', s, marks[1], marks[6], head - 0.3, head, 0, 0.12, c.over, { ends: false });
           columns(out, s, marks.slice(1, 7), fl, head, 0.24, detail, c.wood, { d: 0.02 });
@@ -277,9 +282,9 @@ function doors(out, S, marks, fl, head, detail, c) {
     slab(out, 'paint', S, a, b, fl, y0, 0, 0.12, c.frame, { bottom: false, ends: false });
     slab(out, 'paint', S, p - 0.14, q + 0.14, y1, y1 + 0.2, 0, 0.1, c.frame);
     for (const [u, v] of [[p - 0.14, p], [q, q + 0.14]]) slab(out, 'paint', S, u, v, y0, y1, -0.3, 0.1, c.frame, { bottom: false, top: false });
-    if (i === 3) flat(out, 'dark', S, p, q, y0, y1, -0.28, c.deep);
+    if (i === 3) flat(out, 'dark', S, p, q, y0, y1 + 0.7, -0.28, c.deep);
     else {
-      flat(out, 'paint', S, p, q, y0, y1, -0.05, c.leaf);
+      flat(out, 'paint', S, p, q, y0, y1 + 0.15, -0.05, c.leaf);
       flat(out, 'dark', S, m - 0.02, m + 0.02, y0, y1, -0.03, c.pane);
       if (detail > 2) for (const t of [0.1, 0.36, 0.63, 0.9]) for (const j of range(8)) { const u = p + ((j + 0.5) / 8) * (q - p), y = y0 + t * (y1 - y0); flat(out, 'paint', S, u - 0.045, u + 0.045, y - 0.045, y + 0.045, -0.02, c.nail); }
     }
@@ -384,10 +389,10 @@ function terraces(out, detail) {
   }
   // The step from the middle court down to the first.
   const y = [MIDDLE, FIRST];
-  const E = side(G, [-11, 54.6], [14, 54.6]);
   if (detail) {
-    flat(out, 'rubble', E, 0, E.length, FIRST - 2, MIDDLE, 0, RUBBLE);
-    quad(out, 'stone', G, [-11, MIDDLE + 0.03, 54.6], [14, MIDDLE + 0.03, 54.6], [14, MIDDLE + 0.03, 51.8], [-11, MIDDLE + 0.03, 51.8], PAVE);
+    box(out, 'rubble', G, [-11, FIRST - 2, 51.8], [14, MIDDLE + 0.03, 54.6], RUBBLE, { topSlot: 'stone', topColor: PAVE });
+    // Its parapet stops at the steps.
+    if (detail > 1) for (const [a, b] of [[-10.9, -2.1], [3.7, 13.9]]) parapet(out, [a, 54.55], [b, 54.55], MIDDLE, detail);
     flight(out, 'stone', frame(0.8, 0, 0), 2.3, 54.6, y[0], 57.9, y[1], 11, detail, STEP, { side: STEP, wall: detail > 1 ? 0.5 : 0, base: 1.5 });
   }
 }

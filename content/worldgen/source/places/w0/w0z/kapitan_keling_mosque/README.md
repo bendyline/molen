@@ -5,7 +5,7 @@ A white mosque under orange tiled hip roofs, with a great dark onion dome on an 
 ## Dimensions and sources
 
 - Plan of the roofs: front wing 32 m wide, hall behind 40 m by 15 m, drum of the great dome 11.7 m across, minaret 50 m south-east of the dome (https://www.openstreetmap.org/#map=19/5.41687/100.33716)
-- Great dome 9.9 m across, its tip 23.2 m and finial 25.9 m above the lawn; smaller domes 15 m; parapet of the front wing 5.5 m; front eaves 6.95 m, ridges 10.1 m and 11.2 m: camera positions solved on this photograph and five others against the mapped plan (https://commons.wikimedia.org/wiki/File:Penang_Malaysia_Masjid-Kapitan-Keling-01.jpg)
+- Great dome 11 m across at its widest, its tip 23.2 m and finial 25.9 m above the lawn; smaller domes 15 m; parapet of the front wing 5.5 m; front eaves 6.95 m, ridges 10.1 m and 11.2 m: camera positions solved on this photograph and five others against the mapped plan (https://commons.wikimedia.org/wiki/File:Penang_Malaysia_Masjid-Kapitan-Keling-01.jpg)
 - Porch parapet 7.9 m, great arch 3.7 m wide and 5.25 m high, shafts 10.1 m (https://commons.wikimedia.org/wiki/File:Kapitan_Keling_Mosque_Main_Building.JPG)
 - Minaret 31.4 m to the tip of the crescent, balconies at 12.6 m and 18.9 m, dome tip 28.5 m, base 6.1 m square (https://commons.wikimedia.org/wiki/File:Penang_Malaysia_Masjid-Kapitan-Keling-02.jpg)
 - Founded in 1801; enlarged and given its present form in the early twentieth century, last in 1930 (https://en.wikipedia.org/wiki/Kapitan_Keling_Mosque)

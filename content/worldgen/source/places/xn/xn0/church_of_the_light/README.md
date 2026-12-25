@@ -9,7 +9,7 @@ Tadao Ando's chapel of 1989 in a residential street of Ibaraki: a plain box of s
 - At the altar the room is 7.0 m high: the floor steps down 1.1 m from the entrance; the slits of the cross are 0.2 m wide, the foot of the arms 4.0 m above the altar floor; scaled from the 5.9 m width of the wall (https://commons.wikimedia.org/wiki/File:Ibaraki_Kasugaoka_Church_light_cross.jpg)
 - Parapet 0.9 m above the ceiling, formwork joints 0.86 to 0.9 m apart, tie holes 0.6 m apart; scaled from the height of the cross (https://commons.wikimedia.org/wiki/File:Ibaraki_Kasugaoka_Church_Outside.JPG)
 - Slanting wall 5.7 m high with a doorway 1.7 m wide and 5.3 m high, ending just short of the north wall 2.3 m from the west corner; scaled from the north wall (https://commons.wikimedia.org/wiki/File:Ibaraki_Kasugaoka_Church_pipe_organ.JPG)
-- The slanting wall runs on to 2.1 m in front of the cross wall and returns 4 m along it; read from the ratio of the tie holes on both walls and from the orthophoto (https://commons.wikimedia.org/wiki/File:Ibaraki_Kasugaoka_Church_Outside.JPG)
+- The slanting wall runs on to 2.1 m in front of the cross wall and returns about 3.8 m along it, its top about 6.8 m and that of the chapel 7.9 m above the garden; from the photograph fitted to the slits of the cross, and from the orthophoto (https://commons.wikimedia.org/wiki/File:Ibaraki_Kasugaoka_Church_Outside.JPG)
 - Hall of 1999: 14.7 m by 6.1 m with a lower part of 5.7 m by 2.2 m; height 5.8 m above its floor is an estimate, an interior photograph shows more than 4.2 m of wall without a ceiling (https://commons.wikimedia.org/wiki/File:Ibaraki_Kasugaoka_Church_Sunday_School.JPG)
 - Ground 36.1 to 36.7 m west and north of the chapel, 35.5 m in front of the cross, 33.4 to 33.7 m in the street south of it (https://maps.gsi.go.jp/development/ichiran.html)
 
@@ -32,3 +32,4 @@ Tadao Ando's chapel of 1989 in a residential street of Ibaraki: a plain box of s
 - The glass in the slits and in the tall side opening is left out, so that the room can be seen through them.
 - The concrete cross in a frame that is said to hang on the outer wall towards the street is left out: no open photograph shows it.
 - The minister's house of 2010 stays the map's own building; hedge and trees are not part of the model.
+- A thin wall that runs across the garden south-west of the hall on the orthophoto is left out: its height is not known.

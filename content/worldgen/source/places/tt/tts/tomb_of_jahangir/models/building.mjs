@@ -17,13 +17,14 @@ export const surfaces = {
   red: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.9 },
   marble: { slot: 'trim', graph: 'stone_marble', roughness: 0.6 },
   paving: { slot: 'foundation', graph: 'stone_ashlar', roughness: 0.92 },
-  terrace: { slot: 'roof', graph: 'tile_mosaic', roughness: 0.9 },
+  terrace: { slot: 'roof', graph: 'stucco', roughness: 0.95 },
   inlay: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.7 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.85 },
 };
 
-const RED = rgb('9c5842'),
-  DEEP = rgb('7e402d'),
+// The sandstone's own texture darkens these reds toward the photographs.
+const RED = rgb('b4705c'),
+  DEEP = rgb('935341'),
   WHITE = rgb('ddd1bc'),
   DOTS = rgb('c59c86'), // the borders of small white squares on red
   FIELD = rgb('b88d77'), // a panel of fine inlay from afar
@@ -206,6 +207,9 @@ function walls(out, detail) {
     crown(out, G, -PORCH, PORCH, detail);
     foot(out, G, -PORCH, PORCH, detail);
     railing(out, 'marble', G, -PORCH, PORCH, TOP, 0.75, 0, RAIL, { pitch: detail === 3 ? 1.95 : 4, knobs: detail === 3 });
+    // The inner side of the arcade, seen through the arches at the corners and from the walk.
+    const B = { ...F, P: (u, y, d) => F.P(-u, y, -1.35 - d) };
+    archWall(out, 'marble', B, 1.35 - W, W - 1.35, SOCLE, DECK + 5.4, [...BAYS, ...BAYS.map((x) => -x)].map((u) => ({ u, hw: HALF, pts })).concat({ u: 0, hw: 2, pts: big }).map((o) => ({ ...o, sill: SOCLE, spring: SPRING, depth: 0, floor: false })), { color: PLASTER });
     // The vaulted walk behind the arches: its inner wall with a tiled dado and shallow niches.
     const I = { ...F, P: (u, y, d) => F.P(u, y, d - 5.6) },
       half = W - 5.6;

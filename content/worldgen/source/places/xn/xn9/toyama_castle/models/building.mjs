@@ -6,7 +6,7 @@
  * Frame (footprint.json): the origin lies in the middle of the mapped building, +Z faces the court and the
  * entrance (about north), +X runs west. Y = 0 is the court; the moat before the south wall lies 3 to 4 m lower.
  * The mapped outline gives the eaves. Walls, roofs, gables and windows were measured by fitting the cameras of
- * three photographs (court, moat, air) to it together. Levels: 0 skyline, 1 district, 2 street, 3 closeup.
+ * six photographs (court, moat, air, north, two from the north-east) to it together. Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
@@ -60,10 +60,12 @@ const K1 = [-8.42, 6.93, -13.43, -2.51],
 const top = frame(CX, CZ);
 
 function base(out, detail) {
-  const look = { tones: [rgb('9a948a'), rgb('8c867d'), rgb('a8a196'), rgb('958c7e'), rgb('a39b8f'), rgb('87837d')], joint: rgb('4b473f'), quoin: rgb('aaa497'), size: 0.82, sweep: 1.2, rough: 0.5, y1: STONE };
+  const look = { tones: [rgb('9a948b'), rgb('8c877e'), rgb('a8a197'), rgb('948c80'), rgb('a29b90'), rgb('87837d')], joint: rgb('4b473f'), quoin: rgb('aaa497'), size: 0.82, sweep: 1.2, rough: 0.5, y1: STONE };
+  // On the court the stone is a plainer grey than over the moat.
+  const court = { tones: [rgb('94918b'), rgb('88857f'), rgb('a09d96'), rgb('8e8a83'), rgb('9b978f'), rgb('827f7a')], joint: rgb('494642'), quoin: rgb('a5a19a') };
   // Under the keep and the wing by the moat; then under the wing on the court, which steps back at the entrance.
   stones(out, f, [[-25.65, -6.25], [-8.45, -6.25], [-8.45, -2.45], [6.97, -2.45], [6.97, -13.47], [-25.65, -13.47]], { ...look, y0: -5, batter: [0.8, 0.5, 0.8, 1.9, 3.9, 2.6] }, detail);
-  stones(out, f, [[-0.2, 12.5], [26.22, 12.5], [26.22, 5.88], [6.26, 5.88], [6.26, -3], [-0.2, -3]], { ...look, y0: -2.2, batter: [1.55, 1.55, 1.4, 1.2, 0.2, 0.35], seed: 5 }, detail);
+  stones(out, f, [[-0.2, 12.5], [26.22, 12.5], [26.22, 5.88], [6.26, 5.88], [6.26, -3], [-0.2, -3]], { ...look, ...court, y0: -2.2, batter: [1.55, 1.55, 1.4, 1.2, 0.2, 0.35], seed: 5 }, detail);
 }
 
 const win = (u, w, y = 5.24, h = 1.05, bars = 4) => ({ u, y, w, h, kind: 'bars', bars, thick: 0.05, barDepth: 0.05, deep: 0.3 });
@@ -71,7 +73,9 @@ const win = (u, w, y = 5.24, h = 1.05, bars = 4) => ({ u, y, w, h, kind: 'bars',
 const wide = (u, w, y = 5.5, h = 1.08) => [win(u - w * 0.27, w * 0.46, y, h, 3), win(u + w * 0.27, w * 0.46, y, h, 3)];
 
 function moatWing(out, detail) {
-  storey(out, f, { walls: [-25.61, -8, -13.43, -6.32], y0: STONE - 0.02, y1: 6.85, openings: [[win(-15, 1.3), win(-20, 1.3)], [], [win(13.03, 0.62, 5.2, 1.05, 2), win(17.14, 0.62, 5.2, 1.05, 2), win(21.2, 0.62, 5.2, 1.05, 2)], [win(-9.9, 1.3)]] }, detail, st);
+  // Two of the north windows are seen beside the storehouse; the two behind it follow the south side's.
+  const small = (u, y) => win(u, 0.68, y, 0.98, 2);
+  storey(out, f, { walls: [-25.61, -8, -13.43, -6.32], y0: STONE - 0.02, y1: 6.85, openings: [[-8.9, -12.92, -17.14, -21.2].map((u) => small(u, 5.36)), [], [13.03, 17.14, 21.2].map((u) => small(u, 5.24)), [win(-7.85, 1.4, 4.95, 0.97)]] }, detail, st);
   wing(out, f, { end: 3, to: -6.3, eave: [-26.95, 0, -14.75, -5], wall: [-25.61, -6.3, -13.43, -6.32], gable: -24.7, half: 2.35, yE: 7.1, yR: 10.6, verge: 0.6, sag: 0.24, ...EAVE, ends: { boardHeight: 0.34, pendant: 0.6 }, ridge: { high: 0.34 } }, detail, st);
 }
 
@@ -106,11 +110,11 @@ function turret(out, detail) {
 function entrance(out, detail) {
   const F = sideOf(f, 0),
     E = sideOf(f, 3),
-    [X0, X1, Z0, Z1] = [-9.73, 0.05, 3.1, 13.06];
-  const [r0, r1, deep] = [-6.95, -0.2, 11.3]; // the recess with the doors
-  const big = wide(-4.5, 4.6, 4.05, 1.78).map((o) => ({ ...o, bars: 8, w: 2.2, thick: 0.075, frame: st.wall, frameWidth: 0.16 }));
+    [X0, X1, Z0, Z1] = [-9.2, 0.05, 3.6, 12.5];
+  const [r0, r1, deep] = [-6.75, -0.2, 10.8]; // the recess with the doors
+  const big = [[-5.32, 1.48, 5], [-2.62, 2.96, 11]].map(([u, w, bars]) => ({ ...win(u, w, 4.28, 1.36, bars), thick: 0.09, frame: st.wall, frameWidth: 0.16 }));
   storey(out, f, { walls: [X0, X1, Z0, Z1], y0: 2.9, y1: 6.35, sides: [0], openings: [big] }, detail, st);
-  storey(out, f, { walls: [X0, X1, Z0, Z1], y0: -1, y1: 6.35, sides: [2, 3], openings: [[], [], [], [win(7, 1.5, 4.9, 0.9), win(10.86, 1.5, 4.9, 0.9), win(8.28, 3.1, 0.85, 1.65, 10)]] }, detail, st);
+  storey(out, f, { walls: [X0, X1, Z0, Z1], y0: -1, y1: 6.35, sides: [2, 3], openings: [[], [], [], [win(6.66, 1.4, 4.98, 0.9), win(10.32, 1.5, 4.98, 0.9), win(8.41, 2.8, 0.95, 1.65, 10)]] }, detail, st);
   face(out, st.wall, F, X0, r0, -1, 2.9, Z1);
   if (detail) {
     face(out, ['wood', STEEL], F, r0, r1, -0.6, 3.1, deep);
@@ -126,19 +130,19 @@ function entrance(out, detail) {
     face(out, ['paint', DARK], F, -5.4, -4.5, 0.05, 2.2, deep + 0.05);
     boxOn(out, ['wood', rgb('77706a')], F, -2.94, -2.86, 0, 2.35, deep + 0.05, deep + 0.12);
     // A notice on the wall under a small tiled hood.
-    pent(out, F, { u0: -8.6, u1: -7.05, yE: 2.28, yT: 2.55, d0: Z1 + 0.42, d1: Z1, edge: 0.07, band: 0.07, rafters: 0 }, detail, st);
-    face(out, ['paint', rgb('c9b9a0')], F, -7.95, -7.3, 0.95, 1.65, Z1 + 0.03);
+    pent(out, F, { u0: -8.1, u1: -6.8, yE: 2.28, yT: 2.55, d0: Z1 + 0.42, d1: Z1, edge: 0.07, band: 0.07, rafters: 0 }, detail, st);
+    face(out, ['paint', rgb('c9b9a0')], F, -7.8, -7.25, 0.95, 1.65, Z1 + 0.03);
     const step = ['stone', rgb('b3ada3')];
     box(out, step, f, [r0 + 0.3, -1, deep], [r1, 0.12, Z1 + 1], false);
     steps(out, step, F, r0 + 0.3, r1, Z1 + 1, 0.12, Z1 + 1.35, 0, 1, detail, { foot: 0.6 });
     // The long low window on the court's side, under its own roof.
-    boxOn(out, st.wall, E, 6.6, 6.75, 0.75, 2.6, -X0, -X0 + 0.16, true);
-    boxOn(out, st.wall, E, 9.81, 9.96, 0.75, 2.6, -X0, -X0 + 0.16, true);
+    boxOn(out, st.wall, E, 6.78, 6.93, 0.75, 2.7, -X0, -X0 + 0.16, true);
+    boxOn(out, st.wall, E, 9.89, 10.04, 0.75, 2.7, -X0, -X0 + 0.16, true);
   }
   // Its ground floor stands on a low plinth.
   if (detail) boxOn(out, ['stone', rgb('77726a')], E, Z0, Z1, -1, 0.42, -X0, -X0 + 0.08);
-  pent(out, F, { u0: -7.95, u1: 0.35, yE: 3.12, yT: 4.0, d0: Z1 + 1.55, d1: Z1, edge: 0.12, band: 0.18, sag: 0.3 }, detail, st);
-  pent(out, E, { u0: 6.1, u1: 10.6, yE: 2.72, yT: 3.2, d0: -X0 + 1, d1: -X0, edge: 0.1, band: 0.12 }, detail, st);
+  pent(out, F, { u0: -7.55, u1: -0.08, yE: 3.05, yT: 4.0, d0: Z1 + 1.55, d1: Z1, edge: 0.12, band: 0.18, sag: 0.3 }, detail, st);
+  pent(out, E, { u0: 5.97, u1: 10.71, yE: 2.82, yT: 3.4, d0: -X0 + 1, d1: -X0, edge: 0.1, band: 0.12 }, detail, st);
   wing(out, f, { end: 3, to: 0.3, eave: [-10.68, 0, 2.15, 14.02], wall: [X0, 0.3, Z0, Z1], gable: -9.0, half: 3.5, yE: 6.62, yR: 10.3, verge: 0.65, sag: 0.3, ...EAVE, ends: { boardHeight: 0.4, pendant: 0.85 }, ridge: { high: 0.34 } }, detail, st);
 }
 
@@ -165,7 +169,7 @@ function keep(out, detail) {
   gable(out, sideOf(f, 2), { u: -3.5, half: 3.45, y0: 8.75, yR: 11.4, back: 12.3, wall: 12.75, over: 0.5, base: 8.6, boardHeight: 0.36, pendant: 0.65, sag: 0.34, flare: 0.14 }, detail, st);
   storey(out, f, {
     walls: K2, y0: 9.2, y1: 12,
-    openings: [wide(-4.6, 1.5, 10.1, 0.95), [...wide(6.45, 1.67, 10.05, 0.9), ...wide(10.07, 1.67, 10.05, 0.9)], [...wide(0.34, 1.7, 9.95, 1.02), ...wide(4.2, 1.7, 9.95, 1.02)], [win(-6.5, 1.6, 10, 0.9, 4), win(-10, 1.6, 10, 0.9, 4)]],
+    openings: [[win(-4.27, 1.32, 10.47, 0.8)], [...wide(6.45, 1.67, 10.05, 0.9), ...wide(10.07, 1.67, 10.05, 0.9)], [...wide(0.34, 1.7, 9.95, 1.02), ...wide(4.2, 1.7, 9.95, 1.02)], [win(-6.23, 1.6, 9.6, 1.04, 5)]],
   }, detail, st);
   irimoya(out, top, { eave: [6.58 + 1.43, 4.3 + 1.43], wall: [6.58, 4.3], yE: 12.0, yR: 15.85, gable: [5.7, 3.85], verge: 0.65, sag: 0.22, ...EAVE, ends: { boardHeight: 0.42, pendant: 0.8 }, ridge: { high: 0.4, wide: 0.42, fish: 0 } }, detail, st);
   if (detail === 3) for (const k of [1, 3]) for (const u of [-0.28, 0.28]) face(out, st.dark, sideOf(top, k), u - 0.14, u + 0.14, 13.35, 13.85, 5.73);

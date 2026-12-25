@@ -3,7 +3,8 @@
  * turns on a twelve-sided building, with the support building and its lift tower against the west side.
  *
  * The enclosure is one solid cut from a vertical cylinder by a horizontal drum (the round shutter with the opening,
- * louvres and rows of slats run over it) and by two leaning planes that carry the ventilation gates. `skin()` samples
+ * louvres and rows of slats run over it) and on each side by a leaning face that carries the ventilation gates. That face is folded
+ * down its middle into two planes that turn a little away from each other. `skin()` samples
  * the edges where these meet once, so that all faces share their corners.
  *
  * Frame (footprint.json): origin on the axis of the mapped building, +X east and +Z south; Y = 0 is the level site.
@@ -17,7 +18,7 @@ import { abox, facade, fan, fbox, quad4, rgb } from '../../../../../../../../pac
 import { RAD, bar, ladder, line, pane, pick, placed, polar, rail, range, revolve, wall } from './dome.mjs';
 
 export const surfaces = {
-  wall: { slot: 'wall', graph: 'concrete_panel', roughness: 0.8 },
+  wall: { slot: 'wall', graph: 'metal_painted', roughness: 0.7 },
   shell: { slot: 'roof', graph: 'metal_painted', roughness: 0.55 },
   trim: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.55 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
@@ -31,6 +32,7 @@ const WALL = rgb('e6e1d5'),
   SHELL2 = rgb('dad8d1'),
   FACET = rgb('e6e1d2'),
   TAN = rgb('d9c6a0'),
+  LOUVRE = rgb('b39a7b'),
   CREAM = rgb('e6dfcb'),
   SLAT = rgb('d3d4d0'),
   JOINT = rgb('b3b0a7'),
@@ -44,15 +46,21 @@ const WALL = rgb('e6e1d5'),
 const EAVE = 18, // the gallery under the turning enclosure
   BODY = 12.95, // corners of the twelve-sided building
   R = 13.3,
-  MID = 28.7, // axis of the horizontal drum
-  D = 12.1, // its radius
-  SILL = 22.65, // where the drum starts, 30 degrees below its axis
-  LEAN = 0.349, // the side planes come in by this much for every metre up
-  TIP = 25.3, // where they start
-  TURN = 77 * RAD; // the opening, from south toward east
+  MID = 27.7, // axis of the horizontal drum
+  D = 12.7, // its radius
+  LOW = 25, // the drum starts this many degrees below its axis
+  SILL = MID - D * Math.sin(LOW * RAD),
+  LEAN = 0.31, // the side planes come in by this much for every metre up
+  TIP = 24.83, // where they start
+  FOLD = 7.5 * RAD, // each half of a side face turns this far from the other
+  C = 2.9, // half the width of the shutter's strip
+  TURN = 83.5 * RAD; // the opening, from south toward east
 /** Azimuth of a point seen `deg` to the right in the photograph, taken from bearing 43 degrees. */
 const seen = (deg) => (180 - 43 + deg) * RAD;
-const planeX = (y) => R - (y - TIP) * LEAN;
+/** The leaning face at a height and a distance along it from its fold: how far out it stands. */
+const planeX = (y, z = 0) => (R - (y - TIP) * LEAN - Math.abs(z) * Math.sin(FOLD)) / Math.cos(FOLD);
+/** The height where the leaning face meets the cylinder at an azimuth. */
+const faceFoot = (a) => TIP + (R * (1 - Math.sin(Math.min(a, Math.PI - a) + FOLD))) / LEAN;
 
 const at = (i) => polar((133.7 + 30 * i) * RAD, 0, BODY);
 /** The wall of the twelve-sided building at a place seen in the photograph: its frame, u = 0 there, w to fit in. */
@@ -173,20 +181,20 @@ function support(out, detail) {
 
 /** Points of the enclosure's edges: elevations on the drum and the azimuths where drum and cylinder meet. */
 function skin(detail) {
-  const step = pick(detail, 15, 10, 6, 5),
+  const step = pick(detail, 12.5, LOW / 3, 6.25, 5),
     x = (e) => Math.sqrt(R * R - Math.pow(D * Math.cos(e), 2)),
     y = (e) => MID + D * Math.sin(e);
   // The corner where drum, cylinder and leaning plane meet.
   let [lo, hi] = [10 * RAD, 80 * RAD];
   for (let i = 0; i < 40; i++) {
     const m = (lo + hi) / 2;
-    if (x(m) < planeX(y(m))) lo = m;
+    if (x(m) < planeX(y(m), D * Math.cos(m))) lo = m;
     else hi = m;
   }
   const corner = lo;
-  const up = range(Math.round(30 / step) + 1).map((i) => i * step * RAD);
+  const up = range(Math.round(LOW / step) + 1).map((i) => i * step * RAD);
   const over = [...up];
-  for (let e = 30 + step; e * RAD < corner - 1.2 * RAD; e += step) over.push(e * RAD);
+  for (let e = LOW + step; e * RAD < corner - 1.2 * RAD; e += step) over.push(e * RAD);
   over.push(corner);
   const crown = pick(detail, 3, 5, 8, 10),
     top = range(crown).map((i) => corner + ((Math.PI / 2 - corner) * (i + 1)) / crown);
@@ -195,7 +203,7 @@ function skin(detail) {
   const width = (e) => {
     const h = y(e),
       f = Math.PI - e < e ? Math.PI - e : e;
-    return f <= corner + 1e-9 ? x(e) : planeX(h);
+    return f <= corner + 1e-9 ? x(e) : planeX(h, D * Math.cos(e));
   };
   return { all, over, up, corner, width, x, y, step };
 }
@@ -234,10 +242,9 @@ function enclosure(out, detail) {
     put([Q(sides[0], MID), Q(sides[1], low(1)), Q(sides[1], high(1))]);
     for (const i of range(S.over.length - 1).slice(1)) put([Q(sides[i], low(i)), Q(sides[i + 1], low(i + 1)), Q(sides[i + 1], high(i + 1)), Q(sides[i], high(i))]);
     const rest = [last, ...flank.filter((a) => a <= Math.PI / 2 + 1e-9)];
-    const edge = (a) => TIP + (R - R * Math.sin(a)) / LEAN;
-    for (const i of range(rest.length - 1)) put([Q(rest[i], SILL), Q(rest[i + 1], SILL), Q(rest[i + 1], edge(rest[i + 1])), Q(rest[i], edge(rest[i]))]);
+    for (const i of range(rest.length - 1)) put([Q(rest[i], SILL), Q(rest[i + 1], SILL), Q(rest[i + 1], faceFoot(rest[i + 1])), Q(rest[i], faceFoot(rest[i]))]);
     // The ledge in front of the drum.
-    const z = D * Math.cos(30 * RAD),
+    const z = D * Math.cos(LOW * RAD),
       m = [...ring.slice(0, nf).filter((v) => v > -1e-9).map((v) => R * Math.sin(v)), ...S.up.map(S.x)];
     const f = (x) => [s * x, SILL, t * Math.sqrt(R * R - x * x)],
       g = (x) => [s * x, SILL, t * z];
@@ -247,29 +254,28 @@ function enclosure(out, detail) {
     }
   });
   // The drum: the shutter's strip in the middle, the bands of slats beside it.
-  const C = 3.35;
   for (const i of range(S.all.length - 1)) {
     const [e, f] = [S.all[i], S.all[i + 1]],
       m = (e + f) / 2 / RAD,
       [w, v] = [S.width(e), S.width(f)];
-    const middle = m < 7 ? TAN : m < 42 ? CREAM : m < 86 ? TAN : SHELL;
+    const middle = m < 10 ? LOUVRE : m < 41 ? CREAM : m < 86 ? TAN : SHELL;
     quad4(out, 'shell', P(-C, e), P(C, e), P(C, f), P(-C, f), middle);
     for (const s of [-1, 1]) {
       const q = [P(s * C, e), P(s * w, e), P(s * v, f), P(s * C, f)];
       quad4(out, 'shell', ...(s > 0 ? q : [q[1], q[0], q[3], q[2]]), SHELL2);
     }
   }
-  // The leaning planes.
-  for (const s of [-1, 1]) {
-    const foot = [last, ...flank, Math.PI - last].map((a) => [s * R * Math.sin(a), TIP + (R - R * Math.sin(a)) / LEAN, R * Math.cos(a)]),
-      top = S.all.filter((e) => e > S.corner + 1e-9 && e < Math.PI - S.corner - 1e-9).map((e) => P(s * S.width(e), e));
+  // The leaning faces, each in two halves that meet in a fold.
+  for (const s of [-1, 1]) for (const t of [-1, 1]) {
+    const foot = [last, ...flank.filter((a) => a < Math.PI / 2 - 1e-9), Math.PI / 2].map((a) => [s * R * Math.sin(a), faceFoot(a), t * R * Math.cos(a)]),
+      top = S.all.filter((e) => e > S.corner + 1e-9 && e < Math.PI / 2 + 1e-9).map((e) => P(s * S.width(e), t > 0 ? e : Math.PI - e));
     const loop = [...foot, ...top.reverse()];
-    fan(out, 'shell', s > 0 ? loop : loop.reverse(), FACET);
+    fan(out, 'shell', s * t > 0 ? loop : loop.reverse(), t > 0 ? FACET : SHELL);
   }
-  fittings(out, detail, S, P, C);
+  fittings(out, detail, S, P);
 }
 
-function fittings(out, detail, S, P, C) {
+function fittings(out, detail, S, P) {
   // Slats over the side bands, louvres under the opening.
   const n = pick(detail, 0, 11, 22, 40);
   const slat = (x0, x1, e, h, d, color) => {
@@ -282,28 +288,28 @@ function fittings(out, detail, S, P, C) {
     quad4(out, 'trim', P(v, a, d), P(v, a, 0), P(v, b, 0), P(v, b, d), color);
   };
   for (const i of range(n)) {
-    const e = (-27 + (114 * (i + 0.5)) / n) * RAD,
-      w = S.width(e) - 0.25;
-    for (const s of [-1, 1]) slat(s * (C + 0.12), s * w, e, (12.1 * 114 * RAD * 0.42) / n, 0.32, SLAT);
+    const e = (-23 + (110 * (i + 0.5)) / n) * RAD,
+      w = S.width(e) - 0.15;
+    for (const s of [-1, 1]) slat(s * (C + 0.12), s * w, e, (D * 110 * RAD * 0.42) / n, 0.32, SLAT);
   }
   const m = pick(detail, 0, 5, 12, 20);
-  for (const i of range(m)) slat(-C + 0.3, C - 0.3, (-26 + (32 * (i + 0.5)) / m) * RAD, (12.1 * 32 * RAD * 0.5) / m, 0.12, TAN);
+  for (const i of range(m)) slat(-C + 0.3, C - 0.3, (-21.3 + (31 * (i + 0.5)) / m) * RAD, (D * 31 * RAD * 0.5) / m, 0.12, LOUVRE);
   if (detail > 0) {
-    const e = -28.6 * RAD;
+    const e = -23.4 * RAD;
     quad4(out, 'dark', P(-C + 0.2, e - 0.018, 0.04), P(C - 0.2, e - 0.018, 0.04), P(C - 0.2, e + 0.03, 0.04), P(-C + 0.2, e + 0.03, 0.04), SHADE);
   }
   // The round cover of the opening, in the plane that touches the drum there.
-  const E = 21.4 * RAD,
+  const E = 23.5 * RAD,
     k = pick(detail, 10, 18, 32, 48),
     T = (u, v, d) => [u, MID + (D + d) * Math.sin(E) + v * Math.cos(E), (D + d) * Math.cos(E) - v * Math.sin(E)],
     circle = (r, d) => range(k).map((i) => T(r * Math.cos((i / k) * 2 * Math.PI), r * Math.sin((i / k) * 2 * Math.PI), d));
   const band = (a, b, color) => range(k).forEach((i) => quad4(out, 'trim', a[i], a[(i + 1) % k], b[(i + 1) % k], b[i], color));
   if (detail > 0) {
-    band(circle(2.75, -0.5), circle(2.75, 0.3), SLAT);
-    band(circle(2.75, 0.3), circle(2.45, 0.3), SLAT);
-    band(circle(2.45, 0.3), circle(2.45, 0.12), JOINT);
-    fan(out, 'trim', circle(2.45, 0.12), CREAM);
-  } else fan(out, 'trim', circle(2.7, 0.12), CREAM);
+    band(circle(2.5, -0.5), circle(2.5, 0.3), SLAT);
+    band(circle(2.5, 0.3), circle(2.2, 0.3), SLAT);
+    band(circle(2.2, 0.3), circle(2.2, 0.12), JOINT);
+    fan(out, 'trim', circle(2.2, 0.12), CREAM);
+  } else fan(out, 'trim', circle(2.45, 0.12), CREAM);
   // The edges of the shutter's strip.
   if (detail > 0) for (const s of [-1, 1]) line(out, 'trim', S.all.filter((e) => e < 100 * RAD).map((e) => P(s * C, e, 0.04)), 0.1, STEEL, 4);
   gates(out, detail);
@@ -316,8 +322,8 @@ function fittings(out, detail, S, P, C) {
       z = Math.abs(R * Math.cos(a));
     const c = Math.cos(Math.PI / 48);
     bar(out, 'shell', polar(a, EAVE + 0.1, R * c + 0.02), polar(a, SILL - 0.05, R * c + 0.02), 0.03, JOINT, 3);
-    if (z > D - 1.4) continue;
-    const h = Math.min(MID + Math.sqrt(D * D - z * z), TIP + (R - x) / LEAN);
+    if (z > D - 1.2) continue;
+    const h = Math.min(MID + Math.sqrt(D * D - z * z), TIP + (R - x * Math.cos(FOLD) - z * Math.sin(FOLD)) / LEAN);
     bar(out, 'shell', polar(a, SILL + 0.05, R * c + 0.02), polar(a, h - 0.25, R * c + 0.02), 0.03, JOINT, 3);
   }
   // Rails and lightning rods along the edges of the crown.
@@ -329,46 +335,48 @@ function fittings(out, detail, S, P, C) {
       bar(out, 'trim', p, [p[0] + s * 0.35, p[1] + 1.7, p[2]], 0.05, STEEL, 4);
       bar(out, 'trim', [p[0] - 0.35 + s * 0.28, p[1] + 1.05, p[2]], [p[0] + 0.35 + s * 0.28, p[1] + 1.35, p[2]], 0.035, STEEL, 3);
     }
-    const F = wall((s * 90 - 5) * RAD, R);
-    rail(out, 'trim', [F.P(-2.2, 22.9, 0.12), F.P(-2.2, 22.9, 0.9), F.P(0, 22.9, 0.85), F.P(1.9, 22.9, 0.9), F.P(1.9, 22.9, 0.12)], STEEL, { height: 1.3, r, rails: [1, 0.66, 0.33], sides: 3 });
-    fbox(out, 'trim', F, -2.3, 2, 22.78, 22.9, -0.3, 0.95, SLAT, { bottom: true });
+    const F = wall(s * 78 * RAD, R);
+    rail(out, 'trim', [F.P(-2.2, 22.6, 0.12), F.P(-2.2, 22.6, 0.9), F.P(0, 22.6, 0.85), F.P(1.9, 22.6, 0.9), F.P(1.9, 22.6, 0.12)], STEEL, { height: 1.3, r, rails: [1, 0.66, 0.33], sides: 3 });
+    fbox(out, 'trim', F, -2.3, 2, 22.48, 22.6, -0.3, 0.95, SLAT, { bottom: true });
   }
 }
 
-/** Four rows of ventilation gates on each leaning plane. */
+/** Four rows of ventilation gates on each leaning face: three on either side of the fold, two more at the ends above. */
 function gates(out, detail) {
   const len = Math.hypot(1, LEAN),
-    rows = [[27, 28.95], [29.4, 31.35], [31.8, 33.8], [34.3, 36.35]];
-  for (const s of [-1, 1]) {
-    // u along -s*z (to the right seen from outside), y the height, d out of the plane.
-    const G = (u, y, d) => [s * (planeX(y) + d / len), y + (d * LEAN) / len, -s * u];
-    for (const [y0, y1] of rows) {
-      const reach = Math.sqrt(R * R - Math.pow(planeX(y0), 2)) - 0.35;
-      const cells = range(15).map((i) => (i - 7) * 1.14).filter((u) => Math.abs(u) + 0.55 < reach && Math.abs(Math.abs(u) - 4.56) > 0.1);
-      if (detail < 2) {
-        for (const [a, b] of [[-99, -4.6], [-4.5, 4.5], [4.6, 99]]) {
-          const own = cells.filter((u) => u > a && u < b);
-          if (!own.length || (detail < 1 && own.length < 3)) continue;
-          const [u0, u1] = [own[0] - 0.5, own.at(-1) + 0.5];
-          quad4(out, 'dark', G(u0, y0, 0.12), G(u1, y0, 0.12), G(u1, y1, 0.12), G(u0, y1, 0.12), GATE);
+    rows = [[27, 28.6], [29.3, 31], [31.6, 33.4], [34, 35.9]];
+  for (const s of [-1, 1]) for (const t of [-1, 1]) {
+    // u along the half face from its fold (t gives the side), y the height, d out of the plane.
+    const G = (u, y, d) => [s * (planeX(y, u) + (d * Math.cos(FOLD)) / len), y + (d * LEAN) / len, t * (u + (d * Math.sin(FOLD)) / len)];
+    const quad = (slot, a, b, c, e, color) => quad4(out, slot, ...(s * t > 0 ? [b, a, e, c] : [a, b, c, e]), color);
+    // Seams of the sheets above the gates.
+    if (detail > 1) for (const u of [0.1, 1.45, 2.75, 4.05, 5.45, 6.9]) {
+      const e = Math.acos(u / D),
+        y1 = MID + D * Math.sin(e) - 0.15;
+      if (y1 > 36.4) bar(out, 'shell', G(u, 36.05, 0.01), G(u, y1, 0.01), 0.03, JOINT, 3);
+    }
+    for (const [k, [y0, y1]] of rows.entries()) {
+      for (const [from, w, n] of k > 1 ? [[0.35, 1.25, 3], [5.6, 1.4, 2]] : [[0.35, 1.25, 3]]) {
+        const end = from + w * n;
+        if (detail < 2) {
+          if (detail > 0 || from < 1) quad('dark', G(from, y0, 0.12), G(end, y0, 0.12), G(end, y1, 0.12), G(from, y1, 0.12), GATE);
+          continue;
         }
-        continue;
+        quad('dark', G(from, y0, 0.03), G(end, y0, 0.03), G(end, y1, 0.03), G(from, y1, 0.03), GATE);
+        const r = detail > 2 ? 0.05 : 0.065;
+        for (const i of range(n + 1)) bar(out, 'trim', G(from + i * w, y0, 0.14), G(from + i * w, y1, 0.14), r, STEEL, detail > 2 ? 4 : 3);
+        for (const y of [y0, y1]) bar(out, 'trim', G(from, y, 0.14), G(end, y, 0.14), r, STEEL, detail > 2 ? 4 : 3);
+        // A leaf standing a little open in every frame.
+        for (const i of range(n)) {
+          const [u0, u1] = [from + i * w + 0.17, from + (i + 1) * w - 0.17];
+          quad('trim', G(u0, y0 + 0.2, 0.3), G(u1, y0 + 0.2, 0.3), G(u1, y1 - 0.35, 0.08), G(u0, y1 - 0.35, 0.08), SLAT);
+        }
+        // A narrow walk under every row.
+        const q = [G(from - 0.2, y0 - 0.16, 0), G(end + 0.2, y0 - 0.16, 0), G(end + 0.2, y0 - 0.16, 0.55), G(from - 0.2, y0 - 0.16, 0.55)];
+        quad('trim', q[3], q[2], q[1], q[0], SLAT);
+        quad('trim', q[0], q[1], q[2], q[3], STEEL);
+        if (detail > 2) bar(out, 'trim', G(from - 0.2, y0 + 0.85, 0.72), G(end + 0.2, y0 + 0.85, 0.72), 0.03, STEEL, 3);
       }
-      for (const u of cells) {
-        const [u0, u1] = [u - 0.5, u + 0.5];
-        quad4(out, 'dark', G(u0, y0, 0.03), G(u1, y0, 0.03), G(u1, y1, 0.03), G(u0, y1, 0.03), GATE);
-        // A leaf standing a little open, in its frame.
-        quad4(out, 'trim', G(u0 + 0.14, y0 + 0.2, 0.3), G(u1 - 0.14, y0 + 0.2, 0.3), G(u1 - 0.14, y1 - 0.35, 0.08), G(u0 + 0.14, y1 - 0.35, 0.08), SLAT);
-        const w = detail > 2 ? 0.045 : 0.06;
-        for (const v of [u0, u1]) bar(out, 'trim', G(v, y0, 0.14), G(v, y1, 0.14), w, STEEL, detail > 2 ? 4 : 3);
-        for (const y of [y0, y1]) bar(out, 'trim', G(u0, y, 0.14), G(u1, y, 0.14), w, STEEL, detail > 2 ? 4 : 3);
-      }
-      // A narrow walk under every row.
-      const [a, b] = [cells[0] - 0.6, cells.at(-1) + 0.6];
-      const p = [G(a, y0 - 0.16, 0), G(b, y0 - 0.16, 0), G(b, y0 - 0.16, 0.55), G(a, y0 - 0.16, 0.55)];
-      quad4(out, 'trim', p[3], p[2], p[1], p[0], SLAT);
-      quad4(out, 'trim', p[0], p[1], p[2], p[3], STEEL);
-      if (detail > 2) line(out, 'trim', range(6).map((i) => G(a + ((b - a) * i) / 5, y0 + 0.85, 0.72)), 0.03, STEEL, 3);
     }
   }
 }

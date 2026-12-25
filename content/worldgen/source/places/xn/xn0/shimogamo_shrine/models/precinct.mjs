@@ -12,57 +12,72 @@ import { around, box, flat, flight, frame, irimoya, lathe, nagareSection, pick, 
  */
 export function hall(out, K, o, detail) {
   const f = frame(o.at[0], o.at[1], o.y ?? 0, o.dir ?? [0, 1]),
-    { hx, hz, X, Z, F = 0.6, T, yE, yR, gx = hx - 1.6, gable = 0.62, lift = 0.35, below = 1.5, thick = 0.45 } = o;
-  if (detail === 0) return K.far(out, f, hx, hz, gx, -below, yE - 0.3, yR + 0.35, X, Z, o.far);
+    { hx, hz, X, Z, F = 0.6, T, yE, yR, gx = hx - 1.6, gable = 0.62, lift = 0.35, below = 1.5, thick = 0.45, crest = [0.36, 0.42] } = o;
+  if (detail === 0) return K.far(out, f, hx, hz, gx, -below, yE - 0.3, yR + 0.35, X, Z, o.far ?? K.farWall);
   K.base(out, f, X + 0.7, Z + 0.7, -below, F);
   const kinds = o.kinds ?? ['shutter', 'white', 'shutter', 'white'];
-  K.walls(out, f, X, Z, F, T, yE + 0.2, ...(o.bays ?? [Math.round(X / 1.2), Math.round(Z / 1.2)]), kinds, detail, { width: 0.26, ...o.wall });
+  K.walls(out, f, X, Z, F, T, yE + (thick < 0.2 ? 0 : 0.2), ...(o.bays ?? [Math.round(X / 1.2), Math.round(Z / 1.2)]), kinds, detail, { width: 0.26, ...o.wall });
   if (yE - T > 0.35) K.arms(out, f, X, Z, T, yE + 0.05, 0.5, detail, { step: 2.2 });
   for (const [u, half] of detail > 1 ? (o.stairs ?? []) : []) K.stairs(out, ...f.xz(u, Z + 0.7), o.y ?? 0, o.dir ?? [0, 1], half, F, 1.1, 4, detail);
-  irimoya(out, K.roof, f, { hx, hz, yE, yR, gx, gable, sag: 0.3, lift: gable >= 1 ? lift * 0.4 : lift, verge: 0.4 }, detail, K.look([X + 0.1, Z + 0.1, 0.35, T], { thick, rafters: 0.55, ...o.look }));
-  if (detail > 1 || gable < 1) K.top(out, f, gable >= 1 ? hx - 0.1 : gx + 0.3, yR - 0.05, 0.36, 0.42, detail, K.crest);
+  irimoya(out, K.roof, f, { hx, hz, yE, yR, gx, gable, sag: 0.3, lift: gable >= 1 ? lift * 0.4 : lift, verge: 0.4 }, detail, K.look([X + 0.1, Z + 0.1, thick < 0.2 ? thick : 0.35, T], { thick, rafters: 0.55, ...o.look }));
+  if (detail > 1 || gable < 1) K.top(out, f, gable >= 1 ? hx - 0.1 : gx + 0.3, yR - 0.05, ...crest, detail, K.crest);
 }
 
-/** An open stage on posts under a great roof: a raised floor with a veranda and its railing, reed blinds below the beams. */
+/**
+ * An open stage on posts under a great roof: a raised floor with a veranda and its railing over a dark lattice, blinds
+ * under a coloured valance below the beams, and white panels between the beams and the brackets, one row or two (`rows`).
+ */
 export function stage(out, K, o, detail) {
   const f = frame(o.at[0], o.at[1], o.y ?? 0, o.dir ?? [0, 1]),
-    { hx, hz, X, Z, F = 0.95, T, yE, yR, gx = hx - 1.6, gable = 0.62, nx, nz, veranda = 1, foot = 0, below = 1.5 } = o,
+    { hx, hz, X, Z, F = 0.95, T, yE, yR, gx = hx - 1.6, gable = 0.62, nx, nz, veranda = 1, foot = 0, below = 1.5, rows = 1, thick = 0.42 } = o,
     [PS, PC] = K.P.post,
-    [DS, DC] = K.P.dark;
-  if (detail === 0) return K.far(out, f, hx, hz, gx, -below, yE - 0.3, yR + 0.35, X, Z, DC);
-  K.base(out, f, X + veranda + 0.3, Z + veranda + 0.3, -below, foot + 0.12);
-  // Under the floor a dark lattice stands back from the veranda's edge.
-  box(out, DS, f, [-X, foot, -Z], [X, F - 0.2, Z], DC, { top: false });
-  box(out, PS, f, [-X - veranda, F - 0.24, -Z - veranda], [X + veranda, F, Z + veranda], o.floor ?? PC, { bottom: true });
-  if (detail === 3) for (const S of around(f, X + veranda * 0.55, Z + veranda * 0.55)) {
-    const n = Math.round(S.length / 2.1);
-    for (let i = 0; i < n; i++) slab(out, PS, S, (S.length * i) / n, (S.length * i) / n + 0.2, foot, F - 0.2, -0.1, 0.1, PC, { top: false, bottom: false });
+    [WS, WC] = K.P.wall,
+    [DS, DC] = K.P.dark,
+    deck = o.floor ?? PC,
+    top = yE - thick + 0.3;
+  if (detail === 0) return K.far(out, f, hx, hz, gx, -below, yE - 0.3, yR + 0.35, X, Z, K.farWall);
+  K.base(out, f, X + veranda + 0.3, Z + veranda + 0.3, -below, foot + 0.06);
+  // Under the floor a dark lattice between short posts, close to the veranda's edge.
+  const ex = X + veranda - 0.18,
+    ez = Z + veranda - 0.18;
+  box(out, DS, f, [-ex, foot, -ez], [ex, F - 0.2, ez], DC, { top: false });
+  box(out, PS, f, [-X - veranda, F - 0.24, -Z - veranda], [X + veranda, F, Z + veranda], deck, { bottom: true });
+  if (detail > 1) for (const S of around(f, ex, ez)) {
+    const n = Math.round(S.length / 2.2);
+    for (let i = 0; i <= n; i++) slab(out, PS, S, Math.max(0, (S.length * i) / n - 0.13), Math.min(S.length, (S.length * i) / n + 0.13), foot, F - 0.2, 0, 0.12, o.rail ?? PC, { top: false, bottom: false, ends: detail === 3 });
+    if (detail === 3) for (let i = 1; i < n * 9; i++) if (i % 9) flat(out, 'paint', S, (S.length * i) / n / 9 - 0.035, (S.length * i) / n / 9 + 0.035, foot + 0.06, F - 0.24, 0.05, K.P.bars);
   }
-  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) if (detail > 1 ? i === 0 || i === nx || j === 0 || j === nz : (i === 0 || i === nx) && (j === 0 || j === nz)) post(out, PS, f, -X + (2 * X * i) / nx, -Z + (2 * Z * j) / nz, F - 0.05, T + 0.2, 0.2, 4, PC);
-  // Head beams, blinds and the dark ceiling.
-  for (const S of around(f, X, Z)) {
-    slab(out, PS, S, -0.15, S.length + 0.15, T - 0.1, T + 0.2, -0.12, 0.12, PC, { top: false });
-    if (o.blind && detail > 1) {
-      flat(out, 'paint', S, 0.1, S.length - 0.1, T - 0.75, T - 0.1, 0.02, o.blind);
-      const B = side(f, [S.q(S.length, 0, 0)[0], S.q(S.length, 0, 0)[2]], [S.q(0, 0, 0)[0], S.q(0, 0, 0)[2]]);
-      flat(out, 'paint', B, 0.1, S.length - 0.1, T - 0.75, T - 0.1, 0.02, o.blind);
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= nz; j++) if (detail > 1 ? i === 0 || i === nx || j === 0 || j === nz : (i === 0 || i === nx) && (j === 0 || j === nz)) post(out, PS, f, -X + (2 * X * i) / nx, -Z + (2 * Z * j) / nz, F - 0.05, T + 0.1, 0.18, detail === 3 ? 6 : 4, PC);
+  // The white panels up to the brackets, the head beams, the ceiling and the blinds.
+  box(out, WS, f, [-X, T, -Z], [X, yE + 0.2, Z], WC, { top: false });
+  box(out, PS, f, [-X, T - 0.1, -Z], [X, T + 0.02, Z], DC, { bottom: true, top: false });
+  around(f, X, Z).forEach((S, k) => {
+    slab(out, PS, S, -0.15, S.length + 0.15, T - 0.1, T + 0.2, -0.14, 0.14, PC, { top: false });
+    if (detail < 2) return flat(out, PS, S, 0, S.length, top - 0.12, top + 0.1, 0.06, PC);
+    const n = k % 2 ? nz : nx;
+    for (let i = 0; i <= n; i++) flat(out, PS, S, Math.max(-0.1, (S.length * i) / n - 0.14), Math.min(S.length + 0.1, (S.length * i) / n + 0.14), T + 0.15, top + 0.1, 0.1, PC);
+    if (rows > 1) slab(out, PS, S, 0, S.length, (T + top) / 2 + 0.05, (T + top) / 2 + 0.17, 0, 0.07, PC, { ends: false });
+    if (!o.blind) return;
+    const B = side(f, [S.q(S.length, 0, 0)[0], S.q(S.length, 0, 0)[2]], [S.q(0, 0, 0)[0], S.q(0, 0, 0)[2]]);
+    for (const W of [S, B]) {
+      flat(out, 'paint', W, 0.1, S.length - 0.1, T - 0.6, T - 0.28, 0.02, o.blind);
+      flat(out, 'paint', W, 0.1, S.length - 0.1, T - 0.29, T - 0.08, 0.03, o.valance ?? o.blind);
     }
-  }
-  box(out, PS, f, [-X, T + 0.15, -Z], [X, yE + 0.2, Z], DC, { bottom: true, top: false });
-  K.arms(out, f, X, Z, T + 0.2, yE + 0.05, 0.5, detail, { step: 2.2, strut: false });
+  });
+  K.arms(out, f, X, Z, top, yE + 0.05, 0.5, detail, { step: (2 * X) / nx, strut: false });
   // The railing along the veranda's edge, open for the steps at the two ends `open` names.
   const rx = X + veranda - 0.12,
     rz = Z + veranda - 0.12,
     g = o.gap ?? 1.1,
-    c = { color: o.rail ?? PC, slot: PS, h: 0.55, gap: 1.9, caps: detail === 3 };
+    c = { color: o.rail ?? PC, slot: PS, h: 0.5, gap: 1.9, caps: false };
   for (const s of [1, -1]) {
     if (detail < 2) railing(out, f, [[-s * rx, s * rz], [s * rx, s * rz]], F, 1, { ...c, h: 0.4 });
     else if (o.open === 'x') railing(out, f, [[-s * rx, s * g], [-s * rx, s * rz], [s * rx, s * rz], [s * rx, s * g]], F, detail, c);
     else if (o.open === 'z') railing(out, f, [[-s * g, s * rz], [-s * rx, s * rz], [-s * rx, -s * rz], [-s * g, -s * rz]], F, detail, c);
     else railing(out, f, [[-s * rx, -s * rz], [-s * rx, s * rz], [s * rx, s * rz]], F, detail, c);
   }
-  irimoya(out, K.roof, f, { hx, hz, yE, yR, gx, gable, sag: 0.3, lift: 0.4, verge: 0.4 }, detail, K.look([X + 0.1, Z + 0.1, 0.35, T], { rafters: 0.5, ...o.look }));
-  K.top(out, f, gx + 0.3, yR - 0.05, 0.36, 0.42, detail, K.crest);
+  irimoya(out, K.roof, f, { hx, hz, yE, yR, gx, gable, sag: 0.3, lift: 0.46, verge: 0.4 }, detail, K.look([X + 0.1, Z + 0.1, 0.35, T], { rafters: 0.5, thick, ...o.look }));
+  K.top(out, f, gx + 0.3, yR - 0.05, ...(o.crest ?? [0.42, 0.44]), detail, K.crest);
 }
 
 /** How high the underside of a roof given by its section is at z. */

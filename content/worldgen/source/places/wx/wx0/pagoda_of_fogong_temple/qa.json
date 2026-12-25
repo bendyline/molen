@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.pagoda_of_fogong_temple",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:3905e776426ca05a1c101df51e3b9ad81e3bdc75609e348e9a6ab6db7e109cd0",
+  "sourceHash": "sha256:44c429830b078b120d585190f739ee29ffda9ec96f0e1692683b6c411d6a7424",
+  "runtimeHash": "sha256:c7e582a5acd859559f0b397f8f37988831de57ed3d12faff95468246d7b72430",
+  "captureReportHash": "sha256:4930f5260309d4170734028506a9b3b88635d4a8f1c8d3205c4885d2457602f3",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/brackets.png",
+      "shots/from-below.png",
+      "shots/south-air.png",
+      "shots/south-front.png",
+      "shots/southeast.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs on both sheets, and laid over an aerial photograph (Charlie fong, 2019) with a solved camera: the six eaves agree within 0.65 m and their widths within about 0.5 m, the fourth and fifth roofs being 2 to 3 percent wide. Five storeys, six eaves, three bays on each of eight sides, balconies on the four upper storeys, the blue board over the entrance, the vertical board on the third storey and the iron finial are all there, and the timber and tile colours agree with daylight photographs. The bracket sets are simpler than the real ones, the boards carry no lettering, and the slight lean of the tower is left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=pagoda_of_fogong_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/brackets.png",
+      "medium-fi/from-below.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-air.png",
+      "medium-fi/south-front.png",
+      "medium-fi/southeast.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The eaves, balconies and finial keep their places and colours from level to level, and nothing floats, flickers or turns inside out.",
+    "captureReportHash": "sha256:cffdaab2a987a1c8884ecbd93c07e738fd99ae33d60c9aa51a321a4de9745391",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=pagoda_of_fogong_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 67.31 m, the 30.27 m of the ground storey and the 35.47 m of the platform are published. The heights of the eaves and storeys are scaled from photographs by the published height, and the depth of the platform's terraces and its north side are estimates, which the facts say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:97f6334fbaef13a10e09f0a3929bfa2166b03d8a036523e6448c993d24462288",
+    "notes": [
+      "The model covers the mapped octagon of 33.8 by 33.6 m, faces south as the entrance does, and replaces only that outline.",
+      "The place check found it clear: one outline cleared, no bare ground left and no bared footing. The ground is levelled at 1007.9 m, because the elevation tiles hold a bulge of about 4 m at the tower."
+    ]
+  }
+}

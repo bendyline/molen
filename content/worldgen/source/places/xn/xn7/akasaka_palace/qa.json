@@ -1,0 +1,62 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.akasaka_palace",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:b31d6b0c78eb375372d7b3a182f987653599edbafb5d76086f21dd1353af4109",
+  "sourceHash": "sha256:0bbe6b82fd894e3f396a5e06f13df84b30903507b519a663fa9282d870faa998",
+  "runtimeHash": "sha256:f7f1af297cb752e9ecc216befd592b7f77bd30e7dd8357bf57245174f022a00c",
+  "captureReportHash": "sha256:905856a85d835296b7d0d299a69784ff1f3654f410ad015a75c36f532f102bbf",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-garden.png",
+      "shots/air.png",
+      "shots/forecourt.png",
+      "shots/garden-fountain.png",
+      "shots/globe-close.png",
+      "shots/portico.png",
+      "shots/wing.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs of the forecourt (09, 02), the garden side (05, 06), the west pavilion (07) and the pond (01). The three-door porch with four columns above, the four windows on either side of it, the globes with gilt birds, the curved wings of eight bays, the two garden loggias, the chimneys and the copper crest stand where they do in the pictures. Carved reliefs, the trophies in armour and the pediment sculpture are simplified to plain shapes, and the copper downpipes are a little broad.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=akasaka_palace --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-garden.png",
+      "medium-fi/air.png",
+      "medium-fi/portico.png",
+      "medium-fi/wing.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At the street the granite courses, windows, balustrades and lamps read clearly in noon and late light. At block distance the curved front, the green roofs and the two courts hold through the closeup, street and district levels. The skyline level keeps the same outline, roof colour and globes with plain walls.",
+    "captureReportHash": "sha256:1b8815085ff84fc9c89a48f6d4ecf02a60563bd4a4d45e237b6f207a1cff37ef",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=akasaka_palace"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plan, courts and light wells follow the mapped outline. The wall, attic and roof heights and the 9.6 m of the fountain are estimates scaled from photographs whose cameras were fitted to the mapped widths; no published height was found for them. Both halves are drawn alike, and the west and east side fronts repeat the bays of the front."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:59bbc34e0bb79b33736c56299e0efff58ef1d9472b5b987010d35103bea042bd",
+    "notes": [
+      "The model fills the mapped outline with its courts; the front faces north to the forecourt and the fountain lies on the axis to the south.",
+      "The place check says ok: one outline cleared, no neighbour touched, 9 m² of bare ground, no bared footing.",
+      "The forecourt, the garden terrace and the lower fountain terrace are levelled from the 1 m laser survey of Japan; the step of the garden between them is drawn as one short slope."
+    ]
+  }
+}

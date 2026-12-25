@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.merdeka_palace",
+  "kind": "static-structure",
+  "title": "Merdeka Palace",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.merdeka_palace",
+        "output": "assets/places/qq/qqg/merdeka_palace/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6ec6267c66d26f61fa47ecbb1d3834cc5cecfd504e6d5c1e889302d0ebcf0959"
+      }
+    ],
+    "generators": [
+      {
+        "id": "merdeka_palace",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

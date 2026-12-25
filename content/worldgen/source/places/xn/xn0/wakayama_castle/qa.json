@@ -1,0 +1,82 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.wakayama_castle",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:f12c4c2fc791d6880bd578d743a6f5579c2488740ff2f613d0046ac23f7490ae",
+  "sourceHash": "sha256:283afca891760ff14276e5a87b7def795af6c4c0c32ee3c9c3238c7c84274255",
+  "runtimeHash": "sha256:1fcf6c360ebd88365f93803aedb4c3cccaabac437b78d465e6e452f863e8c318",
+  "captureReportHash": "sha256:1f99d895c74b5c265a61ad94e2072851a313ee76f5c9750f8d33dd3e3e08e1a3",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/back.png",
+      "shots/balcony.png",
+      "shots/bridge.png",
+      "shots/court.png",
+      "shots/keep.png",
+      "shots/north-west.png",
+      "shots/outer.png",
+      "shots/plaza.png",
+      "shots/street.png",
+      "shots/turret.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs in the reference list, among them Wakayama Castle, tenshu-3.jpg (plaza), Wakayama Castle19nt3200.jpg (court from the keep), Wakayama Castle Keep Tower 20210724-1 and -2 (back) and Wakayama Castle24n4592.jpg (outer wall), and cameras solved for eight of them. Three roofs with green gables and ridges, the wave gables, the balcony, the skewed first storey with its chutes, the small keep, the kitchen turret, the paired windows of the galleries and the timber gate agree. Weaker: the stones are larger and more regular than the real thin slabs of schist, and the engine shows them darker and greener than daylight photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=wakayama_castle --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/balcony.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/bridge.png",
+      "medium-fi/court.png",
+      "medium-fi/keep.png",
+      "medium-fi/north-west.png",
+      "medium-fi/outer.png",
+      "medium-fi/plaza.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/turret.png"
+    ],
+    "notes": "White walls, dark tiles, green gables and the tall stone walls read at street and block distance, at noon and in late light; at the skyline distance the ring and the two keeps still read. The street level keeps windows and rails, the district and skyline levels drop them step by step; outline and colours hold.",
+    "captureReportHash": "sha256:64396dff6d3dc4aa3ee70fbce4bb9a038f78dadeff732b924c780ce15f6529bc",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=wakayama_castle"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans come from the map. No published height of the keep was found, so eaves (6.5, 11.4 and 17.1 m), ridge (22.4 m over the court) and stone walls are measured from photographs fitted to the mapped outlines. The foot of the link between the two keeps is hidden by trees, and the court side of the small keep and the gate is only seen from above; both are estimates and the limitations say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:f171d113670f0718d71d97c74ffedb3f03f5ab3a5bb5f50ee99d1293e767ec74",
+    "notes": [
+      "The roofs cover the mapped outlines of both keeps, turrets, galleries, gate and storehouse; the gate faces the plaza in the south-south-east, as in the photographs.",
+      "The place check says ok: 11 mapped parts cleared, 23 m2 of bare ground. 233 m of the edge stands on bare footings up to 7.3 m high; these are the castle's real stone walls: the plaza photograph gives about 7.3 m on that side, and the outer-wall photograph shows the wall going on down past a door sill 3.4 m under the court.",
+      "The court is laid level at 46.5 m. The stairs from the court down to the gate are not dug into the ground, so the gate has no way through; the limitations say so.",
+      "The only neighbour, a 125 m2 building 13 m away, is untouched."
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.pura_ulun_danu_bratan",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:a59b22dd7d3c5d04f6190f2d687d66763e21a6ea56dbb375925aec49cd521371",
+  "sourceHash": "sha256:3016ee795627c440d23f6f9bbc41d89813d7fa391bf1d09899b4776ac44c2da5",
+  "runtimeHash": "sha256:58740ce3bd5448832ceb23d35d807206fc2c128904676433f5e6e51a799ddad0",
+  "captureReportHash": "sha256:5496664482c72e3b4162ee639232214b239b253ef347feb7160f83a0f1c9c348",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/gate-close.png",
+      "shots/north-east.png",
+      "shots/north-west.png",
+      "shots/north.png",
+      "shots/small-close.png",
+      "shots/south-west.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the lake photographs. The larger islet has the meru with eleven dark thatched roofs, the walled court with split gate, white and orange wall panels and the small raised pavilion; the smaller has the three-roofed meru, four split gates and yellow and white parasols. Counts, order and colours agree. The carved gate panels and the hollow round the roof necks, open before, are closed; the slit check finds none.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=pura_ulun_danu_bratan --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/gate-close.png",
+      "medium-fi/north-west.png",
+      "medium-fi/north.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/small-close.png",
+      "medium-fi/south-west.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "In both lights the thatch stays dark brown, the wall panels orange and the lawns a plain green. The four levels keep both islets, both merus and the gates. One frame (north-east) stands inside a synthetic house of the test scene and shows nothing of the temple.",
+    "captureReportHash": "sha256:af046b0f6beaa53500391c525e3ebd72d3ce54758b5d06e47ede7c8d6ea135b7",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=pura_ulun_danu_bratan"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights are scaled by the mapped distance between the islets, good to about 5 per cent; no published height was found, and the limitations say so. Carving is simplified, and the small islet's east gate is only partly visible in the photographs. The temple courts on the shore are left to the map."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:38c967f196c26f322a8f901cced1a9f479130b582a8d2e35f3a0f5bb9dc35593",
+    "notes": [
+      "The World sheet shows the earlier landing, where both lawns lay just under the water and the edge of the larger one showed as a thin green ring: the lake is drawn 0.65 metres above the elevation tiles' 1230.0 metres.",
+      "The anchor height is now 1230.65 metres, so that the lawns stand about half a metre above the lake as drawn. This is worked out from the drawn water level, not yet seen in a new World frame.",
+      "The place check gives ok and clear: 1 feature cleared, nothing left bare. Both islets lie off the mapped shore, and no path or building crosses them."
+    ]
+  }
+}

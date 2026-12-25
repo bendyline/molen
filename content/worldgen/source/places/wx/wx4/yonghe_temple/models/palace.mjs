@@ -82,8 +82,8 @@ export function beams(out, f, hx, hz, [y0, y1, y2], reach, detail, at, c, { step
         if (detail === 3 && w > 2) P(0.38, 0.62, (i + k) % 2 ? c.gold : c.green, 0.024);
       }
     }
-    quad(out, 'paint', f, S.q(0, y1, 0.02), S.q(L, y1, 0.02), S.q(L, y2, 0.05), S.q(0, y2, 0.05), c.under);
-    quad(out, 'paint', f, S.q(-reach, y2, reach), S.q(0, y2, 0.02), S.q(L, y2, 0.02), S.q(L + reach, y2, reach), c.under);
+    quad(out, 'paint', f, S.q(-0.02, y1, 0.02), S.q(L + 0.02, y1, 0.02), S.q(L + 0.05, y2, 0.05), S.q(-0.05, y2, 0.05), c.under);
+    quad(out, 'paint', f, S.q(-reach, y2, reach), S.q(0, y2, 0), S.q(L, y2, 0), S.q(L + reach, y2, reach), c.under);
     const pace = detail < 3 ? step * 3 : k ? step * 1.5 : step,
       n = Math.max(1, Math.round(L / pace)),
       h = y2 - y1;

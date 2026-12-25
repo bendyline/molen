@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.mihrimah_sultan_mosque_uskudar",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:66df21ea681165e615e37b23669f12b7476be08fa155a16e6858fdbd123f2420",
+  "sourceHash": "sha256:0913ca1a0bab09d3cae69c3264251dd6b7934225a9c09384f865f6020937dda1",
+  "runtimeHash": "sha256:2b83d70ce515e295b04d4657e985257422b174fb3a74f143b6d629d2d7d4744d",
+  "captureReportHash": "sha256:4b2a8c23c880698f32d1515584cacc0d68f94d76c8cdbdb6c657e0d5932880a8",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/corner.png",
+      "shots/from-the-hill.png",
+      "shots/front.png",
+      "shots/side-wall.png",
+      "shots/under-the-roof.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Looked at again after the refit, beside photographs 03, 04, 08, 18, 21. Main dome with half domes on three sides only and a stepped wall to the front, small corner domes, two minarets with one balcony each, the five-domed inner porch under the wide lead roof on columns with red and white arches, and the roofed fountain with its green cage standing forward of it: count and order match. The stone rings round every circular window now show (they faced inwards before) and the porch roof's ends over the hall are closed.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=mihrimah_sultan_mosque_uskudar --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/corner.png",
+      "medium-fi/from-the-hill.png",
+      "medium-fi/front.png",
+      "medium-fi/side-wall.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under-the-roof.png"
+    ],
+    "notes": "All four levels keep the outline, the wide porch roof and the two minarets; stone and lead have the tone of the photographs. The openings left are under 0.04 m2 each and seen from one angle only.",
+    "captureReportHash": "sha256:643450cdf89547047d0a1793315af941522b66e67e19470f643125a024b22307",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=mihrimah_sultan_mosque_uskudar"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The hall is about a tenth smaller than in Gurlitt's drawing, since the mapped outline was followed. Heights are fitted from photographs: dome 24.1 m, minarets 38.2 m. The back wall is drawn like the side walls. The court's gates, railings and tombs are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:15c254d2961b998532d9c0c35d23684f6f854a3895cde53858aa6ae7bc51b1cd",
+    "notes": [
+      "World sheet looked at from three sides and above: it stands level on its raised court with the terrace wall to the street in front; no building or street runs through it.",
+      "Preplace: 303 m2 of bare ground is the open court, drawn on the map as part of the one mapped building: about 1.3 m round the walls and 130 m2 behind the north-east wing. Photographs and Gurlitt's plan show an open paved court there, and one mapped feature cannot be cut in part. Seven neighbours of unknown height, the nearest 7 m away, stay."
+    ]
+  }
+}

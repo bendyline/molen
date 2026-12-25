@@ -1,12 +1,12 @@
 # Rajarani Temple
 
-A mid-11th-century temple of dull red and yellow sandstone: a tall tower that looks like a bundle of curved ribs, with half-spires on its faces, miniature towers at its foot and a wide ribbed stone disc on top, and a square hall under a stepped pyramid of stone slabs with lions on three sides, on a low platform.
+A mid-11th-century temple of dull red and yellow sandstone: a tall tower that looks like a bundle of curved ribs, with half-spires on its faces, miniature towers at its foot and a wide ribbed stone disc on top, and a square hall under a stepped pyramid of stone slabs with lions over the door and the north window, on a low platform.
 
 ## Dimensions and sources
 
 - Tower 17.98 m high above the platform (https://en.wikipedia.org/wiki/Rajarani_Temple)
 - Tower about 9.4 by 8.8 m and hall 11 by 11 m outside (https://en.wikipedia.org/wiki/Rajarani_Temple)
-- Tower about 9.8 m across, its disc 4.9 m; hall walls 9.7 m and lowest roof slab 10.2 m across at 4.8 m; hall roof top at 9.5 m and pot at 10.5 m; platform 1.16 m high; from cameras solved together on two photographs with the published height (https://commons.wikimedia.org/wiki/File:Rajarani_Temple_2.jpg)
+- Tower about 9.8 m across and 9.1 m from front to back, its disc 4.9 m; hall walls 9.7 m and lowest roof slab 10.2 m across at 4.8 m; hall roof top at 9.5 m and pot at 10.5 m; platform 1.16 m high; from cameras solved together on two photographs with the published height (https://commons.wikimedia.org/wiki/File:Rajarani_Temple_2.jpg)
 
 ## References
 
@@ -19,7 +19,7 @@ A mid-11th-century temple of dull red and yellow sandstone: a tall tower that lo
 
 ## Limitations
 
-- The west and south sides are not in the photographs used; they follow the north side.
+- The west side is not in the photographs used and the south side only at its edge; they follow the north side, without the lion, which is missing on the south.
 - The front of the tower above the hall is partly hidden; the stepped block and its small towers are simplified.
 - Sculpture is reduced to plain figures; the scroll carving is left out.
 - The map draws the tower as a circle, so the position is good to about 2 m.

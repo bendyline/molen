@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.st_andrews_cathedral_singapore",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:05518247a4e98deebd06984de97cfa96b8fb08665a5bb909717a467a8a04b838",
+  "sourceHash": "sha256:33a02a97cbe9ba1acb96e9ee49fb322593d0460f1c9d054611949bd15ec116ee",
+  "runtimeHash": "sha256:bae40e68ae8c434b3a9e461dc690d5a74b6b76474365adbad6f8e5dcf16123d9",
+  "captureReportHash": "sha256:1fdacb117d16dc6c7f8b2027704bd167636a34722ba34ce305f7a777782e0398",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/apse.png",
+      "shots/from-above.png",
+      "shots/lawn.png",
+      "shots/padang.png",
+      "shots/tower-close.png",
+      "shots/transept.png",
+      "shots/west-front.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photograph of 2009 from the lawn and one from above on the Padang side. The tower with three belfry openings, corner turrets and the two-banded octagonal spire, the nave with its two raised gables, five aisle bays, the transept fronts between tall turrets with one large window, the polygonal apse and the white walls under dark roofs agree. The transept gables, about 0.8 m too tall before, now stay below the nave ridge as in the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=st_andrews_cathedral_singapore --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/apse.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-above.png",
+      "medium-fi/lawn.png",
+      "medium-fi/padang.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-close.png",
+      "medium-fi/transept.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-front.png"
+    ],
+    "notes": "At noon and in late light the white walls keep their relief: buttresses, belfry openings, window tracery and flying arches at the apse stay readable. All four levels keep spire, turrets, roofs and colours in place; the farthest shows the arched openings of the tower as dark shapes and the spire without its bands.",
+    "captureReportHash": "sha256:b9ab26f4b5927ff4ea4fcdbf8ce9f637c66c2dce129c37fa17a9958055cebf9c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=st_andrews_cathedral_singapore"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The spire height of 63.1 m and the length of 68.58 m are the cathedral's own figures; other heights are solved on four photographs against the mapped plan, to about half a metre. Weaker: the Padang side below the trees is in no open photograph and repeats the other side; the marquee and the new sanctuary's low buildings are left out or left to the map, as the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:c7e4f27e77f9454ef8eaa8cb180f176d98acc250b82b392d67c69b02049372fb",
+    "notes": [
+      "In the World frames the cathedral stands level on its lawn with the drive curving round the tower, and no road crosses it.",
+      "The World sheet was made before the refit and shows a small red-roofed house before the west door: it is a flat memorial slab the map draws as a building, and the cutout now clears it (16 features, 67 square metres left bare).",
+      "The other small lawn buildings are separate mapped features 20 to 50 m away and are left to the map; the place check calls the surroundings clear."
+    ]
+  }
+}

@@ -8,6 +8,7 @@ Rajendra Chola's temple of about 1035: a 55 m granite tower whose sides curve in
 - Plan of the temple 92 m by 35 m; small south-western shrine 16.4 m by 8.2 m (https://www.openstreetmap.org/#map=19/11.20629/79.44864)
 - Eaves of the two upright storeys at 8.6 m and 14.7 m, wall of the long hall 8.6 m, upper chamber 22 m, from a camera solved on the photograph with the published height and width (https://commons.wikimedia.org/wiki/File:Gangaikondacholapuram_side_view.JPG)
 - Heights and widths of the seven receding storeys, underside of the dome 48.6 m, from the outlines of the tower against the sky (https://commons.wikimedia.org/wiki/File:%22A_low_angle_of_Brihadisvara_Temple_of_Gangaikonda_Cholapuram_%22.JPG)
+- Small south-western shrine: eaves at 4.1 m and top of the dome at 8.8 m, from the photograph and its mapped plan (https://commons.wikimedia.org/wiki/File:%22A_low_angle_of_Brihadisvara_Temple_of_Gangaikonda_Cholapuram_%22.JPG)
 
 ## References
 
@@ -23,5 +24,5 @@ Rajendra Chola's temple of about 1035: a 55 m granite tower whose sides curve in
 - The sculpture in the niches is reduced to plain standing figures and the carving of the tower to rows of small shrines with horseshoe gables.
 - The hall roof, the north side and the back of the second storey are not seen in the photographs and follow the south side.
 - The outer stair is estimated from one view; the mapped plan ends 3 m short of the foot of its landing.
-- The small shrine stands on its mapped outline; the photograph suggests it may be several metres farther west.
+- The small shrine stands on its mapped outline; a camera solved on the photograph would put it about 13 m farther west.
 - The lion well, the northern shrine, the bull and the enclosure wall are not modelled.

@@ -9,7 +9,7 @@
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
-import { facade, fbox, quad4, rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { facade, fbox, quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { box, coursed, flat, lid, pick, rod, shikhara, sides, skin, spirelet, turn } from './indic.mjs';
 
 export const surfaces = {
@@ -31,7 +31,9 @@ const STONE = rgb('bd9a8f'),
   TILED = rgb('874c47'),
   FLOOR = rgb('b39c92'),
   ROCK = rgb('5b4238'),
-  BANK = rgb('7a7560'),
+  BANK = rgb('6d6f52'),
+  GRASS = rgb('606a48'),
+  CRAG = rgb('7b6d5d'),
   DARK = rgb('2a1c1a'),
   RAIL = rgb('9d9089'),
   WHITE = rgb('d3bfb6'),
@@ -197,15 +199,43 @@ function eastWing(out, d) {
   if (d) for (const [a, b] of [[0.4, 3], [3.8, 6.7], [7.5, 10.7], [11.5, 14.1], [14.9, 17]]) flat(out, 'frame', R, a, b, LV.c, LV.b - 0.8, -3.4, PINKD);
   flat(out, 'dark', R, -5, 28, -2, LV.b - 0.8, -6.95, ROCK);
   flat(out, 'dark', R, 28, N + 1, -2, LV.b - 0.8, -6.95, ROCK);
-  // Rocky bank under the east end.
-  const foot = [[13, -8.6], [30, -10.6], [37.8, -11.7], [40, -16.6]],
-    brow = [[13.6, -10.3], [30, -12.3], [36.6, -13.6], [38.2, -16.8]];
-  for (let i = 0; i < 3; i++) {
-    const [a, b, c, e] = [foot[i], foot[i + 1], brow[i + 1], brow[i]];
-    quad4(out, 'court', [a[0], -2, a[1]], [b[0], -2, b[1]], [c[0], 6, c[1]], [e[0], 6, e[1]], BANK);
-  }
-  lid(out, 'court', [...brow, [36.4, -18.7], [14, -16.4]], 6, BANK);
+  // The hillside falls away behind that rock face, so that it is no thin sheet from the back or the side.
+  const [p, q, r, t] = [xz(R, 28, -6.96), xz(R, N + 1, -6.96), xz(R, N + 1, -9.4), xz(R, 28, -9.4)],
+    v = ([x, z], y) => [x, y, z];
+  quad4(out, 'court', v(q, LV.b - 0.8), v(p, LV.b - 0.8), v(t, 8), v(r, 8), CRAG);
+  quad4(out, 'court', v(r, 8), v(t, 8), v(t, -2), v(r, -2), BANK);
+  quad4(out, 'court', v(q, -2), v(r, -2), v(r, 8), v(q, LV.b - 0.8), BANK);
+  bank(out, d);
   for (const [x, o] of [[-12.4, -3], [-1.9, -3], [8, -3], [14.6, -3], [27.3, -3]]) pyramid(out, xz(R, x + 14, o), LV.t + 0.45, 2.6, 2.1, d);
+}
+/** The rough bank the last posts stand on: foot, middle and brow of its face as [x, y, z], open round the ninth post. */
+const BANKS = [
+  [[12.9, -2, -8.9], [13, 3, -10], [13.2, 5.2, -11.2]],
+  [[14.8, -2, -7.3], [15.1, 3.1, -8.4], [15.2, 5.9, -9.1]],
+  [[18.9, -2, -7.1], [18.7, 3.4, -8.3], [18.5, 6, -9.4]],
+  [[21.6, -2, -8.5], [21.4, 2.6, -10.4], [21.3, 5.6, -12.2]],
+  [[24.6, -2, -8.8], [24.7, 2.4, -10.9], [24.9, 5.7, -12.6]],
+  [[27, -2, -7.5], [26.6, 3.6, -9], [26.2, 6.1, -10.3]],
+  [[31, -2, -7.9], [31.2, 3.1, -9.6], [31, 6.3, -10.7]],
+  [[35.9, -2, -8.6], [35.5, 3.6, -10.1], [35.3, 6, -11.3]],
+  [[40, -2, -10.2], [39.4, 3.2, -11.5], [38.8, 5.9, -12.3]],
+  [[42.1, -2, -13.6], [41.2, 3, -14], [40.3, 5.7, -14.4]],
+  [[42.4, -2, -18.8], [41.6, 3.1, -18.7], [40.6, 5.8, -18.6]],
+];
+function bank(out, d) {
+  const rows = d ? BANKS : [1, 6, 8, 10].map((i) => BANKS[i]);
+  const patch = (a, b, c, e, color, other) => {
+    tri(out, 'court', a, b, c, color);
+    tri(out, 'court', a, c, e, other);
+  };
+  for (let i = 0; i + 1 < rows.length; i++) {
+    const [a, b] = [rows[i], rows[i + 1]],
+      back = ([x, , z]) => [Math.min(x, 39.5), 6.4, Math.min(z - 0.4, -16.4)];
+    const [p, q] = d ? [i % 3 === 1 ? CRAG : BANK, i % 3 ? BANK : CRAG] : [BANK, BANK];
+    patch(a[0], b[0], b[1], a[1], p, q);
+    patch(a[1], b[1], b[2], a[2], BANK, d ? GRASS : BANK);
+    patch(a[2], b[2], back(b[2]), back(a[2]), GRASS, GRASS);
+  }
 }
 /** One frame beam round the east end. */
 function deckEnd(out, y, t) {

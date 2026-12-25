@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.story_bridge",
+  "kind": "static-structure",
+  "title": "Story Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.story_bridge",
+        "output": "assets/places/r7/r7h/story_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7d9a6463a53d80c4c175b60fb9a8b9bc5b0e65db867d0e2949a049e34d1fa74e"
+      }
+    ],
+    "generators": [
+      {
+        "id": "story_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

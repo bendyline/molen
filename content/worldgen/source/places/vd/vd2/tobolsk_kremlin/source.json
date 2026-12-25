@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.tobolsk_kremlin",
+  "kind": "static-structure",
+  "title": "Tobolsk Kremlin",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.tobolsk_kremlin",
+        "output": "assets/places/vd/vd2/tobolsk_kremlin/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b5aa946fd81a8f5244766e346d659460c39641fd9a7d6224bb3ee5439e05430"
+      }
+    ],
+    "generators": [
+      {
+        "id": "tobolsk_kremlin",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

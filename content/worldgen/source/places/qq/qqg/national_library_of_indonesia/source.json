@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_library_of_indonesia",
+  "kind": "static-structure",
+  "title": "National Library of Indonesia",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_library_of_indonesia",
+        "output": "assets/places/qq/qqg/national_library_of_indonesia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:70d9b56cefd4014e89c838783be231a2e89d847f566e9bd4df66ddcc747fb44f"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_library_of_indonesia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

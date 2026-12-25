@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dhakeshwari_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:72212cce0bf259d5ff889819b9f6503d4fda1568162817c8356a9aecbec8132c",
+  "sourceHash": "sha256:7b3c385ea8d1bed2fb5e5d147ae4ab91577a30ee1a70eb244657a3e93b847c03",
+  "runtimeHash": "sha256:914a0b00190b5c50617fdc7851c345bd3ad3658c2a09ecff3a1f8d895dbc8908",
+  "captureReportHash": "sha256:ea5c77439a0a102b8d6419ad9450040efd2dbbc4f61519cc942d53e46e1180fc",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/court-to-main-temple.png",
+      "shots/gate-tower-and-shrine.png",
+      "shots/main-temple-end-wall.png",
+      "shots/porch.png",
+      "shots/shiva-close.png",
+      "shots/shiva-row.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The temple court matches photographs 04, 05, 06, 11, 12 and 16: four Shiva temples in a row under six bowed tiers edged in red, the main temple with one large and two small Bengali roofs over its arcaded porch, the open prayer hall with two keystone gates, the gate tower and the ribbed shrine beside it. After the refit the lowest cornice of the Shiva row has the plain red band of the photographs instead of an almost black underside. Peach walls, cream roofs, red lines and turquoise panels are right, and the hole check lists only specks under 0.05 m2.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=dhakeshwari_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court-to-main-temple.png",
+      "medium-fi/gate-tower-and-shrine.png",
+      "medium-fi/main-temple-end-wall.png",
+      "medium-fi/porch.png",
+      "medium-fi/shiva-close.png",
+      "medium-fi/shiva-row.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The levels keep all five buildings, their roofs and the red tiers in place; grilles, petals and painted lines go first. Noon, low sun and silhouette frames show nothing floating or sunk, and the low court lies below the paving as it should.",
+    "captureReportHash": "sha256:e418feed630462cfe52a0de78ddde68e04b18e333b84f44493e2ab1d5f38ae5c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=dhakeshwari_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plans are mapped; the Shiva row was measured in two photographs with fitted cameras. The heights of the main temple, prayer hall and gate tower come from panoramas and a man for scale and may be 5 to 10 per cent out, and unseen backs repeat the visible sides, as the limitations state."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:408c8eb9da745176c35b4df7c6d477aafd5e0dcf8be49166cba54724b5b5381d",
+    "notes": [
+      "The plan lies on the mapped outlines of all five buildings; the Shiva temples face south-south-west over the court, as photographed.",
+      "The placement check reads ok: eight mapped buildings are replaced, 1 m2 of their outline stays bare, and the levelled court lies 0.2 m below the paving. Three mapped neighbours 6 to 9 m away keep their places.",
+      "There was no World sheet for this model on 2026-12-25 at 05:55, so it was not seen in the World."
+    ]
+  }
+}

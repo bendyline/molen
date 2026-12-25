@@ -1,0 +1,345 @@
+{
+  "id": "pura_ulun_danu_bratan",
+  "planId": "pura_ulun_danu_bratan",
+  "title": "Pura Ulun Danu Bratan",
+  "assetId": "molen.worldgen.structure.pura_ulun_danu_bratan",
+  "wikidataId": "Q2220851",
+  "category": "temple",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 115.166622,
+    "latitude": -8.275178
+  },
+  "visualBrief": "Two walled islets in a mountain lake: on the larger one a slender tower of eleven black thatched roofs over a carved brick shrine, with a pavilion and a split gate; on the smaller one, further out, a tower of three roofs behind carved split gates.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/qw/qw9/pura_ulun_danu_bratan/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/-8.27518/115.16662",
+    "https://en.wikipedia.org/wiki/Pura_Ulun_Danu_Bratan",
+    "https://commons.wikimedia.org/wiki/File:1_pura_ulun_danu_bratan_2011.jpg",
+    "https://commons.wikimedia.org/wiki/File:091010_ubudtolovina_1790_(4032744693).jpg",
+    "https://commons.wikimedia.org/wiki/File:Bali,_Indonesia_(50368691146).jpg",
+    "https://commons.wikimedia.org/wiki/File:Pura_Ulun_Danu_Bratan,_2022.jpg",
+    "https://commons.wikimedia.org/wiki/File:1_pura_ulun_danu_bratan_2011b.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bedugul_banner_Pura_Ulun_Danu_Bratan.jpg",
+    "https://qualla.com/pura-ulun-danu-bratan/"
+  ],
+  "dimensions": [
+    {
+      "fact": "The meru of eleven roofs: thatch ends 16.5 m over the full lake, lowest roof 7 m square with its eaves at 5 m; solved with five cameras, scaled by the mapped distance between the two islets",
+      "source": "https://commons.wikimedia.org/wiki/File:1_pura_ulun_danu_bratan_2011.jpg"
+    },
+    {
+      "fact": "Court of the larger islet 12.2 by 11.3 m between its walls, coping 1.9 m over the lake; from the same cameras",
+      "source": "https://commons.wikimedia.org/wiki/File:1_pura_ulun_danu_bratan_2011b.jpg"
+    },
+    {
+      "fact": "The meru of three roofs: 7 m over the lake, lowest roof 3.8 m square; its court 11.8 by 11.6 m",
+      "source": "https://commons.wikimedia.org/wiki/File:091010_ubudtolovina_1790_(4032744693).jpg"
+    },
+    {
+      "fact": "Two islets mapped 23 m apart, about 15 m across each",
+      "source": "https://www.openstreetmap.org/#map=19/-8.27518/115.16662"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 1230.65,
+    "anchor": [
+      115.166622,
+      -8.275178
+    ],
+    "heading": 0.034907,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the lake as the World draws it: the elevation tiles give 1230.0 m over open water and the water surface is drawn 0.65 m above the tiles; the garden beds go 2.5 m below it.",
+    "bounds": [
+      115.1664912,
+      -8.2752719,
+      115.1667104,
+      -8.2750673
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          -14,
+          -12
+        ],
+        [
+          9.4,
+          -12
+        ],
+        [
+          9.4,
+          10
+        ],
+        [
+          -13,
+          10
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The larger islet; the one mapped building on it is the shrine the model replaces."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/-8.27518/115.16662",
+    "notes": "Origin in the middle of the larger islet as mapped in the lake, not at the story's coordinate, which lies 500 m to the north. The split gate looks south."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/qw/qw9/pura_ulun_danu_bratan/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_limestone_raw",
+        "roughness": 0.96
+      },
+      "thatch": {
+        "slot": "roof",
+        "graph": "thatch",
+        "roughness": 0.98
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "leaf": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.98
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone_raw",
+            "roughness": 0.96
+          },
+          "thatch": {
+            "slot": "roof",
+            "graph": "thatch",
+            "roughness": 0.98
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "leaf": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.98
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "south-west",
+      "position": [
+        -25,
+        2.3,
+        32.9
+      ],
+      "lookAt": [
+        8.5,
+        9.5,
+        -1.5
+      ],
+      "fov": 40.3
+    },
+    {
+      "name": "north-west",
+      "position": [
+        -25,
+        2.5,
+        -28.3
+      ],
+      "lookAt": [
+        8.7,
+        3.3,
+        6.6
+      ],
+      "fov": 48.5
+    },
+    {
+      "name": "north-east",
+      "position": [
+        33.3,
+        2.5,
+        -67.2
+      ],
+      "lookAt": [
+        12.1,
+        4.7,
+        -23.6
+      ],
+      "fov": 40.1
+    },
+    {
+      "name": "north",
+      "position": [
+        14.6,
+        1.9,
+        -35.9
+      ],
+      "lookAt": [
+        -15.9,
+        6.1,
+        1.7
+      ],
+      "fov": 51.6
+    },
+    {
+      "name": "gate-close",
+      "position": [
+        -6,
+        2.6,
+        17
+      ],
+      "lookAt": [
+        -1,
+        3.6,
+        2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "small-close",
+      "position": [
+        10,
+        3,
+        14
+      ],
+      "lookAt": [
+        23,
+        2.6,
+        1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "air",
+      "position": [
+        -28,
+        34,
+        44
+      ],
+      "lookAt": [
+        8,
+        2,
+        0
+      ],
+      "fov": 40
+    }
+  ],
+  "limitations": [
+    "Only the two islets are modelled; the temple courts, the seven-roofed meru and the gates on the shore are left to the map.",
+    "Heights are scaled by the mapped distance between the islets, good to about 5 percent; no published height was found.",
+    "Carving on gates and walls is simplified, and the smaller islet's east gate is only partly visible in the photographs.",
+    "The lake rises and falls by about 2 m; the model shows it full."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -14.600000381469727,
+      -2.5,
+      -13.600000381469727
+    ],
+    "max": [
+      30.899999618530273,
+      17.229999542236328,
+      11.600000381469727
+    ]
+  },
+  "size": [
+    45.5,
+    19.729999542236328,
+    25.200000762939453
+  ],
+  "mesh": {
+    "triangles": 27506,
+    "vertices": 69280,
+    "materials": 4,
+    "bytes": 2826860,
+    "sha256": "sha256:3016ee795627c440d23f6f9bbc41d89813d7fa391bf1d09899b4776ac44c2da5"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.thatch",
+      "slot": "roof",
+      "uv": "repeats"
+    }
+  ]
+}

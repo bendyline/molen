@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_museum_of_iran",
+  "kind": "static-structure",
+  "title": "National Museum of Iran",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_museum_of_iran",
+        "output": "assets/places/tn/tnk/national_museum_of_iran/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:6d34774a2e2c4a40fe6c9d2c9a3548dc19252d7210d961e0fde0592f3eff1afd"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_museum_of_iran",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

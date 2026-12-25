@@ -185,9 +185,9 @@ function chapel(out, detail) {
   }
   if (detail > 1) {
     const g = frame(0, -0.2, 0);
-    for (const [r, a, b] of [[0.36, 7.75, 7.95], [0.26, 7.95, 8.14], [0.18, 8.14, 8.3]]) box(out, 'plain', g, [-r, a, -r], [r, b, r], COPE);
-    box(out, 'paint', g, [-0.035, 8.3, -0.035], [0.035, 9.2, 0.035], IRON);
-    box(out, 'paint', g, [-0.31, 8.86, -0.03], [0.31, 8.93, 0.03], IRON, { bottom: true });
+    for (const [r, a, b] of [[0.36, 7.75, 8.08], [0.27, 8.08, 8.33], [0.19, 8.33, 8.55]]) box(out, 'plain', g, [-r, a, -r], [r, b, r], COPE);
+    box(out, 'paint', g, [-0.035, 8.55, -0.035], [0.035, 9.55, 0.035], IRON);
+    box(out, 'paint', g, [-0.31, 9.22, -0.03], [0.31, 9.29, 0.03], IRON, { bottom: true });
   }
   if (detail < 1) return;
   // Buttresses with tiled caps, the side door between the first two, windows.
@@ -254,11 +254,11 @@ function cottage(out, detail) {
 const LX = 10.65,
   LZ = -6.1;
 /** Rails on posts round a circle. */
-function railing(out, r, y, h, posts, detail) {
+function railing(out, r, y, h, posts, detail, rails = [0.35, 0.68, 1]) {
   if (detail < 2) return;
   const P = (i, n, k = 1) => [LX + r * k * Math.sin((i / n) * 2 * Math.PI), LZ + r * k * Math.cos((i / n) * 2 * Math.PI)];
   const m = detail > 2 ? posts * 2 : posts;
-  for (const t of detail > 2 ? [0.35, 0.68, 1] : [0.5, 1])
+  for (const t of detail > 2 ? rails : [0.5, 1])
     for (let i = 0; i < m; i++) {
       const [a, b] = [P(i, m), P(i + 1, m)];
       bar(out, 'paint', O, [a[0], y + h * t, a[1]], [b[0], y + h * t, b[1]], 0.045, 0.045, BLUE, 0);
@@ -273,45 +273,45 @@ function lighthouse(out, detail) {
     c = [LX, LZ],
     lath = (slot, l, color, o) => lathe(out, slot, c, l.map(([y, r]) => [y, r, r]), n, color, o),
     k = detail < 2 ? { capTop: true } : { capTop: false };
-  const body = [[-0.5, 4.55], [0.3, 4.25], [1, 3.87], [2, 3.62], [3, 3.46], [4.2, 3.32], [6, 3.16], [9.25, 2.98]];
+  const body = [[-0.5, 4.55], [0.3, 4.25], [1, 3.87], [2, 3.62], [3, 3.46], [4.2, 3.32], [6, 3.16], [9.5, 2.97]];
   lath('white', detail < 1 ? [body[0], body[3], body.at(-1)] : detail < 2 ? body.filter((_, i) => i % 2 || !i) : body, WHITE, k);
-  if (detail < 2) lath('yellow', [[9.25, 3.18], [9.8, 3.24]], YELLOW, { capTop: true, capBottom: true });
+  if (detail < 2) lath('yellow', [[9.45, 3.16], [9.9, 3.22]], YELLOW, { capTop: true, capBottom: true });
   else {
-    lath('yellow', [[9.2, 2.99], [9.28, 3.07], [9.42, 3.07], [9.47, 3.14], [9.62, 3.16], [9.68, 3.26], [9.8, 3.27]], YELLOW, { capTop: false });
-    lath('plain', [[9.8, 3.27], [9.86, 3.24], [9.86, 2.6]], PAVE, { capTop: false });
+    lath('yellow', [[9.44, 2.98], [9.5, 3.05], [9.6, 3.06], [9.64, 3.13], [9.74, 3.15], [9.78, 3.22]], YELLOW, { capTop: false });
+    lath('plain', [[9.78, 3.24], [9.9, 3.24], [9.92, 3.2], [9.92, 2.6]], COPE, { capTop: false });
   }
-  lath('white', [[9.8, 2.72], [12.05, 2.72]], WHITE, k);
-  if (detail > 1) lath('yellow', [[12.0, 2.73], [12.1, 2.8], [12.25, 2.8], [12.32, 2.88], [12.5, 2.92]], YELLOW, { capTop: false });
-  else lath('yellow', [[12.05, 2.84], [12.5, 2.9]], YELLOW, { capBottom: true });
-  lath('white', [[12.5, 2.93], [13.0, 2.93], [13.02, 2.8], [12.9, 2.75]], WHITE, { capTop: false });
-  lathe(out, 'plain', c, [[12.9, 2.8, 2.8], [12.91, 0.5, 0.5]], n, PAVE, { capTop: true });
+  lath('white', [[9.86, 2.72], [11.88, 2.72]], WHITE, k);
+  if (detail > 1) lath('yellow', [[11.82, 2.73], [11.9, 2.79], [12.0, 2.8], [12.06, 2.87], [12.16, 2.88], [12.22, 2.94]], YELLOW, { capTop: false });
+  else lath('yellow', [[11.85, 2.84], [12.22, 2.9]], YELLOW, { capBottom: true });
+  lath('white', [[12.22, 2.93], [12.68, 2.93], [12.7, 2.8], [12.6, 2.75]], WHITE, { capTop: false });
+  lathe(out, 'plain', c, [[12.6, 2.8, 2.8], [12.61, 0.5, 0.5]], n, PAVE, { capTop: true });
   // Lantern.
   const m = pick(detail, 6, 8, 12, 24);
-  lathe(out, 'white', c, [[12.9, 1.12, 1.12], [13.35, 1.12, 1.12]], m, WHITE, { capTop: true });
-  lathe(out, 'plain', c, [[13.35, 1.0, 1.0], [14.55, 1.0, 1.0]], m, GLASS, { capTop: false });
-  if (detail > 2) for (let i = 0; i < 8; i++) { const a = ((i + 0.5) / 8) * 2 * Math.PI; box(out, 'white', frame(LX + 1.02 * Math.sin(a), LZ + 1.02 * Math.cos(a), 0, [Math.sin(a), Math.cos(a)]), [-0.045, 13.35, -0.05], [0.045, 14.55, 0.05], WHITE, { top: false }); }
-  lathe(out, 'white', c, [[14.42, 1.02, 1.02], [14.45, 1.28, 1.28], [14.62, 1.3, 1.3], [14.98, 0.95, 0.95]], m, WHITE, { capTop: false });
-  lathe(out, 'paint', c, [[14.98, 0.95, 0.95], [15.25, 0.62, 0.62], [15.42, 0.2, 0.2]], m, DOME, { capTop: true });
-  if (detail) lathe(out, 'paint', c, [[15.38, 0.12, 0.12], [15.48, 0.26, 0.26], [15.7, 0.32, 0.32], [15.92, 0.24, 0.24], [16.05, 0, 0]], pick(detail, 5, 6, 8, 14), DOME, { capTop: false });
+  lathe(out, 'white', c, [[12.6, 1.14, 1.14], [12.95, 1.14, 1.14]], m, WHITE, { capTop: true });
+  lathe(out, 'plain', c, [[12.95, 1.04, 1.04], [14.6, 1.04, 1.04]], m, GLASS, { capTop: false });
+  if (detail > 2) for (let i = 0; i < 8; i++) { const a = ((i + 0.5) / 8) * 2 * Math.PI; box(out, 'white', frame(LX + 1.06 * Math.sin(a), LZ + 1.06 * Math.cos(a), 0, [Math.sin(a), Math.cos(a)]), [-0.045, 12.95, -0.05], [0.045, 14.6, 0.05], WHITE, { top: false }); }
+  lathe(out, 'white', c, [[14.5, 1.03, 1.03], [14.6, 1.25, 1.25], [14.79, 1.27, 1.27], [15.05, 0.88, 0.88]], m, WHITE, { capTop: false });
+  lathe(out, 'paint', c, [[15.05, 0.88, 0.88], [15.4, 0.62, 0.62], [15.68, 0.24, 0.24]], m, DOME, { capTop: true });
+  if (detail) lathe(out, 'paint', c, [[15.66, 0.18, 0.18], [15.82, 0.27, 0.27], [16.08, 0.32, 0.32], [16.32, 0.23, 0.23], [16.44, 0, 0]], pick(detail, 5, 6, 8, 14), DOME, { capTop: false });
   if (detail > 1) {
-    box(out, 'paint', frame(...c, 0), [-0.025, 16.0, -0.025], [0.025, 17.6, 0.025], IRON);
-    box(out, 'paint', frame(...c, 0), [-0.42, 16.42, -0.02], [0.42, 16.46, 0.02], IRON, { bottom: true });
-    box(out, 'paint', frame(...c, 0, [1, 0]), [-0.42, 16.42, -0.02], [0.42, 16.46, 0.02], IRON, { bottom: true });
+    box(out, 'paint', frame(...c, 0), [-0.025, 16.4, -0.025], [0.025, 18.0, 0.025], IRON);
+    box(out, 'paint', frame(...c, 0), [-0.42, 16.78, -0.02], [0.42, 16.82, 0.02], IRON, { bottom: true });
+    box(out, 'paint', frame(...c, 0, [1, 0]), [-0.42, 16.78, -0.02], [0.42, 16.82, 0.02], IRON, { bottom: true });
     const V = side(frame(...c, 0, [1, 1]), [0, 0], [1, 0]);
-    patch(out, 'paint', V.f, V.q(0.05, 16.8, 0), V.q(0.5, 16.65, 0), V.q(0.5, 17.05, 0), V.q(0.5, 17.05, 0), DOME);
+    patch(out, 'paint', V.f, V.q(0.05, 17.12, 0), V.q(0.5, 16.97, 0), V.q(0.5, 17.37, 0), V.q(0.5, 17.37, 0), DOME);
   }
-  railing(out, 3.1, 9.86, 1.05, 14, detail);
-  railing(out, 2.72, 13.0, 0.95, 12, detail);
+  railing(out, 3.1, 9.92, 0.9, 14, detail);
+  railing(out, 2.72, 12.68, 0.6, 13, detail, [0.45, 1]);
   if (detail < 1) return;
   /** Something flat on the round wall: angle from +Z towards +X, distance r of its plane. */
   const on = (deg, r) => { const a = (deg * Math.PI) / 180; return side(frame(LX, LZ, 0, [Math.sin(a), Math.cos(a)]), [0, r], [1, r]); };
   // Hatch beside the lantern, door to the gallery.
-  box(out, 'white', frame(LX, LZ, 0, [-1, -0.4]), [-0.55, 12.9, 0.9], [0.55, 14.05, 2.2], WHITE);
+  box(out, 'white', frame(LX, LZ, 0, [-1, -0.4]), [-0.6, 12.6, 0.85], [0.6, 14.4, 2.15], WHITE);
   for (const a of [13, 193]) {
     const G = on(a, 2.7);
-    shutter(out, G, 0, 9.88, 0.95, 1.85, detail, { frame: WHITE, slot: 'white', t: 0.05, slats: null, sill: false, d: 0.07 });
+    shutter(out, G, 0, 9.94, 0.95, 1.85, detail, { frame: WHITE, slot: 'white', t: 0.05, slats: null, sill: false, d: 0.07 });
   }
-  for (const a of [-62, 100]) shutter(out, on(a, 2.7), 0, 10.7, 0.45, 0.9, detail, { frame: WHITE, slot: 'white', t: 0.05, slats: null, sill: false, color: DARK });
+  for (const a of [-62, 100]) shutter(out, on(a, 2.7), 0, 10.55, 0.45, 0.95, detail, { frame: WHITE, slot: 'white', t: 0.05, slats: null, sill: false, color: DARK });
   // Windows in granite frames under yellow hoods.
   const hood = (S, w, y, t, flank) => {
     const h = 0.26;
@@ -332,7 +332,7 @@ function lighthouse(out, detail) {
     hood(S, 0.85, y + 1.32, 0.13, 0.5);
   }
   // The entrance towards the chapel.
-  const D = on(-54, 4.32),
+  const D = on(-54, 4.46),
     g = { u: 0, w: 0.42, y: 1.55, rise: 0.36, n: 4, round: true };
   if (detail < 2) {
     slab(out, 'yellow', D, -1.12, 1.12, -0.3, 2.3, -1.3, 0.1, YELLOW, { bottom: false });
@@ -342,11 +342,12 @@ function lighthouse(out, detail) {
     field(out, 'plain', D, g, [-0.72, 0.72], 0, 2.05, 0.12, GRANITE);
     fill(out, 'paint', D, g, 0, -0.02, GREEN);
     splayTop(out, 'plain', D, g, 0.12, -0.02, GRANITE);
-    for (const s of [-1, 1]) slab(out, 'yellow', D, s < 0 ? -1.12 : 0.72, s < 0 ? -0.72 : 1.12, -0.3, 1.9, -1.3, 0.18, YELLOW, { bottom: false });
+    for (const s of [-1, 1]) slab(out, 'yellow', D, s < 0 ? -1.12 : 0.72, s < 0 ? -0.72 : 1.12, -0.3, 1.9, -1.4, 0.18, YELLOW, { bottom: false });
+    for (const s of [-1, 1]) slab(out, 'yellow', D, s < 0 ? -1.12 : 0.74, s < 0 ? -0.74 : 1.12, 1.88, 2.16, -1.4, 0.16, YELLOW, { bottom: false });
     field(out, 'yellow', D, { ...o, w: 0.72, y: 1.9, rise: 0.22 }, [-1.12, 1.12], 1.9, (v) => 2.1 + 0.32 * Math.sqrt(Math.max(0, 1 - Math.pow(v / 1.13, 2))), 0.18, YELLOW);
     fill(out, 'white', D, { ...o, w: 0.72, y: 1.9, rise: 0.22 }, 1.86, 0.14, WORN);
     const pts = range(7).map((i) => [-1.25 + (2.5 * i) / 6, 2.1 + 0.36 * Math.sin((i / 6) * Math.PI)]);
-    for (let i = 0; i < 6; i++) strip(out, 'white', D, pts[i], pts[i + 1], 0.12, -1.6, 0.3, WHITE);
+    for (let i = 0; i < 6; i++) strip(out, 'white', D, pts[i], pts[i + 1], 0.12, -1.75, 0.3, WHITE, { ends: i === 0 || i === 5 });
   }
 }
 
@@ -455,7 +456,7 @@ function stairsAndGate(out, detail) {
     a = { u: -17.8, w: 0.85, y: COURT + 1.35, rise: 0.85, n: pick(detail, 1, 2, 4, 6), round: true };
   field(out, 'white', E, a, [-z1, -z0], COURT - 0.3, top, 0, WHITE);
   splay2(out, E, a);
-  fill(out, 'plain', E, a, COURT - 0.05, -0.8, DARK);
+  flat(out, 'plain', E, a.u - 1.1, a.u + 1.1, COURT - 0.05, y - 0.5, -0.79, DARK);
   slab(out, 'white', E, -z1 + t, -z0 - t, y, top, -t, 0, WHITE, { bottom: false });
   stairs(out, frame(0, 0, 0, [0, -1]), 1.35, 3.3, [-15.6, y], [-12.6, LANDING], 9, detail, { kerb: 0.35, base: 0.6 });
 }

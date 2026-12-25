@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tasman_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:ed0154036f77ac03905510cd6af4f8347f58eb483127f8193144f553670b4868",
+  "sourceHash": "sha256:4dc380029cffd0f0ffca8786977d755275bc1b6c5022bd755d75bb2486855a80",
+  "runtimeHash": "sha256:d543eb326b4b6f92859ef2863198b00849c8983542c3b0253264bdad01b14570",
+  "captureReportHash": "sha256:e89ff9d42c7ddf293a2b90332a47447a986598cb7e477b5de3ea92f752139d05",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/deck.png",
+      "shots/from-the-south.png",
+      "shots/navigation-span.png",
+      "shots/rebuilt-span.png",
+      "shots/under-the-east-side.png",
+      "shots/western-shore.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 03, 06, 08, 05 and 10. The humped profile, twin-leg piers on low chamfered caps, wide crossheads with the cross beam under them, the rows of girders, the haunched channel spans, the one long steel span between piers 17 and 19 and the bend at the eastern shore agree. Girders were deepened in review and now match photographs 06 and 08. Weaker: the railings are plainer than the real ones and the western ramps are left to the map.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=tasman_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/deck.png",
+      "medium-fi/from-the-south.png",
+      "medium-fi/navigation-span.png",
+      "medium-fi/rebuilt-span.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under-the-east-side.png",
+      "medium-fi/western-shore.png"
+    ],
+    "notes": "Piers, crossheads and girder lines read well at street and block distance in both lights; the timber-like fenders of the two channel piers are clear. At skyline distance the hump and the pier rhythm carry the shape. The skyline level draws a plainer deck without crossheads and with a slightly lighter road, otherwise shape and colours hold through the four levels.",
+    "captureReportHash": "sha256:de80a81f4d65adb1392c6614fcf4fe8a3626a8b21cbcc1727cadc9b489042bd1",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=tasman_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Total length, main span, width, height and the collapse and rebuilding are published. The number and spacing of the spans follow the published count and the photographs; girder depths are scaled from the photograph of the fixed span, and pier, crosshead and cap sizes from photographs, which the facts call estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:13d96f3d1df5a11bc20e16f335b74bebd6eb525f4ed6db1febebc403388ace06",
+    "notes": [
+      "The deck follows the mapped carriageway from the western abutment to the Eastern Shore, with the bend inside the replaced corridor; ramps at the western end stay the map's own.",
+      "The place check is ok: no mapped building in the plan, two small neighbours 10 and 13 m away, ground -1.6 to 20.2 m, bared footing 0 m."
+    ]
+  }
+}

@@ -12,7 +12,7 @@ import { facade, fan, fbox, outwardRing, quad4, rgb, tri, wallFace } from '../..
 import { amalaka, beast, box, coursed, figure, flat, kalash, kudu, lid, mould, offset, pennant, pick, pilaster, plan, rect, rod, shikhara, sides, skin, spirelet, sq, studs, tiers, turn } from './indic.mjs';
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.95 },
+  stone: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.95 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.9 },
   paving: { slot: 'foundation', graph: 'stone_sandstone', roughness: 0.95 },
   cloth: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.8 },
@@ -22,7 +22,7 @@ const STONE = rgb('9c6343'),
   WARM = rgb('87503a'),
   SLAB = rgb('ab7f5c'),
   RECESS = rgb('5f3a28'),
-  COPING = rgb('c79a68'),
+  COPING = rgb('c6986c'),
   GREY = rgb('b3a48f'),
   DARK = rgb('20130d'),
   FACE = rgb('55301f'),
@@ -32,18 +32,18 @@ const STONE = rgb('9c6343'),
 
 /** Middles of the tower and the hall. */
 const T = [0, -5],
-  H = [0, 1.665];
+  H = [0, 1.9];
 
 /** The tower's half-width at its corners, from the outline against the sky. */
-const OUTLINE = [[2.76, 2.24], [3.81, 2.18], [4.98, 2.07], [5.94, 1.95], [7.04, 1.76], [7.9, 1.54], [8.22, 1.41]];
+const OUTLINE = [[2.76, 2.26], [3.86, 2.2], [5, 2.09], [5.94, 1.95], [6.65, 1.8], [7.26, 1.64], [7.8, 1.46], [8.02, 1.32], [8.22, 1.16]];
 const half = (y) => {
   const i = Math.max(1, OUTLINE.findIndex(([Y]) => Y >= y));
   const [[a, h], [b, k]] = [OUTLINE[i - 1], OUTLINE[i]];
   return h + ((k - h) * (y - a)) / (b - a);
 };
 
-/** Five vertical bands on every side: corner piers, lattice bands and the bolder middle. */
-const BANDS = [[-1, 1], [-0.72, 1], [-0.71, 0.93], [-0.67, 0.93], [-0.66, 1], [-0.37, 1], [-0.36, 0.95], [-0.33, 0.95], [-0.32, 1.12], [0.32, 1.12], [0.33, 0.95], [0.36, 0.95], [0.37, 1], [0.66, 1], [0.67, 0.93], [0.71, 0.93], [0.72, 1]];
+/** Five vertical bands on every side: corner piers (their edge rounded off), lattice bands and the bolder middle. */
+const BANDS = [[-0.93, 1], [-0.72, 1], [-0.71, 0.93], [-0.67, 0.93], [-0.66, 1], [-0.37, 1], [-0.36, 0.95], [-0.33, 0.95], [-0.32, 1.12], [0.32, 1.12], [0.33, 0.95], [0.36, 0.95], [0.37, 1], [0.66, 1], [0.67, 0.93], [0.71, 0.93], [0.72, 1], [0.93, 1]];
 const PLAIN = [[-1, 1], [-0.7, 1], [-0.69, 0.94], [-0.34, 0.96], [-0.32, 1.12], [0.32, 1.12], [0.34, 0.96], [0.69, 0.94], [0.7, 1]];
 const FEW = [[-1, 1], [-0.32, 1.02], [-0.32, 1.12], [0.32, 1.12], [0.32, 1.02]];
 
@@ -65,8 +65,9 @@ function tower(out, d) {
   if (d) {
     // The heavier middle on the hall's side, and the block that joins the two buildings.
     const F = facade([T[0], T[1]], [1, 0]);
-    fbox(out, 'stone', F, -1.25, 1.25, -1.2, 4.35, 1.9, 2.95, WARM);
-    const front = [[4.3, 2.62], [5.4, 2.55], [6.4, 2.42], [7.15, 2.2]];
+    fbox(out, 'stone', F, -1.25, 1.25, -1.2, 3.82, 1.9, 3.95, WARM);
+    fbox(out, 'stone', F, -0.82, 0.82, 3.7, 4.56, 1.9, 3.14, STONE);
+    const front = [[4.54, 2.83], [5.34, 2.74], [6.04, 2.62], [6.74, 2.43], [7.38, 2.23], [7.76, 2.05]];
     for (let i = 0; i + 1 < front.length; i++) {
       const [[a, p], [b, q]] = [front[i], front[i + 1]],
         w = 0.78 - i * 0.05,
@@ -74,34 +75,34 @@ function tower(out, d) {
       quad4(out, 'stone', F.P(-w, a, p), F.P(w, a, p), F.P(v, b, q), F.P(-v, b, q), STONE);
       quad4(out, 'stone', F.P(w, a, p), F.P(w, a, 1.4), F.P(v, b, 1.4), F.P(v, b, q), WARM);
       quad4(out, 'stone', F.P(-w, a, 1.4), F.P(-w, a, p), F.P(-v, b, q), F.P(-v, b, 1.4), WARM);
-      if (d === 3) for (let k = 0; k < 3; k++) fbox(out, 'stone', F, -w * 0.98, w * 0.98, a + 0.08 + (k * (b - a)) / 3, a + 0.24 + (k * (b - a)) / 3, q - 0.1, p + 0.03, k % 2 ? LIGHT : STONE, { bottom: true });
+      if (d === 3) for (let k = 0; k < 3; k++) fbox(out, 'stone', F, -w * 0.98, w * 0.98, a + 0.08 + (k * (b - a)) / 3, a + 0.08 + Math.min(0.16, (b - a) / 3 - 0.02) + (k * (b - a)) / 3, q - 0.1, p + 0.03, k % 2 ? LIGHT : STONE, { bottom: true });
     }
-    quad4(out, 'stone', F.P(-0.58, 7.15, 2.2), F.P(0.58, 7.15, 2.2), F.P(0.58, 7.15, 1.2), F.P(-0.58, 7.15, 1.2), LIGHT);
+    quad4(out, 'stone', F.P(-0.48, 7.76, 2.05), F.P(0.48, 7.76, 2.05), F.P(0.48, 7.76, 1.2), F.P(-0.48, 7.76, 1.2), LIGHT);
     if (d > 1) {
-      kudu(out, 'stone', F, 0, 4.6, 0.36, 2.4, 2.72, d, [LIGHT, FACE]);
+      kudu(out, 'stone', F, 0, 5.3, 0.36, 2.4, 2.86, d, [LIGHT, FACE]);
       // A lion over the joint, looking down on the hall's roof.
-      const G = facade([0, T[1] + 2.75], [0, 1]);
-      beast(out, 'stone', G, 0.02, 4.35, 0.62, 0, LIGHT, d);
+      const G = facade([0, T[1] + 2.85], [0, 1]);
+      beast(out, 'stone', G, 0, 4.56, 0.64, 0, LIGHT, d);
     }
   }
   if (d > 1)
     for (const [i, F] of sides(T, 0).entries()) {
       const wallAt = 2.22;
       // Ribbed cushions stacked up the corners.
-      for (const y of [3.75, 4.85, 5.9, 6.85, 7.75]) {
+      for (const y of [3.8, 4.92, 5.98, 6.98, 7.84]) {
         const h = half(y),
-          q = F.P(h * 0.865, 0, h * 0.865);
-        amalaka(out, 'stone', [q[0], q[2]], y, h * 0.24, 0.17, 7, d, [LIGHT, WARM]);
+          q = F.P(h * 0.855, 0, h * 0.855);
+        amalaka(out, 'stone', [q[0], q[2]], y, h * 0.225, 0.17, 7, d, [LIGHT, WARM]);
       }
       if (d === 3) {
         for (const s of [-1, 1]) {
           studs(out, 'stone', F, (y) => [s * half(y) * 0.515 - half(y) * 0.13, s * half(y) * 0.515 + half(y) * 0.13, half(y) - 0.02], 2.9, 8.1, 2, 25, 0, 1, LIGHT);
           studs(out, 'stone', F, () => [s * wallAt * 0.515 - 0.27, s * wallAt * 0.515 + 0.27], 1.35, 2.32, 3, 7, wallAt, 1, WARM);
           // Corner pier: base figure and panels; miniature shrine under the lattice.
-          fbox(out, 'stone', F, s * 1.92 - 0.2, s * 1.92 + 0.2, 0.86, 2.4, wallAt - 0.05, wallAt + 0.05, STONE);
-          figure(out, 'stone', F, s * 1.92, 1.0, 0.52, wallAt + 0.05, LIGHT, d, 0.18, s < 0);
-          fbox(out, 'stone', F, s * 1.92 - 0.15, s * 1.92 + 0.15, 1.9, 2.02, wallAt, wallAt + 0.1, LIGHT, { bottom: true });
-          fbox(out, 'stone', F, s * 1.92 - 0.15, s * 1.92 + 0.15, 2.12, 2.24, wallAt, wallAt + 0.1, LIGHT, { bottom: true });
+          fbox(out, 'stone', F, s * 1.85 - 0.2, s * 1.85 + 0.2, 0.86, 2.4, wallAt - 0.05, wallAt + 0.05, STONE);
+          figure(out, 'stone', F, s * 1.85, 1.0, 0.52, wallAt + 0.05, LIGHT, d, 0.18, s < 0);
+          fbox(out, 'stone', F, s * 1.85 - 0.15, s * 1.85 + 0.15, 1.9, 2.02, wallAt, wallAt + 0.1, LIGHT, { bottom: true });
+          fbox(out, 'stone', F, s * 1.85 - 0.15, s * 1.85 + 0.15, 2.12, 2.24, wallAt, wallAt + 0.1, LIGHT, { bottom: true });
           fbox(out, 'stone', F, s * 1.14 - 0.24, s * 1.14 + 0.24, 0.88, 1.3, wallAt - 0.05, wallAt + 0.07, STONE);
           flat(out, 'dark', F, s * 1.14 - 0.08, s * 1.14 + 0.08, 0.92, 1.18, wallAt + 0.08, DARK);
         }
@@ -127,12 +128,12 @@ function tower(out, d) {
       }
     }
   // Crown: slab, neck, the great ribbed disc, its cap and the pot, with trident and flag.
-  if (d) mould(out, 'stone', sq(T, 1.42), [[0, 8.18], [0.04, 8.2], [0.02, 8.36], [-0.2, 8.42]].slice(d > 1 ? 0 : 1), LIGHT, { top: true });
-  if (d) turn(out, 'stone', T, [[8.3, 1.05], [8.7, 0.98]], pick(d, 4, 8, 10, 16), WARM);
+  if (d) mould(out, 'stone', sq(T, 1.34), [[0, 8.02], [0.03, 8.05], [0.02, 8.22], [-0.2, 8.28]].slice(d > 1 ? 0 : 1), LIGHT, { top: true });
+  if (d) turn(out, 'stone', T, [[8.2, 1.08], [8.7, 1]], pick(d, 4, 8, 10, 16), WARM);
   const ribs = pick(d, 6, 10, 16, 42);
-  if (d < 2) turn(out, 'stone', T, [[8.4, 1.1], [8.78, 1.56], [9.12, 1.5], [9.5, 0.6]], ribs, SLAB, { capBottom: true });
+  if (d < 2) turn(out, 'stone', T, [[8.4, 1.1], [8.76, 1.52], [9.08, 1.5], [9.44, 0.7]], ribs, SLAB, { capBottom: true });
   else {
-    const prof = pick(d, [], [], [[8.52, 1.0], [8.66, 1.42], [8.88, 1.58], [9.16, 1.46], [9.42, 0.9]], [[8.52, 1.0], [8.6, 1.32], [8.74, 1.53], [8.92, 1.59], [9.1, 1.52], [9.28, 1.28], [9.42, 0.92]]),
+    const prof = pick(d, [], [], [[8.5, 1.02], [8.64, 1.4], [8.88, 1.54], [9.16, 1.44], [9.4, 0.86]], [[8.5, 1.02], [8.58, 1.3], [8.72, 1.48], [8.9, 1.54], [9.08, 1.5], [9.24, 1.34], [9.36, 1.08], [9.4, 0.86]]),
       m = ribs * 2;
     const P = ([y, r], i) => {
       const a = (i / m) * Math.PI * 2,
@@ -141,9 +142,9 @@ function tower(out, d) {
     };
     for (let j = 0; j + 1 < prof.length; j++)
       for (let i = 0; i < m; i++) quad4(out, 'stone', P(prof[j], i + 1), P(prof[j], i), P(prof[j + 1], i), P(prof[j + 1], i + 1), (i >> 1) % 2 ? SLAB : LIGHT);
-    turn(out, 'stone', T, [[9.4, 0.94], [9.5, 0.86], [9.6, 0.5], [9.62, 0.2]], ribs, SLAB);
+    turn(out, 'stone', T, [[9.38, 0.88], [9.43, 0.8], [9.47, 0.5], [9.5, 0.2]], ribs, SLAB);
   }
-  kalash(out, 'stone', T, 9.55, 0.95, d, GREY, 0.3);
+  kalash(out, 'stone', T, 9.44, 1.06, d, GREY, 0.27);
   if (!d) return;
   rod(out, 'cloth', [0, 10.4, T[1]], [0, 12.4, T[1]], 0.03, 0.02, IRON, d === 3 ? 5 : 3);
   pennant(out, 'cloth', [0, 12.35, T[1]], [0.5, -0.86], 0.8, 0.55, FLAG);
@@ -178,7 +179,7 @@ function porch(out, F, w, e, d, kind) {
   flat(out, 'dark', F, -ow, ow, oy, oY, e - 0.1, DARK);
   if (d > 1) {
     for (const s of [-1, 1]) fbox(out, 'stone', F, s * (ow + 0.11) - 0.11, s * (ow + 0.11) + 0.11, 0.5, oY + 0.16, e - 0.14, e - 0.04, STONE);
-    fbox(out, 'stone', F, -ow - 0.22, ow + 0.22, oY, oY + 0.2, e - 0.14, e - 0.02, LIGHT, { bottom: true });
+    fbox(out, 'stone', F, -ow - 0.25, ow + 0.25, oY, oY + 0.2, e - 0.14, e - 0.02, LIGHT, { bottom: true });
     fbox(out, 'stone', F, -w + 0.4, w - 0.4, oY + 0.3, oY + 0.42, e - 0.14, e - 0.02, LIGHT, { bottom: true });
   }
   if (d === 3 && kind === 'window') {
@@ -196,49 +197,52 @@ function porch(out, F, w, e, d, kind) {
     for (const s of [-1, 1]) figure(out, 'stone', F, s * 0.36, 1.95, 0.48, e - 0.12, LIGHT, d, 0.16, s < 0);
   }
   if (kind === 'door') {
-    fbox(out, 'stone', F, -w * 0.72, w * 0.72, -1.2, 0.3, e, e + 0.35, SLAB);
+    fbox(out, 'stone', F, -w * 0.72, w * 0.72, -1.2, 0.3, e, e + 0.22, SLAB);
     if (d > 1) {
-      const c = F.P(0, 0, e + 0.35);
-      turn(out, 'stone', [c[0], c[2]], [[-0.5, 0.72], [0.16, 0.72]], d === 3 ? 18 : 10, LIGHT, { capTop: true });
+      const c = F.P(0, 0, e + 0.22);
+      turn(out, 'stone', [c[0], c[2]], [[-0.5, 0.6], [0.16, 0.6]], d === 3 ? 18 : 10, LIGHT, { capTop: true });
     }
     if (d === 3) for (const s of [-1, 1]) figure(out, 'stone', F, s * 0.62, 0.55, 0.5, e - 0.04, LIGHT, d, 0.16, s < 0);
   }
   // Ribbed eave slab, then the crest: a base course, two shoulders, a scrolled top and the lion's block.
   const P = F.P,
     w1 = w + 0.28,
-    o = e + 0.42;
+    o = e + 0.3;
   quad4(out, 'stone', P(-w1, E - 0.1, o), P(w1, E - 0.1, o), P(w1 - 0.18, E + 0.12, e - 0.1), P(-w1 + 0.18, E + 0.12, e - 0.1), SLAB);
   for (const s of [-1, 1]) {
     const q = [P(s * w1, E - 0.1, o), P(s * w1, E - 0.1, -0.35), P(s * (w1 - 0.18), E + 0.12, -0.35), P(s * (w1 - 0.18), E + 0.12, e - 0.1)];
     quad4(out, 'stone', ...(s > 0 ? q : q.reverse()), SLAB);
   }
+  quad4(out, 'stone', P(-w1 + 0.18, E + 0.12, e - 0.1), P(w1 - 0.18, E + 0.12, e - 0.1), P(w1 - 0.18, E + 0.12, -0.35), P(-w1 + 0.18, E + 0.12, -0.35), SLAB);
   fbox(out, 'stone', F, -w1, w1, E - 0.2, E - 0.1, -0.35, o, LIGHT, { bottom: true });
   if (d === 3)
     for (let i = 0; i < 17; i++) {
       const u = -w1 + 0.12 + (i * (2 * w1 - 0.24)) / 16;
       rod(out, 'stone', P(u, E - 0.09, o - 0.01), P(u * 0.93, E + 0.115, e - 0.08), 0.035, 0.035, LIGHT, 4);
     }
-  const c0 = e - 0.55,
-    c1 = e - 0.05;
-  fbox(out, 'stone', F, -w * 0.86, w * 0.86, E, 3.2, c0, c1, SLAB);
-  fbox(out, 'stone', F, -w * 0.8, w * 0.8, 3.2, 3.52, c0, c1 - 0.08, STONE);
-  fbox(out, 'stone', F, -w * 0.5, w * 0.5, 3.5, 3.86, c0, c1 - 0.08, STONE);
-  fbox(out, 'stone', F, -w * 0.24, w * 0.24, 3.84, 4.24, c0, c1 - 0.08, GREY);
-  fbox(out, 'stone', F, -0.3, 0.3, 4.22, 4.34, c0 - 0.1, c1, LIGHT, { bottom: true });
+  const c0 = -0.45,
+    c1 = e - 0.1,
+    Y = (y) => E + (y - E) * (kind === 'door' ? 0.87 : 1);
+  fbox(out, 'stone', F, -w * 1.02, w * 1.02, E, Y(3.24), c0, c1 - 0.08, STONE);
+  fbox(out, 'stone', F, -w * 0.76, w * 0.76, E, Y(3.16), c0, c1, SLAB);
+  fbox(out, 'stone', F, -w * 0.75, w * 0.75, Y(3.22), Y(3.62), c0, c1 - 0.08, STONE);
+  fbox(out, 'stone', F, -w * 0.59, w * 0.59, Y(3.6), Y(3.88), c0 - 0.2, c1 - 0.08, STONE);
+  fbox(out, 'stone', F, -w * 0.24, w * 0.24, Y(3.86), Y(4.32), c0 - 0.4, c1 - 0.06, GREY);
+  fbox(out, 'stone', F, -0.32, 0.32, Y(4.3), Y(4.44), c0 - 0.43, c1, LIGHT, { bottom: true });
   if (d < 2) return;
   for (const s of [-1, 1]) {
     // Scrolls falling from the top to the shoulders.
-    rod(out, 'stone', P(s * w * 0.2, 4.1, c1 - 0.2), P(s * w * 0.46, 3.98, c1 - 0.2), 0.08, 0.07, GREY, d === 3 ? 6 : 4);
-    rod(out, 'stone', P(s * w * 0.45, 4.02, c1 - 0.2), P(s * w * 0.6, 3.76, c1 - 0.2), 0.07, 0.05, GREY, d === 3 ? 6 : 4);
-    if (d === 3) kudu(out, 'stone', F, s * w * 0.55, 3.2, 0.13, c1 - 0.2, c1 + 0.03, d, [LIGHT, RECESS]);
+    rod(out, 'stone', P(s * w * 0.2, Y(4.24), c1 - 0.2), P(s * w * 0.38, Y(4.14), c1 - 0.2), 0.08, 0.07, GREY, d === 3 ? 6 : 4);
+    rod(out, 'stone', P(s * w * 0.37, Y(4.17), c1 - 0.2), P(s * w * 0.55, Y(3.88), c1 - 0.2), 0.07, 0.05, GREY, d === 3 ? 6 : 4);
+    if (d === 3) for (const k of [0.45, 0.88]) kudu(out, 'stone', F, s * w * k, Y(k > 0.8 ? 2.86 : 3.26), 0.13, c1 - 0.2, c1 - (k > 0.8 ? 0.04 : -0.02), d, [LIGHT, RECESS]);
   }
-  kudu(out, 'stone', F, 0, 3.18, d === 3 ? 0.17 : 0.22, c1 - 0.2, c1 + 0.03, d, [LIGHT, RECESS]);
-  if (d === 3) kudu(out, 'stone', F, 0, 3.82, 0.15, c1 - 0.2, c1 + 0.02, d, [GREY, RECESS]);
+  kudu(out, 'stone', F, 0, Y(3.2), d === 3 ? 0.17 : 0.22, c1 - 0.2, c1 + 0.03, d, [LIGHT, RECESS]);
+  if (d === 3) kudu(out, 'stone', F, 0, Y(3.92), 0.13, c1 - 0.2, c1 + 0.02, d, [GREY, RECESS]);
 }
 
 /** The hall: carved walls, eleven sloping slabs and a stone pot, a latticed bay north and south and the door to the west. */
 function hall(out, d) {
-  const [a, b] = [2.62, 3.55],
+  const [a, b] = [2.9, 3.8],
     ring = rect(H[0] - a, H[1] - b, H[0] + a, H[1] + b);
   mould(
     out,
@@ -247,21 +251,21 @@ function hall(out, d) {
     pick(d, [[0, -1.2], [0, 2.9]], [[0.12, -1.2], [0.12, 0.6], [0, 0.8], [0, 2.85]], [[0.16, -1.2], [0.16, 0.4], [0.06, 0.46], [0.12, 0.7], [0, 0.82], [0, 2.4], [0.14, 2.5], [0.14, 2.88]], [[0.2, -1.2], [0.2, 0.18], [0.12, 0.22], [0.17, 0.3], [0.17, 0.44], [0.06, 0.5], [0.13, 0.6], [0.13, 0.72], [0, 0.82], [0, 2.38], [0.1, 2.44, LIGHT], [0.1, 2.54, LIGHT], [0.06, 2.6], [0.16, 2.68], [0.16, 2.88]]),
     WARM,
   );
-  const roof = rect(H[0] - 2.98, H[1] - 3.875, H[0] + 2.98, H[1] + 3.875);
+  const roof = rect(H[0] - 3.2, H[1] - 4.15, H[0] + 3.2, H[1] + 4.15);
   const n = pick(d, 1, 4, 11, 11);
   if (d) skin(out, 'stone', [[ring, 2.8], [roof, 2.88]], RECESS);
   tiers(out, 'stone', roof, H, 2.86, 5.28, n, Math.min(d, 2), [SLAB, LIGHT, RECESS], { last: 0.12, power: d ? 1.22 : 1, lip: 0.42 });
-  if (d < 2) turn(out, 'stone', H, [[5.25, 0.2], [5.7, 0.26], [6.05, 0]], 4, GREY);
+  if (d < 2) turn(out, 'stone', H, [[5.25, 0.16], [5.75, 0.2], [6.14, 0]], 4, GREY);
   else {
     box(out, 'stone', H[0] - 0.3, 5.26, H[1] - 0.3, H[0] + 0.3, 5.36, H[1] + 0.3, LIGHT);
-    turn(out, 'stone', H, [[5.34, 0.16], [5.42, 0.13], [5.54, 0.24], [5.72, 0.28], [5.84, 0.27], [5.9, 0.24], [5.92, 0.12], [6.06, 0]], d === 3 ? 14 : 8, GREY);
+    turn(out, 'stone', H, [[5.34, 0.15], [5.42, 0.11], [5.54, 0.17], [5.74, 0.205], [5.88, 0.2], [5.95, 0.17], [5.97, 0.1], [6.14, 0]], d === 3 ? 14 : 8, GREY);
   }
   if (d === 3)
     for (let i = 0; i < n - 1; i++) {
       const s = 1 - 0.88 * Math.pow(i / n, 1.22),
         y = 2.86 + (2.42 * (i + 0.42)) / n;
-      for (const [k, F] of sides(H, 2.98 * s, 3.875 * s).entries()) {
-        const w = (k % 2 ? 3.875 : 2.98) * s;
+      for (const [k, F] of sides(H, 3.2 * s, 4.15 * s).entries()) {
+        const w = (k % 2 ? 4.15 : 3.2) * s;
         for (const u of w > 1.6 ? [-0.72, -0.38, 0.38, 0.72] : [-0.5, 0.5]) tri(out, 'stone', F.P(u * w - 0.09, y, -0.02), F.P(u * w + 0.09, y, -0.02), F.P(u * w, y + 0.15, -0.09), LIGHT);
       }
     }
@@ -269,15 +273,15 @@ function hall(out, d) {
   if (d > 1)
     for (const [k, F] of S.entries()) {
       const w = k % 2 ? b : a,
-        inner = k === 2 ? 1.35 : k === 0 ? 1.3 : 1.45;
+        inner = k % 2 ? 1.62 : k ? 1.35 : 1.2;
       for (const s of [-1, 1]) {
         // Corner pier with its figure, then tapering latticed shrines between slim shafts.
-        fbox(out, 'stone', F, s * (w - 0.24) - 0.24, s * (w - 0.24) + 0.24, 0.8, 2.42, -0.05, 0.1, LIGHT);
+        fbox(out, 'stone', F, s * (w - 0.23) - 0.25, s * (w - 0.23) + 0.25, 0.8, 2.42, -0.05, 0.1, LIGHT);
         if (d === 3) {
           figure(out, 'stone', F, s * (w - 0.24), 0.98, 0.56, 0.1, SLAB, d, 0.18, s < 0);
           for (const y of [1.72, 1.98, 2.24]) fbox(out, 'stone', F, s * (w - 0.24) - 0.2, s * (w - 0.24) + 0.2, y, y + 0.12, 0, 0.15, STONE, { bottom: true });
         }
-        const m = k % 2 ? 2 : 1,
+        const m = k === 2 ? 1 : 2,
           room = w - 0.55 - inner;
         for (let i = 0; i < m; i++) {
           const u = s * (inner + ((i + 0.5) * room) / m),
@@ -303,13 +307,13 @@ function hall(out, d) {
         }
       }
     }
-  porch(out, S[1], 1.36, 1, d, 'window');
-  porch(out, S[3], 1.36, 1, d, 'window');
-  porch(out, S[0], 1.22, 0.72, d, 'door');
+  porch(out, S[1], 1.52, 0.96, d, 'window');
+  porch(out, S[3], 1.52, 0.96, d, 'window');
+  porch(out, S[0], 1.12, 1.2, d, 'door');
   if (d) {
-    lion(out, facade([a + 0.65, H[1]], [1, 0]), 4.34, 0.62, d);
-    lion(out, facade([-a - 0.65, H[1]], [-1, 0]), 4.34, 0.62, d);
-    lion(out, facade([0, H[1] + b + 0.32], [0, 1]), 4.34, 0.62, d);
+    lion(out, facade([a + 0.14, H[1]], [1, 0]), 4.44, 0.54, d);
+    lion(out, facade([-a - 0.14, H[1]], [-1, 0]), 4.44, 0.54, d);
+    lion(out, facade([0, H[1] + b + 0.68], [0, 1]), 4.21, 0.66, d);
   }
 }
 
@@ -378,7 +382,7 @@ function court(out, d) {
       const p = [[u0, 1.07], [u0, 1.28], [u0 + r, 1.36], [u1 - r, 1.36], [u1, 1.28], [u1, 1.07]];
       fan(out, 'stone', p.map(([u, y]) => F.P(u, y, o[0])).reverse(), COPING);
       fan(out, 'stone', p.map(([u, y]) => F.P(u, y, o[1])), COPING);
-      for (let q = 0; q + 1 < p.length; q++) quad4(out, 'stone', F.P(...p[q], o[0]), F.P(...p[q], o[1]), F.P(...p[q + 1], o[1]), F.P(...p[q + 1], o[0]), COPING);
+      for (let q = 0; q + 1 < p.length; q++) quad4(out, 'stone', F.P(...p[q + 1], o[0]), F.P(...p[q + 1], o[1]), F.P(...p[q], o[1]), F.P(...p[q], o[0]), COPING);
     }
   }
 }
@@ -430,13 +434,13 @@ function gateway(out, d) {
   }
   // Arch: outer curve and stepped hollow, the same on both faces.
   const m = pick(d, 2, 4, 8, 18) * 2;
-  const outer = [[1.74, 3.35], [1.74, 3.62]],
+  const outer = [[1.7, 3.35], [1.7, 3.58]],
     N = m + 5;
   for (let i = 0; i <= m; i++) {
     const a = (i / m) * Math.PI;
-    outer.push([1.56 * Math.cos(a), 3.64 + 1.2 * Math.sin(a)]);
+    outer.push([1.66 * Math.cos(a), 3.6 + 1.32 * Math.sin(a)]);
   }
-  outer.push([-1.74, 3.62], [-1.74, 3.35]);
+  outer.push([-1.7, 3.58], [-1.7, 3.35]);
   const inner = (r, cy) =>
     Array.from({ length: N }, (_, i) => {
       const a = Math.PI * (i < 2 ? i * 0.05 : i > N - 3 ? 1 - (N - 1 - i) * 0.05 : 0.1 + (0.8 * (i - 2)) / m);
@@ -460,8 +464,8 @@ function gateway(out, d) {
     both(C, C, 0.1, 0, RECESS);
   }
   for (let i = 0; i + 1 < N; i++) quad4(out, 'stone', F.P(...outer[i], D), F.P(...outer[i], -D), F.P(...outer[i + 1], -D), F.P(...outer[i + 1], D), i === 0 || i === N - 2 ? STONE : SLAB);
-  for (const s of [-1, 1]) quad4(out, 'stone', ...((q) => (s > 0 ? q : q.reverse()))([F.P(s * 0.82, 3.35, -D), F.P(s * 1.74, 3.35, -D), F.P(s * 1.74, 3.35, D), F.P(s * 0.82, 3.35, D)]), RECESS);
-  if (d < 2) return turn(out, 'stone', [0, Z], [[4.8, 0.13], [5.3, 0]], 4, GREY);
+  for (const s of [-1, 1]) quad4(out, 'stone', ...((q) => (s > 0 ? q : q.reverse()))([F.P(s * 0.82, 3.35, -D), F.P(s * 1.7, 3.35, -D), F.P(s * 1.7, 3.35, D), F.P(s * 0.82, 3.35, D)]), RECESS);
+  if (d < 2) return turn(out, 'stone', [0, Z], [[4.86, 0.13], [5.35, 0]], 4, GREY);
   for (const [k, E] of [F, G].entries()) {
     fbox(out, 'stone', E, -1.8, -0.9, 3.35, 3.44, D - 0.05, D + 0.07, SLAB);
     fbox(out, 'stone', E, 0.9, 1.8, 3.35, 3.44, D - 0.05, D + 0.07, SLAB);
@@ -481,7 +485,7 @@ function gateway(out, d) {
         const h = E.P(u, 0, D + 0.12);
         turn(out, 'stone', [h[0], h[2]], [[y - 0.06, 0.015], [y - 0.01, 0.045], [y + 0.05, 0.045], [y + 0.08, 0]], 6, SLAB);
       }
-    fbox(out, 'stone', E, -0.13, 0.13, 4.64, 4.84, D - 0.1, D + 0.08, LIGHT, { bottom: true });
+    fbox(out, 'stone', E, -0.13, 0.13, 4.7, 4.92, D - 0.1, D + 0.08, LIGHT, { bottom: true });
     if (d === 3)
       for (const s of [-1, 1]) {
         // The reclining woman on the shoulder of the arch: legs, body, arms and head.
@@ -517,8 +521,8 @@ function gateway(out, d) {
     rod(out, 'stone', F.P(s * 2.2, 3.47, 0), F.P(s * 2.24, 3.76, 0), 0.09, 0.06, GREY, d === 3 ? 7 : 4);
     if (d === 3) rod(out, 'stone', F.P(s * 2.25, 3.72, 0), F.P(s * 2.12, 3.8, 0), 0.06, 0.05, GREY, 6);
   }
-  box(out, 'stone', -0.2, 4.82, Z - 0.2, 0.2, 4.9, Z + 0.2, LIGHT);
-  kalash(out, 'stone', [0, Z], 4.9, 0.42, d, GREY, 0.36);
+  box(out, 'stone', -0.2, 4.88, Z - 0.2, 0.2, 4.97, Z + 0.2, LIGHT);
+  kalash(out, 'stone', [0, Z], 4.97, 0.4, d, GREY, 0.36);
 }
 
 function draw(out, d) {

@@ -16,21 +16,23 @@ const turn = (k, u, y, d) => (k === 0 ? [u, y, d] : k === 1 ? [d, y, -u] : k ===
 /**
  * Roof shape: eave half sizes hx, hz at height yE; ridge half length tx at yR. `gable` (0…1) is the part of the slope
  * above the skirt on a hip-and-gable roof, with the verge at half length gv; `gable` 1 is a plain gabled roof.
+ * `power` shapes the upward curve of the eave towards the corners, `rise` lifts the ends of the ridge over its middle.
  */
-export function shape({ hx, hz, yE, yR, tx = 0, gable = 0, gv = tx, sag = 0.35, lift = 0.4, swing = 0.2 }) {
+export function shape({ hx, hz, yE, yR, tx = 0, gable = 0, gv = tx, sag = 0.35, lift = 0.4, swing = 0.2, power = 4, rise = 0 }) {
   const X = (s) => (gable ? (s <= gable ? gv : gv + ((hx - gv) * (s - gable)) / (1 - gable)) : tx + (hx - tx) * s),
     Y = (s) => yR - (yR - yE) * fall(s, sag),
-    corner = (s, a) => (gable >= 1 ? 0 : Math.pow(Math.abs(a), 4) * Math.pow(Math.max(0, (s - gable) / (1 - gable)), 3));
+    up = (s) => rise * (1 - s) * (1 - s),
+    corner = (s, a) => (gable >= 1 ? 0 : Math.pow(Math.abs(a), power) * Math.pow(Math.max(0, (s - gable) / (1 - gable)), 3));
   const at = (k, s, a, dy = 0) => {
     const c = corner(s, a),
       long = k % 2 === 0,
       half = long ? X(s) : hz * s,
       out = long ? hz * s : X(s);
-    return turn(k, a * (half + swing * c), Y(s) + lift * c + dy, out + swing * c);
+    return turn(k, a * (half + swing * c), Y(s) + up(s) * (long ? a * a : 1) + lift * c + dy, out + swing * c);
   };
   const half = (k, s) => (k % 2 === 0 ? X(s) : hz * s);
   const sides = gable >= 1 ? [0, 2] : [0, 1, 2, 3];
-  return { at, half, X, Y, sides, top: (k) => (k % 2 ? gable : 0), hx, hz, yE, yR, tx, gable, gv, lift, swing };
+  return { at, half, X, Y: (s) => Y(s) + up(s), mid: yR, rise, sides, top: (k) => (k % 2 ? gable : 0), hx, hz, yE, yR: yR + rise, tx, gable, gv, lift, swing };
 }
 /** Slope steps of side k: rows are finer at the closeup, and never cross the foot of the gable. */
 function steps(o, k, detail) {
@@ -79,7 +81,7 @@ function rows(out, f, o, k, S, gap, detail, c) {
     }
     if (detail === 3) {
       const e = P(1, 0, 0),
-        q = (du, dy) => { const p = P(1, du, dy); const t = turn(k, 0, 0, 0.04); return [p[0] + t[0], p[1], p[2] + t[2]]; };
+        q = (du, dy) => { const p = P(1, du, dy); const t = turn(k, 0, 0, 0.012); return [p[0] + t[0], p[1], p[2] + t[2]]; };
       if (e) quad(out, 'tile', f, q(-w * 0.9, -0.1), q(w * 0.9, -0.1), q(w * 0.9, 0.07), q(-w * 0.9, 0.07), c.disc ?? c.rib);
     }
   }
@@ -108,9 +110,10 @@ export function ornament(out, f, [x, y, z], e, h, detail, color, alongZ = false)
 
 /**
  * The whole roof. `wall` = [half x, half z, height of the wall plate]. `thick` is the depth of the eave below the tiles.
- * c: tile, rib, disc, ridge, edge, soffit, rafter, gable, barge, stud.
+ * c: tile, rib, disc, ridge, edge, soffit, rafter, gable, barge, stud. `round` is the radius of round rafters, and `ends`
+ * draws the ornament at an end of the ridge.
  */
-export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, ridge = 0.6, hip = 0.34, horn = 1.1, rafters = 0.36, beasts = 3, finial = null }) {
+export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, ridge = 0.6, hip = 0.34, horn = 1.1, rafters = 0.36, beasts = 3, finial = null, round = 0, ends = ornament }) {
   const cols = pick(detail, 1, 2, 4, 8);
   for (const k of o.sides) {
     const S = steps(o, k, detail),
@@ -137,7 +140,8 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
     if (detail > 2) skin(out, 'paint', f, [mid, mid2], c.soffit);
     skin(out, 'paint', f, [detail > 2 ? mid2 : mid, low], c.board ?? c.soffit);
     skin(out, 'paint', f, [low, inner], c.soffit);
-    if (detail === 3 && rafters) {
+    if (detail === 3 && round) poles(out, f, o, k, k % 2 ? wall[1] : wall[0], k % 2 ? wall[0] : wall[1], wall[2], { gap: rafters, r: round, thick }, c);
+    else if (detail === 3 && rafters) {
       for (let i = 0; i + 1 < low.length; i++) {
         const L = Math.hypot(low[i + 1][0] - low[i][0], low[i + 1][2] - low[i][2]),
           n = Math.max(1, Math.round(L / rafters));
@@ -156,6 +160,7 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
     }
   }
   if (o.gable >= 1) gabled(out, f, o, detail, wall, c, thick);
+  if (o.gable > 0 && o.gable < 1) gablet(out, f, o, detail, c, hip);
   if (detail < 1) return;
   // Hips.
   if (o.gable < 1 && detail > 1) {
@@ -178,17 +183,47 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
         bar(out, 'tile', f, [p[0], p[1] + hip * 0.9, p[2]], [p[0] + d[0] * 0.45, p[1] + d[1] * 0.45 + hip * 0.9, p[2] + d[2] * 0.45], 0.2, 0.42, c.horn ?? c.ridge, 0.1);
       }
   }
-  if (o.gable > 0 && o.gable < 1) gablet(out, f, o, detail, c, hip);
   // Main ridge and its ends.
   const half = o.gable ? o.gv - 0.1 : o.tx;
   if (half > 0.3) {
-    bar(out, 'tile', f, [-half, o.yR, 0], [half, o.yR, 0], ridge * 0.55, ridge, c.ridge, 0.35);
+    const n = o.rise ? pick(detail, 1, 2, 4, 8) : 1,
+      line = range(n + 1).map((i) => { const a = (2 * i) / n - 1; return [a * half, o.mid + o.rise * a * a, 0]; });
+    for (let i = 0; i < n; i++) {
+      bar(out, 'tile', f, line[i], line[i + 1], ridge * 0.55, ridge, c.ridge, 0.35);
+      if (detail > 1) bar(out, 'tile', f, line[i].map((v, j) => v + (j === 1 ? ridge : 0)), line[i + 1].map((v, j) => v + (j === 1 ? ridge : 0)), ridge * 0.72, 0.12, c.rib, 0.02);
+    }
     if (detail > 1) {
-      bar(out, 'tile', f, [-half, o.yR + ridge, 0], [half, o.yR + ridge, 0], ridge * 0.72, 0.12, c.rib, 0.02);
-      for (const e of [-1, 1]) ornament(out, f, [e * half, o.yR, 0], e, horn, detail, c.horn ?? c.ridge);
+      for (const e of [-1, 1]) ends(out, f, [e * half, o.yR, 0], e, horn, detail, c.horn ?? c.ridge);
     }
   }
   if (finial) finial(o.yR);
+}
+/**
+ * Round rafters under the eave of side k: square to the wall along it, and fanned out from the last metre before the
+ * corner column. h, d, y are the half length, distance and height of the wall plate.
+ */
+function poles(out, f, o, k, h, d, y, { gap, r, thick }, c) {
+  const L = o.half(k, 1),
+    n = Math.round((2 * L - 0.4) / gap),
+    turnIn = h - 0.9;
+  for (let i = 0; i < n; i++) {
+    const u = -L + 0.3 + (i / (n - 1)) * (2 * L - 0.6),
+      a = Math.abs(u),
+      v = a < turnIn ? u : Math.sign(u) * (turnIn + ((a - turnIn) / (L - turnIn)) * (h - turnIn)),
+      e = o.at(k, 1, u / L),
+      w = turn(k, v, y, d - 0.1),
+      l = Math.hypot(e[0] - w[0], e[2] - w[2]),
+      t = [(e[0] - w[0]) / l, 0, (e[2] - w[2]) / l],
+      b = [e[0] - t[0] * 0.05, e[1] - thick - r * 0.6, e[2] - t[2] * 0.05],
+      m = [w[0], w[1] - r, w[2]];
+    const ring = (p, s) => range(6).map((j) => { const g = (j * Math.PI) / 3; return [p[0] - t[2] * Math.cos(g) * r * s, p[1] + Math.sin(g) * r * s, p[2] + t[0] * Math.cos(g) * r * s]; });
+    const [P, Q] = [ring(b, 1), ring(m, 1)];
+    for (const j of [3, 4, 5]) quad(out, 'paint', f, P[j], P[(j + 1) % 6], Q[(j + 1) % 6], Q[j], c.rafter);
+    quad(out, 'paint', f, P[0], P[1], P[2], P[3], c.tip);
+    quad(out, 'paint', f, P[3], P[4], P[5], P[0], c.tip);
+    quad(out, 'paint', f, P[1], P[0], Q[0], Q[1], c.rafter);
+    quad(out, 'paint', f, P[3], P[2], Q[2], Q[3], c.rafter);
+  }
 }
 /** Gable walls, verge ridges and barge boards of a hip-and-gable roof. */
 function gablet(out, f, o, detail, c, hip) {
@@ -308,7 +343,7 @@ export function bayWall(out, S, marks, kinds, y0, y1, detail, c, { sill = 1.1, l
     }
     const n = kind === 'open' ? 4 : leaves,
       w = (u1 - u0) / n;
-    if (kind === 'open') flat(out, 'dark', S, u0 + w, u1 - w, v0, v1, -0.1, c.deep ?? c.pane);
+    if (kind === 'open') flat(out, 'dark', S, u0, u1, v0, v1, -0.1, c.deep ?? c.pane);
     for (let j = 0; j < n; j++) {
       if (kind === 'open' && (j === 1 || j === 2)) continue;
       const p = u0 + w * j + 0.03,

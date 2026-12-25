@@ -1,0 +1,56 @@
+{
+  "source": {
+    "map": "https://qualla.com/_data/tiles/hd/20261127/g3/tnh.pmtiles",
+    "layer": "buildings",
+    "zoom": 15,
+    "ground": "https://qualla.com/_data/terrain/qualla-world/2026-10/g3/tnh.pmtiles",
+    "groundZoom": 13,
+    "attribution": "OpenStreetMap contributors (Protomaps); terrain per https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json",
+    "command": "node packages/worldgen/scripts/map-footprint-frame.mjs --center=51.445248,33.97833 --map=https://qualla.com/_data/tiles/hd/20261127/g3/tnh.pmtiles --ground=https://qualla.com/_data/terrain/qualla-world/2026-10/g3/tnh.pmtiles --terrain-package=https://qualla.com/_data/terrain/qualla-world/2026-10/terrain-package.g2-20261127.json --features=35184607384302 --anchor=51.445248,33.978330 --heading=197.04 --radius=160"
+  },
+  "frame": "Model metres: +Y up from the ground at the anchor; +X along heading (radians counterclockwise from east seen from above); placement rotation.y = heading.",
+  "anchor": [51.445248, 33.97833],
+  "heading": -2.844189,
+  "headingBasis": "197.04 deg counterclockwise from east",
+  "groundAtAnchor": 940.59,
+  "groundRelative": {
+    "min": -2.43,
+    "max": 2.34
+  },
+  "features": [
+    {
+      "id": "35184607384302",
+      "kind": "building",
+      "pieces": [
+        {
+          "tile": "15/21066/13092",
+          "crossesTileEdge": false,
+          "outline": [
+            [15.65, -0.68],
+            [15.66, 73.64],
+            [10.42, 73.85],
+            [4.17, 71.42],
+            [3.63, 65.55],
+            [-1.25, 64.58],
+            [-6.38, 62.74],
+            [-16.05, 57.97],
+            [-15.17, 1.01],
+            [-24.18, 0.83],
+            [-24.79, -43.64],
+            [-22.12, -46.44],
+            [16.89, -46.14],
+            [16.75, -29.61],
+            [34.37, -29.65],
+            [34.6, -0.83],
+            [15.65, -0.68]
+          ],
+          "holes": [],
+          "groundAtVertices": [
+            -0.3, 2.33, 2.34, 2.34, 2.34, 2.34, 2.34, 2.17, 0.31, 0.47, -1.03, -0.79, -2.43, -1.99,
+            -1.38, -0.58, -0.3
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -153,7 +153,7 @@ function dacheng(out, detail) {
   if (detail) around(f, U, V).forEach((S) => flat(out, 'paint', S, 0, S.length, 11.1, 12.15, 0, H.under));
   else body(out, f, U, V, 11, 13.8, up, ['', '', '', ''], 0, { ...H, wood: H.green });
   beams(out, f, U, V, [12.1, 13.05, 13.75], 1.9, detail, up, H, { two: false, step: 1.5 });
-  roof(out, f, { ...shape({ hx: 20.9, hz: 13.1, yE: 14.0, yR: 23.3, tx: 9.3, sag: 0.3, lift: 0.65, swing: 0.25 }), fine: true }, detail, { ...o, ridge: 0.8, horn: 2.6, wall: [U + 1.85, V + 1.85, 13.72] });
+  roof(out, f, { ...shape({ hx: 20.9, hz: 13.1, yE: 14.1, yR: 23.5, tx: 9.8, sag: 0.3, lift: 0.65, swing: 0.25 }), fine: true }, detail, { ...o, ridge: 0.8, horn: 2.6, wall: [U + 1.85, V + 1.85, 13.72] });
   // Boards: 大成殿 between the eaves, 万世师表 under the lower one.
   const A = around(f, U, V)[0],
     B = around(f, W, D)[0];
@@ -214,16 +214,16 @@ function dachengGate(out, detail) {
   const f = frame(-0.57, 100.94, 0),
     [tx, tz] = [14.6, 7.85],
     [W, D] = [12.2, 5.45],
-    F = 2.05,
-    [head, top] = [7.15, 8.15],
+    F = 1.65,
+    [head, top] = [6.85, 7.7],
     at = [marks(W, [4.7, 4.85, 5.1, 4.85, 4.7]), marks(D, [1, 1])],
     flights = [[-6.2, 1.75], [0, 1.75], [6.2, 1.75]];
   base(out, f, tx, tz, F, detail, G);
-  if (detail < 1) body(out, f, W, D, F, 9, at, ['', 'wall', '', 'wall'], 0, G);
+  if (detail < 1) body(out, f, W, D, F, 8.5, at, ['', 'wall', '', 'wall'], 0, G);
   else {
     for (const s of [1, -1]) {
       railRun(out, f, -tx + 0.25, tx - 0.25, s * (tz - 0.25), F, flights, detail, G, s < 0);
-      for (const [x, h] of flights) stair(out, f, x, h, s * tz, F, 0, detail, G, { run: 0.33, rise: 0.157, ramp: x ? h : 0.62, facing: s });
+      for (const [x, h] of flights) stair(out, f, x, h, s * tz, F, 0, detail, G, { run: 0.41, rise: 0.127, ramp: x ? h : 0.62, facing: s });
       // The end walls: red outside, yellow over a grey dado inside.
       const X0 = s * (W - 0.7),
         I = s > 0 ? side(f, [X0, -D + 0.1], [X0, D - 0.1]) : side(f, [X0, D - 0.1], [X0, -D + 0.1]);
@@ -231,21 +231,21 @@ function dachengGate(out, detail) {
       flat(out, 'stone', I, 0, 2 * D - 0.2, F, F + 1.35, 0.02, GREY);
       flat(out, 'plaster', I, 0, 2 * D - 0.2, F + 1.35, head, 0, YELLOW);
     }
-    doorWall(out, f, W - 0.68, 0, F, head, at[0].map((u) => Math.max(0, Math.min(2 * W - 1.36, u - 0.68))), (i) => ['wall', 'plank', 'open', 'plank', 'wall'][i], detail, { ...G, wall: G.leaf }, { h: 3.5 });
+    doorWall(out, f, W - 0.68, 0, F, head, at[0].map((u) => Math.max(0, Math.min(2 * W - 1.36, u - 0.68))), (i) => ['wall', 'plank', 'open', 'plank', 'wall'][i], detail, { ...G, wall: G.leaf }, { h: 3.4 });
     box(out, 'paint', f, [-W, head, -D], [W, head + 0.05, D], G.under, { bottom: true, top: false });
     colonnade(out, f, W, D, F, head, at, detail, G, { r: 0.33, sides: [0, 2], base: G.marble, corbel: GILT, corbelAt: { r: 1.35, h: 0.55 } });
   }
-  beams(out, f, W, D, [head, top, 9.05], 2.05, detail, at, G, { step: 1.45, two: false });
-  roof(out, f, { ...shape({ hx: 14.7, hz: 7.8, yE: 9.3, yR: 14.3, tx: 8.4, sag: 0.32, lift: 0.55, swing: 0.2 }), fine: true }, detail, { c: G, gap: 0.55, ridge: 0.62, hip: 0.38, horn: 1.75, rafters: 0.6, beasts: 5, thick: 0.38, cols: pick(detail, 1, 2, 2, 6), wall: [W + 2, D + 2, 9.02] });
+  beams(out, f, W, D, [head - 0.02, top, 8.45], 2.05, detail, at, G, { step: 1.45, two: false });
+  roof(out, f, { ...shape({ hx: 14.7, hz: 7.8, yE: 8.7, yR: 13.5, tx: 8.4, sag: 0.32, lift: 0.55, swing: 0.2 }), fine: true }, detail, { c: G, gap: 0.55, ridge: 0.62, hip: 0.38, horn: 1.75, rafters: 0.6, beasts: 5, thick: 0.38, cols: pick(detail, 1, 2, 2, 6), wall: [W + 2, D + 2, 8.42] });
   const S = around(f, W, D)[0];
-  board(out, S, W, 6.0, 1.35, 1.95, 0.2, detail, G);
-  if (detail > 2) strokes(out, S, W, 6.0, 1.95, 0.2, glyphs(['da', 'cheng', 'men'], 0, 1.72, 0.48, 0.03, 0.028), GILT);
+  board(out, S, W, 5.6, 1.35, 1.95, 0.2, detail, G);
+  if (detail > 2) strokes(out, S, W, 5.6, 1.95, 0.2, glyphs(['da', 'cheng', 'men'], 0, 1.72, 0.48, 0.03, 0.028), GILT);
 }
 function xianshiGate(out, detail) {
   const f = frame(-0.12, 150.5, 0),
     [W, D] = [6.4, 3.35],
     F = 0.3,
-    [head, top] = [4.1, 4.8],
+    [head, top] = [4.4, 5.05],
     at = [marks(W, [3.95, 4.85, 3.95]), marks(D, [1, 1])];
   base(out, f, 7.55, 4.55, F, detail, { ...X, stone: X.marble });
   // The paved slope down to the street.
@@ -253,19 +253,21 @@ function xianshiGate(out, detail) {
   quad(out, 'stone', f, [-6.9, 0.02, r1], [6.9, 0.02, r1], [6.9, F, r0], [-6.9, F, r0], X.pave);
   for (const s of [1, -1]) patch(out, 'stone', f, ...(s > 0 ? [[6.9, -0.3, r1], [6.9, -0.3, r0], [6.9, F, r0], [6.9, 0.02, r1]] : [[-6.9, -0.3, r0], [-6.9, -0.3, r1], [-6.9, 0.02, r1], [-6.9, F, r0]]), X.stone);
   quad(out, 'stone', f, [-6.9, -0.3, r1], [6.9, -0.3, r1], [6.9, 0.02, r1], [-6.9, 0.02, r1], X.stone);
-  if (detail < 1) body(out, f, W + 0.9, D, F, 5.8, at, ['', 'wall', '', 'wall'], 0, X);
+  if (detail < 1) body(out, f, W + 0.9, D, F, 5.9, at, ['', 'wall', '', 'wall'], 0, X);
   else {
     for (const s of [1, -1]) {
       // End walls between piers of cut stone, yellow over grey inside.
       const o = s * (W + 1.05),
         i = s * (W + 0.1);
-      box(out, 'plaster', f, [Math.min(o - s * 0.05, i), F, -D + 0.3], [Math.max(o - s * 0.05, i), 4.3, D - 0.3], X.wall);
+      // The wall stops short of the piers' inner face, which the flats below cover: two faces in one plane would open a slit.
+      const n = i + s * 0.1;
+      box(out, 'plaster', f, [Math.min(o - s * 0.05, n), F, -D + 0.3], [Math.max(o - s * 0.05, n), 4.5, D - 0.3], X.wall);
       for (const e of [1, -1]) {
         const [a, b] = e > 0 ? [D - 0.35, D + 0.42] : [-D - 0.42, -D + 0.35];
         box(out, 'stone', f, [Math.min(o, i), F, a], [Math.max(o, i), 4.0, b], BLOCK, { top: false });
         // The pier's sloping cap.
         const [p, q] = [Math.min(o, i), Math.max(o, i)];
-        for (const [z, y] of [[b, a]]) {
+        for (const [z, y] of [e > 0 ? [b, a] : [a, b]]) {
           patch(out, 'stone', f, [p, 4.0, z], [q, 4.0, z], [q, 4.35, y], [p, 4.35, y], GREY);
           patch(out, 'stone', f, [q, 4.0, z], [q, 4.0, y], [q, 4.35, y], [q, 4.35, y], GREY);
           patch(out, 'stone', f, [p, 4.0, y], [p, 4.0, z], [p, 4.35, y], [p, 4.35, y], GREY);
@@ -280,8 +282,8 @@ function xianshiGate(out, detail) {
     box(out, 'paint', f, [-W - 0.1, head, -D], [W + 0.1, head + 0.05, D], X.under, { bottom: true, top: false });
     colonnade(out, f, W, D, F, head, at, detail, X, { r: 0.27, sides: [0, 2], base: X.marble, corbel: X.gold, corbelAt: { r: 0.95, h: 0.42 } });
   }
-  beams(out, f, W, D, [head, top, 5.85], 1.75, detail, at, X, { step: 1.65, two: false });
-  topRoof(out, f, { hx: 8.35, hz: 5.45, yE: 6.1, yR: 8.75, gv: 5.4, sag: 0.3, lift: 0.5, swing: 0.25 }, detail, { c: X, gap: 0.42, ridge: 0.42, hip: 0.3, horn: 1.15, rafters: 0.5, beasts: 4, thick: 0.32, wall: [W + 1.7, D + 1.7, 5.82] });
+  beams(out, f, W, D, [head - 0.02, top, 5.95], 1.75, detail, at, X, { step: 1.65, two: false });
+  topRoof(out, f, { hx: 8.35, hz: 5.45, yE: 6.2, yR: 9.3, gv: 5.5, sag: 0.3, lift: 0.5, swing: 0.25 }, detail, { c: X, gap: 0.42, ridge: 0.5, hip: 0.3, horn: 1.2, rafters: 0.5, beasts: 4, thick: 0.32, wall: [W + 1.7, D + 1.7, 5.92] });
 }
 
 // --------------------------------------------------------------------------- the stele pavilions

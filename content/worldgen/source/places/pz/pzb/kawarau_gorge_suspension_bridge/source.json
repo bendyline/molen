@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.kawarau_gorge_suspension_bridge",
+  "kind": "static-structure",
+  "title": "Kawarau Gorge Suspension Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.kawarau_gorge_suspension_bridge",
+        "output": "assets/places/pz/pzb/kawarau_gorge_suspension_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:919d7aaa2a59a299c6d40d4d004de2ec0b3ab6f3d2f0b7452b4bc87a88433d43"
+      }
+    ],
+    "generators": [
+      {
+        "id": "kawarau_gorge_suspension_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

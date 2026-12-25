@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.sarawak_state_museum",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:f813cb346867802fc595289a91c6806eecbf6f4e5a2464b7f1bf02562f67d637",
+  "sourceHash": "sha256:04da3f664a6555560c6a218d6e72c1ed4661262afe5cc964aaffb1d868110334",
+  "runtimeHash": "sha256:e779ae2565c74a266bd9ab2949c2dec5635fb4536b5698b968cd9479424df878",
+  "captureReportHash": "sha256:bebe6b9cb7790cccaa4dede9f7a0dc250ed9b8a88298a4ed21e01335716c9147",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/east-end.png",
+      "shots/entrance-west.png",
+      "shots/entrance.png",
+      "shots/from-above.png",
+      "shots/lawn.png",
+      "shots/porch.png",
+      "shots/tugu-lawn.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 08, 09 and 16. Three shaped gables with finials, five windows on each floor of each range, grey quoins and window blocks, latticed top lights, pairs of small dormers, the arched pairs of the end wall and the porch dated 1891 agree in number and place, and the slate roof and white walls match the restored building of 01 and 16. The mouldings are now a lighter neutral grey.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=sarawak_state_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/east-end.png",
+      "medium-fi/entrance-west.png",
+      "medium-fi/entrance.png",
+      "medium-fi/from-above.png",
+      "medium-fi/lawn.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/tugu-lawn.png"
+    ],
+    "notes": "At noon and in late light the white walls, grey stone trim and dark slate roof stay apart, and window bars and quoins read from the street without shimmer. The four levels keep gables, dormers, porch and window rhythm; only bars and quoins are dropped with distance.",
+    "captureReportHash": "sha256:3f57e5bbd3dd2eeb02af89c0709aa71f9fb651c9b38f29f2bae404be3f212b1b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=sarawak_state_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Walls of 48.8 by 13.4 m are the published 160 by 44 feet; heights are solved on six photographs within about half a metre. Weaker: no open photograph shows the entrance side since the restoration that began in 2017, so its porch and blind arches follow pictures of 2011 to 2017 in today's colours, and the west end repeats the east end. The limitations say both."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:da149d967778e2d6936707d2d9bb92f8e598273d37f4f2aa66f1f915d963a8f2",
+    "notes": [
+      "In the World frames the museum stands level inside its loop of drive, with the lawn side and the dormers towards the open lawn and no road through it.",
+      "The World sheet was made before the refit and shows a plain cube before the entrance: it is the porch as the map draws it, about 4 m off. The widened cutout now clears it, and the plan shows it inside the green line.",
+      "The place check gives clear: 2 features cleared, 24 square metres left bare."
+    ]
+  }
+}

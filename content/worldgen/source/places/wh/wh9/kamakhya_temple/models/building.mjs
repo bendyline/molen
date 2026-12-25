@@ -32,7 +32,7 @@ const BRICK = rgb('a08c6d'),
   WHITE = rgb('e4dfd4'),
   ORANGE = rgb('c97f5c'),
   ORANGED = rgb('ad6546'),
-  BOAT = rgb('b98166'),
+  BOAT = rgb('b0806a'),
   PORCH = rgb('c56f3c'),
   RED = rgb('9c3f2b'),
   GOLD = rgb('d8a23c'),
@@ -41,7 +41,7 @@ const BRICK = rgb('a08c6d'),
   DARK = rgb('1a1310');
 
 /** Middle of the dome and of the hall with five cupolas. */
-const D = [0, -14.1],
+const D = [0, -13.5],
   P = [0, 5.5];
 const RAD = Math.PI / 180;
 
@@ -93,7 +93,7 @@ function turret(out, F, r, w, h, d, flag) {
 }
 
 /** The dome: a sixteen-sided beehive in brick courses, its stone and gold finial. */
-const DOME = [[3.3, 5.22], [5.7, 5.12], [7.6, 4.88], [9, 4.5], [10.3, 4.02], [11.4, 3.42], [12.3, 2.72], [12.9, 2.02], [13.35, 1.2]];
+const DOME = [[3.3, 4.85], [5.7, 4.78], [7.5, 4.58], [8.8, 4.26], [10, 3.72], [11, 3.1], [11.9, 2.32], [12.5, 1.66], [12.95, 1]];
 /** Rows of a banded dome from its outline: every course ends in a thin projecting edge. */
 function bands(outline, n, lip, d) {
   const y0 = outline[0][0],
@@ -139,7 +139,7 @@ function base(out, d) {
 }
 
 function dome(out, d) {
-  if (d === 0) turn(out, 'stone', D, [[-1.4, 6.35], [1, 6.2], [1.1, 5.95], [3.36, 6]], 12, STONE, { rotation: Math.PI / 12, capTop: true });
+  if (d === 0) turn(out, 'stone', D, [[-1.4, 6.35], [1, 6.2], [1.1, 5.95], [3.36, 6]], 10, STONE, { rotation: Math.PI / 10, capTop: true });
   else base(out, d);
   for (const { a, r, F, w } of PIERS) {
     if (a === 0) continue;
@@ -149,16 +149,16 @@ function dome(out, d) {
   }
   const n = pick(d, 10, 16, 16, 16);
   const rot = Math.PI / 16;
-  if (d === 0) turn(out, 'stone', D, [[3.3, 5.3], [7.6, 5.0], [10.3, 4.1], [12.3, 2.8], [13.4, 1.1]], n, BRICK, { rotation: rot });
+  if (d === 0) turn(out, 'stone', D, [[3.3, 4.9], [7.5, 4.65], [10, 3.8], [11.9, 2.4], [13, 0.95]], n, BRICK, { rotation: rot });
   else {
-    const list2 = bands(DOME, pick(d, 0, 6, 17, 21), pick(d, 0, 0.05, 0.1, 0.1), d);
+    const list2 = bands(DOME, pick(d, 0, 6, 17, 23), pick(d, 0, 0.05, 0.09, 0.09), d);
     // One colour for the courses, a darker one for the undersides.
     for (let j = 0; j + 1 < list2.length; j++) turn(out, 'stone', D, [list2[j], list2[j + 1]], n, d === 3 && j % 4 === 1 ? BRICKD : d === 3 && j % 4 >= 2 ? LIGHT : BRICK, { rotation: rot });
     if (d === 3) tileEnds(out, 'stone', D, list2, n, rot, 0.5, BRICKD);
   }
-  const s = d < 2 ? 6 : d === 2 ? 8 : 12;
-  turn(out, 'stone', D, d < 2 ? [[13.2, 1.05], [14.3, 0.75], [15.4, 0.4]] : [[13.25, 1.25], [13.42, 1.05], [13.5, 0.82], [13.95, 0.78], [14.3, 1.0], [14.42, 1.0], [14.5, 0.6], [14.8, 0.5], [15.02, 0.72], [15.12, 0.7], [15.2, 0.4], [15.45, 0.42], [15.62, 0.62], [15.7, 0.6], [15.92, 0.22]], s, BRICK);
-  finial(out, D, 15.8, 1.55, 0.24, d);
+  const s = pick(d, 5, 6, 8, 12);
+  turn(out, 'stone', D, d < 2 ? [[12.8, 1], [13.8, 0.7], [14.9, 0.38]] : [[12.85, 1.05], [13, 0.95], [13.1, 0.78], [13.5, 0.74], [13.82, 0.92], [13.94, 0.92], [14.02, 0.56], [14.3, 0.48], [14.5, 0.68], [14.6, 0.66], [14.68, 0.38], [14.92, 0.4], [15.08, 0.58], [15.16, 0.56], [15.36, 0.21]], s, BRICK);
+  finial(out, D, 15.25, 1.5, 0.23, d);
 }
 /** Pointed tile ends hanging along every projecting edge of a banded dome. */
 function tileEnds(out, slot, at, rows, n, rot, step, color) {
@@ -223,7 +223,7 @@ function cupola(out, at, y, r, h, sidesOf, gold, d) {
     rot = Math.PI / sidesOf + 0.2;
   if (d < 2) turn(out, 'roof', at, outline.filter((_, i) => (d ? i !== 1 : i % 5 === 0 || i === 3)), n, ORANGE, { rotation: rot });
   else {
-    const rows = bands(outline, r > 2 ? 10 : 7, r * 0.03 + 0.02, d);
+    const rows = bands(outline, d < 3 ? (r > 2 ? 10 : 7) : r > 2 ? 13 : 9, d < 3 ? r * 0.03 + 0.02 : r * 0.012 + 0.028, d);
     for (let j = 0; j + 1 < rows.length; j++) turn(out, 'roof', at, [rows[j], rows[j + 1]], n, d === 3 && j % 4 >= 1 && j % 4 < 3 ? ORANGED : ORANGE, { rotation: rot });
     if (d === 3) tileEnds(out, 'roof', at, rows, n, rot, r > 2 ? 0.34 : 0.26, ORANGE);
   }
@@ -232,8 +232,8 @@ function cupola(out, at, y, r, h, sidesOf, gold, d) {
 
 /** The square chamber beside the dome: walls, a lower roof with eaves arched up over the doors, a drum and the curved upper roof. */
 function chamber(out, d) {
-  const z0 = -8.9,
-    z1 = -2.9,
+  const z0 = -8.7,
+    z1 = -2.15,
     c = [0, (z0 + z1) / 2],
     a = 4.9,
     b = (z1 - z0) / 2;
@@ -266,7 +266,7 @@ function chamber(out, d) {
     y = 4.5,
     m = pick(d, 2, 4, 8, 12),
     rows = pick(d, 1, 3, 6, 9),
-    C = [0, -4.5];
+    C = [0, -4.85];
   box(out, 'roof', C[0] - h + 0.3, y, C[1] - h + 0.3, C[0] + h - 0.3, 6.1, C[1] + h - 0.3, ORANGED);
   for (const [k, F] of [facade(C, [1, 0]), facade(C, [0, -1]), facade(C, [-1, 0]), facade(C, [0, 1])].entries()) {
     const ridge = k % 2 ? 0.02 : 0.7,
@@ -277,7 +277,7 @@ function chamber(out, d) {
         eave = 6.3 - 1.0 * v * v,
         w = h + (ridge - h) * t,
         e = h + (off - h) * t;
-      return F.P(v * w, eave + (9.35 - eave) * Math.pow(t, 0.86), e);
+      return F.P(v * w, eave + (9.52 - eave) * Math.pow(t, 0.86), e);
     };
     for (let i = 0; i < m; i++) {
       for (let j = 0; j < rows; j++) quad4(out, 'roof', at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1), ORANGE);
@@ -293,11 +293,11 @@ function chamber(out, d) {
       arch(out, F, 0, y + 0.05, 0.62, 1.42, h - 0.3, d, 'roof', ORANGE, DARK, false);
     }
   }
-  finial(out, C, 9.25, 1.35, 0.26, d);
+  finial(out, C, 9.42, 1.15, 0.24, d);
 }
 
 /** An arched opening: a raised band, scalloped where `foils`, round a dark or coloured recess, on a facade at depth e. */
-function arch(out, F, u, y, w, h, e, d, slot, band, fill, foils = true) {
+function arch(out, F, u, y, w, h, e, d, slot, band, fill, foils = true, rim = 1.28) {
   const n = pick(d, 4, 4, 6, 12),
     s = h - w;
   const pts = (k, lobes) => {
@@ -315,9 +315,9 @@ function arch(out, F, u, y, w, h, e, d, slot, band, fill, foils = true) {
     p.push(F.P(u + w * k, y, off));
     return p;
   };
-  const outer = line(1.28, e + 0.07, foils && d === 3),
+  const outer = line(rim, e + 0.07, foils && d === 3),
     inner = line(1, e + 0.07, false),
-    back = line(1.28, e - 0.02, foils && d === 3),
+    back = line(rim, e - 0.02, foils && d === 3),
     deep = line(1, e + 0.02, false);
   for (let i = 0; i + 1 < outer.length; i++) {
     quad4(out, slot, inner[i], inner[i + 1], outer[i + 1], outer[i], band);
@@ -370,10 +370,10 @@ function porch(out, d) {
 
 /** The hall with five cupolas: dark stone below, ribbed cream plaster above, stone lattice windows, a rounded coping. */
 function fiveJewels(out, d) {
-  const [a, z0, z1, h] = [4.79, -3.0, 9.55, 4.36];
-  box(out, 'stone', -a, -1.4, z0, a, 1.76, z1, BASALT);
-  box(out, 'plaster', -a - 0.03, 1.76, z0, a + 0.03, h, z1 + 0.03, CREAM);
-  box(out, 'roof', -a + 0.5, h - 0.2, z0, a - 0.5, h + 0.04, z1 - 0.4, ORANGED);
+  const [a, z0, z1, h] = [4.98, -2.2, 9.55, 4.55];
+  box(out, 'stone', -a, -1.4, z0, a, 1.88, z1, BASALT);
+  box(out, 'plaster', -a - 0.03, 1.88, z0, a + 0.03, h, z1 + 0.03, CREAM);
+  box(out, 'roof', -a + 0.12, h - 0.2, z0 - 0.3, a - 0.12, h + 0.04, z1 - 0.3, ORANGED);
   const mid = (z0 + z1) / 2,
     half = (z1 - z0) / 2;
   for (const s of [-1, 1]) {
@@ -392,7 +392,7 @@ function fiveJewels(out, d) {
     }
     if (d > 1) {
       for (let i = 0; i < 5; i++) {
-        const u = -s * (-half + 3.1 + i * 2.05);
+        const u = -s * (-half + 2.75 + i * 1.95);
         flat(out, 'dark', F, u - 0.24, u + 0.24, 0.72, 1.82, 0.05, DARK);
         fbox(out, 'plaster', F, u - 0.32, u + 0.32, 0.62, 0.72, 0, 0.1, WHITE);
         fbox(out, 'plaster', F, u - 0.32, u + 0.32, 1.82, 1.92, 0, 0.1, WHITE, { bottom: true });
@@ -406,7 +406,7 @@ function fiveJewels(out, d) {
       const m = d === 3 ? 30 : 10;
       for (let i = 0; i <= m; i++) {
         const u = -half + 0.12 + (i * (2 * half - 0.24)) / m;
-        fbox(out, 'plaster', F, u - 0.05, u + 0.05, 2.1, h - 0.1, 0, 0.06, CREAM);
+        fbox(out, 'plaster', F, u - 0.04, u + 0.04, 2.1, h - 0.1, 0, 0.035, CREAM);
       }
       fbox(out, 'plaster', F, -half, half, 1.98, 2.1, 0, 0.09, WHITE, { bottom: true });
       for (const u of [-half + 0.35, -half * 0.36, half * 0.36, half - 0.35]) {
@@ -419,16 +419,20 @@ function fiveJewels(out, d) {
   const W = facade([0, z1], [1, 0]);
   flat(out, 'roof', W, -a, a, 1.8, h - 0.1, 0.05, PORCH);
   if (d) fbox(out, 'roof', W, -a - 0.1, a + 0.1, h - 0.1, h + 0.22, -0.4, 0.16, ORANGE, { bottom: true });
-  cupola(out, P, h - 0.05, 2.78, 5.1, 12, 2.0, d);
-  for (const [x, z] of [[-1, -1], [-1, 1], [1, 1], [1, -1]]) cupola(out, [P[0] + x * 3.36, P[1] + z * 2.76], h - 0.05, 1.3, 2.62, 8, 1.2, d);
+  cupola(out, P, h - 0.05, 2.78, 4.98, 12, 2.15, d);
+  for (const [x, z] of [[-1, -1], [-1, 1], [1, 1], [1, -1]]) cupola(out, [P[0] + x * 3.52, P[1] + z * 3.45 - 0.1], h - 0.05, 1.4, 2.78, 8, 1.1, d);
 }
 
-/** The long hall: bays round a rounded west end, each [kind, width]; mirrored on the south side. */
-const BAYS = [['pair', 1.1], ['tall', 0.8], ['door', 1.5], ['tall', 0.8], ['pair', 1.1], ['pair', 1.1], ['door', 1.75], ['pair', 1.15], ['pair', 1.05], ['big', 0.7]];
+/**
+ * The long hall: bays round a rounded west end, each [kind, width], their widths measured along the wall from the
+ * solved photograph; mirrored on the south side. The last is half of the bay on the axis.
+ */
+const BAYS = [['three', 2.95], ['tall', 1.2], ['door', 2.2], ['tall', 0.85], ['pair', 0.92], ['pair', 0.95], ['door', 2.35], ['wide', 1.35], ['pair', 0.95], ['big', 0.8]];
 const START = 9.5,
-  BEND = 12.6,
-  END = 20,
-  WIDE = 4.85;
+  BEND = 14.4,
+  END = 21.6,
+  WIDE = 5.02,
+  EAVE = 2.8;
 /** Points of the wall line: straight, then half an ellipse; t is the angle on the bend. */
 const bend = (o) => (t) => [-(WIDE + o) * Math.cos(t), BEND + (END + o - BEND) * Math.sin(t)];
 /** The north wall line cut at the bays' widths, from the start to the axis. */
@@ -452,9 +456,10 @@ const CUTS = (() => {
 })();
 
 function longHall(out, d) {
-  const north = d < 2 ? [CUTS[0], ...[2, 4, 6, 8].map((i) => CUTS[i]), CUTS.at(-1)] : CUTS;
+  // The bay on the axis is one flat face, so the line has no corner there.
+  const north = d < 2 ? [0, 2, 3, 6, 7, 9].map((i) => CUTS[i]) : CUTS.slice(0, -1);
   // Points from the north-east corner round the end to the south-east corner.
-  const ring = [...north, ...north.slice(0, -1).map(([x, z]) => [-x, z]).reverse()],
+  const ring = [...north, ...north.map(([x, z]) => [-x, z]).reverse()],
     n = ring.length;
   const norm = ring.map((p, i) => {
     const a = ring[Math.max(0, i - 1)],
@@ -471,24 +476,24 @@ function longHall(out, d) {
   };
   wall('stone', [[0.32, -1.4], [0.32, 0.12], [0.1, 0.13]], BASALT);
   wall('roof', [[0.1, 0.1], [0.1, 0.42], [0, 0.44]], RED);
-  wall('plaster', d > 1 ? [[0, 0.4], [0, 2.44], [0.1, 2.5], [0.1, 2.72]] : [[0, 0.4], [0, 2.72]], CREAM);
+  wall('plaster', d > 1 ? [[0, 0.4], [0, 2.52], [0.1, 2.58], [0.1, EAVE + 0.06]] : [[0, 0.4], [0, EAVE + 0.06]], CREAM);
   // The boat-shaped roof: every point of the eave climbs to its place on the ridge.
   const m = pick(d, 2, 3, 6, 9),
-    [rz0, rz1] = [8.3, 16.9],
+    [rz0, rz1] = [7.3, 17.7],
     turns = pick(d, 4, 6, 12, 22);
   const half = (o) => [[-(WIDE + o), START], [-(WIDE + o), (START + BEND) / 2], ...Array.from({ length: turns + 1 }, (_, i) => bend(o)((i / turns) * (Math.PI / 2)))].filter((_, i) => d > 1 || i !== 1);
   const whole = (o) => [...half(o), ...half(o).slice(0, -1).map(([x, z]) => [-x, z]).reverse()],
     eave = whole(0.42),
     inner = whole(-0.12),
     k = eave.length;
-  const ridgeAt = (z) => 6.42 + 0.3 * Math.pow((z - rz0) / (rz1 - rz0), 2);
+  const ridgeAt = (z) => 6.5 + 0.08 * Math.pow((z - rz0) / (rz1 - rz0), 2);
   const P3 = (i, j) => {
     const [x, z] = eave[i],
       s = j / m,
-      rz = rz0 + (rz1 - rz0) * Math.min(1, Math.max(0, (z - START) / 8.2)),
+      rz = rz0 + (rz1 - rz0) * Math.min(1, Math.max(0, (z - START) / 9.6)),
       top = ridgeAt(rz),
-      y0 = 2.66;
-    return [x * (1 - s), y0 + (top - y0) * (1 - Math.pow(1 - s, 1.3)), z + (rz - z) * s];
+      y0 = EAVE;
+    return [x * (1 - s), y0 + (top - y0) * (1 - Math.pow(1 - s, 1.36)), z + (rz - z) * s];
   };
   for (let i = 0; i + 1 < k; i++) {
     for (let j = 0; j < m; j++) {
@@ -498,12 +503,14 @@ function longHall(out, d) {
     }
     const [p, q] = [P3(i, 0), P3(i + 1, 0)],
       lower = (v, g) => [v[0], v[1] - g, v[2]];
-    quad4(out, 'gold', lower(p, 0.12), lower(q, 0.12), q, p, d > 1 ? GOLD : BOAT);
-    if (d) quad4(out, 'plaster', [inner[i][0], 2.56, inner[i][1]], [inner[i + 1][0], 2.56, inner[i + 1][1]], lower(q, 0.12), lower(p, 0.12), CREAM);
+    // A thin red edge with a gilded cord along its foot.
+    quad4(out, 'roof', lower(p, d > 1 ? 0.075 : 0.1), lower(q, d > 1 ? 0.075 : 0.1), q, p, RED);
+    if (d > 1) quad4(out, 'gold', lower(p, 0.1), lower(q, 0.1), lower(q, 0.075), lower(p, 0.075), GOLD);
+    if (d) quad4(out, 'plaster', [inner[i][0], EAVE - 0.1, inner[i][1]], [inner[i + 1][0], EAVE - 0.1, inner[i + 1][1]], lower(q, 0.1), lower(p, 0.1), CREAM);
   }
   // East end of the roof, standing on the flat hall.
   const cap = [...Array.from({ length: m + 1 }, (_, j) => P3(0, j)), ...Array.from({ length: m }, (_, j) => P3(k - 1, m - 1 - j))];
-  for (let i = 0; i + 1 < cap.length; i++) tri(out, 'roof', [0, 2.66, 9.4], cap[i], cap[i + 1], ORANGED);
+  for (let i = 0; i + 1 < cap.length; i++) tri(out, 'roof', [0, EAVE, 9.4], cap[i], cap[i + 1], ORANGED);
   if (d) {
     // Ridge band and the gilded beast at its west end.
     const parts = pick(d, 0, 2, 5, 8);
@@ -527,12 +534,16 @@ function longHall(out, d) {
     for (const s of [-1, 1]) for (const i of [2, 6]) {
       const [p, q] = [CUTS[i], CUTS[i + 1]];
       const F = s < 0 ? wallFace(p, q) : wallFace([-q[0], q[1]], [-p[0], p[1]]);
-      flat(out, 'dark', F, F.length * 0.25, F.length * 0.75, 0.15, 2.0, 0.03 + (d ? 0 : 0.2), DARK);
+      flat(out, 'dark', F, F.length * 0.25, F.length * 0.75, 0.15, 2.1, 0.03 + (d ? 0 : 0.2), DARK);
     }
     return;
   }
   for (const s of [-1, 1])
     BAYS.forEach(([kind], i) => {
+      if (kind === 'big') {
+        if (s < 0) bay(out, wallFace(CUTS[i], [-CUTS[i][0], CUTS[i][1]]), -CUTS[i][0], kind, d, s, i);
+        return;
+      }
       const [p, q] = [CUTS[i], CUTS[i + 1]];
       const F = s < 0 ? wallFace(p, q) : wallFace([-q[0], q[1]], [-p[0], p[1]]),
         u = F.length / 2;
@@ -540,30 +551,42 @@ function longHall(out, d) {
     });
 }
 
-/** One bay of the long hall's wall: a door, a tall niche, a pair of niches one over the other or the figure at the end. */
+/** One bay of the long hall's wall: a door, a tall niche, niches one over the other or the large figure on the axis. */
 function bay(out, F, u, kind, d, s, i) {
-  const niche = (y, w, h) => {
-    arch(out, F, u, y, w, h, 0.02, d, 'gold', GOLD, RED);
-    if (d === 3) figure(out, 'stone', F, u, y + 0.05, h * 0.86, 0.04, STATUE, d, 0.16, i % 2 > 0);
-    else fbox(out, 'stone', F, u - w * 0.45, u + w * 0.45, y, y + h * 0.8, 0.02, 0.12, STATUE);
+  const niche = (y, w, h, at = u) => {
+    arch(out, F, at, y, w, h, 0.02, d, 'gold', GOLD, RED);
+    if (d === 3) figure(out, 'stone', F, at, y + 0.04, h * 0.84, 0.04, STATUE, d, 0.07, i % 2 > 0);
+    else fbox(out, 'stone', F, at - w * 0.45, at + w * 0.45, y, y + h * 0.8, 0.02, 0.09, STATUE);
   };
-  for (const e of [0.02, F.length - 0.02]) fbox(out, 'plaster', F, e - 0.07, e + 0.07, 0.42, 2.46, -0.05, 0.06, WHITE);
+  const rosette = (at, y) => fan(out, 'gold', Array.from({ length: 10 }, (_, k) => F.P(at + 0.14 * Math.cos((k / 10) * 2 * Math.PI), y + 0.14 * Math.sin((k / 10) * 2 * Math.PI), 0.04)), GOLD);
+  for (const e of [0.02, F.length - 0.02]) fbox(out, 'plaster', F, e - 0.05, e + 0.05, 0.42, 2.54, -0.05, 0.03, CREAM);
   if (kind === 'pair') {
-    niche(0.55, 0.2, 0.78);
-    niche(1.6, 0.18, 0.62);
-    if (d === 3) for (const y of [0.48, 1.44, 2.38]) fbox(out, 'plaster', F, 0.12, F.length - 0.12, y, y + 0.05, 0, 0.05, WHITE);
-  } else if (kind === 'tall') niche(0.62, 0.2, 1.5);
-  else if (kind === 'big') return niche(0.6, 0.27, 1.45);
-  else {
+    niche(0.42, 0.18, 0.86);
+    niche(1.62, 0.17, 0.66);
+    if (d === 3) for (const y of [0.34, 1.43, 2.42]) fbox(out, 'plaster', F, 0.12, F.length - 0.12, y, y + 0.04, 0, 0.03, CREAM);
+  } else if (kind === 'wide') {
+    niche(0.4, 0.28, 0.92);
+    niche(1.62, 0.24, 0.68);
+    if (d === 3) for (const y of [0.32, 1.46, 2.46]) fbox(out, 'plaster', F, 0.14, F.length - 0.14, y, y + 0.04, 0, 0.03, CREAM);
+  } else if (kind === 'three') {
+    // Beside the older hall: two niches below and a small one over the space between them.
+    niche(0.5, 0.2, 0.92, u);
+    niche(0.42, 0.18, 0.86, u - s * 1);
+    niche(1.72, 0.13, 0.5, u - s * 0.45);
+  } else if (kind === 'tall') niche(0.46, 0.21, 1.62);
+  else if (kind === 'big') {
+    niche(0.5, 0.42, 1.36);
+    if (d === 3) for (const e of [-1, 1]) rosette(u + e * 0.36, 2.38);
+  } else {
     // Door: gold scalloped arch on short columns, makara heads at its feet, two rosettes above.
-    arch(out, F, u, 0.12, 0.44, 1.9, 0.06, d, 'gold', GOLD, DARK);
+    arch(out, F, u, 0.12, 0.62, 2.02, 0.06, d, 'gold', GOLD, DARK, true, 1.17);
     for (const e of [-1, 1]) {
-      const c = F.P(u + e * 0.56, 0, 0.16);
-      turn(out, 'roof', [c[0], c[2]], d === 3 ? [[0.1, 0.15], [0.3, 0.15], [0.34, 0.1], [1.15, 0.09], [1.2, 0.14], [1.32, 0.15]] : [[0.1, 0.12], [1.32, 0.12]], d === 3 ? 8 : 4, RED);
-      rod(out, 'stone', F.P(u + e * 0.5, 1.36, 0.14), F.P(u + e * 0.82, 1.5, 0.16), 0.13, 0.08, STATUE, d === 3 ? 6 : 4);
+      const c = F.P(u + e * 0.76, 0, 0.12);
+      turn(out, 'roof', [c[0], c[2]], d === 3 ? [[0.1, 0.14], [0.34, 0.14], [0.38, 0.1], [1.4, 0.09], [1.46, 0.13], [1.62, 0.14]] : [[0.1, 0.12], [1.62, 0.12]], d === 3 ? 8 : 4, RED);
+      rod(out, 'stone', F.P(u + e * 0.7, 1.68, 0.12), F.P(u + e * 0.98, 1.76, 0.14), 0.11, 0.07, STATUE, d === 3 ? 6 : 4);
       if (d === 3) {
-        rod(out, 'stone', F.P(u + e * 0.8, 1.48, 0.16), F.P(u + e * 0.86, 1.72, 0.16), 0.07, 0.03, STATUE, 5);
-        fan(out, 'gold', Array.from({ length: 10 }, (_, k) => F.P(u + e * 0.52 + 0.13 * Math.cos((k / 10) * 2 * Math.PI), 2.16 + 0.13 * Math.sin((k / 10) * 2 * Math.PI), 0.04)), GOLD);
+        rod(out, 'stone', F.P(u + e * 0.74, 1.72, 0.12), F.P(u + e * 0.8, 1.98, 0.13), 0.09, 0.04, STATUE, 5);
+        rosette(u + e * 0.64, 2.42);
       }
     }
   }

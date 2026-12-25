@@ -1,0 +1,57 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.imperial_ancestral_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e93ea5d1f6552bba53ca84f94052a8121cc3bba9a79ffc7fcc19649c5435f91a",
+  "sourceHash": "sha256:f8c2c5350dcc4e126fe1813e03a10f9adc2bd9ee9b2f423f50a48c2115c76da2",
+  "runtimeHash": "sha256:76d3fc376c60fb7624258a19156c9e28b2cc68d03bdf00ec4575ea94eb807262",
+  "captureReportHash": "sha256:2e078e8e3f375e8ff7f92c42bc12ba22c8f1e58bb75d5884d750d2931c874811",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/main-hall.png",
+      "shots/halberd-gate.png",
+      "shots/rear-hall.png",
+      "shots/stairs.png",
+      "shots/terrace-corner.png",
+      "shots/air.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_2.png"
+    ],
+    "notes": "Compared with frontal and oblique photographs of the great hall, the Halberd Gate, the Middle Hall and the terraces. The great hall has eleven bays of red lattice doors, two eaves with the name board between them, and three marble tiers with three flights; the Halberd Gate has five bays with three studded doors and three flights; the nine-bay halls behind have lattice lights over their doors. Yellow tiles, red joinery and blue-green beams agree, and roof and eaves proportions are within about 5 percent of the photographs. Weaker: brackets are fewer and larger than the real ones, and lattice and marble carving are simplified.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=imperial_ancestral_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street and block distance the great hall with its double roof on white terraces reads clearly at noon and in late light, with the two halls behind and the gate in front. The street level now shows plain tiled roofs without the pale streaks of the last landing. The district level turns the flights into ramps, and the lowest level keeps roofs, walls and terraces only.",
+    "captureReportHash": "sha256:c77fefbe25e2a8eace077cd40fb965d5a81027d89310c2a2198045c7ae5ba9ca",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=imperial_ancestral_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The size of the great hall, 68.2 by 30.2 m, its height of 32.46 m and the 3.46 m of its three tiers are published; outlines are mapped. The other heights are measured in frontal photographs, and the Rear Hall takes its height from the Middle Hall. The rear walls and the low terrace of the Middle Hall are not shown by any open photograph; the facts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:0d3a24a96e8e74e997a68dcf54b3a240d2c3422564db8015687efe0d8d3c967e",
+    "notes": [
+      "Four halls stand on their mapped outlines on one axis; the front looks south to the Halberd Gate.",
+      "The place check is ok: level ground, no bared footing, and 11 m² of cleared ground left bare.",
+      "Twelve neighbours of unknown height, the nearest the two long side halls 3 m away, are left to the map. No photograph of the finished model on the real ground was available."
+    ]
+  }
+}

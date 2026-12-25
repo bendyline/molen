@@ -9,10 +9,10 @@ A Tang timber hall of 857 facing west from a high terrace: seven bays of red-bro
 - Columns 5.0 m, eaves at 7.9 m, ridge at 13 m over the terrace, ridge about 16 m long, middle bays 5.04 m and end bays 4.4 m wide: scaled from photographs by the width of the hall (https://commons.wikimedia.org/wiki/File:Wutai_Foguang_Si_2013.08.28_10-47-12.jpg)
 - Eaves 41.9 m long, from the mapped outline (https://www.openstreetmap.org/#map=19/38.86910/113.38780)
 - Manjusri Hall: built 1137, seven bays by four, platform 0.83 m, three doors in front and one behind (https://en.wikipedia.org/wiki/Foguang_Temple)
-- Manjusri Hall: heights of the wall (4.4 m), eaves (7 m) and ridge (11.6 m) and widths of the bays, scaled from the front view and the mapped outline (32.5 by 21.2 m) (https://commons.wikimedia.org/wiki/File:Manjusri_Hall.JPG)
+- Manjusri Hall: heights of the wall (4.4 m), eaves (7 m) and ridge (11.6 m in the middle, half a metre more at its ends) and widths of the bays, scaled from the front view and the mapped outline (32.5 by 21.2 m) (https://commons.wikimedia.org/wiki/File:Manjusri_Hall.JPG)
 - Zushi Pagoda about 6 m high, six-sided, two storeys; pillar of 857 3.24 m high (https://en.wikipedia.org/wiki/Foguang_Temple)
 - Proportions of the Zushi Pagoda (https://commons.wikimedia.org/wiki/File:%E4%BD%9B%E5%85%89%E5%AF%BA%E7%A5%96%E5%B8%88%E5%A1%94%E4%BE%A7%E9%9D%A2.jpg)
-- Arched rooms, their windows and passage, and the steps between the first and the middle court, scaled from the view past the pillar of 877 (https://commons.wikimedia.org/wiki/File:Wutai_Foguang_Si_2013.08.28_10-47-12.jpg)
+- Arched rooms, their windows and passage, and the steps and openwork parapets between the first and the middle court, scaled from the view past the pillar of 877 (https://commons.wikimedia.org/wiki/File:Wutai_Foguang_Si_2013.08.28_10-47-12.jpg)
 
 ## References
 
@@ -35,5 +35,6 @@ A Tang timber hall of 857 facing west from a high terrace: seven bays of red-bro
 - The levels of the three terraces are estimated from one photograph and the ground tiles.
 - The Zushi Pagoda is not mapped; it stands south of the hall as published, its exact place is estimated.
 - The stair inside the passage ends in the dark and does not reach the terrace.
+- The whitewashed panels in the end bays of the Manjusri Hall are partly hidden by trees in the photograph; their size is estimated.
 - Gate, side courts, the other rooms at the foot of the terrace and the old pines are left to the map.
 - Name boards carry no lettering.

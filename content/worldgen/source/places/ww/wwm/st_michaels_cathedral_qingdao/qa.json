@@ -1,0 +1,61 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.st_michaels_cathedral_qingdao",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:178b4ed6dbfa1d679342a0b79e450503c2a1e1a56fe92c7d05b0101fb39b76f2",
+  "sourceHash": "sha256:54947b845298dbdc03b045c21995e1cf75955cd991c3e3e13e576ff6656ba4d9",
+  "runtimeHash": "sha256:b90b2ded777ec5a67ac24f212b23fcb0252d18268e442af80914b153b74b5b99",
+  "captureReportHash": "sha256:9173f1d6edaa6f45e260b570ebc63da35799ff1899f5312adaa7f302c409aee7",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/front.png",
+      "shots/front-low.png",
+      "shots/portal.png",
+      "shots/towers.png",
+      "shots/flank.png",
+      "shots/transept.png",
+      "shots/back.png",
+      "shots/back-corner.png",
+      "shots/air.png",
+      "shots/air-back.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_2.png"
+    ],
+    "notes": "Compared with the frontal photograph and with same-camera renders of four others (views from the south-west, the west flank and the air). Both towers with their red pyramid roofs, the balustrade and arcade between them, the rose window, the three portals, the rhythm of single and triple lights along the flank, the transept gables, the sacristies and the round baptistery stand where the photographs have them. The grey granite, the ochre roughcast panels with toothed friezes and the red tiles agree. Weaker: the towers are about half a metre deeper than three photographs suggest, and the granite joints and portal carving are simplified.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=st_michaels_cathedral_qingdao --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "From the street and the block the twin towers, red roofs and ochre panels in grey stone read clearly at noon and in late light. The street and district levels keep the gables, the light openings and the baptistery; the lowest level keeps both spires and the cross plan, which is what is seen at skyline distance.",
+    "captureReportHash": "sha256:d345aaa3f3c7f0113e025f17307271b8548b0b2dfd48730811b25005d1c58cd9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=st_michaels_cathedral_qingdao"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Length, transept width, the 18 m and 56 m heights and the consecration year are published. Heights of the storeys and positions of the lights come from the frontal photograph on the mapped width and seven photographs with fitted cameras, checked against known corners. The east flank repeats the west because an annexe hides it, and the model ends at 64.6 m against the published 65.9 m; the facts state both."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:e243855d4476cee129dbafe3dd47e2a91192db60e9122dbfc25828496b1a517d",
+    "notes": [
+      "The church faces south-west over its square on its mapped outline, on level ground, with no bared footing.",
+      "The place check is ok but leaves 232 m² of the cleared outline bare: the mapped transepts and sacristies are wider than the published 37.6 m, and photographs show lawn there.",
+      "One neighbour of unknown height, a 264 m² church building, stands 6 m away and is not touched. No photograph of the finished model on the real ground was available."
+    ]
+  }
+}

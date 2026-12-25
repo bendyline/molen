@@ -20,6 +20,7 @@ export const surfaces = {
   brick: { slot: 'wall', graph: 'brick', roughness: 0.93 },
   trim: { slot: 'trim', graph: 'stone_marble', roughness: 0.8 },
   roof: { slot: 'roof', graph: 'tile_glazed', roughness: 0.6 },
+  slates: { slot: 'roof', graph: 'slate', roughness: 0.9 },
   stone: { slot: 'foundation', graph: 'stone_granite', roughness: 0.9 },
   window: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.55 },
   paint: { slot: 'door', graph: 'metal_painted', roughness: 0.5 },
@@ -33,10 +34,11 @@ const BRICK = rgb('a9a69e'),
   STONE = rgb('b3aa9c'),
   STONE2 = rgb('a2998b'),
   SPIRE = rgb('b4b0a8'),
-  RED = rgb('a8332c'),
-  RED2 = rgb('8a2722'),
-  LOUVRE = rgb('9c3a30'),
-  SLAT = rgb('5c2019'),
+  RED = rgb('a14a43'),
+  RED2 = rgb('863b36'),
+  LOUVRE = rgb('8f4640'),
+  LOUVRE_FAR = rgb('7a3c37'),
+  SLAT = rgb('47211e'),
   GLASS = rgb('3c4a52'),
   LEAD = rgb('5e6a5c'),
   SLATE = rgb('6f7577'),
@@ -186,28 +188,40 @@ function tower(out, m, detail) {
     hz = (FRONT - BACK) / 2,
     f = frame(m, zc, 0),
     W = around(f, h, hz),
-    T = 23.2;
+    T = 23.2,
+    louvre = detail > 1 ? LOUVRE : LOUVRE_FAR,
+    // The free flank lies back between its two corner buttresses, above a sloping sill.
+    free = m < 0 ? 3 : 1,
+    back = detail > 1 ? 0.7 : 0,
+    plain = W[free];
+  if (back) W[free] = around(f, h - back, hz)[free];
   if (detail < 1) {
     box(out, 'brick', f, [-h, -1.2, -hz], [h, T, hz], BRICK, { topColor: SLATE });
     for (const y of [9.05, 16.1]) {
       flat(out, 'trim', W[0], h - 1.7, h + 1.7, y, y + 3.6, 0.05, WHITE);
-      flat(out, 'window', W[0], h - 1.3, h + 1.3, y, y + 2.8, 0.1, LOUVRE);
+      flat(out, 'window', W[0], h - 1.3, h + 1.3, y, y + 2.8, 0.1, louvre);
     }
   } else {
-    W.forEach((S, k) => flat(out, 'brick', S, 0, S.length, k === 0 ? 8.2 : -1.2, T, 0, k ? SIDE : BRICK));
-    quad(out, 'roof', f, [-h, T, hz], [h, T, hz], [h, T, -hz], [-h, T, -hz], SLATE);
+    W.forEach((S, k) => flat(out, 'brick', S, 0, S.length, k === 0 ? 8.2 : back && k === free ? 8.8 : -1.2, T, 0, k ? SIDE : BRICK));
+    if (back) {
+      const L = plain.length;
+      flat(out, 'brick', plain, 0, L, -1.2, 8.0, 0, SIDE);
+      quad(out, 'brick', f, plain.q(0, 8.0, 0), plain.q(L, 8.0, 0), plain.q(L, 8.85, -back), plain.q(0, 8.85, -back), SIDE);
+    }
+    const [l, r] = [m < 0 ? h - back : h, m < 0 ? h : h - back];
+    quad(out, 'slates', f, [-l, T, hz], [r, T, hz], [r, T, -hz], [-l, T, -hz], SLATE);
   }
   // Gables on all four sides and the crossed roofs behind them.
   const gw = 2.1,
     [gy, ga] = [23.25, 27.45];
   for (const [k, S] of W.entries()) {
     const u = S.length / 2,
-      back = -(k % 2 ? h : hz),
+      far = -(k % 2 ? h : hz),
       c = k ? STONE : WHITE,
       P = (a, y, d) => S.q(u + a, y, d);
     patch(out, k ? 'brick' : 'trim', f, P(-gw, gy, -0.35), P(gw, gy, -0.35), P(0, ga, -0.35), P(0, ga, -0.35), k ? SIDE : WHITE);
-    quad(out, 'roof', f, P(gw, gy, -0.35), P(gw, gy, back), P(0, ga, back), P(0, ga, -0.35), SLATE);
-    quad(out, 'roof', f, P(-gw, gy, back), P(-gw, gy, -0.35), P(0, ga, -0.35), P(0, ga, back), SLATE);
+    quad(out, 'slates', f, P(gw, gy, -0.35), P(gw, gy, far), P(0, ga, far), P(0, ga, -0.35), SLATE);
+    quad(out, 'slates', f, P(-gw, gy, far), P(-gw, gy, -0.35), P(0, ga, -0.35), P(0, ga, far), SLATE);
     if (detail < 2) continue;
     gable(out, k ? 'stone' : 'trim', S, u, gw, gy, ga, 0.3, -0.42, -0.12, c, { leaves: detail > 2 ? (k ? 6 : 8) : 0, size: 0.3 });
     const s = 1.02;
@@ -252,24 +266,23 @@ function tower(out, m, detail) {
         slab(out, slot, S, -0.02, 2 * r + 0.02, 23.1, 23.28, 0, 0.12, c, { ends: false });
         slab(out, 'stone', S, 0, 2 * r, 21.7, 21.95, 0, 0.14, STONE, { ends: false });
         if (white) for (const y of [9.05, 16.1]) lancets(out, S, { u: r, n: 1, pitch: 1.02, half: 0.38, y0: y, spring: y + 2.55, y1: y + 4.25, d: 0.12 }, detail, { color: WHITE, panelSlot: 'brick', panel: BRICK2 });
-        for (const [y, d] of [[14.55, 0.12], [15.1, 0.1]]) slab(out, 'stone', S, 0, 2 * r, y, y + 0.14, 0, d, STONE, { ends: false });
+        if (k === 0) for (const [y, d] of [[14.55, 0.12], [15.1, 0.1]]) slab(out, 'stone', S, 0, 2 * r, y, y + 0.14, 0, d, STONE, { ends: false });
       });
     }
   if (detail < 1) return;
   // The storeys of the front, then of the free flank.
   const F = W[0];
-  for (const y of [9.05, 16.1]) lancets(out, F, { u: h, n: 3, pitch: 0.98, half: 0.29, y0: y, spring: y + 2.55, y1: y + 4.25 }, detail, { color: WHITE, panel: LOUVRE, louvre: SLAT });
+  for (const y of [9.05, 16.1]) lancets(out, F, { u: h, n: 3, pitch: 0.98, half: 0.29, y0: y, spring: y + 2.55, y1: y + 4.25 }, detail, { color: WHITE, panel: louvre, louvre: SLAT });
   slab(out, 'trim', F, 1.32, 2 * h - 1.32, 14.62, 15.06, 0, 0.08, WHITE, { ends: false });
   for (const [k, S] of W.entries()) {
     if (k === 0 || k === (m < 0 ? 1 : 3)) continue;
     const u = S.length / 2;
     if (k === 2) {
-      lancets(out, S, { u, n: 3, pitch: 0.98, half: 0.29, y0: 17.6, spring: 19.4, y1: 20.8 }, detail, { slot: 'stone', color: STONE, panel: LOUVRE, louvre: SLAT, lines: 6 });
+      lancets(out, S, { u, n: 3, pitch: 0.98, half: 0.29, y0: 17.6, spring: 19.4, y1: 20.8 }, detail, { slot: 'stone', color: STONE, panel: louvre, louvre: SLAT, lines: 6 });
       continue;
     }
-    sideWindow(out, S, u, { y0: 9.0, spring: 11.4, w: 1.15, rise: 1.9, foot: 11.9, apex: 15.0, glass: LOUVRE }, detail);
-    sideWindow(out, S, u, { y0: 16.4, spring: 18.4, w: 1.05, rise: 1.6, foot: 18.9, apex: 21.2, glass: LOUVRE }, detail);
-    if (detail > 1) slab(out, 'stone', S, 1.32, S.length - 1.32, 15.35, 15.6, 0, 0.1, STONE, { ends: false });
+    sideWindow(out, S, u, { y0: 9.0, spring: 11.4, w: 1.15, rise: 1.9, foot: 11.9, apex: 15.0, glass: louvre }, detail);
+    lancets(out, S, { u, n: 2, pitch: 1.0, half: 0.32, y0: 16.3, spring: 19.0, y1: 21.0 }, detail, { slot: 'stone', color: STONE, panel: louvre, louvre: SLAT });
   }
 }
 /** Gilt figure on a gable, one arm raised on the side `e`. */
@@ -368,8 +381,10 @@ function sideWindow(out, S, u, { y0, spring, w, rise, foot, apex, glass = GLASS 
     const c = { u: u + s * (l + 0.07), w: l * 0.92, y: spring - 0.15, rise: l * 1.7, n: detail > 2 ? 3 : 2 };
     fill(out, 'window', S, c, y0 + 0.08, 0.05, glass);
     if (detail > 2) {
-      const n = Math.round((c.y - y0) / 0.75);
-      for (let i = 1; i < n; i++) flat(out, 'window', S, c.u - c.w, c.u + c.w, y0 + 0.08 + ((c.y - y0) * i) / n - 0.025, y0 + 0.08 + ((c.y - y0) * i) / n + 0.025, 0.06, glass === GLASS ? LEAD : SLAT);
+      const lead = glass === GLASS,
+        n = Math.round((c.y - y0) / (lead ? 0.75 : 0.3)),
+        t = lead ? 0.025 : 0.045;
+      for (let i = 1; i < n; i++) flat(out, 'window', S, c.u - c.w, c.u + c.w, y0 + 0.08 + ((c.y - y0) * i) / n - t, y0 + 0.08 + ((c.y - y0) * i) / n + t, 0.06, lead ? LEAD : SLAT);
     }
   }
   slab(out, slot, S, u - 0.08, u + 0.08, y0, spring - 0.1, 0.03, 0.14, color, { bottom: false, top: false });
@@ -440,14 +455,14 @@ function nave(out, detail) {
   for (const s of [-1, 1]) {
     const q = [[s * e, y, za], [s * e, y, z0 + 0.3], [0, r, z0 + 0.3], [0, r, za]];
     if (s < 0) q.reverse();
-    quad(out, 'roof', O, ...q, SLATE);
+    quad(out, 'slates', O, ...q, SLATE);
     if (detail) quad(out, 'stone', O, ...(s > 0 ? [[X, y, z1], [X, y, z0], [e, y, z0], [e, y, z1]] : [[-e, y, z1], [-e, y, z0], [-X, y, z0], [-X, y, z1]]), STONE);
     // The inner face of the parapet.
     if (detail > 1) { const I = s < 0 ? east(-X + 0.33) : west(X - 0.33); const g = s < 0 ? [-z1, -z0] : [z0, z1]; flat(out, 'stone', I, ...g, y - 0.1, wallTop, 0, STONE2); }
   }
   patch(out, 'brick', O, [-e, y, za], [e, y, za], [0, r, za], [0, r, za], SIDE);
   patch(out, 'brick', O, [e, y, z0 + 0.3], [-e, y, z0 + 0.3], [0, r, z0 + 0.3], [0, r, z0 + 0.3], SIDE);
-  if (detail > 1) bar(out, 'roof', O, [0, r - 0.05, za], [0, r - 0.05, z0 + 0.3], 0.3, 0.22, RIDGE);
+  if (detail > 1) bar(out, 'slates', O, [0, r - 0.05, za], [0, r - 0.05, z0 + 0.3], 0.3, 0.22, RIDGE);
 }
 /** An arm with three-sided end: outline from the nave out, walls to y1, hipped roof with its ridge from `start`. */
 function arm(out, f, { half, straight, end, cut, start }, detail) {
@@ -479,15 +494,15 @@ function arm(out, f, { half, straight, end, cut, start }, detail) {
   const R = [0, yR, zr],
     B = [0, yR, start],
     q = pts.map(([a, b], i) => [a * 0.95, y, i % 5 ? b - 0.25 : b]);
-  quad(out, 'roof', f, q[1], q[0], B, R, SLATE);
-  patch(out, 'roof', f, q[2], q[1], R, R, SLATE);
-  patch(out, 'roof', f, q[3], q[2], R, R, SLATE);
-  patch(out, 'roof', f, q[4], q[3], R, R, SLATE);
-  quad(out, 'roof', f, q[5], q[4], R, B, SLATE);
+  quad(out, 'slates', f, q[1], q[0], B, R, SLATE);
+  patch(out, 'slates', f, q[2], q[1], R, R, SLATE);
+  patch(out, 'slates', f, q[3], q[2], R, R, SLATE);
+  patch(out, 'slates', f, q[4], q[3], R, R, SLATE);
+  quad(out, 'slates', f, q[5], q[4], R, B, SLATE);
   if (detail > 1) {
     // The gutter behind the parapet.
     for (let i = 0; i < 5; i++) quad(out, 'stone', f, [pts[i + 1][0], y + 0.02, pts[i + 1][1]], [pts[i][0], y + 0.02, pts[i][1]], [q[i][0], y + 0.02, q[i][2]], [q[i + 1][0], y + 0.02, q[i + 1][2]], STONE2);
-    bar(out, 'roof', f, [0, yR - 0.05, start], [0, yR - 0.05, zr], 0.26, 0.2, RIDGE);
+    bar(out, 'slates', f, [0, yR - 0.05, start], [0, yR - 0.05, zr], 0.26, 0.2, RIDGE);
     // Inner faces of the parapet.
     for (let i = 0; i < 5; i++) flat(out, 'stone', side(f, pts[i].map((v) => v * 0.985), pts[i + 1].map((v) => v * 0.985)), 0, Math.hypot(pts[i][0] - pts[i + 1][0], pts[i][1] - pts[i + 1][1]) * 0.985, y, y1, 0, STONE2);
   }
@@ -526,8 +541,8 @@ function chapels(out, pts, inner, detail, windows) {
   // Roof strips to the high walls.
   for (let i = 0; i + 1 < pts.length; i++) {
     const [a, b, c, d] = [pts[i], pts[i + 1], inner[i + 1], inner[i]];
-    tri(out, 'roof', [a[0], y, a[1]], [b[0], y, b[1]], [c[0], 7.6, c[1]], SLATE);
-    if (Math.hypot(c[0] - d[0], c[1] - d[1]) > 0.01) tri(out, 'roof', [a[0], y, a[1]], [c[0], 7.6, c[1]], [d[0], 7.6, d[1]], SLATE);
+    tri(out, 'slates', [a[0], y, a[1]], [b[0], y, b[1]], [c[0], 7.6, c[1]], SLATE);
+    if (Math.hypot(c[0] - d[0], c[1] - d[1]) > 0.01) tri(out, 'slates', [a[0], y, a[1]], [c[0], 7.6, c[1]], [d[0], 7.6, d[1]], SLATE);
   }
 }
 /** The low east aisle with three gabled doors. */
@@ -536,7 +551,7 @@ function eastAisle(out, detail) {
     S = east(x);
   flat(out, 'brick', S, -z1, -z0, -1.2, Y, 0, SIDE);
   flat(out, 'brick', south(z1), 8.9, x, -1.2, Y, 0, SIDE);
-  quad(out, 'roof', O, [x, Y - 0.5, z1], [x, Y - 0.5, z0], [8.9, 7.7, z0], [8.9, 7.7, z1], SLATE);
+  quad(out, 'slates', O, [x, Y - 0.5, z1], [x, Y - 0.5, z0], [8.9, 7.7, z0], [8.9, 7.7, z1], SLATE);
   patch(out, 'brick', O, [8.9, Y - 0.6, z1], [x, Y - 0.6, z1], [8.9, 7.7, z1], [8.9, 7.7, z1], SIDE);
   if (!detail) return;
   const n = 3,
@@ -614,12 +629,18 @@ function build(out, detail) {
   }
   arm(out, frame(0, 0, 0, [0, -1]), { half: 5.6, straight: 27.3, end: 30.8, cut: 2.5, start: 16 }, detail);
   chapels(out, [[8.5, -18.45], [8.5, -28.6], [3.05, -33.85], [-3.05, -33.85], [-8.5, -28.6], [-8.5, -18.45]], [[5.6, -18.45], [5.6, -27.3], [2.5, -30.8], [-2.5, -30.8], [-5.6, -27.3], [-5.6, -18.45]], detail, [3, 2, 2, 2, 3]);
+  // The strip of low roof between the choir's chapels and the end wall of the nave.
+  for (const s of [-1, 1]) {
+    const [A, B, C, D] = [[5.6, 7.6, -18.45], [8.5, 6.1, -18.45], [8.65, 6.65, -17.4], [5.6, 7.6, -17.4]].map(([x, y, z]) => [s * x, y, z]);
+    if (s > 0) quad(out, 'slates', O, D, C, B, A, SLATE);
+    else quad(out, 'slates', O, A, B, C, D, SLATE);
+  }
   eastAisle(out, detail);
   pavilion(out, -13.6, 36.55, detail);
   pavilion(out, 11.95, 36.2, detail);
 }
 
-const wrap = (draw, maxTriangles) => layered(outward(draw, { maxTriangles }), { over: ['brick', 'stone', 'roof', 'trim', 'paint', 'window'] });
+const wrap = (draw, maxTriangles) => layered(outward(draw, { maxTriangles }), { over: ['brick', 'stone', 'roof', 'slates', 'trim', 'paint', 'window'] });
 export const buildSkyline = wrap((out) => build(out, 0), 1000);
 export const buildDistrict = wrap((out) => build(out, 1), 4000);
 export const buildStreet = wrap((out) => build(out, 2), 16000);

@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.paphos_castle",
+  "kind": "static-structure",
+  "title": "Paphos Castle",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.paphos_castle",
+        "output": "assets/places/sw/swp/paphos_castle/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:eac1ec5662371ffdb304a3f3594cf8a65a20e7028ce3054b021d21df08e71616"
+      }
+    ],
+    "generators": [
+      {
+        "id": "paphos_castle",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

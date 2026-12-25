@@ -133,7 +133,7 @@ function canopy(out, detail) {
 
 const bars = (u, y = 6.45, w = 1.4, h = 0.85) => ({ u, y, w, h, kind: 'bars', frame: ['boards', BATTEN], bars: 6 });
 const shutter = (u, y, w, h, leaf = ['plaster', WHITE]) => ({ u, y, w, h, kind: 'shut', leaf, frame: ['boards', BLACK], frameWidth: 0.05 });
-const dark = (u) => shutter(u, 9.93, 1.32, 0.56, ['boards', rgb('4a423b')]); // brown board shutters, half behind the roof below
+const dark = (u) => shutter(u, 9.84, 1.32, 0.62, ['boards', rgb('4a423b')]); // brown board shutters, half behind the roof below
 const half = (u, y = 10.0) => ({ u, y, w: 1.42, h: 0.86, kind: 'half', frame: ['boards', BLACK], frameWidth: 0.07 });
 
 function hall(out, detail) {
@@ -147,7 +147,13 @@ function hall(out, detail) {
       [bars(0.4), bars(4.4)],
     ],
   }, detail, st);
-  skirt(out, f, { eave: [9.95, 9.05], wall: WALLS, top: WALLS, yE: 9.15, yT: 9.98, lift: 0.28, sag: 0.12, under: 0.12 }, detail, st);
+  // The roof below the second storey stops at the annex on the north and west sides.
+  const low = { yE: 9.02, yT: 9.82, lift: 0.28, sag: 0.12, under: 0.12 },
+    [X, Z] = WALLS,
+    c = (AZ[0] + AZ[1]) / 2;
+  skirt(out, f, { ...low, eave: [9.95, 9.05], wall: WALLS, top: WALLS, sides: [0, 1] }, detail, st);
+  skirt(out, f, { ...low, eave: [-8.4, 9.95, -9.05, 9.05], wall: [-X, X, -Z, Z], top: [-X, X, -Z, Z], sides: [2], open: 3 }, detail, st);
+  skirt(out, f, { ...low, eave: [-9.95, 9.95, c, 9.05], wall: [-X, X, c, Z], top: [-X, X, c, Z], sides: [3], open: 2 }, detail, st);
   storey(out, f, {
     walls: WALLS, y0: 9.4, y1: 12,
     openings: [
@@ -158,7 +164,7 @@ function hall(out, detail) {
     ],
   }, detail, st);
   // The great roof, ridge from west to east, and what shows of the third storey over it.
-  irimoya(out, f, { eave: [9.75, 8.85], wall: WALLS, yE: 11.75, yR: 16.8, gable: [5.5, 5.0], verge: 0.85, lift: 0.45, sag: 0.5, under: 0.16, ends: { beam: ['plaster', WHITE] }, ridge: { high: 0.46, fish: 0 } }, detail, st);
+  irimoya(out, f, { eave: [9.75, 8.85], wall: WALLS, yE: 11.6, yR: 16.8, gable: [5.5, 5.0], verge: 0.85, lift: 0.45, sag: 0.5, under: 0.16, ends: { beam: ['plaster', WHITE] }, ridge: { high: 0.46, fish: 0 } }, detail, st);
   // The dark window in each end gable.
   if (detail) for (const k of [1, 3]) {
     const F = sideOf(f, k);
@@ -210,9 +216,9 @@ function turret(out, detail) {
 function annex(out, detail) {
   const c = (AZ[0] + AZ[1]) / 2,
     F = sideOf(f, 3),
-    roof = { yE: 9.2, yT: 10.75, d: 4.1 };
+    roof = { yE: 9.02, yT: 10.85, d: 4.15 };
   storey(out, f, { walls: [AX, -8, AZ[0], AZ[1]], y0: BASE - 0.05, y1: 9.6, skirtTop: 7.42, sides: [0, 2, 3], openings: [[], [], [], [shutter(-4.05, 6.1, 1.05, 0.8)]] }, detail, st);
-  gable(out, F, { u: c, half: roof.d, y0: roof.yE, yR: roof.yT, back: 8.25, wall: -AX, over: 0.72, base: 9.2, boardHeight: 0.3, pendant: 0.6, sag: 0.25, flare: 0.12 }, detail, st);
+  gable(out, F, { u: c, half: roof.d, y0: roof.yE, yR: roof.yT, back: 8.25, wall: -AX, over: 0.55, base: 9.0, boardHeight: 0.3, pendant: 0.6, sag: 0.1, flare: 0.05 }, detail, st);
   // The boarded ceiling of its eaves on both long sides.
   if (detail) for (const k of [0, 2]) {
     const S = sideOf(f, k),
@@ -220,9 +226,19 @@ function annex(out, detail) {
       at = (x, y, z) => S.P(s * x, y, s * z),
       w = s > 0 ? AZ[1] : AZ[0],
       e = c + s * (roof.d - 0.08),
-      q = [at(AX - 0.6, 8.92, e), at(-8.25, 8.92, e), at(-8.25, 9.28, w), at(AX - 0.6, 9.28, w)];
+      q = [at(AX - 0.45, 8.76, e), at(-8.25, 8.76, e), at(-8.25, 8.76, w), at(AX - 0.45, 8.76, w)];
     quad4(out, 'under', ...(s > 0 ? q : q.reverse()), rgb('d8d5cc'));
-    if (detail === 3) for (let i = 0; i < 6; i++) { const x = -8.45 - i * 0.44; boxOn(out, st.wall, S, s * x - 0.09, s * x + 0.09, 8.76, 8.92, s * w + 0.05, s * e - 0.06, true); }
+    // The tiles' edge along the eaves, and the wall that closes the eaves under the verge.
+    const E = s * c + roof.d + 0.03;
+    face(out, [st.tileSlot, st.edge], S, Math.min(s * (AX - 0.5), s * -8.35), Math.max(s * (AX - 0.5), s * -8.35), roof.yE - 0.26, roof.yE + 0.02, E);
+    if (detail === 3) for (let i = 0; i < 6; i++) { const u = s * (-8.55 - i * 0.44); face(out, [st.rowSlot, st.dot], S, u - 0.11, u + 0.11, roof.yE - 0.13, roof.yE + 0.1, E + 0.02); }
+    const d = 0.45 - AX,
+      [i0, i1] = [F.P(w, 8.76, d), F.P(w, 9.62, d)],
+      [o0, o1] = [F.P(e, 8.76, d), F.P(e, 9.02, d)];
+    quad4(out, st.wall[0], ...(s > 0 ? [i0, o0, o1, i1] : [o0, i0, i1, o1]), st.wall[1]);
+    const [b0, b1] = [F.P(w, 8.76, -AX), F.P(w, 9.62, -AX)];
+    quad4(out, st.wall[0], ...(s > 0 ? [b0, i0, i1, b1] : [i0, b0, b1, i1]), st.wall[1]);
+    if (detail === 3) for (let i = 0; i < 6; i++) { const x = -8.45 - i * 0.44; boxOn(out, st.wall, S, s * x - 0.09, s * x + 0.09, 8.6, 8.76, s * w, s * e - 0.06, true); }
   }
 }
 
@@ -234,8 +250,9 @@ function corner(out, s, x0, x1, z0, z1, detail) {
     put = (look, ...q) => quad4(out, look[0], ...(s > 0 ? q.reverse() : q), look[1]);
   const north = (u, h, i = 0) => { const k = o + ((e - o) * (t - h)) / (t - b); return P(x0 + (x1 + k - x0) * u, h, z1 + k + i); },
     side = (u, h, i = 0) => { const k = o + ((e - o) * (t - h)) / (t - b); return P(x1 + k + i, h, z1 + k + (z0 - z1 - k) * u); };
-  put(st.boards, north(0, b), north(1, b), north(1, t), north(0, t));
-  put(st.boards, side(0, b), side(1, b), side(1, t), side(0, t));
+  const worn = ['boards', rgb('463d38')];
+  put(worn, north(0, b), north(1, b), north(1, t), north(0, t));
+  put(worn, side(0, b), side(1, b), side(1, t), side(0, t));
   put(st.batten, north(0, t), north(1, t), P(x1, t, z1), P(x0, t, z1));
   put(st.batten, side(0, t), side(1, t), P(x1, t, z0), P(x1, t, z1));
   put(st.boards, P(x0, b, z1), north(0, b), north(0, t), P(x0, t, z1));
@@ -244,7 +261,7 @@ function corner(out, s, x0, x1, z0, z1, detail) {
   put(st.dark, P(x1, b, z1), P(x1, b, z0), side(1, b), side(0, b));
   if (detail < 2) return;
   for (const [g, n] of [[north, Math.round((x1 - x0) / 0.75)], [side, Math.round((z1 - z0) / 0.75)]])
-    for (let i = 0; i <= n; i++) { const u = Math.min(0.97, Math.max(0.03, i / n)); put(st.batten, g(u - 0.025, b, 0.04), g(u + 0.025, b, 0.04), g(u + 0.025, t, 0.04), g(u - 0.025, t, 0.04)); }
+    for (let i = 0; i <= n; i++) { const u = Math.min(0.97, Math.max(0.03, i / n)); put(['boards', rgb('6a5e55')], g(u - 0.03, b, 0.04), g(u + 0.03, b, 0.04), g(u + 0.03, t, 0.04), g(u - 0.03, t, 0.04)); }
 }
 
 /**

@@ -3,9 +3,10 @@
  *
  * Frame (footprint.json): origin on the axis of the pagoda, +Z along the temple's axis to the gate in the south;
  * Y = 0 is the level of the lower courts. The pagoda's court stands 2 m higher. The pagoda: a base of two moulded
- * thrones with twice-recessed corners, a ring of 24 lotus petals, the great white vase 18.4 m across, thirteen rings, a
- * bronze canopy 9.7 m across with its fringe of 36 plates, and a gilt finial 50.9 m up. Sizes come from published
- * figures, the rest is scaled from photographs. Halls take their eaves from the mapped outlines (hall.mjs draws them); the
+ * thrones whose sides step back twice toward each corner, a ring of 24 lotus petals, the great white vase, thirteen
+ * rings, a bronze canopy 9.7 m across with its fringe of 36 plates, and a gilt finial 50.9 m up. Published figures and
+ * photographs disagree by a tenth about the vase (18.4 m, against 19 to 20 m beside the published height); it is drawn
+ * 19 m across. The plan of the thrones and the profile above them are measured in two photographs. Halls take their eaves from the mapped outlines (hall.mjs draws them); the
  * last hall stands between two low L-shaped wings.
  * Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
@@ -68,60 +69,62 @@ const G = frame(0, 0, 0);
 
 // ------------------------------------------------------------------------------------- the pagoda
 
-/** A square of half width w whose corners step back twice by s, counterclockwise from outside. */
-function redent(w, s) {
-  const a = w - s,
-    b = w - 2 * s;
-  const q = s ? [[w, b], [a, b], [a, a], [b, a], [b, w]] : [[w, w]];
+/**
+ * A square whose sides step back twice toward each corner, counterclockwise from outside: the middle of a side stands at
+ * w, the next stretches (each `s` long) at w - p and w - 2p. Without the first step (`once`) for a distant level.
+ */
+function redent(w, [s, p], once = false) {
+  const c = w - 2 * p,
+    b = c - 2 * s,
+    m = w - p;
+  const q = !s ? [[w, w]] : once ? [[w, b + s], [c, b + s], [c, c], [b + s, c], [b + s, w]] : [[w, b], [m, b], [m, b + s], [c, b + s], [c, c], [b + s, c], [b + s, m], [b, m], [b, w]];
   const turn = ([x, z], k) => (k === 0 ? [x, z] : k === 1 ? [-z, x] : k === 2 ? [-x, -z] : [z, -x]);
   const ring = [];
   for (let k = 0; k < 4; k++) for (const p of q) ring.push(turn(p, k));
   return ring.reverse();
 }
 /** Walls and ledges of a throne: a profile of [height, half width] drawn round the recessed square. */
-function throne(out, profile, s, color, slot = 'plaster') {
+function throne(out, profile, s, color, once = false) {
   for (let j = 0; j + 1 < profile.length; j++) {
     const [y0, w0, c] = profile[j],
       [y1, w1] = profile[j + 1],
-      A = redent(w0, s),
-      B = redent(w1, s);
+      A = redent(w0, s, once),
+      B = redent(w1, s, once);
     A.forEach((p, i) => {
       const n = (i + 1) % A.length;
-      quad4(out, slot, [p[0], y0, p[1]], [A[n][0], y0, A[n][1]], [B[n][0], y1, B[n][1]], [B[i][0], y1, B[i][1]], c ?? color);
+      quad4(out, 'plaster', [p[0], y0, p[1]], [A[n][0], y0, A[n][1]], [B[n][0], y1, B[n][1]], [B[i][0], y1, B[i][1]], c ?? color);
     });
   }
 }
-/** Small posts on the waist of a throne: at every corner and along the long faces. */
+/** Small posts on the waist of a throne, at both ends of every stretch of a side. */
 function pilasters(out, w, s, y0, y1, detail, scale = 1) {
   if (detail < 2) return;
   const ring = redent(w, s);
   ring.forEach((p, i) => {
     const S = side(G, p, ring[(i + 1) % ring.length]),
       L = S.length,
-      r = 0.17 * scale;
-    const list = L > 2.6 * s ? (detail === 3 ? [r, L * 0.2, L * 0.5, L * 0.8, L - r] : [r, L * 0.5, L - r]) : [r, L - r];
-    for (const u of list) {
+      r = 0.2 * scale;
+    if (L < 1.5 * s[1]) return;
+    for (const u of [r, L - r]) {
       if (detail < 3) {
         flat(out, 'plaster', S, u - r, u + r, y0, y1, 0.1, WHITE);
         continue;
       }
       slab(out, 'plaster', S, u - r, u + r, y0, y1, 0, 0.12 * scale, WHITE, { bottom: false, top: false });
-      if (L < 2.6 * s) continue;
-      for (const [v0, v1] of [[y0, y0 + 0.22 * scale], [y1 - 0.22 * scale, y1]]) slab(out, 'plaster', S, u - r * 1.35, u + r * 1.35, v0, v1, 0, 0.18 * scale, WHITE);
+      for (const [v0, v1] of [[y0, y0 + 0.22 * scale], [y1 - 0.22 * scale, y1]]) slab(out, 'plaster', S, u - r, u + r * 1.35, v0, v1, 0, 0.18 * scale, WHITE);
     }
   });
 }
-/** The iron lamps along the edge of the base. */
+/** The iron lamps along the edge of the base: at the corners of every step, and between them. */
 function lamps(out, w, s, y, detail) {
   if (detail < 2) return;
   const ring = redent(w, s);
   ring.forEach((p, i) => {
     const q = ring[(i + 1) % ring.length],
-      L = Math.hypot(q[0] - p[0], q[1] - p[1]),
-      n = L > 2.6 * s ? 6 : detail > 2 ? 1 : 0;
-    for (let j = 0; j < n; j++) {
-      const t = (j + 0.5) / n,
-        at = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+      L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (L < 1.5 * s[1]) return;
+    for (const t of L > 1.3 * s[0] ? [0.04, 0.5, 0.96] : detail > 2 ? [0.04, 0.5] : [0.3]) {
+      const at = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
       if (detail === 3) {
         lathe(out, 'bronze', at, [[y, 0.2, 0.2], [y + 0.12, 0.13, 0.13], [y + 0.22, 0.2, 0.2], [y + 0.52, 0.17, 0.17]], 4, IRON, { capTop: false, rotation: Math.PI / 4 });
         lathe(out, 'bronze', at, [[y + 0.5, 0.33, 0.33], [y + 0.72, 0.12, 0.12], [y + 0.95, 0.02, 0.02]], 4, IRON, { capTop: false, capBottom: true, rotation: Math.PI / 4 });
@@ -133,29 +136,29 @@ function lamps(out, w, s, y, detail) {
 function pagoda(out, detail) {
   const n = pick(detail, 10, 14, 16, 32),
     O = [0, 0],
-    s = 1.35;
+    s = [3.6, 0.78];
   const L = (list, color, sides = n, slot = 'plaster') => lathe(out, slot, O, list.map(([y, r]) => [y, r, r]), sides, color);
   // Guard wall, then the two thrones; each one a foot, a waist and a head that steps out.
   if (detail < 1) {
-    for (const [w, c, y0, y1] of [[14.1, 13.4, 1.8, 4.2], [12.2, 11.4, 4.2, 8.6], [11, 10.4, 8.6, 13.3]]) throne(out, [[y0, c], [y1, w - 0.6], [y1, 8]], 0, WHITE2);
+    for (const [w, c, y0, y1] of [[14.6, 14, 1.8, 4.2], [13.2, 12.4, 4.2, 9.2], [12, 11.3, 9.2, 14.2]]) throne(out, [[y0, c], [y1, w - 0.6], [y1, 7]], [0, 0], WHITE2);
   } else if (detail < 2) {
-    throne(out, [[1.8, 14.2], [4.2, 14.2], [4.2, 12], [7.6, 11.7], [8.6, 12.5], [8.6, 10.8], [12.2, 10.5], [13.3, 11.4], [13.3, 9]], s, WHITE2);
+    throne(out, [[1.8, 14.9], [4.2, 14.9], [4.2, 12.9], [8.2, 12.6], [9.2, 13.4], [9.2, 11.7], [13.1, 11.3], [14.2, 12.2], [14.2, 8.8]], s, WHITE2, true);
   } else if (detail < 3) {
-    throne(out, [[1.8, 14.2], [4.2, 14.2], [4.2, 12.4], [5.4, 12.4], [5.6, 11.6], [7.6, 11.6], [8.1, 12.5], [8.6, 12.5], [8.6, 11.3], [9.9, 11.2], [10.1, 10.4], [12.2, 10.4], [12.7, 11.4], [13.3, 11.4], [13.3, 9]], s, WHITE2);
-    pilasters(out, 11.6, s, 5.6, 7.6, detail);
-    pilasters(out, 10.4, s, 10.1, 12.2, detail);
-    lamps(out, 11.2, s, 13.26, detail);
+    throne(out, [[1.8, 14.9], [4.2, 14.9], [4.2, 13.2], [5.5, 13.2], [5.7, 12.5], [8.2, 12.5], [8.7, 13.4], [9.2, 13.4], [9.2, 12.1], [10.6, 12], [10.8, 11.2], [13.1, 11.2], [13.6, 12.2], [14.2, 12.2], [14.2, 8.8]], s, WHITE2);
+    pilasters(out, 12.5, s, 5.7, 8.2, detail);
+    pilasters(out, 11.2, s, 10.8, 13.1, detail);
+    lamps(out, 12, s, 14.16, detail);
   } else {
-    throne(out, [[1.8, 14.25], [4.0, 14.25], [4.0, 14.4], [4.2, 14.4], [4.2, 12.5]], s, WHITE2);
-    throne(out, [[4.2, 12.5], [4.65, 12.5], [4.65, 12.35], [5.0, 12.3], [5.25, 12.05], [5.4, 12.05], [5.4, 11.75], [5.6, 11.6], [7.35, 11.6], [7.5, 11.75], [7.5, 11.95], [7.7, 12.05], [7.95, 12.35], [8.05, 12.35], [8.05, 12.6], [8.55, 12.6], [8.6, 11.4]], s, WHITE2);
-    throne(out, [[8.6, 11.35], [9.05, 11.35], [9.05, 11.2], [9.4, 11.15], [9.7, 10.9], [9.85, 10.9], [9.85, 10.6], [10.05, 10.45], [12.0, 10.45], [12.15, 10.6], [12.15, 10.8], [12.35, 10.95], [12.6, 11.25], [12.7, 11.25], [12.7, 11.5, WHITE], [13.25, 11.5, WHITE], [13.3, 9]], s, WHITE2);
-    pilasters(out, 11.6, s, 5.6, 7.4, detail);
-    pilasters(out, 10.45, s, 10.05, 12.05, detail);
-    lamps(out, 11.2, s, 13.26, detail);
+    throne(out, [[1.8, 14.85], [4.0, 14.85], [4.0, 15], [4.2, 15], [4.2, 13.35]], s, WHITE2);
+    throne(out, [[4.2, 13.35], [4.7, 13.35], [4.7, 13.2], [5.1, 13.15], [5.4, 12.9], [5.6, 12.9], [5.6, 12.6], [5.8, 12.45], [7.9, 12.45], [8.05, 12.6], [8.05, 12.8], [8.3, 12.9], [8.55, 13.2], [8.65, 13.2], [8.65, 13.45], [9.15, 13.45], [9.2, 11.8]], s, WHITE2);
+    throne(out, [[9.2, 12.15], [9.7, 12.15], [9.7, 12], [10.1, 11.95], [10.4, 11.7], [10.6, 11.7], [10.6, 11.4], [10.8, 11.2], [12.85, 11.2], [13, 11.35], [13, 11.55], [13.2, 11.7], [13.5, 11.95], [13.6, 11.95], [13.6, 12.2, WHITE], [14.15, 12.2, WHITE], [14.2, 8.8]], s, WHITE2);
+    pilasters(out, 12.45, s, 5.8, 7.95, detail);
+    pilasters(out, 11.2, s, 10.8, 12.9, detail);
+    lamps(out, 11.95, s, 14.16, detail);
   }
   // The lotus: a flared drum behind, 24 swelling petals on it.
-  if (detail < 1) L([[13.25, 10.3], [14.9, 9.2], [16.3, 8.66], [24.6, 9.2], [26.3, 8.5], [27.1, 5.6]], WHITE);
-  else L([[13.25, 10.15], [14.1, 10.0], [14.9, 9.25]], WHITE2);
+  if (detail < 1) L([[14.15, 10.6], [16.2, 9.5], [17.8, 8.95], [26, 9.5], [27.8, 8.8], [28.6, 5.8]], WHITE);
+  else L([[14.15, 10.5], [15.2, 10.35], [16.2, 9.55]], WHITE2);
   if (detail > 1) {
     const m = detail === 3 ? 5 : 3,
       k = detail === 3 ? 4 : 2;
@@ -165,36 +168,36 @@ function pagoda(out, detail) {
           t = j / k,
           a = ((p + 0.5 + u * 0.49 * (1 - 0.3 * Math.pow(t, 3))) * 2 * Math.PI) / 24,
           bulge = 0.62 * Math.sqrt(Math.max(0, 1 - u * u)) * Math.sin(Math.PI * Math.min(1, 0.25 + t * 0.75)),
-          r = 10.12 - 0.85 * t + bulge;
-        return [r * Math.cos(a), 13.27 + 1.8 * t * (1 - 0.22 * u * u), -r * Math.sin(a)];
+          r = 10.46 - 0.88 * t + bulge;
+        return [r * Math.cos(a), 14.17 + 2.15 * t * (1 - 0.22 * u * u), -r * Math.sin(a)];
       };
       for (let i = 0; i < m; i++) for (let j = 0; j < k; j++) quad4(out, 'plaster', at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1), p % 3 ? WHITE : WHITE2);
     }
   }
   // Five rings, then the vase: widest near the shoulder.
-  const rings = detail > 1 ? [[14.7, 9.5], [14.95, 9.42], [14.95, 9.3], [15.25, 9.2], [15.25, 9.1], [15.55, 9.0], [15.55, 8.92], [15.9, 8.82], [15.9, 8.76], [16.3, 8.68]] : [[14.7, 9.5], [15.3, 9.05], [16.3, 8.68]];
+  const rings = detail > 1 ? [[16.0, 9.85], [16.35, 9.75], [16.35, 9.63], [16.7, 9.52], [16.7, 9.42], [17.05, 9.31], [17.05, 9.23], [17.4, 9.13], [17.4, 9.06], [17.8, 8.98]] : [[16.0, 9.85], [16.7, 9.4], [17.8, 8.98]];
   if (detail) L(rings, WHITE);
   const vase = detail > 1
-    ? [[16.3, 8.66], [18, 8.72], [20, 8.88], [22, 9.05], [23.5, 9.16], [24.6, 9.2], [25.4, 9.12], [26.0, 8.85], [26.45, 8.4], [26.75, 7.8], [26.95, 6.9], [27.1, 5.6]]
-    : [[16.3, 8.66], [20, 8.88], [24.6, 9.2], [26.0, 8.85], [26.75, 7.8], [27.1, 5.6]];
+    ? [[17.8, 8.96], [19.5, 9.04], [21.4, 9.2], [23.4, 9.36], [24.9, 9.47], [26, 9.5], [26.85, 9.42], [27.45, 9.14], [27.9, 8.68], [28.2, 8.05], [28.42, 7.1], [28.6, 5.8]]
+    : [[17.8, 8.96], [21.4, 9.2], [26, 9.5], [27.45, 9.14], [28.2, 8.05], [28.6, 5.8]];
   if (detail) L(vase, WHITE);
   // The small throne on the shoulder.
-  const s2 = 0.72;
-  if (detail < 1) throne(out, [[27, 5.2], [30, 5.8], [30, 4.5]], 0, WHITE2);
+  const s2 = [1.5, 0.52];
+  if (detail < 1) throne(out, [[28.5, 5.3], [31.1, 5.9], [31.1, 3.6]], [0, 0], WHITE2);
   else if (detail < 3) {
-    throne(out, detail > 1 ? [[27.0, 5.4], [28.9, 5.4], [29.4, 6.1], [30, 6.1], [30, 4.5]] : [[27, 5.3], [29.1, 5.5], [30, 6.1], [30, 4.5]], s2, WHITE2);
-    pilasters(out, 5.4, s2, 27.3, 28.9, detail, 0.8);
+    throne(out, detail > 1 ? [[28.45, 5.6], [30.1, 5.6], [30.55, 6.25], [31.1, 6.25], [31.1, 4.5]] : [[28.45, 5.5], [30.2, 5.7], [31.1, 6.25], [31.1, 4.5]], s2, WHITE2, detail < 2);
+    pilasters(out, 5.6, s2, 28.6, 30.1, detail, 0.8);
   }
   else {
-    throne(out, [[27.0, 5.75], [27.3, 5.75], [27.4, 5.4], [28.75, 5.4], [28.85, 5.55], [28.85, 5.7], [29.1, 5.95], [29.35, 6.0], [29.35, 6.18, WHITE], [29.9, 6.18, WHITE], [29.95, 4.5]], s2, WHITE2);
-    pilasters(out, 5.4, s2, 27.4, 28.8, detail, 0.8);
+    throne(out, [[28.45, 5.85], [28.7, 5.85], [28.8, 5.55], [29.95, 5.55], [30.05, 5.7], [30.05, 5.85], [30.3, 6.08], [30.5, 6.12], [30.5, 6.28, WHITE], [31.05, 6.28, WHITE], [31.1, 4.5]], s2, WHITE2);
+    pilasters(out, 5.55, s2, 28.8, 30, detail, 0.8);
   }
   // The thirteen rings, each leaning in under the next.
-  if (detail) L([[29.9, 5.55], [30.3, 5.62], [30.7, 5.5]], WHITE2);
-  const y0 = 30.7,
-    y1 = 42.7,
-    R = (t) => 5.42 - 3.25 * Math.pow(t, 0.93);
-  if (detail < 1) L([[30, 5.55], [36.5, 3.75], [44.9, 2.0]], WHITE);
+  if (detail) L([[31, 5.76], [31.45, 5.86], [31.9, 5.76]], WHITE2);
+  const y0 = 31.9,
+    y1 = 42.9,
+    R = (t) => 5.72 - 3.57 * t;
+  if (detail < 1) L([[31, 5.65], [36.5, 4.15], [44.9, 2.0]], WHITE);
   else
     for (let i = 0; i < 13; i += detail > 1 ? 1 : 2) {
       const a = 1 - Math.pow(1 - i / 13, 1.12),
@@ -210,7 +213,7 @@ function pagoda(out, detail) {
       L([[ya, R(a) - 0.02], [yb - lip, R(b) + 0.04]], i % 3 === 1 ? WHITE2 : WHITE);
       L([[yb - lip, R(b) + 0.04], [yb - lip, R(b) + 0.14], [yb, R(b) + 0.1], [yb, R(b) - 0.06]], LINE);
     }
-  if (detail) L([[42.6, 2.12], [44.9, 2.02]], WHITE);
+  if (detail) L([[42.8, 2.14], [44.9, 2.02]], WHITE);
   if (detail > 2) for (const y of [43.2, 43.8]) L([[y, 2.14], [y, 2.24], [y + 0.12, 2.22], [y + 0.12, 2.1]], LINE);
   canopy(out, detail);
 }
@@ -276,27 +279,41 @@ function canopy(out, detail) {
 
 // ------------------------------------------------------------------------------------- the raised court
 
-function wallRun(out, a, b, y0, y1, detail, { from = -2, base = BRICK } = {}) {
-  // The outer face, the inner one, and a tiled coping.
+/**
+ * A wall from a to b with a tiled coping. Its section is drawn from the foot outside, over the top, to the foot inside.
+ * `mitre` says how each end meets the next wall: 1 round an outer corner, -1 into an inner one, 0 stands free.
+ */
+function wallRun(out, a, b, y0, y1, detail, { from = -2, base = BRICK, mitre = [0, 0] } = {}) {
   const S = side(G, a, b),
-    L = S.length;
-  if (detail < 2) {
-    flat(out, 'stone', S, 0, L, from, y0, 0.1, base);
-    flat(out, 'plaster', S, 0, L, y0, y1, 0.06, WALLRED);
-  } else {
-    slab(out, 'stone', S, 0, L, from, y0, -0.35, 0.12, base, { bottom: false, top: true });
-    slab(out, 'plaster', S, 0, L, y0, y1, -0.3, 0.06, WALLRED, { bottom: false, top: false });
-  }
-  const f = (u, y, d) => S.q(u, y, d);
-  for (const [d0, d1] of [[0.38, -0.12], [-0.62, -0.12]]) {
-    const q = [f(0, y1, d0), f(L, y1, d0), f(L, y1 + 0.42, d1), f(0, y1 + 0.42, d1)];
-    if (d0 < 0) q.reverse();
-    quad(out, 'tile', G, ...q, HALL.tile);
+    L = S.length,
+    P = (e, y, d) => S.q(e ? L + mitre[1] * d : -mitre[0] * d, y, d),
+    strip = (slot, d0, ya, d1, yb, c) => quad(out, slot, G, P(0, ya, d0), P(1, ya, d0), P(1, yb, d1), P(0, yb, d1), c),
+    top = y1 + 0.42,
+    k = detail < 2 ? 0.1 : 0.12;
+  strip('stone', k, from, k, y0, base);
+  strip('stone', k, y0, 0.06, y0, base);
+  strip('plaster', 0.06, y0, 0.06, y1, WALLRED);
+  strip('tile', 0.06, y1, 0.38, y1, HALL.edge);
+  strip('tile', 0.38, y1, -0.12, top, HALL.tile);
+  strip('tile', -0.12, top, -0.62, y1, HALL.tile);
+  if (detail < 2) return;
+  strip('tile', -0.62, y1, -0.3, y1, HALL.edge);
+  strip('plaster', -0.3, y1, -0.3, y0, WALLRED);
+  strip('stone', -0.3, y0, -0.35, y0, base);
+  strip('stone', -0.35, y0, -0.35, from, base);
+  for (const e of [0, 1]) {
+    if (mitre[e]) continue;
+    for (const [slot, d0, d1, ya, yb, dt, c] of [['stone', -0.35, k, from, y0, 0, base], ['plaster', -0.3, 0.06, y0, y1, 0, WALLRED], ['tile', -0.62, 0.38, y1, top, 0.5, HALL.edge]]) {
+      const q = [P(e, ya, d0), P(e, yb, d0 + dt), P(e, yb, d1 - dt), P(e, ya, d1)];
+      if (!e) q.reverse();
+      patch(out, slot, G, ...q, c);
+    }
   }
   if (detail < 3) return;
-  quad(out, 'tile', G, f(0, y1, -0.62), f(L, y1, -0.62), f(L, y1, 0.38), f(0, y1, 0.38), HALL.edge);
-  bar(out, 'tile', G, f(0, y1 + 0.42, -0.12), f(L, y1 + 0.42, -0.12), 0.24, 0.16, HALL.ridge);
-  const n = Math.round(L / 0.95);
+  const lap = mitre.map((m) => (m > 0 ? 0.11 : 0)); // the ridge tiles of two walls cross at an outer corner
+  bar(out, 'tile', G, S.q(-lap[0] + mitre[0] * 0.12, top, -0.12), S.q(L + lap[1] - mitre[1] * 0.12, top, -0.12), 0.24, 0.16, HALL.ridge);
+  const f = (u, y, d) => S.q(u, y, d),
+    n = Math.round(L / 0.95);
   for (let i = 0; i < n; i++) {
     const u = ((i + 0.5) / n) * L;
     for (const [d0, d1] of [[0.4, -0.05], [-0.64, -0.19]]) {
@@ -323,7 +340,12 @@ function court(out, detail) {
     flat(out, 'stone', side(G, [-g, Zs], [g, Zs]), 0, 2 * g, -1, y, 0, BRICK);
     return;
   }
-  for (let i = 0; i + 1 < ring.length; i++) wallRun(out, ring[i], ring[i + 1], y, 4.3, detail);
+  // Which way the wall turns at each corner: 1 round the court, -1 back into it, 0 at the two ends by the steps.
+  const bend = ring.map((p, i) => {
+    const [a, b] = [ring[i - 1], ring[i + 1]];
+    return a && b ? Math.sign((p[0] - a[0]) * (p[1] - b[1]) - (p[1] - a[1]) * (p[0] - b[0])) : 0;
+  });
+  for (let i = 0; i + 1 < ring.length; i++) wallRun(out, ring[i], ring[i + 1], y, 4.3, detail, { mitre: [bend[i], bend[i + 1]] });
   flight(out, 'stone', G, g, Zs, y, Zs + 4.2, 0, 13, detail, STONE, { side: MARBLE, wall: detail > 1 ? 0.35 : 0 });
   // A small tiled gate over the steps.
   const f = frame(0, Zs - 0.12, y);
@@ -346,7 +368,7 @@ function pavilion(out, x, z, y, detail) {
       flat(out, 'paint', S, 0, L, 0.35, top, 0, RED);
       if (detail > 1) flat(out, 'dark', S, L * 0.28, L * 0.72, 1.2, top - 0.5, 0.03, HALL.pane);
     } else bayWall(out, S, [0, L * 0.25, L * 0.75, L], ['wall', k === (z > 0 ? 2 : 0) ? 'leaf' : 'window', 'wall'], 0.35, top - 0.35, detail, { ...HALL, gilt: null }, { sill: 0.8, leaves: 4 });
-    if (detail > 1) flat(out, 'paint', S, 0, L, top - 0.35, top, 0.03, HALL.over);
+    if (detail > 1) flat(out, 'paint', S, -0.03, L + 0.03, top - 0.35, top, 0.03, HALL.over);
   });
   roof(out, f, o, detail === 1 ? 0 : detail, { wall: [h, h, top], c: HALL, thick: 0.2, gap: 0.7, hip: 0.24, beasts: 0, rafters: 0 });
   if (detail) lathe(out, 'tile', [x, z], [[y + 5.4, 0.34, 0.34], [y + 5.7, 0.3, 0.3], [y + 5.85, 0.42, 0.42], [y + 6.2, 0.4, 0.4], [y + 6.6, 0.05, 0.05]], pick(detail, 4, 5, 8, 12), HALL.horn);
@@ -366,8 +388,8 @@ function crownWork(out, f, hx, hz, y0, y1, y2, reach, detail, marks) {
     const L = S.length;
     if (detail < 1) return;
     if (detail < 2) {
-      flat(out, 'paint', S, 0, L, y0, y1, 0.06, GREEN);
-      quad(out, 'paint', f, S.q(0, y1, 0.06), S.q(L, y1, 0.06), S.q(L + reach, y2, reach), S.q(-reach, y2, reach), DEEP);
+      flat(out, 'paint', S, -0.06, L + 0.06, y0, y1, 0.06, GREEN);
+      quad(out, 'paint', f, S.q(-0.06, y1, 0.06), S.q(L + 0.06, y1, 0.06), S.q(L + reach, y2, reach), S.q(-reach, y2, reach), DEEP);
       return;
     }
     const m = (y0 + y1) / 2,
@@ -389,9 +411,11 @@ function crownWork(out, f, hx, hz, y0, y1, y2, reach, detail, marks) {
         if (detail === 3) P(0.38, 0.62, (i + k) % 2 ? rgb('b59556') : GREEN, 0.024);
       }
     }
-    // Backing, then the sets: a block, a short arm and a long one, blue and green by turns.
-    quad(out, 'paint', f, S.q(0, y1, 0.02), S.q(L, y1, 0.02), S.q(L, y2, 0.05), S.q(0, y2, 0.05), DEEP);
-    quad(out, 'paint', f, S.q(-reach, y2, reach), S.q(0, y2, 0.02), S.q(L, y2, 0.02), S.q(L + reach, y2, reach), DEEP);
+    // Backing, down behind the joint of the beams and out to the corner, then the sets: a block, a short arm and a long
+    // one, blue and green by turns.
+    const e = 0.02;
+    flat(out, 'paint', S, -e, L + e, detail === 3 ? m - 0.1 : y1 - 0.05, y2, e, DEEP);
+    quad(out, 'paint', f, S.q(-reach, y2, reach), S.q(-e, y2, e), S.q(L + e, y2, e), S.q(L + reach, y2, reach), DEEP);
     const n = Math.round(L / (detail === 3 ? 1.2 : 2.6)),
       h = y2 - y1;
     for (let i = 0; i <= n; i++) {
@@ -515,15 +539,18 @@ function wing(out, e, [xi, xa, xo], [zn, za, zs], detail) {
   }
   // Walls, set back under the eaves, and the north gable.
   const g = 0.75;
-  const wall = (a, p, c = WALLRED) => face('plaster', P(a[0], -1.5, a[1]), P(p[0], -1.5, p[1]), P(p[0], yE - t + 0.35, p[1]), P(a[0], yE - t + 0.35, a[1]), c);
+  const wall = (a, p, h = yE - t + 0.35) => face('plaster', P(a[0], -1.5, a[1]), P(p[0], -1.5, p[1]), P(p[0], h, p[1]), P(a[0], h, a[1]), WALLRED),
+    under = (half) => yE + ((yR - yE) * g) / half - 0.03, // the roof over an end wall's corners
+    [hx, hz] = [under((xo - xa) / 2), under((zs - za) / 2)];
   wall([xi, zs - g], [xo - g, zs - g]);
   wall([xo - g, zs - g], [xo - g, zn + 0.3]);
-  wall([xo - g, zn + 0.3], [xa + g, zn + 0.3]);
+  wall([xo - g, zn + 0.3], [xa + g, zn + 0.3], hx);
   wall([xa + g, zn + 0.3], [xa + g, za + g]);
   wall([xa + g, za + g], [xi, za + g]);
+  wall([xi, za + g], [xi, zs - g], hz); // the end by the hall
   const z = zn + 0.3;
-  face('plaster', P(xo - g, yE - t + 0.35, z), P(xa + g, yE - t + 0.35, z), P(rx, yR - 0.05, z), P(rx, yR - 0.05, z), WALLRED);
-  face('plaster', P(xi, yE - t + 0.35, za + g), P(xi, yE - t + 0.35, zs - g), P(xi, yR - 0.05, rz), P(xi, yR - 0.05, rz), WALLRED);
+  face('plaster', P(xo - g, hx, z), P(xa + g, hx, z), P(rx, yR - 0.03, z), P(rx, yR - 0.03, z), WALLRED);
+  face('plaster', P(xi, hz, za + g), P(xi, hz, zs - g), P(xi, yR - 0.03, rz), P(xi, yR - 0.03, rz), WALLRED);
   // Undersides of the eaves.
   if (!detail) return;
   const y = yE - t;
@@ -587,7 +614,10 @@ function gate(out, detail) {
           quad(out, 'plaster', f, at(a[0], a[1], -1.5), at(b[0], b[1], -1.5), at(b[0], b[1], 0.12), at(a[0], a[1], 0.12), rgb('c9ab74'));
         }
         for (const e of [-1, 1]) {
-          slab(out, 'stone', S, Math.min(m + e * w, m + e * (w + 0.32)), Math.max(m + e * w, m + e * (w + 0.32)), 0, sp, 0, 0.12, MARBLE, { bottom: false, top: false });
+          const o = m + e * (w + 0.32),
+            edge = [at(o, 0, 0), at(o, 0, 0.12), at(o, sp, 0.12), at(o, sp, 0)];
+          flat(out, 'stone', S, Math.min(m + e * w, o), Math.max(m + e * w, o), 0, sp, 0.12, MARBLE);
+          quad(out, 'stone', f, ...(e < 0 ? edge : edge.reverse()), MARBLE);
           const r = [at(m + e * w, 0, 0.12), at(m + e * w, 0, -1.5), at(m + e * w, sp, -1.5), at(m + e * w, sp, 0.12)];
           if (e < 0) r.reverse();
           quad(out, 'plaster', f, ...r, rgb('c9ab74'));
@@ -604,6 +634,8 @@ function gate(out, detail) {
     }
     // Grey brick frieze and cornice.
     flat(out, 'stone', S, -0.02, L + 0.02, red, top - 0.3, 0.02, rgb('6e6b61'));
+    // Far away one lip stands for the cornice; it carries the eaves, which start a third of a metre out from the wall.
+    if (detail < 2) slab(out, 'stone', S, -0.36, L + 0.36, top - 0.3, top + 0.05, 0, 0.36, BRICK, { top: false, ends: false });
     if (detail > 1) {
       slab(out, 'stone', S, -0.12, L + 0.12, red, red + 0.12, 0, 0.12, BRICK);
       slab(out, 'stone', S, -0.2, L + 0.2, top - 0.3, top - 0.14, 0, 0.2, BRICK);

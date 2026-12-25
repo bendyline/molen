@@ -25,9 +25,9 @@ const LOWER = rgb('c59a5c'),
   RELIEF = rgb('d0a878'),
   SHADE = rgb('a97a49'),
   HOLLOW = rgb('8f5f36'),
-  CORBEL = [rgb('9c7350'), rgb('a78368'), rgb('ab947a')],
-  LEDGE = [rgb('a1764c'), rgb('b48d6b'), rgb('b8a38a')],
-  BAND = [rgb('c39c78'), rgb('c0a28e'), rgb('c4b4a4')],
+  CORBEL = [rgb('9c7350'), rgb('a67d57'), rgb('ae8f69')],
+  LEDGE = [rgb('a1764c'), rgb('b2885c'), rgb('b99c76')],
+  BAND = [rgb('c39c78'), rgb('c29a72'), rgb('c5a984')],
   RIM = rgb('d6cbbe'),
   TOP = rgb('9c9184'),
   MOSS = rgb('6d6859'),
@@ -123,12 +123,13 @@ function doorSide(out, F, detail) {
   for (const s of [-1, 1]) pane(out, 'plaster', F, ...(s < 0 ? [-up, -w] : [w, up]), spring, HEAD, BODY, WALL);
   // Reveal and passage.
   const run = [[-w, BASE], ...curve, [w, BASE]],
-    front = (y) => (y < WAIST + 0.5 ? LOW : BODY);
-  for (let i = 0; i < run.length - 1; i++) {
-    const [u, y] = run[i],
-      [v, z] = run[i + 1];
-    quad4(out, 'plaster', F.P(u, y, BODY - deep), F.P(v, z, BODY - deep), F.P(v, z, front(z)), F.P(u, y, front(y)), SHADE);
-  }
+    reveal = ([u, y], [v, z], a) => quad4(out, 'plaster', F.P(u, y, BODY - deep), F.P(v, z, BODY - deep), F.P(v, z, a), F.P(u, y, a), SHADE);
+  reveal([-w, BASE], [-w, WAIST], LOW);
+  reveal([-w, WAIST], curve[0], BODY);
+  for (let i = 0; i < n; i++) reveal(curve[i], curve[i + 1], BODY);
+  reveal(curve[n], [w, WAIST], BODY);
+  reveal([w, WAIST], [w, BASE], LOW);
+  quad4(out, 'stone', F.P(-w, BASE, LOW), F.P(w, BASE, LOW), F.P(w, BASE, BODY - deep), F.P(-w, BASE, BODY - deep), STONE);
   fan(out, 'dark', run.map(([u, y]) => F.P(u, y, BODY - deep * (detail < 2 ? -0.02 : 0.9))).reverse(), DARK);
   // The beam across the passage at the waist.
   if (detail > 1) stud(out, 'plaster', F, -w, w, WAIST + 0.55, WAIST + 0.75, BODY - deep, BODY - 0.1, SHADE);
@@ -296,7 +297,8 @@ const EAVES = [
   const t = i / 14;
   return { e, y, a: e - mix(0.86, 0.5, t), back: mix(0.52, 0.32, t), wall: mix(0.43, 0.22, t) };
 });
-const tone = (list, i) => (i < 1 ? list[0] : i < 9 ? list[1] : list[2]);
+/** The first eave is plastered like the body; the ones above pale steadily toward the top. */
+const tone = (list, i) => (i < 1 ? list[0] : list[1].map((v, j) => mix(v, list[2][j], (i - 1) / 13)));
 
 function eave(out, i, detail) {
   const s = EAVES[i],
@@ -404,7 +406,7 @@ function platform(out, detail) {
   belt(out, 'stone', a, -2, a, BASE - 0.14, STONE);
   belt(out, 'stone', a, BASE - 0.14, a + 0.08, BASE - 0.14, STONE);
   belt(out, 'stone', a + 0.08, BASE - 0.14, a + 0.08, BASE, RING);
-  belt(out, 'stone', a + 0.08, BASE, LOW - 0.02, BASE, RING);
+  belt(out, 'stone', a + 0.08, BASE, LOW, BASE, RING);
   // The terrace before the south door, with its steps.
   const F = SIDES[0],
     w = 1.915,
@@ -412,7 +414,7 @@ function platform(out, detail) {
   stud(out, 'stone', F, -w, w, -2, 0.9, a - 0.3, end, STONE, { bottom: false });
   stud(out, 'stone', F, -DOOR.w - 0.2, DOOR.w + 0.2, 0.9, 1.0, a, a + 0.35, RING, { bottom: false });
   const n = pick(detail, 2, 3, 6, 6);
-  for (let i = 0; i < n; i++) stud(out, 'stone', F, -1.2, 1.2, i ? 0.9 * (1 - (i + 1) / (n + 1)) - 0.12 : -1, 0.9 * (1 - (i + 1) / (n + 1)), end + (i * 1.9) / n, end + ((i + 1) * 1.9) / n, i % 2 ? RING : STONE, { bottom: false });
+  for (let i = 0; i < n; i++) stud(out, 'stone', F, -1.2, 1.2, -1, 0.9 * (1 - (i + 1) / (n + 1)), end + (i * 1.9) / n, end + ((i + 1) * 1.9) / n, i % 2 ? RING : STONE, { bottom: false });
 }
 
 function build(out, detail) {

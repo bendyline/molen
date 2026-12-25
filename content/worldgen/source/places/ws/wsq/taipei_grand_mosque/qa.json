@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.taipei_grand_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:0c46e2dc65e74771c49b10500a647a6a99d81dd695cd07130afd294a0c9932c1",
+  "sourceHash": "sha256:4826acff216542bf70998cc8f69b47af05cba101d1c173fe3861b4631d399815",
+  "runtimeHash": "sha256:22e0c9aabbb29158d3c701375ec64c9b9e090fda70a12cb8f95598d91d5d7e03",
+  "captureReportHash": "sha256:da7026f2444eec52e2ea2bb1203cfee28d01eb6a241d538b47d90b32801430b8",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-back.png",
+      "shots/air-south-east.png",
+      "shots/canopy-close.png",
+      "shots/front.png",
+      "shots/minaret-close.png",
+      "shots/photo-07-front.png",
+      "shots/photo-10-gate.png",
+      "shots/porch-close.png",
+      "shots/south-wing-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared at full size with photographs 07 and 10 from the cameras solved for them. The square towers with their wide canopies of dark red diamonds, the pierced strips and the wide pierced arch, the three-arched porch with its green name panels, the five-arched wings with the solid end pavilions, the minarets with red necks and the finial of the great dome over the cornice stand where the photographs show them. The tower domes are pale gilt as in the photograph of 2017; photograph 07 is older and shows them green. Weaker: the calligraphy beside the name is suggested by strokes, and the fence and planting are left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=taipei_grand_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-back.png",
+      "medium-fi/air-south-east.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/canopy-close.png",
+      "medium-fi/front.png",
+      "medium-fi/minaret-close.png",
+      "medium-fi/photo-07-front.png",
+      "medium-fi/photo-10-gate.png",
+      "medium-fi/porch-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-wing-close.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the diamonds, the white screens, the green panels and the gilt domes read in noon and late light without glare. At block and skyline distance the green dome between two minarets and the two towers keep their outline and colours; no part drops out or jumps between the four levels.",
+    "captureReportHash": "sha256:616a0e5f42bfde696b65f6f65fd8dd76db4df47ac76c70dcb000a52e3459fce0",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=taipei_grand_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The review solved both photographs together again (mean error about 3 pixels), with the minarets held at the published 20 m, and made the front about 14 per cent smaller than before; the canopies now meet the mapped outline. The great dome is 15 m across as published; its point at 16.6 m follows from its finial in photograph 07, its curve and drum are estimates. The back, the prayer niche and the rear arms are plain walls on the mapped plan and the record says so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:da716cb3355ee29b1ed78ef41d3a0f20c3b532ca2393c20fff6b70490b413a3d",
+    "notes": [
+      "The hall, the porch and the two wings fill the mapped outlines and the front faces Xinsheng South Road to the east.",
+      "The place check is ok: 2 neighbours of unknown height, 8 outlines cleared, 4 m² of bare ground, no footing bared.",
+      "The minarets are not on the map; the two photographs place them, and they may be 2 or 3 m off along the depth."
+    ]
+  }
+}

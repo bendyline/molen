@@ -21,3 +21,4 @@ A tall curved pink stone spire cut into plain horizontal bands, its finial wrapp
 - The depth of the gallery and the ramps inside it are simplified.
 - The tarpaulins, stalls and awnings on the bank and court are left out.
 - The bends between the wings follow the photograph within about 10 degrees.
+- The grassy, rocky bank under the gallery's east end is a rough shape after the photograph.

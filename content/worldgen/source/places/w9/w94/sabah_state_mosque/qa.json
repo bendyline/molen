@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.sabah_state_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e15b7e4f685cb30df0e29322f432c3cf670f30eb1880aac7d5c0a5d8172ebdb3",
+  "sourceHash": "sha256:f81cd209ebe108a1dd0432462bc5310481696327148ac97b386f31dfec6ab32b",
+  "runtimeHash": "sha256:440870427460d9b93ddba9891f902cc45246ac78d22f6a2be35756b5f9b307ae",
+  "captureReportHash": "sha256:211c2fb3fbe50b5cff658956755949b43732b5ca91dc60a0cb3bba7f7f7b3452",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/from-above.png",
+      "shots/mausoleum-west.png",
+      "shots/mausoleum.png",
+      "shots/north-telephoto.png",
+      "shots/north-west.png",
+      "shots/road.png",
+      "shots/south-east.png",
+      "shots/west-lawn.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 03, 09, 10 and 14. Sixteen tapered pylons with gold domes, the dome of silver hexagon tiles with gold zigzags over a ring of slats, the white shells round its foot, the minaret with three balconies and a gold cone, the green-roofed lantern below it and the mausoleum with its paired piers agree. The dome, which pinched in below its tip before, now has the full shoulders and short point of telephoto 14; the dark fascias measure close to those in 01.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=sabah_state_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-above.png",
+      "medium-fi/mausoleum-west.png",
+      "medium-fi/mausoleum.png",
+      "medium-fi/north-telephoto.png",
+      "medium-fi/north-west.png",
+      "medium-fi/road.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-lawn.png"
+    ],
+    "notes": "At noon and in late light the pale pylons stand clear of the dark roof edge and the gold stays gold. The four levels keep the outline and all sixteen pylons; the tile pattern turns into plain zigzags in the third and is left out in the farthest, where the dome has the average colour of its tiles.",
+    "captureReportHash": "sha256:fab0368ceb6eabbb4c3ab06103155821fb34f4a9b6bdec6fa606afd61f9c0539",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=sabah_state_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights and positions are solved on seven photographs against the mapped plan, within about half a metre; the dome's profile is measured on telephoto 14. Weaker: the three pavilions on the north side stand behind trees in every open photograph and are plain hexagons on the mapped outline, and the walls behind the pylons and the mausoleum's inner chamber are simplified, as the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:46c6782b8c0f7fca4616d59d4be75facce4eec8a239134ee80a9d75f3f896d29",
+    "notes": [
+      "In the World frames mosque and mausoleum stand level on their grounds between the car park and the road junction, and no road crosses them. Trees hide part of them from the south-west, as in the photographs.",
+      "The site is graded to 9 m because the elevation tiles carry the mosque itself as a bulge of 15 m.",
+      "The place check gives ok: 2 features cleared, 51 square metres left bare. A detected building of 54 square metres north of the middle pavilion touches it by 4 per cent of its area; nothing shows that it belongs to the mosque, so it is left to the map."
+    ]
+  }
+}

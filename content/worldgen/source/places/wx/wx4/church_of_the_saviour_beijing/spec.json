@@ -41,7 +41,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E8%A5%BF%E4%BB%80%E5%BA%93%E6%95%99%E5%A0%82%E5%A4%96%E9%83%A82023.3_(1).jpg"
     },
     {
-      "fact": "Flank: five bays of about 5 m, wall top about 16 m, window gables about 15.5 m, pinnacles about 18.5 m, ridge about 20.7 m; scaled from an oblique view of the west side by the storeys of the tower",
+      "fact": "Flank: five bays of about 5 m, wall top about 16 m, window gables about 15.5 m, pinnacles about 18.5 m, ridge about 20.7 m, tower sides set back about 0.7 m between their corner buttresses; scaled from an oblique view of the west side by the storeys of the tower",
       "source": "https://commons.wikimedia.org/wiki/File:Xishikupic1.jpg"
     },
     {
@@ -289,6 +289,11 @@
         "graph": "tile_glazed",
         "roughness": 0.6
       },
+      "slates": {
+        "slot": "roof",
+        "graph": "slate",
+        "roughness": 0.9
+      },
       "stone": {
         "slot": "foundation",
         "graph": "stone_granite",
@@ -324,6 +329,11 @@
             "slot": "roof",
             "graph": "tile_glazed",
             "roughness": 0.6
+          },
+          "slates": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
           },
           "stone": {
             "slot": "foundation",
@@ -361,6 +371,11 @@
             "graph": "tile_glazed",
             "roughness": 0.6
           },
+          "slates": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
+          },
           "stone": {
             "slot": "foundation",
             "graph": "stone_granite",
@@ -396,6 +411,11 @@
             "slot": "roof",
             "graph": "tile_glazed",
             "roughness": 0.6
+          },
+          "slates": {
+            "slot": "roof",
+            "graph": "slate",
+            "roughness": 0.9
           },
           "stone": {
             "slot": "foundation",
@@ -559,16 +579,21 @@
     74.97813415527344
   ],
   "mesh": {
-    "triangles": 43941,
-    "vertices": 97145,
-    "materials": 6,
-    "bytes": 4028224,
-    "sha256": "sha256:ab015c965da8b58afa7d48a2bfff5dcc89e9d882db4cf6cba6303a9cab8b1f0a"
+    "triangles": 43748,
+    "vertices": 96676,
+    "materials": 7,
+    "bytes": 4009468,
+    "sha256": "sha256:9e50c1de60ce859aed03ba95aa6b62666a5156aef687d5f1a46092da238ac14e"
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.slate",
+      "slot": "roof",
       "uv": "repeats"
     },
     {

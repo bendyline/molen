@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.sacred_heart_cathedral_broken_hill",
+  "kind": "static-structure",
+  "title": "Sacred Heart Cathedral, Broken Hill",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.sacred_heart_cathedral_broken_hill",
+        "output": "assets/places/r4/r4k/sacred_heart_cathedral_broken_hill/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1f007db7fba4ed16c18a5cc80f16f0808d284daee54c64686067c06d59ead2f3"
+      }
+    ],
+    "generators": [
+      {
+        "id": "sacred_heart_cathedral_broken_hill",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

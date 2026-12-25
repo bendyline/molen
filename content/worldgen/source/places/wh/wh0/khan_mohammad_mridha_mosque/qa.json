@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.khan_mohammad_mridha_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:0c9d10a02215ee07a00cfe6cfa8c5828ea2a90cbb00fd69b67ffa959a008e42f",
+  "sourceHash": "sha256:ad34e4923cf078bfe4bfb9bd7aef49713f27d7599fac5253db353bcbcb6986de",
+  "runtimeHash": "sha256:b2e897219f9284a37556c2e5c9bca8fdc88e2dc4979dd199962007461b272994",
+  "captureReportHash": "sha256:445c7b53263bda2f5deb4ee271e1f13d1d809da4dd6574d8184a8cde18733583",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/back-north.png",
+      "shots/from-the-air.png",
+      "shots/from-the-garden.png",
+      "shots/mosque-front.png",
+      "shots/stair-side.png",
+      "shots/street-side.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 01, 05, 07, 08, 09, 10 and 12. The orange front with three scalloped doorways, the engaged turrets, the corner minarets with ribbed cupolas, the three squat domes, the red terrace, the straight stair between sloping walls and the tall arched gateway between two cut-down octagonal towers agree. The review gave the domes the dull pink of photographs 07 to 09 and closed a gap where two arches of the platform met at a corner. Weaker: carved bands are plain, stains are left out, and the west side is repeated from the south.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=khan_mohammad_mridha_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/back-north.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-garden.png",
+      "medium-fi/mosque-front.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/stair-side.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-side.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the stair, gateway, orange mosque and arcaded platform are distinct in noon and late light. At block and skyline distance the low broad platform with the small domed mosque standing back on it is what identifies it, and it holds through the four levels. The pink domes now separate from the orange walls about as much as in photograph 08.",
+    "captureReportHash": "sha256:2a2b21725f951aa04b83bd6f8fb5d51e2cb8d3c2f0db7b0428c13ce17736739d",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=khan_mohammad_mridha_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Platform, mosque and number of steps are published sizes. The published directions of the platform's sides are swapped, with the reason given from a photograph and the map. Heights over the terrace are read from photographs with the possible error stated."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:ccb285563fd4f7b3c3861a3efdb0b1861393ce6b5c0441f28e826b51436b8afd",
+    "notes": [
+      "The platform fills its mapped compound with the stair to the east garden and the low wall along the street, as in the World pictures.",
+      "The place check is ok: thirteen neighbours of unknown height left standing in the dense quarter, two buildings cleared, ground 0.2 m under the base, bared footing 0 m.",
+      "The World pictures seen are from before the refit; plan and heights are the same."
+    ]
+  }
+}

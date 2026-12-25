@@ -29,7 +29,7 @@ const WALL = rgb('e4e2da'),
   LINE = rgb('8b7f7c'),
   LEAF = rgb('a9a4a1'),
   FIN = rgb('b08d84'),
-  GOLD = rgb('dba93f'),
+  GOLD = rgb('dfb665'),
   BAND = rgb('c39c45'),
   TAN = rgb('cfa676'),
   GLASS = rgb('3c444b'),
@@ -74,12 +74,13 @@ function dome(out, at, y, R, d, { foot = 0.82, belly = 0.33, high = 1.47, tip = 
     return [a < 0 ? yb + (Math.sin(a) / Math.sin(a0)) * belly * R : yb + Math.sin(a) * (top - yb), Math.cos(a) * R];
   });
   turn(out, 'gold', at, line, n, GOLD, { capTop: false });
-  const c = top - 0.1 * R,
-    s = R * 0.36,
+  // The petalled cap rests on the dome where the dome is as wide as the cap.
+  const c = top - (moon ? 0.03 : 0.12) * R,
+    s = R * (moon ? 0.35 : 0.56),
     h = tip * R;
   if (d < 2) return turn(out, 'gold', at, moon ? [[c - 0.02 * R, s], [c + 0.3 * R, R * 0.09], [top + h, 0]] : [[c - 0.02 * R, s], [top + h, 0]], moon ? 5 : 3, GOLD, { capTop: false });
-  const m = moon ? pick(d, 0, 0, 10, 16) : pick(d, 0, 0, 6, 8);
-  turn(out, 'gold', at, [[c - 0.05 * R, s * 0.92], [c - 0.03 * R, s * 1.04], [c + 0.03 * R, s * 0.94], [c + 0.1 * R, s * 0.6], [c + 0.17 * R, s * 0.42], [c + 0.19 * R, s * 0.52], [c + 0.23 * R, s * 0.5], [c + 0.27 * R, R * 0.08], [c + 0.4 * R, R * 0.055], [c + 0.44 * R, R * 0.1], [c + 0.5 * R, R * 0.05], [top + h * (moon ? 0.72 : 1), R * 0.03]], m, GOLD);
+  const m = moon ? pick(d, 0, 0, 10, 16) : pick(d, 0, 0, 5, 8);
+  turn(out, 'gold', at, [[c - 0.05 * R, s * 0.92], [c - 0.03 * R, s * 1.04], [c + 0.03 * R, s * 0.94], [c + 0.1 * R, s * 0.6], [c + 0.17 * R, s * 0.42], [c + 0.19 * R, s * 0.52], [c + 0.23 * R, s * 0.5], [c + 0.27 * R, R * (moon ? 0.08 : 0.15)], [c + 0.4 * R, R * (moon ? 0.055 : 0.1)], [c + 0.44 * R, R * (moon ? 0.1 : 0.17)], [c + 0.5 * R, R * (moon ? 0.05 : 0.09)], [top + h * (moon ? 0.72 : 1), R * 0.03]], m, GOLD);
   if (!moon) return;
   if (d === 3) for (const i of range(16)) {
     // The scalloped skirt under the finial.
@@ -167,17 +168,17 @@ function great(out, F, w, d, { deep = 0.35, lattice = 0.75, us, blinds = false }
 }
 
 /** A sloping metal canopy over the upper windows, on brackets. */
-function awning(out, F, a, b, y, d, { deep = 1.35, drop = 0.65, ends = [0, 0], brackets = [] } = {}) {
+function awning(out, F, a, b, y, d, { deep = 1.35, drop = 0.65, ends = [0, 0], brackets = [], thick = 0.14 } = {}) {
   const A = a - ends[0] * deep,
     B = b + ends[1] * deep;
   face(out, 'deck', [F.P(a, y, 0), F.P(b, y, 0), F.P(B, y - drop, deep), F.P(A, y - drop, deep)], [F.normal[0] * 0.2, 1, F.normal[1] * 0.2], AWNING);
   if (d < 2) return;
-  face(out, 'deck', [F.P(a, y - 0.12, 0), F.P(b, y - 0.12, 0), F.P(B, y - drop - 0.12, deep), F.P(A, y - drop - 0.12, deep)], DOWN, SOFFIT);
-  flat(out, 'deck', F, A, B, y - drop - 0.12, y - drop, deep, SOFFIT);
-  for (const [p, q, k] of [[a, A, -1], [b, B, 1]]) face(out, 'deck', [F.P(p, y - 0.12, 0), F.P(q, y - drop - 0.12, deep), F.P(q, y - drop, deep), F.P(p, y, 0)], [F.along[0] * k, 0, F.along[1] * k], SHADE);
+  face(out, 'deck', [F.P(a, y - thick, 0), F.P(b, y - thick, 0), F.P(B, y - drop - thick, deep), F.P(A, y - drop - thick, deep)], DOWN, SOFFIT);
+  flat(out, 'deck', F, A, B, y - drop - thick, y - drop, deep, SHADE);
+  for (const [p, q, k] of [[a, A, -1], [b, B, 1]]) face(out, 'deck', [F.P(p, y - thick, 0), F.P(q, y - drop - thick, deep), F.P(q, y - drop, deep), F.P(p, y, 0)], [F.along[0] * k, 0, F.along[1] * k], SHADE);
   if (d === 3) for (const u of brackets) {
     stud(out, 'wall', F, u - 0.1, u + 0.1, y - 1.7, y - 0.3, 0, 0.22, PALE, { bottom: true });
-    rod(out, 'wall', F.P(u, y - 1.35, 0.15), F.P(u, y - drop - 0.05, deep - 0.25), 0.1, 0.1, PALE);
+    rod(out, 'wall', F.P(u, y - 1.25, 0.15), F.P(u, y - drop * 0.6 - thick, deep * 0.6), 0.1, 0.1, PALE);
   }
 }
 
@@ -206,7 +207,7 @@ function storeys(out, F, u0, u1, bays, piers, H, d, { hood = true, ends = [0, 0]
     if (d === 3) for (const w of lower) frame(out, 'trim', F, w.u - w.half - 0.42, w.u + w.half + 0.42, H.sill, H.low - 0.35, 0.12, 0.03, LINE, { foot: false });
     if (!H.gold && d === 3) for (const w of lower) flat(out, 'glass', F, w.u - w.half, w.u + w.half, 1.05, 1.5, 0.04, DARK);
   } else if (d === 1) stud(out, H.gold ? 'gold' : 'trim', F, u0, u1, H.band - 0.35, H.band, 0, 0.12, H.gold ? BAND : LINE, { top: false });
-  if (hood) awning(out, F, u0 + ends[0] * 0, u1, H.eave, d, { ends, brackets: piers });
+  if (hood) awning(out, F, u0, u1, H.eave, d, { ends, brackets: piers, thick: H.gold ? 0.14 : 0.26 });
   if (d > 1) stud(out, 'trim', F, u0, u1, H.top - 0.18, H.top, -0.1, 0.16, LINE, { bottom: true });
   merlons(out, shift(F, -0.05), u0 + crestEnds[0], u1 - crestEnds[1], H.top, d, 0.9);
   for (const u of piers) {
@@ -339,7 +340,7 @@ function gate(out, k, d) {
   const at = P([0, (front + rear) / 2 + 0.1]),
     n = pick(d, 10, 14, 28, 48);
   turn(out, 'wall', at, [[HC - 0.1, 3.72], [19.45, 3.72]], n, DRUM, { capTop: false });
-  turn(out, 'glass', at, [[19.45, 3.84], [20.85, 3.84]], n, BOTTLE, { capTop: false });
+  turn(out, 'glass', at, d > 2 ? [[19.43, 3.6], [19.43, 3.84], [20.85, 3.84]] : [[19.45, 3.84], [20.85, 3.84]], n, BOTTLE, { capTop: false });
   dome(out, at, 20.8, 4.68, d, { foot: 0.815, belly: 0.62, high: 1.6, tip: 1.05, moon: true });
 
   // Turrets: two storeys, a parapet and an open kiosk under a small gold dome.

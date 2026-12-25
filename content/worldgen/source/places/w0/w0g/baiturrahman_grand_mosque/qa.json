@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.baiturrahman_grand_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:7aa8b2b6ba53c1d636bd6efba20294c6bf701f8b3daddd4a87d44f1b00ec5333",
+  "sourceHash": "sha256:8056c0152321e01de4dd7e2077df44822e000f069c4c6e3f00305a7d8be73403",
+  "runtimeHash": "sha256:baa6ff0989b837b75ea2db43cbe38bb9fb260a19026ecc5968041b90d824f56c",
+  "captureReportHash": "sha256:44cdb0c3b8c80e0649b702996727cdf3f7d2bc92cb09bf4ac1efaa3402942937",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/across-the-pool.png",
+      "shots/air.png",
+      "shots/back.png",
+      "shots/clock-porch.png",
+      "shots/north-flank.png",
+      "shots/south-west-corner.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the front, south-west flank and clock porch photographs. Seven black onion domes on white drums, the three stepped gables with lattice relief, the clock in the middle one, the ogee arcades of three arches, the red link roofs and the four white minarets agree in count, place and proportion. The ledge under each dome and the feet under the porches' side arches, open before, are closed; the slit check finds none.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=baiturrahman_grand_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/across-the-pool.png",
+      "medium-fi/air.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/clock-porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-west-corner.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the walls stay white, the domes black and the link roofs red, as in daylight photographs. The four levels keep the seven domes, three porches and four minarets; the farthest only drops arches and crenels. One frame (north-flank) stands inside a synthetic house of the test scene and shows nothing of the mosque.",
+    "captureReportHash": "sha256:aef94f9ad9293b0031459aeb5f1927515ea13b770c2c22d0150ee3c7f221d1a8",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=baiturrahman_grand_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Front and south flank rest on three photographs solved together with the mapped plan. Weaker, as the limitations say: the rear wall, the flat roofs and the two rear minarets are estimates from the map and a miniature, and relief and window grilles are simplified. The gate minaret and the umbrellas of the forecourt are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:a971c9722f13c9e3bdf41a29a7f801a291c89720d20d2d2a67d5f0874ed4008d",
+    "notes": [
+      "The World sheet shows the earlier landing: the mosque stands level on its ground, front to the pool, and no road or mapped building runs through it, but large trees filled the marble court.",
+      "Three further cutout outlines now keep trees off the paved court in front and beside the wings; this is checked in the plan, not yet in a new World frame.",
+      "The place check gives ok: 15 features cleared, 63 square metres left bare. Five small houses of the forecourt with unknown height stay the map's; one of 48 square metres overlaps the steps by 5 per cent of its area."
+    ]
+  }
+}

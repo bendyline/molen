@@ -1,0 +1,57 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.beijing_temple_of_confucius",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:829799893f8e24a74948c54d71a12e1a3fe1f3ae6f08f0a9effe082a4aec2abc",
+  "sourceHash": "sha256:e927ff09801d14b4015cf0a522611494eb3c09521332db5da75291ba2d811ce1",
+  "runtimeHash": "sha256:ba9a61c12417c3e755f29733934b632f74f4c48881fd22c9d8f3c6adb4d5aee7",
+  "captureReportHash": "sha256:2181147f36a112711775b5c67770f59c0f9a255459f63b7b7509b6a301cc8592",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/main-hall.png",
+      "shots/hall-front.png",
+      "shots/dacheng-gate.png",
+      "shots/street-gate.png",
+      "shots/pavilions.png",
+      "shots/air.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_2.png"
+    ],
+    "notes": "Compared with frontal photographs of the great hall, the Dacheng Gate, the street gate and a pavilion. The great hall has nine bays with three door bays, two eaves, the upright board under the upper eave and the wide board under the lower one, and one flight of steps with a carved ramp; the Dacheng Gate has five bays and three flights; the street gate has three bays of studded doors between grey piers. Yellow tiles, red walls and columns and blue-green beams agree. Weaker: brackets are larger and fewer than the real ones, and the painting on the beams is only a pattern of coloured panels.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=beijing_temple_of_confucius --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street and block distance the great hall, the Dacheng Gate and the two groups of pavilions read as one court at noon and in late light. The street level now shows plain tiled roofs without the pale streaks of the last landing. The district and skyline levels keep every building, its roof shape and its place on the axis; the lowest level drops columns and doors.",
+    "captureReportHash": "sha256:5398192bf539131694a94f3e6edfa6bc0568eabcdac49991a127b6329ce8984c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=beijing_temple_of_confucius"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights of the great hall, the Dacheng Gate and the street gate are measured in frontal photographs with known focal lengths against the mapped widths. The overhang and end bays of the great hall are estimated because trees hide them, and the eleven pavilions share one design whose fit to its photograph is rough. The rear of the hall is a plain repeat, as no open photograph shows it; the facts state all of this."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:5c4edd95be2a47e0e56f7ce74d11dbcea9faa94716b44b09179ed0fbffff496e",
+    "notes": [
+      "The hall, two gates and eleven pavilions stand on their mapped outlines along the axis; the front looks south to the street.",
+      "The place check is ok: level ground, no bared footing and no bare ground left. Three mapped neighbours, the galleries and walls beside the court, touch the model with 3 percent of their area.",
+      "Two pavilions of the first court, the galleries and the Guozijian next door are left to the map. No photograph of the finished model on the real ground was available."
+    ]
+  }
+}

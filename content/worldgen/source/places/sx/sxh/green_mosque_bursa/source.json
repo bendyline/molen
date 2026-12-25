@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.green_mosque_bursa",
+  "kind": "static-structure",
+  "title": "Green Mosque, Bursa",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.green_mosque_bursa",
+        "output": "assets/places/sx/sxh/green_mosque_bursa/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:08f94712f766a9112f0493569e4f2c53910d6e465d939830cff130c75c7efb95"
+      }
+    ],
+    "generators": [
+      {
+        "id": "green_mosque_bursa",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

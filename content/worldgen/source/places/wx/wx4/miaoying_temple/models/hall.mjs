@@ -156,6 +156,7 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
     }
   }
   if (o.gable >= 1) gabled(out, f, o, detail, wall, c, thick);
+  if (o.gable > 0 && o.gable < 1) gablet(out, f, o, detail, c, hip);
   if (detail < 1) return;
   // Hips.
   if (o.gable < 1 && detail > 1) {
@@ -178,7 +179,6 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
         bar(out, 'tile', f, [p[0], p[1] + hip * 0.9, p[2]], [p[0] + d[0] * 0.45, p[1] + d[1] * 0.45 + hip * 0.9, p[2] + d[2] * 0.45], 0.2, 0.42, c.horn ?? c.ridge, 0.1);
       }
   }
-  if (o.gable > 0 && o.gable < 1) gablet(out, f, o, detail, c, hip);
   // Main ridge and its ends.
   const half = o.gable ? o.gv - 0.1 : o.tx;
   if (half > 0.3) {
@@ -308,7 +308,8 @@ export function bayWall(out, S, marks, kinds, y0, y1, detail, c, { sill = 1.1, l
     }
     const n = kind === 'open' ? 4 : leaves,
       w = (u1 - u0) / n;
-    if (kind === 'open') flat(out, 'dark', S, u0 + w, u1 - w, v0, v1, -0.1, c.deep ?? c.pane);
+    // The dark behind the leaves fills the bay from post to post: it closes the joints between them as well.
+    flat(out, 'dark', S, a, b, yB, top, -0.1, kind === 'open' ? (c.deep ?? c.pane) : c.pane);
     for (let j = 0; j < n; j++) {
       if (kind === 'open' && (j === 1 || j === 2)) continue;
       const p = u0 + w * j + 0.03,

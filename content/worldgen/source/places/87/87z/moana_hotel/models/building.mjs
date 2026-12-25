@@ -18,6 +18,8 @@ import { abox, facade, fan, fbox as block, lathe, quad4, rgb, roundArch, tri, wa
 export const surfaces = {
   clap: { slot: 'wall', graph: 'wood_weatherboard', roughness: 0.85 },
   stucco: { slot: 'foundation', graph: 'stucco', roughness: 0.92 },
+  // The same stucco, for the inner sides of the tower's balcony fronts, which outward() must leave as they are.
+  inner: { slot: 'foundation', graph: 'stucco', roughness: 0.92 },
   trim: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.7 },
   shingle: { slot: 'roof', graph: 'shingle_asphalt', roughness: 0.95 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.25 },
@@ -114,8 +116,10 @@ function rim(out, F, c, r, spring, w, d, steps, rise = 1) {
   band(out, 'trim', F, roundArch(r, steps).map(([a, h]) => [c + a, spring + h * rise]), w, d, TRIM);
 }
 /** A balustrade along a face from u0 to u1, standing on y, h high, at distance d. */
-function rail(out, F, u0, u1, y, h, d, detail, { pitch = 0.26, posts = [], slim = false } = {}) {
+function rail(out, F, u0, u1, y, h, d, detail, { pitch = 0.26, posts = [], slim = false, both = false } = {}) {
   if (detail === 0) return;
+  // Where the end of a veranda is open, its rail shows from within too.
+  if (both && detail < 3) pane(out, 'trim', { P: (u, v, e) => F.P(u0 + u1 - u, v, e) }, u0, u1, y, y + h, detail === 2 ? d - 0.1 : d, RAIL);
   if (detail === 1) return pane(out, 'trim', F, u0, u1, y, y + h, d, RAIL);
   if (detail === 2) {
     pane(out, 'trim', F, u0, u1, y + 0.1, y + h - 0.1, d - 0.02, rgb('b9b4a6'));
@@ -838,7 +842,7 @@ function body(out, detail) {
       k = Math.max(2, Math.round(F.length / 2.8));
     pane(out, 'dark', F, 0.1, F.length - 0.1, 0.35, 3.9, -0.8, DARK);
     for (let i = 0; i <= k; i++) bar(out, 'trim', F, Math.max(0, (F.length * i) / k - 0.12), Math.min(F.length, (F.length * i) / k + 0.12), 0.35, 3.9, -0.3, 0, TRIM);
-    rail(out, F, 0, F.length, 0.35, 0.8, -0.08, detail, { pitch: 0.24 });
+    rail(out, F, 0, F.length, 0.35, 0.8, -0.08, detail, { pitch: 0.24, both: true });
   }
 }
 
@@ -876,9 +880,11 @@ function tower(out, detail) {
         if (k === 1) for (const q of pts) q[1] = 0.95;
         for (let q = 0; q < k; q++) {
           quad4(out, 'stucco', F.P(pts[q][0], y - 0.12, pts[q][1]), F.P(pts[q + 1][0], y - 0.12, pts[q + 1][1]), F.P(pts[q + 1][0], y + 0.62, pts[q + 1][1]), F.P(pts[q][0], y + 0.62, pts[q][1]), WHITE);
-          if (fine) quad4(out, 'stucco', F.P(pts[q + 1][0], y - 0.12, pts[q + 1][1]), F.P(pts[q][0], y - 0.12, pts[q][1]), F.P(pts[q][0], y - 0.12, 0), F.P(pts[q + 1][0], y - 0.12, 0), PANEL);
+          // The inner side of the front shows from the ends of the tower and from above (up close on both sides of it).
+          if (detail === 3 || F === W.w) quad4(out, 'inner', F.P(pts[q + 1][0], y - 0.12, pts[q + 1][1]), F.P(pts[q][0], y - 0.12, pts[q][1]), F.P(pts[q][0], y + 0.62, pts[q][1]), F.P(pts[q + 1][0], y + 0.62, pts[q + 1][1]), PANEL);
         }
         if (fine) {
+          fan(out, 'stucco', [F.P(b, y - 0.12, 0), ...pts.slice().reverse().map(([u, d]) => F.P(u, y - 0.12, d)), F.P(a, y - 0.12, 0)], PANEL);
           fan(out, 'stucco', [F.P(a, y + 0.02, 0.02), ...pts.map(([u, d]) => F.P(u, y + 0.02, d - 0.03)), F.P(b, y + 0.02, 0.02)], CONCRETE);
           quad4(out, 'stucco', F.P(a, y - 0.12, 0), F.P(a, y - 0.12, 0.55), F.P(a, y + 0.62, 0.55), F.P(a, y + 0.62, 0), WHITE);
           pane(out, 'dark', F, b + 0.42, b + 1.38, y + 0.5, y + 2.35, 0.05, RECESS);
@@ -966,7 +972,7 @@ function build(out, detail) {
   low(out, detail);
 }
 
-const wrap = (detail, maxTriangles) => layered(outward((out) => build(out, detail), { maxTriangles }), { over: ['stucco', 'clap', 'shingle', 'dark', 'trim', 'glass'] });
+const wrap = (detail, maxTriangles) => layered(outward((out) => build(out, detail), { maxTriangles, ground: ['inner'] }), { over: ['stucco', 'clap', 'shingle', 'dark', 'trim', 'glass'] });
 export const buildSkyline = wrap(0, 1000);
 export const buildDistrict = wrap(1, 4000);
 export const buildStreet = wrap(2, 16000);

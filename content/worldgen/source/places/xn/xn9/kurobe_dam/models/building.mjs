@@ -12,7 +12,7 @@
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
-import { quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import { fan, quad4, rgb, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import { RAD, bar, ladder, line, pick, range } from './dome.mjs';
 
 export const surfaces = {
@@ -26,15 +26,15 @@ const TOP = 154,
   RADIUS = 314.1,
   FLOOR = -157,
   SHELF = -62;
-const PALE = rgb('b9b19f'),
-  GREY = rgb('8f8a80'),
-  WEST = rgb('75726e'),
-  SOOT = rgb('4f4c48'),
-  WING = rgb('7f7a71'),
-  LAKE = rgb('a8a294'),
-  PIER = rgb('97938a'),
+const PALE = rgb('b8b2a4'),
+  GREY = rgb('8d8a83'),
+  WEST = rgb('73716e'),
+  SOOT = rgb('4c4a48'),
+  WING = rgb('7b7974'),
+  LAKE = rgb('a6a299'),
+  PIER = rgb('95938c'),
   OGEE = rgb('5f5c57'),
-  EDGE = rgb('9b978d'),
+  EDGE = rgb('999790'),
   ROAD = rgb('9a918d'),
   WALK = rgb('c8bfad'),
   BLUE = rgb('9ccbd2'),
@@ -42,9 +42,9 @@ const PALE = rgb('b9b19f'),
   GREEN = rgb('7f9c90'),
   PATCH = rgb('5e636c'),
   WHITE = rgb('c9c9c4'),
-  SLAB = rgb('a7a193'),
-  BENCH = rgb('716b62'),
-  RUST = rgb('7a6547'),
+  SLAB = rgb('a5a39a'),
+  BENCH = rgb('6d6a65'),
+  RUST = rgb('6a5e4b'),
   LIP = rgb('b2aa96'),
   BLACK = rgb('35332f');
 
@@ -300,6 +300,14 @@ function spillway(out, detail) {
       const [p, q] = [bearings[i], bearings[i + 1]];
       quad4(out, 'concrete', at(r1, p, h1), at(r1, q, h1), at(r0, q, h0), at(r0, p, h0), shade(color, 0.94 + 0.12 * noise(i, j)));
     }
+  }
+  // The lip stands out from the wall beside it: its two ends are closed.
+  const k = profile.findIndex(([, r]) => r < 310),
+    [[h0, r0], [h1, r1]] = [profile[k - 1], profile[k]],
+    end = [[h0 + ((h1 - h0) * (r0 - 310)) / (r0 - r1), 310], ...profile.slice(k)];
+  for (const a of SPILL) {
+    const loop = end.map(([h, r]) => at(r, a, h));
+    fan(out, 'concrete', a === SPILL[0] ? loop : loop.reverse(), EDGE);
   }
   const pitch = (SPILL[1] - SPILL[0]) / BAYS;
   for (const i of detail ? range(BAYS + 1) : [0, 5, 10]) {

@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.gaocheng_astronomical_observatory",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:802fea1df648306ae011b3ccc15acc20d4218445a1108d0dda6c5e9bcaea6b00",
+  "sourceHash": "sha256:cf7a2264da82e0c64ca471eb7dca6e342bd42458281873d43de57e2cf1db0e6b",
+  "runtimeHash": "sha256:3ae89d96fd16c0bfaf4f44c87f46eec89fdea1542689fe156cccf5b01b46e71d",
+  "captureReportHash": "sha256:92167e5b146c6e80009b214beb067d2f8340f42ea8d95be28528a10658e6fb5b",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/north-east.png",
+      "shots/north-west.png",
+      "shots/north.png",
+      "shots/south.png",
+      "shots/terrace.png",
+      "shots/west.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the north, north-east and north-west photographs on the sheet, side by side with the captures from the same directions. The leaning tower, the deep slot, the two rooms with their arched windows and the bar between them, the stairs rising round both sides behind their parapets, the spouts at the ledge and the long ruler agree in shape and proportion; so does the number of side steps, about 27. After a correction the west room is ochre instead of orange, the copings are greyer and the slot no longer reads as black. Weaker points: the brick is more even than the weathered wall, and the channels of the ruler are dark lines and not cut in.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=gaocheng_astronomical_observatory --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/north-east.png",
+      "medium-fi/north-west.png",
+      "medium-fi/north.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/terrace.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The outline with the slot and the ruler holds at every level, and nothing floats, flickers or opens.",
+    "captureReportHash": "sha256:3a03b4c0b8f0b93f36e794428293c101baef782a09a5f9c839cd750ecbfad98b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=gaocheng_astronomical_observatory"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 9.46 m, 12.62 m with the rooms, and the ruler of 31.19 by 0.53 m in 36 stones are published. The slopes of the tower, the slot, the rooms and the stairs were solved from three north views with the mapped base, which the facts say; the south face was seen only from the terrace and is mirrored about the middle."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:e760a72c6f2dd2009879783c5cc5127489719bff4b2630c90e5b5416c45da744",
+    "notes": [
+      "The foot fills the mapped outline of 16.0 by 16.5 m and the ruler runs north from the slot along the meridian, as published.",
+      "The place check found it ok: the nearest neighbours are 4, 10 and 14 m away, nothing is left bare, and the ground is levelled at 266.2 m under the tower and the ruler."
+    ]
+  }
+}

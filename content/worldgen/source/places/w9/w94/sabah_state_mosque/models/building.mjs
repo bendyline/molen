@@ -28,19 +28,19 @@ const WALL = rgb('b9cace'),
   SHELL = rgb('c0d0d3'),
   INNER = rgb('a6b7bb'),
   PALE = rgb('d3dcdd'),
-  FASCIA = rgb('4d5c62'),
+  FASCIA = rgb('5f6a6a'),
   SOFFIT = rgb('b3a994'),
   DECK = rgb('9fa6a8'),
   BAND = rgb('c3b099'),
   GREY = rgb('b3b6b8'),
   GREY2 = rgb('a9adb0'),
   SEAM = rgb('62676a'),
-  GILT = rgb('cda354'),
-  GOLD = rgb('c19c5a'),
+  GILT = rgb('d3b078'),
+  GOLD = rgb('d6b67c'),
   LEAF = rgb('b9ac84'),
   DARK = rgb('22282c'),
-  BRONZE = rgb('5c4b3f'),
-  SPANDREL = rgb('6b5a4e'),
+  BRONZE = rgb('4d4540'),
+  SPANDREL = rgb('5a524c'),
   RIM = rgb('2b3336'),
   LOUVRE = rgb('c5cccb'),
   GREEN = rgb('6d8f88'),
@@ -48,7 +48,7 @@ const WALL = rgb('b9cace'),
   COLUMN = rgb('a3adb1'),
   TOMB = rgb('bccbcb'),
   TEAL = rgb('4fa3a8'),
-  SEA = rgb('3f8f8b'),
+  SEA = rgb('4b7c79'),
   STEP = rgb('b8b5ae');
 
 const HALL = [[48, 0], [32.4, 26.6], [-32.4, 26.6], [-48, 0], [-32.4, -26.6], [32.4, -26.6]],
@@ -81,7 +81,7 @@ function pylon(out, [x, z], [nx, nz], d) {
   const cut = (line, keep) => line.filter((_, i) => keep.includes(i));
   if (!d) {
     turn(out, 'wall', [x, z], cut(PYLON, [1, 8]), n, WALL, o);
-    turn(out, 'gold', [x, z], [[12.62, 2.16], [13.65, 1.95], [15.42, 0.06]], n, GOLD, o);
+    turn(out, 'gold', [x, z], [[12.62, 2.16], [13.65, 1.95], [15.42, 0]], n, GOLD, o);
     return;
   }
   turn(out, 'wall', [x, z], cut(PYLON, d === 3 ? [0, 1, 2, 3, 4] : d === 2 ? [0, 2, 4] : [1, 4]), n, WALL, o);
@@ -103,7 +103,7 @@ function pylon(out, [x, z], [nx, nz], d) {
 
 // ------------------------------------------------------------------------------------------------ the great dome
 
-const SKIN = [[23.7, 9.98], [25.5, 10.38], [27, 10.6], [28.4, 10.65], [30.2, 10.3], [32.5, 9.18], [34.9, 7.2], [36.1, 5.62], [37.25, 3.86], [38.5, 2.36], [39.6, 0.92]];
+const SKIN = [[23.7, 9.98], [25.5, 10.38], [27, 10.6], [28.4, 10.65], [30.2, 10.3], [32.5, 9.18], [34.9, 7.35], [36.1, 6.05], [37.25, 4.65], [38.5, 2.8], [39.6, 0.95]];
 /** The dome's radius at a height, on a smooth line through the measured points. */
 function radius(y) {
   const n = SKIN.length;
@@ -251,7 +251,8 @@ function shell(out, k, d) {
     for (const i of range(ys.length - 1)) {
       const [y, Y] = [ys[i], ys[i + 1]],
         [p, q, r, w] = [edge(y), inner(y), inner(Y), edge(Y)];
-      face(out, 'shell', [[p[0], y, p[1]], [q[0], y, q[1]], [r[0], Y, r[1]], [w[0], Y, w[1]]], [-e[0], 0, -e[1]].map((v) => -v), SHELL);
+      // Over the trough the side shows from within as well.
+      for (const f of Y > 15 ? SIDES : [1]) face(out, 'shell', [[p[0], y, p[1]], [q[0], y, q[1]], [r[0], Y, r[1]], [w[0], Y, w[1]]], [e[0] * f, 0, e[1] * f], SHELL);
     }
     // the horn above the trough
     const h = pick(d, 1, 2, 4, 8),
@@ -260,7 +261,7 @@ function shell(out, k, d) {
       B = edge(tip),
       I = inner(19.55);
     const top = range(h + 1).map((i) => { const v = i / h, y = mix(19.55, tip, Math.pow(1 - v, 1.9)); return [[mix(B[0], I[0], v), y, mix(B[1], I[1], v)], [mix(A[0], I[0], v), 19.55, mix(A[1], I[1], v)]]; });
-    for (const i of range(h)) face(out, 'shell', i + 1 === h ? [top[i][1], top[i + 1][0], top[i][0]] : [top[i][1], top[i + 1][1], top[i + 1][0], top[i][0]], [e[0], 0, e[1]], SHELL);
+    for (const i of range(h)) for (const k of SIDES) face(out, 'shell', i + 1 === h ? [top[i][1], top[i + 1][0], top[i][0]] : [top[i][1], top[i + 1][1], top[i + 1][0], top[i][0]], [e[0] * k, 0, e[1] * k], SHELL);
   }
   // Glazing bars and the slim post in the gap beside this shell.
   if (d > 1) {
@@ -518,7 +519,7 @@ function mausoleum(out, d) {
   turn(out, 'glass', mid, [[6.74, 1.5], [7.65, 0.02]], 6, rgb('7f8f93'), { capTop: false, rotation: 0 });
   if (d === 3) for (const i of range(6)) { const a = (i / 6) * TAU; rod(out, 'trim', [mid[0] + 1.52 * Math.cos(a), 6.77, mid[1] + 1.52 * Math.sin(a)], [mid[0], 7.69, mid[1]], 0.05, 0.04, PALE); }
   plate(out, 'trim', offset(TOMBS, -1.05), 3.92, DOWN, rgb('8f9690'));
-  mould(out, 'base', TOMBS, [[-1.2, FOOT], [-1.2, 1.35]], WALL);
+  mould(out, 'base', TOMBS, d > 1 ? [[-1.2, FOOT], [-1.2, 1.35], [-1.5, 1.35], [-1.5, 1.02]] : [[-1.2, FOOT], [-1.2, 1.35]], WALL);
   {
     lid(out, 'base', offset(TOMBS, -1.2), 1.02, STEP);
     // The tomb chamber inside, turquoise and pale lattice panels.
@@ -531,6 +532,7 @@ function mausoleum(out, d) {
         const glazed = F.P((a + b) / 2, 0)[0] < -78.4; // the two bays at the west corner
         if (!glazed) { stud2(out, 'wall', F, a, b, 1, 1.62, 0.3, WALL); continue; }
         flat(out, 'glass', F, a, b, 1.35, 3.94, -0.05, SEA);
+        face(out, 'glass', [F.P(a, 1.35, -0.09), F.P(b, 1.35, -0.09), F.P(b, 3.94, -0.09), F.P(a, 3.94, -0.09)], outOf(F, -1), SEA);
         if (d < 2) continue;
         for (const y of [1.37, 3.8]) stud(out, 'frame', F, a, b, y, y + 0.12, -0.05, 0.06, TEAL, { bottom: true });
         const n = 2;
@@ -555,8 +557,7 @@ function mausoleum(out, d) {
     K = G.normal[0] < 0 ? G : facade([-81, -0.1], [0, -1]);
   if (d > 1) stairs(out, 'base', K, -2.7, 2.7, 0, 1.3, 1.6, 3.5, 6, STEP, FOOT);
   else if (d) stud(out, 'base', K, -2.7, 2.7, FOOT, 0.9, 0, 3, STEP);
-  if (d > 1) flat(out, 'base', K, -2.7, 2.7, 1.3, 1.31, 1.6, STEP);
-  if (d > 1) quad4(out, 'base', K.P(-2.7, 1.3, 1.6), K.P(2.7, 1.3, 1.6), K.P(2.7, 1.3, -0.6), K.P(-2.7, 1.3, -0.6), STEP);
+  if (d > 1) stud(out, 'base', K, -2.7, 2.7, FOOT, 1.3, -0.6, 1.6, STEP);
 }
 /** One pier of the mausoleum: a half-round nose with a slot down it, the top sweeping up to two horns at the back. */
 function pier(out, F, d) {
@@ -579,6 +580,11 @@ function pier(out, F, d) {
       if (!m) continue;
       face(out, 'wall', [P(low[i], FOOT), P(low[i + 1], FOOT), P(high[i + 1], top(i + 1)), P(high[i], top(i))], dir, WALL);
       if (d > 1) face(out, 'wall', [P(high[i], top(i)), P(high[i + 1], top(i + 1)), P([Math.max(0, high[i + 1][0] - 0.35), high[i + 1][1] - (i < n ? 0.3 : 0)], top(i + 1)), P([Math.max(0, high[i][0] - 0.35), high[i][1] - (i < n ? 0.3 : 0)], top(i))], UP, WALL);
+      // The inner side of the rim, down to the flat top.
+      if (d === 3 || (d > 1 && i >= n)) {
+        const [a, b] = [i, i + 1].map((j) => [Math.max(0, high[j][0] - 0.35), high[j][1] - (j < n ? 0.3 : 0)]);
+        face(out, 'wall', [P(a, 6.15), P(b, 6.15), P(b, top(i + 1)), P(a, top(i))], [-dir[0], 0, -dir[2]], WALL);
+      }
     }
     // Back of the horn and the slot's cheek.
     const e = high.length - 1;
@@ -594,7 +600,7 @@ function pier(out, F, d) {
   // Flat top between the horns, over the roof deck.
   const lidRing = [...high.slice(0, n + 1).map(([u, q]) => [c + u, q]), [c + 2.05, back], [c - 2.05, back], ...high.slice(d > 1 ? 0 : 1, n + 1).reverse().map(([u, q]) => [c - u, q])];
   lid(out, 'wall', lidRing.map(([u, q]) => { const [x, , z] = F.P(u, 0, q); return [x, z]; }), 6.15, WALL);
-  face(out, 'wall', [F.P(c - 2.05, 5.4, back), F.P(c + 2.05, 5.4, back), F.P(c + 2.05, 6.15, back), F.P(c - 2.05, 6.15, back)], outOf(F, -1), WALL);
+  face(out, 'wall', [F.P(c - 2.16, 1, back), F.P(c + 2.16, 1, back), F.P(c + 2.05, 6.15, back), F.P(c - 2.05, 6.15, back)], outOf(F, -1), WALL);
 }
 
 function build(out, d) {

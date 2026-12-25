@@ -62,7 +62,7 @@ export function beams(out, f, hx, hz, [y0, y1, y2], reach, detail, at, c, { step
     const m = y0 + (y1 - y0) * 0.45,
       list = at[k % 2];
     for (const [v0, v1, d] of detail === 3 && two ? [[y0, m, 0.1], [m, y1, 0.16]] : [[y0, y1, 0.14]]) {
-      slab(out, 'paint', S, -d, L + d, v0, v1, 0, d, c.green, { ends: false, top: false, bottom: detail === 3 });
+      slab(out, 'paint', S, -d, L + d, v0, v1, 0, d, d < 0.12 ? (c.low ?? c.green) : c.green, { ends: false, top: false, bottom: detail === 3 });
       for (let i = 0; i + 1 < list.length; i++) {
         const a = list[i] + 0.2,
           w = list[i + 1] - 0.2 - a,
@@ -82,14 +82,15 @@ export function beams(out, f, hx, hz, [y0, y1, y2], reach, detail, at, c, { step
         if (detail === 3 && w > 2) P(0.38, 0.62, (i + k) % 2 ? c.gold : c.green, 0.024);
       }
     }
-    quad(out, 'paint', f, S.q(0, y1, 0.02), S.q(L, y1, 0.02), S.q(L, y2, 0.05), S.q(0, y2, 0.05), c.under);
-    quad(out, 'paint', f, S.q(-reach, y2, reach), S.q(0, y2, 0.02), S.q(L, y2, 0.02), S.q(L + reach, y2, reach), c.under);
+    quad(out, 'paint', f, S.q(-0.02, y1, 0.02), S.q(L + 0.02, y1, 0.02), S.q(L + 0.05, y2, 0.05), S.q(-0.05, y2, 0.05), c.under);
+    quad(out, 'paint', f, S.q(-reach, y2, reach), S.q(0, y2, 0), S.q(L, y2, 0), S.q(L + reach, y2, reach), c.under);
     const pace = detail < 3 ? step * 3 : k ? step * 1.5 : step,
       n = Math.max(1, Math.round(L / pace)),
       h = y2 - y1;
     for (let i = 0; i <= n; i++) {
       const u = (L * i) / n,
-        col = i % 2 ? c.blue : c.green;
+        [arm, brace] = [c.arm ?? c.green, c.brace ?? c.blue],
+        col = i % 2 ? brace : arm;
       if (detail === 2) {
         quad(out, 'paint', f, S.q(u - 0.4, y1 + 0.05, 0.1), S.q(u + 0.4, y1 + 0.05, 0.1), S.q(u + 0.9, y2, reach * 0.9), S.q(u - 0.9, y2, reach * 0.9), col);
         continue;
@@ -98,7 +99,7 @@ export function beams(out, f, hx, hz, [y0, y1, y2], reach, detail, at, c, { step
       flat(out, 'paint', S, u - 0.14, u + 0.14, y1, y1 + h * 0.34, 0.2, col);
       for (const [v0, v1, r, w, k2] of [[0.34, 0.62, 0.5, pace * 0.17, i + 1], [0.62, 0.98, 0.92, pace * 0.27, i]]) {
         const [a, b, d] = [y1 + h * v0, y1 + h * v1, reach * r],
-          q = k2 % 2 ? c.blue : c.green,
+          q = k2 % 2 ? brace : arm,
           x = w * 0.72;
         quad(out, 'paint', f, S.q(u - x, a, d), S.q(u + x, a, d), S.q(u + w, b, d), S.q(u - w, b, d), q);
         quad(out, 'paint', f, S.q(u - x, a, 0.05), S.q(u + x, a, 0.05), S.q(u + x, a, d), S.q(u - x, a, d), q);

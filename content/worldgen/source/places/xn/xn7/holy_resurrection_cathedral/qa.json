@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.holy_resurrection_cathedral",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:ef84893d8d847795f52f4317032d31563e79f337cbab47c61b1ebbc0977e2b5c",
+  "sourceHash": "sha256:0691721c06f39790e2119fbae8515969aece91620abc84fa64b5b322b5e43317",
+  "runtimeHash": "sha256:1a0f58cf45e55ee59123912d634778ab85baa9ed9da3bb01070f87350308835f",
+  "captureReportHash": "sha256:4daccc577d0a9068a0352150a56721c7aaeff884ec604b9741aa9e1f70dd25fb",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/north-arm.png",
+      "shots/north-east.png",
+      "shots/north-west.png",
+      "shots/south-east.png",
+      "shots/tower-low.png",
+      "shots/west-front.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Looked at again after the refit, beside photographs 03, 06, 10, 11. Ribbed green dome on a dark arcaded drum, belfry with eight columns and its own green dome over the west door, cross arms with half domes, onion-headed dormers and small turrets, white walls with dark hoods, friezes and downpipes: place and count match. The stone trim was near-black brown and is now one step lighter and greyer, still dark against the white walls as in photo 10.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=holy_resurrection_cathedral --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/north-arm.png",
+      "medium-fi/north-east.png",
+      "medium-fi/north-west.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-low.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-front.png"
+    ],
+    "notes": "All four levels keep the dome, belfry and the dark bands. The open wedge between the low narthex roof and its cornice is closed on both sides; spots left are 0.07 m2 or less and seen from one or two angles.",
+    "captureReportHash": "sha256:1e6ec08ba5eebaae06bf450cf6bd708a60a5da2b73394200607369703e501f7a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=holy_resurrection_cathedral"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights are fitted from photographs: dome 32.5 m, its cross 39.1 m, belfry dome 25.4 m. The south arm repeats the north one. Mosaics are plain shapes. The street wall and fences are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:54ec8087fcf4a137e9c3b4ae5ea90fed45307e1e4826a4a29bb8fa7c2f333797",
+    "notes": [
+      "World sheet looked at: level on its raised court at 31 m, streets run round it and no building stands through it. The south-west and south-east cameras are partly blocked by a tower and a large building of the World's own map nearby.",
+      "Preplace: ok, clears 12 mapped parts of the church, no bare ground; two neighbours of unknown height stay (681 m2 at 11 m, and a 58 m2 mapped temple building at 4 m)."
+    ]
+  }
+}

@@ -5,8 +5,8 @@
  * Frame: origin in the middle of the mapped pier, +X seaward along its centreline (bearing 261 degrees), +Z to
  * the north. Y = 0 is sea level and the deck lies at Y = 2.15. Plan and spans follow the map and the
  * Historic American Engineering Record (HI-17): approach 12.5 ft wide on bents 15 ft apart, platform 70 ft long,
- * shed 72.5 ft long. Heights and the width of the platform are read from two photographs along the axis, scaled to
- * the mapped width of the roof; the blocks on the piles from a third one from the beach.
+ * shed 72.5 ft long. Heights and the widths of platform and roof are read from two photographs along the axis, scaled
+ * by the recorded width of the approach; the blocks on the piles from a third one from the beach.
  * Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
@@ -18,7 +18,7 @@ export const surfaces = {
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
   deck: { slot: 'wall', graph: 'concrete_plain', roughness: 0.8 },
   timber: { slot: 'trim', graph: 'wood_plain', roughness: 0.82 },
-  roof: { slot: 'roof', graph: 'metal_corrugated', roughness: 0.55 },
+  roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.6 },
   steel: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.6 },
 };
 
@@ -51,7 +51,7 @@ const DECK = 2.15,
   SEA = 71,
   STEM = 49.7; // where the platform begins
 const HALF = 1.905,
-  PLATFORM = 5.05;
+  PLATFORM = 4.8;
 const BED = -6;
 const shade = (c, k) => c.map((v) => Math.min(1, v * k));
 const box = (out, slot, x0, x1, y0, y1, z0, z1, color, bottom = true) => abox(out, slot, [x0, y0, z0], [x1, y1, z1], color, { bottom });
@@ -156,22 +156,22 @@ function platform(out, detail) {
     }
   POSTS.forEach((x, i) => {
     if (!detail && i % 2) return;
-    bent(out, detail, x + 0.2, [-4.65, -1.55, 1.55, 4.65], { under, foot: 0.48, half: 0.5, wide: 0.4, seed: i + 40 });
+    bent(out, detail, x + 0.2, [-4.4, -1.47, 1.47, 4.4], { under, foot: 0.48, half: 0.5, wide: 0.4, seed: i + 40 });
   });
   if (!detail) return;
-  for (const z of [-4.65, 4.65]) box(out, 'concrete', POSTS[0], POSTS[7], under - 0.4, under, z - 0.2, z + 0.2, BLOCK2);
+  for (const z of [-4.4, 4.4]) box(out, 'concrete', POSTS[0], POSTS[7], under - 0.4, under, z - 0.2, z + 0.2, BLOCK2);
   for (const s of [-1, 1]) box(out, 'concrete', STEM, SEA, DECK - 0.02, DECK + 0.24, s < 0 ? -PLATFORM : PLATFORM - 0.28, s < 0 ? -PLATFORM + 0.28 : PLATFORM, KERB2, false);
   box(out, 'concrete', SEA - 0.28, SEA, DECK - 0.02, DECK + 0.24, -PLATFORM + 0.28, PLATFORM - 0.28, KERB2, false);
   // Marker post beside the north-east corner.
   const at = [51.4, PLATFORM + 0.22],
     n = pick(detail, 6, 6, 8, 14);
-  revolve(out, 'steel', [[BED, 0.12], [0.9, 0.12], [DECK + 1.05, 0.12]], n, WHITE, { at });
-  revolve(out, 'steel', [[DECK + 1.05, 0.12], [DECK + 1.05, 0.21], [DECK + 1.17, 0.21], [DECK + 1.3, 0.13], [DECK + 1.36, 0]], n, WHITE, { at });
+  revolve(out, 'steel', [[BED, 0.12], [0.9, 0.12], [DECK + 1.25, 0.12]], n, WHITE, { at });
+  revolve(out, 'steel', [[DECK + 1.25, 0.12], [DECK + 1.25, 0.21], [DECK + 1.37, 0.21], [DECK + 1.5, 0.13], [DECK + 1.56, 0]], n, WHITE, { at });
   if (detail < 2) return;
   // Ladder on the landward face.
   const x = STEM - 0.16;
-  for (const z of [3.6, 4.2]) bar(out, 'steel', [x, -1.2, z], [x, DECK + 0.02, z], 0.035, STEEL);
-  for (const i of range(9)) bar(out, 'steel', [x, -0.6 + i * 0.32, 3.6], [x, -0.6 + i * 0.32, 4.2], 0.028, STEEL, 3);
+  for (const z of [3.35, 3.85]) bar(out, 'steel', [x, -1.2, z], [x, DECK + 0.02, z], 0.035, STEEL);
+  for (const i of range(9)) bar(out, 'steel', [x, -0.6 + i * 0.32, 3.35], [x, -0.6 + i * 0.32, 3.85], 0.028, STEEL, 3);
   // Picnic table.
   const t = [61.5, 0.2],
     plankBox = (dx0, dx1, y0, y1, z0, z1) => box(out, 'timber', t[0] + dx0, t[0] + dx1, DECK + y0, DECK + y1, t[1] + z0, t[1] + z1, TABLE);
@@ -185,17 +185,17 @@ function platform(out, detail) {
   }
 }
 
-const EAVE = DECK + 2.32,
+const EAVE = DECK + 2.42,
   RIDGE = DECK + 5.05,
-  OVER = 5.3,
-  WALL = 4.65; // half the distance between the rows of posts
+  OVER = 4.9,
+  WALL = 4.4; // half the distance between the rows of posts
 const ROOF_X = [49.4, 71.4];
 /** Underside of the roof at a distance z from the ridge. */
 const slope = (z) => RIDGE - ((RIDGE - EAVE) * Math.abs(z)) / OVER;
 
 /** The shed: posts with knee braces, tie beams and rafters, closed gables and a corrugated roof. */
 function shed(out, detail) {
-  const plate = DECK + 2.34;
+  const plate = DECK + 2.54;
   const t = detail ? 0.1 : 0.12;
   POSTS.forEach((x, i) => {
     if (!detail && i % 2 && i < 7) return;
@@ -204,21 +204,21 @@ function shed(out, detail) {
       box(out, 'timber', x - t, x + t, DECK, plate, z - t, z + t, shade(WOOD, vary(i * 2 + s)), false);
       if (!detail) continue;
       // Knees across the shed and along it.
-      bar(out, 'timber', [x, DECK + 1.36, z], [x, DECK + 2.2, z - s * 0.84], 0.075, WOOD2);
-      for (const k of [-1, 1]) if ((i || k > 0) && (i < 7 || k < 0)) bar(out, 'timber', [x, DECK + 1.5, z], [x + k * 0.86, plate, z], 0.06, WOOD2);
+      bar(out, 'timber', [x, DECK + 1.56, z], [x, DECK + 2.4, z - s * 0.84], 0.075, WOOD2);
+      for (const k of [-1, 1]) if ((i || k > 0) && (i < 7 || k < 0)) bar(out, 'timber', [x, DECK + 1.7, z], [x + k * 0.86, plate, z], 0.06, WOOD2);
       if (detail > 1) box(out, 'concrete', x - 0.17, x + 0.17, DECK, DECK + 0.27, z - 0.17, z + 0.17, KERB, false);
     }
     if (!detail) return;
-    box(out, 'timber', x - 0.06, x + 0.06, DECK + 2.1, DECK + 2.34, -WALL - 0.2, WALL + 0.2, WOOD2);
+    box(out, 'timber', x - 0.06, x + 0.06, plate - 0.24, plate, -WALL - 0.2, WALL + 0.2, WOOD2);
     if (detail < 2) return;
     // Truss: rafters, king post and struts.
     for (const s of [-1, 1]) {
       bar(out, 'timber', [x, slope(OVER) + 0.02, s * (OVER - 0.2)], [x, RIDGE - 0.16, 0], 0.08, RAFTER);
-      bar(out, 'timber', [x, DECK + 2.34, s * 0.12], [x, slope(2.3) - 0.14, s * 2.3], 0.055, RAFTER);
+      bar(out, 'timber', [x, plate, s * 0.12], [x, slope(2.3) - 0.14, s * 2.3], 0.055, RAFTER);
     }
-    bar(out, 'timber', [x, DECK + 2.34, 0], [x, RIDGE - 0.14, 0], 0.07, RAFTER);
+    bar(out, 'timber', [x, plate, 0], [x, RIDGE - 0.14, 0], 0.07, RAFTER);
   });
-  for (const s of [-1, 1]) box(out, 'timber', ROOF_X[0] + 0.25, ROOF_X[1] - 0.25, plate - 0.02, plate + 0.2, s * WALL - 0.08, s * WALL + 0.08, WOOD2);
+  for (const s of [-1, 1]) box(out, 'timber', ROOF_X[0] + 0.25, ROOF_X[1] - 0.25, plate - 0.02, plate + 0.1, s * WALL - 0.08, s * WALL + 0.08, WOOD2);
   // Roof: two sheets with a fold every half metre up close, dark timber seen from below.
   const [x0, x1] = ROOF_X,
     n = pick(detail, 1, 4, 11, 22),
@@ -259,7 +259,7 @@ function shed(out, detail) {
     quad4(out, 'roof', ...(s > 0 ? c : c.reverse()), BARGE);
   }
   // Closed gables of ribbed sheet, level along the bottom.
-  const foot = DECK + 2.08;
+  const foot = DECK + 2.3;
   for (const [x, d] of [[x0 + 0.22, -1], [x1 - 0.22, 1]]) {
     const cols = pick(detail, 2, 2, 16, 40),
       edge = OVER - 0.12;
@@ -276,8 +276,8 @@ function shed(out, detail) {
   }
   if (detail < 2) return;
   // Notice boards on the landward corner posts.
-  box(out, 'timber', 49.86, 49.92, DECK + 1.72, DECK + 2.14, WALL + 0.02, WALL + 0.62, SIGN);
-  box(out, 'steel', 49.86, 49.92, DECK + 1.1, DECK + 1.5, WALL + 0.02, WALL + 0.42, WHITE);
+  box(out, 'timber', 49.86, 49.92, DECK + 1.8, DECK + 2.26, WALL + 0.02, WALL + 0.62, SIGN);
+  box(out, 'steel', 49.86, 49.92, DECK + 1.2, DECK + 1.6, WALL + 0.02, WALL + 0.42, WHITE);
 }
 
 function draw(out, detail) {

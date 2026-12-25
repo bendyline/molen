@@ -75,12 +75,12 @@ export function kit(P) {
     }
     for (let i = 0; i <= n; i++) {
       const u = u0 + w * i;
-      if (detail === 2) flat(out, PS, S, u - width / 2, u + width / 2, y0, y1, 0.14, PC);
+      if (detail === 2) flat(out, PS, S, u - (i ? width / 2 : Math.max(width / 2, 0.14)), u + (i < n ? width / 2 : Math.max(width / 2, 0.14)), y0, y1, 0.14, PC);
       else slab(out, PS, S, u - width / 2, u + width / 2, y0, y1, 0, width * 0.55, PC, { bottom: false, top: false });
     }
-    slab(out, PS, S, u0 - 0.1, u1 + 0.1, y1 - 0.3, y1, 0, 0.24, PC, { bottom: detail === 3, top: false, ends: detail > 2 });
+    slab(out, PS, S, u0 - 0.24, u1 + 0.24, y1 - 0.3, y1, 0, 0.24, PC, { bottom: detail === 3, top: false, ends: detail > 2 });
     if (mid && detail > 1) slab(out, PS, S, u0, u1, y0 + (y1 - y0) * mid, y0 + (y1 - y0) * mid + 0.24, 0, 0.2, PC, { bottom: detail === 3, ends: false });
-    if (sill) slab(out, PS, S, u0 - 0.1, u1 + 0.1, y0, y0 + 0.24, 0, 0.22, PC, { bottom: false, ends: false });
+    if (sill) slab(out, PS, S, u0 - 0.22, u1 + 0.22, y0, y0 + 0.24, 0, 0.22, PC, { bottom: false, ends: false });
   }
   /** Four walls of bays round a closed core. `kinds` gives front, +X side, back and -X side. */
   function walls(out, f, X, Z, y0, y1, yTop, nx, nz, kinds, detail, more = {}) {

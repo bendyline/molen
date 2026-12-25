@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.marco_polo_bridge",
+  "kind": "static-structure",
+  "title": "Marco Polo Bridge",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.marco_polo_bridge",
+        "output": "assets/places/wx/wx4/marco_polo_bridge/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:86fbb4243d177ff9834ff822e894795fe54510227edd2d57c7ce0c877499a982"
+      }
+    ],
+    "generators": [
+      {
+        "id": "marco_polo_bridge",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

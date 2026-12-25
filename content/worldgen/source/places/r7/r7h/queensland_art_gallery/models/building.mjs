@@ -24,7 +24,7 @@ export const surfaces = {
   glass: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.2 },
   door: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.55 },
 };
-const WALL = rgb('d6cbb5'),
+const WALL = rgb('dacbb0'),
   PALE = rgb('dcd6c8'), // the painted walls of the later wing
   INNER = rgb('bfb5a1'),
   COPE = rgb('e6e2d8'),
@@ -33,8 +33,8 @@ const WALL = rgb('d6cbb5'),
   SOFFIT = rgb('bdb4a1'),
   STEP = rgb('b5a48e'),
   PAVE = rgb('c9b294'),
-  PLANT = rgb('5f7440'),
-  PLANT2 = rgb('748a4a'),
+  PLANT = rgb('6f7c44'),
+  PLANT2 = rgb('788749'),
   SOIL = rgb('5a5340'),
   GLASS = rgb('2b2f31'),
   DARK = rgb('1d1f20'),
@@ -121,25 +121,46 @@ function shell(out, ring, y, Y, d, color, skip = []) {
     }
   }
 }
-/** Long grass or shrubs along a strip: a low body and, near by, blades that hang over its edges. */
-function plants(out, x0, z0, x1, z1, y, high, d, color = PLANT) {
-  block(out, 'green', x0, z0, x1, z1, y, y + high * (d < 2 ? 0.7 : 0.5), d < 2 ? color : rgb('4c5f35'));
-  if (d < 2) return;
-  const step = d === 3 ? 0.42 : 1.1,
-    n = Math.max(1, Math.round((x1 - x0) / step)),
-    rows = Math.max(1, Math.round((z1 - z0) / (d === 3 ? 0.95 : 1.6))),
-    w = (x1 - x0) / n,
-    wide = d === 3 ? 0.2 : 0.42;
-  for (const j of range(rows)) for (const i of range(n)) {
-    const c = [x0 + (i + 0.5 + 0.3 * Math.sin(i * 5.1 + j)) * w, mix(z0, z1, (j + 0.5) / rows)],
-      k = 0.82 + 0.18 * Math.sin(i * 2.399 + j * 1.7 + z0),
-      blades = pick(d, 0, 0, 3, 4);
-    for (const m of range(blades)) {
-      const a = m * 2.39996 + i * 1.3 + j,
-        [p, q] = [Math.cos(a), Math.sin(a)],
-        lean = 0.42 * high * (0.6 + 0.4 * Math.sin(i + m * 2)),
-        foot = y + high * 0.2;
-      face(out, 'green', [[c[0] - q * wide, foot, c[1] + p * wide], [c[0] + q * wide, foot, c[1] - p * wide], [c[0] + p * lean * 2, y + high * k * (m % 2 ? 1 : 0.8), c[1] + q * lean * 1.4]], [p, 0.5, q], (i + m) % 3 === 1 ? PLANT2 : (i + m) % 3 ? color : rgb('87995c'));
+/**
+ * Long grass or shrubs along a strip: near by, uneven rows of rounded clumps with blades standing out of them. With `lip`,
+ * [front of the wall, its top], the front row hangs over the concrete as the long grass does along the terraces.
+ */
+function plants(out, x0, z0, x1, z1, y, high, d, color = PLANT, lip = null) {
+  if (d < 2) return block(out, 'green', x0, z0, x1, z1, y, y + high * 0.7, color);
+  const tones = [color, PLANT2, rgb('6b7842'), rgb('7a864b')],
+    rows = Math.max(1, Math.round((z1 - z0) / 2.4)),
+    n = Math.max(2, Math.round((x1 - x0) / (d === 3 ? 0.7 : 1.5))),
+    at = (i) => mix(x0, x1, i / n);
+  for (const r of range(rows)) {
+    const [a, b] = [mix(z0, z1, r / rows), mix(z0, z1, (r + 1) / rows)],
+      hang = lip && r === rows - 1,
+      line = range(n + 1).map((i) => {
+        const h = high * (0.8 + 0.16 * Math.sin(i * 2.4 + r * 1.9 + z0)),
+          k = 0.07 * Math.sin(i * 1.7 + r);
+        return [[y, a], [y + h * 0.7, a + 0.12], [y + h, mix(a, b, 0.45) + k], [y + h * 0.72, b - 0.1 + k], ...(hang ? [[lip[1] + 0.12, lip[0] + 0.16 + k], [lip[1] - 0.24 - k, lip[0] + 0.12], [lip[1] - 0.04, lip[0] - 0.02]] : [[y, b]])];
+      });
+    for (const i of range(n)) {
+      const [p, q] = [line[i], line[i + 1]];
+      for (const j of range(p.length - 1)) {
+        const dz = p[j + 1][1] - p[j][1],
+          dy = p[j + 1][0] - p[j][0];
+        face(out, 'green', [[at(i), ...p[j]], [at(i + 1), ...q[j]], [at(i + 1), ...q[j + 1]], [at(i), ...p[j + 1]]], [0, dz || 0.01, -dy], tones[(i * 7 + j * 5 + r * 3) % 4]);
+      }
+    }
+    for (const [x, l, s] of [[x0, line[0], -1], [x1, line[n], 1]]) face(out, 'green', l.slice(0, 4).concat([[y, b]]).map((v) => [x, ...v]), [s, 0, 0], color);
+    // Blades out of the crest and, over a lip, out of the hanging front.
+    const m = Math.round((x1 - x0) / (d === 3 ? 0.15 : 0.6)),
+      wide = d === 3 ? 0.045 : 0.11;
+    for (const i of range(m)) for (const j of range(hang ? 3 : 2)) {
+      const x = mix(x0, x1, (i + 0.5 + 0.34 * Math.sin(i * 5.1 + j * 2)) / m),
+        lean = 0.3 * Math.sin(i * 2.4 + j * 1.3),
+        [z, foot, tip, out1] = [
+          [mix(a, b, 0.4), high * 0.7, high * (1.12 + 0.12 * Math.sin(i * 3.1)), 0.1 * Math.sin(i)],
+          [mix(a, b, 0.8), high * 0.5, high * (1 + 0.12 * Math.sin(i * 1.9)), 0.22],
+          [lip ? lip[0] + 0.1 : b, lip ? lip[1] + 0.16 - y : 0, lip ? lip[1] - 0.34 - 0.12 * Math.sin(i * 2.7) - y : 0, 0.1],
+        ][j],
+        w = wide * (j === 2 ? 1.3 : 1);
+      face(out, 'green', [[x - w, y + foot, z], [x + w, y + foot, z], [x + lean, y + tip, z + out1]], [0, 0.3, 1], j === 0 && i % 3 ? rgb('97a262') : tones[(i + j) % 4]);
     }
   }
 }
@@ -192,8 +213,8 @@ function river(out, d) {
     mould(out, 'wall', T, [[0, L0[1]], [-0.3, L0[1]], [-0.3, L0[1] - 0.2]], WALL);
     lid(out, 'green', offset(T, -0.3), L0[1] - 0.2, SOIL);
   }
-  plants(out, -39.1, Z1 + 0.35, 32.9, Z0 - 0.35, L0[1] - 0.2, 0.95, d);
-  plants(out, X0 + 0.3, Z2 + 0.2, XN + 0.3, Z1 - 0.38, L1[1] - 0.3, 0.95, d);
+  plants(out, -39.1, Z1 + 0.35, 32.9, Z0 - 0.35, L0[1] - 0.2, 1.2, d, PLANT, [Z0, L0[1]]);
+  plants(out, X0 + 0.3, Z2 + 0.2, XN + 0.3, Z1 - 0.38, L1[1] - 0.3, 1.35, d, PLANT, [Z1, L1[1]]);
   if (d > 0) {
     flat(out, 'wall', F(Z0), -39.5, -5.5, FOOT, L0[0], 0, WALL);
     flat(out, 'glass', F(Z0), -5.5, 33.25, 1.2, L0[0], -0.7, DARK);

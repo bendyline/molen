@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.sultan_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:de85a66ee350ba135cfcc41c4a4bc94efa030b89be5605d5c687d86a60f2a4c4",
+  "sourceHash": "sha256:bcc38bbad360c2a5b0cfa36fb0874ac5280c41f9de4fc4559df56ff9add2a8cb",
+  "runtimeHash": "sha256:fe796a7b2910e33556a6dbdbe7ddcf035f78a69855b6421b0a54c98b44283c9f",
+  "captureReportHash": "sha256:80dc3d744338de2da652346b754358a4663eea15d148c25976f51a8e716c72f2",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/aerial.png",
+      "shots/annexe.png",
+      "shots/bussorah-street.png",
+      "shots/gate-close.png",
+      "shots/muscat-street.png",
+      "shots/north-bridge-road.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the evening aerial photograph, the street views of the Bussorah Street gate and the North Bridge Road end. Two gold domes on black-ringed drums, four minarets with galleries, gate blocks with paired turrets, arched windows, the cresting along the parapets, the pink porch roof, the green hall roof and the annexe of 1993 agree in number and place. The petalled caps now sit on the domes, the slit under the dark rings is closed and the gold is paler, as in the daylight photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=sultan_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/aerial.png",
+      "medium-fi/annexe.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/bussorah-street.png",
+      "medium-fi/gate-close.png",
+      "medium-fi/muscat-street.png",
+      "medium-fi/north-bridge-road.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the white walls, gold domes and green roof stay clearly apart and the window frames remain readable from the street. The four levels keep domes, minarets and roofs in the same place, size and colour; the farthest one drops the cresting and draws the domes with fewer sides.",
+    "captureReportHash": "sha256:558a83b2109953c561e7be9271b2a8104773c0f7549225962165a6f5cb3779bb",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=sultan_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights are solved from two photographs against the mapped plan, within about half a metre, and the texts say so. Weaker: the lower walls of the hall towards the annexe and of the back of the annexe are only partly seen in open photographs and repeat the visible bays; lettering, railings and the arches over Muscat Street are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:829f7351a49c079dba87868a431a557210990f88ab54e8b7114df98a3876fd76",
+    "notes": [
+      "In the World frames the mosque stands level between North Bridge Road and Muscat Street with its gate towards Bussorah Street; streets run past it and none passes through it.",
+      "The place check gives ok: the cutout clears the 46 mapped parts of the mosque and its annexe and leaves 95 square metres bare inside the compound.",
+      "The shophouses around it are kept from the map."
+    ]
+  }
+}

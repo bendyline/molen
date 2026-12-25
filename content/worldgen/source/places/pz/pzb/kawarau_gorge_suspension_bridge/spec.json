@@ -1,0 +1,448 @@
+{
+  "id": "kawarau_gorge_suspension_bridge",
+  "planId": "kawarau_gorge_suspension_bridge",
+  "title": "Kawarau Gorge Suspension Bridge",
+  "assetId": "molen.worldgen.structure.kawarau_gorge_suspension_bridge",
+  "wikidataId": "Q6379691",
+  "category": "bridge",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 168.8997935,
+    "latitude": -45.0088293
+  },
+  "visualBrief": "A narrow timber deck between dark red lattice trusses, hung from bundles of wire rope that pass over four separate tapering pylons of rough grey schist, 42 m above the Kawarau River. A small platform with a canopy on one side, with loops of white cord below it, is the bungy jump.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/pz/pzb/kawarau_gorge_suspension_bridge/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/way/89590054",
+    "https://commons.wikimedia.org/wiki/File:The_Kawarau_bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge_NZ7_3191_(40057608173).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kawarau_River_bungy.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kawaraubungee.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge,_New_Zealand-15Jan2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge_Bungy.jpg",
+    "https://qualla.com/a/kawarau-gorge-suspension-bridge-wp"
+  ],
+  "dimensions": [
+    {
+      "fact": "Span 91.4 m; deck 3.6 m wide and 42 m above the normal river level; pylons tapering from 2.7 m to 1 m square; 28 wire ropes of 123 mm circumference",
+      "source": "https://www.engineeringnz.org/documents/27/kawarau_gorge_suspension_bridgereport.pdf"
+    },
+    {
+      "fact": "The ropes are drawn in toward the deck at mid span, are anchored in tunnels in the rock in the north and in vertical shafts in the south",
+      "source": "https://www.engineeringnz.org/documents/27/kawarau_gorge_suspension_bridgereport.pdf"
+    },
+    {
+      "fact": "Line and ends of the deck, 92 m long on the map",
+      "source": "https://www.openstreetmap.org/way/89590054"
+    },
+    {
+      "fact": "Sixty panels of about 1.52 m in each truss, counted over fourteen panels between the platform and the eastern pylon; truss 1.97 m deep, scaled from the panels",
+      "source": "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge.jpg"
+    },
+    {
+      "fact": "Pylons 5.65 m of stone above the deck and a red housing of 0.46 m, scaled from the depth of the truss in two photographs",
+      "source": "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge_NZ7_3191_(40057608173).jpg"
+    },
+    {
+      "fact": "Courses and cap of the pylons, clamps, hangers and the mouth of the tunnel",
+      "source": "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge_NZ7_3191_(40057608173).jpg"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 299.6,
+    "anchor": [
+      168.8997935,
+      -45.0088293
+    ],
+    "heading": -0.689022,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the river, 299.6 m in the ground tiles at the bridge; the deck lies 42 m above it as published, which is the height of the ground a little beyond both ends (about 341 m).",
+    "bounds": [
+      168.8978358,
+      -45.0101865,
+      168.9018101,
+      -45.0075063
+    ],
+    "replaceRoads": {
+      "length": 92.6,
+      "width": 5.4,
+      "outline": [
+        [
+          -46.3,
+          -2.7
+        ],
+        [
+          46.3,
+          -2.7
+        ],
+        [
+          46.3,
+          2.7
+        ],
+        [
+          -46.3,
+          2.7
+        ]
+      ],
+      "deckEndpoints": [
+        [
+          -46.3,
+          0
+        ],
+        [
+          46.3,
+          0
+        ]
+      ],
+      "deckHeights": [
+        42,
+        42
+      ],
+      "deckProfile": [
+        [
+          -46.3,
+          42,
+          0
+        ],
+        [
+          46.3,
+          42,
+          0
+        ]
+      ],
+      "includeConnectedApproaches": true,
+      "bridgeFeatureIds": [
+        35184461678886,
+        89590054
+      ]
+    },
+    "source": "https://www.openstreetmap.org/way/89590054",
+    "notes": "Origin in the middle of the mapped bridge, +X south-east to the visitor centre. The coordinate of the story lies 65 m west of it, on the northern bank."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/pz/pzb/kawarau_gorge_suspension_bridge/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_drywall",
+        "roughness": 0.96
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "roughness": 0.96
+      },
+      "deck": {
+        "slot": "roof",
+        "graph": "wood_plain",
+        "roughness": 0.92
+      },
+      "timber": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.75
+      },
+      "wire": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.55,
+        "metallic": 0.2
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.35
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "wire": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "wire": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "rock": {
+            "slot": "foundation",
+            "graph": "stone_drywall",
+            "roughness": 0.96
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.96
+          },
+          "deck": {
+            "slot": "roof",
+            "graph": "wood_plain",
+            "roughness": 0.92
+          },
+          "timber": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.75
+          },
+          "wire": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.55,
+            "metallic": 0.2
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.35
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "from-the-west-end",
+      "position": [
+        -54.5,
+        44.6,
+        -0.6
+      ],
+      "lookAt": [
+        0,
+        43.6,
+        0
+      ],
+      "fov": 62
+    },
+    {
+      "name": "visitor-centre",
+      "position": [
+        42,
+        42.5,
+        19
+      ],
+      "lookAt": [
+        6,
+        43,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "from-the-spur",
+      "position": [
+        75,
+        58,
+        -58
+      ],
+      "lookAt": [
+        12,
+        44,
+        0
+      ],
+      "fov": 38
+    },
+    {
+      "name": "pylon",
+      "position": [
+        36,
+        43.5,
+        11
+      ],
+      "lookAt": [
+        46,
+        45,
+        3
+      ],
+      "fov": 55
+    },
+    {
+      "name": "western-anchorage",
+      "position": [
+        -42,
+        45.5,
+        1
+      ],
+      "lookAt": [
+        -54,
+        43.6,
+        5
+      ],
+      "fov": 60
+    },
+    {
+      "name": "platform",
+      "position": [
+        30,
+        44,
+        16
+      ],
+      "lookAt": [
+        21.5,
+        41.6,
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "below",
+      "position": [
+        6,
+        30,
+        22
+      ],
+      "lookAt": [
+        20,
+        42,
+        1
+      ],
+      "fov": 55
+    },
+    {
+      "name": "air",
+      "position": [
+        -60,
+        75,
+        60
+      ],
+      "lookAt": [
+        0,
+        42,
+        0
+      ],
+      "fov": 45
+    }
+  ],
+  "limitations": [
+    "Heights of pylons, truss and platform are scaled from photographs, by the panels of the truss; their number comes from a count over part of the span.",
+    "The ground tiles smooth the gorge: they hold 314 to 322 m where the pylons stand on rock at the height of the deck. Two level benches carry the ends of the bridge.",
+    "Two low rocks stand in for the rock face with the tunnels of the western ropes; it is much larger. The feet of the eastern ropes are plain blocks.",
+    "The wire mesh on the trusses, the ziplines, signs and people are left out. The canopy is drawn as a plain sloping sheet; it has been renewed several times.",
+    "The visitor centre and its viewing platform under the eastern end are left to the map."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -60.86043930053711,
+      33.154998779296875,
+      -10.17070198059082
+    ],
+    "max": [
+      66.69999694824219,
+      48.11000061035156,
+      10.458602905273438
+    ]
+  },
+  "size": [
+    127.5604362487793,
+    14.955001831054688,
+    20.629304885864258
+  ],
+  "mesh": {
+    "triangles": 16840,
+    "vertices": 34268,
+    "materials": 6,
+    "bytes": 1439284,
+    "sha256": "sha256:919d7aaa2a59a299c6d40d4d004de2ec0b3ab6f3d2f0b7452b4bc87a88433d43"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_drywall",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

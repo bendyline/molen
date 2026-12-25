@@ -137,8 +137,8 @@ export function bar(out, slot, pts, w, h, color, drop = 0.1) {
     ])
       quad4(out, slot, a[n], b[n], b[m], a[m], color);
   }
-  quad4(out, slot, ...rings[0], color);
-  quad4(out, slot, ...rings.at(-1).slice().reverse(), color);
+  quad4(out, slot, ...rings[0].slice().reverse(), color);
+  quad4(out, slot, ...rings.at(-1), color);
 }
 
 // ---------------------------------------------------------------------------------- tiled slopes
@@ -414,13 +414,14 @@ export function shachi(out, p, dir, size, detail, [slot, color]) {
   for (let j = 0; j + 1 < rings.length; j++)
     for (let i = 0; i < 4; i++) {
       const k = (i + 1) % 4;
-      quad4(out, slot, rings[j][i], rings[j][k], rings[j + 1][k], rings[j + 1][i], color);
+      quad4(out, slot, rings[j][k], rings[j][i], rings[j + 1][i], rings[j + 1][k], color);
     }
-  quad4(out, slot, ...rings.at(-1), color);
+  quad4(out, slot, ...rings[0], color);
+  quad4(out, slot, ...rings.at(-1).slice().reverse(), color);
   if (detail < 2) return;
   // Tail and fins: thin plates in the plane of the ridge.
   const plate = (pts) => {
-    const a = pts.map(([u, y]) => q(u, y)),
+    const a = pts.map(([u, y]) => q(u, y)).reverse(),
       o = 0.045 * size,
       s = (v, e) => [v[0] + across[0] * o * e, v[1], v[2] + across[1] * o * e];
     fan(out, slot, a.map((v) => s(v, 1)), color);
@@ -466,10 +467,11 @@ export function gable(out, F, g, detail, st) {
         low = -edge - high;
       if (in1) put(st.tileSlot, s, at(s, b, front, -edge), at(s, b, front - in1, -edge), at(s, a, front - in1, -edge), at(s, a, front, -edge), st.edge);
       put(st.board[0], s, at(s, a, front - in1, low), at(s, a, front - in1, -edge), at(s, b, front - in1, -edge), at(s, b, front - in1, low), st.board[1]);
-      if (detail) put(st.boardUnder[0], s, at(s, a, wall, low), at(s, a, front - in1, low), at(s, b, front - in1, low), at(s, b, wall, low), st.boardUnder[1]);
+      put(st.boardUnder[0], s, at(s, a, wall, low), at(s, a, front - in1, low), at(s, b, front - in1, low), at(s, b, wall, low), st.boardUnder[1]);
     }
     // The lower end of the sheet.
-    if (detail > 1) quad4(out, st.board[0], ...(s > 0 ? [at(s, 0, front - 0.1, -edge - high), at(s, 0, back, -edge - high), at(s, 0, back), at(s, 0, front - 0.1)] : [at(s, 0, back, -edge - high), at(s, 0, front - 0.1, -edge - high), at(s, 0, front - 0.1), at(s, 0, back)]), st.sheetEnd ?? st.fascia[1]);
+    const tip = front - (detail > 1 ? 0.1 : 0);
+    quad4(out, st.board[0], ...(s > 0 ? [at(s, 0, tip, -edge - high), at(s, 0, back, -edge - high), at(s, 0, back), at(s, 0, tip)] : [at(s, 0, back, -edge - high), at(s, 0, tip, -edge - high), at(s, 0, tip), at(s, 0, back)]), st.sheetEnd ?? st.fascia[1]);
     if (detail < 2) continue;
     const L = Math.hypot(half, H),
       verge = half > 1.6 ? 0.95 : 0.55;
@@ -519,7 +521,7 @@ export function gable(out, F, g, detail, st) {
       else quad4(out, fs, ...p, fc);
       if (!g.rear) continue;
       // The other end of a roof that stands free: a plain wall under its tiles.
-      const q = [F.P(ua, base, back + 0.05), F.P(ub, base, back + 0.05), F.P(ub, top(b), back + 0.05), F.P(ua, top(a), back + 0.05)];
+      const q = [F.P(ua, base, back + 0.05), F.P(ub, base, back + 0.05), at(s, b, back + 0.05, -0.02), at(s, a, back + 0.05, -0.02)];
       if (s > 0) quad4(out, fs, ...q, fc);
       else quad4(out, fs, q[1], q[0], q[3], q[2], fc);
     }
@@ -778,10 +780,10 @@ export function opening(out, F, d, o, detail, st) {
     const dp = o.deep ?? 0.26,
       rev = o.reveal ?? st.wall;
     // Reveals.
-    quad4(out, rev[0], F.P(a, y, d - dp), F.P(b, y, d - dp), F.P(b, y, d), F.P(a, y, d), rev[1]);
-    quad4(out, rev[0], F.P(a, y + h, d), F.P(b, y + h, d), F.P(b, y + h, d - dp), F.P(a, y + h, d - dp), rev[1]);
-    quad4(out, rev[0], F.P(a, y, d), F.P(a, y + h, d), F.P(a, y + h, d - dp), F.P(a, y, d - dp), rev[1]);
-    quad4(out, rev[0], F.P(b, y, d - dp), F.P(b, y + h, d - dp), F.P(b, y + h, d), F.P(b, y, d), rev[1]);
+    quad4(out, rev[0], F.P(a, y, d), F.P(b, y, d), F.P(b, y, d - dp), F.P(a, y, d - dp), rev[1]);
+    quad4(out, rev[0], F.P(a, y + h, d - dp), F.P(b, y + h, d - dp), F.P(b, y + h, d), F.P(a, y + h, d), rev[1]);
+    quad4(out, rev[0], F.P(a, y, d - dp), F.P(a, y + h, d - dp), F.P(a, y + h, d), F.P(a, y, d), rev[1]);
+    quad4(out, rev[0], F.P(b, y, d), F.P(b, y + h, d), F.P(b, y + h, d - dp), F.P(b, y, d - dp), rev[1]);
     const shut = kind === 'shut';
     face(out, shut ? (o.leaf ?? st.wall) : st.dark, F, a, b, y, y + h, shut ? d - 0.08 : d - dp);
     const bd = 0.05 + (o.barDepth ?? 0.11);

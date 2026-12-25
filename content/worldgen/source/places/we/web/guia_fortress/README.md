@@ -6,7 +6,7 @@ The top of Guia Hill: a small white chapel with yellow pilasters and a classical
 
 - Lighthouse: round tower of three floors, about 7 m across at the foot and 5 m above, about 15 m high, white with yellow lines (https://zh.wikipedia.org/wiki/%E6%9D%B1%E6%9C%9B%E6%B4%8B%E7%87%88%E5%A1%94)
 - Plans of the lighthouse (about 9 m across at its flared foot), the chapel (7.9 by 18 m) with the cottage (17 by 9 m), the service rooms with the signal house, and the gate block (https://www.openstreetmap.org/#map=19/22.19649/113.54960)
-- Chapel front: pilasters 7.3 m apart outside, entablature 5.6 to 6.3 m, gable 7.85 m, cross 9.2 m; lighthouse: lower gallery 9.8 m, upper gallery 12.9 m, lantern eave 14.5 m, ball 16 m up, body 7.2 m across at 2 m and 6 m across under the gallery; from three photographs fitted together on the mapped distance between chapel and lighthouse (https://commons.wikimedia.org/wiki/File%3A20250806_Chapel_of_Our_Lady_of_the_Snows_and_Guia_Lighthouse.jpg)
+- Chapel front: pilasters 7.3 m apart outside, entablature 5.6 to 6.3 m, gable 7.85 m, cross 9.6 m; lighthouse: lower gallery 9.9 m, upper gallery 12.7 m, lantern eave 14.8 m, ball 16.4 m up, body 7.2 m across at 2 m and 6 m across under the gallery; from photographs fitted together on the mapped distance between chapel and lighthouse (https://commons.wikimedia.org/wiki/File%3A20250806_Chapel_of_Our_Lady_of_the_Snows_and_Guia_Lighthouse.jpg)
 - Court about 4.2 m below the terrace, landing about 2.5 m below it, signal house 5.2 m to the eaves and 6.6 m to the ridge; scaled from photographs by the doors and the steps (https://commons.wikimedia.org/wiki/File:Fortaleza_da_Guia_22-02-2023(1).jpg)
 
 ## References
@@ -15,6 +15,7 @@ The top of Guia Hill: a small white chapel with yellow pilasters and a classical
 - https://zh.wikipedia.org/wiki/%E6%9D%B1%E6%9C%9B%E6%B4%8B%E7%87%88%E5%A1%94: Chinese Wikipedia contributors, CC BY-SA 4.0, 2026. Height, diameters and floors of the lighthouse.
 - https://en.wikipedia.org/wiki/Guia_Fortress: Wikipedia contributors, CC BY-SA 4.0, 2026. History of the fort, the chapel and the lighthouse.
 - https://commons.wikimedia.org/wiki/File%3A20250806_Chapel_of_Our_Lady_of_the_Snows_and_Guia_Lighthouse.jpg: Yumeto, CC BY-SA 4.0, 6 August 2025, 14:04:10. Chapel front and lighthouse from the stairs: pilasters, gables, quatrefoil, cornices, windows, rails, lantern.
+- https://commons.wikimedia.org/wiki/File:Macau_-_Fortaleza_de_Guia_(cropped).JPG: J. Patrick Fischer, CC BY-SA 3.0, undated. Chapel front and the whole lighthouse from the right: heights of the galleries, the lantern and the ball.
 - https://commons.wikimedia.org/wiki/File%3ACapela_de_N.%C2%AA_Sr.%C2%AA_das_Neves_e_Farol.jpg: K.Y.K.Z.K., CC BY-SA 4.0, 1 March 2022, 10:22:56. The same from the left: roof cap, steps with brick kerbs, tiled roof of the cottage.
 - https://commons.wikimedia.org/wiki/File%3AGuia_Fortress.jpg: User: (WT-shared) Onyo at wts wikivoyage, CC BY-SA 4.0, September 2006. The front nearly square on: door, pilasters, lighthouse entrance.
 - https://commons.wikimedia.org/wiki/File%3AClose_up_Guia_Lighthouse.JPG: Jhmlms, CC BY-SA 3.0, 27 September 2013, 15:47:04. Lighthouse windows with their hoods and granite frames.

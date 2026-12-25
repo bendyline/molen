@@ -5,7 +5,7 @@ A temple of four joined buildings in a line: a many-sided beehive dome of brick 
 ## Dimensions and sources
 
 - Mapped outline about 38.4 by 18.7 m, its axis 12.5 degrees north of west (https://www.openstreetmap.org/way/261074437)
-- Dome about 10.4 m across and its stone and gold finial 17.4 m above the court; big cupola 5.6 m across and 11.4 m high; long hall 9.7 m wide with eaves at 2.7 m and its ridge at 6.4 to 6.7 m; from cameras solved together on two photographs, people in them taken as 1.57 m so that the length agrees with the mapped outline (https://commons.wikimedia.org/wiki/File:Kamakhya_Temple_-_DEV_8829.jpg)
+- Dome about 9.7 m across and its stone and gold finial 16.8 m above the court; big cupola 5.6 m across and 11.6 m high; long hall 10 m wide with eaves at 2.8 m and a level ridge at about 6.6 m; estimates from cameras solved together on two photographs, in which seven people standing in the court come out 1.54 to 1.72 m tall (https://commons.wikimedia.org/wiki/File:Kamakhya_Temple_-_DEV_8829.jpg)
 
 ## References
 
@@ -22,4 +22,4 @@ A temple of four joined buildings in a line: a many-sided beehive dome of brick 
 - The south side is barely seen; it follows the north side without the porch.
 - The metal awnings and railings round the temple are not modelled.
 - Sculpture is reduced to plain figures.
-- The rounded end reaches about a metre past the mapped outline.
+- The photographs make the line of buildings about 42 m long, three and a half metres more than the simple mapped rectangle, so both ends reach a little past it.

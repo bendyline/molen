@@ -58,7 +58,8 @@ const HX = 27.4,
 const LEDGES = [7, 15, 26];
 const rowY = (i) => FIRST + i * ROW;
 const ring = (d = 0) => {
-  const [x, z, c] = [HX + d, HZ + d, CUT + d * 0.6];
+  // A ring set far back keeps a small cut: a negative one crosses over and turns the corners inside out.
+  const [x, z, c] = [HX + d, HZ + d, Math.max(0.4, CUT + d * 0.6)];
   return [[-x + c, z], [x - c, z], [x, z - c], [x, -z + c], [x - c, -z], [-x + c, -z], [-x, -z + c], [-x, z - c]];
 };
 /** The four sides with windows; u runs from the middle. */

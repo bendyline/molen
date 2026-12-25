@@ -1,8 +1,8 @@
 /**
  * Children's Peace Monument, Hiroshima (1958, sculptor Kazuo Kikuchi, architect Kiyoshi Ikebe): a slender
- * concrete shell on three legs, nine metres high with the bronze girl on its top who lifts a crane of gilt
- * wire; a girl and a boy in bronze float at its sides, each under a gull-shaped opening, and a bell hangs
- * inside above a black stone. Round the back of its paved circle stand the nine glass booths in which the
+ * concrete shell on three legs, nine metres high with the bronze girl on its top who lifts a crane drawn in
+ * rods; a girl and a boy in bronze float at its sides, a gull-shaped opening stands over each of the three
+ * arches, and a dark bell hangs inside above a black stone. Round the back of its paved circle stand the nine glass booths in which the
  * paper cranes sent from all over the world are hung, under one curved roof.
  *
  * Frame (footprint.json): the axis of the shell is the origin; +Z looks out between two legs, over the
@@ -27,10 +27,14 @@ const SHELL = rgb('a3a19b'),
   INNER = rgb('8f8c86'),
   CUT = rgb('b0ada7'),
   BRONZE = rgb('5c6c69'),
-  WIRE = rgb('6e6a4c'),
-  GILT = rgb('c79a3c'),
+  WIRE = rgb('57525a'),
+  GILT = rgb('a89f80'),
+  BELL = rgb('35332f'),
+  SHOE = rgb('94897a'),
+  ROSE = rgb('a3566c'),
+  PALE = rgb('c4c9cc'),
   STONE = rgb('2b2c30'),
-  POLISHED = rgb('77797b'),
+  POLISHED = rgb('5e6970'),
   GRAVEL = rgb('a69d90'),
   STRIPE = rgb('c5c0b6'),
   GRANITE = rgb('b4b7b9'),
@@ -159,71 +163,73 @@ function tube(out, slot, pts, n, color) {
 
 // ---------------------------------------------------------------------------------- the shell
 
-/** Height and radius of the shell's outside, read from two photographs. */
-const PROFILE = [[0, 1.2], [0.85, 1.18], [1.85, 1.13], [2.7, 1.07], [3.35, 1.01], [3.75, 0.95], [4.15, 0.89], [4.65, 0.8], [5.2, 0.69], [5.7, 0.55], [6.0, 0.44], [6.15, 0.36], [6.28, 0.25], [6.36, 0.13], [6.4, 0]];
+/** Height and radius of the shell's outside, fitted to its outline in four photographs. */
+const PROFILE = [[0, 1.2], [0.85, 1.18], [1.85, 1.13], [2.7, 1.07], [3.35, 1.01], [3.7, 0.965], [4.1, 0.91], [4.55, 0.835], [5.05, 0.73], [5.3, 0.655], [5.55, 0.565], [5.87, 0.45], [6.02, 0.385], [6.14, 0.29], [6.21, 0.17], [6.25, 0]];
 /** Half the width of a leg as an angle on the shell; at 60 degrees the legs meet at the head of the arches. */
-const LEG = [[0, 5], [0.2, 5.4], [0.48, 6.9], [0.81, 9.3], [1.14, 11.6], [1.47, 14.4], [1.83, 17.8], [2.19, 22], [2.58, 27.5], [2.97, 35.3], [3.18, 41.8], [3.35, 48], [3.5, 54.5], [3.6, 60]];
-const HEAD = 3.6;
+const LEG = [[0, 5], [0.2, 5.4], [0.48, 6.9], [0.81, 9.3], [1.14, 11.6], [1.47, 14.4], [1.83, 17.8], [2.19, 22], [2.58, 27.5], [2.97, 35.3], [3.18, 41.8], [3.33, 48], [3.45, 54.5], [3.53, 60]];
+const HEAD = 3.53;
+const TOP = 6.25;
 const LEGS = [60, 180, 300];
 const BELOW = -0.4;
 
 function shell(out, detail) {
   const rows = pick(
     detail,
-    [BELOW, 1.47, 2.58, HEAD, 5.2, 6.4],
-    [BELOW, 0.81, 1.83, 2.58, 3.18, HEAD, 4.65, 5.7, 6.15, 6.4],
-    [BELOW, 0.48, 1.14, 1.83, 2.58, 2.97, 3.35, HEAD, 4.15, 4.65, 5.2, 5.7, 6.0, 6.15, 6.28, 6.36, 6.4],
-    [BELOW, 0.1, 0.48, 0.81, 1.14, 1.47, 1.83, 2.19, 2.58, 2.78, 2.97, 3.18, 3.35, 3.5, HEAD, 3.85, 4.15, 4.4, 4.65, 4.95, 5.2, 5.45, 5.7, 5.85, 6.0, 6.08, 6.15, 6.22, 6.28, 6.33, 6.36, 6.4],
+    [BELOW, 1.47, 2.58, HEAD, 5.05, 5.87, TOP],
+    [BELOW, 0.81, 1.83, 2.58, 3.18, HEAD, 4.55, 5.55, 6.02, TOP],
+    [BELOW, 0.2, 0.48, 1.14, 1.83, 2.58, 2.97, 3.33, HEAD, 4.1, 4.55, 5.05, 5.55, 5.87, 6.02, 6.14, 6.21, TOP],
+    [BELOW, 0.2, 0.48, 0.81, 1.14, 1.47, 1.83, 2.19, 2.58, 2.78, 2.97, 3.18, 3.33, 3.45, HEAD, 3.8, 4.1, 4.33, 4.55, 4.8, 5.05, 5.3, 5.55, 5.71, 5.87, 5.95, 6.02, 6.08, 6.14, 6.18, 6.21, TOP],
   );
   const cols = pick(detail, 2, 4, 8, 20);
-  const thick = (y) => (y > 6.1 ? 0.1 : 0.15);
-  const at = (leg, y, s, inner) => P(leg + s * (y >= HEAD ? 60 : table(LEG, y)), Math.max(0, table(PROFILE, y) - (inner ? thick(y) : 0)), inner && y > 6 ? y - 0.1 : y);
+  const thick = (y) => (y > 5.95 ? 0.1 : 0.15);
+  const at = (leg, y, s, inner) => P(leg + s * (y >= HEAD ? 60 : table(LEG, y)), Math.max(0, table(PROFILE, y) - (inner ? thick(y) : 0)), inner && y > 5.9 ? y - 0.1 : y);
   // Rain has run down from the top in dark streaks, most of them above the arches.
   const tint = (y, k, leg) => {
     if (detail < 2) return SHELL;
     const gap = 1 - Math.min(1, (Math.min(k, cols - 1 - k) / cols) * 3.4),
-      reach = Math.max(0, Math.min(1, (y - 2.9 - 1.6 * speckle(k * 13 + leg)) / 1.4)) * Math.min(1, (6.45 - y) / 0.5),
+      reach = Math.max(0, Math.min(1, (y - 2.9 - 1.6 * speckle(k * 13 + leg)) / 1.4)) * Math.min(1, (6.3 - y) / 0.5),
       streak = speckle(k * 31 + leg * 7 + cols);
     return mix(SHELL, STAIN, Math.min(0.78, (0.12 + 0.9 * gap * gap) * reach * (0.25 + 0.75 * streak) + 0.05 * speckle(k * 5 + leg + Math.round(y * 20))));
   };
   for (const leg of LEGS)
     for (let i = 0; i + 1 < rows.length; i++) {
       const [y0, y1] = [rows[i], rows[i + 1]],
-        tip = y1 === 6.4;
+        tip = y1 === TOP;
       for (let k = 0; k < cols; k++) {
         const s0 = -1 + (2 * k) / cols,
           s1 = -1 + (2 * (k + 1)) / cols;
-        const c = tint((y0 + y1) / 2, k, leg);
-        if (tip) tri(out, 'concrete', at(leg, y0, s0), at(leg, y0, s1), [0, 6.4, 0], c);
+        const c = detail > 1 && y1 === 0.2 ? SHOE : tint((y0 + y1) / 2, k, leg);
+        if (tip) tri(out, 'concrete', at(leg, y0, s0), at(leg, y0, s1), [0, TOP, 0], c);
         else quad4(out, 'concrete', at(leg, y0, s0), at(leg, y0, s1), at(leg, y1, s1), at(leg, y1, s0), c);
-        if (y1 > 6.2) continue;
+        if (y1 > 6.1) continue;
         quad4(out, 'concrete', at(leg, y0, s1, true), at(leg, y0, s0, true), at(leg, y1, s0, true), at(leg, y1, s1, true), INNER);
       }
       if (y1 > HEAD) continue;
-      quad4(out, 'concrete', at(leg, y0, 1), at(leg, y0, 1, true), at(leg, y1, 1, true), at(leg, y1, 1), CUT);
-      quad4(out, 'concrete', at(leg, y0, -1, true), at(leg, y0, -1), at(leg, y1, -1), at(leg, y1, -1, true), CUT);
+      const cut = detail > 1 && y1 === 0.2 ? SHOE : CUT;
+      quad4(out, 'concrete', at(leg, y0, 1), at(leg, y0, 1, true), at(leg, y1, 1, true), at(leg, y1, 1), cut);
+      quad4(out, 'concrete', at(leg, y0, -1, true), at(leg, y0, -1), at(leg, y1, -1), at(leg, y1, -1, true), cut);
     }
   // The ceiling inside, where the shell closes.
-  const y = rows.filter((v) => v <= 6.2).pop(),
+  const y = rows.filter((v) => v <= 6.1).pop(),
     n = cols * 3;
   for (let k = 0; k < n; k++) {
     const r = Math.max(0.05, table(PROFILE, y) - thick(y)),
-      h = y > 6 ? y - 0.1 : y;
+      h = y > 5.9 ? y - 0.1 : y;
     tri(out, 'concrete', [0, h, 0], P((k * 360) / n, r, h), P(((k + 1) * 360) / n, r, h), INNER);
   }
   if (detail < 2) return;
-  // The gull-shaped openings above the arches.
-  const g = (a, u, v) => {
-    const h = 5.5 + v,
-      r = table(PROFILE, h) + 0.008;
-    return P(a + (u / r) / RAD, r, h);
-  };
-  for (const a of [0, 120, 240])
+  // The gull-shaped openings above the arches: angle, height of the point, half width, height, colour of the pane.
+  for (const [a, y, w, h, color] of [[0, 4.58, 0.23, 0.4, ROSE], [120, 5.22, 0.14, 0.26, DARK], [240, 5.07, 0.18, 0.4, PALE]]) {
+    const g = (u, v) => {
+      const r = table(PROFILE, y + v * h) + 0.012;
+      return P(a + ((u * w) / r) / RAD, r, y + v * h);
+    };
     for (const s of [-1, 1]) {
-      const [p, q, r, t] = [g(a, 0, -0.1), g(a, s * 0.13, 0.1), g(a, s * 0.09, 0.09), g(a, 0, -0.02)];
-      if (s > 0) bent(out, 'paint', p, q, r, t, DARK);
-      else bent(out, 'paint', p, t, r, q, DARK);
+      const [p, q, r, c] = [g(0, 0), g(s, 1), g(s * 0.42, 0.62), g(0, 0.42)],
+        m = g(s * 0.5, 0.42);
+      for (const [d, e, f] of [[p, m, c], [m, r, c], [m, q, r]]) s > 0 ? tri(out, 'paint', d, e, f, color) : tri(out, 'paint', d, f, e, color);
     }
+  }
 }
 
 // ---------------------------------------------------------------------------------- the bronzes
@@ -241,9 +247,9 @@ function child(out, { head, neck, chest, waist, hip, hem, legs, arms, flare = 0.
   }
   const up = unit(sub(head, neck));
   const on = (d) => head.map((c, i) => c + up[i] * d);
-  tube(out, 'bronze', [v(on(-0.12), 0.045), v(on(-0.085), 0.075), v(on(-0.02), 0.1), v(on(0.05), 0.1), v(on(0.1), 0.065), v(on(0.125), 0.02)], n, BRONZE);
-  tube(out, 'bronze', [v(on(-0.06), 0.045), v(neck, 0.05), v(mid(neck, chest, 0.35), 0.1), v(chest, 0.135), v(mid(chest, waist), 0.125), v(waist, 0.108), v(mid(waist, hip), 0.13), v(hip, 0.145)], n, BRONZE);
-  tube(out, 'bronze', [v(waist, 0.11), v(mid(waist, hip, 0.8), 0.15), v(hem, flare)], n, BRONZE);
+  tube(out, 'bronze', [v(on(-0.115), 0.04), v(on(-0.08), 0.068), v(on(-0.02), 0.088), v(on(0.045), 0.09), v(on(0.095), 0.062), v(on(0.12), 0.02)], n, BRONZE);
+  tube(out, 'bronze', [v(on(-0.06), 0.045), v(neck, 0.05), v(mid(neck, chest, 0.35), 0.092), v(chest, 0.122), v(mid(chest, waist), 0.114), v(waist, 0.1), v(mid(waist, hip), 0.118), v(hip, 0.13)], n, BRONZE);
+  tube(out, 'bronze', [v(waist, 0.103), v(mid(waist, hip, 0.8), 0.135), v(hem, flare)], n, BRONZE);
   for (const [a, b, c, d] of legs) tube(out, 'bronze', [v(a, 0.085), v(mid(a, b, 0.6), 0.072), v(b, 0.055), v(mid(b, c, 0.35), 0.058), v(c, 0.034), v(mid(c, d, 0.4), 0.042), v(d, 0.022)], n, BRONZE);
   for (const [a, b, c] of arms) {
     const end = c.map((x, i) => x + unit(sub(c, b))[i] * 0.13);
@@ -252,86 +258,95 @@ function child(out, { head, neck, chest, waist, hip, hem, legs, arms, flare = 0.
 }
 
 function bronzes(out, detail) {
-  // Sadako on the top, looking out to the front, one arm high and the other bent, under the crane.
+  // Sadako on the top, looking out to the front, both arms raised and spread under the crane.
   child(out, {
-    head: [0, 7.88, 0.06], neck: [0, 7.77, 0.02], chest: [0, 7.6, 0.02], waist: [0, 7.4, 0.03], hip: [0, 7.18, 0], hem: [0, 6.98, 0], flare: 0.16,
+    head: [-0.03, 7.9, -0.04], neck: [-0.04, 7.78, -0.07], chest: [-0.04, 7.61, -0.06], waist: [-0.04, 7.4, -0.03], hip: [-0.04, 7.17, -0.05], hem: [-0.04, 6.97, -0.07], flare: 0.155,
     legs: [
-      [[0.07, 7.08, 0], [0.075, 6.76, 0.05], [0.08, 6.45, 0.09], [0.1, 6.36, 0.24]],
-      [[-0.07, 7.08, 0], [-0.075, 6.76, -0.03], [-0.08, 6.45, -0.13], [-0.1, 6.36, 0.0]],
+      [[0.035, 7.08, -0.01], [0.055, 6.72, 0.04], [0.07, 6.33, 0.08], [0.14, 6.22, 0.23]],
+      [[-0.11, 7.08, -0.07], [-0.11, 6.75, -0.08], [-0.11, 6.36, -0.13], [-0.14, 6.25, 0.02]],
     ],
     arms: [
-      [[0.12, 7.68, 0.01], [0.21, 8.02, -0.1], [0.29, 8.34, -0.22]],
-      [[-0.12, 7.68, 0.01], [-0.3, 7.78, 0.05], [-0.39, 8.0, 0.09]],
+      [[0.06, 7.7, -0.07], [0.25, 8.01, -0.13], [0.38, 8.2, -0.19]],
+      [[-0.15, 7.7, -0.07], [-0.29, 8.03, -0.03], [-0.47, 8.18, 0.03]],
     ],
   }, detail);
   crane(out, detail);
   // The girl on the east side: a floating slant, one arm out behind her, the other hand at her ear.
   child(out, {
-    head: [0.73, 5.47, -0.44], neck: [0.73, 5.36, -0.47], chest: [0.71, 5.2, -0.52], waist: [0.61, 4.96, -0.62], hip: [0.5, 4.72, -0.76], hem: [0.43, 4.5, -0.88], flare: 0.17,
+    head: [1.06, 4.97, -0.36], neck: [1.06, 4.85, -0.39], chest: [1.02, 4.69, -0.44], waist: [0.98, 4.51, -0.53], hip: [0.9, 4.32, -0.65], hem: [0.83, 4.14, -0.74], flare: 0.155,
     legs: [
-      [[0.46, 4.66, -0.82], [0.3, 4.42, -1.0], [0.06, 4.2, -1.28], [-0.04, 4.14, -1.42]],
-      [[0.52, 4.66, -0.76], [0.52, 4.3, -0.88], [0.56, 3.87, -0.96], [0.6, 3.72, -1.02]],
+      [[0.82, 4.28, -0.72], [0.57, 4.17, -0.9], [0.29, 4, -1.11], [0.24, 3.94, -1.28]],
+      [[0.91, 4.26, -0.65], [0.99, 3.96, -0.68], [0.96, 3.68, -0.78], [0.94, 3.55, -0.86]],
     ],
     arms: [
-      [[0.71, 5.28, -0.62], [0.55, 5.35, -0.87], [0.38, 5.44, -1.1]],
-      [[0.77, 5.28, -0.42], [0.92, 5.03, -0.2], [0.72, 5.38, -0.26]],
+      [[0.98, 4.77, -0.54], [0.8, 4.99, -0.77], [0.69, 5.13, -0.98]],
+      [[1.08, 4.78, -0.31], [1.04, 4.54, -0.16], [1.06, 4.82, -0.22]],
     ],
   }, detail);
-  // The boy on the west side; only the tip of his forward arm shows in the open photographs.
+  // The boy on the west side: spread out, one arm up, one towards the front, one leg swung out behind.
   child(out, {
-    head: [-0.75, 5.47, -0.42], neck: [-0.74, 5.36, -0.45], chest: [-0.72, 5.2, -0.5], waist: [-0.63, 4.96, -0.6], hip: [-0.52, 4.72, -0.75], hem: [-0.46, 4.54, -0.84], flare: 0.15,
+    head: [-0.9, 5.02, -0.27], neck: [-0.89, 4.9, -0.31], chest: [-0.88, 4.73, -0.36], waist: [-0.86, 4.55, -0.43], hip: [-0.83, 4.37, -0.52], hem: [-0.82, 4.27, -0.58], flare: 0.14,
     legs: [
-      [[-0.48, 4.66, -0.8], [-0.36, 4.38, -0.98], [-0.18, 4.08, -1.2], [-0.1, 4.0, -1.32]],
-      [[-0.55, 4.66, -0.75], [-0.6, 4.3, -0.84], [-0.68, 3.9, -0.88], [-0.74, 3.75, -0.92]],
+      [[-0.81, 4.32, -0.61], [-0.67, 3.99, -0.84], [-0.62, 3.72, -1.05], [-0.49, 3.75, -1.19]],
+      [[-0.87, 4.3, -0.51], [-0.82, 3.88, -0.64], [-0.8, 3.55, -0.73], [-0.9, 3.54, -0.62]],
     ],
     arms: [
-      [[-0.77, 5.28, -0.4], [-1.0, 5.2, -0.18], [-1.2, 5.14, 0.03]],
-      [[-0.7, 5.28, -0.6], [-0.68, 5.45, -0.84], [-0.62, 5.66, -1.02]],
+      [[-0.87, 4.85, -0.45], [-0.89, 5.11, -0.57], [-0.85, 5.38, -0.66]],
+      [[-0.91, 4.81, -0.23], [-1.02, 4.98, -0.02], [-1.07, 5.13, 0.18]],
     ],
   }, detail);
+  if (detail < 2) return;
+  // The short rods that hold the two children to the shell.
+  for (const [a, y, p] of [[106, 4.95, [1.02, 4.95, -0.32]], [99, 4.55, [1.03, 4.55, -0.17]], [126, 4.34, [0.86, 4.34, -0.63]], [248, 4.74, [-0.85, 4.74, -0.35]], [238, 4.38, [-0.8, 4.38, -0.5]]])
+    tube(out, 'bronze', [[...P(a, table(PROFILE, y) - 0.05, y), 0.014], [...p, 0.014]], pick(detail, 3, 3, 4, 6), DARK);
 }
 
-/** The crane she holds up: a folded paper bird drawn in rods. */
+/** The crane she holds up: a folded paper bird drawn in rods, wings level, neck to the front, tail behind. */
 function crane(out, detail) {
-  const B = [0, 8.5, 0.44],
-    H = [0, 8.66, 0.15],
-    F = [0, 8.08, 0.05],
-    K = [0, 8.03, -0.1],
-    N = [0, 8.3, 0.12],
-    R = [0, 8.28, -0.22],
-    T = [-0.08, 8.8, -0.47],
-    W = [0.7, 9, -0.14],
-    L = [-0.68, 8.12, -0.05];
-  const rods = [[B, H], [H, F], [N, W], [R, W], [K, W], [N, L], [K, L], [T, R], [T, K]].concat(detail > 1 ? [[H, N], [B, N], [R, L], [F, K], [N, R], [F, N], [K, R]] : []);
+  const BEAK = [-0.03, 8.41, 0.44],
+    CREST = [-0.06, 8.61, 0.2],
+    NAPE = [-0.03, 8.5, 0.19],
+    BASE = [-0.05, 8.01, 0.01],
+    RIDGE = [-0.04, 8.32, -0.04],
+    TAIL = [-0.04, 8.92, -0.42];
+  // Each wing: its tip, and the bends and roots of its front and back edges.
+  const WINGS = [
+    [[0.92, 8.42, -0.11], [0.26, 8.24, 0.13], [0.05, 8.13, 0.11], [0.27, 8.24, -0.26], [0.06, 8.16, -0.22]],
+    [[-0.95, 8.42, 0.02], [-0.31, 8.24, 0.14], [-0.16, 8.13, 0.1], [-0.32, 8.22, -0.23], [-0.15, 8.13, -0.21]],
+  ];
+  const rods = [[BEAK, CREST], [BEAK, NAPE], [CREST, BASE], [TAIL, BASE]];
+  for (const [tip, front, frontRoot, back, backRoot] of WINGS) {
+    rods.push([tip, BASE], [tip, front], [front, frontRoot], [tip, back], [back, backRoot]);
+    if (detail > 1) rods.push([frontRoot, BASE], [backRoot, BASE], [frontRoot, RIDGE], [backRoot, RIDGE], [TAIL, backRoot]);
+  }
+  if (detail > 1) rods.push([CREST, NAPE], [NAPE, BASE], [CREST, WINGS[1][2]], [NAPE, WINGS[0][2]]);
   const r = pick(detail, 0.02, 0.018, 0.013, 0.011);
   for (const [a, b] of rods) tube(out, 'paint', [[...a, r], [...b, r]], pick(detail, 3, 3, 3, 5), WIRE);
 }
 
-/** The bell inside with its gilt crane and cord, and the black stone with the inscription. */
+/** The bell inside with the small crane on its chain, and the black stone with the inscription. */
 function heart(out, detail) {
   if (detail) {
     const n = pick(detail, 0, 6, 10, 18);
-    lathe(out, 'bronze', [0, 0], [[3.05, 0.17, 0.17], [3.12, 0.165, 0.165], [3.4, 0.13, 0.13], [3.5, 0.06, 0.06]], n, GILT, { capTop: true });
-    lathe(out, 'bronze', [0, 0], [[3.5, 0.012, 0.012], [5.9, 0.012, 0.012]], 4, DARK, { capTop: false });
-    quad4(out, 'bronze', [-0.13, 3.06, -0.11], [0.13, 3.06, -0.11], [0.13, 3.06, 0.11], [-0.13, 3.06, 0.11], DARK);
+    lathe(out, 'bronze', [0, 0], [[3.25, 0.12, 0.12], [3.3, 0.118, 0.118], [3.7, 0.1, 0.1], [3.78, 0.05, 0.05]], n, BELL, { capTop: true });
+    lathe(out, 'bronze', [0, 0], [[3.78, 0.012, 0.012], [5.94, 0.012, 0.012]], 4, DARK, { capTop: false });
+    for (let i = 0; i < n; i++) tri(out, 'bronze', [0, 3.26, 0], P(((i + 1) * 360) / n, 0.125, 3.26), P((i * 360) / n, 0.125, 3.26), BELL);
     if (detail > 1) {
-      tube(out, 'paint', [[0, 3.05, 0, 0.006], [0, 0.85, 0, 0.006]], 4, STRIPE);
-      // A small gilt crane under the bell.
-      for (const s of [-1, 1]) {
-        tri(out, 'bronze', [0, 2.72, 0.08], [s * 0.2, 2.84, -0.02], [0, 2.72, -0.08], GILT);
-        tri(out, 'bronze', [0, 2.72, -0.08], [s * 0.2, 2.84, -0.02], [0, 2.72, 0.08], GILT);
-      }
-      tube(out, 'bronze', [[0, 2.84, 0.24, 0.008], [0, 2.88, 0.17, 0.016], [0, 2.72, 0.07, 0.03], [0, 2.7, -0.07, 0.03], [0, 2.84, -0.24, 0.006]], 5, GILT);
+      tube(out, 'paint', [[0, 3.26, 0, 0.008], [0, 2.98, 0, 0.008]], 4, STRIPE);
+      tube(out, 'paint', [[0, 2.76, 0, 0.006], [0, 0.92, 0, 0.006]], 4, STRIPE);
+      // The small crane of metal on the chain: a folded body and two wings.
+      tube(out, 'bronze', [[0, 3, 0, 0.012], [0, 2.9, 0, 0.034], [0, 2.75, 0, 0.03]], 4, GILT);
+      for (const s of [-1, 1])
+        for (const [d, e] of [[0.05, -0.05], [-0.05, 0.05]]) tri(out, 'bronze', [0, 2.88, d], [s * 0.32, 2.94, 0], [0, 2.88, e], GILT);
     }
   }
   // Seen from the side: a low front, the long slope that carries the words, a short fall behind.
-  const line = [[0.26, -0.3], [0.31, 0.27], [-0.42, 0.68], [-0.62, 0.34], [-0.57, -0.3]];
-  const [c, s] = [Math.cos(0.17), Math.sin(0.17)];
-  const q = (x, [z, y]) => [-0.06 + x * c + z * s, y, z * c - x * s];
-  for (let i = 0; i + 1 < line.length; i++) quad4(out, 'paint', q(-0.3, line[i]), q(0.3, line[i]), q(0.3, line[i + 1]), q(-0.3, line[i + 1]), STONE);
+  const line = [[0.27, -0.3], [0.32, 0.28], [-0.38, 0.6], [-0.55, 0.36], [-0.5, -0.3]];
+  const q = (x, [z, y]) => [x, y, z];
+  for (let i = 0; i + 1 < line.length; i++) quad4(out, 'paint', q(-0.25, line[i]), q(0.25, line[i]), q(0.25, line[i + 1]), q(-0.25, line[i + 1]), STONE);
   for (let i = 1; i + 1 < line.length; i++) {
-    tri(out, 'paint', q(0.3, line[0]), q(0.3, line[i + 1]), q(0.3, line[i]), STONE);
-    tri(out, 'paint', q(-0.3, line[0]), q(-0.3, line[i]), q(-0.3, line[i + 1]), STONE);
+    tri(out, 'paint', q(0.25, line[0]), q(0.25, line[i + 1]), q(0.25, line[i]), STONE);
+    tri(out, 'paint', q(-0.25, line[0]), q(-0.25, line[i]), q(-0.25, line[i + 1]), STONE);
   }
 }
 
@@ -343,10 +358,12 @@ const HALF = 4.3;
 const IN = 6.13,
   OUT = 8.48,
   EDGE = 9.73;
-const EAVE = 2.17,
-  FALL = 0.23;
+const EAVE = 2.12,
+  FALL = 0.03;
 const roofAt = (r) => EAVE + ((r - IN) / (EDGE - IN)) * FALL;
 const SILL = 0.68;
+
+const DISC = 1.45; // the polished disc under the legs
 
 function circle(out, detail) {
   const n = pick(detail, 21, 21, 42, 84);
@@ -355,15 +372,15 @@ function circle(out, detail) {
   for (let i = 0; i < n; i++) {
     const a = (i * 360) / n,
       b = ((i + 1) * 360) / n;
-    quad4(out, 'granite', P(a, r - 0.3, y), P(b, r - 0.3, y), P(b, 1.6, y), P(a, 1.6, y), GRAVEL);
+    quad4(out, 'granite', P(a, r - 0.3, y), P(b, r - 0.3, y), P(b, DISC - 0.02, y), P(a, DISC - 0.02, y), GRAVEL);
     quad4(out, 'granite', P(a, r, y), P(b, r, y), P(b, r - 0.3, y), P(a, r - 0.3, y), STRIPE);
     quad4(out, 'granite', P(a, r, -0.4), P(b, r, -0.4), P(b, r, y), P(a, r, y), STRIPE);
-    tri(out, 'paint', [0, y + 0.01, 0], P(a, 1.62, y + 0.01), P(b, 1.62, y + 0.01), POLISHED);
+    tri(out, 'paint', [0, y + 0.01, 0], P(a, DISC, y + 0.01), P(b, DISC, y + 0.01), POLISHED);
   }
   for (let k = 0; k < 21; k++) {
     const a = FIRST + STEP * (k + 0.5),
       w = (d) => (0.1 / d) / RAD;
-    quad4(out, 'granite', P(a - w(5.8), 5.8, y + 0.006), P(a + w(5.8), 5.8, y + 0.006), P(a + w(1.62), 1.62, y + 0.006), P(a - w(1.62), 1.62, y + 0.006), STRIPE);
+    quad4(out, 'granite', P(a - w(5.8), 5.8, y + 0.006), P(a + w(5.8), 5.8, y + 0.006), P(a + w(DISC), DISC, y + 0.006), P(a - w(DISC), DISC, y + 0.006), STRIPE);
   }
 }
 
@@ -391,8 +408,9 @@ function bunch(out, a, r, top, length, k, detail) {
     const below = ring(i);
     for (let j = 0; j < n; j++) {
       const h = (j + 1) % n;
-      const step = Math.floor(((i - 1) / m) * 5 + 0.7 * speckle(k * 7 + j * 3));
-      bent(out, 'paint', below[j], below[h], above[h], above[j], colors[Math.min(4, step)]);
+      const step = Math.floor(((i - 1) / m) * 5 + 0.7 * speckle(k * 7 + j * 3)),
+        dim = 0.26 + 0.26 * speckle(k * 19 + i * 7 + j);
+      bent(out, 'paint', below[j], below[h], above[h], above[j], mix(colors[Math.min(4, step)], SHADE, dim));
     }
     above = below;
   }
@@ -412,7 +430,7 @@ function booth(out, k, detail) {
     for (let i = 0; i < bands; i++) {
       const y0 = SILL + ((top - SILL) * i) / bands,
         y1 = SILL + ((top - SILL) * (i + 1)) / bands;
-      cell(out, 'paint', [a - HALF, IN, y0], [a + HALF, OUT, y1], mix(detail ? mix(STRINGS[(k + i) % 7][(i * 2 + k) % 5], mean(STRINGS[(k + i) % 7]), 0.5) : mean(STRINGS[k % 7]), SHADE, 0.3), { bottom: false, top: false, rise: i === bands - 1 ? 0.15 : 0 });
+      cell(out, 'paint', [a - HALF, IN, y0], [a + HALF, OUT, y1], mix(detail ? mix(STRINGS[(k + i) % 7][(i * 2 + k) % 5], mean(STRINGS[(k + i) % 7]), 0.5) : mean(STRINGS[k % 7]), SHADE, 0.3), { bottom: false, top: false, rise: i === bands - 1 ? FALL : 0 });
     }
     if (detail) for (const s of [-1, 1]) cell(out, 'steel', [a + s * HALF - 0.45, IN - 0.02, -0.4], [a + s * HALF + 0.45, IN + 0.08, top], STEEL, { bottom: false, top: false });
     return;
@@ -455,7 +473,7 @@ function booth(out, k, detail) {
       const y0 = SILL + 0.04 + ((pTop - SILL - 0.04) * i) / rows,
         y1 = SILL + 0.04 + ((pTop - SILL - 0.04) * (i + 1)) / rows;
       const c = picture(((2 * j + 1) / cols - 1) * -1, (i + 0.5) / rows);
-      quad4(out, 'paint', P(a + s1, IN + 0.1, y0), P(a + s0, IN + 0.1, y0), P(a + s0, IN + 0.1, y1), P(a + s1, IN + 0.1, y1), mix(c, WHITE, 0.1 * speckle(i * 13 + j * 29 + k)));
+      quad4(out, 'paint', P(a + s1, IN + 0.1, y0), P(a + s0, IN + 0.1, y0), P(a + s0, IN + 0.1, y1), P(a + s1, IN + 0.1, y1), mix(c, SHADE, 0.32 + 0.24 * speckle(i * 13 + j * 29 + k)));
     }
   quad4(out, 'paint', P(a - HALF + 0.6, IN + 0.115, SILL), P(a + HALF - 0.6, IN + 0.115, SILL), P(a + HALF - 0.6, IN + 0.115, pTop), P(a - HALF + 0.6, IN + 0.115, pTop), ROOF);
   // The bunches of strings: along the front above the picture, down both sides and along the back.
@@ -466,14 +484,14 @@ function booth(out, k, detail) {
     for (let i = 0; i < ns; i++) {
       const at = k * 23 + i * 5 + (s > 0 ? 11 : 0),
         r = IN + 0.4 + ((OUT - IN - 0.72) * i) / (ns - 1) + 0.08 * speckle(at);
-      bunch(out, a + s * (HALF - deg(0.14 + 0.05 * speckle(at + 3), r)), r, roofAt(r) - 0.12, 0.85 + 0.55 * speckle(at + 1), at, detail);
+      bunch(out, a + s * (HALF - deg(0.14 + 0.05 * speckle(at + 3), r)), r, roofAt(r) - 0.12, 1.02 + 0.28 * speckle(at + 1), at, detail);
     }
-  for (let i = 0; i < nf; i++) bunch(out, a - HALF + 1.1 + ((2 * HALF - 2.2) * i) / (nf - 1), OUT - 0.18, roofAt(OUT) - 0.16, 0.95 + 0.4 * speckle(k * 9 + i), k * 2 + i * 3 + 1, detail);
+  for (let i = 0; i < nf; i++) bunch(out, a - HALF + 1.1 + ((2 * HALF - 2.2) * i) / (nf - 1), OUT - 0.18, roofAt(OUT) - 0.16, 1.02 + 0.26 * speckle(k * 9 + i), k * 2 + i * 3 + 1, detail);
 }
 
 function booths(out, detail) {
   for (let k = 0; k < 9; k++) booth(out, k, detail);
-  // One curved roof over the booths and the walk behind them, a little higher at its outer edge.
+  // One curved, almost level roof over the booths and the walk behind them.
   const a1 = FIRST + HALF + 0.4,
     a0 = FIRST - STEP * 8 - HALF - 0.4,
     n = pick(detail, 6, 9, 18, 34);

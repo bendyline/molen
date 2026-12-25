@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auckland_war_memorial_museum",
+  "kind": "static-structure",
+  "title": "Auckland War Memorial Museum",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auckland_war_memorial_museum",
+        "output": "assets/places/rc/rck/auckland_war_memorial_museum/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:77d995f1023bd0b3f553705ed74a8d2cc1c6e8a0d6a88af4abbc9069209469e7"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auckland_war_memorial_museum",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "letters",
+        "path": "models/letters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

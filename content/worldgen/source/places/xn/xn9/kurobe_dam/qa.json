@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kurobe_dam",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:ffcb6f5f37770defb5c25df4acb72753223049139b97a39d9aa2633e5077270e",
+  "sourceHash": "sha256:09c27a8a23614bbe13500d55effe4085ed860278e3e0526c5bf71aa892c1c315",
+  "runtimeHash": "sha256:c607753955a8eb12cc8c7f8dc86f72c0412ebb54d7683c4346e2578973b262aa",
+  "captureReportHash": "sha256:de182ae3bbf9ae13ad9b6f6bf16473ec428198eea1e5de97be6bf4f2e0f392f9",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/crest.png",
+      "shots/from-the-lake.png",
+      "shots/gorge.png",
+      "shots/observation-deck.png",
+      "shots/spillway.png",
+      "shots/west-bank.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 4, 6, 7 and 9. The arch with its reversed curves into two straight wings, ten spillway openings between piers, dark streaks under them, catwalks at four heights, outlets with their green gallery, the white strip and ladder on the east wing, the stepped concrete on the west bank and the pale blue railings agree. The concrete is now a neutral grey as photographed. The water jets of summer are left out, so the lower face is bare where photographs show spray.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kurobe_dam --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/crest.png",
+      "medium-fi/from-the-lake.png",
+      "medium-fi/gorge.png",
+      "medium-fi/observation-deck.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/spillway.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/west-bank.png"
+    ],
+    "notes": "From the observation deck, the gorge and the air the thin curved wall reads at once; the standard street and block frames stand at its foot and show plain dark concrete with slight steps in tone. The four levels keep curve, openings and wings, with fewer and broader openings at the farthest.",
+    "captureReportHash": "sha256:5fcbf9bb9b9f60d6279b862151d0f723f948937be13d847b12180ef5ca7a60d2",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kurobe_dam"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Height, crest length and width, base width, wing lengths and the ten openings are published; the curve is mapped and fits one circle. Catwalk heights, spillway lip and lean are measured with solved cameras. The lowest 90 m of the face and the gorge floor are estimates, because spray hides them."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:a242164018a2c4112257d9462f8093aa4a5935b2ec5cb37a73651b130ff8d84c",
+    "notes": [
+      "The crest follows the mapped road over the dam. Drawn on the World's ground the arch sits in the reshaped gorge, the west concrete lies against the slope and the east wing stands on the bank; the lake keeps its mapped level.",
+      "Place check ok and clear: no mapped building to clear, ground from 1 to 160 m under the parts as intended, bared footing 0 m."
+    ]
+  }
+}

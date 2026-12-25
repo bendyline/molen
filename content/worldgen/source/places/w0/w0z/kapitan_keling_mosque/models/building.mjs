@@ -30,17 +30,17 @@ const WALL = rgb('f1efe9'),
   RELIEF = rgb('c9c7bd'),
   AWNING = rgb('dddbd3'),
   DECK = rgb('b9b6ac'),
-  TILE = rgb('b2583a'),
-  TILE2 = rgb('a65034'),
-  RIDGE = rgb('8f4930'),
+  TILE = rgb('b46a50'),
+  TILE2 = rgb('a86148'),
+  RIDGE = rgb('96563f'),
   WOOD = rgb('7b4a33'),
-  DOME = rgb('42453f'),
-  RIB = rgb('363934'),
-  BRONZE = rgb('6d5138'),
+  DOME = rgb('54524d'),
+  RIB = rgb('45433f'),
+  BRONZE = rgb('625140'),
   OLIVE = rgb('6c5c37'),
   BLACK = rgb('35312f'),
   GOLD = rgb('c59a3a'),
-  OCHRE = rgb('d29a2c'),
+  OCHRE = rgb('c8a561'),
   DIM = rgb('8b8a85'),
   DARK = rgb('2d2f31'),
   ROOM = rgb('5d5c58'),
@@ -49,7 +49,8 @@ const WALL = rgb('f1efe9'),
 const DZ = -10.35, // middle of the great dome
   CX = 16.25, // side walls of the front verandah
   CZ = 14.05, // its front wall
-  PLINTH = 0.3;
+  PLINTH = 0.3,
+  GR = 5.5; // the great dome's widest radius: nearly as wide as its drum
 
 // ------------------------------------------------------------------------------------------------ domes and finials
 
@@ -74,14 +75,19 @@ function finial(out, [x, z], y, tip, d, { moon = true, color = GOLD, slot = 'gol
 
 /** An onion dome: foot at y, widest radius R a third of the way up, tip at `top`, given as [share of height, share of R]. */
 const ONION = [[0, 0.955], [0.08, 0.985], [0.2, 1], [0.3, 0.99], [0.39, 0.96], [0.5, 0.885], [0.6, 0.76], [0.68, 0.615], [0.75, 0.475], [0.82, 0.34], [0.88, 0.235], [0.94, 0.15], [1, 0.06]];
-function dome(out, at, y, top, R, d, color, { sides = pick(d, 8, 12, 20, 40), slot = 'copper', skip = pick(d, 4, 3, 2, 1) } = {}) {
-  const line = ONION.filter((_, i) => i % skip === 0 || i === ONION.length - 1);
-  turn(out, slot, at, line.map(([t, k]) => [y + (top - y) * t, R * k]), sides, color, { capTop: false, rotation: Math.PI / sides });
+// The great dome and the two beside it, measured on two photographs each: full low down, drawn in under a ribbed cap.
+const GREAT = [[0, 0.95], [0.1, 0.985], [0.2, 1], [0.3, 0.98], [0.37, 0.94], [0.435, 0.89], [0.5, 0.82], [0.56, 0.745], [0.61, 0.655], [0.66, 0.55], [0.72, 0.42], [0.78, 0.315], [0.85, 0.21], [0.92, 0.135], [1, 0.075]];
+const BULB = [[0, 0.95], [0.12, 0.985], [0.26, 1], [0.33, 0.985], [0.39, 0.945], [0.45, 0.878], [0.5, 0.82], [0.55, 0.75], [0.6, 0.65], [0.65, 0.53], [0.7, 0.385], [0.76, 0.28], [0.83, 0.2], [0.91, 0.135], [1, 0.07]];
+function dome(out, at, y, top, R, d, color, { sides = pick(d, 8, 12, 20, 40), slot = 'copper', skip = pick(d, 4, 3, 2, 1), shape = ONION } = {}) {
+  const line = shape.filter((_, i) => i % skip === 0 || i === shape.length - 1);
+  // The tip stays open under its finial; from afar it closes to a point.
+  turn(out, slot, at, line.map(([t, k]) => [y + (top - y) * t, d || t < 1 ? R * k : 0]), sides, color, { capTop: false, rotation: Math.PI / sides });
 }
 /** A ring of rounded merlons standing on an octagon. */
 function merlons(out, ring, y, high, step, d, color = PALE) {
-  if (d < 2) return mould(out, 'trim', ring, [[0, y], [0, y + high * 0.7]], color, {});
-  mould(out, 'trim', ring, [[0, y], [0, y + high * 0.42]], color);
+  const h = high * (d < 2 ? 0.7 : 0.42);
+  mould(out, 'trim', ring, d < 2 ? [[0, y], [0, y + h], [-0.12, y]] : [[0, y], [0, y + h], [-0.06, y + h], [-0.06, y]], color);
+  if (d < 2) return;
   for (const F of faces(ring)) {
     const n = Math.max(2, Math.round(F.length / step)),
       w = F.length / n;
@@ -89,7 +95,12 @@ function merlons(out, ring, y, high, step, d, color = PALE) {
       const u = (i + 0.5) * w,
         h = w * 0.42,
         p = d === 3 ? [[-h, 0.4], [h, 0.4], [h, 0.7], [h * 0.6, 0.94], [0, 1], [-h * 0.6, 0.94], [-h, 0.7]] : [[-h, 0.4], [h, 0.4], [0, 1]];
-      for (const s of SIDES) face(out, 'trim', p.map(([a, b]) => F.P(u + a, y + high * b, s * 0.05)), outOf(F, s), color);
+      const at = ([a, b], q) => F.P(u + a, y + high * b, q);
+      for (const s of SIDES) face(out, 'trim', p.map((v) => at(v, s * 0.05)), outOf(F, s), color);
+      for (let k = 1; k < p.length; k++) {
+        const [a, b] = [p[k], p[(k + 1) % p.length]];
+        quad4(out, 'trim', at(a, 0.05), at(a, -0.05), at(b, -0.05), at(b, 0.05), color);
+      }
     }
   }
 }
@@ -133,7 +144,7 @@ function flowers(out, F, a, b, y, Y, d, { step = 0.62, d0 = 0.02 } = {}) {
   const long = b - a > Y - y,
     L = long ? b - a : Y - y,
     n = Math.max(1, Math.round(L / step)),
-    r = Math.min(0.15, (long ? Y - y : b - a) * 0.36);
+    r = Math.min(0.12, (long ? Y - y : b - a) * 0.3);
   for (const i of range(n)) {
     const t = (i + 0.5) / n,
       u = long ? a + (b - a) * t : (a + b) / 2,
@@ -187,6 +198,12 @@ function arcade(out, F, a, b, places, d, { half = 0.83, low = PLINTH, spring = 2
     if (kind === 'cusped') { const y = spring + rise + 0.1; face(out, 'trim', [F.P(h.u - 0.09, y, 0.07), F.P(h.u + 0.09, y, 0.07), F.P(h.u, y + 0.4, 0.07)], outOf(F), PALE); }
     if (fence) railing(out, shift(F, -0.2), h.u - half, h.u + half, low, 1.25, d);
   }
+  if (d === 3) {
+    // The same wall seen from the walk behind it.
+    const o = F.P(0, 0, -0.4),
+      B = facade([o[0], o[2]], [-F.along[0], -F.along[1]]);
+    wall(out, 'wall', B, -b, -a, low, top - 0.6, holes.map((h) => ({ ...h, u: -h.u })), ROOM, { steps: 4 });
+  }
   if (d < 2) return;
   // Imposts on the piers, plinth and string courses.
   const ends = [a, ...holes.flatMap((h) => [h.u - half, h.u + half]), b];
@@ -218,7 +235,7 @@ function verandah(out, d) {
     if (d > 1) {
       const run = (rows) => mould(out, 'trim', path, rows, PALE, { closed: false });
       run(d === 3 ? [[0, 4.6], [0.1, 4.62], [0.1, 4.74], [0, 4.76]] : [[0.08, 4.6], [0.08, 4.76], [0, 4.76]]);
-      run([[0, 5.38], [0.1, 5.42], [0.1, 5.54], [-0.18, 5.54]]);
+      run([[0, 5.38], [0.1, 5.42], [0.1, 5.54], [-0.18, 5.54], [-0.18, 5.36]]);
       mould(out, 'base', path, [[0.1, -1.2], [0.1, PLINTH], [0, PLINTH]], SHADE, { closed: false });
     }
     if (d === 3) {
@@ -233,7 +250,9 @@ function verandah(out, d) {
       face(out, 'wall', [[x, 4.5, z], [x, 4.5, CZ], [s * 5.6, 4.5, CZ], [s * 5.6, 4.5, z]], DOWN, DIM);
     }
   }
-  lid(out, 'deck', [[-CX + 0.15, CZ - 0.15], [CX - 0.15, CZ - 0.15], [CX - 0.15, 1], [-CX + 0.15, 1]], 5.4, DECK);
+  // The flat roof runs back to the wall of the hall behind.
+  const e = d > 1 ? 0.15 : 0;
+  lid(out, 'deck', [[-CX + e, CZ - e], [CX - e, CZ - e], [CX - e, -3.2], [-CX + e, -3.2]], d > 1 ? 5.4 : 5.5, DECK);
 }
 
 // ------------------------------------------------------------------------------------------------ roofs
@@ -258,14 +277,14 @@ function roofs(out, d) {
   face(out, 'tile', [[-14, 6.5, -17.85], [14, 6.5, -17.85], [14, 4.75, -21.3], [-14, 4.75, -21.3]], UP, TILE2);
   block(out, 'wall', -13.6, -21, 13.6, -17, -1.2, 4.8, WALL, { top: false });
   if (d > 1) face(out, 'iron', [[-14, 6.35, -17.85], [14, 6.35, -17.85], [14, 4.6, -21.3], [-14, 4.6, -21.3]], DOWN, WOOD);
-  if (d) for (const s of SIDES) face(out, 'wall', [[s * 13.6, 4.7, -21], [s * 13.6, 4.7, -17.3], [s * 13.6, 6.5, -17.3]], [s, 0, 0], WALL);
+  for (const s of SIDES) face(out, 'wall', [[s * 13.6, 4.7, -21], [s * 13.6, 4.7, -17.3], [s * 13.6, 6.5, -17.3]], [s, 0, 0], WALL);
   // Walls of the hall.
   const ring = rect(-19.3, -17.35, 19.3, -3.2);
   mould(out, 'wall', ring, [[0, -1.2], [0, 6.5]], WALL);
   const back = looking.back(-21);
   for (const F of [back]) for (const x of [-11.5, -8.6, -5.7, 5.7, 8.6, 11.5]) opening(out, shift(F, d === 3 ? 0.02 : 0), { u: x, half: 0.7, low: 0.9, spring: 2.6, rise: 0.8, kind: 'pointed' }, Math.min(d, 2));
   // The mihrab bay.
-  const M = [[-2.8, -20.9], [-2.8, -23.2], [2.8, -23.2], [2.8, -20.9]];
+  const M = [[2.8, -20.9], [2.8, -23.2], [-2.8, -23.2], [-2.8, -20.9]];
   mould(out, 'wall', M, [[0, -1.2], [0, 5.9]], WALL, { closed: false });
   if (d > 1) mould(out, 'trim', M, [[0, 5.6], [0.16, 5.66], [0.16, 5.9], [-0.1, 5.9]], PALE, { closed: false });
   block(out, 'deck', -2.7, -23.1, 2.7, -18.6, 5, 5.85, DECK);
@@ -323,19 +342,19 @@ function drums(out, d) {
       if (d === 3) { surround(out, 'trim', F, w, 0.09, 0.06, PALE, 3); for (const k of [0, 1]) face(out, 'trim', range(3).map((j) => { const q = (k * Math.PI) / 3 + (j * 2 * Math.PI) / 3 + Math.PI / 6; return F.P(c + o + 0.27 * Math.cos(q), 12.42 + 0.27 * Math.sin(q), 0.05 + k * 0.008); }), outOf(F), k ? SHADE : DIM); }
     } else if (d === 3) { flat(out, 'wall', F, c - 1.6, c + 1.6, 11.6, 12.9, 0.03, WALL); for (const [a, b, y, Y] of [[-1.7, 1.7, 12.9, 13], [-1.7, -1.6, 11.6, 12.9], [1.6, 1.7, 11.6, 12.9]]) stud(out, 'trim', F, c + a, c + b, y, Y, 0, 0.06, PALE, { bottom: true }); }
   });
-  dome(out, [0, DZ], 13.6, 23.25, 4.95, d, DOME, { sides: pick(d, 12, 18, 32, 48), skip: pick(d, 4, 2, 1, 1) });
+  dome(out, [0, DZ], 13.6, 23.25, GR, d, DOME, { sides: pick(d, 12, 18, 32, 48), skip: pick(d, 5, 2, 1, 1), shape: GREAT });
   // Seams on the great dome and the scalloped collar under its tip.
   if (d === 3) {
     const n = 24;
     for (const i of range(n)) {
       const a = (i / n) * Math.PI * 2,
-        p = ([t, k], o) => [(4.95 * k + 0.035) * Math.cos(a + o / (4.95 * k)), 13.6 + 9.65 * t, DZ + (4.95 * k + 0.035) * Math.sin(a + o / (4.95 * k))];
-      for (const j of range(8)) face(out, 'copper', [p(ONION[j], -0.035), p(ONION[j], 0.035), p(ONION[j + 1], 0.035), p(ONION[j + 1], -0.035)], [Math.cos(a), 0.4, Math.sin(a)], RIB);
+        p = ([t, k], o) => [(GR * k + 0.035) * Math.cos(a + o / (GR * k)), 13.6 + 9.65 * t, DZ + (GR * k + 0.035) * Math.sin(a + o / (GR * k))];
+      for (const j of range(10)) face(out, 'copper', [p(GREAT[j], -0.035), p(GREAT[j], 0.035), p(GREAT[j + 1], 0.035), p(GREAT[j + 1], -0.035)], [Math.cos(a), 0.4, Math.sin(a)], RIB);
     }
     for (const i of range(14)) {
       const a = (i / 14) * Math.PI * 2,
         q = (r, y, o) => [r * Math.cos(a + o), y, DZ + r * Math.sin(a + o)];
-      face(out, 'copper', [q(1.72, 21.3, -0.17), q(1.72, 21.3, 0.17), q(0.85, 22.3, 0.2), q(0.85, 22.3, -0.2)], [Math.cos(a), 0.8, Math.sin(a)], i % 2 ? RIB : DOME);
+      face(out, 'copper', [q(1.82, 21.2, -0.17), q(1.82, 21.2, 0.17), q(0.9, 22.3, 0.2), q(0.9, 22.3, -0.2)], [Math.cos(a), 0.8, Math.sin(a)], i % 2 ? RIB : DOME);
     }
   }
   finial(out, [0, DZ], 23.15, 25.9, d, { r: 0.17 });
@@ -358,6 +377,8 @@ function drums(out, d) {
       face(out, 'trim', [c, p, P], [a * 0.3, 1, 0], WALL);
       face(out, 'trim', [c, q, Q], [0, 1, b * 0.3], WALL);
       face(out, 'trim', [c, P, Q], [a, 1, b], PALE);
+      face(out, 'trim', [p, P, [P[0], 10.15, P[2]]], [0, 0, -b], WALL);
+      face(out, 'trim', [q, Q, [Q[0], 10.15, Q[2]]], [-a, 0, 0], WALL);
     }
     if (d > 1) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const g = r * Math.sin(n8),
@@ -367,8 +388,8 @@ function drums(out, d) {
     }
     mould(out, 'trim', o, d > 1 ? [[0, 11], [0.1, 11.08], [0.1, 11.28], [-0.5, 11.32]] : [[0.1, 11.28], [-0.5, 11.32]], PALE);
     if (d) merlons(out, offset(o, 0.04), 11.26, 0.5, 0.36, d);
-    dome(out, [x, z], 11.3, 15, 1.92, d, BRONZE, { sides: pick(d, 7, 9, 16, 28), skip: pick(d, 4, 3, 2, 1) });
-    if (d === 3) turn(out, 'copper', [x, z], [[14.12, 0.74], [14.2, 0.78], [14.62, 0.42]], 14, RIB, { capTop: false });
+    dome(out, [x, z], 11.3, 15, 1.95, d, BRONZE, { sides: pick(d, 7, 9, 16, 28), skip: pick(d, 5, 3, 2, 1), shape: BULB });
+    if (d === 3) turn(out, 'copper', [x, z], [[13.82, 0.76], [13.88, 0.8], [14.12, 0.58], [14.5, 0.38], [15, 0.16]], 14, RIB, { capTop: false });
     finial(out, [x, z], 14.95, 16.8, d, { r: 0.1 });
   }
 }
@@ -417,6 +438,7 @@ function porch(out, d) {
     for (const s of SIDES) stud(out, 'trim', F, s * 2.14 - 0.05, s * 2.14 + 0.05, 0.2, 6.1, 0, 0.05, PALE);
     stud(out, 'trim', F, -2.19, 2.19, 6.07, 6.17, 0, 0.05, PALE, { bottom: true });
   }
+  lid(out, 'deck', rect(-6.3, 13.8, 6.3, 16.7), 5.4, DECK);
   for (const s of SIDES) {
     // Side bays: a tall window, a run of niches over it and a wall sweeping up to the middle.
     const [a, b] = s < 0 ? [-5.7, -3.2] : [3.2, 5.7],
@@ -509,7 +531,8 @@ function links(out, d) {
     }
     const path = s < 0 ? [[-X, -3], [-X, Z], [-CX, Z]] : [[CX, Z], [X, Z], [X, -3]];
     if (d > 1) for (const y of [4.65, 5.25, 6.1]) mould(out, 'trim', path, [[0, y - 0.16], [0.12, y - 0.1], [0.12, y], [0, y]], PALE, { closed: false });
-    lid(out, 'deck', rect(...(s < 0 ? [-X, -3.4, -CX + 0.4, Z] : [CX - 0.4, -3.4, X, Z])), 6.06, DECK);
+    lid(out, 'deck', rect(...(s < 0 ? [-X, -3.4, -CX + 0.4, Z] : [CX - 0.4, -3.4, X, Z])), 6.1, DECK);
+    flat(out, 'wall', looking.back(-3), s < 0 ? 19 : -X, s < 0 ? X : -19, -1.2, 6.1, 0, WALL);
     flat(out, 'wall', s < 0 ? looking.right(-CX + 0.4) : looking.left(CX - 0.4), ...(s < 0 ? [-Z, 3.4] : [-3.4, Z]), 5.3, 6.1, 0, WALL);
   }
 }
@@ -540,9 +563,10 @@ function gallery(out, d) {
   const bx = mids(us).map((u) => u - x0),
     bz = mids(zs).map((z) => z - z0);
   hood(out, path, 4.45, 1.3, 0.6, d, { brackets: [[...bx.map((u) => x1 - x0 - u), 0.6], [0.7, ...bz, z1 - z0 - 0.7], [0.7, ...bx]] });
-  lid(out, 'deck', rect(x0 + 0.1, z0 + 0.1, x1 + 0.1, z1 - 0.1), 4.95, DECK);
+  const e = d > 1 ? 0.1 : 0;
+  lid(out, 'deck', rect(x0 + e, z0 + e, x1 + 0.1, z1 - e), d > 1 ? 4.95 : 5.05, DECK);
   if (d > 1) {
-    mould(out, 'trim', path, [[0, 4.9], [0.1, 4.95], [0.1, 5.08], [-0.2, 5.08]], PALE, { closed: false });
+    mould(out, 'trim', path, [[0, 4.9], [0.1, 4.95], [0.1, 5.08], [-0.2, 5.08], [-0.2, 4.9]], PALE, { closed: false });
     mould(out, 'base', path, [[0.12, -1.2], [0.12, PLINTH], [0, PLINTH]], SHADE, { closed: false });
   }
   if (d === 3) {
@@ -675,7 +699,8 @@ function minaret(out, d) {
       if (d === 3) for (const i of range(4)) { const u = (F.length * (i + 0.5)) / 4; stud(out, 'trim', F, u - 0.09, u + 0.09, y0 + 0.28, y1 - 0.14, -0.55, -0.02, SHADE, { bottom: true, top: false }); }
     });
     if (d) mould(out, 'trim', R, [[0.02, top - 0.12], [0.08, top - 0.1], [0.08, top], [-0.2, top], [-0.2, y1 + 0.08]], PALE);
-    lid(out, 'deck', oct(r - 0.19), y1 + 0.09, DECK, [oct(1.2)]);
+    // From afar the balcony is a solid drum up to its rail.
+    lid(out, 'deck', oct(d ? r - 0.19 : r), d ? y1 + 0.09 : top - 0.08, DECK);
   }
   if (d > 1) for (const F of [faces(oct(1.66))[4], faces(oct(1.66))[2]]) flat(out, 'dark', F, F.length / 2 - 0.08, F.length / 2 + 0.08, 9.2, 10.6, 0.03, DARK);
   const J = oct(1.55);
@@ -684,6 +709,8 @@ function minaret(out, d) {
       const w = { u: F.length / 2, half: 0.36, low: 18.95, spring: 22, rise: 0.95, kind: 'foil' };
       wall(out, 'wall', F, 0, F.length, 18.95, 24.1, [w], WALL, { steps: 3 });
       strip(out, 'wall', F, arch(w, 3), arch(w, 3), 0, -0.3, SHADE);
+      const o = F.P(F.length, 0, -0.3);
+      wall(out, 'wall', facade([o[0], o[2]], [-F.along[0], -F.along[1]]), 0.12, F.length - 0.12, 18.95, 23.6, [w], SHADE, { steps: 3 });
       surround(out, 'trim', F, { ...w, kind: 'pointed' }, 0.1, 0.06, PALE, 3);
       for (const [a, b] of [[0, w.u - 0.36], [w.u + 0.36, F.length]]) stud(out, 'trim', F, a, b, 21.86, 22.04, -0.05, 0.09, PALE, { bottom: true });
     });

@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.national_monument_malaysia",
+  "kind": "static-structure",
+  "title": "National Monument (Tugu Negara)",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.national_monument_malaysia",
+        "output": "assets/places/w2/w28/national_monument_malaysia/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:aff5baef700260b7697763feaa53b21376c5e20d123005a9ad57629aad7b1962"
+      }
+    ],
+    "generators": [
+      {
+        "id": "national_monument_malaysia",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "figure",
+        "path": "models/figure.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

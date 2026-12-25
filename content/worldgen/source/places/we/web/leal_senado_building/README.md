@@ -6,7 +6,7 @@ The old Loyal Senate on Senado Square: a long white two-storey front with grey g
 
 - Outline of the building: front 45.3 m long, side street 43 m, garden 25 m wide (https://www.openstreetmap.org/#map=19/22.19339/113.53963)
 - Two storeys; behind the front block a second block of two lower storeys, then the garden; present face since the works of 1940, fabric of 1876 (https://zh.wikipedia.org/wiki/%E5%B8%82%E6%94%BF%E7%BD%B2%E5%A4%A7%E6%A8%93)
-- Front: plinth 1.2 m, floor string 6.2 m, architrave 11.2 to 11.7 m, cornice 13.1 to 13.9 m, parapet 14.5 m, tip of the pediment 16.9 m; middle bay 14.8 m wide, standing out 0.7 m; wing windows 3.6 m apart; from two photographs fitted together on the mapped corners (residuals up to 3 pixels) (https://commons.wikimedia.org/wiki/File:Largo_do_Senado_151_(35695475332).jpg)
+- Front: plinth 1.2 m, floor string 6.2 m, architrave 11.2 to 11.7 m, cornice 13.1 to 13.7 m, balcony floor 6.4 m, parapet 14.5 m, tip of the pediment 16.9 m; middle bay 14.8 m wide, standing out 0.7 m; wing windows 3.6 m apart; from two photographs fitted together on the mapped corners (residuals up to 3 pixels) (https://commons.wikimedia.org/wiki/File:Largo_do_Senado_151_(35695475332).jpg)
 - Side street: front block 10 m deep with two bays, then lower wings with cornice at 10.8 m and windows about 3.1 m apart; from a corner photograph fitted to the front (https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_do_Instituto_para_os_Assuntos_C%C3%ADvicos_e_Municipais.jpg)
 - Garden about 2.7 m above the pavement of the square; scaled from the height of its balconies over the ground (https://commons.wikimedia.org/wiki/File%3AInstituto_Para_Os_Assuntos_C%C3%ADvicos_E_Municipais_MO_02.jpg)
 

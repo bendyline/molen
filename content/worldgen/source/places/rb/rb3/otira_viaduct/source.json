@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.otira_viaduct",
+  "kind": "static-structure",
+  "title": "Otira Viaduct",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.otira_viaduct",
+        "output": "assets/places/rb/rb3/otira_viaduct/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:b1f93097aa6e18a6779b865e0b5ccdb6e7c4dc90751ca00d7e967cd1480dfea0"
+      }
+    ],
+    "generators": [
+      {
+        "id": "otira_viaduct",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

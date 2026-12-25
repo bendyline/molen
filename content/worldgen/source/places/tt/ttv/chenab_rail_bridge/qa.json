@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.chenab_rail_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:8b9d1a9d459eb8bf2951d025e7ac3362a2c20a55a4650ab3f34344996e3f8bba",
+  "sourceHash": "sha256:a2bc347a29afb4a2636b81ebd8791898dc7d335ac19530f4762ba61070ce1199",
+  "runtimeHash": "sha256:6786281feddd61d922c3971ac1807d4ee9e5aace93eaa1c04f58172c527d1f67",
+  "captureReportHash": "sha256:38ec8fea2bbf86574937af66bcf4e38f7b95e068afe109dc17033541cf6588dd",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/curve-at-kauri.png",
+      "shots/from-bakkal.png",
+      "shots/from-the-south-west.png",
+      "shots/on-the-deck.png",
+      "shots/springing.png",
+      "shots/trestle.png",
+      "shots/under-the-arch.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with four government photographs of the finished bridge and with photograph 06. The braced arch with ribs that lean together towards the crown, its ten equal bays, the steel trestles with crossed bracing, the eleven concrete piers of the curved approach, the single track with its portals and the dark green steel agree. The feet of the two outer trestles at Bakkal were lowered in review to the depth seen in the photograph.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=chenab_rail_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/curve-at-kauri.png",
+      "medium-fi/from-bakkal.png",
+      "medium-fi/from-the-south-west.png",
+      "medium-fi/on-the-deck.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/springing.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/trestle.png",
+      "medium-fi/under-the-arch.png"
+    ],
+    "notes": "The named views show the steel lattice as open and readable at noon, against sky and ground. The standard block, street and skyline frames look at the ground far below the bridge and show at most its shadow, so the four levels were judged on the levels sheet: arch, trestles, piers and colour stay the same in all four and the bracing stays open.",
+    "captureReportHash": "sha256:bf971689e4c330f8fa193dfbd5d8e20b9afd3e19dc99aef026847efc512c0104",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=chenab_rail_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Length, main span, number of spans, deck width, deck height over the river bed and the highest steel pier follow published figures. Curve of the arch, trestle positions and heights are measured in a photograph against the ten bays, to about 10 m, and are given as estimates. Weaker: the abutment at Bakkal and the spacing of the approach piers differ from the photograph by up to 10 m, as the limitations say."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7d12bb9f2c70243aca093dd8eea6a3a4a53d2ba8b830e7b03a8ba0887d304f8f",
+    "notes": [
+      "The bridge follows the mapped track and its curve, replaces only the ways of this bridge, and the track is at grade at both abutments.",
+      "The place check gives bared footing 0 m. It lists three small mapped buildings by plan: one stands beside the track past the abutment at Bakkal, two stand on the ground more than 30 m below the steel. They are left.",
+      "The elevation tiles are coarse in the gorge, so three flat areas stand in for the benches under the trestles and foundation at Bakkal."
+    ]
+  }
+}

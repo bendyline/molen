@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.nasa_infrared_telescope_facility",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:f225d06f159c8ba8f719caea31cdc2a52f38e24f424eaf38d1da7f609bd1c069",
+  "sourceHash": "sha256:7554c3b5844119fd7829d391b595753d30acdcea55722dcb2d59cfc47ee89c4a",
+  "runtimeHash": "sha256:2e11955685840aa0badb06e34ae77212dfc8eb412f5e5fe69bdce4c14f43da39",
+  "captureReportHash": "sha256:eb57a4a57d00241546606216f288b7b8fc51f963678f5b5088bad30102a3b8bc",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/crown.png",
+      "shots/entrance.png",
+      "shots/from-ridge.png",
+      "shots/shutter.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 1, 2 and 11. Silver dome of flat sheets in 24 rows between raised ribs with ladders, shutter with its stepped lips and two dark openings, rails over the crown, skirt ring, and the broad low white building with rounded corners, brown wing wall and steps at the west door agree. The metal is duller than the mirror-like sheets of the photographs, because the frames have no landscape to reflect.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=nasa_infrared_telescope_facility --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/crown.png",
+      "medium-fi/entrance.png",
+      "medium-fi/from-ridge.png",
+      "medium-fi/shutter.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The silver dome on its white block reads at street and block distance in both lights, and as a grey dot on a white slab at skyline distance. The four levels keep outline and colours; the shutter's lips remain visible down to the far levels.",
+    "captureReportHash": "sha256:f858adc21ad39bb083973be3e43364a95be81df42cc0e9e4b10007eb1d11f3a3",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=nasa_infrared_telescope_facility"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Building and ring sizes are mapped. The dome's 20.3 m width, the 4.7 m roof and the 18 m top are scaled from a photograph by the mapped width of the building and were measured again with a fitted camera. The two doors on the north wall are estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:6a3aa2191177e719a2f867bc2253384740ada79613e76a6861f8ae3a74bd0038",
+    "notes": [
+      "The model covers the mapped rounded square and the ring of the dome; the slit points south-east as photographed.",
+      "Place check ok and clear: 2 mapped buildings cleared, no bare ground left, bared footing 0 m. The real ground falls about 1.5 m to the east; here it is level, so the west door has a raised ramp."
+    ]
+  }
+}

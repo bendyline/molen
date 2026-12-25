@@ -116,7 +116,8 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
       A = spread(cols),
       g = S.map((s) => A.map((a) => o.at(k, s, a)));
     skin(out, 'tile', f, g, c.tile);
-    if (detail > 1) rows(out, f, o, k, S, detail === 3 ? gap : gap * 5, detail, c);
+    // Only close by: a few wide rows on the street level read as pale streaks, the tile surface alone does not.
+    if (detail > 2) rows(out, f, o, k, S, gap, detail, c);
     // Edge: tiles, then the board of the flying rafters, then the soffit back to the wall plate.
     const edge = g.at(-1),
       inner = A.map((a) => {
@@ -266,7 +267,7 @@ export function bayWall(out, S, marks, kinds, y0, y1, detail, c, { sill = 1.1, l
     let yB = y0;
     if (kind === 'window' || kind === 'bars') {
       yB = y0 + sill;
-      slab(out, kind === 'bars' && c.sillSlot ? c.sillSlot : 'stone', S, a, b, y0, yB, -0.1, 0.14, c.sill, { bottom: false, ends: false });
+      slab(out, kind === 'bars' && c.sillSlot ? c.sillSlot : 'stone', S, a, b, y0, yB, -0.1, 0.14, c.sill, { bottom: false });
     }
     // Head and jambs.
     const top = head ? y0 + head : y1,
@@ -307,7 +308,7 @@ export function bayWall(out, S, marks, kinds, y0, y1, detail, c, { sill = 1.1, l
     }
     const n = kind === 'open' ? 4 : detail < 3 ? Math.ceil(leaves / 2) : leaves,
       w = (u1 - u0) / n;
-    if (kind === 'open') flat(out, 'dark', S, u0 + w, u1 - w, v0, v1, -0.1, c.deep ?? c.pane);
+    if (kind === 'open') flat(out, 'dark', S, u0, u1, v0, v1, -0.1, c.deep ?? c.pane);
     else {
       flat(out, 'paint', S, u0, u1, v0, v1, 0, c.leaf ?? c.wood);
       for (let j = 1; j < n; j++) flat(out, 'dark', S, u0 + w * j - 0.03, u0 + w * j + 0.03, v0, v1, 0.02, c.pane);

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.united_kingdom_infrared_telescope",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:39aedc9ec94d906bbb011ba1cdefaa3931983e87232d34e81dff675a46fcb262",
+  "sourceHash": "sha256:d50696cb95a059c949ee0a9d52fa261d38774b3654da7a3a8df7353551569e25",
+  "runtimeHash": "sha256:ff4b566bfb2d897514bc1cc3d31e54e9addc6b5efbdf011ee48f4a0a7e41be94",
+  "captureReportHash": "sha256:54435b09fe92bd495e8010a76464572658728c710170c9dc4cbfe38056af62d0",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/crown.png",
+      "shots/door.png",
+      "shots/north-east.png",
+      "shots/south-west.png",
+      "shots/vents.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 1 and 4 in daylight and 2, 3 and 5 for the far side. Grey ribbed metal dome low on a white rendered drum, projecting louvred vents in a pair and a row with a gap between, ring under them, raised shutter skin over the crown, blue door under its small curved canopy, square windows, low snow wall and the flat-roofed wing agree. In shade the dome is darker than the bright aluminium of the photographs, and the wing's roof shows faint sheet lines.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=united_kingdom_infrared_telescope --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/crown.png",
+      "medium-fi/door.png",
+      "medium-fi/north-east.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-west.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/vents.png"
+    ],
+    "notes": "White drum, grey dome and long low wing read clearly at street and block distance in noon and late light; at skyline distance the dome still separates from the drum by colour. The four levels keep the same outline; the wing's windows drop out at the farthest one.",
+    "captureReportHash": "sha256:6a9a9ed0ed1374d7c9ed0317f8c1cb73e7512e74e8cb665c6ee1c677d83ae975",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=united_kingdom_infrared_telescope"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plan sizes are the mapped ones. No height is published in the sources used: wall 8 m, crown 19.5 m, vents and wing roof are worked out from the angles of one photograph with the mapped size for scale and say so. Doors and lower windows of the wing are estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:1faa362c3f4a47bd74870981d457376c9f661ccf3c467b4dc601ff1707504666",
+    "notes": [
+      "The model covers the mapped dome and wing; the wing runs east as mapped and the blue door faces the road to the south-west, as in the photograph.",
+      "Place check ok and clear: 2 mapped buildings cleared, no bare ground left, bared footing 0 m. The site is levelled to the west foot; the real ground rises beside the wing."
+    ]
+  }
+}

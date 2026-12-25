@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.uluwatu_temple",
+  "kind": "static-structure",
+  "title": "Pura Luhur Uluwatu",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.uluwatu_temple",
+        "output": "assets/places/qw/qw3/uluwatu_temple/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:8a47dd211f3fec282ade2353b9aeca0bb367e717762ab80ad175b4b1251abc4b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "uluwatu_temple",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "wa",
+        "path": "models/wa.mjs"
+      },
+      {
+        "id": "figure",
+        "path": "models/figure.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

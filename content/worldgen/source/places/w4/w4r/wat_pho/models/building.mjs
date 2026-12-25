@@ -37,11 +37,13 @@ const base = {
   relief: rgb('cdb173'),
   pedimentSlot: 'gold',
   wall: rgb('ebe8df'),
+  shade: rgb('cbc7bd'),
   shutter: rgb('4a3626'),
   frame: rgb('a8803c'),
   frameSlot: 'gold',
   base: rgb('d9d6cc'),
 };
+const flat = ([x, , z]) => [x, z];
 const roof = (field, border, distant, more) => ({ ...base, field, border, flat: distant, ...more });
 const ORANGE = rgb('c8702c'),
   GREEN = rgb('3f6a4a');
@@ -61,6 +63,7 @@ const P = {
   white: porcelain(rgb('cfc8b0'), rgb('8b6a4a'), rgb('b9b38f'), rgb('d3cdb2'), rgb('c6c09c'), rgb('8b8768'), rgb('c6bf9f')),
   yellow: porcelain(rgb('c4a874'), rgb('84452f'), rgb('b8975a'), rgb('8a9468'), rgb('c4a55f'), rgb('866c40'), rgb('bf9f5c')),
   blue: porcelain(rgb('9a9c92'), rgb('5c4a44'), rgb('6f7b84'), rgb('a39a72'), rgb('56697c'), rgb('545d64'), rgb('8c9290')),
+  gate: porcelain(rgb('b7a67c'), rgb('7f5140'), rgb('8f9a80'), rgb('b99f62'), rgb('7f9a82'), rgb('8f8a70'), rgb('c7c1a4')),
   small: porcelain(rgb('dcd9cd'), rgb('8a5a44'), rgb('b3ad8e'), rgb('8ea08a'), rgb('bdb692'), rgb('8f8a70'), rgb('c7c1a4')),
 };
 
@@ -307,7 +310,24 @@ function mondop(out, d) {
       [18.1, 1.65, T.tile], [18.4, 1.72, T.edge], [18.9, 1.05, T.red], [19.8, 1.12, T.bell], [20.6, 0.62, T.tile], [21, 0.72, T.edge], [21.5, 0.4, T.tile], [22.6, 0.26, T.ring], [22.9, 0.34, T.edge], [25, 0, T.bell],
     );
   stack(out, 'porcelain', c, d === 3 ? PLANS.simple : d === 2 ? PLANS.octagon : PLANS.plain, rows, { cap: false });
-  if (d > 1) gate(out, facade([-128.4, 18.6], [0.74, 0.67]), d, P.small, { half: 1.8, body: 4, tip: 9.4 });
+  if (d > 1) {
+    gate(out, facade([-128.4, 18.6], [0.74, 0.67]), d, P.gate, { half: 1.5, body: 3.7, tip: 8.4, niches: true });
+    // White panelled walls close the two salas beside the gate toward the outside, up to their eaves.
+    for (const [[p, along, half, width], side] of [[SALAS[4], 1], [SALAS[5], 1]]) {
+      const F = facade(p, along),
+        [u, v] = [half - 0.55, width - 0.5],
+        end = p[1] < 10 ? 1 : -1;
+      const long = facade(flat(F.P(-u, 0, side * v)), along),
+        short = facade(flat(F.P(end * u, 0, end * v)), [-F.normal[0] * end, -F.normal[1] * end]);
+      for (const [W, l] of [[long, 2 * u], [short, 2 * v]]) {
+        fbox(out, 'plaster', W, 0, l, GROUND, 2.75, -0.4, 0, WHITE);
+        if (d < 3) continue;
+        fbox(out, 'plaster', W, 0, l, GROUND, 0.7, 0, 0.18, WHITE);
+        const n = Math.round(l / 3.4);
+        for (let i = 0; i < n; i++) quad4(out, 'stone', W.P((l * (i + 0.12)) / n, 1.1, 0.03), W.P((l * (i + 0.88)) / n, 1.1, 0.03), W.P((l * (i + 0.88)) / n, 2.1, 0.03), W.P((l * (i + 0.12)) / n, 2.1, 0.03), rgb('a9aca0'));
+      }
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------- the western halls

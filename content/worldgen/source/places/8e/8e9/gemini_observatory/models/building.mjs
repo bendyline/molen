@@ -5,8 +5,9 @@
  * stands on its south side.
  *
  * Frame (footprint.json): origin on the axis of the dome, +Z along the mapped slit toward the west, +X south;
- * Y = 0 is the levelled site at the foot of the dome. The plan follows the mapped outlines. Heights are scaled by
- * the mapped diameter from photographs of both twins and carried 3 percent up toward the published 46 m.
+ * Y = 0 is the levelled site at the foot of the dome. The plan follows the mapped outlines. Heights and radii of the
+ * turning part come from a camera fitted to a photograph of the identical twin in Chile, scaled by the mapped drum;
+ * the published 10 m slit and 5 m vent gates come out right to a few decimetres.
  * Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
@@ -25,7 +26,7 @@ import {
 import { RAD, bar, ladder, line, offset, pick, plank, polar, rail, range, revolve, smooth } from './dome.mjs';
 
 export const surfaces = {
-  sheet: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.6 },
+  sheet: { slot: 'wall', graph: 'metal_painted', roughness: 0.6 },
   silver: { slot: 'roof', graph: 'metal_painted', roughness: 0.38 },
   white: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.6 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
@@ -53,31 +54,47 @@ const WALL = rgb('dcdfe0'),
 const DRUM = 19.35;
 const N = (detail) => pick(detail, 18, 32, 56, 88);
 /** Belts of the dome, foot to top: the lower one, the groove, the upper one. */
-const LOWER = [[17.1, 18.9], [17.9, 19.65], [19.4, 20.3], [21.2, 20.7], [22.8, 20.75], [23.3, 20.6]];
-const NOTCH = [[23.3, 20.6], [23.7, 18.7, GROOVE], [24.6, 18.7, GROOVE], [25.1, 20.6, SOFFIT]];
-const UPPER = [[25.1, 20.6], [26.8, 20.35], [28.6, 19.5], [30.2, 18.3], [31.2, 17.4]];
-const TOP = [[31.2, 16.95], [33.5, 16.05], [35.8, 14.65], [37.8, 12.9], [39.4, 11], [40.9, 8.9]];
-/** Outer edge of the arched girders, front foot to crown, as [z, y]. */
-const ARCH = [[20.6, 15.7], [21.2, 19], [21.35, 23], [20.7, 27], [19.1, 31], [16.5, 35], [13.1, 38.3], [9.1, 40.9], [4.6, 42.5], [0.2, 43]];
-const DOORHALF = 5.7,
-  ARCHHALF = 6.7,
-  CHEEK = 9.2;
+const LOWER = [[16.5, 19], [17.3, 20], [19, 20.8], [20.6, 21.15], [21.3, 21.25], [21.7, 21.2]];
+const NOTCH = [[21.7, 21.2], [22.1, 19.1, GROOVE], [22.9, 19.1, GROOVE], [23.3, 21.2, SOFFIT]];
+const UPPER = [[23.3, 21.2], [25.2, 21], [27.1, 20.45], [28, 20.05], [28.6, 19.65]];
+/** The dome over the gallery: a sphere of 19.35 m about a point 23.1 m up. */
+const TOP = [28.6, 30.6, 33, 35.4, 37.6, 39.4, 41].map((y) => [y, Math.sqrt(374.4 - (y - 23.1) * (y - 23.1))]);
+/** Outer edge of the arched girders, front foot to just under the deck behind the crown, as [z, y]: an arc of 20.27 m about a point 21.2 m up. */
+const ARCH = [-17.8, -8, 2, 12, 22, 34, 46, 58, 72, 90.4].map((e) => [20.27 * Math.cos(e * RAD), 21.2 + 20.27 * Math.sin(e * RAD)]);
+const DOORHALF = 5,
+  ARCHHALF = 6,
+  CHEEK = 9.4,
+  GALLERY = 28.6;
+/** The deck behind the crown: underside, top, radius. */
+const DECK = { foot: 39.6, top: 41.5, r: 10.35 };
+/** Doors, hatches and vents in the drum: azimuth in degrees, half width, foot, top. */
+const OPENINGS = [[-101, 5.5, 0, 8.3], [-155, 5.2, 0, 5.3], [-72, 0.6, 0, 3], [-128, 0.6, 0, 3], [-30, 0.6, 8, 10.5], [150, 0.8, 6, 7.4], [118, 0.8, 6, 7.4], [-14, 0.5, 12, 13.4], [24, 0.5, 12, 13.4]];
 /** Azimuth where the belts end at the cheeks of the slit. */
-const END = Math.asin(CHEEK / 20.75);
+const END = Math.asin(CHEEK / 21.2);
+
+/** Upright ribs of the corrugated cladding from y0 to y1; `skip` holds openings as [azimuth in degrees, half width, foot, top]. */
+function ribs(out, y0, y1, count, skip) {
+  for (const i of range(count)) {
+    const a = ((i + 0.5) / count) * 2 * Math.PI;
+    if (skip.some(([deg, half, lo, hi]) => Math.abs(Math.atan2(Math.sin(a - deg * RAD), Math.cos(a - deg * RAD))) * DRUM < half + 0.35 && lo < y1 && hi > y0)) continue;
+    const P = (u, d, y) => polar(a + u / DRUM, y, DRUM + d);
+    for (const [u, d, v, e] of [[-0.24, -0.02, -0.13, 0.05], [-0.13, 0.05, 0.13, 0.05], [0.13, 0.05, 0.24, -0.02]]) quad4(out, 'sheet', P(u, d, y0), P(v, e, y0), P(v, e, y1), P(u, d, y1), WALL);
+  }
+}
 
 function drum(out, detail) {
   const n = N(detail);
   revolve(out, 'concrete', [[-3.5, DRUM + 0.45], [0.55, DRUM + 0.45], [0.55, DRUM]], n, CONCRETE);
   revolve(out, 'sheet', [[0.5, DRUM], [11, DRUM]], n, WALL);
-  revolve(out, 'sheet', [[11, DRUM], [14.7, DRUM]], n, WALL);
+  revolve(out, 'sheet', [[11, DRUM], [14, DRUM]], n, WALL);
   if (detail > 0) revolve(out, 'white', [[10.85, DRUM], [10.85, DRUM + 0.2], [11.15, DRUM + 0.2], [11.15, DRUM]], n, LEDGE);
   // The groove under the turning part and its smooth skirt.
-  revolve(out, 'white', detail > 0 ? [[14.7, DRUM], [14.7, DRUM - 0.35, SOFFIT, 'dark'], [15.05, DRUM - 0.35, SOFFIT, 'dark'], [15.05, DRUM + 0.12], [17.1, DRUM + 0.12]] : [[14.7, DRUM], [17.1, DRUM]], n, SKIRT);
-  revolve(out, 'dark', [[17.1, DRUM + 0.12], [17.1, 18.9]], n, SOFFIT);
+  revolve(out, 'white', detail > 0 ? [[14, DRUM], [14, DRUM - 0.35, SOFFIT, 'dark'], [14.35, DRUM - 0.35, SOFFIT, 'dark'], [14.35, DRUM + 0.12], [16.5, DRUM + 0.12]] : [[14, DRUM], [16.5, DRUM]], n, SKIRT);
+  revolve(out, 'dark', [[16.5, DRUM + 0.12], [16.5, 18.6]], n, SOFFIT);
   if (detail === 3)
     for (const i of range(60)) {
       const a = ((i + 0.5) / 60) * 2 * Math.PI;
-      bar(out, 'dark', polar(a, 16.55, DRUM + 0.2), polar(a, 17.4, DRUM + 0.2), 0.07, SOFFIT, 3);
+      bar(out, 'dark', polar(a, 15.95, DRUM + 0.2), polar(a, 16.8, DRUM + 0.2), 0.07, SOFFIT, 3);
     }
 }
 
@@ -85,16 +102,17 @@ function dome(out, detail) {
   const n = N(detail),
     around = { a0: END, a1: 2 * Math.PI - END };
   revolve(out, 'silver', detail > 0 ? smooth(LOWER, detail) : [LOWER[0], LOWER[2], LOWER[5]], n, SILVER, around);
-  revolve(out, 'dark', detail > 0 ? NOTCH : [NOTCH[0], [24.2, 19.2, GROOVE], NOTCH[3]], n, SOFFIT, around);
+  revolve(out, 'dark', detail > 0 ? NOTCH : [NOTCH[0], [22.5, 19.6, GROOVE], NOTCH[3]], n, SOFFIT, around);
   revolve(out, 'silver', detail > 0 ? smooth(UPPER, detail) : [UPPER[0], UPPER[2], UPPER[4]], n, SILVER2, around);
   // The gallery on the upper belt and the crown over it.
-  revolve(out, 'silver', [[31.2, 17.4], [31.2, 16.95]], n, SILVER2);
-  revolve(out, 'silver', detail > 0 ? smooth(TOP, detail) : [TOP[0], TOP[2], TOP[3], TOP[5]], n, CROWN);
-  revolve(out, 'silver', [[25, 17], [31.2, 17.35]], pick(detail, 6, 8, 10, 12), SILVER2, { a0: -END, a1: END });
+  revolve(out, 'silver', [[GALLERY, 19.65], [GALLERY, TOP[0][1] - 0.1]], n, SILVER2, around);
+  cap(out, detail > 0 ? smooth(TOP, detail) : [TOP[0], TOP[2], TOP[4], TOP[6]], n);
+  revolve(out, 'silver', [[22, 16.9], [GALLERY, 17]], pick(detail, 6, 8, 10, 12), SILVER2, { a0: -END, a1: END });
   if (detail > 1) {
     // Standing seams.
     const m = pick(detail, 0, 0, 30, 48),
-      seam = (profile, a) => line(out, 'silver', profile.map(([y, r]) => polar(a, y, r + 0.01)), 0.045, GIRDER, 3);
+      clear = ([x, , z]) => z < 0 || Math.abs(x) > ARCHHALF + 0.1,
+      seam = (profile, a) => line(out, 'silver', profile.map(([y, r]) => polar(a, y, r + 0.01)).filter(clear), 0.045, GIRDER, 3);
     for (const i of range(m)) {
       const a = END + 0.05 + ((2 * Math.PI - 2 * END - 0.1) * i) / (m - 1);
       if (detail > 2) seam(smooth(LOWER, 2), a);
@@ -104,41 +122,52 @@ function dome(out, detail) {
   }
 }
 
+/** The dome over the gallery, open in front between the girders, where the door runs a little lower. */
+function cap(out, profile, n) {
+  const at = ([y, r], i) => {
+    const a = Math.asin((ARCHHALF - 0.2) / r);
+    return polar(a + ((2 * Math.PI - 2 * a) * i) / n, y, r);
+  };
+  for (const j of range(profile.length - 1)) for (const i of range(n)) quad4(out, 'silver', at(profile[j], i), at(profile[j], i + 1), at(profile[j + 1], i + 1), at(profile[j + 1], i), CROWN);
+}
+
 /** The slit: girders, the closed door between them, the cheeks at their sides and the box across the crown. */
 function slit(out, detail) {
   const path = detail > 0 ? smooth(ARCH, pick(detail, 1, 1, 2, 3)) : ARCH.filter((_, i) => i % 3 === 0);
   const deep = offset(path, -4.6),
-    door = offset(path, -0.55);
+    door = offset(path, -0.55).filter(([, y]) => y > 17);
+  door.unshift([Math.sqrt(19.72 * 19.72 - 4.7 * 4.7), 16.5]);
   for (const s of [-1, 1]) plank(out, 'white', path, Math.min(s * DOORHALF, s * ARCHHALF), Math.max(s * DOORHALF, s * ARCHHALF), GIRDER, { inner: deep });
   plank(out, 'silver', door, -DOORHALF, DOORHALF, DOOR);
   if (detail > 2)
     for (const x of [-4.2, -2.8, -1.4, 0, 1.4, 2.8, 4.2]) line(out, 'silver', door.map(([z, y]) => [x, y, z]), 0.035, SILVER2, 3);
-  if (detail > 1) for (const k of [3 * detail, 6 * detail]) bar(out, 'dark', [-DOORHALF, door[k][1], door[k][0]], [DOORHALF, door[k][1], door[k][0]], 0.09, GROOVE, 4);
-  quad4(out, 'white', [-DOORHALF, 15.2, 20.05], [DOORHALF, 15.2, 20.05], [DOORHALF, 15.75, 20.05], [-DOORHALF, 15.75, 20.05], SKIRT);
+  if (detail > 1) for (const k of [Math.round(door.length * 0.36), Math.round(door.length * 0.66)]) bar(out, 'dark', [-DOORHALF, door[k][1], door[k][0]], [DOORHALF, door[k][1], door[k][0]], 0.09, GROOVE, 4);
   for (const s of [-1, 1]) {
     const a = Math.min(s * ARCHHALF, s * CHEEK),
       b = Math.max(s * ARCHHALF, s * CHEEK);
-    abox(out, 'silver', [a, 16.4, 9], [b, 31.2, 18.7], SILVER, { bottom: true });
-    if (detail > 1) abox(out, 'silver', [s > 0 ? 7 : -9, 17.4, 18.7], [s > 0 ? 9 : -7, 21.6, 19.5], DOOR);
+    abox(out, 'silver', [a, 15.9, 9], [b, GALLERY, 18.7], SILVER, { bottom: true });
+    if (detail > 1) abox(out, 'silver', [s > 0 ? 6.3 : -9.4, 16.4, 18.7], [s > 0 ? 9.4 : -6.3, 19.8, 19.5], DOOR);
   }
   // The box of the upper door across the crown, with its row of lamps.
-  abox(out, 'white', [-ARCHHALF, 40, -1.2], [ARCHHALF, 43.3, 0.4], GIRDER);
-  if (detail > 2) for (const x of [-4.5, -1.8, 2.2, 4.8]) revolve(out, 'dark', [[42, 0.01], [42, 0.28], [42.4, 0.36], [42.8, 0.2], [42.85, 0.01]], 8, SOFFIT, { at: [x, 0.62] });
+  abox(out, 'white', [-6.6, 40, 4.2], [6.6, 42.15, 5.4], GIRDER);
+  if (detail > 2) for (const x of [-4.5, -1.8, 2.2, 4.8]) revolve(out, 'dark', [[40.9, 0.01], [40.9, 0.28], [41.3, 0.36], [41.7, 0.2], [41.75, 0.01]], 8, SOFFIT, { at: [x, 5.62] });
 }
 
 /** The gallery behind the crown: a half disc with a deep edge. */
 function crown(out, detail) {
   const n = pick(detail, 6, 12, 18, 28),
-    R = 9.5,
+    { foot, top, r: R } = DECK,
     a0 = 0.5 * Math.PI,
     a1 = 1.5 * Math.PI;
-  revolve(out, 'dark', [[40.7, 8.6], [40.7, R]], n, SOFFIT, { a0, a1 });
-  revolve(out, 'white', [[40.7, R], [42.75, R]], n, GIRDER, { a0, a1 });
-  fan(out, 'silver', range(n + 1).map((i) => polar(a0 + ((a1 - a0) * i) / n, 42.75, R)), ROOF);
-  for (const s of [-1, 1]) quad4(out, 'white', [s < 0 ? -R : ARCHHALF, 40.7, 0], [s < 0 ? -ARCHHALF : R, 40.7, 0], [s < 0 ? -ARCHHALF : R, 42.75, 0], [s < 0 ? -R : ARCHHALF, 42.75, 0], GIRDER);
+  revolve(out, 'dark', [[foot + 0.4, 9], [foot, R]], n, SOFFIT, { a0, a1 });
+  revolve(out, 'white', [[foot, R], [top, R]], n, GIRDER, { a0, a1 });
+  fan(out, 'silver', range(n + 1).map((i) => polar(a0 + ((a1 - a0) * i) / n, top, R)), ROOF);
+  quad4(out, 'white', [-R, foot, 0], [R, foot, 0], [R, top, 0], [-R, top, 0], GIRDER);
+  // The deck runs on beside the girders, where the stairs arrive, over the shoulder of the dome.
+  for (const s of [-1, 1]) abox(out, 'white', [Math.min(s * 5.9, s * 7.3), foot, -0.1], [Math.max(s * 5.9, s * 7.3), top - 0.05, 3.9], GIRDER, { bottom: true });
   if (detail < 2) return;
   const posts = pick(detail, 0, 0, 12, 24);
-  rail(out, 'dark', range(posts + 1).map((i) => polar(a0 + ((a1 - a0) * i) / posts, 42.75, R - 0.1)), STEEL, { height: 1.15, r: detail > 2 ? 0.04 : 0.06, rails: detail > 2 ? [1, 0.55] : [1], sides: 3 });
+  rail(out, 'dark', range(posts + 1).map((i) => polar(a0 + ((a1 - a0) * i) / posts, top, R - 0.1)), STEEL, { height: 1.15, r: detail > 2 ? 0.04 : 0.06, rails: detail > 2 ? [1, 0.55] : [1], sides: 3 });
 }
 
 /** Stairs over the girders, the gallery's rail, ladders and brackets: dark steel at Gemini North. */
@@ -149,17 +178,18 @@ function steelwork(out, detail) {
     posts = pick(detail, 0, 0, 34, 68),
     from = 0.55,
     to = 2 * Math.PI - 0.55;
-  rail(out, 'dark', range(posts + 1).map((i) => polar(from + ((to - from) * i) / posts, 31.2, 17.25)), STEEL, { height: 1.05, r: thin, rails, sides: 3 });
+  rail(out, 'dark', range(posts + 1).map((i) => polar(from + ((to - from) * i) / posts, GALLERY, 19.5)), STEEL, { height: 1.05, r: thin, rails, sides: 3 });
   const upper = ARCH.slice(4),
     fine = upper.flatMap((p, i) => (i + 1 < upper.length && detail > 2 ? [p, [(p[0] + upper[i + 1][0]) / 2, (p[1] + upper[i + 1][1]) / 2 + 0.05]] : [p]));
   for (const s of [-1, 1]) {
-    const over = fine.map(([z, y]) => [s * 7.35, y, z]);
+    const over = fine.map(([z, y]) => [s * (ARCHHALF + 0.65), y, z]);
     // The stair on its stringer along the girder.
     for (const k of range(over.length - 1)) {
       const a = over[k],
         b = over[k + 1];
       quad4(out, 'dark', [a[0] - 0.55, a[1], a[2]], [a[0] + 0.55, a[1], a[2]], [b[0] + 0.55, b[1], b[2]], [b[0] - 0.55, b[1], b[2]], SOFFIT);
       quad4(out, 'dark', [a[0] + 0.55, a[1] - 0.1, a[2]], [a[0] - 0.55, a[1] - 0.1, a[2]], [b[0] - 0.55, b[1] - 0.1, b[2]], [b[0] + 0.55, b[1] - 0.1, b[2]], SOFFIT);
+      for (const w of [-0.55, 0.55]) quad4(out, 'dark', [a[0] + w, a[1] - 0.1, a[2]], [a[0] + w, a[1], a[2]], [b[0] + w, b[1], b[2]], [b[0] + w, b[1] - 0.1, b[2]], SOFFIT);
     }
     rail(out, 'dark', over.map(([x, y, z]) => [x + s * 0.55, y, z]), STEEL, { height: 1.1, r: thin, rails, sides: 3 });
     // Landing and ladder down the front of the cheek.
@@ -308,7 +338,13 @@ function build(out, detail) {
 }
 
 const wrap = (draw, maxTriangles) => layered(outward(draw, { maxTriangles }), { over: ['concrete', 'sheet', 'silver', 'white', 'dark'] });
+/** The near levels get the ribs of the drum last: their faces are drawn the right way round already. */
+const ribbed = (draw, maxTriangles) => (out) => {
+  wrap(draw, maxTriangles)(out);
+  ribs(out, 0.55, 10.85, 150, OPENINGS);
+  ribs(out, 11.15, 14, 150, OPENINGS);
+};
 export const buildSkyline = wrap((out) => build(out, 0), 1000);
 export const buildDistrict = wrap((out) => build(out, 1), 4000);
-export const buildStreet = wrap((out) => build(out, 2), 16000);
-export const buildCloseup = wrap((out) => build(out, 3), 64000);
+export const buildStreet = ribbed((out) => build(out, 2), 16000);
+export const buildCloseup = ribbed((out) => build(out, 3), 64000);

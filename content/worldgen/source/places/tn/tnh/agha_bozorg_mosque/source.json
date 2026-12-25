@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.agha_bozorg_mosque",
+  "kind": "static-structure",
+  "title": "Agha Bozorg Mosque",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.agha_bozorg_mosque",
+        "output": "assets/places/tn/tnh/agha_bozorg_mosque/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:31e9182dc3b5738375a194b4985f8e5124181bd6dd339c2601413256be4b4eff"
+      }
+    ],
+    "generators": [
+      {
+        "id": "agha_bozorg_mosque",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

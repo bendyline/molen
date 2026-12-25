@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.auckland_art_gallery",
+  "kind": "static-structure",
+  "title": "Auckland Art Gallery Toi o Tāmaki",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.auckland_art_gallery",
+        "output": "assets/places/rc/rck/auckland_art_gallery/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:4205928ddbdd770d650f2e62eabcc7836643a963b3558904a56a7228e8d11649"
+      }
+    ],
+    "generators": [
+      {
+        "id": "auckland_art_gallery",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "letters",
+        "path": "models/letters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

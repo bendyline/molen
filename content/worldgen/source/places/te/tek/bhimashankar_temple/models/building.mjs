@@ -13,21 +13,21 @@ import { facade, fan, fbox, quad4, rgb, tri } from '../../../../../../../../pack
 import { amalaka, beast, box, curve, faces, figure, flat, lid, mould, pennant, pick, plan, rect, rod, shikhara, sides, skin, turn } from './indic.mjs';
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_basalt', roughness: 0.95 },
+  stone: { slot: 'wall', graph: 'stone_basalt_raw', roughness: 0.95 },
   slab: { slot: 'roof', graph: 'plaster_lime', roughness: 0.95 },
   lamp: { slot: 'foundation', graph: 'stone_basalt', roughness: 0.9 },
   paint: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.7 },
   gold: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.35, metallic: 0.8 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.95 },
 };
-const STONE = rgb('86775c'),
-  PALE = rgb('968768'),
-  STONED = rgb('75674f'),
-  RIB = rgb('6f624b'),
+const STONE = rgb('958568'),
+  PALE = rgb('a69674'),
+  STONED = rgb('82735a'),
+  RIB = rgb('7b6d54'),
   GROOVE = rgb('5d513d'),
   DEEP = rgb('483e30'),
-  HALL = rgb('7f6b55'),
-  HALLD = rgb('6a5846'),
+  HALL = rgb('8b7660'),
+  HALLD = rgb('73604d'),
   ROOF = rgb('b8a594'),
   LAMP = rgb('4d4640'),
   LAMPD = rgb('3d3732'),
@@ -305,6 +305,8 @@ function bay(out, F, u0, u1, { m, yc, r, low = 0, lobes = 0, jamb = r }, e, d) {
     if (d === 3) fbox(out, 'stone', F, m + s * (jamb + 0.05) - 0.08, m + s * (jamb + 0.05) + 0.08, yL - 0.16, yL, in0, e + 0.05, PALE, { bottom: true });
   }
   flat(out, 'dark', F, m - Math.max(r, jamb), m + Math.max(r, jamb), -0.05, yc + r, in0, DARK);
+  // The threshold, back to the dark.
+  quad4(out, 'stone', P(m - jamb, 0.02), P(m + jamb, 0.02), P(m + jamb, 0.02, in0), P(m - jamb, 0.02, in0), HALLD);
 }
 
 /** An engaged pillar: turned foot, square shaft and a bracket with a rosette under the eave. */

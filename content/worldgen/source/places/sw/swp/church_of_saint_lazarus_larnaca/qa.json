@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.church_of_saint_lazarus_larnaca",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:e040d78cf4deb047f491d25465af3089c111138ec218a6d5d9c8be4b4c6f91a2",
+  "sourceHash": "sha256:cc34043f5c59ca2e99728ac677085f3dc84c5d790fec9e875efc03f0a383ad02",
+  "runtimeHash": "sha256:d88386740d1c0775490bee1624273eae5b67ad0b9deb650d46dea95b172dfa63",
+  "captureReportHash": "sha256:02bf67ee50ba8924926e73f27e70ba193d5fd83a92464f67efb22a87420f5977",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/east-end.png",
+      "shots/north-east.png",
+      "shots/north-side.png",
+      "shots/portico.png",
+      "shots/south-east.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Looked at again after the refit, beside photographs 03, 04, 07-12. Four-stage carved bell tower at the south-east with its tile eaves, pyramid cap and cross; three apses under round tile caps, the middle one with the little rose window; three low blunt domes along the ridge; barrel-ended cross arms and the gabled north door of 03; pointed portico and yellow flag of 09. The walls were a dark olive before; they now stand a little darker and warmer than the tower, the relation of photo 12 (sunlit wall 193,176,133 to tower 220,209,170; in the engine 150,139,110 to 160,151,122).",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=church_of_saint_lazarus_larnaca --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/east-end.png",
+      "medium-fi/north-east.png",
+      "medium-fi/north-side.png",
+      "medium-fi/portico.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The four levels keep the tower, apses and domes in place and tone. Rose windows' rings now face outwards and the portico's end walls have insides; openings left are 0.02 m2 or less. The shaded north side still draws darker than in photo 03, and close by the walls carry a mottled weathered stone, not the coursed rubble of the photographs.",
+    "captureReportHash": "sha256:c44fa76c1327936cd37b5b8088f4e50f572bca9866ee890620f4f1886fc62a22",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=church_of_saint_lazarus_larnaca"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights are good to about 3 percent: cameras fitted to four photographs, scaled to the published length of 31.5 m. The width follows the map, 16.2 m against 14.5 m published. The west front is seen only at a sharp angle, and the tower's carving is simplified."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:229be40d534c7483ccf95be8784242cabc4e66f321603faaebd8abdc133f2953",
+    "notes": [
+      "World sheet looked at from three sides and above: level on the paved square, nothing through it.",
+      "The L-shaped mapped building south and west of it is the cloister range with its arcades (photographs 05, 06, 08, 11): a separate building that does not overlap the model, so it is not claimed.",
+      "Preplace: 73 m2 of bare ground lies round the apses, since the map has a plain rectangle there; the square's paving shows in photographs."
+    ]
+  }
+}

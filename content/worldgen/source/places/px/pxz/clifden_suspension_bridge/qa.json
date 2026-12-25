@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.clifden_suspension_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:8eb133a7b16038bae357074bda3e45b4ac6ff54657f9350efd807ad660548f1a",
+  "sourceHash": "sha256:81a3a9107d41a563053900e3ebfca6d9ee0bdca8c7ad72b18418d4daa4469cae",
+  "runtimeHash": "sha256:de45726857077ad82b7049cf599be55977b53262bdb912ad2f99426367cee1a0",
+  "captureReportHash": "sha256:e4fb638075a1c28765d80ff2140a30e84044a06f076cedcd1ca15c484f97000c",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/along-the-deck.png",
+      "shots/from-the-water.png",
+      "shots/river-bank.png",
+      "shots/side.png",
+      "shots/tower.png",
+      "shots/truss.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 6 and 8 and the photo sheet. The tapering concrete towers with fluted necks, cornices and the arched mouths of the ropes, the low bare lattice trusses, the cross beams that stand out under the deck, the plank deck and the reddish ropes with a clamp and a rod at every panel agree in shape and proportion. The towers are a little darker than in the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=clifden_suspension_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/along-the-deck.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-water.png",
+      "medium-fi/river-bank.png",
+      "medium-fi/side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/truss.png"
+    ],
+    "notes": "At street and block distance the two pairs of towers, the hanging ropes and the light truss read in both lights. At skyline distance towers, rope line and deck stay; the ropes are thin and faint there, as they are in reality. The four levels keep outline and colours.",
+    "captureReportHash": "sha256:97cb0db366019de8b04b9547bd28840e168c9e56516f479d1aa1e90cf2d846b4",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=clifden_suspension_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The span of 111.5 m, the deck width of 3.5 m, towers of about 7.5 m and 28 ropes are published. The truss, the bases and the cornices of the towers are scaled from photographs by the deck width; the height of 6.6 m over the river is an estimate from one photograph and stated as such."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:4f7545c61e3bc0a8c457e12ab15e933f5a7454fe05e9a3752a2d263a8f0e4797",
+    "notes": [
+      "In the World the roads meet both ends, the deck lies on the mapped line, the banks slope to the water without a step in the river, and no second bridge shows.",
+      "Place check ok and clear, no building replaced; ground 6.0 m at the ends against a deck of 6.6 m, bared footing 0 m."
+    ]
+  }
+}

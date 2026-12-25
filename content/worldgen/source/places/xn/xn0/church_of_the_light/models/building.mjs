@@ -236,9 +236,16 @@ function chapel(out, detail) {
   formwork(out, north, T, 2 * HX - T, [ENTRY, CEILING], -T, HX, detail, room);
   formwork(out, east, T, 2 * HZ - T, [ENTRY, CEILING], -T, HZ, detail, room);
   formwork(out, west, T, 2 * HZ - T, [ENTRY, CEILING], -T, HZ, detail, { ...room, holes: [door, glazed] });
-  // The roof slab, given by the builders.
-  box(out, 'gravel', [-2.95, CEILING + 0.02, -8.85], [2.95, 7.5, 8.85], ROOF, false);
-  quad(out, 'concrete', [-2.95, CEILING, -8.85], [2.95, CEILING, -8.85], [2.95, CEILING, 8.85], [-2.95, CEILING, 8.85], CEIL);
+  // The roof slab, given by the builders. It and the corners reach into the walls, so that no light creeps in at the joints.
+  const [rx, rz] = [2.95 + 0.24, 8.85 + 0.24];
+  box(out, 'gravel', [-rx, CEILING + 0.02, -rz], [rx, 7.5, rz], ROOF, false);
+  quad(out, 'concrete', [-rx, CEILING, -rz], [rx, CEILING, -rz], [rx, CEILING, rz], [-rx, CEILING, rz], CEIL);
+  for (const x of [-rx, 2.98]) for (const z of [-rz, 8.88]) box(out, 'concrete', [x, -0.3, z], [x + 0.21, CEILING - 0.02, z + 0.21], IN, false);
+  // Faces inside the slab and the walls: a shadow is drawn from the far side of what stands in the sun, and a far
+  // side that ends at the joint itself lets a line of light through beside it.
+  quad(out, 'concrete', [-rx, 7.3, -rz], [rx, 7.3, -rz], [rx, 7.3, rz], [-rx, 7.3, rz], IN);
+  for (const [S, parts] of [[south, [[-0.3, ARM[0] - 0.02], [ARM[1] + 0.02, 7.45]]], [west, [[-0.3, 7.45]]]])
+    for (const [y0, y1] of parts) for (const u of [0.05, S.L - T - 0.35]) flat(out, 'concrete', S, u, u + T + 0.3, y0, y1, -T / 2, IN, false);
   // Steel frame in the glazed side: posts and the bar at the height of the arms.
   const g = -T / 2;
   for (const u of [glazed[0] + 0.25, (glazed[0] + glazed[1]) / 2, glazed[1] - 0.05]) slab(out, 'paint', west, u - 0.05, u + 0.05, glazed[2], glazed[3], g - 0.06, g + 0.06, STEEL, false);
@@ -330,12 +337,12 @@ function freeWalls(out, detail) {
     formwork(out, S, inside + 1.6, S.L, [ENTRY, FREE], -t, 0.3, detail, { front: false, holes: [door], inside: true });
   }
   // The return, in front of the west end of the cross wall.
-  const R = side([slant(z1) - 0.2, z1], [-2.0, z1]);
+  const R = side([slant(z1) - 0.2, z1], [-2.25, z1]);
   slab(out, 'concrete', R, 0, R.L, FOOT, FREE, -t, 0, OUT, false);
   if (detail > 1) for (const [d, front] of [[0, true], [-t, false]]) formwork(out, R, 0, R.L, [FOOT, FREE], d, R.L, detail, { front });
   if (!detail) return;
   // The low garden wall that goes on before the cross.
-  const G = side([-2.0, z1 - 0.05], [3.4, z1 - 0.05]);
+  const G = side([-2.25, z1 - 0.05], [3.4, z1 - 0.05]);
   slab(out, 'concrete', G, 0, G.L, FOOT, 0.95, -0.2, 0, LOW, false);
   if (detail > 1) formwork(out, G, 0, G.L, [FOOT, 0.95], 0, 0, detail);
   // The low wall beside the slanting one, and the paved way between them.

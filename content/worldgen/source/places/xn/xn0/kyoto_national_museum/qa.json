@@ -1,0 +1,66 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kyoto_national_museum",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:19917ac4b6e40015d90346784552d066a012837ba544b10111781befa4c35a8f",
+  "sourceHash": "sha256:4c9ed32662e2df23a8f5001f54bd7681e915a206b1dd0d5331106d6deb2f5ae0",
+  "runtimeHash": "sha256:69759786d94270cd26d51695cf774306a1db90a22af9a9e7ca03a5145f97f4bc",
+  "captureReportHash": "sha256:5ef3f5fff1256c2da7b96ca642a5ba04b5e53eb84eddefe5008f559eff2d09ac",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-back.png",
+      "shots/air.png",
+      "shots/front.png",
+      "shots/gate.png",
+      "shots/north-west.png",
+      "shots/pavilion-close.png",
+      "shots/portico.png",
+      "shots/south-side.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs of the west front (01) and of the main gate (13). The three arched doors under the pediment, the six blind bays of orange brick on either side, the end pavilions with one barred arch between two round plaques, the round windows and iron crests of the slate roofs and the green ridges agree. At the gate the domed drums, the lattice arches, the pillars with their lanterns and the darker brick agree. The figures of the pediment and the lettering are only suggested.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kyoto_national_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-back.png",
+      "medium-fi/air.png",
+      "medium-fi/front.png",
+      "medium-fi/gate.png",
+      "medium-fi/portico.png",
+      "medium-fi/pavilion-close.png",
+      "medium-fi/north-west.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "Up close the brick, the pale stone bands and the balustrades read clearly in noon and late light. The group of roofs round two courts keeps its shape at block distance through three levels. The skyline level has one averaged wall colour, a little browner than the levels before it, and leaves the copper skylights out.",
+    "captureReportHash": "sha256:61eaf30d4bc66058fcab7c3024473e92c1edccf8364732b152cc4cd47d6a98b3",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kyoto_national_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Plan, courts, skylights and both lodges of the gate follow the mapped outlines and the orthophoto. Wall, parapet and roof heights are estimates from photographs whose cameras were fitted to the mapped corners. The two halves are drawn alike, and the back repeats the bays of the front and the south side."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:058bdf00b8adb4612d4763d8f23e8548e66e3c2d2bd3501a002e29f377001b93",
+    "notes": [
+      "The front faces west to the gate on the same axis, 147 m from the middle of the hall; the model covers the mapped outlines of the main hall and of both lodges.",
+      "The place check says ok. The lodges stand 3.4 m lower than the hall on ground levelled from the laser survey, which is the bare footing it reports.",
+      "A neighbouring wing and the corridor to it touch the model by 3% of their area and stay the map's own."
+    ]
+  }
+}

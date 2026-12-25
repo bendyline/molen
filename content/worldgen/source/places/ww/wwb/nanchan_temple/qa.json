@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.nanchan_temple",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:61b09a05073920ea1b1cca2478493627229320418f92eae41cff5f157395d405",
+  "sourceHash": "sha256:01a25534831dd24e776286f2c71094826c5d8f0794b478fc6398657a4d28ee02",
+  "runtimeHash": "sha256:f4275a8af860040833fc2c11853e6f39b72a734fc1b38a698c832580eb016817",
+  "captureReportHash": "sha256:0a091cd2761c145a97c4f5ea12e840708be2ebcc89f9ce8165491d5c18ca4b23",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/bracket-set.png",
+      "shots/court.png",
+      "shots/end-wall.png",
+      "shots/ridge.png",
+      "shots/south-west.png",
+      "shots/steps.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with four front photographs and the south-west corner view on the sheet, three of them with solved cameras. Three bays, the open door, two windows with nine pale bars, four square-shouldered columns, two rows of brackets with pale plaster between the beams, the low hipped and gabled roof with its fish-tailed ridge ends and the bells at the corners agree. After a correction the eaves and the ridge stand 0.3 m higher and the front timber is browner, as in daylight. Weaker points: the ridge ornaments are plainer and their beaks about 0.3 m off, the columns do not lean inward, and the terrace steps are drawn without wear.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=nanchan_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/bracket-set.png",
+      "medium-fi/court.png",
+      "medium-fi/end-wall.png",
+      "medium-fi/ridge.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-west.png",
+      "medium-fi/steps.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The wide eaves, the two pale strips under them and the red end walls keep their shape and colour from level to level. A thin lit edge shows at the top of the plaster between the rafters from close below; it is the shadow map and not a hole.",
+    "captureReportHash": "sha256:42dfe1cd313a480fc3d3e4ce145947801e322927ba09d1943bd814c95f435748",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=nanchan_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The bays, the age and the mapped outline are published; the height of the eaves (5.3 m) and of the ridge (8.5 m over the platform) is scaled from three front photographs by the published width of the front, which the facts say. The back was not seen in a photograph and is drawn as a plain red wall like the ends."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:b09e81dfc34131ea4e8c5cff874f34557a72ad6494a81d32e28e1d5a885cab14",
+    "notes": [
+      "The eaves fill the mapped outline of 16.6 by 14.4 m, and the front looks south over its terrace and steps.",
+      "The place check found it clear: it replaces only the hall itself, leaves 1 m² bare and stands on ground levelled at 837.4 m with no bared footing."
+    ]
+  }
+}

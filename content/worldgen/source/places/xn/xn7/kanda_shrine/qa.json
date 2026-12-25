@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kanda_shrine",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:d862446855ec178810ae534c729d1e5130e4b97f3cbc095953c12addb1b6c6da",
+  "sourceHash": "sha256:badbe43de0520387793766527b32c1a4be8dfb12cf09028dbc67677d14c5cd4d",
+  "runtimeHash": "sha256:6c2cfd9353a37285b9c1619cbe2a838cadd139ff94844568e74ec1afc18e6a4c",
+  "captureReportHash": "sha256:6d104facc73cd8e60eee88f2bd88dd991a8519f94306cb75dd4f5aaf4661e1f2",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-back.png",
+      "shots/air.png",
+      "shots/gate-court.png",
+      "shots/main-hall.png",
+      "shots/porch.png",
+      "shots/torii-gate.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with open photographs of the main hall and the gate along their axis, of the gate from the court, of the torii, the water pavilion and the range beside the gate. The hall's five steps, its long low wave under a pointed gable, the white curtains with diamonds and the big lanterns agree, as do the gate's two storeys with their balcony, painted friezes and barred end bays. Carvings, friezes and the guardian figures are simple shapes.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=kanda_shrine --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-back.png",
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/gate-court.png",
+      "medium-fi/main-hall.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/torii-gate.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "The red walls under green tiled roofs read clearly from the court and from the street, at noon and in late light. At block distance the gate and the hall stay two separate roofs joined by the paved court. The four levels keep these outlines; the plainest one closes the gate's upper storey under one roof and drops the lanterns.",
+    "captureReportHash": "sha256:193a8e47bf339f2d4064e12d77657aed5367f718e3cfaab4aec18bc0751550d9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=kanda_shrine"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Hall and gate were measured from photographs along the axis, the cameras fitted to the mapped widths of the eaves; the torii from two mapped street lamps beside it. The inner sanctuary and the low ranges round the hall are in no open photograph, so their heights are estimates from their plans. The water pavilion is not mapped, and its place is a reading of the orthophoto."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:af51032d52dd94e82d6e1b7b21208a4ca87a6e89dd4683004b5d6ab84b1f7291",
+    "notes": [
+      "The model covers the mapped outlines of the main hall with its ranges, the gate and the two ranges beside it, and faces south-west to the torii on the same axis.",
+      "The place check says ok: 14 m of the edge stands on bare footings level with the ground. Court and street are graded from the laser survey, because the elevation tiles hold roofs there.",
+      "Twelve neighbours of unknown height stay the map's own; one of them touches the model by 2% of its area."
+    ]
+  }
+}

@@ -47,7 +47,7 @@ const WHITE = rgb('eceae4'),
   PALE = rgb('e9efe9');
 const O = frame(0, 0, 0);
 /** Floors, cornices and parapets of the front block, and the lower ones behind it. */
-const H = { plinth: 1.17, string: 5.42, floor: 6.2, arch: 11.15, cornice: 13.1, top: 13.85, coping: 14.47 },
+const H = { plinth: 1.17, string: 5.42, floor: 6.2, arch: 11.15, cornice: 13.1, top: 13.66, coping: 14.47 },
   R = { cornice: 10.8, top: 11.4, coping: 12.1 },
   GARDEN = 2.7,
   FOOT = -2.5;
@@ -329,30 +329,30 @@ function lines(out, detail) {
     at(H.floor, H.floor + 0.18, 0.1, GRANITE);
     at(H.arch, H.arch + 0.34, 0.07, GRANITE, { top: false });
     at(H.arch + 0.34, H.arch + 0.5, 0.15, GRANITE2);
-    at(H.cornice, H.cornice + 0.2, 0.12, GRANITE2, { top: false, skip: [] });
-    at(H.cornice + 0.2, H.cornice + 0.43, 0.27, DARK, { top: false, skip: [] });
-    at(H.cornice + 0.43, H.top, 0.46, DARK, { skip: [] });
+    at(H.cornice, H.cornice + 0.15, 0.12, GRANITE2, { top: false, skip: [] });
+    at(H.cornice + 0.15, H.cornice + 0.33, 0.25, DARK, { top: false, skip: [] });
+    at(H.cornice + 0.33, H.top, 0.42, DARK, { skip: [] });
   }
   band(out, 'white', FRONT, H.top, H.coping - 0.12, -0.1, WHITE, { ...o, top: false, bottom: false, skip: [3] });
   band(out, 'granite', FRONT, H.coping - 0.12, H.coping, -0.04, DARK, { ...o, back: -0.42, bottom: detail > 2, skip: [3] });
   // The parapet's inner face.
   const inner = offset(FRONT, -0.42, true).reverse();
-  band(out, 'white', inner, 13.4, H.coping - 0.05, 0, WORN, { ...o, top: false, bottom: false });
+  band(out, 'white', inner, 13.3, H.coping - 0.05, 0, WORN, { ...o, top: false, bottom: false });
 }
 function urn(out, x, z, y, detail) {
   const n = [4, 5, 8, 14][detail];
-  box(out, 'granite', O, [x - 0.42, y - 0.6, z - 0.42], [x + 0.42, y + 0.55, z + 0.42], GRANITE2);
+  box(out, 'granite', O, [x - 0.42, 13.4, z - 0.42], [x + 0.42, y + 0.55, z + 0.42], GRANITE2);
   if (detail > 1) box(out, 'granite', O, [x - 0.3, y + 0.55, z - 0.3], [x + 0.3, y + 0.72, z + 0.3], GRANITE2);
   const L = [[0.72, 0.27], [0.88, 0.17], [1.02, 0.16], [1.12, 0.36], [1.2, 0.42], [1.27, 0.4], [1.3, 0.28], [1.36, 0.2], [1.4, 0]];
   lathe(out, 'granite', [x, z], (detail > 1 ? L : [L[0], L[3], L[8]]).map(([h, r]) => [y + h, r, r]), n, DARK);
 }
 /** Upper window of a wing or a side: French window, hood, small balcony. */
 function upper(out, S, u, detail, { w = 1.36, top = 9.17, kind = 'plain', bay = false } = {}) {
-  const y0 = bay ? 6.6 : 6.4;
+  const y0 = 6.4;
   if (detail < 1) return;
   surround(out, S, u, w, y0, top, 0.2, detail);
   leaves(out, S, u, w, y0, top, detail, { rows: 6, foot: 0.75 });
-  if (bay) hood(out, S, u, 1.3, 9.82, 1.05, detail);
+  if (bay) hood(out, S, u, 1.3, 9.74, 1.08, detail);
   else {
     hood(out, S, u, 1.1, top + 0.36, kind === 'plain' ? 0.68 : 0.95, detail, kind);
     balcony(out, S, u, 1.02, 6.4, 0.5, detail, { rail: 0.95, inset: 0.24 });
@@ -400,7 +400,7 @@ function facade(out, detail) {
   }
   const bw = 1.74;
   wall(out, B, -BAY, BAY, FOOT, H.floor, [-1, 0, 1].map((i) => ({ u: i * 3.92, w: i ? 1.44 : 2.06, holes: [i ? [1.2, 3.55] : [0.02, 4.2]] })), detail, WHITE, 0.2);
-  wall(out, B, -BAY, BAY, H.floor, top, [-1, 0, 1].map((i) => ({ u: i * 3.92, w: bw, holes: [[6.6, 9.45]] })), detail);
+  wall(out, B, -BAY, BAY, H.floor, top, [-1, 0, 1].map((i) => ({ u: i * 3.92, w: bw, holes: [[6.4, 9.45]] })), detail);
   // Rear, over the lower roofs.
   const N = side(O, [27.2, -11.2], [XL, -10]);
   flat(out, 'white', N, 0, N.length, detail ? 6 : FOOT, top, 0, WORN);
@@ -427,8 +427,9 @@ function facade(out, detail) {
   plinth(E, -P, 6.72);
   plinth(E, 8.48, E.length);
   for (const s of [-1, 1]) plinth(B, s < 0 ? -BAY - P : 1.28, s < 0 ? -1.28 : BAY + P);
-  // Pilasters.
-  for (const [S, a, b] of [[W, -10, -9.25], [W, -1.5, WING], [F, XL, XL + 0.77], [F, XR - 0.77, XR], [E, 0, 0.77], [E, E.length - 0.77, E.length]]) pilaster(out, S, a, b, H.plinth, H.cornice, detail);
+  // Pilasters; at the two front corners those of the front reach as far out as their neighbours, so no notch is left between them.
+  const J = detail > 1 ? 0.09 : 0;
+  for (const [S, a, b] of [[W, -10, -9.25], [W, -1.5, WING], [F, XL - J, XL + 0.77], [F, XR - 0.77, XR + J], [E, 0, 0.77], [E, E.length - 0.77, E.length]]) pilaster(out, S, a, b, H.plinth, H.cornice, detail);
   for (const s of [-1, 1]) {
     const [a, b] = s < 0 ? [-BAY, -BAY + 0.7] : [BAY - 0.7, BAY];
     pilaster(out, B, a, b, H.plinth, H.cornice, detail);
@@ -464,7 +465,7 @@ function door(out, B, detail) {
   surround(out, B, 0, 2.06, 0, 4.2, 0.25, detail);
   if (detail < 2) flat(out, 'paint', B, -1.03, 1.03, 0, 4.2, 0.04, INK);
   else {
-    flat(out, 'plain', B, -1.03, 1.03, 0.02, 3.25, -0.2, INK);
+    flat(out, 'plain', B, -1.03, 1.03, 0.02, 3.4, -0.2, INK);
     flat(out, 'paint', B, -1.03, 1.03, 3.25, 4.2, -0.16, LEAF);
     if (detail > 2) {
       for (const s of [-1, 1]) {
@@ -486,23 +487,23 @@ function door(out, B, detail) {
     }
     box(out, 'granite', O, [x - 0.36, FOOT, 0], [x + 0.36, 0.3, z + 0.34], GRANITE);
     lathe(out, 'granite', [x, z], [[0.3, 0.35, 0.35], [0.42, 0.35, 0.35], [0.47, 0.29, 0.29], [2, 0.285, 0.285], [4.62, 0.235, 0.235], [4.66, 0.28, 0.28], [4.73, 0.28, 0.28], [4.76, 0.24, 0.24], [4.88, 0.25, 0.25], [5, 0.34, 0.34]], n, GRANITE, { capTop: false });
-    for (const [a, b, r] of [[4.98, 5.07, 0.36], [5.07, 5.18, 0.41]]) box(out, 'granite', O, [x - r, a, 0], [x + r, b, z + r], GRANITE2, { bottom: true });
+    for (const [a, b, r] of [[4.96, 5.05, 0.36], [5.05, 5.16, 0.41]]) box(out, 'granite', O, [x - r, a, 0], [x + r, b, z + r], GRANITE2, { bottom: true });
   }
   const g = GRANITE2;
-  slab(out, 'granite', B, -1.98, 1.98, 5.18, 5.5, 0, 0.5, g);
-  slab(out, 'granite', B, -1.98, 1.98, 5.5, 6, 0, 0.47, GRANITE, { bottom: false, top: false });
+  slab(out, 'granite', B, -1.98, 1.98, 5.16, 5.42, 0, 0.5, g);
+  slab(out, 'granite', B, -1.98, 1.98, 5.42, 5.84, 0, 0.47, GRANITE, { bottom: false, top: false });
   if (detail > 1) {
-    slab(out, 'granite', B, -2.14, 2.14, 5.94, 6.08, 0, 0.62, g);
-    slab(out, 'granite', B, -2.4, 2.4, 6.08, 6.24, 0, 0.86, DARK);
-    slab(out, 'granite', B, -2.55, 2.55, 6.24, 6.42, 0, 1, DARK);
+    slab(out, 'granite', B, -2.14, 2.14, 5.79, 5.91, 0, 0.58, g);
+    slab(out, 'granite', B, -2.4, 2.4, 5.91, 6.05, 0, 0.78, DARK);
+    slab(out, 'granite', B, -2.55, 2.55, 6.05, 6.22, 0, 0.9, DARK);
   }
-  if (detail > 2) words(out, B, 'MDCCCLXXVI', 0, 5.64, 0.2, 0.035, 0.485, INK);
-  balcony(out, B, 0, 5.88, 6.6, 1.05, detail, { rail: 0.98, consoles: 0, troughs: 6, th: 0.26 });
+  if (detail > 2) words(out, B, 'MDCCCLXXVI', 0, 5.52, 0.2, 0.035, 0.485, INK);
+  balcony(out, B, 0, 5.74, 6.4, 0.95, detail, { rail: 0.95, consoles: 0, troughs: 6, th: 0.26 });
   if (detail > 1)
     for (const x of [-4.72, -3.18, 3.02, 4.62]) {
-      slab(out, 'granite', B, x - 0.11, x + 0.11, 5.48, 6.34, 0, 0.22, g);
-      slab(out, 'granite', B, x - 0.11, x + 0.11, 5.86, 6.34, 0.22, 0.5, g, { top: false });
-      slab(out, 'granite', B, x - 0.11, x + 0.11, 6.12, 6.34, 0.5, 0.85, g, { top: false });
+      slab(out, 'granite', B, x - 0.11, x + 0.11, 5.36, 6.15, 0, 0.22, g);
+      slab(out, 'granite', B, x - 0.11, x + 0.11, 5.7, 6.15, 0.22, 0.46, g, { top: false });
+      slab(out, 'granite', B, x - 0.11, x + 0.11, 5.94, 6.15, 0.46, 0.78, g, { top: false });
     }
 }
 /** The pediment, the name in the frieze and the ornaments along the parapet. */
@@ -528,9 +529,9 @@ function crown(out, B, detail) {
   patch(out, 'white', O, N.q(-w, y0, 0), N.q(w, y0, 0), N.q(0, top, 0), N.q(0, top, 0), WORN);
   // Emblem.
   const n = [6, 8, 14, 28][detail];
-  disc(out, 'plain', B, [0, 15], 0.42, 0.05, n, PALE);
+  disc(out, 'plain', B, [0, 15], 0.38, 0.05, n, PALE);
   if (detail > 1) {
-    disc(out, 'plain', B, [0, 15], 0.36, 0.06, n, EMBLEM);
+    disc(out, 'plain', B, [0, 15], 0.32, 0.06, n, EMBLEM);
     if (detail > 2) {
       for (const [a, s] of [[0, 0.15], [-0.75, 0.12], [0.75, 0.12]]) {
         const c = [Math.sin(a) * 0.09, 14.97 + Math.cos(a) * 0.05],
@@ -544,9 +545,9 @@ function crown(out, B, detail) {
     if (detail > 2) words(out, B, 'INSTITUTO PARA OS ASSUNTOS MUNICIPAIS', 0, 11.84, 0.25, 0.05, 0.05, INK, 0.86);
     else flat(out, 'plain', B, -3.9, 3.9, 11.9, 12.03, 0.03, rgb('8b8c8d'));
   }
-  for (const x of [-7.05, 7.05]) urn(out, x, -0.78, H.top + 0.15, detail);
-  urn(out, XL + 0.42, WING - 0.46, H.top + 0.15, detail);
-  urn(out, XR - 0.4, WING - 0.46, H.top + 0.15, detail);
+  for (const x of [-7.05, 7.05]) urn(out, x, -0.78, 14.24, detail);
+  urn(out, XL + 0.42, WING - 0.46, 14, detail);
+  urn(out, XR - 0.4, WING - 0.46, 14, detail);
   if (detail > 1) lathe(out, 'plain', [0, -1.1], [[13.6, 0.06, 0.06], [21.6, 0.035, 0.035], [21.7, 0.07, 0.07], [21.8, 0, 0]], detail > 2 ? 8 : 4, POT);
 }
 
@@ -588,7 +589,7 @@ function rear(out, detail) {
     deck([[-11.9, cn], [-11.9, -25.9], [30.4, -25.9], [26.15, -16.8], [17.4, -20], [17.5, cn]]);
     deck([[cr, -10.7], [cr, cn], [17.5, cn], [24.5, -14.4], [24.5, -11.1]]);
     deck([[cl, -10.4], [cl, cs], [cr, cs], [cr, -10.7]]);
-    hip(out, -21.7, -40.6, -12.7, -10.9, R.top + 0.04, 1.5, detail);
+    hip(out, -21.7, -35.8, -12.7, -10.9, R.top + 0.04, 1.5, detail);
     hip(out, -11.6, -25.1, 24.6, -19.6, R.top + 0.04, 1.15, detail);
     court(out, detail);
   }
@@ -718,7 +719,7 @@ function garden(out, detail) {
     mid = 12.4,
     T = R.top;
   // Ground, curved wall and the planted bank behind it.
-  level(out, 'ground', CURVE, y, PAVE);
+  level(out, 'ground', [...CURVE, [12.9, -26.3], [-11.9, -26.3]], y, PAVE);
   const wallTop = 7;
   const c = CURVE;
   band(out, 'white', c, y - 1.5, wallTop, 0, WHITE, { bottom: false, top: false });

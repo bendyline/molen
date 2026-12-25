@@ -1,18 +1,18 @@
 /**
  * Kanda Shrine (Kanda Myojin), Tokyo: the main hall of 1934, built in reinforced concrete in the forms of
  * timber, with a broad gable and a wave-shaped gable over its porch, the inner sanctuary and the ranges
- * behind it under green copper tiles, the two-storeyed Zuishin-mon gate of 1995 with its low side ranges,
+ * behind it under green copper tiles, the two-storeyed Zuishin-mon gate with its low side ranges,
  * the water pavilion, and at the foot of the approach street the bronze torii on granite blocks.
  *
  * Frame (footprint.json): origin on the axis of the gate and the hall, under the hall's front slope; the
  * front faces +Z, south-west; Y = 0 is the paved court. Plans follow the mapped roofs and the orthophoto,
- * heights are scaled from two photographs taken along the axis against mapped widths. The street falls
+ * heights are fitted to four photographs taken along the axis against mapped widths. The street falls
  * 2.8 m from the gate to the torii. Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
 import { layered } from '../../../../../../../../packages/worldgen/scripts/layered-faces.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 import { kit } from './halls.mjs';
-import { paperLantern, stoneLantern } from './precinct.mjs';
+import { stoneLantern } from './precinct.mjs';
 import { around, bar, bow, box, fall, flat, flight, frame, irimoya, lathe, patch, pick, post, quad, railing, rgb, side, slab } from './wa.mjs';
 
 export const surfaces = {
@@ -23,8 +23,9 @@ export const surfaces = {
   paint: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.55 },
 };
 
-const RED = rgb('b43726'),
-  WALL = rgb('a23022'),
+const RED = rgb('ab3021'),
+  WALL = rgb('96291f'),
+  VERM = rgb('c23a24'),
   DEEP = rgb('7f241b'),
   TILE = rgb('62a093'),
   LIGHT = rgb('86bcad'),
@@ -37,6 +38,8 @@ const RED = rgb('b43726'),
   STONE = rgb('b3afa6'),
   PAVE = rgb('cbc8bf'),
   BLACK = rgb('26262a'),
+  GREY = rgb('565c60'),
+  GUTTER = rgb('4c5755'),
   BRONZE = rgb('6da596'),
   STREET = -2.8; // the ground at the torii
 
@@ -57,8 +60,10 @@ const base = {
 const K = kit({ ...base, roof: ['tile', TILE, EDGE, LIGHT] });
 /** The low ranges behind and beside: sheets of paler copper. */
 const L = kit({ ...base, roof: ['copper', PALE, EDGE, PALE], ridge: [rgb('8fb3a3'), PALE, PALE] });
-/** The water pavilion: brown-grey copper. */
-const G = kit({ ...base, roof: ['copper', rgb('8b8683'), rgb('4e4340'), rgb('6b625e')], ridge: [rgb('5d524e'), rgb('5d524e'), rgb('7b726e')] });
+/** Dark grey tiles on the low walls beside the gate. */
+const D = kit({ ...base, roof: ['tile', GREY, rgb('3c4144'), GREY], ridge: [rgb('474d51'), GREY, GREY] });
+/** The water pavilion: sheets of light grey metal, brown ridges and edges. */
+const G = kit({ ...base, roof: ['copper', rgb('b7babb'), rgb('5a4b47'), rgb('a3a5a5')], ridge: [rgb('5d524e'), rgb('5d524e'), rgb('7b726e')] });
 
 /** Rounded rows of tiles running down a slope: raised strips between points given for each side of the strip. */
 function ribs(out, f, rows, color, w = 0.16, along = 0) {
@@ -110,7 +115,7 @@ function tiled(out, f, { hx, hz, yE, yR, gx, gable, sag, lift, verge }, step) {
  * A roof with a front edge that swells into a wave: straight eaves at yE, a full bow of `rise` over |x| < w.
  * Every column runs from the front edge at z1 back to z0 at height yB, into the slope behind.
  */
-function wave(out, K2, f, { half, w, rise, yE, yB, z0, z1, depth, thick = 0.34, board = 0.6, gold = 1 }, detail) {
+function wave(out, K2, f, { half, w, rise, yE, yB, z0, z1, depth, thick = 0.34, board = 0.6, gold = 1, gutter = 0 }, detail) {
   const n = pick(detail, 2, 4, 10, 18),
     xs = [],
     swell = (x) => (Math.abs(x) >= w ? 0 : rise * Math.pow((Math.cos((Math.PI * x) / w) + 1) / 2, 0.85));
@@ -128,7 +133,8 @@ function wave(out, K2, f, { half, w, rise, yE, yB, z0, z1, depth, thick = 0.34, 
     quad(out, slot, f, low(a, thick), low(b, thick), b, a, EC);
     if (!detail) continue;
     // The red board below the tiles, and the lining behind it.
-    quad(out, 'paint', f, low(a, thick + board, z1 - 0.14), low(b, thick + board, z1 - 0.14), low(b, thick, z1 - 0.14), low(a, thick, z1 - 0.14), RED);
+    quad(out, 'paint', f, low(a, thick + board, z1 - 0.14), low(b, thick + board, z1 - 0.14), low(b, thick, z1 - 0.14), low(a, thick, z1 - 0.14), Math.abs((xs[i] + xs[i + 1]) / 2) < w * 1.01 ? RED : DEEP);
+    if (gutter && Math.abs((xs[i] + xs[i + 1]) / 2) > w) bar(out, 'paint', f, [a[0], a[1] - thick - 0.02, z1 + 0.02], [b[0], b[1] - thick - 0.02, z1 + 0.02], 0.2, 0.06, GUTTER, 0.16, true);
     quad(out, 'paint', f, low(a, thick + 0.02, z1 - 0.14), low(b, thick + 0.02, z1 - 0.14), low(b, thick, z1), low(a, thick, z1), DEEP);
     quad(out, 'paint', f, low(a, thick + board, depth), low(b, thick + board, depth), low(b, thick + board, z1 - 0.14), low(a, thick + board, z1 - 0.14), DEEP);
     // The space under the bow is closed by a dark board further in.
@@ -158,7 +164,7 @@ function wave(out, K2, f, { half, w, rise, yE, yB, z0, z1, depth, thick = 0.34, 
     p = (x, y) => [x, y, z1 - 0.06];
   quad(out, 'paint', f, p(0, top - thick - board * 2.3), p(w * 0.12, top - thick - board * 1.2), p(0, top - thick - board * 0.7), p(-w * 0.12, top - thick - board * 1.2), RED);
   box(out, slot, f, [-w * 0.2, top - 0.05, z1 - 0.7], [w * 0.2, top + rise * 0.18, z1 - 0.1], EC);
-  box(out, slot, f, [-w * 0.09, top + rise * 0.15, z1 - 0.6], [w * 0.09, top + rise * 0.55, z1 - 0.15], TC);
+  box(out, slot, f, [-w * 0.09, top + rise * 0.15, z1 - 0.6], [w * 0.09, top + rise * 0.55, z1 - 0.15], K2.P.ridge[2]);
   if (detail === 3) lathe(out, 'paint', f.xz(0, z1 - 0.13), [[f.y + top + rise * 0.22, 0, 0], [f.y + top + rise * 0.3, 0.12, 0.05], [f.y + top + rise * 0.38, 0, 0]], 8, GOLD);
 }
 
@@ -235,7 +241,7 @@ const HX = 13,
   HZ = 10.2,
   ZC = -2.3,
   YE = 6.2,
-  YR = 14.5,
+  YR = 14.2,
   SAG = 0.3,
   F = 1; // the floor of the main hall
 /** Where the front slope of the main hall has the height y. */
@@ -261,9 +267,9 @@ function haiden(out, detail) {
   box(out, 'paint', f, [-X, F, back], [X, 6.4, front], WALL, { top: false });
   const roof = { hx: HX, hz: HZ, yE: YE, yR: YR, gx: 9.4, gable: 0.6, sag: SAG, lift: 0.95, verge: 0.45 };
   if (detail === 3) tiled(out, r, roof, 0.55);
-  irimoya(out, 'tile', r, roof, detail, K.look([X + 0.1, 7.4, 0.35], { thick: 0.45, rafters: 0.42, board: RED, face: ['paint', DEEP] }));
-  dormer(out, f, { zf: 5.4, W: 7, yT: 13.55, yF: 7.95, at: slopeAt }, detail);
-  wave(out, K, f, { half: 9.1, w: 4, rise: 1.3, yE: 6.1, yB: 7.45, z0: 5.6, z1: 10, depth: 8.4 }, detail);
+  irimoya(out, 'tile', r, roof, detail, K.look([X + 0.1, 7.4, 0.35], { thick: 0.45, fascia: DEEP, rafters: 0.42, board: RED, face: ['paint', DEEP] }));
+  dormer(out, f, { zf: 5.4, W: 7.4, yT: 13.1, yF: 7.9, at: slopeAt }, detail);
+  wave(out, K, f, { half: 9.4, w: 4.7, rise: 1.08, yE: 6.2, yB: 7.45, z0: 5.6, z1: 10, depth: 8.4, thick: 0.3, board: 0.55, gutter: 1 }, detail);
   if (!detail) {
     // The open porch reads as a dark band.
     flat(out, 'paint', side(f, [-7.4, 4.62], [7.4, 4.62]), 0, 14.8, F, 4.6, 0, DARK);
@@ -330,7 +336,7 @@ function haiden(out, detail) {
   const w = around(frame(-0.1, (front + back) / 2, 0), X, (front - back) / 2);
   for (const k of [1, 2, 3]) K.run(out, w[k], 0, w[k].length, k === 2 ? 7 : 5, F, 5.1, detail, (i) => (i % 2 ? 'door' : 'window'), { width: 0.4 });
   K.arms(out, frame(-0.1, (front + back) / 2, 0), X, (front - back) / 2, 5.1, 6.05, 0.9, detail, { step: 2.4 });
-  flight(out, 'stone', f, 7.3, 8.6, F, 10.7, 0, 7, detail, PAVE, { side: STONE, wall: 0 });
+  flight(out, 'stone', f, 7.3, 8.6, F, 10.5, 0, 5, detail, PAVE, { side: STONE, wall: 0 });
   if (detail < 2) return;
   // Black railings with gilt caps beside the steps and round the terrace.
   const cap = (x, z, y) => lathe(out, 'paint', f.xz(x, z), [[y - 0.3, 0.17, 0.17], [y, 0.2, 0.2], [y + 0.14, 0.13, 0.13], [y + 0.34, 0, 0]], detail === 3 ? 8 : 4, GOLD);
@@ -348,7 +354,14 @@ function haiden(out, detail) {
       const q = Array.from({ length: 12 }, (_, i) => [s * 9 + 0.36 * Math.cos((i * Math.PI) / 6), 0.82 + 0.36 * Math.sin((i * Math.PI) / 6), 10.28]);
       for (let i = 1; i < 11; i += 2) quad(out, 'paint', f, q[0], q[i], q[i + 1], q[Math.min(i + 2, 11)], GOLD);
     }
-    paperLantern(out, f.xz(s * 2.8, 8.75), F, 2.6, [RED, WHITE], detail);
+    // The great lantern on its stand, under a small red roof.
+    const l = f.xz(s * 2.75, 8.75),
+      c = detail === 3 ? 12 : 7;
+    box(out, 'paint', f, [s * 2.75 - 0.24, F - 0.1, 8.51], [s * 2.75 + 0.24, F + 0.42, 8.99], RED);
+    lathe(out, 'paint', l, [[F + 0.4, 0.05, 0.05], [F + 0.62, 0.05, 0.05]], 4, RED);
+    lathe(out, 'paint', l, [[F + 0.6, 0.12, 0.12], [F + 0.7, 0.2, 0.2], [F + 0.95, 0.29, 0.29], [F + 1.3, 0.31, 0.31], [F + 1.6, 0.27, 0.27], [F + 1.8, 0.16, 0.16]], c, WHITE);
+    lathe(out, 'paint', l, [[F + 1.78, 0.05, 0.05], [F + 1.86, 0.58, 0.58], [F + 1.93, 0.58, 0.58], [F + 2.2, 0.05, 0.05]], 4, RED, { rotation: Math.PI / 4 });
+    if (detail === 3) for (const [i, y] of [0.92, 1.12, 1.32, 1.52].entries()) flat(out, 'paint', side(f, [s * 2.75 - 0.09, 9.07], [s * 2.75 + 0.09, 9.07]), 0, 0.18, F + y - 0.07, F + y + 0.07, i % 3 ? 0 : -0.02, DARK);
   }
   box(out, 'paint', f, [-1.25, F, 5.6], [1.25, F + 0.95, 6.6], rgb('4a2f24'));
   if (detail < 3) return;
@@ -365,8 +378,9 @@ function haiden(out, detail) {
       flat(out, 'paint', E, u - 0.09, u + 0.09, y, y + 0.17, 0.06, GOLD);
     }
   }
+  // Two rows of them beside the bow of the porch.
   const E = side(f, [-9, 9.75], [9, 9.75]);
-  for (let i = 0; i < 36; i++) if (Math.abs(i * 0.5 - 8.75) > 4.4) flat(out, 'paint', E, i * 0.5 + 0.15, i * 0.5 + 0.33, 5.3, 5.47, 0.1, GOLD);
+  for (let i = 0; i < 36; i++) if (Math.abs(i * 0.5 - 8.75) > 4.9) for (const [y, d] of [[5.62, 0.13], [5.24, -0.45]]) slab(out, 'paint', E, i * 0.5 + 0.16, i * 0.5 + 0.34, y, y + 0.17, d - 0.5, d, GOLD);
 }
 
 /** Behind the hall: the connecting hall, the main sanctuary, and the ranges round the inner court. */
@@ -392,7 +406,7 @@ function inner(out, detail) {
   K.arms(out, s, 4.9, 3.6, 5.2, 6.1, 0.8, detail, { step: 1.8 });
   const roof = { hx: 7.2, hz: 5.9, yE: 6.3, yR: 12.6, gx: 5, gable: 0.6, sag: 0.32, lift: 0.6, verge: 0.4 };
   if (detail === 3) tiled(out, s, roof, 0.6);
-  irimoya(out, 'tile', s, roof, detail, K.look([5, 3.7, 0.3], { thick: 0.42, rafters: 0.5, board: RED, face: ['paint', DEEP] }));
+  irimoya(out, 'tile', s, roof, detail, K.look([5, 3.7, 0.3], { thick: 0.42, fascia: DEEP, rafters: 0.5, board: RED, face: ['paint', DEEP] }));
   K.top(out, s, 5.3, 12.55, 0.55, 0.5, detail);
   // Low ranges: east of the sanctuary, along the back, and the two wings beside the main hall.
   const low = Math.min(detail, 3);
@@ -408,82 +422,211 @@ function inner(out, detail) {
 /** The Zuishin-mon: three bays, the middle one open, a balcony on brackets, an upper storey and one great roof. */
 function gate(out, detail) {
   const f = frame(-0.2, 57.1, 0),
-    X = 4.55,
-    Z = 3.3,
-    IN = 2.4,
+    X = 4.9,
+    Z = 3.1,
+    IN = 2.45,
     B = 0.35,
-    T = 3.7;
+    T = 4.1;
   if (!detail) {
-    for (const s of [-1, 1]) box(out, 'paint', f, [s * 3.5 - 1.1, -1.2, -Z], [s * 3.5 + 1.1, 4.6, Z], RED, { top: false });
-    box(out, 'paint', f, [-4.7, 4.4, -3.4], [4.7, 8, 3.4], WALL, { bottom: true, top: false });
-    return K.far(out, f, 7, 6.2, 5.3, 7.4, 7.7, 13.1, 4.4, 3);
+    for (const s of [-1, 1]) box(out, 'paint', f, [s * 3.7 - 1.2, -1.2, -Z], [s * 3.7 + 1.2, 5.3, Z], VERM, { top: false });
+    box(out, 'paint', f, [-5.2, 4.1, -3.6], [5.2, 5.5, 3.6], VERM, { bottom: true });
+    box(out, 'paint', f, [-4.4, 5.4, -2.9], [4.4, 8.3, 2.9], WALL, { top: false });
+    return K.far(out, f, 7, 6.2, 4.9, 7.9, 8.1, 12.5, 4.4, 2.9);
   }
-  K.base(out, f, X + 0.9, Z + 1, -1.2, B);
-  const n = pick(detail, 0, 5, 8, 12);
-  for (const x of [-X, -IN, IN, X]) for (const z of detail > 1 ? [-Z, 0, Z] : [-Z, Z]) {
-    post(out, 'paint', f, x, z, B - 0.05, T + 0.1, 0.25, n, RED);
-    if (detail === 3) lathe(out, 'paint', f.xz(x, z), [[T - 0.16, 0.29, 0.29], [T + 0.02, 0.29, 0.29]], 8, WHITE);
-  }
-  for (const z of detail > 1 ? [-Z, 0, Z] : [-Z, Z]) {
-    const S = side(f, [-X, z], [X, z]);
-    for (const [y, h, c] of detail > 1 ? [[2.75, 0.18, rgb('d8d0c4')], [2.93, 0.42, GREEN], [T - 0.36, 0.4, RED]] : [[2.9, 0.8, RED]]) slab(out, 'paint', S, 0, 2 * X, y, y + h, -0.12, 0.12, c);
+  K.base(out, f, X + 0.9, Z + 1.1, -1.2, B);
+  const n = pick(detail, 0, 5, 8, 12),
+    rows = detail > 1 ? [-Z, 0, Z] : [-Z, Z],
+    grey = rgb('2b2c2f'),
+    pale = rgb('cdb9ad');
+  for (const x of [-X, -IN, IN, X]) for (const z of rows) {
+    post(out, 'paint', f, x, z, B - 0.05, T + 0.1, 0.25, n, VERM);
+    if (detail === 3) lathe(out, 'paint', f.xz(x, z), [[T - 0.3, 0.29, 0.29], [T + 0.12, 0.29, 0.29]], 8, rgb('c9ced2'));
   }
   for (const s of [-1, 1]) {
     const [a, b] = s < 0 ? [-X, -IN] : [IN, X];
-    // Guardian figures sit behind green rails in the end bays.
-    box(out, 'paint', f, [s * X - 0.06, B, -Z], [s * X + 0.06, T, Z], WALL, { top: false });
-    box(out, 'paint', f, [s * IN - 0.05, B, -Z + 0.2], [s * IN + 0.05, 2.8, Z - 0.2], DARK, { top: false });
+    // The end bays: closed to the sides, the passage and between the two guardian rooms.
+    box(out, 'paint', f, [s * X - 0.06, B, -Z], [s * X + 0.06, T, Z], VERM, { top: false });
+    box(out, 'paint', f, [s * IN - 0.06, B, -Z], [s * IN + 0.06, T, Z], WALL, { top: false });
     box(out, 'paint', f, [a, B, -0.08], [b, T, 0.08], DARK, { top: false });
-    if (detail < 2) continue;
-    for (const z of [Z - 0.05, -Z + 0.05]) {
-      const S = side(f, [a, z], [b, z]);
-      for (const y of [B + 0.05, 0.95]) slab(out, 'paint', S, 0, b - a, y, y + 0.26, -0.08, 0.08, RED, { ends: false });
-      slab(out, 'paint', S, 0, b - a, 0.62, 0.95, -0.03, 0.03, GREEN, { ends: false });
-      slab(out, 'paint', S, 0, b - a, 1.22, 1.45, -0.03, 0.03, GREEN, { ends: false });
-      box(out, 'paint', f, [(a + b) / 2 - 0.55, 0.9, z * 0.55 - 0.4], [(a + b) / 2 + 0.55, 1.9, z * 0.55 + 0.4], rgb('6b3a2a'));
-      lathe(out, 'paint', f.xz((a + b) / 2, z * 0.55), [[1.9, 0.32, 0.32], [2.1, 0.2, 0.2], [2.35, 0.2, 0.2], [2.6, 0.05, 0.05]], 6, rgb('c9a98c'));
+    for (const z of detail > 1 ? [Z, -Z] : [Z - 0.1, -Z + 0.1]) {
+      const S = z > 0 ? side(f, [a, z], [b, z]) : side(f, [b, z], [a, z]),
+        w = b - a,
+        q = (y0, y1, d0, d1, c, o) => slab(out, 'paint', S, 0, w, y0, y1, d0, d1, c, { ends: false, ...o });
+      // Dark glass over green pickets and a red rail, a painted frieze under the beam.
+      flat(out, 'paint', S, 0, w, B, 3.05, -0.12, grey);
+      if (detail === 1) {
+        flat(out, 'paint', S, 0, w, B, 1.68, 0.02, GREEN);
+        flat(out, 'paint', S, 0, w, 3, T, 0.05, GREEN);
+        continue;
+      }
+      q(3, 3.13, -0.12, 0.05, pale);
+      q(3.13, 3.52, -0.12, 0.03, rgb('3d6c93'));
+      q(B, B + 0.14, -0.1, 0.1, VERM);
+      q(1.14, 1.42, -0.1, 0.12, VERM);
+      if (detail === 2) for (const [y0, y1] of [[B + 0.14, 1.14], [1.42, 1.68]]) q(y0, y1, -0.1, 0.02, GREEN);
+      else {
+        const m = 15;
+        for (let i = 0; i < m; i++) for (const [y0, y1] of [[B + 0.14, 1.14], [1.42, 1.68]]) slab(out, 'paint', S, 0.24 + ((w - 0.48) * i) / m, 0.24 + ((w - 0.48) * (i + 0.72)) / m, y0, y1, -0.1, 0.02, GREEN, { bottom: false });
+        for (let i = 0; i < 4; i++) quad(out, 'paint', f, S.q(0.3 + i * 0.47, 3.3, 0.06), S.q(0.52 + i * 0.47, 3.18, 0.06), S.q(0.76 + i * 0.47, 3.32, 0.06), S.q(0.52 + i * 0.47, 3.47, 0.06), i % 2 ? rgb('b24a35') : GOLD);
+      }
+      // The guardian figure sits behind the glass.
+      flat(out, 'paint', S, w / 2 - 0.5, w / 2 + 0.5, 1.6, 2.15, -0.1, rgb('5d3a30'));
+      flat(out, 'paint', S, w / 2 - 0.17, w / 2 + 0.17, 2.15, 2.5, -0.1, rgb('8d7566'));
     }
-    paperLantern(out, f.xz(s * 5.55, Z + 0.7), 0, 2.7, [DEEP, WHITE], detail);
+  }
+  for (const z of rows) {
+    const S = side(f, [-X, z], [X, z]);
+    if (detail === 1) slab(out, 'paint', S, 0, 2 * X, 3.52, T, -0.12, 0.12, VERM);
+    else {
+      slab(out, 'paint', S, 0, 2 * X, 3.52, 3.94, -0.14, 0.14, rgb('33463f'));
+      slab(out, 'paint', S, 0, 2 * X, 3.94, T, -0.16, 0.16, pale);
+      if (detail === 3 && z) for (const d of [-0.15, 0.15]) for (let i = 0; i < 16; i++) {
+        const u = 0.42 + i * 0.598,
+          p = [S.q(u, 3.72, d), S.q(u + 0.2, 3.6, d), S.q(u + 0.4, 3.74, d), S.q(u + 0.2, 3.86, d)];
+        quad(out, 'paint', f, ...(d > 0 ? p : p.reverse()), i % 5 === 2 ? GOLD : rgb('5fa08c'));
+      }
+    }
+  }
+  if (detail > 1) {
+    // The white curtain at the back of the passage.
+    for (const d of [0.03, -0.03]) box(out, 'paint', f, [-IN + 0.2, 2.65, -Z + d - 0.01], [IN - 0.2, 3.56, -Z + d + 0.01], WHITE, { bottom: true });
+    if (detail === 3) for (let i = 0; i < 8; i++) for (const [z, s] of [[-Z + 0.05, 1], [-Z - 0.05, -1]]) {
+      const c = -1.93 + i * 0.55,
+        p = [[c, 2.85, z], [c + s * 0.17, 3.1, z], [c, 3.35, z], [c - s * 0.17, 3.1, z]];
+      quad(out, 'paint', f, ...p, rgb('c9b79a'));
+    }
   }
   box(out, 'paint', f, [-X, T - 0.02, -Z], [X, T + 0.14, Z], DEEP, { bottom: true });
-  box(out, 'paint', f, [-X + 0.05, T, -Z + 0.05], [X - 0.05, 4.6, Z - 0.05], DEEP, { top: false });
-  K.arms(out, f, X, Z, T + 0.1, 4.6, 0.85, detail, { step: 1.15 });
-  box(out, 'paint', f, [-5.65, 4.55, -4.35], [5.65, 4.8, 4.35], RED, { bottom: true });
-  if (detail > 1) for (const S of around(f, 5.66, 4.36)) flat(out, 'paint', S, 0, S.length, 4.62, 4.76, 0.01, GOLD);
-  const r = [5.5, 4.2];
-  railing(out, f, [[-r[0], r[1]], [r[0], r[1]], [r[0], -r[1]], [-r[0], -r[1]], [-r[0], r[1]]], 4.8, detail, { color: RED, slot: 'paint', h: 0.72, caps: false, gap: 1.3 });
-  if (detail === 3) for (const S of around(f, r[0], r[1])) for (let i = 0; i <= 8; i++) flat(out, 'paint', S, (S.length * i) / 8 - 0.12, (S.length * i) / 8 + 0.12, 5.36, 5.48, 0.12, GOLD);
-  // The upper storey: gilt-mounted black doors in the middle, green panels at the sides.
+  box(out, 'paint', f, [-X + 0.05, T, -Z + 0.05], [X - 0.05, 5.3, Z - 0.05], DEEP, { top: false });
+  // Two tiers of brackets with white block ends carry the balcony.
+  if (detail === 2) K.arms(out, f, X, Z, T + 0.12, 5.2, 0.9, detail, { step: 1.22, color: VERM });
+  if (detail === 3) for (const S of around(f, X, Z)) {
+    const m = Math.round(S.length / 1.22);
+    for (let i = 0; i <= m; i++) {
+      const u = (S.length * i) / m;
+      for (const [y, h, d] of [[4.24, 0.3, 0.3], [4.54, 0.26, 0.62], [4.94, 0.26, 0.98]]) {
+        slab(out, 'paint', S, u - 0.11, u + 0.11, y, y + h, 0, d, VERM);
+        if (d > 0.4) flat(out, 'paint', S, u - 0.09, u + 0.09, y + 0.05, y + 0.22, d + 0.01, WHITE);
+      }
+      slab(out, 'paint', S, u - 0.42, u + 0.42, 4.6, 4.74, 0, 0.42, VERM);
+      if (i < m) slab(out, 'paint', S, u, u + S.length / m, 4.98, 5.12, 0.4, 0.7, VERM, { ends: false });
+    }
+  }
+  box(out, 'paint', f, [-6.05, 5.18, -4.25], [6.05, 5.42, 4.25], VERM, { bottom: true });
+  if (detail > 1) for (const S of around(f, 6.06, 4.26)) flat(out, 'paint', S, 0, S.length, 5.24, 5.4, 0.01, GOLD);
+  const r = [5.9, 4.1];
+  railing(out, f, [[-r[0], r[1]], [r[0], r[1]], [r[0], -r[1]], [-r[0], -r[1]], [-r[0], r[1]]], 5.42, detail, { color: VERM, slot: 'paint', h: 0.62, caps: false, gap: 1.2 });
+  if (detail === 3) for (const S of around(f, r[0], r[1])) for (let i = 0; i <= 8; i++) flat(out, 'paint', S, (S.length * i) / 8 - 0.12, (S.length * i) / 8 + 0.12, 5.9, 6.03, 0.12, GOLD);
+  // The upper storey: gilt-mounted black doors in the middle, green panels with gilt beasts at the sides.
   const x = 4.4,
-    z = 3.1;
-  box(out, 'paint', f, [-x, 4.75, -z], [x, 8.1, z], WALL, { top: false });
+    z = 2.9;
+  box(out, 'paint', f, [-x, 5.35, -z], [x, 8.75, z], WALL, { top: false });
   for (const [k, S] of around(f, x, z).entries()) {
     const l = S.length,
       m = l / 2;
     if (k % 2 === 0) {
-      flat(out, 'paint', S, m - 1.2, m + 1.2, 4.85, 6.6, 0.06, DARK);
-      for (const s of [-1, 1]) flat(out, 'paint', S, m + s * 3.35 - 0.85, m + s * 3.35 + 0.85, 5.55, 6.5, 0.06, rgb('2f4f48'));
+      flat(out, 'paint', S, m - 1.15, m + 1.15, 5.42, 6.45, 0.06, DARK);
+      for (const s of [-1, 1]) flat(out, 'paint', S, m + s * 3.35 - 0.86, m + s * 3.35 + 0.86, 5.9, 6.65, 0.06, rgb('2f4f48'));
       if (detail === 3) {
         for (const s of [-1, 1]) {
           const c = m + s * 3.35;
-          quad(out, 'paint', f, S.q(c, 5.72, 0.1), S.q(c + 0.62, 6.05, 0.1), S.q(c, 6.35, 0.1), S.q(c - 0.62, 6.05, 0.1), GOLD);
-          for (const v of [5.5, 6.48]) slab(out, 'paint', S, c - 0.9, c + 0.9, v, v + 0.08, 0.04, 0.1, GOLD, { ends: false });
+          quad(out, 'paint', f, S.q(c, 6.05, 0.1), S.q(c + 0.45, 6.27, 0.1), S.q(c, 6.5, 0.1), S.q(c - 0.45, 6.27, 0.1), GOLD);
+          for (const v of [5.84, 6.62]) slab(out, 'paint', S, c - 0.9, c + 0.9, v, v + 0.08, 0.04, 0.1, GOLD, { ends: false });
+          for (const v of [5.65, 6.0, 6.3]) quad(out, 'paint', f, S.q(m + s * 0.58, v - 0.12, 0.1), S.q(m + s * 0.58 + 0.34, v, 0.1), S.q(m + s * 0.58, v + 0.12, 0.1), S.q(m + s * 0.58 - 0.34, v, 0.1), GOLD);
+          slab(out, 'paint', S, m + s * 1.23 - 0.08, m + s * 1.23 + 0.08, 5.42, 6.62, 0.04, 0.12, DARK);
         }
-        for (const s of [-1, 1]) for (const v of [5.0, 5.75, 6.4]) quad(out, 'paint', f, S.q(m + s * 0.6, v - 0.16, 0.1), S.q(m + s * 0.6 + 0.4, v, 0.1), S.q(m + s * 0.6, v + 0.16, 0.1), S.q(m + s * 0.6 - 0.4, v, 0.1), GOLD);
-        slab(out, 'paint', S, m - 1.3, m + 1.3, 6.55, 6.68, 0.04, 0.12, GOLD);
+        slab(out, 'paint', S, m - 1.31, m + 1.31, 6.45, 6.62, 0.04, 0.12, GOLD);
       }
-    } else flat(out, 'paint', S, 0.6, l - 0.6, 5.5, 6.5, 0.05, DEEP);
+    } else flat(out, 'paint', S, 0.6, l - 0.6, 5.9, 6.65, 0.05, DEEP);
     if (detail > 1) {
-      for (const u of k % 2 ? [0, m, l] : [0, m - 2.35, m + 2.35, l]) slab(out, 'paint', S, u - 0.2, u + 0.2, 4.8, 6.9, 0, 0.2, RED, { bottom: false, top: false });
-      slab(out, 'paint', S, 0, l, 6.62, 6.86, 0, 0.22, GREEN, { ends: false, bottom: false });
+      for (const u of k % 2 ? [0, m, l] : [0, m - 2.35, m + 2.35, l]) slab(out, 'paint', S, Math.max(u - 0.2, -0.2), Math.min(u + 0.2, l + 0.2), 5.4, 7.5, 0, 0.2, WALL, { bottom: false, top: false });
+      // White, painted green and pale bands under the brackets.
+      slab(out, 'paint', S, -0.2, l + 0.2, 6.72, 6.84, 0, 0.21, pale, { ends: false });
+      slab(out, 'paint', S, -0.2, l + 0.2, 6.84, 7.1, 0, 0.22, rgb('33463f'), { ends: false });
+      slab(out, 'paint', S, -0.2, l + 0.2, 7.1, 7.24, 0, 0.23, pale, { ends: false });
+      if (detail === 3) for (let i = 0, c = Math.round(l / 0.6); i < c; i++) {
+        const u = (l * (i + 0.5)) / c;
+        quad(out, 'paint', f, S.q(u, 6.87, 0.23), S.q(u + 0.2, 6.97, 0.23), S.q(u, 7.07, 0.23), S.q(u - 0.2, 6.97, 0.23), rgb('5fa08c'));
+      }
     }
   }
-  K.arms(out, f, x, z, 6.8, 7.95, 1.1, detail, { step: 1.1 });
-  const roof = { hx: 7, hz: 6.2, yE: 7.95, yR: 12.5, gx: 5.45, gable: 0.62, sag: 0.32, lift: 0.75, verge: 0.4 };
+  if (detail === 2) K.arms(out, f, x, z, 7.3, 8.3, 1.2, detail, { step: 1.1, color: DEEP });
+  if (detail === 3) for (const S of around(f, x, z)) {
+    const m = Math.round(S.length / 1.1);
+    for (let i = 0; i <= m; i++) {
+      const u = (S.length * i) / m;
+      for (const [y, h, d, w] of [[7.3, 0.24, 0.45, 0.4], [7.58, 0.22, 0.85, 0.34], [7.84, 0.22, 1.25, 0.34]]) {
+        slab(out, 'paint', S, u - w, u + w, y, y + h * 0.7, 0, d - 0.15, DEEP);
+        slab(out, 'paint', S, u - 0.1, u + 0.1, y, y + h, 0, d, DEEP);
+        flat(out, 'paint', S, u - 0.08, u + 0.08, y + 0.04, y + h - 0.03, d + 0.01, WHITE);
+      }
+    }
+    slab(out, 'paint', S, -1.1, S.length + 1.1, 8.04, 8.24, 1, 1.18, DEEP, { ends: false });
+  }
+  const roof = { hx: 7, hz: 6.2, yE: 8.35, yR: 11.95, gx: 4.95, gable: 0.54, sag: 0.3, lift: 0.4, verge: 0.4 };
   if (detail === 3) tiled(out, f, roof, 0.45);
-  irimoya(out, 'tile', f, roof, detail, K.look([x + 0.1, z + 0.1, 0.5], { thick: 0.45, rafters: 0.4, board: RED, face: ['paint', DEEP] }));
-  K.top(out, f, 5.75, 12.45, 0.62, 0.55, detail);
-  if (detail > 1) for (const s of [1, -1]) box(out, 'paint', f, [-0.35, 6.75, s * 3.95 - 0.08], [0.35, 7.55, s * 3.95 + 0.08], rgb('2d3a52'));
+  irimoya(out, 'tile', f, roof, detail, K.look([x + 0.1, z + 0.1, 0.5], { thick: 0.5, fascia: RED, rafters: 0.4, board: RED, face: ['paint', DEEP] }));
+  K.top(out, f, 5.2, 11.9, 0.62, 0.55, detail);
+  if (detail > 1) for (const s of [1, -1]) {
+    box(out, 'paint', f, [-0.42, 6.42, s * 3.95 - 0.09], [0.42, 7.46, s * 3.95 + 0.09], GOLD, { bottom: true });
+    flat(out, 'paint', s > 0 ? side(f, [-0.3, 4.05], [0.3, 4.05]) : side(f, [0.3, -4.05], [-0.3, -4.05]), 0, 0.6, 6.54, 7.34, 0, rgb('2a3350'));
+    // Its stem reaches back to the wall under the brackets.
+    box(out, 'paint', f, [-0.1, 7.2, s > 0 ? 2.8 : -3.9], [0.1, 7.34, s > 0 ? 3.9 : -2.8], DEEP, { bottom: true });
+    if (detail === 3) {
+      // Gilt rafter ends in a line under the eaves.
+      for (const [k, E] of around(f, 6.72, 5.92).entries()) {
+        if (s < 0) break;
+        const m = Math.round((E.length * 0.9) / 0.4);
+        for (let i = 0; i <= m; i++) {
+          const u = E.length * (0.05 + (0.9 * i) / m),
+            a = (u / E.length) * 2 - 1;
+          flat(out, 'paint', E, u - 0.07, u + 0.07, 7.8 + 0.4 * Math.pow(a, 4), 7.93 + 0.4 * Math.pow(a, 4), 0.05 + (k % 2) * 0.01, GOLD);
+        }
+      }
+    }
+  }
+  // Beside the gate: low walls with green bars under dark tiles, close the way to the ranges.
+  for (const s of [-1, 1]) {
+    D.gallery(out, s < 0 ? [-7.95, 56, -4.75, 58.2] : [4.35, 56, 7.55, 58.2], 0, { h: 2.65, rise: 0.75, eave: 0.45, floor: 0.35, front: 'window', back: 'window', step: 2.6 }, detail);
+    if (detail < 2) continue;
+    // The great paper lantern under its own small gable, on a red stand.
+    const l = frame(f.xz(s * 5.85, Z + 0.95)[0], f.xz(0, Z + 0.95)[1], -0.18),
+      c = detail === 3 ? 12 : 7;
+    box(out, 'paint', l, [-0.6, -0.3, -0.13], [0.6, 0.62, 0.13], DEEP);
+    box(out, 'paint', l, [-0.13, -0.3, -0.5], [0.13, 0.42, 0.5], DEEP);
+    box(out, 'paint', l, [-0.09, 0.6, -0.09], [0.09, 1.36, 0.09], DEEP, { top: false });
+    lathe(out, 'paint', l.xz(0, 0), [[1.28, 0.17, 0.17], [1.36, 0.24, 0.24], [1.6, 0.37, 0.37], [2, 0.41, 0.41], [2.4, 0.37, 0.37], [2.62, 0.24, 0.24], [2.7, 0.17, 0.17]], c, WHITE);
+    box(out, 'paint', l, [-0.07, 2.65, -0.07], [0.07, 3.3, 0.07], DEEP, { top: false });
+    if (detail === 3) for (const k of [1, -1]) for (const [i, y] of [1.64, 1.87, 2.1, 2.33].entries()) quad(out, 'paint', l, ...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [k * u * 0.1, y + v * 0.08, k * (0.425 - 0.45 * Math.pow(y + v * 0.08 - 2, 2))]), i % 3 ? DARK : grey);
+    hood(out, l, detail);
+    // Red pickets before the guardians.
+    const P = side(f, s < 0 ? [-5.3, Z + 0.75] : [2.5, Z + 0.75], s < 0 ? [-2.5, Z + 0.75] : [5.3, Z + 0.75]);
+    for (const y of [0.52, 1.1]) slab(out, 'paint', P, 0, P.length, y, y + 0.08, -0.03, 0.03, DEEP);
+    const g = detail === 3 ? 18 : 6;
+    for (let i = 0; i <= g; i++) slab(out, 'paint', P, Math.max(0, (P.length * i) / g - 0.03), Math.min(P.length, (P.length * i) / g + 0.03), 0.3, 1.24, -0.045, 0.045, DEEP);
+  }
+}
+
+/** The small hollow gable over a great lantern: ridge along Z, dark tiles, a gilt pendant in front. */
+function hood(out, l, detail) {
+  const n = detail === 3 ? 4 : 2,
+    slope = (t) => 3.5 - 0.72 * fall(t, 0.5);
+  for (const s of [-1, 1]) for (let i = 0; i < n; i++) {
+    const [a, b] = [i / n, (i + 1) / n],
+      p = (t, z, d = 0) => [s * t, slope(t) - d, z],
+      q = (...v) => quad(out, 'tile', l, ...(s > 0 ? v : v.reverse()), GREY);
+    q(p(a, 0.6), p(b, 0.6), p(b, -0.6), p(a, -0.6));
+    q(p(a, -0.6, 0.12), p(b, -0.6, 0.12), p(b, 0.6, 0.12), p(a, 0.6, 0.12));
+    q(p(a, 0.6, 0.12), p(b, 0.6, 0.12), p(b, 0.6), p(a, 0.6));
+    q(p(b, -0.6, 0.12), p(a, -0.6, 0.12), p(a, -0.6), p(b, -0.6));
+    if (i === n - 1) q(p(1, 0.6, 0.12), p(1, -0.6, 0.12), p(1, -0.6), p(1, 0.6));
+    for (const [z, k] of [[0.52, 1], [-0.52, -1]]) {
+      const v = [p(a, z, 0.34), p(b, z, 0.24), p(b, z, 0.11), p(a, z, 0.11)];
+      quad(out, 'paint', l, ...(s * k > 0 ? v : v.reverse()), i === n - 1 ? GOLD : RED);
+    }
+  }
+  bar(out, 'tile', l, [0, 3.5, 0.66], [0, 3.5, -0.66], 0.16, 0.14, GREY, 0.1);
+  for (const [z, k] of [[0.55, 1], [-0.55, -1]]) quad(out, 'paint', l, [-k * 0.22, 3.02, z], [0, 2.86, z], [k * 0.22, 3.02, z], [0, 3.24, z], rgb('3f6fb0'));
 }
 
 /** The bronze torii at the foot of the street, on stepped granite blocks, and the stone pillar with the shrine's name. */
@@ -527,6 +670,8 @@ function water(out, detail) {
   for (const x of [-1.2, 1.2]) box(out, 'paint', f, [x - 0.08, 2.3, -1.4], [x + 0.08, 2.48, 1.4], RED, { bottom: true });
   irimoya(out, 'copper', f, { hx: 2.9, hz: 1.95, yE: 2.62, yR: 3.45, gx: 2.75, gable: 1, sag: 0.25, lift: 0.12, verge: 0.12 }, detail, G.look([1.4, 1, 0.1, 2.5], { thick: 0.2, rafters: 0.3, board: RED, drop: 0.3 }));
   wave(out, G, f, { half: 1.95, w: 1.95, rise: 0.55, yE: 2.62, yB: 3, z0: 0.2, z1: 2.05, depth: 1, thick: 0.17, board: 0.2 }, detail);
+  // Boards close the roof from below.
+  quad(out, 'paint', f, [-1.45, 2.52, 1.02], [-1.45, 2.52, -1.02], [1.45, 2.52, -1.02], [1.45, 2.52, 1.02], DEEP);
   G.top(out, f, 2.7, 3.4, 0.22, 0.24, Math.min(detail, 2));
   box(out, 'stone', f, [-0.82, 0, -0.4], [0.82, 0.55, 0.4], rgb('8d8a84'), { topSlot: 'paint', topColor: rgb('4a5a58') });
   if (detail > 1) for (const z of [-0.3, 0.3]) box(out, 'paint', f, [-0.75, 0.6, z - 0.03], [0.75, 0.65, z + 0.03], rgb('c9b48a'));
@@ -569,16 +714,30 @@ function build(out, detail) {
   gate(out, detail);
   // The low ranges beside the gate.
   for (const r of [[-22.6, 53.8, -7.7, 59.9], [7.3, 55.6, 16.2, 61.6]]) {
-    if (detail) L.gallery(out, r, 0, { h: 2.9, rise: 1.7, eave: 1.1, floor: 0.35, front: 'window', back: 'window', step: 2.6 }, detail);
-    else L.far(out, frame((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 0), (r[2] - r[0]) / 2, 3, (r[2] - r[0]) / 2 - 0.2, -1.2, 2.8, 4.9, (r[2] - r[0]) / 2 - 0.4, 2);
+    if (detail) K.gallery(out, r, 0, { h: 2.9, rise: 1.7, eave: 1.1, floor: 0.35, front: 'window', back: 'window', step: 2.6 }, detail);
+    else K.far(out, frame((r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 0), (r[2] - r[0]) / 2, 3, (r[2] - r[0]) / 2 - 0.2, -1.2, 2.8, 4.9, (r[2] - r[0]) / 2 - 0.4, 2);
+  }
+  if (detail > 1) {
+    const c = frame(-13.4, 56.85, 0),
+      p = (s, t, z) => [s * 1.5 * t, 5.15 - 1.25 * fall(t, 0.4), z],
+      m = detail === 3 ? 4 : 2;
+    for (const s of [-1, 1]) for (let i = 0; i < m; i++) {
+      const v = [p(s, i / m, 2.6), p(s, (i + 1) / m, 2.6), p(s, (i + 1) / m, 0), p(s, i / m, 0)],
+        e = [[0, -0.22, 0], [0, -0.22, 0], [0, 0, 0], [0, 0, 0]].map((o, j) => [v[j > 1 ? 3 - j : j][0], v[j > 1 ? 3 - j : j][1] + o[1], 2.6]),
+        k = [[v[0][0], 3.3, 2.35], [v[1][0], 3.3, 2.35], [v[1][0], v[1][1] - 0.1, 2.35], [v[0][0], v[0][1] - 0.1, 2.35]];
+      quad(out, 'tile', c, ...(s > 0 ? v : v.reverse()), GREY);
+      quad(out, 'tile', c, ...(s > 0 ? e : e.reverse()), GREY);
+      quad(out, 'paint', c, ...(s > 0 ? k : k.reverse()), WALL);
+    }
+    bar(out, 'tile', c, [0, 5.15, 2.7], [0, 5.15, 0], 0.26, 0.2, GREY, 0.1);
   }
   water(out, detail);
   torii(out, detail);
   if (!detail) return;
   for (const s of [-1, 1]) lionDog(out, -0.1 + s * 9.3, 14.5, s, detail);
-  // The pillar beside the lions, and the stone lantern outside the gate.
+  // The pillar beside the lions, and the two stone lanterns outside the gate.
   box(out, 'stone', g, [10.75, -0.4, 14.1], [11.4, 2.9, 14.5], rgb('a7a59c'));
-  stoneLantern(out, 'stone', [-9.3, 63.9], 0, 3.1, rgb('c2beb4'), detail);
+  for (const x of [-7.3, 7.1]) stoneLantern(out, 'stone', [x, 62.6], 0, 3.1, rgb('c2beb4'), detail);
 }
 
 const wrap = (draw, maxTriangles) => layered(outward(draw, { maxTriangles }), { over: ['stone', 'bronze', 'copper', 'tile', 'paint'] });

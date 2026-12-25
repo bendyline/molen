@@ -116,7 +116,8 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
       A = spread(cols),
       g = S.map((s) => A.map((a) => o.at(k, s, a)));
     skin(out, 'tile', f, g, c.tile);
-    if (detail > 1) rows(out, f, o, k, S, detail === 3 ? gap : gap * 5, detail, c);
+    // Only close by: a few wide rows on the street level read as pale streaks, the tile surface alone does not.
+    if (detail > 2) rows(out, f, o, k, S, gap, detail, c);
     // Edge: tiles, then the board of the flying rafters, then the soffit back to the wall plate.
     const edge = g.at(-1),
       inner = A.map((a) => {
@@ -158,11 +159,13 @@ export function roof(out, f, o, detail, { wall, c, gap = 0.45, thick = 0.34, rid
   if (detail < 1) return;
   // Hips.
   if (o.gable < 1 && detail > 1) {
-    const n = o.flat ? 1 : pick(detail, 0, 1, 1, 2);
+    // The hips bend where the tiles do, so no gap opens under them.
+    const at = steps(o, 0, detail).filter((s) => s >= o.gable),
+      n = at.length - 1;
     for (const k of [0, 2])
       for (const e of [-1, 1]) {
-        const line = range(n + 1).map((i) => o.at(k, o.gable + ((1 - o.gable) * i) / n, e));
-        for (let i = 0; i < n; i++) bar(out, 'tile', f, line[i], line[i + 1], hip * 0.85, hip * (i === n - 1 && detail === 3 ? 0.75 : 1), c.ridge, 0.12);
+        const line = at.map((s) => o.at(k, s, e));
+        for (let i = 0; i < n; i++) bar(out, 'tile', f, line[i], line[i + 1], hip * 0.85, hip * (i === n - 1 && detail === 3 ? 0.75 : 1), c.ridge, 0.2);
         if (detail < 3 || !beasts) continue;
         // Little beasts in a row on the lower hip, and the turned-up end.
         const [p, q] = [line[n - 1], line[n]],
@@ -266,7 +269,7 @@ export function bayWall(out, S, marks, kinds, y0, y1, detail, c, { sill = 1.1, l
     let yB = y0;
     if (kind === 'window' || kind === 'bars') {
       yB = y0 + sill;
-      slab(out, kind === 'bars' && c.sillSlot ? c.sillSlot : 'stone', S, a, b, y0, yB, -0.1, 0.14, c.sill, { bottom: false, ends: false });
+      slab(out, kind === 'bars' && c.sillSlot ? c.sillSlot : 'stone', S, a, b, y0, yB, -0.1, 0.14, c.sill, { bottom: false });
     }
     // Head and jambs.
     const top = head ? y0 + head : y1,
@@ -307,7 +310,7 @@ export function bayWall(out, S, marks, kinds, y0, y1, detail, c, { sill = 1.1, l
     }
     const n = kind === 'open' ? 4 : detail < 3 ? Math.ceil(leaves / 2) : leaves,
       w = (u1 - u0) / n;
-    if (kind === 'open') flat(out, 'dark', S, u0 + w, u1 - w, v0, v1, -0.1, c.deep ?? c.pane);
+    if (kind === 'open') flat(out, 'dark', S, u0, u1, v0, v1, -0.1, c.deep ?? c.pane);
     else {
       flat(out, 'paint', S, u0, u1, v0, v1, 0, c.leaf ?? c.wood);
       for (let j = 1; j < n; j++) flat(out, 'dark', S, u0 + w * j - 0.03, u0 + w * j + 0.03, v0, v1, 0.02, c.pane);

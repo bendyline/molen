@@ -1,0 +1,60 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.leal_senado_building",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:9f56f53db8848e09acd3b73d6cf23a87b68680f8717552fc086ac0e96b640d34",
+  "sourceHash": "sha256:9b0eb09585545e58ac8a159ce844b36fb3d9177ae4a37923b9b63dc8e62cfe76",
+  "runtimeHash": "sha256:bdde786b4b91df2b60a8e6379570148d46e7b7e6df589c776039d653128c7be6",
+  "captureReportHash": "sha256:f5c059c8871fd6a475ea35ddbe2d2314bae238071f8715e8b28f784ff80f8788",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/front.png",
+      "shots/front-low.png",
+      "shots/corner.png",
+      "shots/corner-right.png",
+      "shots/door.png",
+      "shots/garden.png",
+      "shots/fountain.png",
+      "shots/air.png",
+      "shots/air-back.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_2.png"
+    ],
+    "notes": "Compared with a frontal photograph, a corner photograph rendered from the same fitted camera, and photographs of the garden. The front has four, three and four windows on each floor, triangular hoods, flower boxes, the long balcony over the columned door, the pediment with the green emblem and the name board of 2024; the side street has broken hoods. In the garden the tiled dado, arched windows, round lawn and scrolled wall fountain agree. Weaker: the patterns of the wall tiles and the relief of the fountain are simplified, and palms, lamps and pipes are left out.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=leal_senado_building --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street and block distance the white front with grey stone frames, dark green windows and pediment reads clearly at noon and in late light. The street and district levels keep balconies and hoods; the lowest level flattens the pediment and keeps the window rows, which is only seen at skyline distance.",
+    "captureReportHash": "sha256:8b797073d2cb82611dd9f89a0a95bce50a235b58a00eee5520f116f3a388e024",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=leal_senado_building"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Outlines are mapped; heights of cornice, balcony, hoods and pediment come from a corner photograph fitted to the mapped front with about one pixel of error. No open photograph shows the roofs, so the low tiled roofs behind the parapets are an estimate. The course of the garden wall is scaled from photographs, and the block on the hillside is plain because nothing shows it; the facts state all of this."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:6a9311acc019abad779f92d2b320574dfbb3dfb11ad7f5aae261aaec0541f3bd",
+    "notes": [
+      "The building stands on its mapped outline and looks north-east over Senado Square; Y = 0 is the pavement at the door.",
+      "The place check is ok: the ground rises from -0.2 to 14.5 m behind, the walls reach it everywhere, no footing is bared and 2 m² of cleared ground stay bare.",
+      "One neighbour of unknown height, 41 m², stands 6 m away. No photograph of the finished model on the real ground was available."
+    ]
+  }
+}

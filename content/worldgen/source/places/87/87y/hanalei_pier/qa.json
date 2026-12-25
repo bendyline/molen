@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.hanalei_pier",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:6b6dc549ab134edeaa3e503d1d9ab70c8897d4247bbe0584dfbd7f45492db54f",
+  "sourceHash": "sha256:efee3ec6bc0074c04503dc79dc8127cea972081d52705107c1eda382c15ce9cf",
+  "runtimeHash": "sha256:60fc435d7fb1939602e9b89ea681378d51ad50ac0ec9fcd6a5fdefb2dfb9b705",
+  "captureReportHash": "sha256:416bc318e6ba9070666684e276755370803c80985b6d1d5ce565758c9a9ebfc1",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/from-the-north-beach.png",
+      "shots/land-end.png",
+      "shots/middle-of-the-pier.png",
+      "shots/piles.png",
+      "shots/shed.png",
+      "shots/under-the-roof.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 2, 9 and 10; several others filed under this name show a pier with a different deck and shed, apparently another one, and were not used. The narrow concrete deck between kerbs, bents with blocks on dark piles, the wider platform, the open timber shed with knee braces, the dark closed gable, the ladder and the white marker post at the corner agree in shape and proportion. The deck is drawn dry and a little lighter than in the wet photographs, and the roof has a greener tint than its gable.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=hanalei_pier --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-north-beach.png",
+      "medium-fi/land-end.png",
+      "medium-fi/middle-of-the-pier.png",
+      "medium-fi/piles.png",
+      "medium-fi/shed.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under-the-roof.png"
+    ],
+    "notes": "The long line of the pier with the roof at its end reads at street, block and skyline distance in both lights. The four levels keep length, roof and pile rhythm; braces and piles are thinned out in the far levels.",
+    "captureReportHash": "sha256:6a79a0274237f4c2efa58dc15c16b1fe16c3338fb8b0965dd4fd041574ea7b38",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=hanalei_pier"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Approach width, pile spacing, platform and shed length come from the engineering record HI-17, the length of the pier from the map. Deck, eaves, ridge, platform and roof widths are measured in two photographs along the axis, scaled by the recorded 12.5 ft approach; they come out within half a metre of the recorded 30 ft. The trusses and the underside are estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:06eafe00fca637d9b47242568259b62b17831702f98b055f39e31d9fc15df171",
+    "notes": [
+      "The pier lies on its mapped line from the head of the beach to the mapped end, and the shed on the mapped roof; the mapped footway is replaced by the deck.",
+      "Place check ok and clear: 1 mapped building cleared, 12 m2 of its too wide outline left as open water, ground from 1.5 m below to 1.9 m above sea level, so the piles stand in the water and the landward end meets the beach."
+    ]
+  }
+}

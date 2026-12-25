@@ -41,7 +41,7 @@ const C = {
   leaf: rgb('ab402f'),
   frame: rgb('8f3126'),
   lattice: rgb('b9553f'),
-  pane: rgb('4a211b'),
+  pane: rgb('642e25'),
   deep: rgb('140e0c'),
   gilt: null,
   column: rgb('ab3a2a'),
@@ -56,9 +56,13 @@ const C = {
   carved: rgb('bdb6a8'),
   frameGold: rgb('9a5c33'),
   boardBlue: rgb('1f5674'),
+  arm: rgb('5c6156'),
+  brace: rgb('57606c'),
 };
+/** The great hall's beams are paler: white and gold line work on blue. */
+const M = { ...C, green: rgb('5f7ba6'), blue: rgb('5a8a94'), gold: rgb('8d9ab6'), pale: rgb('d3d6d4'), low: rgb('a3adbd') };
 /** The gate's paint is older and paler. */
-const G = { ...C, tile: rgb('a88b62'), rib: rgb('bb9b70'), disc: rgb('c69a55'), ridge: rgb('b08a55'), horn: rgb('b98a48'), green: rgb('8fa3a0'), blue: rgb('5f8791'), gold: rgb('7f9a9e'), pale: rgb('b9c2bf'), under: rgb('223c3a'), wall: rgb('a44437') };
+const G = { ...C, tile: rgb('a88b62'), rib: rgb('bb9b70'), disc: rgb('c69a55'), ridge: rgb('b08a55'), horn: rgb('b98a48'), green: rgb('9daaaa'), blue: rgb('6f939d'), gold: rgb('8aa3a8'), pale: rgb('c0c7c4'), low: rgb('a9b1ae'), arm: rgb('586a66'), brace: rgb('586874'), under: rgb('223c3a'), wall: rgb('a44437') };
 const YELLOW = rgb('b99a63'),
   LETTER = rgb('d9b04f'),
   CORBEL = rgb('9db0a6');
@@ -132,7 +136,7 @@ function transom(out, S, list, kinds, y0, y1, detail, c) {
     }
   }
 }
-/** Walls between columns with a transom, on a low step. */
+/** Walls between columns on a low step, with a transom `band` high over the doors. */
 function hallBody(out, f, W, D, y0, head, at, front, back, detail, { r = 0.36, band = 1.35 } = {}) {
   box(out, 'stone', f, [-W - 0.9, y0 - 0.5, -D - 0.9], [W + 0.9, y0, D + 0.9], C.marble, { topColor: C.pave });
   if (detail < 2) return body(out, f, W, D, y0, head, at, [front, 'wall', back, 'wall'], detail, C);
@@ -140,8 +144,8 @@ function hallBody(out, f, W, D, y0, head, at, front, back, detail, { r = 0.36, b
   body(out, f, W, D, y0, head - band, at, [front, 'none', back, 'none'].map((k) => (k === 'none' ? at[1].slice(1).map(() => 'none') : k)), detail, C, { posts: false, sill: 1.25, leaves: 4 });
   for (const k of [1, 3]) flat(out, 'plaster', S[k], 0, S[k].length, y0, head, 0, C.wall);
   for (const [k, kinds] of [[0, front], [2, back]]) {
-    transom(out, S[k], at[0], kinds, head - band, head, detail, C);
-    kinds.forEach((q, i) => q === 'wall' && flat(out, 'plaster', S[k], at[0][i], at[0][i + 1], head - band, head, 0, C.wall));
+    if (band) transom(out, S[k], at[0], kinds, head - band, head, detail, C);
+    if (band) kinds.forEach((q, i) => q === 'wall' && flat(out, 'plaster', S[k], at[0][i], at[0][i + 1], head - band, head, 0, C.wall));
     columns(out, S[k], at[0], y0, head, r, detail, C.column, { base: C.marble });
   }
 }
@@ -169,16 +173,16 @@ function worshipHall(out, detail) {
     [W, D] = [34.1, 15.1],
     y0 = 3.66,
     at = [marks(W, [3.1, 6.5, 6.5, 6.5, 6.5, 9.3, 6.5, 6.5, 6.5, 6.5, 3.1]), marks(D, [3.1, 5.6, 6.3, 6.3, 5.6, 3.1])],
-    [w, l, p] = ['window', 'leaf', 'wall'];
-  hallBody(out, f, W, D, y0, detail ? 8.95 : 12.1, at, [w, w, w, l, l, l, l, l, w, w, w], [p, p, p, p, p, l, p, p, p, p, p], detail, { r: 0.42 });
-  beams(out, f, W, D, [8.95, 11, 12.1], 2, detail, at, C, { step: 1.65 });
+    [l, p] = ['leaf', 'wall'];
+  hallBody(out, f, W, D, y0, detail ? 8.95 : 12.1, at, at[0].slice(1).map(() => l), [p, p, p, p, p, l, p, p, p, p, p], detail, { r: 0.42, band: 0 });
+  beams(out, f, W, D, [8.95, 11, 12.1], 2, detail, at, M, { step: 1.65 });
   const o = { c: C, gap: 0.8, ridge: 0.85, hip: 0.5, horn: 2.9, rafters: 0.8, beasts: 7, thick: 0.46, band: 0.45, cols: pick(detail, 1, 2, 4, 8) };
   skirtRoof(out, f, skirt({ hx: 37.15, hz: 18.25, tx: 31.3, tz: 12.3, yE: 12.35, yT: 15.7, lift: 0.7, swing: 0.3 }), detail, { ...o, wall: [W + 1.95, D + 1.95, 12.07] });
   const [U, V] = [31.2, 12.2],
     up = [marks(U, [6.7, 6.5, 6.5, 6.5, 9.3, 6.5, 6.5, 6.5, 6.7]), marks(V, [6, 6.2, 6.2, 6])];
   if (detail) around(f, U, V).forEach((S) => flat(out, 'paint', S, 0, S.length, 15.3, 15.95, 0, C.under));
   else body(out, f, U, V, 15.3, 19, up, ['', '', '', ''], 0, { ...C, wood: C.green });
-  beams(out, f, U, V, [15.9, 17.5, 18.95], 2, detail, up, C, { two: false, step: 1.65 });
+  beams(out, f, U, V, [15.9, 17.5, 18.95], 2, detail, up, M, { two: false, step: 1.65 });
   const S = around(f, U, V)[0];
   roof(out, f, { ...shape({ hx: 34.75, hz: 15.8, yE: 19.25, yR: 29.35, tx: 19.9, sag: 0.34, lift: 0.8, swing: 0.3 }), fine: true }, detail, { ...o, wall: [U + 1.95, V + 1.95, 18.92] });
   plaque(out, S, U, 15.45, detail);
@@ -235,7 +239,7 @@ function halberdGate(out, detail) {
     [W, D] = [18.55, 7.1],
     F = 1.6,
     [px, pz] = [19.95, 8.95],
-    [head, top] = [5.75, 7.45],
+    [low, head, top] = [5.6, 6.3, 7.45],
     at = [marks(W, [6.8, 6.8, 9.8, 6.8, 6.8]), marks(D, [1, 1])],
     doors = [[-8.3, 1.6], [0, 2.1], [8.3, 1.6]],
     w = detail > 1 ? 0.45 : 0,
@@ -273,8 +277,16 @@ function halberdGate(out, detail) {
     box(out, 'paint', f, [-W, head, -D], [W, head + 0.05, D], G.under, { bottom: true, top: false });
     colonnade(out, f, W, D, F, head, at, detail, G, { r: 0.36, sides: [0, 2], base: G.marble, corbel: CORBEL, corbelAt: { r: 1.5, h: 0.5 } });
   }
-  beams(out, f, W, D, [head, top, 8.65], 1.6, detail, at, G, { step: 1.55 });
-  roof(out, f, { ...shape({ hx: 20.85, hz: 9.4, yE: 8.9, yR: 15.75, tx: 11.8, sag: 0.34, lift: 0.7, swing: 0.3 }), fine: true }, detail, { c: G, gap: 0.62, ridge: 0.7, hip: 0.42, horn: 1.85, rafters: 0.7, beasts: 6, thick: 0.4, cols: pick(detail, 1, 2, 2, 6), wall: [W + 1.55, D + 1.55, 8.62] });
+  // A second beam under the first in the end bays and along the ends.
+  if (detail)
+    around(f, W, D).forEach((S, k) => {
+      for (const [a, b] of k % 2 ? [[0, 2 * D]] : [[at[0][0], at[0][1]], [at[0][4], at[0][5]]]) {
+        slab(out, 'paint', S, a, b, low, head + 0.05, -0.1, 0.12, G.low, { top: false });
+        if (detail > 1) for (const [p, q, col] of [[0.16, 0.3, G.blue], [0.38, 0.62, G.gold], [0.7, 0.84, G.blue]]) flat(out, 'paint', S, a + (b - a) * p, a + (b - a) * q, low + 0.1, head - 0.08, 0.135, col);
+      }
+    });
+  beams(out, f, W, D, [head, top, 8.65], 1.6, detail, at, G, { step: 1.55, two: false });
+  roof(out, f, { ...shape({ hx: 20.85, hz: 9.4, yE: 8.8, yR: 16.3, tx: 12.2, sag: 0.34, lift: 0.7, swing: 0.3 }), fine: true }, detail, { c: G, gap: 0.62, ridge: 0.7, hip: 0.42, horn: 1.85, rafters: 0.7, beasts: 6, thick: 0.4, cols: pick(detail, 1, 2, 2, 6), wall: [W + 1.55, D + 1.55, 8.62] });
 }
 
 function build(out, detail) {

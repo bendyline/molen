@@ -1,0 +1,61 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.guia_fortress",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:98634bf60ef7a2726a3a30691c84a8ed96773b4e7d50ac8b86158b65b909677b",
+  "sourceHash": "sha256:3ab164816ed36e709303f77893b76a659c6442c8818674a58efa2f8410ee63cd",
+  "runtimeHash": "sha256:538e327895d8926243d703a5cb720daf17042b4cf4604c031c654b28178dd6f7",
+  "captureReportHash": "sha256:1118b13cf7bc9f9bcaac7791f89f2e886189b43d6d5ecc15348f6a5f9029de1c",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/front.png",
+      "shots/front-low.png",
+      "shots/court.png",
+      "shots/lighthouse.png",
+      "shots/signal-house.png",
+      "shots/gate.png",
+      "shots/flank.png",
+      "shots/air.png",
+      "shots/air-back.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png"
+    ],
+    "notes": "Compared with the frontal photograph of chapel and lighthouse and an oblique one from the court side, both with the camera fitted. The chapel front with its yellow pilasters, broken pediment over the green door, quatrefoil window and cross, the lighthouse with two galleries, hooded windows, glass lantern and red ball, the red-coped stair and the signal house with green shutters agree in place, proportion and colour. After the refit the lantern stands clear of the upper rail as in both photographs. Weaker: weather stains, lamps, air-conditioning units and the scrolls of the window hoods are left out, as the limitations say.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=guia_fortress --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png"
+    ],
+    "notes": "At street and block distance the white lighthouse with its red ball, the yellow chapel front and the red roofs read at noon and in late light. All four levels keep the outline; the lowest shows the tower without rails and ball and is only seen at skyline distance. The test ground of these frames is flat and hides the court and the lower walls, which stand free in the turntable views.",
+    "captureReportHash": "sha256:eb1a8e404340b220a08fa274ae9f6ccb32aa41473929034d4212f91e5a6d85c9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=guia_fortress"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plans of chapel, cottage, lighthouse and gate block are mapped; the about 15 m of the lighthouse, its three floors and its widths are published. Heights come from two photographs fitted together on the mapped distance between chapel and lighthouse (about 2 pixels of error) and give 14.8 m to the lantern's eave and 16.4 m to the ball. The levels of court and landing are scaled from doors and steps, and the course of the outer parapets is estimated from paths and photographs; the facts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:3bba7493ac1c9d22517e400123b7d65228843faad9b32862018fb00e2f764a50",
+    "notes": [
+      "Chapel, cottage, lighthouse, signal house and gate block cover their mapped outlines and the chapel looks south-west over the court.",
+      "The place check is ok: no bare ground, and 96 m of the outer walls stand on footings that go down 8.5 m, because the ground falls up to 4.6 m below the terrace there. That is how the fort stands on its hill.",
+      "Two graded areas hold the terrace at 76.3 m and the court at 72.1 m, as photographs show them; no photograph of the finished model on the real ground was available for this review."
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.hie_shrine",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:005787070cfda41c1963424f6010bb00eebac94eb6f5ac9ca583ac5728716452",
+  "sourceHash": "sha256:179176f70af331b12559b7601922b24226804068dbb3fedc82b755011de4c5ba",
+  "runtimeHash": "sha256:9ff88f66adafae4cf17221a6e813f05e7eaec52a340641e61a210df87bd50432",
+  "captureReportHash": "sha256:2dc74206ff11c6c0eb02be81fcdff359e497f55090cb3b4144f36da44c929ab1",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-west.png",
+      "shots/air.png",
+      "shots/court.png",
+      "shots/gate-court.png",
+      "shots/inari-hall.png",
+      "shots/porch.png",
+      "shots/treasure-hall.png",
+      "shots/west-torii.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with open photographs of the main hall taken square to its front, the Yume Court front, the gate from both sides, the south gate, the treasure hall, the Inari hall and the granite torii. The narrow wave between straight eaves over the porch, the six steps, the white curtain with two chrysanthemum crests, the three stepped roofs on each side of the gate, the eight courses of the treasure hall's log walls and the pointed gable on the torii agree. The south gate is weaker: it is drawn as a dark recess, and the trellis in the court stands bare.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=hie_shrine --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-west.png",
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court.png",
+      "medium-fi/gate-court.png",
+      "medium-fi/inari-hall.png",
+      "medium-fi/porch.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/treasure-hall.png",
+      "medium-fi/west-torii.png"
+    ],
+    "notes": "In the court and at the gate the vermilion frames, white panels and gilt gable boards read clearly at noon and in late light. At block and skyline distance the green roofs of the hall group stand apart from the grey tiles of the south hall. The four levels keep the ring of buildings round the court; the plainest one drops the porch curtain, the lanterns and the small torii.",
+    "captureReportHash": "sha256:1e8893d32bd7907ec411169daac7068aae76e37a36ecf029cee0fed9c93ac490",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=hie_shrine"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Heights of the hall, the gate and the Yume Court were fitted to photographs whose focal lengths are in their files, with the mapped corners as the scale. The torii is scaled from the spacing of its posts on the national orthophoto. The sanctuary, the cross hall, the two small sanctuaries and the court side of the south hall are in no open photograph; their heights are estimates from their plans."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:62aa3b37f57f077c0b180943b664ee9b9418e0c71632991eabb30aded47cbe36",
+    "notes": [
+      "The model covers the mapped outlines of the halls, the gate, the galleries, the Inari hall and the treasure hall, and faces east. The south hall runs on past its mapped outline to the west, as the orthophoto shows.",
+      "The place check says ok. The bare footings it reports are at the west approach, where the stairs and the bridge climb the hill from the street about 19 m below the court.",
+      "The court and the west approach are graded from the laser survey, because the elevation tiles hold roofs over the hilltop. Six neighbours of unknown height, the nearest 1 m away, stay the map's own."
+    ]
+  }
+}

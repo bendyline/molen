@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.story_bridge",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:2329fd033855cc64beec5dc190a941d8481baaf221a5f98cd62f23d1f5369fc5",
+  "sourceHash": "sha256:7d9a6463a53d80c4c175b60fb9a8b9bc5b0e65db867d0e2949a049e34d1fa74e",
+  "runtimeHash": "sha256:432070154fea5dca884290ca35daf6d3c308acd622f47d9d4659aa02d62e7c43",
+  "captureReportHash": "sha256:b5c7706a18cbc5d4a01b8e850404f381e97fec75a435a9ddcfac6a75eb661a53",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/arched-bays.png",
+      "shots/deck.png",
+      "shots/from-new-farm.png",
+      "shots/from-the-river.png",
+      "shots/kangaroo-point.png",
+      "shots/north-tower.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the daylight photographs 02, 05, 09 and 10 and with the 1939 aerial photograph and the 1934 drawing. The two peaks, the level middle, 24 panels in the main span and 7 in each anchor arm, the K-bracing, the arched concrete portals and the green lower chord and railings agree. The members were thickened in review and now read as in photograph 10. Weaker: lacing and sway frames are simplified, and the round heads of the approach bays rest on the drawing alone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=story_bridge --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/arched-bays.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/deck.png",
+      "medium-fi/from-new-farm.png",
+      "medium-fi/from-the-river.png",
+      "medium-fi/kangaroo-point.png",
+      "medium-fi/north-tower.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street and block distance the web and the green floor read clearly in noon and late light. The skyline level keeps the peaks, chords, portals and dark road with fewer web members, and the trusses stay open in all four levels. In late light the high-shadow frame shows short dark patches on the thin chords of the skyline level; the colours and outline do not change between levels.",
+    "captureReportHash": "sha256:07d6f4b206be0f56785ec364a5c3eef6b9aa0618836951b85dcfc4768f85f2e5",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=story_bridge"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Main span, length, width, height, clearance and year are published. Panel count was counted on photographs; chord heights, pier sizes and member sizes are scaled from them against the panel length. Span lengths and truss depths of the Kangaroo Point approach are estimates from the 1939 photograph, the 1934 drawing and the streets on the map, and the facts say so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:25d27e0cba692a4e201e51145a000a407d6a284ca05346ec138c5bdf236a0d1b",
+    "notes": [
+      "The deck covers the mapped bridge from the cliff at Fortitude Valley to Main Street, and the bend at Kangaroo Point follows the map; supports stand clear of Wharf Street and Baildon Street.",
+      "The place check lists 11 mapped buildings by plan only: two stand under the northern arm on ground at 12 to 20 m with the lowest steel at 31 m, the others beside or below the approach deck. They stay. Ground 1.5 to 24.8 m, bared footing 0 m.",
+      "Road at the southern end is within a metre of the ground tiles; the northern end meets the rising cliff road."
+    ]
+  }
+}

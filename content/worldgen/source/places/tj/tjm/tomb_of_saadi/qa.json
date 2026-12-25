@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tomb_of_saadi",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:2c213ba61594b2a56d38831893cdb532d182b42314febfcc0b8e1627d80888c0",
+  "sourceHash": "sha256:a752acf2371c7101234897a0fb06cc1b6cf8e5f75fd8c659e1fe4e0c3ce53c00",
+  "runtimeHash": "sha256:6f2fbb9fa8e58ec9f920f297301a910925b6400c069340c9acb75978c750ee60",
+  "captureReportHash": "sha256:a382b65f9478c01305c29b8796952afb9b96e66332bbf8304d1841f4a93bb382",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/arcade-and-portico.png",
+      "shots/back.png",
+      "shots/from-the-air.png",
+      "shots/front.png",
+      "shots/portico.png",
+      "shots/walk.png",
+      "shots/wing.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 02, 05, 07, 08 and 12. The tall travertine cube with its turquoise dome, the flat portico roof on slender square pillars of brown granite, the wall of blue tiles behind them, the low wing with seven round arches framed in the same granite and the pool in the angle agree. The review redrew the tile fields as small eight-pointed flowers and closed the back ends of the portico roof. Weaker: the tiles are coarser than the real ones, and the two sides seen in no photograph are plain stone.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=tomb_of_saadi --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/arcade-and-portico.png",
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/front.png",
+      "medium-fi/portico.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/walk.png",
+      "medium-fi/wing.png"
+    ],
+    "notes": "The pillars, arches and blue wall read well at street distance; the tiles catch the light as a glazed surface. At block and skyline distance the turquoise dome over the L of cube and wing carries the recognition through all levels. In late light the portico stays distinct from the cube.",
+    "captureReportHash": "sha256:bf8ec3a088f8ef4fecec36b2301432c72a664472b7db9a2e6edf06383e0b7035",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=tomb_of_saadi"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The mapped plan sets the widths. Heights are set between two photographs that differ by about 12 percent, and the text gives the possible error. The wing stands 1.5 m further back than on the map, which is stated with its reason."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:0e82bb1bd3c8b848b5805095629d7143a231e4b99c0c89ec9af1042d06fc0166",
+    "notes": [
+      "The building covers its mapped outline at the end of the garden path, with the portico towards the path, as the World picture from above shows.",
+      "The place check is ok and clear: two mapped outlines cleared, 114 m2 of bare ground left where the second one lay behind the wing, bared footing 0 m.",
+      "The World pictures seen are from before the refit; plan and height are the same."
+    ]
+  }
+}

@@ -10,6 +10,7 @@ Three giant fists of pale granite rise from a round stone platform, a third of a
 - Fists, arms, hammer, sickle and brush: corners placed by the same solution; the three arms agree with one shape turned by a third of a circle (https://commons.wikimedia.org/wiki/File:Laika_ac_Monument_to_Party_Foundation_(7984649921).jpg)
 - Front steps 10 risers, 21 to 24 m wide; low wall of rough stones round the platform at a radius of 34 m: the same solution (https://commons.wikimedia.org/wiki/File:0796_-_Nordkorea_2015_-_Pj%C3%B6ngjang_-_Monument_der_Arbeiterpartei_(22957289192).jpg)
 - Reliefs on the inner face of the belt, three of them, each between two of the arms: sizes scaled by the height of the belt (https://commons.wikimedia.org/wiki/File:0800_-_Nordkorea_2015_-_Pj%C3%B6ngjang_-_Monument_der_Arbeiterpartei_(22989684891).jpg)
+- Reliefs: places and sizes of 7, 13 and 15 figures read off one photograph of each panel; how far they stand out is an estimate (https://commons.wikimedia.org/wiki/File:Monument_to_the_Founding_of_the_Worker%27s_Party_Relief_2.jpg)
 
 ## References
 
@@ -30,5 +31,5 @@ Three giant fists of pale granite rise from a round stone platform, a third of a
 
 - The size is a compromise: the photographs fix the proportions, and the mapped ring asks for 2% more than the published 50 m does.
 - The back was not seen in a photograph; the steps between the other arms are drawn like the front ones.
-- The reliefs are rows of plain figures, not the real people; the text was read from photographs and its strokes are simplified.
+- The reliefs give the places and sizes of the figures, without faces, dress or the words on the third panel; the text on the belt was read from photographs and its strokes are simplified.
 - The paving of the plaza, the hedges and the floodlights are left to the map or out.

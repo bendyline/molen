@@ -222,6 +222,18 @@ export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 
     }
     skin(out, slot, f, up, color);
     if (plain) eaves(out, slot, f, up.at(-1), up.at(-1).map(([x]) => [x, yE - thick + wall[2], s * wall[1]]), thick, edge, under, { rafters: detail === 3 ? rafters : 0, fascia: detail > 1 ? fascia : null });
+    // The underside of the verge, from the board back to the gable wall.
+    if (detail > (plain ? 2 : 1)) for (const e of [-1, 1]) for (let j = 0; j < U; j++) {
+      const at = (k, x) => [e * x, Y((gable * k) / U) - 0.15, s * hz * ((gable * k) / U)],
+        q = [at(j, gx - 0.1), at(j, gv), at(j + 1, gv), at(j + 1, gx - 0.1)];
+      quad(out, under[0], f, ...(e * s > 0 ? q : q.reverse()), under[1]);
+    }
+    // Under a plain gable the hollow of the eave is closed at both ends.
+    if (plain && detail > 2) for (const e of [-1, 1]) {
+      const x = e * (gv - 0.03),
+        q = [[x, yE - 0.02 + lift, s * hz], [x, yE - thick + lift, s * (hz - thick * 0.45)], [x, yE - thick + wall[2] - 0.02, s * wall[1]], [x, Y(wall[1] / hz), s * wall[1]]];
+      quad(out, under[0], f, ...(e * s > 0 ? q : q.reverse()), under[1]);
+    }
     // The barge boards.
     for (const e of [-1, 1]) {
       const b = up.map((row) => row.find((p) => Math.sign(p[0]) === e && Math.abs(Math.abs(p[0]) - gv) < 0.01));
@@ -249,6 +261,11 @@ export function irimoya(out, slot, f, { hx, hz, yE, yR, gx, gable = 0.55, sag = 
         if (e * s > 0) patch(out, face[0], f, B0, A0, A, B, face[1]);
         else patch(out, face[0], f, A0, B0, B, A, face[1]);
       }
+    }
+    if (plain && detail > 2) {
+      // The hollow between the end wall and the gable wall is closed from below.
+      const q = [[e * (gx - 0.04), base + 0.01, half + 0.02], [e * (wall[0] - 0.05), base + 0.01, half + 0.02], [e * (wall[0] - 0.05), base + 0.01, -half - 0.02], [e * (gx - 0.04), base + 0.01, -half - 0.02]];
+      quad(out, under[0], f, ...(e > 0 ? q : q.reverse()), under[1]);
     }
     if (detail > 1) {
       // A tie beam and the carved pendant under the peak.

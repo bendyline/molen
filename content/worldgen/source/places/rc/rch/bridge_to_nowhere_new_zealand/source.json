@@ -1,0 +1,46 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.bridge_to_nowhere_new_zealand",
+  "kind": "static-structure",
+  "title": "Bridge to Nowhere",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.bridge_to_nowhere_new_zealand",
+        "output": "assets/places/rc/rch/bridge_to_nowhere_new_zealand/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:7fa3fc1948eec746ed2f13bf48b05b968d81867e9586616b0ec77ca6772eeeb4"
+      }
+    ],
+    "generators": [
+      {
+        "id": "bridge_to_nowhere_new_zealand",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "span",
+        "path": "models/span.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

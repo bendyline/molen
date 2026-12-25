@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.ntt_docomo_yoyogi_building",
+  "kind": "static-structure",
+  "title": "NTT Docomo Yoyogi Building",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.ntt_docomo_yoyogi_building",
+        "output": "assets/places/xn/xn7/ntt_docomo_yoyogi_building/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1b6465dc0e9b797644482bccf42efac0a5e95095e6ed9eeb3c10ec230d006e6b"
+      }
+    ],
+    "generators": [
+      {
+        "id": "ntt_docomo_yoyogi_building",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

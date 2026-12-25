@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.st_carthages_cathedral_lismore",
+  "kind": "static-structure",
+  "title": "St Carthage's Cathedral, Lismore",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.st_carthages_cathedral_lismore",
+        "output": "assets/places/r6/r6v/st_carthages_cathedral_lismore/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:347b67839a828adf8453ff22556638ced415000b15a86c4ee1ad35b85c011bc9"
+      }
+    ],
+    "generators": [
+      {
+        "id": "st_carthages_cathedral_lismore",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "letters",
+        "path": "models/letters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

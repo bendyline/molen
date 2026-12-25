@@ -1,0 +1,75 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.agha_bozorg_mosque",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:1f2921d3a160bd4b258e40c82297488ae07420f5cca1660a5624523ad3b2590a",
+  "sourceHash": "sha256:31e9182dc3b5738375a194b4985f8e5124181bd6dd339c2601413256be4b4eff",
+  "runtimeHash": "sha256:39223f39acfe15e917ecfe03139562cff70a8fa88677b6f8daa5b0a3f6677c05",
+  "captureReportHash": "sha256:0d924829acd87f4905a5106ecc47695e7f328ab6a53d60625f3b46dfcab7e1a8",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/back.png",
+      "shots/court-and-entrance.png",
+      "shots/from-the-air.png",
+      "shots/iwan.png",
+      "shots/mosque-front.png",
+      "shots/side-wall.png",
+      "shots/sunken-court.png",
+      "shots/wind-tower.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 02, 03, 04, 05 and 07. The brick front with its tall iwan between two-storey wings, the pointed dome with rows of small dark studs, the two banded minarets, the court on two levels with students' cells round the pool, and the entrance pavilion between two wind towers agree. The review closed slits along the parapet and at the corners of the court, took out a roof plane that cut through the vault, and drew the brick lozenges on the tiled front. Weaker: the net of the vault is a plain lattice, and the backs, rear courts and prayer hall are plain estimates.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=agha_bozorg_mosque --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/back.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/court-and-entrance.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/iwan.png",
+      "medium-fi/mosque-front.png",
+      "medium-fi/side-wall.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/sunken-court.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/wind-tower.png"
+    ],
+    "notes": "From the court the tiled arches, dark openings and ribbed gold vault read clearly in both lights. At block and skyline distance the long walled court with dome and two minarets keeps its outline through the four levels. The tiles are now a muted blue and no longer stand out from the brick more than in the photographs.",
+    "captureReportHash": "sha256:adacd8a302dd7a567aadf6043034ca9ecd7a39ebc3c00a32fd5c9482f3ae6947",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=agha_bozorg_mosque"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The outline and the width of the court follow the map, and front, dome and minarets are scaled from a frontal photograph against that width. The length of the court is worked out from its bays, with the uncertainty given. The unseen parts are listed as estimates."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:6414ec704efab68df4b3a83835e2907df67652c9c2ba481b9f91bd3d529f76bf",
+    "notes": [
+      "The complex fills its one mapped outline between the houses of the old town, with the court open to the sunken level in the World pictures.",
+      "The place check is ok and clear: one mapped building cleared, ground 0.2 m under the paving, bared footing 0 m.",
+      "The sunken court depends on the cutout of the ground, which the World applied in the pictures from before the refit; the refit did not touch it."
+    ]
+  }
+}

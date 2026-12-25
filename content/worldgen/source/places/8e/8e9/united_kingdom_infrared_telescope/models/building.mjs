@@ -41,14 +41,14 @@ const DRUM = 9.4,
   EAVE = 8.05, // foot of the turning dome
   RING = 8.7,
   R = 9.5,
-  MID = 10.1, // height of the dome's centre
+  MID = 10, // height of the dome's centre
   GORES = 24,
-  TURN = 100 * RAD; // the slit, from south toward east
+  TURN = 102 * RAD; // the slit, from south toward east
 const at = (y) => Math.sqrt(Math.max(0, R * R - (y - MID) * (y - MID)));
 /** Azimuth on the round building for an angle seen from the photograph's side (bearing 230 degrees), + to the right. */
 const seen = (deg) => (180 - 230 + deg) * RAD;
 
-const [WEST, EAST, NORTH, SOUTH, TOP] = [-6.3, 23.7, -12.1, -1.1, 7.45];
+const [WEST, EAST, NORTH, SOUTH, TOP] = [-6.3, 23.7, -12.1, -1.1, 7.15];
 
 function drum(out, detail) {
   const n = pick(detail, 14, 28, 48, 72);
@@ -70,7 +70,7 @@ function drum(out, detail) {
     quad4(out, 'wall', D.P(u, y - 0.09, 1.1), D.P(v, z - 0.09, 1.1), D.P(v, z, 1.1), D.P(u, y, 1.1), FASCIA);
   }
   // Two windows, a ventilator, the low wall beside the door.
-  for (const [deg, w, y0, y1] of [[-30.5, 1.15, 0.75, 1.85], [-46, 0.95, 0.7, 1.75]]) pane(out, 'dark', wall(seen(deg), DRUM), -w / 2, w / 2, y0, y1, 0.07, GLASS);
+  for (const [deg, w, y0, y1] of [[-27.7, 1.15, 0.85, 1.85], [-43.8, 0.95, 0.8, 1.75]]) pane(out, 'dark', wall(seen(deg), DRUM), -w / 2, w / 2, y0, y1, 0.07, GLASS);
   fbox(out, 'silver', wall(seen(0.5), DRUM), -0.62, 0.62, 1.5, 2.5, -0.1, 0.42, PANEL, { bottom: true });
   const [p, q] = [polar(seen(27), 0, DRUM + 0.6), polar(seen(62), 0, DRUM + 5.2)],
     W = facade([p[0], p[2]], [q[0] - p[0], q[2] - p[2]]),
@@ -79,7 +79,7 @@ function drum(out, detail) {
   if (detail < 2) return;
   fbox(out, 'dark', D, -0.03, 0.03, 0.05, 2.15, 0.09, 0.13, SHADE);
   for (const u of [-0.92, 0.85]) fbox(out, 'wall', D, u, u + 0.07, 0.05, 2.2, 0, 0.14, STEEL);
-  for (const [deg, w, y0, y1] of [[-30.5, 1.15, 0.75, 1.85], [-46, 0.95, 0.7, 1.75]]) {
+  for (const [deg, w, y0, y1] of [[-27.7, 1.15, 0.85, 1.85], [-43.8, 0.95, 0.8, 1.75]]) {
     const F = wall(seen(deg), DRUM);
     fbox(out, 'wall', F, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.1, y0, 0, 0.16, FASCIA, { bottom: true });
     fbox(out, 'wall', F, -w / 2 - 0.08, w / 2 + 0.08, y1, y1 + 0.07, 0, 0.12, FASCIA, { bottom: true });
@@ -106,9 +106,9 @@ function wing(out, detail) {
     for (const v of detail > 2 ? [-w / 2, 0, w / 2] : [-w / 2, w / 2]) fbox(out, 'wall', F, u + v - 0.04, u + v + 0.04, y, y + h, 0, 0.11, FASCIA);
     fbox(out, 'wall', F, u - w / 2 - 0.04, u + w / 2 + 0.04, y + h, y + h + 0.07, 0, 0.11, FASCIA, { bottom: true });
   };
-  for (const x of [20.9, 12.8, 4.6]) window(N, -x, 5.1, 1.7, 1.2);
-  for (const x of [22.4, 18.4, 14.4]) window(S, x, 5.7, 1.25, 1.3);
-  for (const z of [-10.6, -9.35]) window(W, z, 6.15, 0.5, 0.5);
+  for (const x of [20.9, 12.8, 4.6]) window(N, -x, 4.8, 1.7, 1.2);
+  for (const x of [22.4, 18.4, 14.4]) window(S, x, 5.1, 1.25, 1.3);
+  for (const z of [-8.75, -7.8]) window(W, z, 6, 0.45, 0.45);
   const door = (F, u, w, h, color) => {
     pane(out, 'dark', F, u - w / 2, u + w / 2, 0.12, h, 0.06, color);
     if (detail > 1) for (const v of [-w / 2 - 0.08, w / 2]) fbox(out, 'wall', F, u + v, u + v + 0.08, 0.1, h + 0.08, 0, 0.12, STEEL);
@@ -179,23 +179,23 @@ function dome(out, detail) {
   const path = profile.slice(0, -1);
   for (const i of range(GORES)) line(out, 'silver', path.map(([y, r]) => polar(((i + 0.5) / GORES) * 2 * Math.PI, y, r + 0.03)), pick(detail, 0, 0.07, 0.06, 0.05), RIB, 3);
   if (detail > 2)
-    for (const i of range(GORES)) for (const t of [-0.25, 0.25]) line(out, 'silver', path.slice(0, -2).map(([y, r]) => polar(((i + t) / GORES) * 2 * Math.PI, y, r + 0.008)), 0.022, STEEL, 3);
+    for (const i of range(GORES)) for (const t of [-0.25, 0, 0.25]) line(out, 'silver', path.slice(0, -2).map(([y, r]) => polar(((i + t) / GORES) * 2 * Math.PI, y, r + 0.008)), 0.022, STEEL, 3);
 }
 
 const HALF = 3.05;
-/** The shutter, closed: a strip raised over the crown from behind the top to the foot in front, with two ribs. */
+/** The shutter, closed: a strip a hand's breadth above the dome from behind the crown to the foot in front, with two ribs. */
 function slit(out, detail) {
   const n = pick(detail, 7, 11, 20, 32),
     end = 110 * RAD,
-    skin = arc(0, MID, R + 0.72, -4 * RAD, end, n);
-  plank(out, 'silver', skin, -HALF, HALF, SILVER, { inner: offset(skin, -1.35), sideColor: SILVER2 });
-  const rib = arc(0, MID, R + 0.85, -7 * RAD, end + 0.02, n);
-  for (const s of [-1, 1]) plank(out, 'silver', rib, Math.min(s * HALF, s * (HALF + 0.22)), Math.max(s * HALF, s * (HALF + 0.22)), BRIGHT, { inner: offset(rib, -1.4) });
+    skin = arc(0, MID, R + 0.2, -4 * RAD, end, n);
+  plank(out, 'silver', skin, -HALF, HALF, SILVER, { inner: offset(skin, -0.85), sideColor: SILVER2 });
+  const rib = arc(0, MID, R + 0.32, -7 * RAD, end + 0.02, n);
+  for (const s of [-1, 1]) plank(out, 'silver', rib, Math.min(s * HALF, s * (HALF + 0.22)), Math.max(s * HALF, s * (HALF + 0.22)), BRIGHT, { inner: offset(rib, -0.97) });
   if (detail < 1) return;
   // The joint between the two leaves and the sheets of the shutter.
-  for (const [z, y] of arc(0, MID, R + 0.74, 8 * RAD, 104 * RAD, detail > 1 ? 9 : 3)) bar(out, 'silver', [-HALF, y, z], [HALF, y, z], 0.05, RIB, 4);
+  for (const [z, y] of arc(0, MID, R + 0.22, 8 * RAD, 104 * RAD, detail > 1 ? 9 : 3)) bar(out, 'silver', [-HALF, y, z], [HALF, y, z], 0.05, RIB, 4);
   if (detail < 2) return;
-  // Lamps and a low rail on the crown behind the shutter.
+  // Lamps round the crown and a short low rail on top of the shutter.
   const r = detail > 2 ? 0.03 : 0.045,
     y = MID + 8.72;
   for (const deg of range(13).map((i) => 90 + 15 * i)) {
@@ -203,7 +203,7 @@ function slit(out, detail) {
     if (Math.abs(p[0]) < HALF + 0.3 && p[2] > -3.4) continue;
     bar(out, 'dark', p, [p[0], p[1] + 0.38, p[2]], 0.06, STEEL, 4);
   }
-  rail(out, 'silver', [-2.4, -1.2, 0, 1.2, 2.4].map((x) => [x, MID + Math.sqrt(R * R - 4.6 * 4.6 - x * x) - 0.03, -4.6]), BRIGHT, { height: 0.75, r, rails: [1, 0.5], sides: 3 });
+  rail(out, 'silver', [-1.7, -1.1, -0.5, 0.1].map((z) => [0.2, MID + Math.sqrt((R + 0.2) * (R + 0.2) - z * z) - 0.03, z]), BRIGHT, { height: 0.45, r, rails: [1, 0.5], sides: 3 });
 }
 
 function build(out, detail) {

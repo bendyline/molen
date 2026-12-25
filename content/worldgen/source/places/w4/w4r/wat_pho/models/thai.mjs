@@ -308,10 +308,11 @@ export function roofLength(out, F, u0, u1, slabs, look, d, { ends = [true, true]
           const [a, b] = [p, q].map((c) => c.map((v2, i) => v2 + along[i] * way * 0.12));
           const [o, m] = [a, b].map((c) => c.map((v2, i) => v2 + slopeUp[i] * 0.3));
           const [e2, f2] = [a, b].map((c) => c.map((v2, i) => v2 - slopeUp[i] * 0.3));
-          const flip = s > 0 === way > 0;
+          const flip = s > 0 !== way > 0;
           quad4(out, look.bargeSlot, ...(flip ? [e2, f2, m, o] : [f2, e2, o, m]), look.barge);
           if (d === 2) {
-            const [t, r2] = [o, m].map((c) => c.map((v2, i) => v2 - along[i] * way * 0.45));
+            // Down to the tiles behind, so that no sky shows under it.
+            const [t, r2] = [a, b].map((c) => c.map((v2, i) => v2 - along[i] * way * 0.45));
             quad4(out, look.bargeSlot, ...(flip ? [o, m, r2, t] : [m, o, t, r2]), look.barge);
           }
           continue;

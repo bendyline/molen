@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.royal_opera_house_muscat",
+  "kind": "static-structure",
+  "title": "Royal Opera House Muscat",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.royal_opera_house_muscat",
+        "output": "assets/places/tk/tk1/royal_opera_house_muscat/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:40dcead881fcec844c4537d5b7ec4a4b9683666451d6937b90214a5d5ae53b74"
+      }
+    ],
+    "generators": [
+      {
+        "id": "royal_opera_house_muscat",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "arcade",
+        "path": "models/arcade.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

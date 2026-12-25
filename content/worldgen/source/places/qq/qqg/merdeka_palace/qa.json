@@ -1,0 +1,74 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.merdeka_palace",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:ad6f6e17889e0b2179cda515ccd983c8c1e8a936eec0b45c96851f5e0d6c62da",
+  "sourceHash": "sha256:6ec6267c66d26f61fa47ecbb1d3834cc5cecfd504e6d5c1e889302d0ebcf0959",
+  "runtimeHash": "sha256:81bc60210b7c3f03dc46ca7bb9b77d6b117609bd0323d1964d934178ce5f34a9",
+  "captureReportHash": "sha256:cf050884571aae6cb1cd68986d18d1258f57925d1a3175a07f5f96779b9ad76c",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/front-low-left.png",
+      "shots/front.png",
+      "shots/portico-close.png",
+      "shots/rear-air.png",
+      "shots/rear-low.png",
+      "shots/roof-close.png",
+      "shots/wing-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Set beside the front photographs of the ceremonies and the older views. The wide steps, six fluted columns between two closed bays, the gold Garuda on the parapet, the pedimented windows, the lower wings with one arch each and the brown hipped roofs agree in count and proportion. The shutters, yellow before, are now the gray cream of the photographs.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=merdeka_palace --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/front-low-left.png",
+      "medium-fi/front.png",
+      "medium-fi/portico-close.png",
+      "medium-fi/rear-air.png",
+      "medium-fi/roof-close.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/wing-close.png"
+    ],
+    "notes": "At noon and in late light the walls stay white and the roofs brown. The four levels keep steps, columns, wings and roofs with the same colours. One frame (rear-low) stands inside a synthetic house of the test scene and shows little of the palace.",
+    "captureReportHash": "sha256:58dbad2099ade6c335acb845b64f5a521f44e552a422d901e63c7d660e561664",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=merdeka_palace"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The front is scaled by the mapped plan, good to about 3 per cent; no published dimensions were found. The flanks and the rear are hidden by trees in every photograph used, so their windows are estimates, as the limitations say. Garden, flagpole, fountain and street fence are left out."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:838e825efa8d4a9fd2904cc1e642e427bdebede41109aa0962897a6bb3446baf",
+    "notes": [
+      "The World sheet shows the earlier landing: the palace stands level behind its lawn, and no road runs through it, but a mapped block stood on the bed before the east bay.",
+      "Two further cutout outlines now cover that bed and the open drive and lawn; this is checked in the plan, not yet in a new World frame.",
+      "The place check gives ok: 2 features cleared, 90 square metres left bare. A machine-drawn outline east of the lawn stays the map's, since trees hide that spot in the photographs."
+    ]
+  }
+}

@@ -14,8 +14,8 @@ import { abox, facade } from '../../../../../../../../packages/worldgen/scripts/
 import { arch, archWall, faces, fbox, flat, lathe, mix, ngon, pick, prism, quad4, rgb, TAU, tri } from './arcade.mjs';
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_limestone', roughness: 0.85 },
-  steps: { slot: 'foundation', graph: 'stone_limestone_weathered', roughness: 0.92 },
+  stone: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.85 },
+  steps: { slot: 'foundation', graph: 'stone_limestone_raw', roughness: 0.92 },
   copper: { slot: 'roof', graph: 'metal_copper', roughness: 0.6 },
   mosaic: { slot: 'trim', graph: 'tile_mosaic', roughness: 0.55 },
   tile: { slot: 'door', localRef: 'palette:#ffffff', roughness: 0.45 },
@@ -25,18 +25,18 @@ export const surfaces = {
 const CREAM = rgb('dccdb5'),
   PALE = rgb('e6d9c4'),
   SHADE = rgb('c9b493'),
-  EARTH = rgb('cbab7f'), // the worn soffits
+  EARTH = rgb('dac5a2'), // the worn soffits
   STEP = rgb('b9a692'),
   TREAD = rgb('a69b8e'),
   PLINTH = rgb('c5b298'),
-  COPPER = rgb('8c9c99'),
-  COPPER_DARK = rgb('566664'),
-  COPPER_PALE = rgb('b3bfbc'),
-  MOSAIC = rgb('93aca8'),
-  LUNETTE = rgb('86a29e'),
-  PETAL = rgb('5c5355'),
+  COPPER = rgb('9da4ae'), // the sheet's own texture is greenish; the photographs show grey
+  COPPER_DARK = rgb('6e767b'),
+  COPPER_PALE = rgb('cfd3de'),
+  MOSAIC = rgb('b2c6c0'),
+  LUNETTE = rgb('a2bab2'),
+  PETAL = rgb('807c84'),
   RIB = rgb('74c4c6'),
-  GOLD = rgb('c0a765'),
+  GOLD = rgb('cdb67e'),
   WHITE = rgb('e4e4de'),
   BLUE = rgb('2f3f9b'),
   TURQUOISE = rgb('63adc0'),
@@ -73,7 +73,8 @@ const hash = (i) => {
 function dome(out, detail) {
   const rows = hatRows(detail);
   const strips = pick(detail, 1, 3, 10, 18);
-  for (const [f, F] of faces(C, 1, 8).entries()) {
+  const sides = faces(C, 1, 8);
+  for (const [f, F] of sides.entries()) {
     const tan = Math.tan(Math.PI / 8),
       P = (s, [h, a]) => F.P(s * a * tan, EAVE + h, a - 1);
     for (let j = 0; j + 1 < rows.length; j++) {
@@ -92,17 +93,18 @@ function dome(out, detail) {
       }
     }
     if (detail < 1) continue;
-    // Rolls over the edges.
-    const w = 0.05,
-      up = 0.05;
-    for (let j = 0; j + 1 < rows.length; j++) {
-      const at = ([h, a], side, lift) => {
-        const k = (a + lift) * tan;
-        return F.P(k + side, EAVE + h + (h > 0.9 ? lift * 0.8 : 0), a + lift * 0.8 - 1);
+    // Rolls over the edges: a low ridge with one foot on each of the two sides that meet there.
+    const G = sides[(f + 1) % 8],
+      foot = (S, side, [h, a]) => S.P(side * Math.max(0, a * tan - 0.055), EAVE + h, a - 0.996),
+      crest = ([h, a]) => {
+        const [x, y, z] = F.P(a * tan, EAVE + h, a - 1),
+          l = Math.hypot(x - C[0], z - C[1]) || 1;
+        return [x + ((x - C[0]) / l) * 0.035, y + (h > 0.9 ? 0.03 : 0), z + ((z - C[1]) / l) * 0.035];
       };
+    for (let j = 0; j + 1 < rows.length; j++) {
       const [a, b] = [rows[j], rows[j + 1]];
-      quad4(out, 'copper', at(a, -w, up * 0.2), at(a, w, up), at(b, w, up), at(b, -w, up * 0.2), mix(COPPER_DARK, COPPER, 0.4));
-      quad4(out, 'copper', at(a, w * 0.2, up), at(a, w * 2.4, up * 0.2), at(b, w * 2.4, up * 0.2), at(b, w * 0.2, up), mix(COPPER_DARK, COPPER, 0.25));
+      quad4(out, 'copper', foot(F, 1, a), crest(a), crest(b), foot(F, 1, b), mix(COPPER_DARK, COPPER, 0.4));
+      quad4(out, 'copper', crest(a), foot(G, -1, a), foot(G, -1, b), crest(b), mix(COPPER_DARK, COPPER, 0.25));
     }
   }
   prism(out, 'copper', C, [[EAVE + 2.94, 0.17], [EAVE + 3.02, 0.17], [EAVE + 3.1, 0]], detail > 1 ? 8 : 4, COPPER_DARK);

@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.asian_civilisations_museum",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:ec1e9d396fc6cfd465dc6e4436b497a8528eeeeb47a2bea82c0e91454f9472ba",
+  "sourceHash": "sha256:9322b8113cc97abc0b184481dd6e7ba508a5750b91e5b2dc6c6d59bb803de5fc",
+  "runtimeHash": "sha256:ee75568772bc38a8194583be949e2ebe369f3b88d8e71381da778f244e2507b0",
+  "captureReportHash": "sha256:047d0cdbe87b2a07551e133ecbdfa558a145d220cad1cfbf0bdb9e9144ff56e5",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/east.png",
+      "shots/empress-place.png",
+      "shots/from-above.png",
+      "shots/front-left.png",
+      "shots/north-east.png",
+      "shots/portico.png",
+      "shots/river-corner.png",
+      "shots/river-far.png",
+      "shots/river-west.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photograph 04 of 2023 and with open views of Empress Place (2016) and of the whole river side. The three-arched portico, the tall first-floor and small upper windows between white pilasters, the banded ground floor, four dormers on the river wing, the raised wing at the river and the tiled hipped roofs agree in number and height. The roofs, much too red before, are now the pale terracotta of the photographs and the yellow leans less to green; the black lettering follows the picture of October 2025.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=asian_civilisations_museum --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/east.png",
+      "medium-fi/empress-place.png",
+      "medium-fi/from-above.png",
+      "medium-fi/front-left.png",
+      "medium-fi/north-east.png",
+      "medium-fi/portico.png",
+      "medium-fi/river-corner.png",
+      "medium-fi/river-far.png",
+      "medium-fi/river-west.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At noon and in late light the yellow panels, white mouldings and tile roofs stay apart and the windows read clearly from the street. The street and district levels keep the bays; the farthest one keeps outline and roofs but leaves out the pilasters and most side windows, so the walls look plainer and yellower at skyline distance.",
+    "captureReportHash": "sha256:dd425ee5f94d4bb92f6d0f24b184ddcb4e4ee3319016eb996e9de5c5fcb4a43c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=asian_civilisations_museum"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "Ledges, cornices, windows and bays are measured with cameras solved on the mapped corners; front and river views differ by up to 0.3 m. Weaker, and stated in the limitations: the north-east side is in no open photograph except its front corner and repeats the river side, and the depth of the river terrace is estimated because trees hide it."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:3f476c411a2cfa0d4de8cb9a5150afcb4d1613c9a2a3a72869488caacbaac8db",
+    "notes": [
+      "In the World frames the museum stands level on its ground between the river, the lawn before the portico and the old Town Hall, and no road or mapped building runs through it.",
+      "The site is graded to 12 m, the level of the lawn in the elevation tiles, because the tiles carry the roofs of the quarter. The real quay is only a few metres above the river, so the bank stands higher than it should; that comes from the tiles and lies outside the model.",
+      "The place check gives ok: 7 mapped parts cleared, 14 square metres left bare. One separate mapped feature of 351 square metres meets the outline by 2 per cent and is left."
+    ]
+  }
+}

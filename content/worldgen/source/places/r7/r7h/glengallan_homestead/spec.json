@@ -1,0 +1,457 @@
+{
+  "id": "glengallan_homestead",
+  "planId": "glengallan_homestead",
+  "title": "Glengallan Homestead",
+  "assetId": "molen.worldgen.structure.glengallan_homestead",
+  "wikidataId": "Q24089841",
+  "category": "house",
+  "quality": "medium-fi",
+  "fidelityTarget": "medium-fi",
+  "referenceCoordinate": {
+    "longitude": 152.058178,
+    "latitude": -28.1022057
+  },
+  "visualBrief": "A long two-storey sandstone house of 1867-68 on the Darling Downs under a pale hipped iron roof, wrapped on the front and both ends in two-storey verandahs on paired cream cast iron columns, with an openwork iron balustrade above, dark louvred friezes below, and arched cedar French doors in the shade behind.",
+  "sourceGeometry": {
+    "module": "content/worldgen/source/places/r7/r7h/glengallan_homestead/models/building.mjs",
+    "export": "buildCloseup"
+  },
+  "referencePages": [
+    "https://www.openstreetmap.org/#map=19/-28.10221/152.05818",
+    "https://en.wikipedia.org/wiki/Glengallan_Homestead",
+    "https://commons.wikimedia.org/wiki/File:Glengallan_Homestead,_2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:StateLibQld_1_235633_Glengallan_House_near_Allora_on_the_Darling_Downs.jpg",
+    "https://commons.wikimedia.org/wiki/File:Glengallan_Homestead,_drawing_room,_2015.jpg",
+    "https://commons.wikimedia.org/wiki/File:Glengallan_Homestead,_fanlights,_2015.jpg",
+    "https://qualla.com/glengallan-homestead-wp/"
+  ],
+  "dimensions": [
+    {
+      "fact": "Verandah roof 32.6 m by 12.5 m: the mapped outline, used as the scale",
+      "source": "https://www.openstreetmap.org/#map=19/-28.10221/152.05818"
+    },
+    {
+      "fact": "Nine bays along the front between ten pairs of columns, 3.44 m apart, 4.0 m in the middle and 3.7 m at the ends; three bays of 3.44 m at each end: camera position solved on this photograph together with one of about 1875 (1.6 px)",
+      "source": "https://commons.wikimedia.org/wiki/File:Glengallan_Homestead,_2015.jpg"
+    },
+    {
+      "fact": "Column feet 0.9 m, first floor 5.6 m, verandah eaves 8.5 m, main eaves 10.1 m and ridge 13.5 m above the path at the front steps",
+      "source": "https://commons.wikimedia.org/wiki/File:Glengallan_Homestead,_2015.jpg"
+    },
+    {
+      "fact": "House behind the verandahs 25.4 m by 7.9 m, ridge 17.9 m long; two chimneys 7.3 m either side of the middle on the back wall, about 0.8 m over the ridge",
+      "source": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_235633_Glengallan_House_near_Allora_on_the_Darling_Downs.jpg"
+    },
+    {
+      "fact": "Seven arched openings on each floor of the front, 1.18 m wide and 3.1 m high, the entrance 2.2 m wide with sidelights",
+      "source": "https://commons.wikimedia.org/wiki/File:Glengallan_Homestead,_2015.jpg"
+    },
+    {
+      "fact": "Built 1867-68; verandahs on the north, east and south; canted bays, back doors, stair window, chimneys and keyed stones as the heritage register describes them",
+      "source": "https://en.wikipedia.org/wiki/Glengallan_Homestead"
+    }
+  ],
+  "geographicProposal": {
+    "status": "preview-proposal",
+    "elevationMode": "sea-level",
+    "elevationMeters": 476.5,
+    "anchor": [
+      152.058178,
+      -28.1022057
+    ],
+    "heading": 1.15663,
+    "minLevel": 13,
+    "groundModelY": 0,
+    "groundContactReviewed": true,
+    "groundContactBasis": "Y = 0 is the gravel path at the foot of the front steps; the footings go 1.3 m below it.",
+    "bounds": [
+      152.0580444,
+      -28.1023682,
+      152.0583079,
+      -28.1020418
+    ],
+    "buildingCutout": {
+      "outline": [
+        [
+          16.9,
+          -6.9
+        ],
+        [
+          16.9,
+          6.5
+        ],
+        [
+          2.9,
+          6.5
+        ],
+        [
+          2.9,
+          7.9
+        ],
+        [
+          -2.9,
+          7.9
+        ],
+        [
+          -2.9,
+          6.5
+        ],
+        [
+          -16.9,
+          6.5
+        ],
+        [
+          -16.9,
+          -6.9
+        ]
+      ],
+      "minimumCoverage": 0.8,
+      "basis": "The mapped outline 0.3 to 0.6 m outside, with the front steps and the back steps as modelled."
+    },
+    "source": "https://www.openstreetmap.org/#map=19/-28.10221/152.05818",
+    "notes": "The story's coordinate lies 35 m south-west of the house, by the outbuildings; the origin here is the middle of the mapped outline. +Z is the entrance front, east-south-east."
+  },
+  "runtimeLodOverlay": {
+    "module": "content/worldgen/source/places/r7/r7h/glengallan_homestead/models/building.mjs",
+    "level": "skyline",
+    "export": "buildSkyline",
+    "surfaces": {
+      "wall": {
+        "slot": "wall",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
+      "rubble": {
+        "slot": "foundation",
+        "graph": "stone_sandstone_raw",
+        "roughness": 0.94
+      },
+      "dressed": {
+        "slot": "trim",
+        "graph": "stone_sandstone",
+        "roughness": 0.88
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_corrugated",
+        "roughness": 0.5,
+        "metallic": 0.3
+      },
+      "paint": {
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.62
+      },
+      "timber": {
+        "slot": "door",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "roughness": 0.2
+      }
+    },
+    "errorMeters": 1.8,
+    "authoredLevels": {
+      "district": {
+        "export": "buildDistrict",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.5,
+            "metallic": 0.3
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.62
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.8
+      },
+      "street": {
+        "export": "buildStreet",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.5,
+            "metallic": 0.3
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.62
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.35
+      },
+      "closeup": {
+        "export": "buildCloseup",
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
+          "rubble": {
+            "slot": "foundation",
+            "graph": "stone_sandstone_raw",
+            "roughness": 0.94
+          },
+          "dressed": {
+            "slot": "trim",
+            "graph": "stone_sandstone",
+            "roughness": 0.88
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_corrugated",
+            "roughness": 0.5,
+            "metallic": 0.3
+          },
+          "paint": {
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.62
+          },
+          "timber": {
+            "slot": "door",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "roughness": 0.2
+          }
+        },
+        "errorMeters": 0.1
+      }
+    }
+  },
+  "qaCameras": [
+    {
+      "name": "garden-south-east",
+      "position": [
+        -30.84,
+        0.03,
+        50.77
+      ],
+      "lookAt": [
+        -12.38,
+        3.93,
+        15.49
+      ],
+      "fov": 20.3
+    },
+    {
+      "name": "gates-1875",
+      "position": [
+        65,
+        4.3,
+        84.57
+      ],
+      "lookAt": [
+        2,
+        8,
+        1
+      ],
+      "fov": 16
+    },
+    {
+      "name": "front",
+      "position": [
+        0,
+        1.7,
+        34
+      ],
+      "lookAt": [
+        0,
+        6.2,
+        0
+      ],
+      "fov": 54
+    },
+    {
+      "name": "south-end",
+      "position": [
+        -38,
+        1.7,
+        8
+      ],
+      "lookAt": [
+        -12,
+        5.5,
+        -1
+      ],
+      "fov": 42
+    },
+    {
+      "name": "entrance",
+      "position": [
+        -5.5,
+        1.7,
+        16
+      ],
+      "lookAt": [
+        1,
+        4,
+        4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "back",
+      "position": [
+        14,
+        1.8,
+        -34
+      ],
+      "lookAt": [
+        0,
+        6,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "from-above",
+      "position": [
+        -32,
+        26,
+        42
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 40
+    },
+    {
+      "name": "balustrade",
+      "position": [
+        -22,
+        3.4,
+        15
+      ],
+      "lookAt": [
+        -14.5,
+        5,
+        5
+      ],
+      "fov": 44
+    }
+  ],
+  "limitations": [
+    "No open photograph shows the back. Its doors, stair window, chimneys and keyed stones follow the heritage register's description; their sizes and exact places are estimates.",
+    "The north end repeats the photographed south end; the photograph of about 1875 confirms its three bays.",
+    "Upper doors and windows are drawn closed and the rooms behind them are not modelled.",
+    "The clear blinds hung in some lower bays in 2015, climbing plants, garden, signs and the timber ramp at the back are left out.",
+    "The balustrade across the back end of each upper verandah is assumed.",
+    "Hedges hide the ground at both ends of the house; it is taken as level with the front path."
+  ],
+  "importOptions": {
+    "optimize": false
+  },
+  "actualBounds": {
+    "min": [
+      -16.545000076293945,
+      -1.2999999523162842,
+      -6.949999809265137
+    ],
+    "max": [
+      16.545000076293945,
+      14.34000015258789,
+      7.619999885559082
+    ]
+  },
+  "size": [
+    33.09000015258789,
+    15.640000104904175,
+    14.569999694824219
+  ],
+  "mesh": {
+    "triangles": 25866,
+    "vertices": 50916,
+    "materials": 7,
+    "bytes": 2147396,
+    "sha256": "sha256:8f7270840e78a682c393d87019de4e9923e4965286df4e625ebf6e5503a82cd4"
+  },
+  "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "foundation",
+      "uv": "repeats"
+    }
+  ]
+}

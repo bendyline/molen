@@ -1,7 +1,7 @@
 /**
  * Rajarani Temple in Bhubaneswar, mid-11th century: a tower that reads as a bundle of curved ribs, with half-spires
  * leaning on its faces and miniature towers at the foot of the ribs, and a square hall under a stepped pyramid of
- * stone slabs with lions on three of its sides.
+ * stone slabs with lions on two of its sides.
  *
  * Sizes come from cameras solved together on two photographs (north-east and front) with the published height of
  * 17.98 m above the platform; they agree with the published plan sizes of tower and hall within half a metre.
@@ -13,26 +13,26 @@ import { facade, fan, fbox, quad4, rgb, tri } from '../../../../../../../../pack
 import { beast, box, faces, figure, flat, kudu, mould, pick, plan, rect, rod, sides, skin, star, stairs, turn } from './indic.mjs';
 
 export const surfaces = {
-  stone: { slot: 'wall', graph: 'stone_sandstone', roughness: 0.95 },
+  stone: { slot: 'wall', graph: 'stone_sandstone_raw', roughness: 0.95 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.9 },
 };
-const RED = rgb('82564a'),
-  DEEP = rgb('5a3a30'),
-  RIB = rgb('94705c'),
-  RIBD = rgb('765546'),
-  MID = rgb('9c7f6a'),
-  MIDD = rgb('7c6151'),
+const RED = rgb('846154'),
+  DEEP = rgb('5a4037'),
+  RIB = rgb('957768'),
+  RIBD = rgb('765b4e'),
+  MID = rgb('9f8776'),
+  MIDD = rgb('7f695b'),
   TOP = rgb('a69080'),
   TOPD = rgb('856f60'),
-  HOLLOW = rgb('553c31'),
-  WALL = rgb('ae7f5b'),
-  WARM = rgb('b58860'),
-  DULL = rgb('a37454'),
+  HOLLOW = rgb('564138'),
+  WALL = rgb('ab8263'),
+  WARM = rgb('b28a68'),
+  DULL = rgb('9f775c'),
   PALE = rgb('cba67f'),
-  OCHRE = rgb('ba9160'),
-  ROSE = rgb('a0644a'),
-  SLAB = rgb('cbab8a'),
-  EAVE = rgb('b08c6c'),
+  OCHRE = rgb('b89368'),
+  ROSE = rgb('9b6b54'),
+  SLAB = rgb('c8ae93'),
+  EAVE = rgb('ae9077'),
   RECESS = rgb('5d4030'),
   FOOT = rgb('b59d84'),
   GREY = rgb('a89c90'),
@@ -49,7 +49,7 @@ const frame = (deg) => facade(T, [Math.cos(deg * RAD), -Math.sin(deg * RAD)]);
 /** Ribs round the tower: a middle one on each face, two beside it, a slim one in the hollow, one at each corner. */
 const RIBS = [];
 for (let q = 0; q < 4; q++)
-  for (const [a, w, r, kind] of [[0, 1.0, 4.9, 'middle'], [21.5, 0.72, 4.68, 'side'], [34, 0.18, 4.22, 'slim'], [45, 0.72, 4.8, 'corner'], [56, 0.18, 4.22, 'slim'], [68.5, 0.72, 4.68, 'side']]) RIBS.push({ a: q * 90 + a, w, r, kind, F: frame(q * 90 + a) });
+  for (const [a, w, r, kind] of [[0, 1.0, 4.9, 'middle'], [21.5, 0.72, 4.68, 'side'], [34, 0.18, 4.22, 'slim'], [45, 0.72, 4.52, 'corner'], [56, 0.18, 4.22, 'slim'], [68.5, 0.72, 4.68, 'side']]) RIBS.push({ a: q * 90 + a, w, r, kind, F: frame(q * 90 + a) });
 
 /** The plan of the ribbed wall moved out by o: two corners a rib and a hollow between neighbours. */
 function wallRing(o, deep = 0.55) {
@@ -141,13 +141,29 @@ function mini(out, F, u, y, w, r, h, d, [stone, groove]) {
 }
 
 /** Rows of [y, half-width, distance from the axis, shift]: corner ribs, side ribs drawing together under the upper disc, slim ribs. */
-const CORNER = [[6.9, 0.64, 4.62], [9.1, 0.62, 4.3], [10.4, 0.6, 4.1], [12, 0.57, 3.94], [13.4, 0.52, 3.68], [14.6, 0.46, 3.32], [15.3, 0.42, 2.98], [15.75, 0.36, 2.5]];
-const SIDE = [[6.9, 0.54, 4.42, 1.7], [8.8, 0.48, 4.22, 1.66], [10.2, 0.45, 4.04, 1.48], [11.6, 0.42, 3.82, 1.2], [12.95, 0.38, 3.55, 0.95]];
+const CORNER = [[6.9, 0.64, 4.36], [9.1, 0.62, 4.12], [10.4, 0.6, 3.99], [12, 0.57, 3.88], [13.4, 0.52, 3.68], [14.6, 0.46, 3.32], [15.3, 0.42, 2.98], [15.75, 0.36, 2.5]];
+const SIDE = [[6.9, 0.54, 4.56, 1.7], [8.8, 0.48, 4.42, 1.66], [10.2, 0.45, 4.24, 1.48], [11.6, 0.42, 4, 1.2], [12.95, 0.38, 3.68, 0.95]];
 const HIGH = [[10.6, 0.17, 3.86], [12.6, 0.2, 3.6], [14, 0.22, 3.32], [15.2, 0.2, 2.86], [15.75, 0.18, 2.4]];
 const SLIM_ROWS = [[6.9, 0.2, 4.2], [10, 0.19, 3.86], [13.4, 0.17, 3.42], [14.9, 0.15, 2.9], [15.7, 0.13, 2.36]];
 const BODY = [[6.6, 4.1], [8.6, 3.8], [10.4, 3.5], [12.2, 3.3], [13.6, 3.02], [14.7, 2.62], [15.5, 2.2], [16, 1.9]];
 
-function tower(out, d) {
+/** The tower is a little shallower from front to back than from side to side, up to where the ribs draw together. */
+function shallow(out) {
+  const depth = (y, z) => T[1] + (z - T[1]) * (0.93 + 0.07 * Math.max(0, Math.min(1, (y - 11.5) / 3.5))),
+    q = ([x, y, z]) => [x, y, depth(y, z)];
+  return {
+    addTriangle: (slot, _ref, p, _n, _uv, color) => tri(out, slot, ...p.map(q), color),
+    addQuad: (slot, _ref, p, _n, _uv, color) => quad4(out, slot, ...p.map(q), color),
+    addConvexPolygon: (slot, _ref, p, _n, _uv, color) => fan(out, slot, p.map(q), color),
+    addCap: (slot, ref, ring, holes, height, ...rest) => {
+      const at = ([x, z]) => [x, depth(height(x, z), z)];
+      return out.addCap(slot, ref, ring.map(at), holes.map((h) => h.map(at)), height, ...rest);
+    },
+  };
+}
+
+function tower(full, d) {
+  const out = shallow(full);
   const ring = d < 2 ? farRing : wallRing;
   // Low plinth, base mouldings, a wall of two storeys and the heavy rolls that carry the spire.
   const base = d < 2 ? farRing : (o) => wallRing(o, 0.2);
@@ -166,6 +182,7 @@ function tower(out, d) {
     RED,
     d < 2 ? RED : DEEP,
   );
+  if (d > 1) star(out, 'stone', ring(pick(d, 0, 0, 0.2, 0.22)), T, pick(d, 0, 0, 5.98, 5.96), RED);
   mould2(out, ring, pick(d, [[0, 5.9], [0, 7]], [[0.1, 5.8], [0.12, 6.9], [-0.1, 7]], [[0.06, 5.96], [0.2, 6.14], [0.06, 6.3], [0.22, 6.48], [0.06, 6.64], [0.2, 6.8], [0, 6.98]], [[0.04, 5.96], [0.19, 6.06], [0.17, 6.24], [0.02, 6.32], [0.2, 6.42], [0.19, 6.58], [0.02, 6.68], [0.17, 6.77], [0.16, 6.9], [0, 6.98]]), RIBD, d < 2 ? RIBD : HOLLOW);
   star(out, 'stone', ring(pick(d, 0, -0.1, 0, 0)), T, pick(d, 7, 7, 6.98, 6.98), RIBD);
   // The body behind the ribs.
@@ -184,7 +201,7 @@ function tower(out, d) {
         const [, w, r] = pointAt(CORNER, y);
         cushion(out, F, y, r - w * 0.7, w * 1.16, d === 3 ? 0.2 : 0.3, 6, d, tone(y));
       }
-      mini(out, F, 0, 6.95, 0.74, 4.92, 2.5, d, [RIB, RIBD]);
+      mini(out, F, 0, 6.95, 0.74, 4.64, 2.5, d, [RIB, RIBD]);
     } else if (kind === 'side') {
       // These stand square to their face and lean in under its great disc.
       const s = a % 90 < 45 ? 1 : -1,
@@ -222,7 +239,7 @@ function mould2(out, ring, rows, color, dark = color) {
 /** The middle of a face: two half-spires leaning on the tower, one over the other, and the rib that runs to the top. */
 function middle(out, F, d, front, climb) {
   climb([[12.8, 0.74, 3.4], [14, 0.68, 3.26], [15, 0.62, 3.0], [15.55, 0.56, 2.86], [15.82, 0.44, 2.66]], 8, 0.03);
-  climb([[9.2, 0.82, 4.16], [11, 0.72, 3.94], [12.3, 0.6, 3.72], [12.95, 0.5, 3.5]], 11, 0.035);
+  climb([[9.2, 0.82, 4.76], [10.4, 0.76, 4.66], [11, 0.72, 4.53], [12, 0.63, 4.34], [12.6, 0.56, 4.18], [12.95, 0.5, 3.96]], 11, 0.035);
   const C = d < 2 ? 1 : d;
   cushion(out, F, 12.92, 2.74, 1.3, 0.5, d === 3 ? 13 : 7, C, [TOP, TOPD]);
   const stand = (c, y, r, h) => {
@@ -232,16 +249,16 @@ function middle(out, F, d, front, climb) {
   if (d > 1) stand(3.52, 13.38, 0.22, 0.75);
   if (!front) {
     // The lower half-spire, wide and bold, on its own wall panel.
-    const low = [[5.95, 1.06, 5.06], [6.9, 1.08, 5.06], [8.1, 0.98, 4.9], [9.2, 0.82, 4.6], [9.72, 0.64, 4.34]];
+    const low = [[5.95, 1.06, 5.06], [6.9, 1.08, 5.06], [8.1, 0.98, 4.98], [9.2, 0.82, 4.78], [9.72, 0.64, 4.56]];
     climb(low, 11, 0.04, d === 3 ? FLUTED : FACET);
-    cushion(out, F, 9.7, 3.86, 0.88, 0.34, d === 3 ? 10 : 6, C, [RIB, RIBD]);
+    cushion(out, F, 9.7, 4.16, 0.88, 0.34, d === 3 ? 10 : 6, C, [RIB, RIBD]);
     if (d > 1) {
-      stand(4.2, 10.04, 0.18, 0.62);
+      stand(4.78, 10.04, 0.16, 0.6);
     }
   }
   if (d < 2) return;
   // A squatting lion under the great disc.
-  lionUp(out, F, 0, 15.78, 0.98, 2.62, d, TOP);
+  lionUp(out, F, 0, 15.78, 0.82, 2.54, d, TOP);
 }
 
 /** A lion sitting up, facing out: used under the crown. */
@@ -301,7 +318,7 @@ function carving(out, d) {
 function crown(out, d) {
   turn(out, 'stone', T, [[15.9, 2.0], [16.45, 1.85]], pick(d, 8, 12, 16, 24), TOPD);
   const ribs = pick(d, 10, 16, 24, 48),
-    prof = pick(d, [[16.05, 1.9], [16.75, 2.44], [17.3, 1.8]], [[16.05, 1.9], [16.6, 2.42], [17.0, 2.36], [17.3, 1.8]], [[16.16, 1.85], [16.36, 2.24], [16.66, 2.44], [17.0, 2.36], [17.26, 1.95]], [[16.16, 1.8], [16.24, 2.08], [16.42, 2.32], [16.66, 2.44], [16.9, 2.42], [17.1, 2.26], [17.26, 1.96]]);
+    prof = pick(d, [[16.05, 1.9], [16.75, 2.44], [17.3, 1.8]], [[16.05, 1.9], [16.6, 2.42], [17.0, 2.36], [17.3, 1.8]], [[16.16, 1.85], [16.36, 2.24], [16.66, 2.44], [16.96, 2.33], [17.18, 1.92]], [[16.16, 1.8], [16.24, 2.08], [16.42, 2.32], [16.66, 2.44], [16.86, 2.4], [17.04, 2.22], [17.18, 1.92]]);
   if (d < 2) turn(out, 'stone', T, prof, ribs, TOPD, { capBottom: true });
   else {
     const m = ribs * 2;
@@ -312,9 +329,9 @@ function crown(out, d) {
     };
     for (let j = 0; j + 1 < prof.length; j++) for (let i = 0; i < m; i++) quad4(out, 'stone', P(prof[j], i + 1), P(prof[j], i), P(prof[j + 1], i), P(prof[j + 1], i + 1), (i >> 1) % 2 ? TOPD : TOP);
   }
-  turn(out, 'stone', T, d < 2 ? [[17.25, 1.85], [17.62, 0.3]] : [[17.22, 1.98], [17.34, 1.94], [17.36, 1.75], [17.5, 1.2], [17.62, 0.5], [17.66, 0.3]], pick(d, 8, 12, 20, 32), TOP);
-  if (d < 2) return turn(out, 'stone', T, [[17.55, 0.22], [18.2, 0.42], [18.6, 0.3], [19.1, 0]], pick(d, 4, 6), GREY);
-  turn(out, 'stone', T, [[17.6, 0.34], [17.72, 0.26], [17.8, 0.3], [17.98, 0.42], [18.2, 0.46], [18.42, 0.38], [18.5, 0.2], [18.58, 0.18], [18.62, 0.32], [18.74, 0.3], [18.78, 0.12], [18.94, 0.12], [19.08, 0]], d === 3 ? 18 : 10, GREY);
+  turn(out, 'stone', T, d < 2 ? [[17.25, 1.85], [17.54, 0.3]] : [[17.14, 1.94], [17.24, 1.88], [17.28, 1.66], [17.36, 1.2], [17.44, 0.6], [17.5, 0.3]], pick(d, 8, 12, 20, 32), TOP);
+  if (d < 2) return turn(out, 'stone', T, [[17.48, 0.22], [18.2, 0.42], [18.6, 0.3], [19.1, 0]], pick(d, 4, 6), GREY);
+  turn(out, 'stone', T, [[17.42, 0.34], [17.68, 0.26], [17.8, 0.3], [17.98, 0.42], [18.2, 0.46], [18.42, 0.38], [18.5, 0.2], [18.58, 0.18], [18.62, 0.32], [18.74, 0.3], [18.78, 0.12], [18.94, 0.12], [19.08, 0]], d === 3 ? 18 : 10, GREY);
 }
 
 /** The stepped block over the joint between tower and hall, with miniature towers along its front. */
@@ -448,8 +465,8 @@ function lion(out, F, y, l, d) {
 }
 
 /** A bay of the hall under its own eaves and the stepped block that carries a lion. `e` is its depth from the axis. */
-function porch(out, F, d, door) {
-  const [w, e, y] = door ? [1.95, 5.42, 4.93] : [2.0, 5.2, 4.55];
+function porch(out, F, d, door, seat = true) {
+  const [w, e, y] = door ? [1.95, 5.42, 4.93] : [2.0, 5.76, 4.55];
   // Walls either side of the opening, lintel and eave slab.
   const o = door ? 0.95 : 0.88;
   for (const s of [-1, 1]) fbox(out, 'stone', F, s > 0 ? o : -w + 0.35, s > 0 ? w - 0.35 : -o, 0.9, y, 4.6, e - (door ? 0.25 : 0.1), WALL);
@@ -484,7 +501,8 @@ function porch(out, F, d, door) {
       figure(out, 'stone', F, 0, b + 0.3 * k, 0.42, front + 0.05, PALE, d, 0.16);
     }
   }
-  if (d) {
+  // The south bay has lost its lion: only the block is left.
+  if (d && seat) {
     const [ox, , oz] = F.P(0, 0, front - 0.72),
       [nx, , nz] = F.P(0, 0, front - 0.72 + 1);
     lion(out, facade([ox, oz], [nx - ox, nz - oz]), top, 1.3, d);
@@ -513,11 +531,11 @@ function porch(out, F, d, door) {
     return;
   }
   // The window: five turned balusters in front of the dark.
-  flat(out, 'dark', F, -o, o, 1.7, 3.22, 4.92, DARK);
+  flat(out, 'dark', F, -o, o, 1.7, 3.22, e - 0.28, DARK);
   fbox(out, 'stone', F, -o - 0.1, o + 0.1, 0.9, 1.72, 4.5, e - 0.12, WALL);
   if (d < 2) return;
   for (let i = -2; i <= 2; i++) {
-    const c = F.P(i * 0.36, 0, 5.04);
+    const c = F.P(i * 0.36, 0, e - 0.16);
     turn(out, 'stone', [c[0], c[2]], d === 3 ? [[1.7, 0.13], [1.86, 0.13], [1.9, 0.08], [2.02, 0.12], [2.14, 0.07], [2.2, 0.115], [2.62, 0.1], [2.68, 0.07], [2.74, 0.13], [2.84, 0.13], [2.88, 0.1], [3.2, 0.12]] : [[1.7, 0.12], [2.3, 0.08], [3.2, 0.12]], d === 3 ? 8 : 4, ROSE);
   }
 }
@@ -549,7 +567,7 @@ function hall(out, d) {
   const S = sides(H, 0);
   porch(out, S[0], d, true);
   porch(out, S[1], d, false);
-  porch(out, S[3], d, false);
+  porch(out, S[3], d, false, false);
   platform(out, d);
 }
 
@@ -558,7 +576,8 @@ function platform(out, d) {
   const [x, z] = H;
   const lift = (h, y, color) => {
     const r = rect(x - h, z - 5.0, x + h, z + h);
-    box(out, 'stone', x - h, -1.2, z - 5.0, x + h, y, z + h, color);
+    // Their back faces stand a little apart: three looks on one plane would be taken apart, and leave slits.
+    box(out, 'stone', x - h, -1.2, z - 5.0 - (h - 5.62) * 0.2, x + h, y, z + h, color);
     return r;
   };
   if (d < 2) lift(5.75, 1.16, FOOT);
@@ -579,9 +598,11 @@ function platform(out, d) {
   // Stair of five steps between stepped side blocks.
   const F = facade([0, z], [1, 0]);
   fbox(out, 'stone', F, -2.1, 2.1, -1.2, 1.16, 5, 6.5, FOOT);
-  if (d < 2) return fbox(out, 'stone', F, -1.9, 1.9, -1.2, 0.6, 6.4, 7.7, EAVE);
-  stairs(out, 'stone', F, -1.3, 1.3, 0, 1.16, 6.45, 8.0, 5, FOOT, -0.8);
-  for (const s of [-1, 1]) for (const [a, b, y, c] of [[6.4, 6.95, 0.94, PALE], [6.9, 7.45, 0.64, EAVE], [7.4, 7.95, 0.34, PALE]]) fbox(out, 'stone', F, s > 0 ? 1.28 : -1.95, s > 0 ? 1.95 : -1.28, -0.8, y, a, b, c);
+  // It steps out under the two side bays.
+  for (const [k, E] of sides(H, 0).entries()) if (k % 2) for (const [w, y, e, c] of d < 2 ? [[2.3, 1.14, 6.4, FOOT]] : [[2.2, 1.14, 6.34, FOOT], [2.4, 0.6, 6.62, EAVE]]) fbox(out, 'stone', E, -w, w, -1.2, y, 5, e, c);
+  if (d < 2) return fbox(out, 'stone', F, -1.9, 1.9, -1.2, 0.6, 6.4, 8.1, EAVE);
+  stairs(out, 'stone', F, -1.3, 1.3, 0, 1.16, 6.45, 8.5, 5, FOOT, -0.8);
+  for (const s of [-1, 1]) for (const [a, b, y, c, w] of [[6.4, 7.12, 0.94, PALE, 0], [7.07, 7.82, 0.64, EAVE, 0.02], [7.77, 8.46, 0.34, PALE, 0]]) fbox(out, 'stone', F, s > 0 ? 1.28 - w : w - 1.95, s > 0 ? 1.95 - w : w - 1.28, -0.8, y, a, b, c);
 }
 
 function draw(out, d) {

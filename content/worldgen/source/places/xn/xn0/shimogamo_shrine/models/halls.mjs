@@ -16,7 +16,7 @@ export function kit(P) {
     [WS, WC] = P.wall,
     [SS, SC, ST] = P.stone,
     [DS, DC] = P.dark;
-  const look = (wall, more) => ({ color: TILE, edge: EDGE, hipColor: HIP, under: P.under, wall, thick: 0.4, rafters: 0.6, fascia: P.fascia ?? null, face: P.gable ?? P.wall, board: P.board ?? PC, boardSlot: P.boardSlot ?? null, beams: P.post, ornament: P.ornament ?? PC, ...more });
+  const look = (wall, more) => ({ color: TILE, edge: EDGE, hipColor: HIP, under: P.under, wall, thick: 0.4, rafters: 0.6, fascia: P.fascia ?? null, face: P.gable ?? P.wall, board: P.board ?? PC, boardSlot: P.boardSlot ?? null, beams: P.post, grille: P.grille ?? null, ornament: P.ornament ?? PC, ...more });
   const top = (out, f, half, y, h, w, detail, more) => ridge(out, f, half, y, h, w, detail, { slot: ROOF, color: P.ridge[0], cap: P.ridge[1], pale: P.ridge[2], ...P.crest, ...more });
 
   /** What fills one bay between two posts, by kind. */
@@ -42,6 +42,18 @@ export function kit(P) {
       return;
     }
     flat(out, WS, S, a, b, y0, y1, 0.02, WC);
+    if (kind === 'koshi') {
+      // Dark boards with an upright lattice in the middle, white plaster above.
+      flat(out, DS, S, a, b, y0, Y(0.7), 0.04, DC);
+      if (detail === 3) {
+        const u0 = a + w * 0.18,
+          u1 = b - w * 0.18,
+          n = Math.max(4, Math.round((u1 - u0) / 0.16));
+        for (let i = 0; i <= n; i++) flat(out, 'paint', S, u0 + ((u1 - u0) * i) / n - 0.025, u0 + ((u1 - u0) * i) / n + 0.025, Y(0.32), Y(0.68), 0.07, P.bars);
+      }
+      return slab(out, PS, S, a, b, Y(0.69), Y(0.75), 0.02, 0.12, PC, { ends: false, bottom: false });
+    }
+    if (kind === 'panel') return slab(out, PS, S, a, b, Y(0.7), Y(0.77), 0.02, 0.1, PC, { ends: false, bottom: false });
     if (kind === 'window') {
       // Upright green bars in the middle of a white wall.
       const u0 = a + w * 0.16,
@@ -60,7 +72,8 @@ export function kit(P) {
       kind = (i) => (typeof kinds === 'function' ? kinds(i, n) : kinds);
     if (detail === 1) {
       const k = kind(n >> 1);
-      if (k === 'window' || k === 'shutter') flat(out, DS, S, u0 + w * 0.3, u1 - w * 0.3, y0 + (y1 - y0) * 0.3, y0 + (y1 - y0) * 0.74, 0.08, DC);
+      if (k === 'koshi') flat(out, DS, S, u0, u1, y0, y0 + (y1 - y0) * 0.72, 0.08, DC);
+      else if (k === 'window' || k === 'shutter') flat(out, DS, S, u0 + w * 0.3, u1 - w * 0.3, y0 + (y1 - y0) * 0.3, y0 + (y1 - y0) * 0.74, 0.08, DC);
       else if (k === 'door') flat(out, P.door[0], S, u0, u1, y0, y0 + (y1 - y0) * 0.8, 0.08, P.door[1]);
       flat(out, PS, S, u0, u1, y1 - 0.4, y1, 0.12, PC);
       return;
@@ -75,12 +88,12 @@ export function kit(P) {
     }
     for (let i = 0; i <= n; i++) {
       const u = u0 + w * i;
-      if (detail === 2) flat(out, PS, S, u - width / 2, u + width / 2, y0, y1, 0.14, PC);
+      if (detail === 2) flat(out, PS, S, u - Math.max(width / 2, i ? 0 : 0.14), u + Math.max(width / 2, i < n ? 0 : 0.14), y0, y1, 0.14, PC);
       else slab(out, PS, S, u - width / 2, u + width / 2, y0, y1, 0, width * 0.55, PC, { bottom: false, top: false });
     }
-    slab(out, PS, S, u0 - 0.1, u1 + 0.1, y1 - 0.3, y1, 0, 0.24, PC, { bottom: detail === 3, top: false, ends: detail > 2 });
+    slab(out, PS, S, u0 - 0.24, u1 + 0.24, y1 - 0.3, y1, 0, 0.24, PC, { bottom: detail === 3, top: false, ends: detail > 2 });
     if (mid && detail > 1) slab(out, PS, S, u0, u1, y0 + (y1 - y0) * mid, y0 + (y1 - y0) * mid + 0.24, 0, 0.2, PC, { bottom: detail === 3, ends: false });
-    if (sill) slab(out, PS, S, u0 - 0.1, u1 + 0.1, y0, y0 + 0.24, 0, 0.22, PC, { bottom: false, ends: false });
+    if (sill) slab(out, PS, S, u0 - 0.22, u1 + 0.22, y0, y0 + 0.24, 0, 0.22, PC, { bottom: false, ends: false });
   }
   /** Four walls of bays round a closed core. `kinds` gives front, +X side, back and -X side. */
   function walls(out, f, X, Z, y0, y1, yTop, nx, nz, kinds, detail, more = {}) {
@@ -185,5 +198,5 @@ export function kit(P) {
     box(out, PS, f, [-X, y0, -Z], [X, yE + 0.2, Z], wall, { top: false });
     for (let k = 0; k < 4; k++) skin(out, ROOF, f, slopeRows(k, { hx, hz, tx: r, tz: 0, yE, yT: yR, sag: 0, lift: 0 }, 1, 1), TILE);
   }
-  return { P, roof: ROOF, crest: P.crest ?? {}, look, top, panel, run, walls, arms, base, gallery, finial, stairs, far };
+  return { P, roof: ROOF, farWall: P.farWall ?? PC, crest: P.crest ?? {}, look, top, panel, run, walls, arms, base, gallery, finial, stairs, far };
 }

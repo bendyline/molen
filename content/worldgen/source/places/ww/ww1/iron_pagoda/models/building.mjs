@@ -1,9 +1,11 @@
 /**
  * The Iron Pagoda of Kaifeng (Youguo Temple, 1049): an octagonal brick tower of thirteen storeys faced with brown
- * glazed tiles, each storey ending in rows of tile brackets and a short upturned eave, on a tall moulded foot.
+ * glazed tiles, each storey ending in two rows of tile brackets and a short upturned eave with the ledge of the next
+ * storey on brackets of its own behind it, on a tall moulded foot.
  *
  * Frame (footprint.json): origin on the axis, +X east, +Z south; Y = 0 is the ground at the foot. Heights and widths of
- * the storeys are scaled by the published 56.88 m from a photograph down the avenue and one from the southeast.
+ * the storeys are scaled by the published 56.88 m from a photograph down the avenue and one from a corner, whose solved
+ * camera also gives the ground (at the foot of the railing), the ledges and the bands of brackets.
  * The eight equal sides are drawn from one description: side k, distance u along it, distance a from the axis.
  * Levels: 0 skyline, 1 district, 2 street, 3 closeup.
  */
@@ -29,6 +31,8 @@ const WALL = rgb('866855'),
   HOLLOW = rgb('4a2d23'),
   BRACKET = rgb('94755f'),
   BRACKET2 = rgb('7f5f4c'),
+  // The worn ends of the brackets read pale from the ground.
+  TIP = rgb('ab917b'),
   UNDER = rgb('5b4434'),
   RAFTER = rgb('8d7259'),
   TILE = rgb('7c5a46'),
@@ -75,20 +79,24 @@ function stud(out, slot, F, u0, u1, y0, y1, a0, a1, color, { top = false, bottom
 
 /** Thirteen storeys: wall `a`, eave `e` at mid side (its corners `x` further out) and the height `y` of the eave. */
 const STOREYS = [
-  { a: 5.2, e: 5.85, y: 6.2 },
-  { a: 5.02, e: 5.7, y: 11.05 },
-  { a: 4.88, e: 5.52, y: 15.68 },
-  { a: 4.72, e: 5.36, y: 20.14 },
-  { a: 4.55, e: 5.12, y: 24.3 },
-  { a: 4.37, e: 4.94, y: 28.7 },
-  { a: 4.18, e: 4.72, y: 32.55 },
-  { a: 3.97, e: 4.46, y: 36.43 },
-  { a: 3.75, e: 4.23, y: 40.06 },
-  { a: 3.57, e: 4.07, y: 43.48 },
-  { a: 3.38, e: 3.84, y: 46.6 },
-  { a: 3.2, e: 3.63, y: 49.58 },
-  { a: 3.02, e: 3.47, y: 52.15 },
+  { a: 5.12, e: 5.76, y: 6.99 },
+  { a: 4.94, e: 5.61, y: 11.76 },
+  { a: 4.8, e: 5.43, y: 16.31 },
+  { a: 4.65, e: 5.28, y: 20.7 },
+  { a: 4.48, e: 5.04, y: 24.8 },
+  { a: 4.3, e: 4.86, y: 29.13 },
+  { a: 4.11, e: 4.65, y: 32.92 },
+  { a: 3.91, e: 4.39, y: 36.73 },
+  { a: 3.69, e: 4.16, y: 40.31 },
+  { a: 3.51, e: 4.01, y: 43.67 },
+  { a: 3.33, e: 3.78, y: 46.74 },
+  { a: 3.15, e: 3.57, y: 49.67 },
+  { a: 2.97, e: 3.41, y: 52.2 },
 ];
+/** The ledge of each storey: its top above the eave below and how far it stands out; the last ones have none. */
+const LEDGES = [null, [1.31, 0.42], [1.25, 0.42], [1.26, 0.42], [1.26, 0.42], [1.34, 0.42], [1.1, 0.4], [0.9, 0.36], [0.76, 0.32], [0.7, 0.3], [0.62, 0.24]];
+/** How far the roof of the storey below climbs above its eave. */
+const RISE = [0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.44, 0.4, 0.34, 0.32, 0.34, 0.42, 0.42];
 const LIFT = 0.28,
   OUT = 0.24;
 
@@ -122,7 +130,7 @@ function eave(out, { e, y, top, wall, sag = 0.05 }, detail) {
       quad4(out, 'brick', inner[i], inner[i + 1], low[i + 1], low[i], UNDER);
     }
     if (detail < 2) continue;
-    const n = Math.round((2 * e * T) / pick(detail, 0, 0, 0.62, 0.31)),
+    const n = Math.round((2 * e * T) / pick(detail, 0, 0, 0.7, 0.31)),
       w = pick(detail, 0, 0, 0.12, 0.062),
       steps = top.a < 2 ? rows : 1;
     for (let i = 0; i < n; i++) {
@@ -148,7 +156,7 @@ function eave(out, { e, y, top, wall, sag = 0.05 }, detail) {
     }
     if (detail === 3) {
       // Two rows of tile rafters, read as pale strips under the edge.
-      const m = Math.round((2 * e * T) / 0.36),
+      const m = Math.round((2 * e * T) / 0.42),
         half = wall.a * T;
       for (let i = 0; i < m; i++) {
         const t0 = ((i + 0.22) / m) * 2 - 1,
@@ -191,28 +199,45 @@ function eave(out, { e, y, top, wall, sag = 0.05 }, detail) {
   }
 }
 
-/** A band of tile brackets leaning out from (a, y0) to (a + reach, y1). */
-function brackets(out, { a, y0, y1, reach, n }, detail) {
-  const back = a + reach * 0.35;
+/** A band of tile brackets leaning out from (a, y0) to (a + reach, y1): `rows` tiers of heads, one over the other. */
+function brackets(out, { a, y0, y1, reach, n, rows = 2, lift = 0 }, detail) {
+  const h = y1 - y0,
+    half = a * T;
   if (detail < 2) {
     belt(out, 'brick', a, y0, a + reach, y1, detail ? rgb('6a4a3a') : HOLLOW);
     return;
   }
-  belt(out, 'brick', a, y0, back, y1, HOLLOW);
-  belt(out, 'brick', back, y1, a + reach + 0.02, y1, UNDER);
-  belt(out, 'brick', a + 0.1, y1 - 0.05, a + 0.1, y1 + 0.1, HOLLOW);
-  const h = y1 - y0,
-    half = a * T;
+  const at = (t) => a + reach * 0.62 * t;
+  belt(out, 'brick', a, y0, at(1), y1, HOLLOW);
+  belt(out, 'brick', at(1), y1, a + reach, y1, UNDER);
+  // Closes the slit up to the ledge or the eave above, which climbs toward its corners.
+  const w = (a + reach) * T;
+  for (const F of SIDES)
+    for (const [t0, t1, c0, c1] of [[-1, -0.65, lift, 0], [-0.65, 0.65, 0, 0], [0.65, 1, 0, lift]])
+      quad4(out, 'brick', F.P(t0 * w, y1, a + reach), F.P(t1 * w, y1, a + reach), F.P(t1 * w, y1 + 0.1 + c1, a + reach), F.P(t0 * w, y1 + 0.1 + c0, a + reach), UNDER);
+  if (detail === 2) {
+    for (const F of SIDES)
+      for (let i = 0; i < n; i++) {
+        const u = -half + ((i + 0.5) / n) * 2 * half,
+          w = 0.15;
+        quad4(out, 'panel', F.P(u - w * 0.5, y0, a + 0.03), F.P(u + w * 0.5, y0, a + 0.03), F.P(u + w, y1, a + reach), F.P(u - w, y1, a + reach), BRACKET);
+      }
+    return;
+  }
   for (const F of SIDES)
     for (let i = 0; i < n; i++) {
       const u = -half + ((i + 0.5) / n) * 2 * half;
-      if (detail === 2) {
-        const w = 0.16;
-        quad4(out, 'panel', F.P(u - w * 0.5, y0, a + 0.02), F.P(u + w * 0.5, y0, a + 0.02), F.P(u + w, y1, a + reach), F.P(u - w, y1, a + reach), BRACKET);
-        continue;
+      for (let j = 0; j < rows; j++) {
+        // A narrow arm leaning out, and the block it carries.
+        const b = y0 + (h * j) / rows,
+          t = y0 + (h * (j + 1)) / rows,
+          front = a + reach * (rows === 1 ? 1 : j ? 1 : 0.62),
+          m = t - Math.min(0.24, (t - b) * 0.45),
+          foot = at(j / rows) + 0.02;
+        quad4(out, 'panel', F.P(u - 0.07, b, foot), F.P(u + 0.07, b, foot), F.P(u + 0.07, m, front - 0.06), F.P(u - 0.07, m, front - 0.06), BRACKET2);
+        stud(out, 'panel', F, u - 0.14, u + 0.14, m, t, at((j + 0.6) / rows), front, BRACKET);
+        pane(out, 'panel', F, u - 0.11, u + 0.11, m + 0.03, t - 0.04, front + 0.015, TIP);
       }
-      stud(out, 'panel', F, u - 0.08, u + 0.08, y0, y0 + h * 0.76, a, a + reach * 0.6, BRACKET2);
-      stud(out, 'panel', F, u - 0.155, u + 0.155, y0 + h * 0.6, y1, a, a + reach, BRACKET);
     }
   for (const F of CORNERS) stud(out, 'panel', F, -0.1, 0.1, y0 + h * 0.4, y1, a, (a + reach) / C, BRACKET);
 }
@@ -264,50 +289,53 @@ function niche(out, k, storey, { a, y, w, h }, detail) {
 /** The moulded foot: bands of panels between ledges, a pointed doorway on each main side. */
 function foot(out, detail) {
   const bands = [
-    [0, 1.95, 5.33, 1.95, 2.1, 5.5],
-    [2.1, 2.36, 5.36, 2.36, 2.5, 5.54],
-    [2.5, 2.95, 5.44, 2.95, 3.08, 5.53],
-    [3.08, 3.32, 5.35, 3.32, 3.42, 5.46],
-    [3.42, 3.72, 5.32, 3.72, 3.85, 5.42],
-    [3.85, 4.18, 5.27, 4.18, 4.3, 5.35],
+    [0, 2.07, 5.25, 2.07, 2.21, 5.36],
+    [2.21, 2.46, 5.28, 2.46, 2.56, 5.41],
+    [2.56, 2.74, 5.32, 2.74, 2.87, 5.47],
+    [2.87, 3.33, 5.36, 3.33, 3.44, 5.46],
+    [3.44, 3.69, 5.3, 3.69, 3.8, 5.41],
+    [3.8, 4.05, 5.24, 4.05, 4.16, 5.35],
+    [4.16, 4.51, 5.19, 4.51, 4.63, 5.28],
   ];
   if (detail < 2) {
-    belt(out, 'brick', 5.45, -2, 5.45, 3.1, rgb('805a4d'));
-    belt(out, 'brick', 5.45, 3.1, 5.2, 4.3, rgb('805a4d'));
+    belt(out, 'brick', 5.4, -2, 5.4, 3.4, rgb('805a4d'));
+    belt(out, 'brick', 5.4, 3.4, 5.14, 4.63, rgb('805a4d'));
   }
   bands.forEach(([y0, y1, a, l0, l1, e], i) => {
     if (detail < 2) return;
-    belt(out, 'brick', a, i ? y0 : -2, a, y1, i === 2 ? RUST[1] : JOINT);
-    course(out, 'brick', e, l0, l1, a, bands[i + 1]?.[2] ?? 5.2, LEDGE);
+    belt(out, 'brick', a, i ? y0 : -2, a, y1, i === 3 ? RUST[1] : JOINT);
+    course(out, 'brick', e, l0, l1, a, bands[i + 1]?.[2] ?? 5.12, LEDGE);
     for (let k = 0; k < N; k++)
-      panels(out, k, i, { a, half: a * T - 0.1, y0, y1, cols: i === 2 ? 9 : i ? 13 : 10, rows: i ? 1 : 4, glazes: i === 2 ? RUST : [...RUST, GLAZE[3], GLAZE[7]], skip: i || k % 2 ? null : { w: 0.42, y: 1.62 } }, detail);
+      panels(out, k, i, { a, half: a * T - 0.1, y0, y1, cols: i === 3 ? 10 : i ? 13 : 10, rows: i ? 1 : 5, glazes: i === 3 ? RUST : [...RUST, GLAZE[3], GLAZE[7]], skip: i || k % 2 ? null : { w: 0.4, y: 1.79 } }, detail);
   });
   for (const k of [0, 2, 4, 6]) {
     const F = SIDES[k],
-      a = detail < 2 ? 5.45 : 5.33;
-    if (detail < 2) pane(out, 'dark', F, -0.42, 0.42, 0, 1.4, a + 0.05, DARK);
-    else fan(out, 'dark', [[-0.42, 0], [0.42, 0], [0.42, 1.05], [0.22, 1.32], [0, 1.58], [-0.22, 1.32], [-0.42, 1.05]].map(([u, v]) => F.P(u, v, a + 0.05)), DARK);
+      a = detail < 2 ? 5.4 : 5.25;
+    if (detail < 2) pane(out, 'dark', F, -0.36, 0.36, 0, 1.6, a + 0.05, DARK);
+    else fan(out, 'dark', [[-0.36, 0], [0.36, 0], [0.36, 1.28], [0.19, 1.53], [0, 1.76], [-0.19, 1.53], [-0.36, 1.28]].map(([u, v]) => F.P(u, v, a + 0.05)), DARK);
   }
 }
 
 function storey(out, i, detail) {
   const s = STOREYS[i],
     below = STOREYS[i - 1],
-    roofY = below ? below.y + (i < 6 ? 0.52 : 0.44) : 4.3,
-    band = i < 9 ? 1.2 : 1.1,
-    head = s.y - band - 0.12;
-  let floor = roofY;
-  if (below && i < 6) {
-    // A balcony on its own brackets, up to the sixth storey.
-    const ledge = s.a + 0.42;
-    belt(out, 'brick', s.a + 0.06, roofY - 0.2, s.a + 0.06, roofY, LEDGE);
-    brackets(out, { a: s.a + 0.06, y0: roofY, y1: roofY + 0.86, reach: 0.32, n: 7 }, detail);
-    course(out, 'brick', ledge, roofY + 0.86, roofY + 1.02, s.a + 0.38, s.a, LEDGE);
-    floor = roofY + 1.02;
-  } else if (below && i < 8) {
-    course(out, 'brick', s.a + 0.2, roofY - 0.05, roofY + 0.2, s.a, s.a, LEDGE);
-    floor = roofY + 0.2;
-  } else if (below) floor = roofY - 0.1;
+    roofY = below ? below.y + RISE[i] : 4.63,
+    band = i ? 1.48 : 1.3,
+    head = s.y - band,
+    [rise, stands] = LEDGES[i] ?? [0, 0];
+  let floor = roofY - (below ? 0.1 : 0);
+  if (rise) {
+    // A ledge on its own brackets: two rows low down, one higher up, none on the eleventh storey.
+    const ledge = s.a + stands,
+      top = below.y + rise,
+      under = top - 0.15;
+    if (i < 10) {
+      belt(out, 'brick', s.a + 0.06, roofY - 0.2, s.a + 0.06, roofY, LEDGE);
+      brackets(out, { a: s.a + 0.06, y0: roofY, y1: under, reach: stands - 0.1, n: i < 5 ? 7 : 6, rows: i < 6 ? 2 : 1 }, detail);
+      course(out, 'brick', ledge, under, top, s.a + stands - 0.04, s.a, LEDGE);
+    } else course(out, 'brick', ledge, roofY - 0.05, top, s.a, s.a, LEDGE);
+    floor = top;
+  }
   belt(out, 'brick', s.a, floor, s.a, head, detail > 2 ? JOINT : WALL);
   const half = s.a * T,
     h = head - floor;
@@ -324,9 +352,11 @@ function storey(out, i, detail) {
       lathe(out, 'panel', [p[0], p[2]], [[floor, 0.12, 0.12], [head, 0.12, 0.12]], pick(detail, 0, 0, 4, 7), SHAFT, { capTop: false });
     }
   }
-  brackets(out, { a: s.a, y0: head, y1: s.y - 0.24, reach: s.e - s.a - 0.18, n: i < 5 ? 7 : i < 10 ? 6 : 5 }, detail);
+  // A pale course under the brackets.
+  if (detail === 3) course(out, 'brick', s.a + 0.07, head - 0.12, head, s.a, s.a, SHAFT);
+  brackets(out, { a: s.a, y0: head, y1: s.y - 0.24, reach: s.e - s.a - 0.18, lift: 0.18, n: i < 5 ? 7 : i < 10 ? 6 : 5 }, detail);
   const next = STOREYS[i + 1];
-  eave(out, { e: s.e, y: s.y, top: next ? { a: next.a + (i + 1 < 6 ? 0.06 : 0), y: s.y + (i + 1 < 6 ? 0.52 : 0.44) } : { a: 1.02, y: 54.75 }, wall: { a: s.a + 0.12, y: s.y - 0.22 }, sag: next ? 0.05 : 0.12 }, detail);
+  eave(out, { e: s.e, y: s.y, top: next ? { a: next.a + (i + 1 < 10 ? 0.06 : 0), y: s.y + RISE[i + 1] } : { a: 1.02, y: 54.8 }, wall: { a: s.a + 0.12, y: s.y - 0.22 }, sag: next ? 0.05 : 0.12 }, detail);
 }
 
 function crown(out, detail) {
@@ -343,7 +373,7 @@ function crown(out, detail) {
   // Chains from the ball to the corners.
   for (const F of CORNERS) {
     const a = F.P(0, 56.45, 0.45),
-      b = F.P(0, 52.95, 3.1);
+      b = F.P(0, 53, 3.05);
     for (const s of [1, -1]) quad4(out, 'bronze', ...[[b, -s], [b, s], [a, s], [a, -s]].map(([p, d]) => [p[0] + F.along[0] * 0.02 * d, p[1], p[2] + F.along[1] * 0.02 * d]), DARK);
   }
 }
@@ -355,14 +385,14 @@ function build(out, detail) {
 }
 
 function skyline(out) {
-  belt(out, 'brick', 5.45, -2, 5.45, 3.1, rgb('805a4d'));
-  belt(out, 'brick', 5.45, 3.1, 5.2, 4.3, rgb('805a4d'));
+  belt(out, 'brick', 5.4, -2, 5.4, 3.4, rgb('805a4d'));
+  belt(out, 'brick', 5.4, 3.4, 5.14, 4.63, rgb('805a4d'));
   STOREYS.forEach((s, i) => {
     const next = STOREYS[i + 1],
       below = STOREYS[i - 1];
-    belt(out, 'brick', s.a + 0.08, below ? below.y + 0.45 : 4.3, s.a + 0.04, s.y - 1.2, WALL);
-    belt(out, 'brick', s.a + 0.04, s.y - 1.2, s.e + 0.05, s.y - 0.12, rgb('5a4032'));
-    belt(out, 'tile', s.e + 0.05, s.y - 0.12, next ? next.a + 0.08 : 1.02, next ? s.y + 0.5 : 54.75, TILE);
+    belt(out, 'brick', s.a + 0.08, below ? below.y + 0.45 : 4.63, s.a + 0.04, s.y - 1.48, WALL);
+    belt(out, 'brick', s.a + 0.04, s.y - 1.48, s.e + 0.05, s.y - 0.12, rgb('5a4032'));
+    belt(out, 'tile', s.e + 0.05, s.y - 0.12, next ? next.a + 0.08 : 1.02, next ? s.y + 0.5 : 54.8, TILE);
   });
   crown(out, 0);
 }

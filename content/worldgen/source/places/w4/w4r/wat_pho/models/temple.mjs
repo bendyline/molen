@@ -58,7 +58,9 @@ export function temple(out, F, o, d, L) {
     lean = (u, v) => (S ? S.y - (S.y - Y) * Math.max(0, (u - top + recess) / (half - top + recess), (v - w1) / (V - w1)) - (S.tiers > 1 ? 0.75 : 0.3) : Infinity),
     side = (v) => Y + ((V - v) * (edge[1] - Y)) / (V - edge[0]) - 0.3;
   const under = Math.min(side(wall[1]), lean(wall[0], wall[1]), roofAt(cuts[last], wall[1]) - 0.1);
-  if (!o.open || d === 1) walls(out, F, [-wall[0], wall[0], wall[1]], d > 1 || base > 1.4 ? base : foot, under, L, r, { windows: d === 1 ? 0 : windows, doors: d === 1 ? 0 : doors, head: o.head ?? 4, sill: o.sill ?? 1.3, wide: o.wide ?? 1.1, peak: o.peak });
+  // Behind pillars the walls stand in the shade of the eaves, so that the pillars read on the dark side too.
+  const shaded = columns && (d > 1 || o.colonnade) ? { ...L, wall: L.shade ?? L.wall } : L;
+  if (!o.open || d === 1) walls(out, F, [-wall[0], wall[0], wall[1]], d > 1 || base > 1.4 ? base : foot, under, shaded, r, { windows: d === 1 ? 0 : windows, doors: d === 1 ? 0 : doors, head: o.head ?? 4, sill: o.sill ?? 1.3, wide: o.wide ?? 1.1, peak: o.peak });
   if (columns && (d > 1 || o.colonnade)) peristyle(out, F, columns.a, columns.b, d === 1 ? Math.min(columns.n, 6) : columns.n, d === 1 ? 2 : columns.m, base, Math.min(side(columns.b), lean(columns.a, 0), lean(0, columns.b)), columns.r ?? 0.36, columns.look ?? L, o.plain || columns.simple ? Math.min(d, 2) : d);
   // The roof, from the middle outward.
   cuts.forEach((slabs, i) => {
@@ -332,31 +334,58 @@ export function prang(out, p, h, d) {
   if (d < 3) return;
   for (let q = 0; q < 4; q++) {
     const c = [[0, 1], [1, 0], [0, -1], [-1, 0]][q],
-      F = facade([p[0] + c[0] * 1.03 * s, p[1] + c[1] * 1.03 * s], [c[1], -c[0]]);
+      F = facade([p[0] + c[0] * 1.03 * s, p[1] + c[1] * 1.03 * s], [c[1], -c[0]]),
+      A = facade(p, [c[1], -c[0]]);
     quad4(out, 'gold', F.P(-0.36, 5.9 * s, 0.05), F.P(0.36, 5.9 * s, 0.05), F.P(0.36, 7.3 * s, 0.05), F.P(-0.36, 7.3 * s, 0.05), rgb('4a3a22'));
     tri(out, 'gold', F.P(-0.55, 7.25 * s, 0.1), F.P(0.55, 7.25 * s, 0.1), F.P(0, 8.3 * s, 0.1), GOLD);
-    for (const [y, reach] of [[13.5, 0.6], [13.9, 0.42]]) tri(out, 'gold', F.P(0, y * s, 0), F.P(reach, (y + 0.45) * s, 0), F.P(0, (y + 0.16) * s, 0), GOLD);
+    for (const [y, reach] of [[13.5, 0.6], [13.9, 0.42]]) tri(out, 'gold', A.P(0, y * s, 0), A.P(reach, (y + 0.45) * s, 0), A.P(0, (y + 0.16) * s, 0), GOLD);
   }
 }
 
-/** A porcelain gate: four clustered posts, a lintel and a crown of shrinking tiers. F faces out. */
-export function gate(out, F, d, C, { half = 1.6, body = 3.6, tip = 8.6, deep = 2 } = {}) {
+/** The crown of a gate at p over a body `half` wide: shrinking tiers from y, a bell and a spire to `tip`. */
+function crown(out, p, half, y, tip, C, n, plan) {
+  const h = tip - y,
+    rows = [[y, half * 1.15, C.edge]];
+  for (let i = 0; i < n; i++) {
+    const w = half * (1.1 - (0.75 * i) / n);
+    rows.push([y + h * 0.52 * ((i + 0.55) / n), w * 0.92, C.tile], [y + h * 0.52 * ((i + 0.95) / n), w * 0.98, C.edge], [y + h * 0.52 * ((i + 1) / n), w * 0.75, C.red]);
+  }
+  rows.push([y + h * 0.62, half * 0.22, C.bell], [tip, 0, C.edge]);
+  stack(out, 'porcelain', p, plan, rows, { cap: false });
+}
+/**
+ * A porcelain gate: clustered posts, a lintel and a crown of shrinking tiers, on a white plinth. `niches`
+ * sets a guardian in a lower crowned niche on each side of the door. F faces out.
+ */
+export function gate(out, F, d, C, { half = 1.6, body = 3.6, tip = 8.6, deep = 2, niches = false } = {}) {
   if (d < 2) return;
-  const p = flat(F.P(0, 0, -deep / 2));
+  const p = flat(F.P(0, 0, -deep / 2)),
+    door = half * 0.5;
   for (const s of [-1, 1]) {
-    const [a, b] = s < 0 ? [-half, -half * 0.5] : [half * 0.5, half];
+    const [a, b] = s < 0 ? [-half, -door] : [door, half];
     fbox(out, 'porcelain', F, a, b, GROUND, body, -deep, 0, C.white);
   }
   fbox(out, 'porcelain', F, -half, half, body * 0.78, body, -deep, 0, C.tile, { bottom: true });
-  if (d > 2) for (const D of [0.12, -deep - 0.12]) quad4(out, 'wood', ...((q) => (D > 0 ? q : q.reverse()))([F.P(-half * 0.5, 0.1, D > 0 ? -0.5 : -deep + 0.5), F.P(half * 0.5, 0.1, D > 0 ? -0.5 : -deep + 0.5), F.P(half * 0.5, body * 0.8, D > 0 ? -0.5 : -deep + 0.5), F.P(-half * 0.5, body * 0.8, D > 0 ? -0.5 : -deep + 0.5)]), rgb('8c2f28'));
-  const h = tip - body,
-    rows = [[body, half * 1.15, C.edge]],
-    n = d === 3 ? 4 : 2;
-  for (let i = 0; i < n; i++) {
-    const w = half * (1.1 - (0.75 * i) / n);
-    rows.push([body + h * 0.52 * ((i + 0.55) / n), w * 0.92, C.tile], [body + h * 0.52 * ((i + 0.95) / n), w * 0.98, C.edge], [body + h * 0.52 * ((i + 1) / n), w * 0.75, C.red]);
+  // The sill the leaves stand on, and the leaves.
+  fbox(out, 'plaster', F, -door, door, GROUND, 0.3, 0.15 - deep, -0.15, WHITE);
+  for (const D of d > 2 ? [-0.5, 0.5 - deep] : [-0.5]) {
+    const q = [F.P(-door, 0.3, D), F.P(door, 0.3, D), F.P(door, body * 0.8, D), F.P(-door, body * 0.8, D)];
+    quad4(out, 'wood', ...(D === -0.5 ? q : q.reverse()), rgb('8c2f28'));
   }
-  rows.push([body + h * 0.62, half * 0.22, C.bell], [tip, 0, C.edge]);
-  stack(out, 'porcelain', p, PLANS.octagon, rows, { cap: false });
+  crown(out, p, half, body, tip, C, d === 3 ? 4 : 2, PLANS.octagon);
+  if (d < 3) return;
+  // White jambs round the leaves.
+  for (const s of [-1, 1]) fbox(out, 'plaster', F, s * door - 0.13, s * door + 0.13, 0.3, body * 0.78, -0.5, 0.08, WHITE);
+  if (!niches) return;
+  const w = half * 0.42,
+    top = body * 0.72;
+  for (const s of [-1, 1]) {
+    const u = s * (half + w);
+    fbox(out, 'plaster', F, u - w - 0.25, u + w + 0.25, GROUND, 0.55, -deep + 0.1, 0.2, WHITE);
+    fbox(out, 'porcelain', F, u - w, u + w, 0.55, top, -deep + 0.3, -0.1, C.tile);
+    quad4(out, 'wood', F.P(u - w * 0.72, 0.6, -0.05), F.P(u + w * 0.72, 0.6, -0.05), F.P(u + w * 0.72, top - 0.35, -0.05), F.P(u - w * 0.72, top - 0.35, -0.05), rgb('7a2a26'));
+    lathe(out, 'gold', flat(F.P(u, 0, 0.02)), [[0.55, 0.3, 0.3], [1.5, 0.24, 0.24], [1.75, 0.13, 0.13], [2.25, 0, 0]], 4, GOLD, { capTop: false });
+    crown(out, flat(F.P(u, 0, -deep / 2 + 0.1)), w * 1.1, top, top + (tip - body) * 0.72, C, 2, PLANS.pillar);
+  }
 }
 export { PLANS, abox, facade, fbox, lathe, quad4, rgb, stack, tri };

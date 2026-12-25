@@ -1,0 +1,79 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.otira_viaduct",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:f8f0e553caa08210e604ddad09e494d7544b7518644852788ef238cd3c94c771",
+  "sourceHash": "sha256:b1f93097aa6e18a6779b865e0b5ccdb6e7c4dc90751ca00d7e967cd1480dfea0",
+  "runtimeHash": "sha256:b8f53168083fd43cf33492d809036aec5c95d410363ded95c2682f9cae9ffdaa",
+  "captureReportHash": "sha256:7d993e6f6367ee60470d7db5bd10483b0297b866bc27e7f8e45117c034346243",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-west.png",
+      "shots/deaths-corner.png",
+      "shots/deck.png",
+      "shots/lookout.png",
+      "shots/middle-pier.png",
+      "shots/north-end.png",
+      "shots/north-pier.png",
+      "shots/south-end.png",
+      "shots/south-pier.png",
+      "shots/under.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the photo sheets. The box girder that deepens over three single piers, its leaning webs, the flat panels over the piers, the V-shaped rockfall walls at the two outer piers, the barriers and the bend signs agree in shape and proportion. After the refit girder and piers read as plain cast concrete; before, fine lines made them look like siding.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=otira_viaduct --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-west.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/deaths-corner.png",
+      "medium-fi/deck.png",
+      "medium-fi/lookout.png",
+      "medium-fi/middle-pier.png",
+      "medium-fi/north-end.png",
+      "medium-fi/north-pier.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-end.png",
+      "medium-fi/south-pier.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under.png"
+    ],
+    "notes": "At street and block distance the haunched girder, the tall middle pier and the rockfall walls read in both lights. At skyline distance the bends, the grade and the piers stay, and the four levels keep outline and colour.",
+    "captureReportHash": "sha256:0d085fa5665d75b158d1fe42ff68de9ce8ec6bd658d98cddc84c385ceab3e989",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=otira_viaduct"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The length of 445 m, the main spans of 134 m, piers of up to 45 m and the grade of 12 to 16 percent are published. The outer spans of 88 m each, the change of grade along the deck and the abutments are estimates and stated. The southern pier stands out about 7 m longer than in the photographs, because the ground tiles are lower there."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:6f5a36572c663eeefab74c54c2156edaedf8e69ee79aa5d8c3ad5da2ed91a8f6",
+    "notes": [
+      "The World sheet was shot before the refit, which changed only the surface finish. There the highway joins both ends, the deck follows the mapped line with its bends and no second bridge shows; the hillside blocks the view from the southwest.",
+      "About 49 m beyond the northern end some 14 m of the highway lie hidden under the hillside, where the map's next short bridge begins. That is another structure, left to the map, and the grades of this model end before it.",
+      "Place check ok and clear, no building replaced, ground 0.6 to 80.2 m, bared footing 0 m; 3 to 5 m of the mapped bridge lie outside the replaced outline at the ends."
+    ]
+  }
+}

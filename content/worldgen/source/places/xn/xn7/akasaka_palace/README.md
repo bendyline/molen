@@ -5,9 +5,10 @@ Japan's State Guest House, built as the Crown Prince's palace and finished in 19
 ## Dimensions and sources
 
 - Main building 124 m wide between its flank towers and 83 m deep over its cornices (https://www.openstreetmap.org/#map=18/35.6801995/139.7287478)
-- Main cornice 15.8 m, balustrade 17.2 m, attic of the middle 19.3 m and garden roof about 23 m above the forecourt, scaled from the photographs against the 9.5 m wide mapped end pavilions (https://commons.wikimedia.org/wiki/File:2019_Akasaka_Palace_02.jpg)
+- Main cornice 15.8 m, balustrade 17.2 m, attic of the middle 19.3 m, end roofs 19.5 to 20.7 m and garden roof about 23 m above the forecourt, scaled from the photographs against the mapped width of the building (https://commons.wikimedia.org/wiki/File:2019_Akasaka_Palace_02.jpg)
 - Carriage porch 12.6 m wide with three openings, four attached columns above it (https://commons.wikimedia.org/wiki/File:State_Guest_House_Akasaka_Palace_main_entrance.jpg)
-- Fountain basin about 36 m by 28 m, its middle 88 m behind the middle of the building, measured on the Geospatial Information Authority's orthophoto (https://maps.gsi.go.jp/development/ichiran.html)
+- Fountain basin about 36 m by 28 m, its middle 88 m behind the middle of the building, measured on the Geospatial Information Authority's orthophoto; its ground 1.4 m below the forecourt in the 1 m laser survey (https://maps.gsi.go.jp/development/ichiran.html)
+- Fountain about 9.6 m high from the water to its top bowl, estimated from a photograph with the palace front behind it (https://commons.wikimedia.org/wiki/File:Akasaka_Palace_3.jpg)
 
 ## References
 
@@ -25,5 +26,5 @@ Japan's State Guest House, built as the Crown Prince's palace and finished in 19
 - The two halves are drawn alike; small differences between the east and west sides are left out.
 - Heights are scaled from photographs, not taken from survey drawings.
 - The carved reliefs, trophies and phoenixes are simplified shapes.
-- The fountain and its basin stand on the forecourt's level, though the garden there is about 1.4 m lower.
 - The main gate, the guard houses, the Yushin-tei annex, hedges, trees and water jets are left out.
+- The garden between the palace and the fountain drops in one short slope of 1.4 m; on the ground it falls gently.

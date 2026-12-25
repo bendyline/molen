@@ -1,0 +1,81 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.busselton_jetty",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:a9f13043eb7d2c3b8bba8244d57a0c08fc1a09650fef4cc6397e905734e47cc1",
+  "sourceHash": "sha256:1309ebd191923cee8f19d7b917f9db9ca3e4e33b8c25d3a69661b2706f717de9",
+  "runtimeHash": "sha256:16c0af9951b0bffed00328bc453420fb170c13b02ae16b6eceee9146c67778d7",
+  "captureReportHash": "sha256:c687468376cc5ace4474fbd0dee1d093cc8ec46945b545d08ab6ffeaf3438f03",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air-bend.png",
+      "shots/crane.png",
+      "shots/deck.png",
+      "shots/head.png",
+      "shots/lighthouse.png",
+      "shots/old-end.png",
+      "shots/sheds-east.png",
+      "shots/sheds-west.png",
+      "shots/side.png",
+      "shots/under.png",
+      "shots/whole.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photos 2, 4, 5, 8, 10 and 12. The long line with its bend, the braced pairs of piles, the pale planks with the narrow railway, the white railing on the western side, the curved lamps, the hand crane, the four blue sheds with white trim, diamond windows and yellow links, and the brown unrestored end with its bollards agree in shape and order. The blue of the sheds is a little deeper than the slate blue of the photographs, and nearly navy in the shade.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=busselton_jetty --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air-bend.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/crane.png",
+      "medium-fi/deck.png",
+      "medium-fi/head.png",
+      "medium-fi/lighthouse.png",
+      "medium-fi/old-end.png",
+      "medium-fi/sheds-east.png",
+      "medium-fi/sheds-west.png",
+      "medium-fi/side.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/under.png",
+      "medium-fi/whole.png"
+    ],
+    "notes": "At street distance piles, railing and lamps read in both lights. In the farther levels the piles stand farther apart and the railing goes, while the line, the bend and the sheds stay. From afar the jetty is a thin pale line, as in the photograph from the air.",
+    "captureReportHash": "sha256:1606e0aaa2992e4bd5c97769b1f7206136c1de383cb809e899f794d3fc7626e4",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=busselton_jetty"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The length of 1,841 m, the observatory and the place of the Interpretive Centre are published; the plan follows the map. Heights are scaled from photographs by the mapped length of the sheds. The observatory building, the shaft below it and the present state of the unrestored end are estimates or older states, and stated as such."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:03f3fbc20dc82ee525e6d04e632d1884dc3c6125cfdd60b67ec46fea4a28476c",
+    "notes": [
+      "In the World the jetty runs from the beach out to sea on its mapped line, and no second pier or railway shows beside it. The World sheet views it from 2.6 km only, so the landing on the promenade was judged from the ground data: the deck lies at 3.4 m, the levelled promenade at 3.2 m.",
+      "Place check ok; the two mapped buildings on the jetty are replaced by the model.",
+      "The beach and the shallows are lowered by grades, because the tiles hold the foreshore up to 3.5 m too high."
+    ]
+  }
+}

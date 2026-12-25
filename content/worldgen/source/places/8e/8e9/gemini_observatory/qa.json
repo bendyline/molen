@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.gemini_observatory",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:c183b35f05d6be73445600f4a3734ab2750e2e9672924121e7fa38696c9563df",
+  "sourceHash": "sha256:1df4704053de2ec3433d792a415453b3ce72384e14559315f893139270171c64",
+  "runtimeHash": "sha256:dedd324ebba2de186e2d6d5b40eb27f13cad6e383ea08bd4e79655e4e1a7f1b1",
+  "captureReportHash": "sha256:a6ec02fbd6f5818e63083b62ad02123f68b1b32c4772c62a890acb0224dae597",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/belts.png",
+      "shots/from-the-road.png",
+      "shots/slit-side.png",
+      "shots/southwest-ridge.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photo 1, a daylight view of the identical twin in Chile, and with photo 2 of Gemini North itself. Two bulging metal belts with the dark groove between them, the smaller dome above its gallery, the shutter between raised girders with stairs, landings and ladders, the half-round deck and row of lamps at the crown, the ribbed white drum with its platform, stair and portals, and the support building with its glazed end agree in shape and proportion. The dome is matt grey where the photographs show bright reflecting metal, and its facets show a little close up.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=gemini_observatory --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/belts.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/from-the-road.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/slit-side.png",
+      "medium-fi/southwest-ridge.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the belts, groove, shutter and white drum read in both lights; at block and skyline distance it stays a swelling grey dome on a white drum with the long low building beside it. The four levels keep outline and colours. The farthest level has a few small gaps of up to about 1.5 m2 beside the shutter, about a pixel or less at the distance where that level is drawn.",
+    "captureReportHash": "sha256:af4fe4a686233312e27e9acf02018057633b917a5303ae2b2abf5ceca746fc1a",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=gemini_observatory"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The 10 m slit and the 5 m vent gates are published by the observatory, plan sizes are mapped. Belts, groove, gallery, dome and deck are measured with a camera fitted to the photograph of the twin and scaled by the mapped 38.7 m. The rail of the crown comes to 42.7 m where 46 m above the ground is published, and the belts are 1.1 m wider than mapped; both are stated. The east side of the support building is an estimate."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:e2ca609c361c33824b047b3651c9ac409c66680b31f4717443741a65d8d57cd9",
+    "notes": [
+      "The model covers the mapped dome and support building, with the slit on its mapped line toward the west.",
+      "Place check ok and clear: 11 mapped parts cleared, 10 m2 between the two mapped outlines left bare, bared footing 0 m on the levelled site."
+    ]
+  }
+}

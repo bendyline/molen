@@ -1,0 +1,73 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.tomb_of_hafez",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:d10e6a16da8dd494ba75dc09b751d01e835bd9c4b38788cc9de4a44cc15c26ff",
+  "sourceHash": "sha256:9b4067e68b12802f0901d593cd28a4b81c3004ca59b61e45b6915909e48c7717",
+  "runtimeHash": "sha256:3cdc0cd03160507e46df3861758799044f5a5fbece38a208bb0bf70caffb081e",
+  "captureReportHash": "sha256:cc36f406cf0612d7a198009d2582b68b3fc673cb30a1bc219025c71e495badf1",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/capital.png",
+      "shots/ceiling.png",
+      "shots/court-side.png",
+      "shots/from-the-air.png",
+      "shots/from-the-hall.png",
+      "shots/hall-front.png",
+      "shots/pavilion.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photographs 06, 07, 08 and 11. The eight stone columns with stalactite capitals, the round steps, the copper dome with its raised edge and small cap, the star of turquoise ribs under it with blue inscription panels round the rim, and the long hall with its broad beam, blue panels and brown tiled eave agree. The review replaced a block texture that had cut the smooth columns into courses and lightened copper and mosaic. Weaker: the mosaic keeps only its ribs, petals and main fields, and the closed ends of the hall are an estimate because no photograph shows them.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=tomb_of_hafez --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/capital.png",
+      "medium-fi/ceiling.png",
+      "medium-fi/court-side.png",
+      "medium-fi/from-the-air.png",
+      "medium-fi/from-the-hall.png",
+      "medium-fi/hall-front.png",
+      "medium-fi/pavilion.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the row of columns, the blue panels and the small pavilion behind the hall read clearly in both lights. At block and skyline distance the long low hall with the domed pavilion beside it keeps its shape through all four levels. The lining is dark from below, as the shaded ceiling is in photograph 08.",
+    "captureReportHash": "sha256:c11b9cbda93696226b169e9b5ca05d5e15965270868ae1236def0104d473f98b",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=tomb_of_hafez"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The plan follows the map. Column height is taken as 5.1 m from the photographs and the mapped width, against a published ten metres, and the text says so. Eave, dome and bay sizes name the photograph they were read from."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:ce2bd9de7163b79e17d447ca47856f85afca679d9d1c120e4b2ea2244d283c5f",
+    "notes": [
+      "Hall and pavilion lie on their mapped outlines, with the entrance garden on the south-west side and the court with the pavilion behind, as in the World pictures.",
+      "The place check is ok: two neighbours of unknown height touch the ends of the hall on the map and are left standing, ground -2.0 to 0.2 m, bared footing 0 m.",
+      "Two level pads give the court and the garden 2 m under it; the World pictures from before the refit show the hall standing over the garden with its stairs in place."
+    ]
+  }
+}

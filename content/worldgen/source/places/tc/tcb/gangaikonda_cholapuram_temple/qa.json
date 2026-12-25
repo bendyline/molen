@@ -1,0 +1,68 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.gangaikonda_cholapuram_temple",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:5bbe2668ceca02be012b9122b7d52be1ec1cba801bff0cb16bddfc6a87381823",
+  "sourceHash": "sha256:494a72dc145b8df79a5fe33ba69873e8d44ed3c452550a6dd1fd76d069e0a9cd",
+  "runtimeHash": "sha256:7eac48ab54a39cb9c0df467ef35202c125ea9c337538ad6137016c173c300e8c",
+  "captureReportHash": "sha256:99a01a55df88475e24b1a9bae54c51a229ca247fe56d7498de590e6671976974",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/door.png",
+      "shots/south-east-lawn.png",
+      "shots/south-west-shrine.png",
+      "shots/tower-close.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "The stepped pyramid of nine storeys, its rows of little shrines with horseshoe gables, the narrow dome with four gables and the long low hall agree with the side view and the low-angle photograph. The two upright storeys carry their niches between shaded recesses, and the strips of sky that the previous captures showed at the foot of the upper recesses are closed. The small southern shrine stands beside the tower with its heavy dome.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=gangaikonda_cholapuram_temple --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/door.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-east-lawn.png",
+      "medium-fi/south-west-shrine.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/tower-close.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Rose tower, ochre walls, grey roofs and the pale upper chamber separate clearly at noon and in late light. At block and skyline distance the pyramid and the long hall keep their outline, and the four levels agree in height and colour.",
+    "captureReportHash": "sha256:ead67c3beb6e552ddf317e9c650ad55bfdf69b5fcaafeaa091dbdb27ac7a5f1c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=gangaikonda_cholapuram_temple"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The tower is 55 m high and its sanctum 30.48 m square as published; the storeys between come from solved photographs. The hall roof, the north side and the back of the second storey are not seen and follow the south side, and the small shrine is kept on its mapped outline although a camera would put it farther west; both are listed as limitations."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:7d4213b2e1a7f73263c5392aaec80c22fdfa4400ca0fb98116db79b41ae154ee",
+    "notes": [
+      "Tower and hall stand on the mapped plan, front to the east, and the small shrine on its own outline south of the tower.",
+      "The check reads ok: two mapped buildings replaced, neighbours 7 m and 10 m away left alone, 35 m2 of bare ground, level ground."
+    ]
+  }
+}

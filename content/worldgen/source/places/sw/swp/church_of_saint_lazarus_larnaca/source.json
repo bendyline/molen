@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_saint_lazarus_larnaca",
+  "kind": "static-structure",
+  "title": "Church of Saint Lazarus, Larnaca",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_saint_lazarus_larnaca",
+        "output": "assets/places/sw/swp/church_of_saint_lazarus_larnaca/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:cc34043f5c59ca2e99728ac677085f3dc84c5d790fec9e875efc03f0a383ad02"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_saint_lazarus_larnaca",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

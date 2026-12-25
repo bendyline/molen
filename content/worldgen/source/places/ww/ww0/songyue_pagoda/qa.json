@@ -1,0 +1,72 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.songyue_pagoda",
+  "reviewedOn": "2026-12-24",
+  "inputHash": "sha256:17b0b60c47d14248978af18f2efed23afd728b17042569c82cf65ef086413c7f",
+  "sourceHash": "sha256:ee4f551478a18995188e5f3c37684f9ffd370048f782ce2b6f951aafafe4f87d",
+  "runtimeHash": "sha256:72eb7f7eb727b083b147c7478a7bd6e532e5ee82f44f03a261915d2a3a246f9c",
+  "captureReportHash": "sha256:25693fe9f52ce1357e3c90f68f5530dd1d4a6758eb40705c54f57f6e27c8b69f",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/eaves.png",
+      "shots/finial.png",
+      "shots/from-below.png",
+      "shots/niche.png",
+      "shots/south-front.png",
+      "shots/south-tele.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with the open photographs on the sheet and laid over a front view from the steps with a solved camera: the fifteen eaves agree within about 0.3 m in height and 0.15 m in width, and the finial within about 0.1 m. Twelve sides, four arched doors, eight stupa-shaped niches with their lion panels, corner columns and the swelling outline are all there. After a correction the brick between the eaves is ochre and pales toward the top, as in daylight photographs. The eaves have fewer, thicker courses than the real brickwork, and the side with the main door is about a tenth narrower than in the photograph.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=songyue_pagoda --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/eaves.png",
+      "medium-fi/finial.png",
+      "medium-fi/from-below.png",
+      "medium-fi/niche.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/south-front.png",
+      "medium-fi/south-tele.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "Looked at street, block and skyline distance at noon and in late light, in both qualities, and at the changes between the four levels. The outline and the two tones, plaster below and brick above, hold from level to level. The door passages now have floors and closed jambs, and the steps of the south terrace are solid; nothing floats or flickers.",
+    "captureReportHash": "sha256:efd95cdf3c3a4aeee0d67f0d3c865f8d64c6fbb5875de1aa5ff4a83a7309ad5c",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=songyue_pagoda"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The height of 39.8 m, the 10.6 m across, the platform, the two bodies, the doors, the niches and the columns are published. The heights and widths of the eaves and the parts of the finial are scaled from a telephoto photograph by the published height, which the facts say; the north side was not seen and repeats the others."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:2a617f441a193d9af2092d7c568c6550ae8d88c9e083b51dab19a9e162165102",
+    "notes": [
+      "The model stands in the middle of the mapped outline with the main door to the south, and replaces only that outline.",
+      "The place check found it clear, with no bare ground and no bared footing; the ground is levelled at 644 m, because the elevation tiles smooth the terrace into a slope."
+    ]
+  }
+}

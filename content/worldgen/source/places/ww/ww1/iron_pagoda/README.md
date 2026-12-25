@@ -1,13 +1,13 @@
 # Iron Pagoda, Kaifeng
 
-Kaifeng's brick pagoda of 1049: a slender octagon of thirteen storeys in brown glazed tiles that look like rusted iron, each storey closed by rows of tile brackets and a short upturned eave, small pointed niches on the main sides, a moulded foot and a bronze ball on top.
+Kaifeng's brick pagoda of 1049: a slender octagon of thirteen storeys in brown glazed tiles that look like rusted iron, each storey closed by two rows of tile brackets and a short upturned eave with the bracketed ledge of the next storey behind it, small pointed niches on the main sides, a moulded foot and a bronze ball on top.
 
 ## Dimensions and sources
 
 - 56.88 m high, octagonal, thirteen storeys, built in 1049 (https://en.wikipedia.org/wiki/Iron_Pagoda)
 - Mapped octagon 11 m by 10.8 m, taken as the moulded foot (https://www.openstreetmap.org/#map=19/34.81663/114.36487)
-- Heights of the thirteen eaves and widths of the storeys, scaled by the published height with the foreshortening of an upward view taken into account (https://commons.wikimedia.org/wiki/File:20141101_Iron_Pagoda.jpg)
-- Bands of the foot, brackets, balconies and panels, scaled from the width of the first storey (https://commons.wikimedia.org/wiki/File:20250622_Iron_Pagoda_Park_08.jpg)
+- Heights of the thirteen eaves and widths of the storeys, scaled by the published height with the foreshortening of an upward view taken into account, and checked with the solved camera of a second photograph, which also shows the ground at the foot of the railing (https://commons.wikimedia.org/wiki/File:20141101_Iron_Pagoda.jpg)
+- Bands of the foot, two rows of brackets under each eave, the ledges of storeys two to eleven and the panels, measured with the solved camera of this photograph (https://commons.wikimedia.org/wiki/File:20250622_Iron_Pagoda_Park_08.jpg)
 
 ## References
 

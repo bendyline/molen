@@ -1,0 +1,51 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.church_of_st_john_the_baptist_parnell",
+  "kind": "static-structure",
+  "title": "Church of St John the Baptist, Parnell",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.church_of_st_john_the_baptist_parnell",
+        "output": "assets/places/rc/rck/church_of_st_john_the_baptist_parnell/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:1fee97b0057bbe223011a55d0db3c9b1f45c1a4a2e5eef12bbe9b94cd3d396e1"
+      }
+    ],
+    "generators": [
+      {
+        "id": "church_of_st_john_the_baptist_parnell",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "parts",
+        "path": "models/parts.mjs"
+      },
+      {
+        "id": "letters",
+        "path": "models/letters.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

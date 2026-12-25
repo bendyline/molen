@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.daniel_k_inouye_solar_telescope",
+  "reviewedOn": "2026-12-25",
+  "inputHash": "sha256:1b9d4d6db94a55df8a6a46f15dc23a7c63d8bb377e9047990b22dff6c8fbd395",
+  "sourceHash": "sha256:aeb5601ce3252fe10d4d3ab4eb8b258121bca2f570a4e0ec6b29f9d76bec3de9",
+  "runtimeHash": "sha256:8edc468c47ac5629401fa0e37d569c19a2abd848cba692d27d6c384955a745a3",
+  "captureReportHash": "sha256:8281ec4b7e84ffd4d0622a3df1159b1e492196c98a60b6625460c73066a25764",
+  "visualReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "shots/air.png",
+      "shots/foot.png",
+      "shots/from-summit.png",
+      "shots/gates.png",
+      "shots/north-east.png",
+      "shots/opening.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png"
+    ],
+    "notes": "Compared with photo 5, the one open photograph of the finished building, with the model laid over it through a fitted camera. The tall white tower of wide panels, the gallery on brackets, the leaning faces folded down the middle with four rows of vent gates, the louvred band beside the shutter, the round entrance port over the brown roller part and the lift tower behind agree in outline, count and place. Colours are the off-white of the photograph; panel joints read a little darker than there.",
+    "captureCommand": "node packages/worldgen/scripts/capture-structure-models.mjs --ids=daniel_k_inouye_solar_telescope --reflections --antialias --fit-shadows"
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "inspectedFrames": [
+      "medium-fi/air.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/foot.png",
+      "medium-fi/from-summit.png",
+      "medium-fi/gates.png",
+      "medium-fi/north-east.png",
+      "medium-fi/opening.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/transition-closeup.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-street.png"
+    ],
+    "notes": "At street distance the split between panelled tower and white enclosure, the gates and the brown opening read in both lights; at block and skyline distance the domed white tower beside its lower block stays recognizable. The four levels keep outline and colours; gates turn into plain panels far away.",
+    "captureReportHash": "sha256:9edbc2287f1e1cc91f938ff7b89b4707f25a4d863a18c654c72afd566212a6c9",
+    "captureCommand": "node examples/world-explorer/test/visual/capture-medium-fi.mjs --ids=daniel_k_inouye_solar_telescope"
+  },
+  "fidelityReview": {
+    "status": "passed",
+    "target": "medium-fi",
+    "notes": "The enclosure's 26.6 m diameter and height of about 22 m are published by its designers, plan sizes are mapped. Gallery, crown, drum radius and the lean of the faces are fitted to the photograph by that diameter. The west and south sides and the support building's openings are estimates and are called so."
+  },
+  "geographicReview": {
+    "status": "passed",
+    "placementHash": "sha256:775059a369e4d016a4120ec08f96cd3e29ea56817bc59930cbf1deaded3dbc81",
+    "notes": [
+      "The model covers the mapped round building and the support building on its west side; the opening faces east as photographed. The older observatory next to it is left alone.",
+      "Place check ok: 2 mapped parts cleared, no bare ground left, bared footing 0 m; one mapped neighbour of 503 m2 stands 2 m away and is not touched."
+    ]
+  }
+}

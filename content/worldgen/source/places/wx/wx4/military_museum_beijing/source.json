@@ -1,0 +1,43 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.military_museum_beijing",
+  "kind": "static-structure",
+  "title": "Military Museum of the Chinese People's Revolution, Beijing",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.military_museum_beijing",
+        "output": "assets/places/wx/wx4/military_museum_beijing/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:f9e5e86d49505a29c1896c1fffc25e583462e145b5a7207632e8d9f68cc67d39"
+      }
+    ],
+    "generators": [
+      {
+        "id": "military_museum_beijing",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

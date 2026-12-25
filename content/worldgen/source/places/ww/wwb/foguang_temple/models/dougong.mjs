@@ -75,9 +75,17 @@ export function set(out, S, u, y, spec, detail, c) {
     for (const e of [-1, 0, 1]) block(out, S, u + e * (half - 0.12), y + v + h, d, 0.27, 0.15, c.tip);
   }
 }
-/** The wall between the sets: plaster, crossed by the tie beams at heights `ties`. */
-export function band(out, S, u0, u1, y0, y1, ties, h, detail, c) {
-  flat(out, 'plaster', S, u0, u1, y0, y1, 0.02, c.white);
+/**
+ * The wall between the sets, crossed by the tie beams at heights `ties`: plaster up to the height `pale`, dark boards
+ * above. Small blocks between the beams break the plaster into short pieces.
+ */
+export function band(out, S, u0, u1, y0, y1, ties, h, detail, c, pale = y1 - y0) {
+  flat(out, 'plaster', S, u0, u1, y0, y0 + pale, 0.02, c.white);
+  if (y0 + pale < y1) flat(out, 'paint', S, u0, u1, y0 + pale, y1, 0.02, c.dark ?? c.wood);
+  const n = Math.round((u1 - u0) / 0.98);
+  if (detail > 2)
+    for (const [i, v] of ties.entries())
+      if (ties[i + 1] && v + h < pale) for (let j = 0; j < n; j++) { const u = u0 + ((u1 - u0) * (j + 0.25 + 0.5 * (i % 2))) / n; flat(out, 'paint', S, u - 0.24, u + 0.24, y0 + v + h, y0 + ties[i + 1], 0.08, c.wood); }
   for (const v of ties) {
     if (detail > 2) slab(out, 'paint', S, u0, u1, y0 + v, y0 + v + h, 0, 0.1, c.wood, { ends: false });
     else flat(out, 'paint', S, u0, u1, y0 + v, y0 + v + h, 0.06, c.wood);
@@ -86,9 +94,10 @@ export function band(out, S, u0, u1, y0, y1, ties, h, detail, c) {
 /**
  * All the sets round a hall. `sides` are its walls, `marks[k]` the columns along wall k from 0 to its length.
  * `column` and `between` are specs; `beams` [[height, d]…] run along on the arms; corners take a set each way and one on
- * the diagonal, with its beaks in line. `top` is the height of the sets, `wall` that of the wall behind them.
+ * the diagonal, with its beaks in line. `top` is the height of the sets, `wall` that of the wall behind them, `pale` that
+ * of its plaster.
  */
-export function brackets(out, sides, marks, y, detail, c, { column, between = null, ties, beams, h = 0.26, top, wall = top, corners = true, keep = () => true }) {
+export function brackets(out, sides, marks, y, detail, c, { column, between = null, ties, beams, h = 0.26, top, wall = top, pale, corners = true, keep = () => true }) {
   sides.forEach((S, k) => {
     if (!keep(k)) return;
     const L = S.length;
@@ -100,7 +109,7 @@ export function brackets(out, sides, marks, y, detail, c, { column, between = nu
       quad(out, 'paint', S.f, S.q(0, y + top * 0.36, 0.02), S.q(L, y + top * 0.36, 0.02), S.q(L + e, y + top, o), S.q(-e, y + top, o), c.wood);
       return;
     }
-    band(out, S, 0, L, y, y + wall, detail > 2 ? ties : ties.filter((_, i) => i % 2 === 0), h, detail, c);
+    band(out, S, 0, L, y, y + wall, detail > 2 ? ties : ties.filter((_, i) => i % 2 === 0), h, detail, c, pale);
     for (const [v, d] of beams) slab(out, 'paint', S, corners ? -d : 0, corners ? L + d : L, y + v, y + v + h, d - 0.1, d + 0.1, c.wood, { ends: false, top: false });
     const m = marks[k];
     m.forEach((u, i) => {

@@ -208,7 +208,7 @@ function offices(out, F, u0, u1, y0, y1, detail, seed, { shade = 1.05 } = {}) {
 function deck(out, F, u0, u1, y, detail, { roof = false } = {}) {
   const back = roof ? 0 : -4.6;
   if (detail < 2) {
-    if (!roof) flat(out, 'glass', F, u0, u1, y, y + ZONE, 0, mix(DEEP, GLASS, 0.3));
+    flat(out, 'glass', F, u0, u1, y, y + ZONE, 0, mix(DEEP, GLASS, 0.3));
     return;
   }
   flat(out, 'glass', F, u0, u1, y, y + ZONE, back, DEEP);
@@ -249,7 +249,7 @@ function riser(out, x0, x1, z0, z1, y0, y1, detail, { slits = false } = {}) {
       m = Math.round(w / 2.8);
     for (const i of range(n - 1)) if (detail === 3 || i % 2) flat(out, 'panel', F, 0, w, y1 - (i + 1) * STOREY - t, y1 - (i + 1) * STOREY + t, LIFT[detail], JOINT);
     for (const k of range(m - 1)) flat(out, 'panel', F, ((k + 1) * w) / m - t, ((k + 1) * w) / m + t, y0, y1, LIFT[detail], JOINT);
-    if (slits && detail === 3) for (const i of range(6)) flat(out, 'glass', F, w - 1.5, w - 1.1, y0 + 16 + i * 19.5, y0 + 17.4 + i * 19.5, LIFT[3] * 1.5, DEEP);
+    if (slits && detail === 3) for (const i of range(6).filter((q) => y0 + 17.4 + q * 19.5 < y1 - 1)) flat(out, 'glass', F, w - 1.5, w - 1.1, y0 + 16 + i * 19.5, y0 + 17.4 + i * 19.5, LIFT[3] * 1.5, DEEP);
   }
 }
 /** A glazed stair with its flights showing through the skin. */
@@ -336,6 +336,8 @@ function fronts(out, detail) {
       const y0 = i === 0 ? low : CHORD[i - 1] + ZONE;
       if (i > from || low === SOFFIT_Y) offices(out, F, u0, u1, y0, CHORD[i], detail, k * 7 + i);
       if (i < to) deck(out, F, u0, u1, CHORD[i], detail, { roof: i === from && low !== SOFFIT_Y });
+      // The middle bay's west riser is 0.8 m narrower than the bay a side: a return closes the end of the front.
+      if (!east && i > from) quad4(out, 'panel', ...[[8.6, 0], [9.4, 0], [9.4, 1], [8.6, 1]].map(([z, t]) => [24, t ? CHORD[i] : CHORD[i - 1], F.s * z])[F.s > 0 ? 'reverse' : 'slice'](), PANEL);
       hanger(out, F, CHORD[i], PLANE, detail);
       if (detail > 1 && (i === to || detail === 3)) hanger(out, F, CHORD[i], PLANE - (i === to ? 5.1 : 3.4), detail, { plain: true });
       if (detail > 0) {
@@ -363,6 +365,7 @@ function fronts(out, detail) {
     if (detail > 1) {
       const y = CHORD[to];
       fbox(out, 'panel', F, u0, u1, y - 0.3, y + 1.1, 0, 0.25, PANEL, { bottom: true });
+      quad4(out, 'panel', F.P(u1, y, 0), F.P(u0, y, 0), F.P(u0, y + 1.1, 0), F.P(u1, y + 1.1, 0), PANEL); // its side to the roof
     }
   }
 }

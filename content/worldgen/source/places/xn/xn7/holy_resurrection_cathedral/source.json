@@ -1,0 +1,47 @@
+{
+  "format": "molen/source-bundle@1",
+  "id": "molen.worldgen.structure.holy_resurrection_cathedral",
+  "kind": "static-structure",
+  "title": "Holy Resurrection Cathedral",
+  "files": {
+    "definitions": [
+      "spec.json",
+      "scene.json",
+      "footprint.json",
+      "reference-observations.json"
+    ],
+    "models": [
+      {
+        "path": "models/source.glb",
+        "assetId": "molen.worldgen.structure.holy_resurrection_cathedral",
+        "output": "assets/places/xn/xn7/holy_resurrection_cathedral/asset.json",
+        "pipeline": "import",
+        "sha256": "sha256:0691721c06f39790e2119fbae8515969aece91620abc84fa64b5b322b5e43317"
+      }
+    ],
+    "generators": [
+      {
+        "id": "holy_resurrection_cathedral",
+        "path": "models/generate.mjs"
+      },
+      {
+        "id": "building",
+        "path": "models/building.mjs"
+      },
+      {
+        "id": "masonry",
+        "path": "models/masonry.mjs"
+      }
+    ],
+    "scripts": [],
+    "textures": [],
+    "sounds": [],
+    "documents": [
+      "README.md",
+      "import-report.json",
+      "placement-report.json",
+      "capture-report.json",
+      "medium-fi-report.json"
+    ]
+  }
+}

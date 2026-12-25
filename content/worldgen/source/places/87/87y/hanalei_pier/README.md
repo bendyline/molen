@@ -6,8 +6,8 @@ A long, low concrete pier on square blocks and piles, only four metres wide betw
 
 - Approach 12.5 ft (3.8 m) wide on 14-inch square piles about 15 ft (4.6 m) apart; platform 30 by 70 ft (9.1 by 21.3 m) with piles about 10 ft (3 m) apart; shed 72.5 ft (22 m) long, 30 ft wide and 16 ft (4.9 m) high (https://tile.loc.gov/storage-services/master/pnp/habshaer/hi/hi0200/hi0207/data/hi0207data.pdf)
 - Pier 140.6 m long as mapped, from the path at the head of the beach to its end (https://www.openstreetmap.org/way/112677414)
-- Roof of the shed 21.9 by 10.6 m as mapped (https://www.openstreetmap.org/way/465331279)
-- Deck about 2.1 m above the water, eaves 2.3 m and ridge 5.05 m above the deck, kerbs 0.3 m high, platform 10.1 m across at its landward face (the 1991 record gives 30 ft): from two photographs along the axis, scaled to the mapped width of the roof (https://commons.wikimedia.org/wiki/File:2021-10-08_12_37_22_View_west_from_the_middle_of_the_Hanalei_Pier_in_Hanalei,_Kauai,_Hawaii.jpg)
+- Roof of the shed 21.9 m long as mapped (the map draws it 10.6 m wide, more than the photographs and the record of 1991 give) (https://www.openstreetmap.org/way/465331279)
+- Deck about 2.1 m above the water, eaves 2.4 m and ridge 5.1 m above the deck, kerbs 0.3 m high, platform 9.6 m and roof 9.8 m across (the record gives 30 ft): from two photographs along the axis, scaled by the recorded width of the approach (https://commons.wikimedia.org/wiki/File:2021-10-08_12_37_22_View_west_from_the_middle_of_the_Hanalei_Pier_in_Hanalei,_Kauai,_Hawaii.jpg)
 
 ## References
 

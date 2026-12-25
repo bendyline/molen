@@ -15,7 +15,7 @@ import { RAD, arc, bar, ladder, line, offset, pane, pick, placed, plank, polar, 
 
 export const surfaces = {
   wall: { slot: 'wall', graph: 'metal_painted', roughness: 0.6 },
-  roof: { slot: 'roof', graph: 'membrane', roughness: 0.85 },
+  roof: { slot: 'roof', localRef: 'palette:#ffffff', roughness: 0.85 },
   silver: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.3, metallic: 0.6 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
   dark: { slot: 'window', localRef: 'palette:#ffffff', roughness: 0.5 },
@@ -166,7 +166,7 @@ function dome(out, detail) {
       bar(out, 'silver', polar(a, Y, Q + 0.005), polar(a + (2 * Math.PI) / GORES, Y, Q + 0.005), 0.02, BAND, 3);
     }
   }
-  for (const a of [52, 100, 146, -52, -100, -146]) {
+  for (const a of [25.5, 69.5, 114.5, -25.5, -69.5, -114.5]) {
     const F = facade(polar(a * RAD, 0, 10.02).filter((_, i) => i !== 1), [Math.cos(a * RAD), -Math.sin(a * RAD)]);
     fbox(out, 'dark', F, -0.2, 0.2, MID - 0.75, MID - 0.35, 0, 0.17, SHADE);
   }
@@ -176,7 +176,7 @@ const HALF = 3.2; // half the width of the slit
 /** The ribs right over the dome, the leaves of the shutter between them, ladders, platforms and fences. */
 function slit(out, detail) {
   const n = pick(detail, 9, 14, 26, 40),
-    over = arc(0, MID, R + 0.42, -7 * RAD, 186 * RAD, n);
+    over = arc(0, MID, R + 0.42, -6 * RAD, 186 * RAD, n);
   for (const s of [-1, 1]) plank(out, 'silver', over, Math.min(s * HALF, s * (HALF + 0.3)), Math.max(s * HALF, s * (HALF + 0.3)), BAND, { inner: offset(over, -1.05) });
   // The back between the ribs is closed by a sheet just above the dome.
   const back = arc(0, MID, R + 0.2, 112 * RAD, 186 * RAD, Math.ceil(n * 0.4));
@@ -184,8 +184,8 @@ function slit(out, detail) {
   const leaf = (path, x, color, depth) => plank(out, 'silver', path, -x, x, color, { inner: offset(path, -depth) });
   leaf(arc(0, MID, R + 0.75, 46 * RAD, 113 * RAD, pick(detail, 4, 7, 12, 18)), HALF - 0.1, LEAF, 1.5);
   leaf(arc(0, MID, R + 0.55, 24 * RAD, 48 * RAD, pick(detail, 2, 3, 4, 6)), HALF - 0.05, SILVER, 1.5);
-  // The foot leaf stands upright.
-  abox(out, 'silver', [-HALF, MID - 1.55, 8.4], [HALF, MID + 2.15, R + 0.75], SILVER);
+  // The foot leaf stands upright and ends just above the base ring.
+  abox(out, 'silver', [-HALF, MID - 0.85, 8.4], [HALF, MID + 2.15, R + 0.75], SILVER);
   // Two overhanging lips that step out from the curve.
   const lips = [[[7.45, 7.45], [10.3, 5.2], [9.8, 4.5], [6.7, 5.7]], [[8.75, 5], [11.35, 2.75], [10.85, 2.1], [8, 3.3]]];
   for (const lip of lips) {
@@ -241,13 +241,13 @@ function slit(out, detail) {
     for (const f of [1, -1]) {
       const run = arc(0, MID, R + 0.42, 58 * RAD, 82 * RAD, 4).map(([z, h]) => [s * 3.35, h, f * z]);
       rail(out, 'silver', run, BAND, { height: 0.95, r: thin, rails: [1, 0.5], sides: 3 });
-      const climb = arc(0, MID, R + 0.25, 2 * RAD, 64 * RAD, detail > 2 ? 16 : 9).map(([z, h]) => [s * 3.85, h, f * z]);
+      const climb = arc(0, MID, R + 0.25, -6 * RAD, 64 * RAD, detail > 2 ? 18 : 10).map(([z, h]) => [s * 3.85, h, f * z]);
       ladder(out, 'silver', climb, STEEL, { width: 0.42, r: thin, step: detail > 2 ? 0.36 : 0.8, sides: 3 });
     }
   }
   if (detail < 2) return;
   rail(out, 'silver', range(6).map((i) => [-3 + 1.2 * i, MID + R + 0.72, 0.8]), BAND, { height: 0.55, r: thin, rails: [1], sides: 3 });
-  for (const v of [1.3, -1.35]) bar(out, 'silver', [-HALF, MID + v, R + 0.77], [HALF, MID + v, R + 0.77], 0.04, BAND, 4);
+  for (const v of [1.3, -0.65]) bar(out, 'silver', [-HALF, MID + v, R + 0.77], [HALF, MID + v, R + 0.77], 0.04, BAND, 4);
 }
 
 function build(out, detail) {

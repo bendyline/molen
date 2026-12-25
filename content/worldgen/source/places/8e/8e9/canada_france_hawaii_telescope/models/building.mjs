@@ -14,7 +14,7 @@ import { abox, fan, fbox, quad4, rgb, tri } from '../../../../../../../../packag
 import { RAD, arc, bar, ladder, line, offset, pane, pick, plank, polar, rail, range, revolve, wall } from './dome.mjs';
 
 export const surfaces = {
-  sheet: { slot: 'wall', graph: 'metal_corrugated', roughness: 0.62 },
+  sheet: { slot: 'wall', graph: 'metal_painted', roughness: 0.6 },
   shell: { slot: 'roof', graph: 'metal_painted', roughness: 0.5 },
   white: { slot: 'trim', localRef: 'palette:#ffffff', roughness: 0.6 },
   concrete: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.92 },
@@ -40,8 +40,20 @@ const DRUM = 15.1,
   R = 16,
   MID = 21.3, // height of the dome's centre
   N = (detail) => pick(detail, 16, 32, 60, 96);
+/** Doors and hooded windows in the drum: azimuth in degrees, half width, foot, top. */
+const OPENINGS = [[-37, 0.6, 0, 3], [-59, 0.6, 0, 3], [-92, 0.7, 0, 3], [120, 1.8, 0, 4], [165, 0.6, 0, 3], [-140, 0.6, 0, 3], [-5, 2.05, 0, 4], [27, 2.05, 0, 4], [43, 2.05, 0, 4], [59, 2.05, 0, 4], [-58, 0.6, 10.3, 12.6], [62, 0.6, 10.3, 12.6], [148, 0.6, 10.3, 12.6], [-152, 0.6, 10.3, 12.6]];
 /** Radius of the sphere at height y. */
 const at = (y) => Math.sqrt(Math.max(0, R * R - (y - MID) * (y - MID)));
+
+/** Upright ribs of the corrugated cladding from y0 to y1; `skip` holds openings as [azimuth in degrees, half width, foot, top]. */
+function ribs(out, y0, y1, count, skip) {
+  for (const i of range(count)) {
+    const a = ((i + 0.5) / count) * 2 * Math.PI;
+    if (skip.some(([deg, half, lo, hi]) => Math.abs(Math.atan2(Math.sin(a - deg * RAD), Math.cos(a - deg * RAD))) * DRUM < half + 0.35 && lo < y1 && hi > y0)) continue;
+    const P = (u, d, y) => polar(a + u / DRUM, y, DRUM + d);
+    for (const [u, d, v, e] of [[-0.24, -0.02, -0.13, 0.05], [-0.13, 0.05, 0.13, 0.05], [0.13, 0.05, 0.24, -0.02]]) quad4(out, 'sheet', P(u, d, y0), P(v, e, y0), P(v, e, y1), P(u, d, y1), WALL);
+  }
+}
 
 function drum(out, detail) {
   const n = N(detail);
@@ -121,10 +133,10 @@ const RAILS = [4.05, 4.7];
 /** The shutter over the front, the two rails right over the dome, their ladders and landings, the fences at the top. */
 function slit(out, detail) {
   const n = pick(detail, 8, 14, 26, 44),
-    over = arc(0, MID, 16.7, -21 * RAD, 201 * RAD, n);
+    over = arc(0, MID, 16.7, -23 * RAD, 203 * RAD, n);
   for (const s of [-1, 1]) plank(out, 'white', over, Math.min(s * RAILS[0], s * RAILS[1]), Math.max(s * RAILS[0], s * RAILS[1]), RAIL, { inner: offset(over, -1.9) });
   const m = pick(detail, 5, 8, 14, 24),
-    front = arc(0, MID, 16.55, -20 * RAD, 98 * RAD, m);
+    front = arc(0, MID, 16.55, -21.5 * RAD, 98 * RAD, m);
   plank(out, 'shell', front, -RAILS[0], RAILS[0], SHUTTER, { inner: offset(front, -1.2) });
   if (detail > 1) for (const p of arc(0, MID, 16.56, -14 * RAD, 92 * RAD, 9)) bar(out, 'shell', [-RAILS[0], p[1], p[0]], [RAILS[0], p[1], p[0]], 0.07, SHELL2, 4);
   // Beam at the crown.
@@ -236,7 +248,13 @@ function build(out, detail) {
 }
 
 const wrap = (draw, maxTriangles) => layered(outward(draw, { maxTriangles }), { over: ['concrete', 'sheet', 'shell', 'white', 'dark'] });
+/** The near levels get the ribs of the drum last: their faces are drawn the right way round already. */
+const ribbed = (draw, maxTriangles) => (out) => {
+  wrap(draw, maxTriangles)(out);
+  ribs(out, 0.25, 9.6, 120, OPENINGS);
+  ribs(out, 10.3, 13.75, 120, OPENINGS);
+};
 export const buildSkyline = wrap((out) => build(out, 0), 1000);
 export const buildDistrict = wrap((out) => build(out, 1), 4000);
-export const buildStreet = wrap((out) => build(out, 2), 16000);
-export const buildCloseup = wrap((out) => build(out, 3), 64000);
+export const buildStreet = ribbed((out) => build(out, 2), 16000);
+export const buildCloseup = ribbed((out) => build(out, 3), 64000);

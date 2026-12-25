@@ -6,7 +6,7 @@ A small Tang timber hall of 782 facing south from a brick platform with a paved 
 
 - Hall 11.75 m wide and 10 m deep, three bays by three, twelve columns on the outside and none within, five-puzuo bracket sets, hip-and-gable roof, terrace in front, built 782 (https://en.wikipedia.org/wiki/Nanchan_Temple)
 - Eaves 16.6 by 14.4 m, from the mapped outline, which is wider than the hall by the reach of its eaves (https://www.openstreetmap.org/#map=19/38.70127/113.11379)
-- Columns 3.84 m, middle bay 4.99 m and side bays 3.38 m, eave at 5.2 m, ridge at 8 m over the platform, ridge-end ornaments 1.4 m high and 8 m apart: scaled from the front view by the width of the hall (https://commons.wikimedia.org/wiki/File:Wutai_2009_512.jpg)
+- Columns 3.84 m, middle bay 4.99 m and side bays 3.38 m, eave at 5.3 m, ridge at 8.5 m over the platform, ridge-end ornaments 1.4 m high and 7.8 m apart: scaled from three front views by the width of the hall (https://commons.wikimedia.org/wiki/File:Wutai_2009_512.jpg)
 - Doorway 2.05 by 2.5 m, windows 1.36 by 1.18 m over sills of 1.4 m, beams and panels: scaled from the front view (https://commons.wikimedia.org/wiki/File:%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E6%AD%A3%E9%9D%A2.jpg)
 - Platform 0.9 m, terrace 0.78 m high and about 7 m deep, five steps in front, side steps on the west: scaled from the view from the south-west (https://commons.wikimedia.org/wiki/File:%E5%8D%97%E7%A6%85%E5%AF%BA%E5%A4%A7%E6%AE%BF%E5%B7%A6%E4%BE%A7%E9%9D%A2.jpg)
 

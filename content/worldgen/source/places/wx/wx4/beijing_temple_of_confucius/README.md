@@ -7,9 +7,9 @@ The Kong Miao beside the Guozijian: the Hall of Great Accomplishment, nine bays 
 - Dacheng Hall: nine bays long and five deep since 1906 (seven by three before), double-eaved hipped roof of yellow glazed tiles (https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E5%AD%94%E5%BA%99)
 - Dacheng Gate: five bays, single-eaved hipped roof on a high base of brick and stone with a carved ramp; Xianshi Gate: three bays, single-eaved hip-and-gable roof with large brackets (https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E5%AD%94%E5%BA%99)
 - Outlines of the hall (47.2 by 31.4 m), the gates (29.3 by 15.8 m and 15.1 by 9.2 m) and the eleven pavilions (https://www.openstreetmap.org/#map=18/39.94552/116.40831)
-- Dacheng Hall: floor about 2.5 m, lower eave about 9 m, upper eave about 14 m and ridge about 24 m up, scaled from the frontal view with a middle bay taken as 5.7 m, checked against the 16 steps of the flight (https://commons.wikimedia.org/wiki/File:Peking_Konfuzius_Tempel_-20071022-RM-091826.jpg)
-- Dacheng Gate: floor about 2 m, eave about 9 m and ridge about 15 m up, scaled from the frontal view by the mapped length and the people in the porch (https://commons.wikimedia.org/wiki/File:BeijingConfuciusTemple1.jpg)
-- Xianshi Gate: beams 4.1 m, eave about 6 m and ridge about 9 m up, scaled from the frontal view by the mapped length between its end piers (https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E5%AD%94%E5%BA%99.jpg)
+- Dacheng Hall: floor about 2.5 m, lower eave about 9 m, upper eave about 14 m and ridge about 24.4 m up, solved from the frontal view and an oblique one with their recorded focal lengths and the mapped outline; the flight has 16 steps (https://commons.wikimedia.org/wiki/File:Peking_Konfuzius_Tempel_-20071022-RM-091826.jpg)
+- Dacheng Gate: floor about 1.65 m up over 13 low steps, beams from 6.9 m, eave about 8.6 m and ridge about 14.1 m up, solved from the frontal view with its recorded focal length and the mapped length (https://commons.wikimedia.org/wiki/File:BeijingConfuciusTemple1.jpg)
+- Xianshi Gate: beams from 4.4 m, eave about 6.1 m and ridge about 9.9 m up, scaled from the frontal view by the mapped length between its end piers and the Dacheng Gate seen through it (https://commons.wikimedia.org/wiki/File:%E5%8C%97%E4%BA%AC%E5%AD%94%E5%BA%99.jpg)
 
 ## References
 
