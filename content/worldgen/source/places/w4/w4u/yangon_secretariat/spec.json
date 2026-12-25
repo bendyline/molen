@@ -9,22 +9,22 @@
     "longitude": 96.16584225,
     "latitude": 16.77546195
   },
-  "visualBrief": "U-shaped warm red brick complex around a courtyard with sandstone bands, arcaded galleries and steep roofed end towers.",
+  "visualBrief": "Red brick wings with pale stone trim round three sides of a court: two-storey arcades in groups of three, gate pavilions with a giant arch, a clock and a glazed lantern, a south front with two gables, and four square towers with red ribbed domes on each north pavilion.",
   "size": [
-    148.86573791503906,
-    32.858240604400635,
-    175.67959594726562
+    150.69000244140625,
+    35.600000858306885,
+    172.72999572753906
   ],
   "actualBounds": {
     "min": [
-      -74.88033294677734,
-      -5.658239841461182,
-      -84.88959503173828
+      -75.79000091552734,
+      -5.400000095367432,
+      -85.30999755859375
     ],
     "max": [
-      73.98540496826172,
-      27.200000762939453,
-      90.79000091552734
+      74.9000015258789,
+      30.200000762939453,
+      87.41999816894531
     ]
   },
   "nativeAxes": {
@@ -33,14 +33,21 @@
     "origin": "Mapped U-plan center at absolute elevation 16.45 m, with a sampled grade transition below the roofline"
   },
   "sourceFacts": [
-    "Operator identifies the large Henry Hoyne-Fox Victorian complex and documents restored ground-floor courtyard porticoes. Cornell historic survey identifies connected three red-brick wings and corner towers.",
-    "The main historic south center has lost its historic dome. No pre-earthquake dome or lost turrets are reconstructed."
+    "Open photographs of 2016 to 2026 show four domed towers on each of the two north pavilions, rebuilt in the restoration, and none on the two south corner pavilions.",
+    "The dome of the south center, seen in a photograph of 1910, is gone. The south center ends in two gables with a balustraded wall between them.",
+    "The gate pavilions in the middle of the long wings have a giant arch over the passage, a clock in the pediment and a brick drum with a glazed roof.",
+    "The outline is OpenStreetMap way 264732913."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.brick_flemish",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -77,51 +84,81 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Current phased restoration and roof ornament, widths and internal wing subdivisions are visual approximations.",
-    "Only the connected three-wing block is modeled. Detached northern premises and gardens are excluded. The court remains open."
+    "Heights are measured in photographs with the mapped widths as scale: 18.9 m to the parapet and 30.2 m to the tower tips, each within about 1 m.",
+    "The inner sides of the pavilions, the east street front and the backs of the south corner pavilions repeat the photographed sides.",
+    "The passages under the gate pavilions and the south center are drawn as dark openings. The arcades are 1.2 m deep.",
+    "The low buildings, gardens and gates inside the court and on the streets are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "three-redbrick-wings",
+      "name": "court-and-clock-gate",
       "position": [
-        161,
-        103,
-        -166
+        14,
+        3,
+        46
       ],
       "lookAt": [
-        0,
-        7,
-        -4
-      ],
-      "fov": 47
-    },
-    {
-      "name": "historic-south-portico",
-      "position": [
-        18,
-        8,
-        105
-      ],
-      "lookAt": [
-        0,
+        -60,
         12,
-        43
+        -30
       ],
-      "fov": 47
+      "fov": 50
     },
     {
-      "name": "east-courtyard-gallery",
+      "name": "northwest-domed-pavilion",
       "position": [
-        -70,
-        37,
-        -70
+        -112,
+        4,
+        -122
       ],
       "lookAt": [
-        40,
-        7,
-        4
+        -58,
+        14,
+        -60
       ],
-      "fov": 47
+      "fov": 45
+    },
+    {
+      "name": "south-front",
+      "position": [
+        -9,
+        4,
+        138
+      ],
+      "lookAt": [
+        0,
+        10,
+        60
+      ],
+      "fov": 48
+    },
+    {
+      "name": "southwest-corner-pavilion",
+      "position": [
+        -105,
+        4,
+        128
+      ],
+      "lookAt": [
+        -58,
+        10,
+        55
+      ],
+      "fov": 45
+    },
+    {
+      "name": "whole-from-the-northwest",
+      "position": [
+        -150,
+        80,
+        -175
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 45
     }
   ],
   "runtimeLodOverlay": {
@@ -133,29 +170,30 @@
       "wall": {
         "slot": "wall",
         "graph": "brick_flemish",
-        "roughness": 0.89
+        "roughness": 0.88
       },
       "roof": {
         "slot": "roof",
-        "graph": "metal_painted",
-        "roughness": 0.67
+        "graph": "metal_corrugated",
+        "roughness": 0.72,
+        "metallic": 0.05
       },
       "trim": {
         "slot": "trim",
         "graph": "stone_limestone",
-        "roughness": 0.81
+        "roughness": 0.82
       },
       "dark": {
         "slot": "window",
-        "localRef": "palette:#62685f",
-        "name": "Recoated historic sash and gallery recess",
-        "roughness": 0.78
+        "localRef": "palette:#ffffff",
+        "name": "Sashes and arcade shadow",
+        "roughness": 0.7
       },
-      "skylight": {
-        "slot": "window",
-        "localRef": "palette:#929f96",
-        "name": "Shallow modern rooflight",
-        "roughness": 0.43
+      "dome": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -165,29 +203,30 @@
           "wall": {
             "slot": "wall",
             "graph": "brick_flemish",
-            "roughness": 0.89
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.67
+            "graph": "metal_corrugated",
+            "roughness": 0.72,
+            "metallic": 0.05
           },
           "trim": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.81
+            "roughness": 0.82
           },
           "dark": {
             "slot": "window",
-            "localRef": "palette:#62685f",
-            "name": "Recoated historic sash and gallery recess",
-            "roughness": 0.78
+            "localRef": "palette:#ffffff",
+            "name": "Sashes and arcade shadow",
+            "roughness": 0.7
           },
-          "skylight": {
-            "slot": "window",
-            "localRef": "palette:#929f96",
-            "name": "Shallow modern rooflight",
-            "roughness": 0.43
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -198,29 +237,30 @@
           "wall": {
             "slot": "wall",
             "graph": "brick_flemish",
-            "roughness": 0.89
+            "roughness": 0.88
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_painted",
-            "roughness": 0.67
+            "graph": "metal_corrugated",
+            "roughness": 0.72,
+            "metallic": 0.05
           },
           "trim": {
             "slot": "trim",
             "graph": "stone_limestone",
-            "roughness": 0.81
+            "roughness": 0.82
           },
           "dark": {
             "slot": "window",
-            "localRef": "palette:#62685f",
-            "name": "Recoated historic sash and gallery recess",
-            "roughness": 0.78
+            "localRef": "palette:#ffffff",
+            "name": "Sashes and arcade shadow",
+            "roughness": 0.7
           },
-          "skylight": {
-            "slot": "window",
-            "localRef": "palette:#929f96",
-            "name": "Shallow modern rooflight",
-            "roughness": 0.43
+          "dome": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -231,10 +271,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 16750,
-    "vertices": 29964,
+    "triangles": 64000,
+    "vertices": 124490,
     "materials": 5,
-    "bytes": 1282892,
-    "sha256": "sha256:ba773018dec963eeac176fea8e8f0e4d44fc4ce3733f419604f1b07f525ecfbc"
+    "bytes": 5252936,
+    "sha256": "sha256:ce11f3590d20ebd722979fe56f67b21569136935b1086826aa6dea76b78e201b"
   }
 }

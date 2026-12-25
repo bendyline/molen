@@ -1249,6 +1249,8 @@ function walls(o, d) {
                 b = w.p[(i + 1) % w.p.length],
                 nn = [a[1] - b[1], b[0] - a[0], 0],
                 ll = Math.hypot(...nn);
+              // The floor of the opening is the paved cap below.
+              if (a[1] === w.y && b[1] === w.y) continue;
               quad(
                 q,
                 'stone',
@@ -1473,6 +1475,12 @@ function paving(o, d) {
       [frontA[0] - 0.4, z + 3.2],
     ];
   cap(o, [pad], floor, trim, 'trim');
+  // The landing stands on its own walls, which go down into the forecourt.
+  for (const f of faces(pad)) {
+    if (f.a[1] === z && f.b[1] === z) continue;
+    const bottom = Math.min(sample(...f.a), sample(...f.b), 0) - 0.6;
+    wall(facing(o, f.angle, f.x, f.z), rect(0, bottom, f.w, floor - bottom), [], 0, 0, cream);
+  }
   const n = d === 1 ? 7 : 13,
     run = 3.3,
     span = 10.2,

@@ -16,15 +16,15 @@
     "architecturalHeightMeters": 187.3,
     "modelTopMeters": 187.3,
     "terraceFloor": 37,
-    "baseMinMeters": -2.465,
+    "baseMinMeters": -5,
     "attachedWesternTowerStoreys": 8,
     "mapSourceWay": 222340979
   },
-  "visualBrief": "187.3 m Naga-back tower with blue-green glazing, inward chamfers, closely spaced dark shading fins and a western upper terrace above the sculpted podium.",
+  "visualBrief": "187.3 m glass tower whose west side is a bowed shell with dark louvers at every floor: it leans out, turns at about 140 m and arches over to a level ridge at the flat east side. Flat north and south ends with a dark frame, and a faceted dark sky terrace standing out to the west.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces Street 106. +X points east toward the Rosewood side of the block.",
-    "origin": "Retained centre of the combined W222340979 footprint."
+    "origin": "Retained centre of the combined W222340979 footprint; Y = 0 is the pavement."
   },
   "geometrySource": "Original metre-scale exterior based on owner dimensions, architect photos, CBRE floor plate and partial exact OpenStreetMap W222340979 siting.",
   "referencePages": [
@@ -153,37 +153,66 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Medium-fi exterior of the east high-rise and adjacent podium. The curtain wall, shading fins, covered service approach and terrace proportions are reconstructed from the owner and architect’s sources.",
-    "The clipped western wing stays in the viewer map. The remotely mapped Lifestyle Mall and Lifestyle Park, surrounding streets, and private drives remain ordinary site surfaces."
+    "The profile is measured in open photographs from the south, southeast and west. The north side is not shown in them and mirrors the south side.",
+    "No open photograph shows the podium and its entrances near the ground. They keep the earlier shape after the map outline and published descriptions.",
+    "The clipped western wing stays in the viewer map. The mall across Street 106 and the park are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "aerial-naga-profile",
+      "name": "south-from-monivong",
       "position": [
-        -226,
-        113,
-        278
+        -190,
+        60,
+        560
       ],
       "lookAt": [
-        36,
-        93,
+        48,
+        98,
         0
       ],
-      "fov": 51
+      "fov": 24
     },
     {
-      "name": "west-terrace",
+      "name": "southeast-from-the-market",
       "position": [
-        -111,
-        204,
-        -99
+        205,
+        4,
+        440
       ],
       "lookAt": [
-        41,
-        168,
+        55,
+        100,
         0
       ],
-      "fov": 47
+      "fov": 28
+    },
+    {
+      "name": "west-shell-and-terrace",
+      "position": [
+        -330,
+        20,
+        40
+      ],
+      "lookAt": [
+        50,
+        100,
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "crown-from-the-northeast",
+      "position": [
+        230,
+        215,
+        -230
+      ],
+      "lookAt": [
+        48,
+        140,
+        0
+      ],
+      "fov": 34
     }
   ],
   "importOptions": {
@@ -191,13 +220,13 @@
   },
   "size": [
     74.10920977592468,
-    189.76500296592712,
+    192.3000030517578,
     61.552419662475586
   ],
   "actualBounds": {
     "min": [
       2.628728151321411,
-      -2.4649999141693115,
+      -5,
       -30.82115936279297
     ],
     "max": [
@@ -239,10 +268,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9884,
-    "vertices": 24960,
+    "triangles": 10550,
+    "vertices": 25498,
     "materials": 7,
-    "bytes": 1021376,
-    "sha256": "sha256:ad97aa21ef253023b7e116fd2b40a8def0683440e97a7683e1ed463b315bb9a7"
+    "bytes": 1048724,
+    "sha256": "sha256:f07572a0113a55c1b10644f437c15a3c948c758042fe9a1430b8ce08a4517ebe"
   }
 }

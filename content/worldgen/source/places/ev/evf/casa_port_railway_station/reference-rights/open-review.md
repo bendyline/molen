@@ -21,4 +21,12 @@ Published text of the [Aga Khan Trust for Culture](https://the.akdn/en/akdn/en/h
 - Scale: the photograph gives only ratios. The mapped width of 51 m sets the spacing across to 9.45 m; the camera then stands 1.6 m above the road, as expected. The roof becomes 107 m long and 10.7 m high.
 - The remaining 10 m of the mapped length at the northeast end are drawn as a low dark building, which shows at the left edge of the photograph.
 - The platform side is drawn as glass between the columns. The row of shops inside is simplified.
-- Ground: model zero is 6.3 m, the height of the forecourt in the open terrain. The foundation goes 3.8 m deeper, because the terrain falls to about 3.5 m at the northeast end.
+- Ground: model zero is 4.8 m, the laser level of the forecourt. The foundation goes 3.8 m deeper; it was made for the open terrain, which fell to about 3.5 m at the northeast end. The level of the floor inside is not measured. See the last section.
+
+## Ground under the placement
+
+- [ICESat-2 ATL03, geolocated photon heights](https://nsidc.org/data/atl03), NASA, free to use without restriction, read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) and turned into heights above the EGM2008 geoid: the pass of 24 June 2026 on track 161, one beam across the station, one 60 m east of its middle. Lowest dense photon layer on open ground: 4.4 to 4.9 m on the forecourt and beside the station on the northwest, 4.0 to 4.7 m along the tracks, 3.7 to 4.5 m north of it.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: 6 to 7 m on the forecourt, 3 m beside the northern half of the screen.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, from the published map tiles, read 2026-12-25: streets, tracks and building outlines, used to tell open ground from roofs.
+
+The site grade "Casa-Port Railway Station and its forecourt" is one smooth surface through these levels, 0.2 m off them in the mean.

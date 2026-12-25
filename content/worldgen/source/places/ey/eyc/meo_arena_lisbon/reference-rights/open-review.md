@@ -21,7 +21,7 @@ The published height of 38.4 m comes from the [designer's project page](https://
 - [Way 821784762, version 11](https://www.openstreetmap.org/way/821784762): the arena with its podium and the half-round recesses.
 - [Way 821784761, version 4](https://www.openstreetmap.org/way/821784761): the Sala Tejo. Its walls give the heading of -3.5 degrees.
 
-Ground: Terrarium zoom 14 from the [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (open data, terms by source) and the published planet terrain. Both show 6.1 to 6.3 m on the free plaza south of the podium, but 14 to 16 m under and north of the arena, where they follow roofs.
+Ground: Terrarium zoom 14 from the [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (open data, terms by source) and the published planet terrain. Both show 6.1 to 6.3 m on the free plaza south of the podium, but 14 to 16 m under and north of the arena, where they follow roofs. On 2026-12-24 a site grade was added that carries the level of the drawn plaza, 6.25 m, under the arena and its forecourt and lets the street to the north rise to 7 m. Copernicus DEM GLO-30 ([AWS open data](https://registry.opendata.aws/copernicus-dem/), Copernicus licence, free for commercial use with credit: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018), read the same day, shows open, low ground on all sides, 4 to 8 m; it lies about 2 m below the viewer's plaza, so the height is good to about 2 m.
 
 ## Estimates
 

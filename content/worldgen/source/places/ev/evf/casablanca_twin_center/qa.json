@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.casablanca_twin_center",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "inputHash": "sha256:8be46b8bd7a9bbb3649b85b09e2aa2876234f4c23d22dc8aa49168f97b5dce4f",
@@ -138,7 +138,7 @@
     "currentFramesInspected": 38
   },
   "limitations": [
-    "The false hill of the open terrain buries the lower storeys until the site has a grade at about 33.5 m.",
+    "The ground follows laser heights of the streets west of the towers; the blocks east of them have no measured height and follow an even slope.",
     "The south fronts, the east front of the East Tower and most of the shopping center are not shown by open photographs and follow the photographed parts.",
     "The planted terraces between the shopping center and the towers are left out."
   ],
@@ -146,15 +146,15 @@
     "inputHash": "sha256:8be46b8bd7a9bbb3649b85b09e2aa2876234f4c23d22dc8aa49168f97b5dce4f",
     "sourceHash": "sha256:d1919aec1c2688fef59bdb390602c5bf8f6b9ed224ab694510d5a88b2ed2680d",
     "runtimeHash": "sha256:52bf2dbc0f50cbb0e3042996e0623d60ff64928ed8a59295ba63b5fccd6c0c0a",
-    "placementHash": "sha256:49f5b9189a1055ef6d6ba2db2e7b2c5d0c97a54d1d5f978010df72990f0f534a",
+    "placementHash": "sha256:f689a2fc3cb846e3365ca455dcb04641a1b87be3797eb6bf62eeeb2964c8f355",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "casablanca.twin.center",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:cc70107b0dc3751c29addac956deca32e8371fcc235d71fd7f13719143868ea7",
-    "notes": "Plan, heading and height are right, the ground is not. The five mapped outlines (both towers and the three parts of the shopping center) are covered with an overlap of 0.948 and a centre offset of 0.1 m; exactly these five buildings go, and no street crosses the model. The open terrain has a false hill here: it lies 1.4 to 20.4 m above model zero (median 9.6 m), so the lower storeys are buried. The regional terrain gives the same picture. The streets within 300 m lie between about 30 and 35 m, and the photographs show the towers level with the boulevard. It needs a site grade at about 33.5 m, the height the record already has."
+    "reportHash": "sha256:6a4f1f1d1c145cdc74eca4bcc5814c1213bb2113aa7c1c26f83e05d3221f1808",
+    "notes": "The five mapped outlines (both towers and the three parts of the shopping center) are covered with an overlap of 0.948 and a center offset of 0.1 m; exactly these five buildings go, and no street crosses the model. The ground now follows laser heights of NASA's satellite ICESat-2 from 2019, which read the open streets west of the towers at 23.3 to 24.8 m; before, the terrain held roofs as ground and rose to 51 m under the West Tower. The street heights of 30 to 35 m, on which the earlier level of 33.5 m rested, came from the same terrain and were too high as well. Model zero moves to 24.3 m, the measured level of the boulevard in front, and lies within 0.3 m below and 0.4 m above the drawn ground, the same on both terrains. The walls reach at least 4.6 m into the ground along the whole rim."
   }
 }

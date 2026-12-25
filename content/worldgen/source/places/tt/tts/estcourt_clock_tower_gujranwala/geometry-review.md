@@ -1,11 +1,11 @@
-# Estcourt Clock Tower exterior review
+# Estcourt Clock Tower geometry review
 
-The red-brick shaft, pale clock surrounds and open white crown follow independent exterior views. Height, trim depths and exact dial hand poses are approximate. The asset omits surrounding rebuilding.
+Reviewed December 25, 2026. Storeys, ledges, arches, dials and spire were compared with seven open photographs from all four roads.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+| Runtime level | Triangles |
+| --- | ---: |
+| Skyline | 692 |
+| District | 3,772 |
+| Closeup | 15,852 |
 
-Source hash sha256:0481231b95b8a25037f916fdb2c68accdf81ffc1489a2ce57e35c33da29538e5
-
-Staged runtime hash sha256:ddd4571a37c6d257a3b009d001bdca90916a1f6a5ff9dec6437d16b89a939f3f
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 87 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+The generator gave the same bytes twice. The checks for solids turned inside out, for overlapping flat faces and for open backs were run on the built model.

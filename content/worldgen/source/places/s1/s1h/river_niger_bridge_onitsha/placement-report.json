@@ -1,0 +1,99 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.river_niger_bridge_onitsha",
+  "inputHash": "sha256:ba04ee183c1f2cf754cb0d567a6b392bff2a9e4c90cc6b3304dd315cdffd2cee",
+  "sourceHash": "sha256:729478a3d2f99789c590f64a9c8097c6ecc31b109e3b50ac4d2fdf7ae29f1811",
+  "runtimeHash": "sha256:4be1542446cf8552fa266d7caa71e13b6a44cb666f79e6a16e32eaccdf1f4861",
+  "placementHash": "sha256:210cf08ea95ba9b58c017e5224402ca73a54e4af6e8cefab8b973c659b15068c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "onitsha.river.niger.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "onitsha.river.niger.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -20,
+    "baseElevation": 17.6,
+    "groundAtAnchor": 18.08,
+    "siteGrades": [],
+    "planM2": 30020,
+    "footprint": {
+      "mappedIdentity": "way/26270156",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184977517213,
+        "osm": "way/605428381",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 3
+      },
+      {
+        "id": 35185193752909,
+        "osm": "way/821664077",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 33
+      },
+      {
+        "id": 35185369505888,
+        "osm": "way/997417056",
+        "kind": "trunk",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184541876590,
+        "osm": "way/169787758",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 27
+      },
+      {
+        "id": 35185353945953,
+        "osm": "way/981857121",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 20
+      }
+    ],
+    "roadsReplaced": 2,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.63,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 18.22,
+      "gapP95": 24.46,
+      "gapMax": 24.94,
+      "zeroMin": -20.29,
+      "zeroP50": -0.48,
+      "zeroMax": 1.04,
+      "floatingRimShare": 0.64
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 17.6,
+      "groundAtAnchor": 18.03,
+      "gapP50": 18.14,
+      "gapMax": 24.93,
+      "zeroMin": -19.82,
+      "zeroP50": -0.54,
+      "zeroMax": 1.07,
+      "floatingRimShare": 0.65
+    }
+  },
+  "notes": "The deck lies on the mapped road (way 26270156) and replaces it once. Both ends meet the mapped roads at 33.0 m, which is the drawn ground on both banks. The river keeps its level at 17.6 m; the ferry line, a track and a street pass below. The red marks of the plan are the open spans; the piers and abutments reach below the ground."
+}

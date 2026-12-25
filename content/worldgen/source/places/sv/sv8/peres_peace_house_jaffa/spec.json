@@ -6,42 +6,44 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 34.74618,
-    "latitude": 32.0372
+    "longitude": 34.74617444,
+    "latitude": 32.03719865
   },
-  "visualBrief": "Thin translucent seams alternate with pale green concrete strata across the low building. A tapered podium and two opposing ramps define its seafront terrace.",
+  "visualBrief": "A long flat box set into the slope above the sea. Pale olive concrete courses of unequal height alternate with thin strips of gray-green glass round three sides. At the sea end the side walls frame a deep recess: a blue glass bay hangs over the glazed entrance, with a terrace and a concrete canopy above it. A blue sign with waves stands near the street end of the north side.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the seafront terrace. Draft west heading approximates the Mediterranean-facing elevation.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "-X is the sea end with the entrance; +X is the end on Kedem Street.",
+    "origin": "Entrance level at the sea end beneath the middle of the mapped outline"
   },
   "sourceFacts": {
     "architectProjectEndYear": 2009,
     "reportedLotAreaSquareMeters": 7000,
-    "reportedFloorAreaSquareMeters": 2500
+    "reportedFloorAreaSquareMeters": 2500,
+    "mappedLengthMeters": 48.1,
+    "mappedWidthMeters": 15.3,
+    "modeledTopHeightMeters": 18.25
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://fuksas.com/peres-peace-house-jaffa/",
-    "https://www.messer-architects.co.il/projects-3/peres-peace-house",
-    "https://www.area-arch.it/en/peres-peace-house/",
-    "https://www.messer-architects.co.il/news/massimiliano-fuksas%3A-the-peres-peace-house-now-open-.",
-    "https://whc.unesco.org/en/list/1096/maps/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
-    "https://mapcarta.com/W323096364",
+    "https://commons.wikimedia.org/wiki/File:111701_peres_center_for_peace_and_innovation_PikiWiki_Israel.jpg",
+    "https://commons.wikimedia.org/wiki/File:111702_peres_center_for_peace_and_innovation_PikiWiki_Israel.jpg",
+    "https://commons.wikimedia.org/wiki/File:144349_jaffa_peres_center_for_peace_and_innovation_PikiWiki_Israel.jpg",
+    "https://commons.wikimedia.org/wiki/File:144343_jaffa_peres_center_for_peace_and_innovation_PikiWiki_Israel.jpg",
+    "https://commons.wikimedia.org/wiki/File:144351_jaffa_peres_center_for_peace_and_innovation_PikiWiki_Israel.jpg",
+    "https://commons.wikimedia.org/wiki/File:144354_jaffa_peres_center_for_peace_and_innovation_PikiWiki_Israel.jpg",
     "https://www.openstreetmap.org/way/323096364"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      34.74618,
-      32.0372
+      34.74617444,
+      32.03719865
     ],
-    "heading": -1.5707963267948966,
+    "heading": -0.3416,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/323096364",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W323096364 identifies the building at 132 Kedem Street. The architect locates it above the westward park slope. Coastline grade, the exact facade bearing and cemetery-side clearance remain pending."
+    "note": "OpenStreetMap way 323096364 is a rectangle of 48.1 by 15.3 m whose long axis runs 19.6 degrees south of east. The photographs show the glass bay at the end toward the sea and the closed end on Kedem Street."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,108 +55,171 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "green": {
+          "concrete": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.77
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "platform": {
-            "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.86
+          "strip": {
+            "slot": "window",
+            "graph": "metal_painted",
+            "roughness": 0.4,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.49
+            "roughness": 0.3,
+            "metallic": 0.14
+          },
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.1
+          },
+          "sign": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.81
+            "roughness": 0.84,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "strip": {
+        "slot": "window",
+        "graph": "metal_painted",
+        "roughness": 0.4,
+        "metallic": 0.12
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.3,
+        "metallic": 0.14
+      },
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.55,
+        "metallic": 0.1
+      },
+      "sign": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.84,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The angular shell and platform dimensions are medium-fi estimates. The adjacent cemetery, street and park are excluded.",
-    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+    "Heights are measured from two photographs whose viewpoints were solved with the mapped outline: top 18.25 m above the entrance, 10.5 m above the street corner. They are good to about 0.3 m.",
+    "Below the street corner the order of the courses repeats the order above it. The glass lift and stairs on the north side, the garden walls and the forecourt furniture are left out; the roof is generic."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "sea-end-with-glass-bay",
       "position": [
-        82,
-        35,
-        91
+        -46,
+        2.5,
+        -16
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -8,
+        8.5,
+        1
       ],
-      "fov": 42
+      "fov": 50
     },
     {
-      "name": "Opposite view",
+      "name": "street-corner",
       "position": [
-        -72,
-        39,
-        -94
+        52,
+        13,
+        32
       ],
       "lookAt": [
-        0,
-        7,
-        0
-      ],
-      "fov": 42
-    },
-    {
-      "name": "Entrance and footing",
-      "position": [
-        0,
+        8,
         9,
-        51
+        2
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-side-with-sign",
+      "position": [
+        34,
+        14,
+        -56
       ],
       "lookAt": [
-        0,
-        6,
-        6
+        2,
+        9,
+        0
       ],
-      "fov": 45
+      "fov": 46
+    },
+    {
+      "name": "bay-and-south-cheek",
+      "position": [
+        -40,
+        3,
+        24
+      ],
+      "lookAt": [
+        -14,
+        8.5,
+        3
+      ],
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    60.099998474121094,
-    18.730000004172325,
-    54.55000114440918
+    54.80499839782715,
+    20.49999964237213,
+    16.5
   ],
   "actualBounds": {
     "min": [
-      -30.049999237060547,
-      -0.23000000417232513,
-      -22.399999618530273
+      -30.549999237060547,
+      -1.600000023841858,
+      -8.25
     ],
     "max": [
-      30.049999237060547,
-      18.5,
-      32.150001525878906
+      24.2549991607666,
+      18.899999618530273,
+      8.25
     ]
   },
   "sharedSurfaces": [
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -167,13 +232,18 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "window",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1288,
-    "vertices": 2392,
+    "triangles": 5356,
+    "vertices": 10712,
     "materials": 4,
-    "bytes": 104448,
-    "sha256": "sha256:77158e10163c649df737651f074e849d58d009fae98cc16c2e4cb1c0d2b12222"
+    "bytes": 452772,
+    "sha256": "sha256:ab2ccdccba3d01ea3dc9f40734f04971cffd70e118ae809f49c85d5464ec4e21"
   }
 }

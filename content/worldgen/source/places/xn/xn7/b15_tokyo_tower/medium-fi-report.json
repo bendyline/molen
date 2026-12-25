@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.b15_tokyo_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-    "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33"
+    "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b"
   },
-  "sourceHash": "sha256:f61190d3a903b8b9c81a1e3b4fcd2422be657ac64552f0d63d65c8dfb35626f4",
-  "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-  "fixtureHash": "sha256:0db81f2b7283257ef278f88ac793a1b6d1bb0aadff5fd9b4680d3dfd33f5ce34",
+  "sourceHash": "sha256:36e07bc26b96f647f15c9dbe4f2b12b8aa4a2ff0ba88014d30c2511c20018f10",
+  "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.9,
-      "dayAmbient": 1.4,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,50 +42,50 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
-      "bytes": 59712,
-      "gzipBytes": 20613,
-      "triangles": 739,
-      "cpuBytes": 55916,
-      "gpuBytes": 55916,
+      "hash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
+      "bytes": 64012,
+      "gzipBytes": 21673,
+      "triangles": 779,
+      "cpuBytes": 59036,
+      "gpuBytes": 59036,
       "errorMeters": 8,
-      "drawCalls": 3
+      "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:c4f60f458c264660bc1008637cb223f7e3bb70439ca2ad97cdd0e6f524fa83f7",
-      "bytes": 189208,
-      "gzipBytes": 60488,
-      "triangles": 2399,
-      "cpuBytes": 185396,
-      "gpuBytes": 185396,
+      "hash": "sha256:657280947979961c4df3b8aa2e332d26e9278f06d756ccd58185863b5d77b5bf",
+      "bytes": 279824,
+      "gzipBytes": 98292,
+      "triangles": 3611,
+      "cpuBytes": 274820,
+      "gpuBytes": 274820,
       "errorMeters": 2.4,
-      "drawCalls": 3
+      "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:96f9fc8aba2980d745bf20e38fe1d23fce9c70a8df4bf2920108f8d14979c08e",
-      "bytes": 340088,
-      "gzipBytes": 107919,
-      "triangles": 4337,
-      "cpuBytes": 336272,
-      "gpuBytes": 336272,
+      "hash": "sha256:7db597677ad95eb7efd03ed9d138fc73272244c7e6bb35cefbd5e5dc619ce687",
+      "bytes": 370500,
+      "gzipBytes": 129351,
+      "triangles": 4779,
+      "cpuBytes": 365492,
+      "gpuBytes": 365492,
       "errorMeters": 0.62,
-      "drawCalls": 3
+      "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
-      "bytes": 626408,
-      "gzipBytes": 189018,
-      "triangles": 8063,
-      "cpuBytes": 622580,
-      "gpuBytes": 622580,
+      "hash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
+      "bytes": 630716,
+      "gzipBytes": 190228,
+      "triangles": 8103,
+      "cpuBytes": 625700,
+      "gpuBytes": 625700,
       "errorMeters": 0.17,
-      "drawCalls": 3
+      "drawCalls": 4
     }
   ],
   "terrainFixture": {},
@@ -95,17 +102,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a55e368efcd79dc312649333d733ba8c2be852758816c329f0de6df26398454b",
+      "hash": "sha256:3bf2b64434a1e854ed30e08f93e71c87a28960b1d9068f6729d592d3fc85d21c",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 14286,
+        "drawCalls": 8,
+        "triangles": 14326,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -123,7 +130,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -141,17 +149,17 @@
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d0f55cb02a89d806f5192cddb0b2680b1a101b9104983da9d2eb73ce5ca62c8c",
+      "hash": "sha256:09c0747574e6334cd5e4ff78102ac8391a2f99b135d3dd4bc7c7eda6601e1f83",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 14286,
+        "drawCalls": 8,
+        "triangles": 14326,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -169,7 +177,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -187,17 +196,17 @@
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:319176dabe8b7f041e0fa36ff628353379afc9ab188c2128895e22c19dcf4ee8",
+      "hash": "sha256:927625ea3fbe54da0b1a799d57e8c677cdaf08534ef0dbc29f4069ddcdf31925",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 7,
-        "triangles": 14286,
+        "drawCalls": 8,
+        "triangles": 14326,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -215,7 +224,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -233,17 +243,17 @@
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:16945d827d920238588c7850288d0e8f2e3d815775b7f19ef427de27bebab63b",
+      "hash": "sha256:fc44fd9acd3f10babdcd10402428d5e3e9af6a461b2ae85d3aa054ffa82aa41f",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 7,
-        "triangles": 14286,
+        "drawCalls": 8,
+        "triangles": 14326,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -261,7 +271,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -279,17 +290,17 @@
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:20be796fa6ae9c382293af719c6ac8df8ce95781ddb7a7c22b648f6e398d066f",
+      "hash": "sha256:72cfe6c4dbcdd3ab099d713357695e347c06db6fbec93b77b41e6d3c91770957",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:c4f60f458c264660bc1008637cb223f7e3bb70439ca2ad97cdd0e6f524fa83f7",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:657280947979961c4df3b8aa2e332d26e9278f06d756ccd58185863b5d77b5bf",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 8641,
+        "drawCalls": 9,
+        "triangles": 9853,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -307,7 +318,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -325,17 +337,17 @@
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:919b5994bbf680ac7220800086763aeefa2ecff637975d8ea6bf7aef99962c91",
+      "hash": "sha256:8a9273282081ed5e4a39ac084a1076dcf8def5f2d8bbe4f674284e536f4845fb",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:c4f60f458c264660bc1008637cb223f7e3bb70439ca2ad97cdd0e6f524fa83f7",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:657280947979961c4df3b8aa2e332d26e9278f06d756ccd58185863b5d77b5bf",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 8641,
+        "drawCalls": 9,
+        "triangles": 9853,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -353,7 +365,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -371,17 +384,17 @@
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:309c9e52a90cbccdc073bc167f8ccd52df4376d8bd4617cab2fd3345bc358636",
+      "hash": "sha256:fd9e8951aed093cc7911462bcf7363b74ad061baf1f74dc6ede35a876818322f",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:c4f60f458c264660bc1008637cb223f7e3bb70439ca2ad97cdd0e6f524fa83f7",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:657280947979961c4df3b8aa2e332d26e9278f06d756ccd58185863b5d77b5bf",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 8641,
+        "drawCalls": 9,
+        "triangles": 9853,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -399,7 +412,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -417,17 +431,17 @@
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:c2ea0cd53600f1d9c1e8b3b88795cf83ca20c5d6e6cf6550d7fdfcc6dcdc6c5d",
+      "hash": "sha256:58678e92773fe9274c0a4dee2bb86378aacd06e92255de01e7376a10cff11f92",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:c4f60f458c264660bc1008637cb223f7e3bb70439ca2ad97cdd0e6f524fa83f7",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:657280947979961c4df3b8aa2e332d26e9278f06d756ccd58185863b5d77b5bf",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 8641,
+        "drawCalls": 9,
+        "triangles": 9853,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -445,7 +459,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -463,17 +478,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:f8e2213e86561271ec1dddb81b9d7f7dd7eac51867174975fa0164407add61c8",
+      "hash": "sha256:7f3de03368f9ff6ef660b0cb23a0af3bd691e0ee13610d0d7b6d2503a2f01743",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 6981,
+        "drawCalls": 9,
+        "triangles": 7021,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -491,7 +506,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -509,17 +525,17 @@
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:639cf0f5ee63d8f4316f3b71e4f0118dc5bbbfa212fd631df3cf74b6114f2629",
+      "hash": "sha256:7585ea848cde10d62226b0affb17e6cf96f34def0c3b25dad1864398c0e79637",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 6981,
+        "drawCalls": 9,
+        "triangles": 7021,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -537,7 +553,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -555,17 +572,17 @@
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:3d76e457ce207cc721d6e6efca3648e83936d0d28f2e84aa12a06baf5c21acd5",
+      "hash": "sha256:8429280f4fe87f0034a2367745f3389a95db5888698c6c64c0c717427090ec7d",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 8,
-        "triangles": 6981,
+        "drawCalls": 9,
+        "triangles": 7021,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -583,7 +600,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -601,17 +619,17 @@
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:df9de3bd8e6ae0efe677b42fec8ec7e8e7fe702238b4281df0fd98245dbc9c5e",
+      "hash": "sha256:0be76775ea4c5c16fa25bcd2ad7662fc03d44e355cada2da6063428adc292c14",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 6981,
+        "drawCalls": 9,
+        "triangles": 7021,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -629,7 +647,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -647,17 +666,17 @@
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:b04fc1810cd041f36448159624853bf8e6733f1bbf1c914e1e15b27005bcc4be",
+      "hash": "sha256:14234fdea99d4c46f14d83d763e31595ee619ebf3c66142c4ef110ddac52b347",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 4,
-        "triangles": 741,
+        "drawCalls": 5,
+        "triangles": 781,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -675,7 +694,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -693,17 +713,17 @@
     },
     {
       "path": "medium-fi/overview.png",
-      "hash": "sha256:061b60ebaf98f4fcb14cc2ec137d9c5df873203b6e0a2058ef8133ba70585940",
+      "hash": "sha256:97fe44b2bd3a24ffc314246124c4b9947c6d255dd17cf419eaeb844e0ab580de",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 14305,
+        "drawCalls": 9,
+        "triangles": 14345,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -721,7 +741,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -739,11 +760,11 @@
     },
     {
       "path": "medium-fi/detail.png",
-      "hash": "sha256:6731ba3c859cad73940873567fffd5bb14dec1a38a9c4fd8b19a6cdf5ec1a619",
+      "hash": "sha256:80c20f126d7a9103ccdb3a916d13f7236dae96b8dc2eebf0b73fc9a29f2fca1e",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
@@ -767,7 +788,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -785,17 +807,17 @@
     },
     {
       "path": "medium-fi/reverse.png",
-      "hash": "sha256:1387f454e6f92b2528be7bdae3e3a77856ec76c5bde713bbfc2429321ca6e4ab",
+      "hash": "sha256:4a62b0dea445d829e36709e515b9dc3241a2d33dce6551c265d87bc43142be5a",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 14305,
+        "drawCalls": 9,
+        "triangles": 14345,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -813,7 +835,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -831,17 +854,17 @@
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:398d572e695cbb6fb909aaa00f6f22384bb2ea204a4b598711dded080feeac9f",
+      "hash": "sha256:ca7235ae245ff1515ce17f7ccb5d9efd29f277bb02d7b7cc5b282c9bf63a9e6e",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:b011e44a7fa98a53fc433ed51210597e7b1e6bea981110cd9f04dc9aef27422b",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:6c38b60d7ac4ad007435607fac6600915ef824ee9f86d343f6d671bdbb5e9ba4",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 6981,
+        "drawCalls": 9,
+        "triangles": 7021,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -859,7 +882,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -877,17 +901,17 @@
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:919b5994bbf680ac7220800086763aeefa2ecff637975d8ea6bf7aef99962c91",
+      "hash": "sha256:8a9273282081ed5e4a39ac084a1076dcf8def5f2d8bbe4f674284e536f4845fb",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:c4f60f458c264660bc1008637cb223f7e3bb70439ca2ad97cdd0e6f524fa83f7",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:657280947979961c4df3b8aa2e332d26e9278f06d756ccd58185863b5d77b5bf",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 8641,
+        "drawCalls": 9,
+        "triangles": 9853,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -905,7 +929,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -923,17 +948,17 @@
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:9791ac8b99a21c746d359d811d760d02ef93ccb02583bd88b1a768e860707c97",
+      "hash": "sha256:f7a3ba18f19af0cd1f6ab78159e6b6cf01faba5dc6af30442126b228ad221db4",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:96f9fc8aba2980d745bf20e38fe1d23fce9c70a8df4bf2920108f8d14979c08e",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:7db597677ad95eb7efd03ed9d138fc73272244c7e6bb35cefbd5e5dc619ce687",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 10579,
+        "drawCalls": 9,
+        "triangles": 11021,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -951,7 +976,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
@@ -969,17 +995,17 @@
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:95431e994a7136fddf2dc7df18e31505883d6e17b89bed6eee592eddec987089",
+      "hash": "sha256:e4afebbdfb4aed4c7aa4af3a013a5436bc8ae61e0028f6f44359240eb97e4f40",
       "state": {
         "assetId": "molen.worldgen.structure.b15_tokyo_tower",
-        "runtimeHash": "sha256:50c5b20b01c8ecad6f61ddf0eeb83a6b8b3e7ab96d01ccd77b040735fbea1a33",
-        "lodHash": "sha256:47dad2094eb8ca1d8a0576c9fd4815009507eff99a605d56d7b2fc18af88f45f",
+        "runtimeHash": "sha256:6a67a6329ca7f6d3900a430119b265564fef37a321da234a04255534d2a9f99b",
+        "lodHash": "sha256:f69eec6ff0d8cf404587f600d3518240adb759cc762d51a057ae42bce4a2b533",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 8,
-        "triangles": 14305,
+        "drawCalls": 9,
+        "triangles": 14345,
         "groundY": 0,
         "terrainFixture": null,
         "position": [
@@ -997,7 +1023,8 @@
           "molen.worldgen.material.tile_glazed": 1,
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,

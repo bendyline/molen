@@ -4,13 +4,6 @@ The theatre occupies its separate eleven-point mapped outline and presents a gla
 
 Exterior roof terraces, volume heights, media panel and entrance dimensions are medium-fi estimates. The standard z15 vector fixture uses interpolated z13 terrain. The apron represents the local threshold and side grade in the render. Native procedural shrubs appear beside the right stair edge, with the main approach clear. The model covers the theatre exterior.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 295 |
-| district | 699 |
-| street | 941 |
-| closeup | 1029 |
+2026-12-25: the base goes down to 3.2 m below zero, and the stair has a front edge and closed ends. Before that, a part of the forecourt hung up to 0.4 m above the ground.
 
-Source sha256:a81222aa86eabd751af23fa41a9d2efceeb9cc635a0945d6ea5d143f6aad2486. Runtime sha256:2451bacc064b33f26a8095214f7a8a6e18f6e6e9408de129b75edc63f7806204.
-
-[Native geographic placement review](native-placement-review.json)
+[Sources and estimates](reference-rights/open-review.md) · [Native geographic placement review of 2 December](native-placement-review.json)

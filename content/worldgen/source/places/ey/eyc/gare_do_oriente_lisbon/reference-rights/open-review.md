@@ -26,4 +26,14 @@ Published figures: [Mapei project sheet](https://cdnmedia.mapei.com/docs/project
 
 - Platforms are 7.5 m, rails 6.5 m, the low lines of the roof 27.3 m and its peaks 30.5 m above the street, within about 0.5 m.
 - The entrance canopy starts 7.2 m high beside the station and rises to about 11 m. Its edges come down to about 3 m.
-- Ground: the streets on the bus station side lie at 13.5 m to 15 m in the open terrain, and the railway embankment beyond the north end of the bridge at 20 m to 22 m, which is 6 m to 7 m higher and agrees with the rails of the model. Street level is therefore 14.5 m. Below the station the same terrain lies between 14 m and 22 m, because it carries the embankment across the bridge. Beyond the south end it falls to 17 m on the west side.
+- Ground: the streets on the bus station side lie at 13.5 m to 15 m in the open terrain, and the railway embankment beyond the north end of the bridge at 20 m to 22 m, which is 6 m to 7 m higher and agrees with the rails of the model. Street level is therefore 14.5 m. Below the station the same terrain lay between 14 m and 22 m, because it carried the embankment across the bridge, and beyond the south end it fell to 17 m on the west side; a site grade corrects both. See the last section.
+
+## Ground under the placement
+
+- [Altimetria de Portugal Continental 1:50 000](https://ogcapi.dgterritorio.gov.pt/collections/altimetria_pontos), Direção-Geral do Território, CC BY, read 2026-12-25: spot height 35643, 8.0 m, 250 m southeast of the station.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-25: 8.5 to 10.5 m on the plaza and at the bus station, the embankment as a ridge of 13 to 17 m.
+- [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/), © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA, free use with attribution, read 2026-12-25: 7.5 to 11 m on both sides, the ridge 16 to 18 m.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: about 5 to 6 m above the sources named before around the station, 13.5 to 15 m on the streets at the bus station, 20 to 25 m on the plaza side.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, from the published map tiles, read 2026-12-24: streets, roundabouts, tracks and buildings.
+
+The first three sources show that both sides of the station lie equally low; none of them gives the drawn height. The site grade "Gare do Oriente, streets below the bridge, plaza and bus station" takes the level of the drawn streets at the bus station, 14.5 m, for the ground below the bridge, the entrance canopy, the plaza and the bus station. The embankment stays, with 20.5 m under the platform ends beyond the bridge. The avenues run evenly from there to the drawn ground 270 to 290 m away. These heights fit the surroundings as drawn; the true street level is about 8 to 10 m.

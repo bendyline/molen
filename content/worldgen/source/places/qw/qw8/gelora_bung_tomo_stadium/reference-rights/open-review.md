@@ -23,3 +23,13 @@
 
 - Heights within the bowl (lower tier up to 9.4 m, upper tier from 13.2 to 26.3 m), depth of the stair towers and of the entrance block.
 - The green tones of the main front after the renovation; the aerial view shows it only from the side.
+
+## Ground heights
+
+| Source | Author and licence | Read | Facts taken |
+| --- | --- | --- | --- |
+| [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), passes of 2018 to 2025, through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) | T. A. Neumann and others, NASA; free to use without restriction, citation asked | 2026-12-25 | 5.4 to 5.7 m on the pitch, 3.2 to 4.3 m on ring road and yards west and south of the stands, 1.5 to 3 m farther out. |
+| [GEDTM30](https://doi.org/10.5281/zenodo.15645631) | OpenGeoHub and others, CC BY 4.0 | 2026-12-25 | 4 to 6 m at the stadium, no pits and no mounds. |
+| [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) | NGA, public domain | 2026-12-25 | Turns the laser heights into heights above the sea. |
+
+The site grade "Gelora Bung Tomo Stadium, ring road and yards" lays stadium, ring road and yards level at 4.9 m; the model zero, pitch and yards in one, stands at 5.0 m.

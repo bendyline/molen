@@ -9,22 +9,22 @@
     "longitude": 104.92333553731441,
     "latitude": 11.576142154320184
   },
-  "visualBrief": "Khmer sanctuary with stepped vermilion roof, carved gable profiles and a cream columned porch above the hilltop.",
+  "visualBrief": "Khmer hall on a red plinth: a gallery of square cream-pink columns with dark red bases and capitals all round it, winged figures under the eaves, three low skirt roofs with carved fascias, and a steep gabled roof in two steps with horned finials and a white carving on a red field. Two seated lions flank the brick stairs in front.",
   "size": [
-    15.540000438690186,
-    13.729999899864197,
-    30.340001106262207
+    19.8799991607666,
+    19.139999389648438,
+    31.040000915527344
   ],
   "actualBounds": {
     "min": [
-      -7.760000228881836,
-      -1.8200000524520874,
-      -12.550000190734863
+      -9.9399995803833,
+      -2.5,
+      -13.84000015258789
     ],
     "max": [
-      7.78000020980835,
-      11.90999984741211,
-      17.790000915527344
+      9.9399995803833,
+      16.639999389648438,
+      17.200000762939453
     ]
   },
   "nativeAxes": {
@@ -33,29 +33,31 @@
     "origin": "Center of the retained sanctuary outline."
   },
   "sourceFacts": [
-    "The tourist authority identifies the sanctuary and the east entrance and distinguishes the separate western stupa.",
-    "Dated exterior views show the cream porch, warm red roof and gold gable accents.",
-    "The retained main building outline establishes the orientation and building size."
+    "The mapped outline measures 15.3 by 25.3 m. Two photographs solved together show that it is the edge of the lowest eave.",
+    "Seven columns stand in front. The two bays with doors are open, the others have balustrades with pierced slots.",
+    "The middle part of every roof stands about 0.9 m higher than the ends, so a second gable shows behind the first.",
+    "The gable field is red with white carving: in the east a three-headed elephant under parasols, in the west a standing figure, both among dense scrolls.",
+    "The gray ringed stupa behind the hall is a separate building and is not part of this model."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.slate",
+      "ref": "matgraph:molen.worldgen.material.clay_fired",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stucco",
       "slot": "foundation",
       "uv": "repeats"
     }
@@ -81,36 +83,67 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The roof height, roof pitches and architectural detailing are interpreted outside views. The wider hill and long public stair remain retained site context."
+    "Sizes come from two photographs of 2016 with the mapped width as scale: allow about 0.3 m for the roofs and 0.5 m for the plinth.",
+    "The south side is not shown by an open photograph and repeats the north side. The west end is shown above the plinth only.",
+    "The west end of the plinth and the number and places of the openings in the side walls are estimates. Carvings, reliefs and lions are simplified.",
+    "The long stairs up the hill, the paved paths, the stupa and the small shrines around are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "east approach",
+      "name": "northeast-corner",
       "position": [
-        22,
-        15,
-        38
+        12.6,
+        2.2,
+        23.6
       ],
       "lookAt": [
-        0,
-        5,
-        0
+        2.6,
+        6.6,
+        8
       ],
-      "fov": 45
+      "fov": 60
     },
     {
-      "name": "west exterior",
+      "name": "east-front-with-lions",
       "position": [
-        -30,
-        18,
-        -38
+        0,
+        2.4,
+        29.5
       ],
       "lookAt": [
         0,
-        5,
+        7.4,
+        10
+      ],
+      "fov": 50
+    },
+    {
+      "name": "whole-from-the-northeast",
+      "position": [
+        27,
+        15,
+        27
+      ],
+      "lookAt": [
+        0,
+        6,
         0
       ],
-      "fov": 45
+      "fov": 38
+    },
+    {
+      "name": "roofs-from-the-southwest",
+      "position": [
+        -27,
+        19,
+        -25
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 38
     }
   ],
   "runtimeLodOverlay": {
@@ -119,62 +152,62 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "lime": {
-        "graph": "stone_limestone",
+      "plaster": {
         "slot": "wall",
+        "graph": "stucco",
         "roughness": 0.88
-      },
-      "stone": {
-        "graph": "stone_sandstone",
-        "slot": "foundation",
-        "roughness": 0.92
       },
       "tile": {
-        "graph": "slate",
         "slot": "roof",
-        "roughness": 0.87
+        "graph": "clay_fired",
+        "roughness": 0.84
       },
-      "trim": {
-        "graph": "metal_painted",
+      "carved": {
         "slot": "trim",
-        "roughness": 0.68,
-        "metallic": 0.18
+        "graph": "plaster_lime",
+        "roughness": 0.84
       },
-      "opening": {
-        "localRef": "palette:#ffffff",
+      "red": {
+        "slot": "foundation",
+        "graph": "stucco",
+        "roughness": 0.86
+      },
+      "dark": {
         "slot": "window",
-        "roughness": 0.88
+        "localRef": "palette:#ffffff",
+        "name": "Timber, bronze and openings",
+        "roughness": 0.82
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "lime": {
-            "graph": "stone_limestone",
+          "plaster": {
             "slot": "wall",
+            "graph": "stucco",
             "roughness": 0.88
-          },
-          "stone": {
-            "graph": "stone_sandstone",
-            "slot": "foundation",
-            "roughness": 0.92
           },
           "tile": {
-            "graph": "slate",
             "slot": "roof",
-            "roughness": 0.87
+            "graph": "clay_fired",
+            "roughness": 0.84
           },
-          "trim": {
-            "graph": "metal_painted",
+          "carved": {
             "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.18
+            "graph": "plaster_lime",
+            "roughness": 0.84
           },
-          "opening": {
-            "localRef": "palette:#ffffff",
+          "red": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.86
+          },
+          "dark": {
             "slot": "window",
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "name": "Timber, bronze and openings",
+            "roughness": 0.82
           }
         },
         "errorMeters": 2.2
@@ -182,31 +215,31 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "lime": {
-            "graph": "stone_limestone",
+          "plaster": {
             "slot": "wall",
+            "graph": "stucco",
             "roughness": 0.88
-          },
-          "stone": {
-            "graph": "stone_sandstone",
-            "slot": "foundation",
-            "roughness": 0.92
           },
           "tile": {
-            "graph": "slate",
             "slot": "roof",
-            "roughness": 0.87
+            "graph": "clay_fired",
+            "roughness": 0.84
           },
-          "trim": {
-            "graph": "metal_painted",
+          "carved": {
             "slot": "trim",
-            "roughness": 0.68,
-            "metallic": 0.18
+            "graph": "plaster_lime",
+            "roughness": 0.84
           },
-          "opening": {
-            "localRef": "palette:#ffffff",
+          "red": {
+            "slot": "foundation",
+            "graph": "stucco",
+            "roughness": 0.86
+          },
+          "dark": {
             "slot": "window",
-            "roughness": 0.88
+            "localRef": "palette:#ffffff",
+            "name": "Timber, bronze and openings",
+            "roughness": 0.82
           }
         },
         "errorMeters": 1.2
@@ -217,10 +250,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 1708,
-    "vertices": 3368,
+    "triangles": 25096,
+    "vertices": 51902,
     "materials": 5,
-    "bytes": 145000,
-    "sha256": "sha256:7c0764f6fbbf66f69c8721da4081566ce050c6b30a41de27612c2ef99099701b"
+    "bytes": 2172856,
+    "sha256": "sha256:c3bec34f5beda3a6cc6f7ab5a6ce2a31015e1c538f8a302a9bef604242278c9c"
   }
 }

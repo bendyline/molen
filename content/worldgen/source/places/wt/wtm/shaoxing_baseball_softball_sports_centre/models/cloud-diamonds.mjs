@@ -17,8 +17,8 @@ const LAYERS = ['screen', 'concrete', 'frame'];
 
 export const surfaces = {
   membrane: { graph: 'metal_painted', slot: 'roof', metallic: 0.03, roughness: 0.76 },
-  frame: { graph: 'metal_painted', slot: 'trim', metallic: 0.24, roughness: 0.68 },
-  screen: { graph: 'metal_painted', slot: 'trim', metallic: 0.32, roughness: 0.69 },
+  frame: { graph: 'metal_painted', slot: 'trim', metallic: 0.18, roughness: 0.68 },
+  screen: { graph: 'metal_painted', slot: 'trim', metallic: 0.2, roughness: 0.69 },
   concrete: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.88 },
   turf: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.97 },
   clay: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.95 },
@@ -590,6 +590,23 @@ function playField(out, field, y, detail) {
         P([vec[1], -vec[0]], 0),
         [0.22, 0.34, 0.32],
       );
+      // The fence is seen from the street as well, so it has a back and an edge on top.
+      const away = times(unit([-vec[1], vec[0]]), 0.15);
+      const [c, d] = [add(a, away), add(b, away)];
+      surface(
+        out,
+        'screen',
+        [P(c, 0), P(d, 0), P(d, y + 2.55), P(c, y + 2.55)],
+        P(away, 0),
+        [0.2, 0.31, 0.29],
+      );
+      surface(
+        out,
+        'screen',
+        [P(a, y + 2.55), P(b, y + 2.55), P(d, y + 2.55), P(c, y + 2.55)],
+        [0, 1, 0],
+        [0.22, 0.34, 0.32],
+      );
     }
   }
 }
@@ -638,6 +655,22 @@ function stand(out, field, index, detail) {
       facing,
       stone,
     );
+    // Stepped end walls close the space below the seats.
+    for (const [near, far, side] of detail === 0
+      ? []
+      : [...(i === 0 ? [[a, d, -1]] : []), ...(i === field.stands.length - 2 ? [[b, c, 1]] : [])]) {
+      for (let row = 0; row < rows; row++) {
+        const [f, g] = [mix(near, far, row / rows), mix(near, far, (row + 1) / rows)];
+        const top = sill + (totalRise * (row + 1)) / rows;
+        surface(
+          out,
+          'concrete',
+          [P(f, 0), P(g, 0), P(g, top), P(f, top)],
+          [dx * side, 0, dz * side],
+          scale(stone, 0.94),
+        );
+      }
+    }
     if (detail > 0 && index < 3) {
       const deck = sill + totalRise * 0.56;
       surface(
@@ -675,6 +708,21 @@ const segmentDistance = (p, a, b) => {
   const t = Math.max(0, Math.min(1, (v[0] * u[0] + v[1] * u[1]) / (u[0] * u[0] + u[1] * u[1])));
   return mag(sub(p, mix(a, b, t)));
 };
+
+/** Whether a point lies under a mapped roof, at least `margin` meters inside its edge. */
+function covered(point, outline, margin) {
+  let inside = false;
+  for (const [i, a] of outline.entries()) {
+    const b = outline[(i + 1) % outline.length];
+    if (segmentDistance(point, a, b) < margin) return false;
+    if (
+      a[1] > point[1] !== b[1] > point[1] &&
+      point[0] < a[0] + ((b[0] - a[0]) * (point[1] - a[1])) / (b[1] - a[1])
+    )
+      inside = !inside;
+  }
+  return inside;
+}
 
 function soffitLattice(out, outline, height) {
   // Clip the architect's orthogonal main truss grid to the mapped membrane edge.
@@ -794,8 +842,9 @@ function canopy(out, roof, index, detail) {
       );
     }
   }
+  const standing = supports.filter((p) => covered(p, outline, 0.9));
   const columns =
-    detail === 2 ? supports : supports.filter((_, i) => i % (detail === 1 ? 2 : 5) === 0);
+    detail === 2 ? standing : standing.filter((_, i) => i % (detail === 1 ? 2 : 5) === 0);
   for (const [i, p] of columns.entries()) {
     tube(
       out,
@@ -806,7 +855,7 @@ function canopy(out, roof, index, detail) {
       white,
       detail === 2 ? 6 : 4,
     );
-    if (detail === 2 && i % 2 === 0) {
+    if (detail === 2 && i % 2 === 0 && covered(add(p, [2.3, -1.4]), outline, 0.6)) {
       const small = add(p, [2.3, -1.4]);
       tube(out, 'frame', P(small, 0), P(small, low(small)), 0.17, white, 5);
     }
@@ -833,9 +882,7 @@ function hotel(out, detail) {
 
 function gymnasium(out, detail) {
   // Generic rule: roof, turf and a 46 x 92 m line set centred on the mapped pitch centroid.
-  const [x, z] = trace.gym
-    .reduce((sum, p) => add(sum, p), [0, 0])
-    .map((v) => v / trace.gym.length);
+  const [x, z] = trace.gym.reduce((sum, p) => add(sum, p), [0, 0]).map((v) => v / trace.gym.length);
   const y = 1.9 + 22.75;
   if (detail === 0) slab(out, 'screen', trace.gym, 0, y, bronze);
   else {
@@ -882,6 +929,15 @@ function build(out, detail) {
   gymnasium(out, detail);
 }
 
-export const buildSkyline = layered(outward((out) => build(out, 0), { maxTriangles: 1000 }), { over: LAYERS });
-export const buildDistrict = layered(outward((out) => build(out, 1), { maxTriangles: 4000 }), { over: LAYERS });
-export const buildMaster = layered(outward((out) => build(out, 2)), { over: LAYERS });
+export const buildSkyline = layered(
+  outward((out) => build(out, 0), { maxTriangles: 1000 }),
+  { over: LAYERS },
+);
+export const buildDistrict = layered(
+  outward((out) => build(out, 1), { maxTriangles: 4000 }),
+  { over: LAYERS },
+);
+export const buildMaster = layered(
+  outward((out) => build(out, 2)),
+  { over: LAYERS },
+);

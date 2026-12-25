@@ -22,3 +22,7 @@ The older model had smooth six-sided shafts with regular zigzag bars on a pale p
 - North tower 144 m and south tower 121 m high: the photograph gives 141 and 121 m; the older record's 144 m is kept for the north tower.
 - Beach-side corner heights: read from the two beach photographs with the west-side heights as scale.
 - Podium: terrace at 10.4 m, folded screen between 10.1 and 12.4 m, glass front to 4.1 m; estimated from the foot of the towers in the west photograph. Foundations go 4.5 m below the street, a round figure.
+
+## Terrain correction of 2026-12-25
+
+- [Queensland LiDAR Data, South East Queensland 2014 Project](https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D), © The State of Queensland, CC BY 4.0, read again 2026-12-25 in 1 m cells for 800 m around the towers. It is the source of the site grade "Jewel Towers, Gold Coast, Old Burleigh Road to the Gold Coast Highway": bare ground at 5 to 7 m between the highway and the dune, median of nine cells each 10 m.

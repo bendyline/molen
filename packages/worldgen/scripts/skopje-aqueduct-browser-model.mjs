@@ -95,6 +95,8 @@ function writer(destination, far) {
   }
   return emit;
 }
+/** The footings go this far below zero: the drawn ground sinks 0.8 m below it in the middle. */
+const FOOT = -2.2;
 function strip(
   emit,
   a,
@@ -151,6 +153,7 @@ function strip(
       [-1, a, lo0, hi0],
       [1, b, lo1, hi1],
     ]) {
+      if (caps === (side < 0 ? 'end' : 'start')) continue;
       let q = [
         [x, lo, side0],
         [x, lo, side1],
@@ -197,14 +200,26 @@ function build(out, detail) {
       a = Math.max(0, c - 1.1),
       b = Math.min(length, c + 1.1),
       relief = detail > 0 && i >= 6 && i <= 47;
-    if (!relief)
-      strip(emit, a, b, 0, 0, 6.12, 6.12, { top: false, bottom: detail > 0, caps: detail >= 2 });
-    else {
+    // A stone footing under every pier, a hand wider than the shaft. Far away the shaft goes down.
+    if (detail > 0)
+      strip(emit, a - 0.08, b + 0.08, FOOT, FOOT, 0, 0, { side0: -1.13, side1: 1.13, caps: true });
+    if (!relief) {
+      const lo = detail > 0 ? 0 : FOOT;
+      strip(emit, a, b, lo, lo, 6.12, 6.12, { top: false, bottom: false, caps: detail > 0 });
+    } else {
       const l = c - 0.54,
         r = c + 0.54;
-      strip(emit, a, l, 0, 0, 6.12, 6.12, { top: false, caps: detail >= 2 });
-      strip(emit, r, b, 0, 0, 6.12, 6.12, { top: false, caps: detail >= 2 });
-      strip(emit, l, r, 0, 0, 4.18, 4.18, { caps: detail >= 2 });
+      strip(emit, a, l, 0, 0, 6.12, 6.12, {
+        top: false,
+        bottom: false,
+        caps: detail >= 2 || 'start',
+      });
+      strip(emit, r, b, 0, 0, 6.12, 6.12, {
+        top: false,
+        bottom: false,
+        caps: detail >= 2 || 'end',
+      });
+      strip(emit, l, r, 0, 0, 4.18, 4.18, { bottom: false, caps: detail >= 2 });
       for (let j = 0; j < n; j++) {
         const x = c - 0.54 * Math.cos((Math.PI * j) / n),
           y = c - 0.54 * Math.cos((Math.PI * (j + 1)) / n);

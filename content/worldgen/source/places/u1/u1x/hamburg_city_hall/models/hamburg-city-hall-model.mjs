@@ -22,10 +22,9 @@ const require = createRequire(
 const { default: earcut } = require('earcut');
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls'),
-  frame = read('map-frame'),
-  terrain = read('terrain-grid');
+  frame = read('map-frame');
 const [outline, basin] = frame.geometry.polygons;
-const { eave, floor, roofs, towerHeight } = plan.section;
+const { court, eave, roofs, towerHeight } = plan.section;
 const white = 'palette:#ffffff',
   up = [0, 1, 0];
 const surfaces = {
@@ -48,25 +47,13 @@ const c = Object.fromEntries(
     recess: '444840',
     gold: 'bd9a58',
     burgundy: '764f49',
+    granite: '7d5850',
     bronze: '6a8272',
     water: '748c8a',
     dark: '66645b',
   }).map(([name, hex]) => [name, rgb(hex)]),
 );
 const lerp = (a, b, t) => a + (b - a) * t;
-
-function ground(x, z) {
-  const u = (x - terrain.origin[0]) / terrain.stepMeters;
-  const v = (z - terrain.origin[1]) / terrain.stepMeters;
-  const i = Math.floor(u),
-    j = Math.floor(v),
-    dx = u - i,
-    dz = v - j;
-  const [a, b] = [terrain.heightsMeters[j], terrain.heightsMeters[j + 1]];
-  return (
-    lerp(lerp(a[i], a[i + 1], dx), lerp(b[i], b[i + 1], dx), dz) - terrain.modelDatumElevationMeters
-  );
-}
 
 function face(out, slot, points, expected, color) {
   let normal = normalFor(...points);
@@ -121,6 +108,27 @@ function triangle(out, w, slot, l, r, bottom, top, color, offset = 0) {
     w.normal,
     color,
   );
+}
+/** A free-standing gable of real thickness: front, back and both slopes. */
+function gable(out, w, slot, l, r, bottom, top, color, offset, depth) {
+  const at = (u, y, back) => w.at(u, y, back ? offset - depth : offset),
+    mid = (l + r) / 2;
+  triangle(out, w, slot, l, r, bottom, top, color, offset);
+  face(
+    out,
+    slot,
+    [at(l, bottom, true), at(r, bottom, true), at(mid, top, true)],
+    w.normal.map((value) => -value),
+    color,
+  );
+  for (const side of [l, r])
+    face(
+      out,
+      slot,
+      [at(side, bottom), at(mid, top), at(mid, top, true), at(side, bottom, true)],
+      up,
+      color,
+    );
 }
 function segment(out, w, slot, left, bottom, right, top, offset, width, depth, color) {
   beam(out, slot, w.at(left, bottom, offset), w.at(right, top, offset), width, depth, color);
@@ -185,7 +193,7 @@ function facade(out, ring, lod) {
     if (length < 1.7) continue;
     const front = Math.max(a[1], b[1]) < 0.4 && length >= 7.4;
     if (lod === 0 && length < 9.0) continue;
-    if (lod > 0) rect(out, w, 'stone', 0, length, floor - 0.46, 1.01, c.base, 0.075);
+    if (lod > 0) rect(out, w, 'stone', 0, length, foundation, 1.01, c.base, 0.075);
     rect(out, w, 'stone', 0, length, 22.85, eave, c.stone, 0.17);
     const count = Math.max(1, Math.round(length / [8.6, 5.35, 4.67, 4.67][lod]));
     if (lod > 0) {
@@ -315,7 +323,11 @@ function frontDormers(out, lod) {
       base = 24.1,
       width = lod ? 1.82 : 2.08;
     box(out, 'stone', x, base, -0.09, width, 3.21, 2.17, c.stone);
-    triangle(out, front, 'stone', u - 1.03, u + 1.03, base + 3.2, base + 4.79, c.stone, -0.07);
+    if (lod === 0) {
+      triangle(out, front, 'stone', u - 1.03, u + 1.03, base + 3.2, base + 4.79, c.stone, -0.07);
+    } else {
+      gable(out, front, 'stone', u - 1.03, u + 1.03, base + 3.2, base + 4.79, c.stone, -0.07, 1.4);
+    }
     rect(out, front, 'glazing', u - 0.48, u + 0.48, base + 0.75, base + 2.52, c.recess, -0.1);
     if (lod > 1) {
       segment(
@@ -349,9 +361,11 @@ function frontDormers(out, lod) {
   }
   for (const x of [-49.5, 49.4]) {
     const u = x + 58;
-    triangle(out, front, 'stone', u - 5.2, u + 5.2, 24.12, 39.25, c.stone, 2.1);
-    triangle(out, front, 'wall', u - 3.1, u + 3.1, 29.51, 40.5, c.stoneShade, 2.23);
-    if (lod > 0) {
+    gable(out, front, 'stone', u - 5.2, u + 5.2, 24.12, 39.25, c.stone, 2.1, 0.9);
+    if (lod === 0) {
+      triangle(out, front, 'wall', u - 3.1, u + 3.1, 29.51, 40.5, c.stoneShade, 2.23);
+    } else {
+      gable(out, front, 'wall', u - 3.1, u + 3.1, 29.51, 40.5, c.stoneShade, 2.23, 0.5);
       for (const [y, width] of [
         [26.4, 1.05],
         [30.3, 0.82],
@@ -418,7 +432,7 @@ function towerBody(out, lod) {
       rect(out, w, 'stone', 0.03, w.length - 0.03, y, y + 0.52, c.stone, extent);
     }
     clock(out, w, center, 44.56, lod);
-    triangle(out, w, 'stone', center - 5.98, center + 5.98, 64.78, 77.85, c.stone, 0.15);
+    gable(out, w, 'stone', center - 5.98, center + 5.98, 64.78, 77.85, c.stone, 0.15, 0.9);
     triangle(out, w, 'wall', center - 3.99, center + 3.99, 67.31, 75.75, c.stoneShade, 0.29);
     if (lod > 0) {
       arch(out, w, center, 67.81, 1.5, 3.92, lod, 0.35);
@@ -551,62 +565,138 @@ function copperTower(out, lod) {
   }
 }
 
+/**
+ * The Hygieia fountain on the court paving: granite ring basin and hexagonal pedestal with a seated
+ * bronze figure at each corner, the bronze bowl, and Hygieia with her raised dish. The outer ring is
+ * mapped; the heights are scaled from it in an open photograph.
+ */
 function courtyardFountain(out, lod) {
   const center = basin.reduce(
     ([x, z], p) => [x + p[0] / basin.length, z + p[1] / basin.length],
     [0, 0],
   );
-  const y = ground(...center),
+  const y = court,
     [x, z] = center,
-    sides = lod < 2 ? 8 : 24;
+    sides = [6, 12, 24, 24][lod],
+    round = [4, 6, 12, 12][lod];
+  const turned = (slot, rings, count, color, at = center) =>
+    loft(
+      out,
+      slot,
+      rings.map(([h, r]) => radialRing(y + h, r, r, count, at)),
+      color,
+    );
   loft(
     out,
     'stone',
-    [
-      [y - 0.25, 4.2],
-      [y + 0.27, 4.34],
-      [y + 0.52, 4.31],
-      [y + 0.54, 3.95],
-      [y + 0.34, 3.87],
-    ].map(([y, r]) => radialRing(y, r, r, sides, center)),
-    c.stoneShade,
+    (lod === 0
+      ? [
+          [-0.6, 4.3],
+          [0.46, 4.3],
+          [0.46, 3.9],
+        ]
+      : [
+          [-0.6, 4.3],
+          [0.12, 4.34],
+          [0.46, 4.34],
+          [0.5, 4.2],
+          [0.48, 3.93],
+          [0.26, 3.87],
+        ]
+    ).map(([h, r]) => radialRing(y + h, r, r, sides, center)),
+    c.granite,
     { cap: false },
   );
-  const water = radialRing(y + 0.28, 3.88, 3.88, sides, center);
+  const water = radialRing(y + (lod === 0 ? 0.46 : 0.32), 3.9, 3.9, sides, center);
   out.addConvexPolygon('glazing', white, water, up, (p) => [p[0], p[2]], c.water);
-  loft(
-    out,
-    'stone',
-    [
-      [y + 0.23, 1.46],
-      [y + 0.75, 1.45],
-      [y + 0.93, 0.91],
-      [y + 2.21, 0.77],
-      [y + 2.32, 1.09],
-    ].map(([y, r]) => radialRing(y, r, r, sides, center)),
-    c.stone,
-  );
-  loft(
-    out,
-    'metal',
-    [
-      [y + 2.3, 0.36],
-      [y + 3.43, 0.37],
-      [y + 4.17, 0.3],
-      [y + 4.63, 0.17],
-    ].map(([y, r]) => radialRing(y, r, r, 6, center)),
-    c.bronze,
-  );
-  if (lod > 1)
-    beam(
-      out,
+  if (lod === 0) {
+    turned(
       'metal',
-      [x - 0.18, y + 4.02, z],
-      [x - 0.87, y + 4.46, z + 0.22],
-      0.14,
-      0.13,
+      [
+        [0.4, 2.7],
+        [1.55, 2.5],
+        [3.12, 1.7],
+        [6.5, 0.2],
+      ],
+      round,
       c.bronze,
     );
+    return;
+  }
+  turned(
+    'stone',
+    [
+      [0.2, 2.72],
+      [0.5, 2.55],
+      [1.3, 2.5],
+      [1.4, 2.7],
+      [1.55, 2.7],
+    ],
+    6,
+    c.granite,
+  );
+  turned(
+    'metal',
+    [
+      [1.5, 0.95],
+      [1.85, 0.5],
+      [2.55, 0.62],
+      [2.85, 1.3],
+      [3.12, 1.7],
+      [3.14, 1.55],
+    ],
+    round,
+    c.bronze,
+  );
+  turned(
+    'metal',
+    [
+      [3.1, 0.62],
+      [3.45, 0.36],
+      [4.1, 0.34],
+      [4.14, 0.46],
+      [4.75, 0.33],
+      [5.45, 0.3],
+      [5.95, 0.33],
+      [6.1, 0.13],
+      [6.4, 0.18],
+      [6.55, 0.08],
+    ],
+    6,
+    c.bronze,
+  );
+  beam(out, 'metal', [x - 0.24, y + 5.9, z], [x - 0.95, y + 6.66, z + 0.1], 0.15, 0.15, c.bronze);
+  beam(out, 'metal', [x + 0.26, y + 5.9, z], [x + 0.6, y + 5.15, z + 0.12], 0.14, 0.14, c.bronze);
+  for (let i = 0; i < 6; i++) {
+    const angle = (i * Math.PI) / 3,
+      at = (r) => [x + Math.cos(angle) * r, z + Math.sin(angle) * r];
+    turned(
+      'metal',
+      lod === 1
+        ? [
+            [0.2, 0.5],
+            [1.05, 0.5],
+            [1.95, 0.12],
+          ]
+        : [
+            [0.2, 0.42],
+            [0.75, 0.46],
+            [1.05, 0.4],
+            [1.6, 0.3],
+            [1.68, 0.11],
+            [1.86, 0.16],
+            [1.98, 0.08],
+          ],
+      lod === 1 ? 4 : 5,
+      c.bronze,
+      at(2.95),
+    );
+    if (lod > 1) {
+      const [a, b] = [at(3.05), at(3.5)];
+      beam(out, 'metal', [a[0], y + 0.92, a[1]], [b[0], y + 0.86, b[1]], 0.5, 0.24, c.bronze);
+      beam(out, 'metal', [b[0], y + 0.96, b[1]], [b[0], y + 0.24, b[1]], 0.24, 0.42, c.bronze);
+    }
+  }
 }
 
 const ring = cleanRing(outline);
@@ -667,7 +757,7 @@ export const rathausModel = {
   },
   mediumFiContext: {
     scale: 2.05,
-    groundY: 0,
+    groundY: court,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
   embeddedCanonicalGraphs: [

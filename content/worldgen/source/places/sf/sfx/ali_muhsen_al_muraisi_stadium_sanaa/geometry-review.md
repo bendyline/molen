@@ -1,11 +1,7 @@
-# Ali Muhsen Al-Muraisi Stadium exterior review
+# Ali Muhsen Al-Muraisi Stadium geometry review
 
-The main stand and colonnaded entrance mark the oval bowl, with alternating-color terrace sections and four exterior light masts. Post-damage exterior and pitch remain open to review.
+2026-12-24: rebuilt. The first draft rested on photographs that are not openly licensed and showed a colonnade and light masts that no open source confirms. They are gone.
 
-The source model rebuilds deterministically. Four runtime levels were inspected in World Explorer’s shared-material browser fixture under noon skylight with reflections and shadows.
+The new model follows the mapped oval of 167 by 248 m and the mapped pitch. Two satellite scenes show the order of the seat colors, the red ground, the dry pitch and the bright roof of the main stand. The mapped ring of terraces is 24 m deep and has four gangways. The shadow of the rim gives a height of about 8 m.
 
-Source hash sha256:dff8581fc094f8df6e584e1cc5c699b179c99e1e53c0bd4f53398a6d0c55cba9
-
-Staged runtime hash sha256:0eded571034e038135566850570aace176379f2186254b88b74871a0e720fad9
-
-Placement remains draft. The retained PMTiles audit found 0 exact center tiles at zooms 11–16 across 83 archives. Native map review must confirm footprint, heading, grade and overlaps before activation.
+Current triangle counts, hashes and pictures are in spec.json, qa.json and the capture reports.

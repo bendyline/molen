@@ -6,40 +6,45 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 49.83557,
-    "latitude": 40.35986
+    "longitude": 49.8355484,
+    "latitude": 40.3597696
   },
-  "visualBrief": "Long museum clad as a partly unfurled carpet. Tight curl in the section with a glass-ended gallery. Angular geometric ornament above a low waterfront plinth.",
+  "visualBrief": "A rolled carpet 121 m long. The tube shows rows of gold star medallions on silver panels, gold ends and round glazed fronts with irregular white bars. The sheet unrolls below it: west as a raised canopy over the doors, east as a ramp that falls to the lawn. Its cut edge has six gold ribs. A café, a restaurant terrace and a dark entrance block stand between.",
   "size": [
-    121.25,
-    18.970332324504852,
-    22.748794555664062
+    121.45999908447266,
+    22.624385833740234,
+    47.1773738861084
   ],
   "actualBounds": {
     "min": [
-      -60.625,
-      -0.44999998807907104,
-      -11.29881477355957
+      -60.459999084472656,
+      -4,
+      -9.893842697143555
     ],
     "max": [
-      60.625,
-      18.52033233642578,
-      11.449979782104492
+      61,
+      18.624385833740234,
+      37.283531188964844
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the Caspian side of the facade",
-    "origin": "Building center at assumed grade"
+    "front": "+Z faces north-northeast over the forecourt and the lawns; +X faces the avenue",
+    "origin": "Middle of the roll at forecourt level"
   },
   "sourceFacts": [
-    "Azerbaijan’s presidential construction account gives 121.25 m long, 22.3 m wide and 18.5 m overall height.",
-    "The 2014 building was designed by Franz Janz as a partly rolled carpet. The contemporary waterfront building is distinct from the traditional weaving practice listed as intangible heritage."
+    "The office of the president gives 121.25 m of length, 22.3 m of width and 18.5 m of height.",
+    "Franz Janz designed the building of 2014 as a partly rolled carpet."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.plaster_tadelakt",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -55,71 +60,102 @@
     }
   ],
   "referencePages": [
-    "https://www.hoffmann-janz.com/en/projects/carpet-museum-baku/",
+    "https://commons.wikimedia.org/wiki/File:Carpet_Museum_Looks_Like_A_Carpet_(221090067).jpeg",
+    "https://commons.wikimedia.org/wiki/File:Sabayil,_Baku,_Azerbaijan_-_panoramio_(108).jpg",
+    "https://commons.wikimedia.org/wiki/File:Az%C9%99rbaycan_xal%C3%A7a_muzeyi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sabayil,_Baku,_Azerbaijan_-_panoramio_(151).jpg",
+    "https://commons.wikimedia.org/wiki/File:Sabayil,_Baku,_Azerbaijan_-_panoramio_(145).jpg",
     "https://president.az/en/articles/view/1807/print",
-    "https://mapcarta.com/W253082269",
-    "https://whc.unesco.org/en/list/958/maps",
-    "https://whc.unesco.org/en/statesparties/az"
+    "https://www.openstreetmap.org/way/253082269",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      49.83557,
-      40.35986
+      49.8355484,
+      40.3597696
     ],
-    "heading": 2.12,
+    "heading": 2.9571,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W253082269",
-    "orientationPolicy": "approximate-visualization",
-    "note": "OSM building way 253082269. Check the relationship to the promenade edge and Small Venice, the long building bearing and the entry grade."
+    "source": "https://www.openstreetmap.org/way/253082269",
+    "note": "OpenStreetMap way 253082269 fixes the roll, the two unrolled parts and the direction. The photographs put the café and the terrace into the mapped gap between them."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The pattern is an original simplified geometric treatment following the surface rhythm. The central glass profile and plinth are approximate."
+    "The south side is not seen in an open photograph; it repeats the panels over a plain wall.",
+    "The star medallions are drawn with fewer lines than the real ones. The lawns, stairs beside the ramp and trees are outside the model."
   ],
   "qaCameras": [
     {
-      "name": "main-approach",
+      "name": "west-front",
       "position": [
-        72.75,
-        17.575,
-        118.825
+        128,
+        3.2,
+        62
       ],
       "lookAt": [
-        0,
-        7.955,
-        0
+        18,
+        8,
+        6
       ],
-      "fov": 53
+      "fov": 40
     },
     {
-      "name": "facade-detail",
+      "name": "entrance-canopy",
       "position": [
-        -44.8625,
-        12.025,
-        92.15
+        88,
+        2.2,
+        56
       ],
       "lookAt": [
-        0,
-        7.77,
-        0
+        42,
+        7,
+        8
       ],
-      "fov": 50
+      "fov": 58
     },
     {
-      "name": "rear-and-roof",
+      "name": "east-ramp-and-cafe",
       "position": [
-        -86.08749999999999,
-        24.05,
-        -124.8875
+        -88,
+        4,
+        70
       ],
       "lookAt": [
-        0,
-        8.14,
-        0
+        -24,
+        7,
+        4
       ],
       "fov": 52
+    },
+    {
+      "name": "promenade-side",
+      "position": [
+        6,
+        6,
+        112
+      ],
+      "lookAt": [
+        0,
+        7,
+        0
+      ],
+      "fov": 60
+    },
+    {
+      "name": "south-and-roof",
+      "position": [
+        104,
+        46,
+        -96
+      ],
+      "lookAt": [
+        6,
+        6,
+        2
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -131,23 +167,31 @@
       "base": {
         "slot": "foundation",
         "graph": "concrete_plain",
-        "roughness": 0.9
+        "roughness": 0.88
       },
       "shell": {
         "slot": "roof",
-        "graph": "metal_standing_seam",
-        "roughness": 0.76
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.12
+      },
+      "stone": {
+        "slot": "wall",
+        "graph": "plaster_tadelakt",
+        "roughness": 0.75
       },
       "motif": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.83
+        "roughness": 0.55,
+        "metallic": 0.12
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6d8a89",
-        "name": "Continuous museum glazing",
-        "roughness": 0.53
+        "localRef": "palette:#ffffff",
+        "name": "Tinted museum glazing",
+        "roughness": 0.28,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -157,23 +201,31 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9
+            "roughness": 0.88
           },
           "shell": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.76
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_tadelakt",
+            "roughness": 0.75
           },
           "motif": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.83
+            "roughness": 0.55,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6d8a89",
-            "name": "Continuous museum glazing",
-            "roughness": 0.53
+            "localRef": "palette:#ffffff",
+            "name": "Tinted museum glazing",
+            "roughness": 0.28,
+            "metallic": 0.1
           }
         },
         "errorMeters": 2.2
@@ -184,23 +236,31 @@
           "base": {
             "slot": "foundation",
             "graph": "concrete_plain",
-            "roughness": 0.9
+            "roughness": 0.88
           },
           "shell": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.76
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.12
+          },
+          "stone": {
+            "slot": "wall",
+            "graph": "plaster_tadelakt",
+            "roughness": 0.75
           },
           "motif": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.83
+            "roughness": 0.55,
+            "metallic": 0.12
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6d8a89",
-            "name": "Continuous museum glazing",
-            "roughness": 0.53
+            "localRef": "palette:#ffffff",
+            "name": "Tinted museum glazing",
+            "roughness": 0.28,
+            "metallic": 0.1
           }
         },
         "errorMeters": 1.2
@@ -211,10 +271,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5108,
-    "vertices": 12280,
-    "materials": 4,
-    "bytes": 506184,
-    "sha256": "sha256:b26a6cbd97e159b3d257f9888b0b2c32de476aa8d4da66c79060079c24363ce0"
+    "triangles": 36155,
+    "vertices": 108465,
+    "materials": 5,
+    "bytes": 4341876,
+    "sha256": "sha256:66ac2142fb1b6a3d17358c4ec06bdcd31e6c0e7ca4de82db932c117f3ef32a31"
   }
 }

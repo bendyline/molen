@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-    "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32"
+    "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f"
   },
-  "sourceHash": "sha256:f355f269bfa5e321013639176d60d0ca482c4e8fdd7592bf1e676f2ae1178fe5",
-  "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:3d13dfac26d7e0a5931b7732057af493fbe9a9cf0a5a9097e9b4d589c5a4863f",
+  "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
-      "bytes": 50116,
-      "gzipBytes": 8591,
-      "triangles": 534,
-      "cpuBytes": 40356,
-      "gpuBytes": 40356,
+      "hash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
+      "bytes": 84812,
+      "gzipBytes": 12753,
+      "triangles": 964,
+      "cpuBytes": 75048,
+      "gpuBytes": 75048,
       "errorMeters": 2.2,
       "drawCalls": 8
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
-      "bytes": 99628,
-      "gzipBytes": 18271,
-      "triangles": 1176,
-      "cpuBytes": 89856,
-      "gpuBytes": 89856,
+      "hash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
+      "bytes": 166508,
+      "gzipBytes": 28388,
+      "triangles": 2018,
+      "cpuBytes": 156684,
+      "gpuBytes": 156684,
       "errorMeters": 0.9,
       "drawCalls": 8
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:6d943f9a2874105b0e5ee506e0daafae05632206a60607315ad2d3dd239269c4",
-      "bytes": 117784,
-      "gzipBytes": 22653,
-      "triangles": 1416,
-      "cpuBytes": 108000,
-      "gpuBytes": 108000,
+      "hash": "sha256:c865298f5ae354bcca04f4da669791a990635ee45ac77687a8b75c902fb4b2a5",
+      "bytes": 189332,
+      "gzipBytes": 33593,
+      "triangles": 2318,
+      "cpuBytes": 179508,
+      "gpuBytes": 179508,
       "errorMeters": 0.36,
       "drawCalls": 8
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
-      "bytes": 135140,
-      "gzipBytes": 25844,
-      "triangles": 1644,
-      "cpuBytes": 125352,
-      "gpuBytes": 125352,
+      "hash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
+      "bytes": 281584,
+      "gzipBytes": 48063,
+      "triangles": 3506,
+      "cpuBytes": 271740,
+      "gpuBytes": 271740,
       "errorMeters": 0.12,
       "drawCalls": 8
     }
@@ -93,9 +100,9 @@
   },
   "focus": {
     "center": [
-      3,
-      3.1,
-      5.2
+      4,
+      3.4,
+      5.5
     ]
   },
   "fixtureEntities": [],
@@ -104,31 +111,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:a46cbe1694d6c874fa04a09153d337731bf662ad8e02b2df3bf12ef326cb45f0",
+      "hash": "sha256:6c0d08bbb13b83a4483a6a1a3e5a4fc8537579dbbcb46cc43d4d28ffe705929d",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          3.7286196277677055,
-          14.54,
-          -36.980966245903275
+          -33.26148853570199,
+          14.84,
+          -14.282473862076724
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -145,44 +152,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:429d93de23ddf8935433f1c596cff49a7a8ecb0dae5139e8387c5a3eeee025fe",
+      "hash": "sha256:a13ea36ec923d08bc4252e95e7c74c6ec12992b78f0dda6ce0bf63f55fbad88a",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          3.7286196277677055,
-          14.54,
-          -36.980966245903275
+          -33.26148853570199,
+          14.84,
+          -14.282473862076724
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -199,44 +206,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2b6591ac656c5d60234059b1accaff585458a63d1d51dbb29e281c232bee4b17",
+      "hash": "sha256:039cc3fb92c5100df3ad345a12be72b96fc489d52753935e27734d9c5c5fd230",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          3.7286196277677055,
-          14.54,
-          -36.980966245903275
+          -33.26148853570199,
+          14.84,
+          -14.282473862076724
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -253,44 +260,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:99f93291597491585516c556565976649cdca1b05ad8babf690ec2b8873d4cf4",
+      "hash": "sha256:b58a534f0fda57f555672576a39a3b47d5f83849f7c31a069fc2c2aa2413f95d",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          3.7286196277677055,
-          14.54,
-          -36.980966245903275
+          -33.26148853570199,
+          14.84,
+          -14.282473862076724
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -307,44 +314,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:9b474e4d358ae501a3718d2a7e4e75e3647068774595f60a134bdebd9d43d794",
+      "hash": "sha256:4d44fc8e24c4020ca75b2c39328f9725a912c19065f3748f16c1b9a8849fbcaa",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40186,
+        "triangles": 41028,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -361,44 +368,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:a3267bb4506c3bdf4cb5cade739ae6b3cbc60b40b8829e7ce44df41b895c3d92",
+      "hash": "sha256:4b79554bf168d652dff272e408d753e9318b4044fe0c2261ece6a8d7eb902577",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40186,
+        "triangles": 41028,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -415,44 +422,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:626b78cbd07a1973e865c8d001d25cdb3827050aead3051741f6d956708c4954",
+      "hash": "sha256:3ef388163d9ac85680cd1277c6d32144ec271e22191142e5207e911f13728c3f",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 40186,
+        "triangles": 41028,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -469,44 +476,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:3f6cd50f7fbcef27a23927b578f6549039f55dd9d37b3c4924e6abd8748ad85c",
+      "hash": "sha256:c13c755783aabf6e8c0f132c98b13023cb44abc25c12235432b898807d4df633",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40186,
+        "triangles": 41028,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -523,44 +530,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:45d7e61c9a7ff647ffc0db063d699fcd3cfbab3ae96ca4c00ffc30c85943c753",
+      "hash": "sha256:79778bb2e0537a7c24bf4110cc17183724e3d8ed74638d1531cb99f5b8f832af",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39544,
+        "triangles": 39974,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          6.067698822511911,
-          47.1,
-          -165.4856303967454
+          -146.7247937787121,
+          47.4,
+          -74.65629570011772
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -577,44 +584,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:84ce72eafc736aa521b53c76016538db4128624356bb2c09c2ed3c5b3ad36e23",
+      "hash": "sha256:dbb3f1e23ca51fba23d0e68c89832bf5c64d8affdf6e09fad1cf2af1140346b5",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39544,
+        "triangles": 39974,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          6.067698822511911,
-          47.1,
-          -165.4856303967454
+          -146.7247937787121,
+          47.4,
+          -74.65629570011772
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -631,44 +638,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:18c2b68beafb91aea16b012d38dc42e163fb3368f3abe6b64cc7316dec78911d",
+      "hash": "sha256:38d534c32c789b9990f3eeb50641ad052599d20ce714530da0d8128470ff258f",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 14,
-        "triangles": 39544,
+        "triangles": 39974,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          6.067698822511911,
-          47.1,
-          -165.4856303967454
+          -146.7247937787121,
+          47.4,
+          -74.65629570011772
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -685,44 +692,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:e9d259915f3008fbbe52ef899bc5ab8c924e68d26d8703e21bd0fabc1639d632",
+      "hash": "sha256:9b62d021ca78630639814b5ee7deaaa185ac757e833196f750614a5d27b01da5",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39544,
+        "triangles": 39974,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          6.067698822511911,
-          47.1,
-          -165.4856303967454
+          -146.7247937787121,
+          47.4,
+          -74.65629570011772
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -739,44 +746,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:27f52b127f43b24c4da1fee2db18ceada8600b2b79289fbebcc41135e2a1f8c4",
+      "hash": "sha256:73ba7fb4c1352039d2a7f24b6e427008c5f5385d4b0887208ea31b2160edd0fc",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 33304,
+        "triangles": 33734,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          6.067698822511911,
-          47.1,
-          -165.4856303967454
+          -146.7247937787121,
+          47.4,
+          -74.65629570011772
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -793,30 +800,30 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/blue-trim-and-seaward-porch.png",
-      "hash": "sha256:d784ff7de43a21e3034715125080296f8a3dd02c68f111d103fcb637b9514090",
+      "hash": "sha256:7c1cc3bf0564c2a47a509bc8879063526930d3b4f914479a157fa3f3c77cd1a1",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
@@ -847,43 +854,43 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/hipped-center-and-flat-side-roofs.png",
-      "hash": "sha256:a0727a1e0bdbe5d87f64a3a9e1f7714268df54f27c924014e2513baaedcb3017",
+      "path": "medium-fi/west-end-and-hipped-roof.png",
+      "hash": "sha256:09acb499545c58156b684ae8df13607fa509bea3cc90e9a4862a09ae80ba2660",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          -17,
-          19,
-          -16
+          -27,
+          5,
+          -8
         ],
         "lookAt": [
           0,
-          4.2,
+          4.4,
           0
         ],
         "graphReads": {
@@ -901,44 +908,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/covered-walkway-and-servants-quarters.png",
-      "hash": "sha256:f82893b0862017535cfec23444da5ae60c7a134a5acb41598e50d9dbbe8f8ff8",
+      "hash": "sha256:9d8d2a1e88b7153a7aaacc925223b149c18a5ae8e0e91085ef08d2980f8519c7",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          -16,
-          22,
-          28
+          -9,
+          17,
+          33
         ],
         "lookAt": [
-          6.6,
-          3.1,
-          12.6
+          11.5,
+          3.6,
+          13
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -955,44 +962,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-raw-water-pumping-station-senior-staff-quarters-skyline.png",
-      "hash": "sha256:5a6f5ac69904a691929289c9b0e214c99f7598ac56f00b8a1599f23c4aaf169c",
+      "hash": "sha256:2d35e9a66689accd0427dfaa60c6243772aa389c9d9a9c1a822602d5e01fd70f",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39544,
+        "triangles": 39974,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          29,
-          23,
-          -34
+          -30,
+          17,
+          -30
         ],
         "lookAt": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1009,44 +1016,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-raw-water-pumping-station-senior-staff-quarters-district.png",
-      "hash": "sha256:7e48bbf94f0bc668466bebef984c263f65855b57d12078651bc5c579ba030382",
+      "hash": "sha256:cc8070b84102d3755f1652dbdebb193b7de751ce9b9736585506e6d4b96d44a1",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40186,
+        "triangles": 41028,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          29,
-          23,
-          -34
+          -30,
+          17,
+          -30
         ],
         "lookAt": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1063,44 +1070,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-raw-water-pumping-station-senior-staff-quarters-street.png",
-      "hash": "sha256:f2300903b3920fa4b300fdf7ef064b4cbcf22e5631390fa88e425b27e093596a",
+      "hash": "sha256:48ff42e002c502fa95d27032304db70006fce08fb9dd33e15d0341f80c69ab8b",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:6d943f9a2874105b0e5ee506e0daafae05632206a60607315ad2d3dd239269c4",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:c865298f5ae354bcca04f4da669791a990635ee45ac77687a8b75c902fb4b2a5",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40426,
+        "triangles": 41328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          29,
-          23,
-          -34
+          -30,
+          17,
+          -30
         ],
         "lookAt": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1117,44 +1124,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tai-tam-tuk-raw-water-pumping-station-senior-staff-quarters-closeup.png",
-      "hash": "sha256:9d7b80591ca98094ea7984baa1ae564a1f7828095f7bfe8ee94a86bd9387677d",
+      "hash": "sha256:7353d117504635941882362e09e9fd0162712c99149083e7dd6b791e6e9fa25f",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          29,
-          23,
-          -34
+          -30,
+          17,
+          -30
         ],
         "lookAt": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1171,44 +1178,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:0c377051ab58fdcb0abd192bb970111760929e8d8cae850bce762b45579690ae",
+      "hash": "sha256:0198812be026dffe03c4171d4cbbcd065964ebac9003425f5e40697dc59d972e",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:38b7e944a820ae8b48a5ea8d8e4c3cda8f04a0a7a97fc063c22d7cbbdfbf5aa5",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:e30c966d16e04941de79a63679dbf53a328d556b51f54b96d2eef325beb2228d",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 39544,
+        "triangles": 39974,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1225,44 +1232,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:a3267bb4506c3bdf4cb5cade739ae6b3cbc60b40b8829e7ce44df41b895c3d92",
+      "hash": "sha256:4b79554bf168d652dff272e408d753e9318b4044fe0c2261ece6a8d7eb902577",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:02e2e566a8c28ec769c3750067d302f1fd228c1f346d07a99d67477777637c9d",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:d66e74ccc9f5b7aee51857ba7717e79d20681f3220f15a89adadb211021d8227",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40186,
+        "triangles": 41028,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1279,44 +1286,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1596af161a3f39917efb03a3b0b2e450c246e7bf4dc979137cfac01297519e0f",
+      "hash": "sha256:8099e1418e1478029f4c4b44a1840befd2e95818ea438f843c8ccec9fff7b2e1",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:6d943f9a2874105b0e5ee506e0daafae05632206a60607315ad2d3dd239269c4",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:c865298f5ae354bcca04f4da669791a990635ee45ac77687a8b75c902fb4b2a5",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40426,
+        "triangles": 41328,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1333,44 +1340,44 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:058b05f11f54600a1cac607b09f485ff9b25fc787d0cfbd38297089f53135b99",
+      "hash": "sha256:250539dcadb570beac86141c118c0e5d2de632799bc7e32459be15a99adc23a6",
       "state": {
         "assetId": "molen.worldgen.structure.tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters",
-        "runtimeHash": "sha256:4933978eb34e186c6e9c7a8c01902a7e081def73fa4fb67b1255471c17402f32",
-        "lodHash": "sha256:8fc1c3ad8d2f1f064565f6a2bc43ac14fe49fd70841e4b93700eae993d78ce38",
+        "runtimeHash": "sha256:1fe2aa618d6d8b2890290b65b9116b1d501b8aa87805e00a8d31a2bed950d41f",
+        "lodHash": "sha256:f45168754748c5fdaf9c22dafe6cf4ece11b2968f0959c258721d170f06e8452",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 14,
-        "triangles": 40654,
+        "triangles": 42516,
         "groundY": -17,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.terrain.json",
           "heightmap": "content/worldgen/source/places/we/wec/tai_tam_tuk_raw_water_pumping_station_senior_staff_quarters/terrain-review.height.png"
         },
         "position": [
-          4.5338494112559555,
-          30.380000000000003,
-          -80.14281519837269
+          -71.36239688935605,
+          30.68,
+          -34.57814785005886
         ],
         "lookAt": [
-          3,
-          7.9399999999999995,
-          5.2
+          4,
+          8.24,
+          5.5
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1387,15 +1394,15 @@
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.44,
         "reviewCenter": [
-          3,
-          3.1,
-          5.2
+          4,
+          3.4,
+          5.5
         ],
         "cameraFar": 3000,
         "cameraNear": 0.1,
         "waterFixture": null,
-        "cameraYaw": 2.6,
-        "reflections": "sky-pmrem"
+        "cameraYaw": 3.7,
+        "reflections": "none"
       }
     }
   ],

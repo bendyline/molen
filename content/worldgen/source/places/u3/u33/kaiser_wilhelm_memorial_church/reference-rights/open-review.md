@@ -20,6 +20,7 @@ Ground heights of the World from its published terrain, with the site grade that
 
 - The broken spire follows the surface model and the photograph: high and blocky in the west and southwest, gone down to the belfry in the east. Before, the edge fell evenly and stood 3 m too high in the east.
 - Darker belfry with the pale torn stone round the heads of the arches and the copper skirt under it; purple brown roofs beside the clocks; broader gilt rings, numerals and hands; greyer stone and a stronger green for the copper.
+- The foot of the clock storey hung 0.2 m over the east wall, so the sky showed through from below. It now stands in the walls, and the gable copings are closed at their lower ends.
 
 ## Estimates
 

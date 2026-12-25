@@ -1,13 +1,14 @@
-# Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium
+# Hangzhou Olympic Sports Centre Aquatics Arena and Gymnasium geometry review
 
-The outdoor model follows the connected aluminum shell from the northwest aquatics hall to the southeast gymnasium. The two crowns stand 35 m and 45 m above the fitted datum. The span between the shell ends is about 463 m along the mapped roof ring, and the photographed terrace sits 8 m above the site datum. The shell eaves follow the mapped roof ring (OSM way 385665186). The two roof apertures are generic equal 24 × 12 m openings at the thirds of the mapped link width. The terrace is a generic rectangle 8 m beyond the mapped eaves and 30 m beyond the tips, with generic stairs and one planted court on mapped grassland. The warm recesses under the silver wings and the pale pavers follow published exterior evidence. The aluminum uses pale blue-grey color and small panel variations to retain the metallic character seen at district distance. [Architect’s drawings and photography](https://www.archiposition.com/items/1491e41ca1) · [Builder’s record](https://en.cscec.com/Auxiliary_column/The40th/jpgc/wlty/202206/3533950.html) · [Public terrace plan](https://zjnews.zjol.com.cn/zjnews/202407/t20240710_30399536.shtml)
+Rebuilt on 2026-12-25 from an openly licensed drone photograph, published heights and OpenStreetMap. The earlier model had two equal round openings by rule, a rectangular terrace and a shell with straight eaves.
 
-The native cutout removes the one detailed roof footprint. It leaves 112 other building records in the two inspected detailed tiles. In the coarser roof group, the mask trims the hall’s polygon and leaves the other 89 polygons in that group intact. The river, crossings, metro and adjacent buildings remain mapped. [Mapped venue](https://www.openstreetmap.org/way/385665186)
+| Part | Evidence | Model |
+| --- | --- | --- |
+| Shell outline | OpenStreetMap way 385665186 | The same outline, 463 m between the tips |
+| Crowns | Published 35 m and 45 m; skyline of the drone photograph, camera fitted to the mapped outlines | A height field with a steep round shoulder in the south and a gentler fall in the north; its skyline follows the photograph to about 2 m |
+| Saddle openings | The same photograph: a small round one and a large oval one with white bars | The same places and sizes to a few metres |
+| Portals | The same photograph: copper-colored scoops, glass in the western part | Two portals, 62 m and 61 m wide and 7 m high |
+| Perforated flank | The same photograph: gaps that grow toward the gymnasium | Dark rhombs on a 4 m grid, wider than the real one |
+| Terrace | OpenStreetMap relation 8229211, published 8 m level | Mapped outline, cut where the bridges leave; five mapped sunken courts, white parapet, shop glass |
 
-The four stair contacts fit measured samples from the settled World Explorer terrain. The report records the model datum and the exact contact differences. Local grade adjustments leave the major roads and all 886 sampled water-boundary points unchanged. The grade check sampled 3,666 mapped transport points. On nearby minor lines, the largest observed terrain change was 0.269 m. Absolute stair elevations are estimates based on the rendered terrain and the relative terrace height in the published scheme. [Signed model and placement review](native-placement-review.json)
-
-The model uses representative roof cladding, planting, portal profiles and terrace finishes. The venue model ends at the podium-side approaches to the external crossings.
-
-All six settled World Explorer views used the approved source and runtime hashes. The skyline, district, street and close-up levels contain 972, 3,874, 10,428 and 10,428 triangles. The deterministic generator, asset import, scene validation and 30-tick simulation passed.
-
-Commercial imagery references were removed on 2026-12-15. The shell eaves, roof apertures, terrace outline, stairs and planted court were re-derived from the OSM roof ring and grassland by generic rules, so the stair contacts and views above predate the current model.
+Stairs keep the places and foot levels that the local grade adjustments of the site were made for. The trees, beds beside the aquatics hall, shop bays and stair widths are estimates. The north side has no open photograph.

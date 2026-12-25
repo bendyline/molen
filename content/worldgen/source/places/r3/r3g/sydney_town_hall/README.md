@@ -1,6 +1,6 @@
 # Sydney Town Hall
 
-A Victorian town hall in yellow sandstone on George Street, built in two stages between 1868 and 1889. Two tall storeys of arched windows run round the building. Corner pavilions carry paired Corinthian columns, slate mansards with dark red iron cresting and small stone lanterns. A 55 m clock tower with a round colonnaded top stands over the porch, and the long roof of the Centennial Hall lies behind it.
+A Victorian town hall in yellow sandstone on George Street, built in two stages between 1868 and 1889. The middle of the front has an open porch, a loggia above it and a pediment, and behind it rises a 55 m clock tower with a round colonnaded top. Wings of arched windows lead to corner pavilions with paired Corinthian columns and slate mansards with dark red iron cresting. The Centennial Hall behind has a wide bay with a pediment and three tall glazed openings under a curved zinc roof.
 
 Town Hall House, St Andrew's Cathedral, Sydney Square and the Queen Victoria Building are separate and not part of this model.
 

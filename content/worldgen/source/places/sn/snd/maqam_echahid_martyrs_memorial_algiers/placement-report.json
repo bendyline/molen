@@ -4,12 +4,12 @@
   "inputHash": "sha256:3b24411c0ee0cb7d15d5dfb2968426c2799599d9786289d3a58f9951dc49ae7c",
   "sourceHash": "sha256:a2de12104aae660ec33bb0d46389d57c7c0f4f8b985b64198e30b6c894d5cf2f",
   "runtimeHash": "sha256:b6b12ce14a5853ca97c5f7f3cb4373a49b6d285e55091ae727cf5240f70dd56d",
-  "placementHash": "sha256:10542ad5435e42d4266c8316b16542192bdcff272addc94ca22f087281fe8e3e",
+  "placementHash": "sha256:14ad0b204e39023d041bf019663ba008716176ec26750a3d7fed000c93e890b1",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "algiers.maqam.echahid",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,9 +17,11 @@
     "status": "preview",
     "datum": "sea-level",
     "heading": 11.1,
-    "baseElevation": 124.2,
-    "groundAtAnchor": 121.92,
-    "siteGrades": [],
+    "baseElevation": 128.5,
+    "groundAtAnchor": 128.5,
+    "siteGrades": [
+      "Maqam Echahid terrace and cliff road, Algiers"
+    ],
     "planM2": 1938,
     "footprint": {
       "mappedIdentity": null,
@@ -45,25 +47,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -7.73,
-      "gapP95": -1.7,
-      "gapMax": -1.42,
-      "zeroMin": -1.81,
-      "zeroP50": 4.27,
-      "zeroMax": 10.58,
+      "gapP50": -11.72,
+      "gapP95": -10.94,
+      "gapMax": -10.65,
+      "zeroMin": 0,
+      "zeroP50": 0.28,
+      "zeroMax": 1.35,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 124.2,
-      "groundAtAnchor": 121.81,
-      "gapP50": -8.36,
-      "gapMax": -0.12,
-      "zeroMin": -2.29,
-      "zeroP50": 3.64,
-      "zeroMax": 11.88,
+      "baseElevation": 128.5,
+      "groundAtAnchor": 128.5,
+      "gapP50": -11.72,
+      "gapMax": -10.65,
+      "zeroMin": 0,
+      "zeroP50": 0.28,
+      "zeroMax": 1.35,
       "floatingRimShare": 0
     }
   },
-  "notes": "Position and heading fit: overlap 0.857 with way 1271711154, the tails lie on the mapped tails, and no road or mapped building stands in the model. The site needs a levelled ground: a disc of 46 m radius round 3.0697294, 36.7457073 at about 124.2 m. Today the open terrain under the disc runs from 114 to 126 m, so up to 1.8 m of ground stands above the terrace at the south-west tail and the terrace edge shows as a wall on the low side. The rim itself does not float on either terrain."
+  "notes": "Position and heading fit: overlap 0.857 with way 1271711154, the tails lie on the mapped tails, and no road or mapped building stands in the model. The monument now stands at 128.5 m instead of 124.2 m: laser heights put the esplanade where the front photograph was taken at 116.5 m, about 3 m above the open terrain, and the head of the stairs lies 10 to 11 m above the camera. The site grade \"Maqam Echahid terrace and cliff road, Algiers\" holds the ground level at 128.5 m out to 46 m. Nowhere does the ground stand above the paving of the model any more; at the edge of the disc it lies 0.3 m below model zero in the median and 1.4 m at most, and the walls of the disc reach 10 m deeper on both terrains. The disc takes in the gardens round the platform, so the real bank to the ring path is drawn outside it."
 }

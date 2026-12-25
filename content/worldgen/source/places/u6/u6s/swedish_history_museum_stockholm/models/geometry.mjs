@@ -153,7 +153,9 @@ function wings(out, L) {
     panel(out, 'brick', F, 0, F.length, PLINTH, EAVE, 0, shade);
     if (L === 3) for (let u = 0.6; u < F.length; u += 1.1) panel(out, 'metal', F, u - 0.07, u + 0.07, EAVE - 0.42, EAVE - 0.28, 0.02, FRAME);
   }
-  const inside = outwardRing(court);
+  // The court corners in the order of the outer ones, so that every roof slope is one plane.
+  const nearest = (p, list) => list.reduce((a, b) => (Math.hypot(b[0] - p[0], b[1] - p[1]) < Math.hypot(a[0] - p[0], a[1] - p[1]) ? b : a)),
+    inside = outer.map((p) => nearest(p, court));
   for (let i = 0; i < 4; i++) {
     const F = wallFace(inside[(i + 1) % 4], inside[i]);
     panel(out, 'brick', F, 0, F.length, DECK - 0.3, EAVE, 0, COURT);
@@ -166,11 +168,8 @@ function wings(out, L) {
       }
     },
     out0 = L === 0 ? outer : offset(outer, 0.55),
-    in0 = L === 0 ? inside : offset(inside, -0.45),
-    mid = outer.map((p, i) => {
-      const q = inside.reduce((a, b) => (Math.hypot(b[0] - p[0], b[1] - p[1]) < Math.hypot(a[0] - p[0], a[1] - p[1]) ? b : a));
-      return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-    }),
+    in0 = L === 0 ? inside : outer.map((p) => nearest(p, offset(inside, -0.45))),
+    mid = outer.map((p, i) => [(p[0] + inside[i][0]) / 2, (p[1] + inside[i][1]) / 2]),
     y0 = L === 0 ? EAVE : FASCIA;
   if (L > 0) {
     loft(ring(outer, EAVE), ring(out0, EAVE), 'metal', EDGE);

@@ -559,6 +559,11 @@ function cliffConnection(out, stage) {
         const q = [at(j - 1, cuts[k - 1]), at(j - 1, cuts[k]), at(j, cuts[k]), at(j, cuts[k - 1])];
         quad4(out, 'rock', ...(i ? q : q.toReversed()), color(k + j, j));
       }
+  // The side swells out past the straight edge of the top, so the top follows it there.
+  for (const i of fine ? [0, last] : []) {
+    const [a, b, c, d] = [front(i, top), side(i, top, cuts[1]), side(i, top, cuts[2]), back(i, 1)];
+    quad4(out, 'rock', ...(i ? [a, b, c, d] : [d, c, b, a]), color(i, 1));
+  }
 }
 
 function build(out, stage) {

@@ -213,19 +213,24 @@ function cube(out, d) {
   face(out, 'concrete', [right.at(13, SOFFIT, 0), right.at(45.3, SOFFIT, 0), right.at(45.3, TOP, 0), right.at(13, TOP, 0)], right.dir, concrete);
   face(out, 'concrete', [right.at(0, 21, 0), right.at(13, 21, 0), right.at(13, TOP, 0), right.at(0, TOP, 0)], right.dir, concrete);
   face(out, 'glass', [right.at(0, SOFFIT, -0.05), right.at(13, SOFFIT, -0.05), right.at(13, 21, -0.05), right.at(0, 21, -0.05)], right.dir, atrium);
+  face(out, 'concrete', [right.at(13, SOFFIT, 0), right.at(13, 21, 0), right.at(13, 21, -0.05), right.at(13, SOFFIT, -0.05)], front.dir, ridgeUnder);
   // Glass front of the atrium, set back behind the concrete edge.
-  const pane = [[CUT[0][0] - 0.3, SOFFIT], [X - 0.05, SOFFIT], [X - 0.05, 25], [CUT[2][0], 25], CUT[1], CUT[0]];
+  const paneTop = CUT[1][0] + ((CUT[2][0] - CUT[1][0]) * (25 - CUT[1][1])) / (CUT[2][1] - CUT[1][1]);
+  const pane = [[CUT[0][0] - 0.3, SOFFIT], [X - 0.05, SOFFIT], [X - 0.05, 25], [paneTop, 25], CUT[1], CUT[0]];
   for (const t of ears(pane)) face(out, 'glass', t.map(([x, y]) => [x, y, Z - 0.5]), front.dir, atrium);
   for (let i = 0; i < 2; i++) {
     const [a, b] = [CUT[i], CUT[i + 1]];
     face(out, 'concrete', [[...a, Z], [...b, Z], [...b, Z - 0.5], [...a, Z - 0.5]], [1, 0, 0], ridgeUnder);
   }
+  // The side glass stands half a metre in front of it: its inner side at the corner.
+  face(out, 'glass', [[X - 0.05, DECK, Z], [X - 0.05, DECK, Z - 0.5], [X - 0.05, 21, Z - 0.5], [X - 0.05, 21, Z]], [-1, 0, 0], atrium);
   // Cut corner: a lining wall that leans with the cut, a sloping skylight and the tall fin.
   const [low, high] = [CUT[2], CUT[3]];
   const rise = 30.5;
   const xAt = (y) => low[0] + ((high[0] - low[0]) * (y - low[1])) / (high[1] - low[1]);
   face(out, 'trim', [[...low, Z], [...high, Z], [...high, CUT_BACK], [xAt(rise), rise, CUT_BACK]], [1, 0, 0], lining);
-  face(out, 'glass', [[low[0], 25, Z - 0.5], [FIN, 25, Z - 0.5], [FIN, rise, CUT_BACK], [xAt(rise), rise, CUT_BACK]], [0, 1, 0], tubeGlass);
+  face(out, 'trim', [[...low, Z], [paneTop, 25, Z - 0.5], [xAt(rise), rise, CUT_BACK]], [1, 0, 0], lining);
+  face(out, 'glass', [[paneTop, 25, Z - 0.5], [FIN, 25, Z - 0.5], [FIN, rise, CUT_BACK], [xAt(rise), rise, CUT_BACK]], [0, 1, 0], tubeGlass);
   face(out, 'trim', [[xAt(rise), rise, CUT_BACK], [FIN, rise, CUT_BACK], [FIN, TOP, CUT_BACK], [high[0], TOP, CUT_BACK]], [0, 0, 1], lining);
   face(out, 'concrete', [[FIN, 21, Z], [X, 21, Z], [X, TOP, Z], [FIN, TOP, Z]], [0, 0, 1], concrete);
   face(out, 'trim', [[FIN, 21, Z], [FIN, TOP, Z], [FIN, TOP, CUT_BACK], [FIN, 21, CUT_BACK]], [-1, 0, 0], lattice);
@@ -271,16 +276,17 @@ function escalator(out, d) {
   face(out, 'glass', [P(0, 0, zb), P(0, 0, zf), P(0, tall, zf), P(0, tall, zb)], [-dx, -dy, 0], tubeGlass);
   face(out, 'glass', [P(length, 0, zb), P(length, 0, zf), P(length, tall, zf), P(length, tall, zb)], [dx, dy, 0], tubeEnd);
   /** Straight bar in the box's own axes. */
-  const bar = (s0, s1, t0, t1, z0, z1, color) => {
+  const bar = (s0, s1, t0, t1, z0, z1, color, back = false) => {
     const c = (i, j, z) => P(i ? s1 : s0, j ? t1 : t0, z);
     face(out, 'trim', [c(0, 0, z1), c(1, 0, z1), c(1, 1, z1), c(0, 1, z1)], [0, 0, 1], color);
+    if (back) face(out, 'trim', [c(0, 0, z0), c(1, 0, z0), c(1, 1, z0), c(0, 1, z0)], [0, 0, -1], color);
     face(out, 'trim', [c(0, 1, z0), c(1, 1, z0), c(1, 1, z1), c(0, 1, z1)], up, color);
     face(out, 'trim', [c(0, 0, z0), c(1, 0, z0), c(1, 0, z1), c(0, 0, z1)], down, color);
     face(out, 'trim', [c(0, 0, z0), c(0, 1, z0), c(0, 1, z1), c(0, 0, z1)], [-dx, -dy, 0], color);
     face(out, 'trim', [c(1, 0, z0), c(1, 1, z0), c(1, 1, z1), c(1, 0, z1)], [dx, dy, 0], color);
   };
-  bar(-0.25, length + 0.25, -0.35, 0.05, zf - 0.2, zf + 0.12, steel);
-  bar(-0.25, length + 0.25, tall - 0.05, tall + 0.3, zf - 0.2, zf + 0.12, steel);
+  bar(-0.25, length + 0.25, -0.35, 0.05, zf - 0.2, zf + 0.12, steel, true);
+  bar(-0.25, length + 0.25, tall - 0.05, tall + 0.3, zf - 0.2, zf + 0.12, steel, true);
   bar(-0.25, 0.1, 0.05, tall - 0.05, zf - 0.2, zf + 0.12, steel);
   if (d.mullions) {
     for (let i = 1; i < n; i++) bar((length * i) / n - 0.05, (length * i) / n + 0.05, 0.05, tall - 0.05, zf - 0.02, zf + 0.06, frame);
@@ -329,6 +335,10 @@ function plinth(out, d) {
     const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
     return [x + ((q[1] - p[1]) / l) * 1.6, z - ((q[0] - p[0]) / l) * 1.6];
   });
+  // At the street end the recess stops against the end wall, which also shows inside it.
+  const along = Math.hypot(STREET[0][0] - last[0], STREET[0][1] - last[1]);
+  inner[inner.length - 1] = [0, 1].map((k) => last[k] + ((STREET[0][k] - last[k]) * 1.6) / along);
+  wall(inner[inner.length - 1], last, DEEP, SOFFIT, 'concrete', concrete);
   for (let i = 0; i < court.length - 1; i++) {
     const [a, b, c, e] = [court[i], court[i + 1], inner[i + 1], inner[i]];
     wall(e, c, DEEP, SOFFIT, 'glass', lobby);

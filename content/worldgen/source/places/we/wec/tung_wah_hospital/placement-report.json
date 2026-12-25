@@ -1,38 +1,45 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.tung_wah_hospital",
-  "inputHash": "sha256:f2be7b8b5f9c6a98413c62d6c9929244298d0305dd4f704cedb153b6ccac6e6b",
-  "sourceHash": "sha256:70e3f1fb2b07eeab17b245f6189cad855e7efc62d9a6358c1bdb9c036defd290",
-  "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-  "placementHash": "sha256:8998ef5c92250a159ba922bf31c5aad8d91a938616d5ab450b5ddfa29d03db68",
+  "inputHash": "sha256:74c298d916826e0406a2c1caaa7f5974a1fe3834320d1039946c6d263263d1fe",
+  "sourceHash": "sha256:673c49a00c4c2c764f7a8e552d822fd3f3bc056006a10d4dbb93a746f683d065",
+  "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+  "placementHash": "sha256:171ec6a3f2b94c95df9c83f872fa40874a0fc4a26c81cc871fa10e495c779680",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "tung-wah-hospital",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "tung-wah-hospital",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 80.37,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 80.37,
-    "siteGrades": [],
-    "planM2": 649,
+    "baseElevation": 29.7,
+    "groundAtAnchor": 25.3,
+    "siteGrades": [
+      "Tung Wah Hospital Main Block and the court before its porches"
+    ],
+    "planM2": 724,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.97,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 0,
+      "overlapIoU": 0.87,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 0.7,
       "buildings": [
         {
           "osm": "way/1114912870",
           "id": 35185487001702,
           "areaM2": 629,
           "covered": 1
+        },
+        {
+          "osm": "way/1114912871",
+          "id": 35185487001703,
+          "areaM2": 396,
+          "covered": 0.01
         }
       ]
     },
@@ -46,25 +53,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.44,
-      "gapP95": 0.33,
-      "gapMax": 1.02,
-      "zeroMin": -1.64,
-      "zeroP50": 2.97,
-      "zeroMax": 9.34,
-      "floatingRimShare": 0.04
+      "gapP50": -2.21,
+      "gapP95": -1.5,
+      "gapMax": -1.5,
+      "zeroMin": 3.59,
+      "zeroP50": 4.9,
+      "zeroMax": 4.9,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 75.22,
-      "groundAtAnchor": 75.22,
-      "gapP50": -2.36,
-      "gapMax": 3.09,
-      "zeroMin": -3.48,
-      "zeroP50": 4.46,
-      "zeroMax": 9.67,
-      "floatingRimShare": 0.12
+      "baseElevation": 29.7,
+      "groundAtAnchor": 25.3,
+      "gapP50": -2.21,
+      "gapMax": -1.5,
+      "zeroMin": 3.59,
+      "zeroP50": 4.9,
+      "zeroMax": 4.9,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The main block covers its mapped outline (way 1114912870) with an overlap of 0.97 and replaces it; its south-west porch touches the mapped neighbour. The street slopes in reality too, but the drawn terrain is far too steep and too high: 71 to 82 m along the edge of this 35 m long block, 67 to 80 m on the regional terrain, with the base at 80.37 m (75.22 m regional) read at the centre of the block. So the lower side shows up to 9 m of base and hangs there by up to 1.02 m (3.09 m regional), while the upper side is 1.6 m (3.5 m) in the ground. The open bare-ground raster GEDTM30 gives 38 to 48 m, about 43 m at the centre. The bundle holds no survey heights. Needs a site grade over the plot and the street front; the height should first be confirmed with the Hong Kong Lands Department terrain model, as for the other Hong Kong landmarks."
+  "notes": "Plan looked at again after the rebuild. The walls cover the mapped outline of the block (way 1114912870) in full and replace only that building; what stands outside it are the eaves, the forecourt on the street side and the covered drive, which lies on the mapped footway at the northeast end. Height lowered from 30.5 to 29.7 m, and both own site grades corrected after the photographs: a level forecourt at 25.9 m, the gateway court at 24.8 m out to the covered drive, and Po Yan Street falling from 27.2 m at the foot of Po Hing Fong to 24.8 m at the gateway, where it had been drawn with a slope of 17 percent. The portico floor now lies at 26.6 m, 1.8 m above the court as in the photographs (before 27.4 m, 0.8 m too high), and the ground no longer covers the forecourt on either terrain. The heights themselves are an estimate from laser heights, step counts and street gradients and may be wrong by about 3 m."
 }

@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.estadio_nacional_de_brasilia",
-  "inputHash": "sha256:a841e077cdc95e645da279816d5cb159030fd62e6c57c3b2387eff71be0a287b",
+  "inputHash": "sha256:b4d76567da32ce8ca0de8788f8aa11db1284a5e7181eb04fbf973a2e1f2bf358",
   "sourceHash": "sha256:dbb74f03bb33f11809ef6ffea3c84fe19a5d36ef7b8e3278ba532834fb8296f7",
   "runtimeHash": "sha256:2f14824021684fa2140f2304e47f98dbc1a1d5cbc11981e6c9c9e164b44f81ce",
-  "placementHash": "sha256:395cfc1189af2701f022aa74230986a04d0fe79bb46e2d4834b6c386515c2adc",
+  "placementHash": "sha256:a54b7c12b901ab85851d8892fa7061b2d16910d653bc552d9d3c9d40828dbf64",
   "entry": {
     "id": "estadio.nacional.de.brasilia",
     "title": "Estádio Nacional de Brasília",
@@ -14,8 +14,8 @@
       -15.783510433770033
     ],
     "heading": 2.949606435870417,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 1133.1,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q336088",
@@ -409,36 +409,30 @@
           155.2668484559267
         ]
       ],
-      "basis": "The inspected picture supports the open pale-concrete circular colonnade and tapered roof ring. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and preserves surrounding raw PMTiles. The browser outer apron meets sampled perimeter grade; field/plaza levels remain reconstructed."
-    },
-    "terrainReference": {
-      "anchor": [
-        -47.89968975554024,
-        -15.78509769303399
-      ],
-      "modelHeight": 0,
-      "basis": "Approximate colonnade contact floor from standard PMTiles outside the stadium."
+      "basis": "The inspected picture supports the open pale-concrete circular colonnade and tapered roof ring. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and leaves the plaza around it, which a site grade levels. The browser outer apron dips under the level plaza ring; field/plaza levels remain reconstructed."
     },
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/178591256",
-    "note": "The inspected picture supports the open pale-concrete circular colonnade and tapered roof ring. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and preserves surrounding raw PMTiles. The browser outer apron meets sampled perimeter grade; field/plaza levels remain reconstructed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The inspected picture supports the open pale-concrete circular colonnade and tapered roof ring. Retained mapped outline supplies centre and approximately309m diameter; retained field-axis heading remains an approximation because the circular map outline cannot resolve it alone. Standard viewer PMTiles outside the stadium at native[0,-180] establishes the working contact floor; central/coarse high samples include the bowl and structure and are not surveyed ground. A reversible155.6m-radius stadium opening exposes the recessed pitch and leaves the plaza around it, which a site grade levels. The browser outer apron dips under the level plaza ring; field/plaza levels remain reconstructed. Height fixed on 25 December 2026 at 1133.1 m in the terrain's own vertical reference: the site grade \"Estádio Nacional de Brasília, plaza ring and surroundings\" levels the plaza ring round the colonnade, and the viewer reads a terrain reference before site grades. The plaza really lies at about 1129.1 m; the elevation data stands some 4 m higher around it."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "estadio.nacional.de.brasilia",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "estadio.nacional.de.brasilia",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 169,
-    "baseElevation": 1128.15,
-    "groundAtAnchor": 1117.05,
-    "siteGrades": [],
+    "baseElevation": 1133.1,
+    "groundAtAnchor": 1133.1,
+    "siteGrades": [
+      "Estádio Nacional de Brasília, plaza ring and surroundings"
+    ],
     "planM2": 67557,
     "footprint": {
       "mappedIdentity": null,
@@ -479,25 +473,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.42,
-      "gapP95": 3.67,
-      "gapMax": 5.35,
-      "zeroMin": -17.51,
-      "zeroP50": -1.02,
-      "zeroMax": 5.75,
-      "floatingRimShare": 0.38
+      "gapP50": -0.4,
+      "gapP95": -0.4,
+      "gapMax": -0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 1129.79,
-      "groundAtAnchor": 1118.84,
-      "gapP50": 0.09,
-      "gapMax": 7.9,
-      "zeroMin": -14.75,
-      "zeroP50": 0.49,
-      "zeroMax": 8.3,
-      "floatingRimShare": 0.48
+      "baseElevation": 1133.1,
+      "groundAtAnchor": 1133.1,
+      "gapP50": -0.4,
+      "gapMax": -0.4,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped stadium ring (relation 3749555, 66892 m²) goes whole. The model is centred on the outline as OpenStreetMap has it since 27 August 2026; the published map tiles still hold the older position 17.5 m farther east, so overlap reads 0.807 until the next map release, and the walkway ring is shifted in the same way. The pitch lies in its ground opening. The base does not meet the ground around the colonnade: with the floor at 1128.15 m the terrain is up to 3.9 m lower in the north, 3.2 m in the east and 5.8 m in the south, where the rim hangs up to 5.35 m free (38 % of the rim), while a hill of the old terrain covers the west side by up to 17 m. The forecourt 200 m out lies at 1126 to 1131 m, so a level ring at about 1128 m, some 40 m wide outside the opening, is needed."
+  "notes": "The model takes the place of the mapped stadium (relation 3749555); the outlines overlap by 0.81 and the middles lie 17.5 m apart, because the map still draws an older, wider outline. The roof edges in the ICESat-2 laser data lie within about 10 m of the model, so its position stays. The elevation data had held the stands as a hill: the skirt hung up to 5.4 m in the air on the published terrain and 7.9 m on the regional one, and other parts were buried by up to 17.5 m. A site grade now draws the level plaza ring and, outside it, the ground after the GEDTM30 model; the base is fixed at 1133.1 m, the height the terrain has there, about 4 m above the true one. The lowest edge stands 0.4 m in the ground along the whole rim, on both terrains, and the opening for the sunken field lies inside the columns. In the explorer the level walk meets the ground from the south and from close by, with neither step nor gap. Two footways cross the building for 65 m and 46 m; the real ones lead in through the gates. The west side was not looked at from the street."
 }

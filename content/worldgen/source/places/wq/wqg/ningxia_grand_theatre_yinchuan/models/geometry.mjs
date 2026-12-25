@@ -12,8 +12,8 @@ export const surfaces = {
   platform: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.89, metallic: 0 },
   granite: { slot: 'wall', graph: 'stone_granite', roughness: 0.83, metallic: 0 },
   petal: { slot: 'wall', graph: 'stone_travertine', roughness: 0.79, metallic: 0 },
-  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.53, metallic: 0.28 },
-  roof: { slot: 'roof', graph: 'metal_stainless_beadblasted', roughness: 0.58, metallic: 0.28 },
+  metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.53, metallic: 0.15 },
+  roof: { slot: 'roof', graph: 'metal_painted', roughness: 0.58, metallic: 0.15 },
   glazing: {
     slot: 'window',
     localRef: 'palette:#c4d6d6',
@@ -94,7 +94,7 @@ function lowerPlatform(out, detail) {
 
 function steps(out, detail) {
   const line = site.stepLine.filter((_, i) => detail >= 0 || i % 2 === 0);
-  const flights = detail < 0 ? 4 : detail === 0 ? 6 : 8;
+  const flights = detail < 0 ? 2 : detail === 0 ? 6 : 8;
   const pos = ([x, y, z], step, inner) => [
     x,
     lerp(y, site.floor, step / flights),
@@ -137,7 +137,7 @@ function steps(out, detail) {
 }
 
 function facade(out, detail) {
-  const n = detail < 0 ? 24 : detail === 0 ? 48 : 72;
+  const n = detail < 0 ? 18 : detail === 0 ? 48 : 72;
   const storeys = [
     [site.floor, 52.0, 54.35],
     [7.75, 53.3, 56.1],
@@ -150,6 +150,9 @@ function facade(out, detail) {
       b = ((i + 1) * tau) / n;
     const outward = normal((a + b) / 2);
     const entry = outward[2] > 0.912;
+    // Roof edge between the top of the wall and the dome.
+    const rim = [lobby(a, ...storeys[4]), lobby(b, ...storeys[4]), radial(b, 27.4, 42.6, 45.7), radial(a, 27.4, 42.6, 45.7)];
+    face(out, 'roof', rim, [0, 1, 0], colors.roof);
     for (let j = 1; j < storeys.length; j++) {
       const lower = storeys[j - 1],
         upper = storeys[j];
@@ -222,8 +225,8 @@ function publicDoors(out, detail) {
 
 function foldedStone(out, detail) {
   const petals = 8;
-  const rows = detail < 0 ? 3 : detail === 0 ? 6 : detail === 1 ? 8 : 12;
-  const columns = detail < 0 ? 4 : detail === 0 ? 8 : detail === 1 ? 12 : 18;
+  const rows = detail < 0 ? 2 : detail === 0 ? 6 : detail === 1 ? 8 : 12;
+  const columns = detail < 0 ? 4 : detail === 0 ? 6 : detail === 1 ? 12 : 18;
   const point = (middle, u, v) => {
     const narrow = 1 - 0.59 * Math.max(0, (v - 0.27) / 0.73);
     const a = middle + u * 0.364 * narrow + 0.033 * v * v;
@@ -234,6 +237,10 @@ function foldedStone(out, detail) {
     const bow = Math.sin(Math.PI * v);
     const radius = lerp(53.16, 45.28, v) + 6.22 * bow + (1 - u * u) * 2.89 * bow;
     return radial(a, y, radius, radius * 1.058);
+  };
+  const inside = ([x, y, z]) => {
+    const f = 1 - (detail < 0 ? 1 : 0.6) / Math.hypot(x, z);
+    return [x * f, y, z * f];
   };
   for (let sector = 0; sector < petals; sector++) {
     const middle = (tau * (sector + 0.5)) / petals;
@@ -254,10 +261,21 @@ function foldedStone(out, detail) {
               ? colors.ashlar
               : colors.stone;
         face(out, 'petal', [p, q, r, s], [p[0] + r[0], 0.3, p[2] + r[2]], tint);
+        // The inner side of the petal, seen over the roof and past its edges; same diagonals as outside.
+        face(out, 'petal', [q, r, s, p].map(inside), [-p[0] - r[0], -0.3, -p[2] - r[2]], colors.ashlar);
+        if (j === rows - 1) face(out, 'petal', [s, r, inside(r), inside(s)], [0, 1, 0], colors.stone);
+        if (j === 0 && detail >= 0) face(out, 'petal', [p, q, inside(q), inside(p)], [0, -1, 0], colors.ashlar);
         if (detail > 1 && j > 0 && k % 2 === 0) {
           const inner = (p) => [p[0] * 1.0012, p[1] + 0.012, p[2] * 1.0012];
           beam(out, 'metal', inner(p), inner(q), 0.03, 0.034, colors.seam);
         }
+      }
+      // Stone edge of the petal.
+      for (const side of [-1, 1]) {
+        const [p, q] = [point(middle, side, a), point(middle, side, b)];
+        const [from, to] = [point(middle, side * 0.8, (a + b) / 2), point(middle, side, (a + b) / 2)];
+        const along = to.map((v, i) => v - from[i]);
+        face(out, 'petal', [p, q, inside(q), inside(p)], along, colors.stone);
       }
       if (detail > 0) {
         for (const side of [-1, 1])
@@ -276,8 +294,8 @@ function foldedStone(out, detail) {
 }
 
 function dome(out, detail) {
-  const n = detail < 0 ? 24 : detail === 0 ? 48 : 72;
-  const tiers = detail < 0 ? 4 : detail === 0 ? 7 : detail === 1 ? 10 : 14;
+  const n = detail < 0 ? 18 : detail === 0 ? 36 : 72;
+  const tiers = detail < 0 ? 3 : detail === 0 ? 6 : detail === 1 ? 10 : 14;
   const point = (t, a) =>
     radial(
       a,

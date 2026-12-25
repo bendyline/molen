@@ -26,10 +26,18 @@ Published facts, read as text only: a diameter of 76.2 m and a height of 62.8 m 
 
 Heights: the [High Resolution Digital Elevation Model Mosaic](https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b) of Natural Resources Canada, 1 m cells, Open Government Licence – Canada, read through its web coverage service on 2026-12-24. It gives 13.6 to 13.9 m on the plaza, a planted bank of 16 to 19 m on the northern and eastern side, 17.9 m on the roof of the southern room, 17.7 m on the northwestern one and 73.8 m at the top of the dome. A sphere of 38.1 m radius fits its surface.
 
-The open terrain of the viewer (Terrarium zoom 14 and the published planet terrain) falls from 17.4 m on the western edge of the dome to 12.8 m on the eastern one and reads 15.0 m at the entrance. Model level 0 stands at 13.2 m, so that the plaza meets this ground at the entrance; the true level would be 11.8 m. A grade of 13.7 m on the plaza would allow it.
+The open terrain of the viewer (Terrarium zoom 14 and the published planet terrain) falls from 17.4 m on the western edge of the dome to 12.8 m on the eastern one. Since 2026-12-25 a site grade corrects it (see "Ground under the placement"), and model level 0 stands at its true height, 11.8 m.
 
 ## Estimates
 
 - Sixteen struts along each edge of the basic icosahedron, chosen so that the triangles have the size seen in the photographs. The inner layer and its bracing are a surface pattern.
 - The rooms on the north side, the stairs and all parts behind trees are representative.
 - The bank follows the elevation model in three steps.
+
+## Ground under the placement
+
+- [High Resolution Digital Elevation Model Mosaic (HRDEM)](https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b), Natural Resources Canada, 1 m ground and surface models, [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada), read 2026-12-25 through its web coverage service (datacube.services.geo.ca). Facts taken: plaza 13.4 to 14 m, paving beside the pool 13.6 to 13.8 m, water of the pool 13.4 to 13.5 m, planted bank 16 to 18 m, shore road 12 to 13 m, river 5.8 m. Contains information licensed under the Open Government Licence - Canada.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: the heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-25: outline of the pool, paths, shore.
+
+The site grade "Montreal Biosphere, plaza, bank and shore" follows the ground model. Under the dome it is held at 13.65 m at most and under the bank of the model at 17 to 18 m, so that the model's own ground stays visible. The pool in front has a level of 13.7 m in the water data, 0.2 m above the real one, so that the drawn ground does not cover it. The model zero stands at 11.8 m, the plaza at 13.7 m.

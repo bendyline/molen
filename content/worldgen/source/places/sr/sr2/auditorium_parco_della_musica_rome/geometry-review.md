@@ -1,9 +1,11 @@
-# Auditorium Parco della Musica Ennio Morricone geometry review
+# Auditorium Parco della Musica geometry review
 
-Three separate terracotta-based, lead-roofed concert halls frame a fan-shaped open cavea. The low garden-roof terraces and stage preserve the relative venue massing from the architect’s roof plan.
+2026-12-25. The earlier model and its placement (three smaller halls in another arrangement, turned away from the mapped ones) were replaced. The numbers of the current files stand in `import-report.json` and the capture reports; the visual record is the one written by the review tool.
 
-The distinct rounded roofs and carved seating arc remain visible at all four distances. Close views reveal the darker street glazing and stepped amphitheater risers.
+What was compared, part by part, with the open photographs named in [open-review.md](reference-rights/open-review.md):
 
-The geometry contact sheet shows three master viewpoints. All four detail levels were inspected with the World Explorer shared-material WebGL fixture. Deterministic source generation and separate runtime file hashes passed. The portable scene validated and reached tick 30 with hash `sha256:0afc8043c6afb444d807f81ed0be4675f0be8a4a75107e992bb61fea48cf203b`.
+- **Theatre**: a twelve-sided plan, seven stairs between six blocks of seats, brick rows with pale stone seats, a brick wall at the top, an orange slab with a steel rail over the glazed foyer, brick walls and stairs at both ends. The cameras of two photographs were solved together against the mapped front edge and corners; the levels of slab, seats and walls were read from them.
+- **Halls**: outline from the map, the brown edge of the roof, the front plate of lead between two slits, the lower and longer shell round the rest, the concrete struts, the orange body that draws in below the shells. The levels of the edges were read from the same two cameras.
+- **Ground**: planted slopes where the mapped paths leave room, plain brick walls where a path or the driveway runs close to a hall.
 
-The proposed placement remains a draft. Check the rotation and relative footprint alignment of all three halls. Compare theatre and retaining contacts with terrain and verify the public frontage remains clear of mapped paths.
+Plan and heading rest on the mapped outlines; the elevation rests on open terrain tiles.

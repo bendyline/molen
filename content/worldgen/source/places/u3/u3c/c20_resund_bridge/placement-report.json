@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.c20_resund_bridge",
-  "inputHash": "sha256:19925e21297d208293bfc0c31b40bd94f3f5cbc49f6517ac6299bef75cf6895e",
-  "sourceHash": "sha256:994b54db1dbd416eb55f8665b592bdefd86920acb1d3ef8d072487a10b5d0ad5",
-  "runtimeHash": "sha256:d30079e7bac75896097c2acdd31b43bb696cdd0a58c0aa9e733c518975568089",
-  "placementHash": "sha256:556d534be989b2227962ad7371161cd0edafc65ebfa4409a5f8df9e486bbb681",
+  "inputHash": "sha256:5910272aa9c2c9fdce57a6401a0a4826d20f59e0a6931c014b3235f60a957af0",
+  "sourceHash": "sha256:61c8e1afc2586b64ce570d79aab3424182d8033171a0a172ce12bd3b231820ff",
+  "runtimeHash": "sha256:3aab73347f02daec4f5964e8ffb86b0d8645d72dbc6829507f151693484dde6d",
+  "placementHash": "sha256:1bdf4669835e834d6c7a0bacbbfadf1d04c239b3ed58fe6614ab3c645c861f85",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "c20-resund-bridge",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -19,8 +19,11 @@
     "heading": 0,
     "baseElevation": 0,
     "groundAtAnchor": -6.03,
-    "siteGrades": [],
-    "planM2": 420638,
+    "siteGrades": [
+      "Øresund Bridge, motorway bank at Lernacken before the roads",
+      "Øresund Bridge, bridge end at Lernacken"
+    ],
+    "planM2": 392870,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0,
@@ -30,7 +33,7 @@
     },
     "removesMappedBuilding": {
       "replaceFootprint": false,
-      "buildingCutout": false
+      "buildingCutout": true
     },
     "genericBuildingsLeftInsideModel": [],
     "roadsThroughModel": [
@@ -39,21 +42,21 @@
         "osm": "way/23283660",
         "kind": "motorway",
         "level": "ground",
-        "insideM": 38
+        "insideM": 19
       },
       {
         "id": 35184394860344,
         "osm": "way/22771512",
         "kind": "rail",
         "level": "ground",
-        "insideM": 553
+        "insideM": 416
       },
       {
         "id": 35184571250358,
         "osm": "way/199161526",
         "kind": "service",
         "level": "ground",
-        "insideM": 221
+        "insideM": 237
       },
       {
         "id": 35184394860344,
@@ -67,7 +70,7 @@
         "osm": "way/199161526",
         "kind": "service",
         "level": "ground",
-        "insideM": 201
+        "insideM": 191
       },
       {
         "id": 35185270744952,
@@ -81,7 +84,7 @@
         "osm": "way/898656121",
         "kind": "path",
         "level": "ground",
-        "insideM": 9
+        "insideM": 7
       },
       {
         "id": 35185284664008,
@@ -102,7 +105,7 @@
         "osm": "way/1212750572",
         "kind": "ferry",
         "level": "ground",
-        "insideM": 58
+        "insideM": 77
       },
       {
         "id": 35185584839405,
@@ -124,25 +127,25 @@
     "waterShare": 0.91,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 21.52,
-      "gapP95": 62.23,
-      "gapMax": 62.39,
-      "zeroMin": -7.16,
+      "gapP50": 4.1,
+      "gapP95": 63.5,
+      "gapMax": 64.03,
+      "zeroMin": -16.53,
       "zeroP50": 5.87,
       "zeroMax": 7.1,
-      "floatingRimShare": 0.93
+      "floatingRimShare": 0.9
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 0,
       "groundAtAnchor": 0,
-      "gapP50": 17.46,
-      "gapMax": 55.9,
-      "zeroMin": -6.69,
+      "gapP50": -0.98,
+      "gapMax": 56.97,
+      "zeroMin": -16.53,
       "zeroP50": 0,
       "zeroMax": 0,
-      "floatingRimShare": 0.57
+      "floatingRimShare": 0.49
     }
   },
-  "notes": "Needs site grades at both landings. Over the whole length the deck follows the mapped motorway, every mapped bridge way is replaced, and the water stays at 2.15 m on both sides. But the ground has no road embankments: at the west end on Peberholm the deck is at 15.0 m over ground at 2.5 m, at the east end at 18.0 m over ground at 5.6 m, so the motorway (ways 23283660 and 8123176) drops over 12 m within 20 m. The railway 22771512 runs on the ground under the west part and does not reach the lower deck. Needed are banks of about 15 m in the west and 18 m in the east, there falling to the 13 m found 150 m further on."
+  "notes": "The bridge lies midway between the two mapped carriageways, with piers and pylons at their mapped places; every mapped bridge way is replaced, and the four mapped pylon legs that the viewer drew as windowed towers are cut out. In the real viewer the motorway runs onto the deck without a step at both ends: at Lernacken at 22.15 m (ground 21.7 to 21.8 m at the deck end, 22.0 to 22.1 m from two metres behind it, 21.6 m at 40 m) and on Peberholm at 15.8 m (ground 15.5 to 15.6 m). Both landings stand on banks (six site grades) from the open Swedish and Danish ground surveys (CC BY 4.0). Railway and service road on Peberholm run on the ground below the low viaduct, clear of its supports. The rim reported as floating is the open bridge over the sea. At Lernacken the viewer leads the mapped railway tunnel up to the road deck between the carriageways instead of down to the lower deck; the record cannot change tunnels. At the far Peberholm end the viewer shows a simpler level of the model, without lane lines and railings, even close by."
 }

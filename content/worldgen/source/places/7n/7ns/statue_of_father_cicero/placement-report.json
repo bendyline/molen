@@ -4,22 +4,24 @@
   "inputHash": "sha256:9fca3b1826492c1d01669af50c629da3f0729f2b03e21c681949e13acb7fc7b9",
   "sourceHash": "sha256:18c0ea12c14e2994cd7602c75a62d1f583f4ac8055203c2417aca1a62b93f3fe",
   "runtimeHash": "sha256:3cc29f35d9593a63a42d071e922f8d300c6ea2581cc40221d4324153bba56f32",
-  "placementHash": "sha256:f5b43968a105ff230188c8e040c01ff6f8a736c367317d77673b787f57c65c48",
+  "placementHash": "sha256:700de4218464a4176584ae93470ea160663a691de58d3e1bcd65699fd1a3d749",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "statue-of-father-cicero-juazeiro",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "statue-of-father-cicero-juazeiro",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 11.2,
-    "baseElevation": 593.12,
-    "groundAtAnchor": 598.06,
-    "siteGrades": [],
+    "baseElevation": 600.35,
+    "groundAtAnchor": 600.4,
+    "siteGrades": [
+      "Statue of Father Cícero, Juazeiro do Norte, plaza terrace"
+    ],
     "planM2": 572,
     "footprint": {
       "mappedIdentity": null,
@@ -111,25 +113,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.8,
-      "gapP95": -0.21,
-      "gapMax": -0.07,
-      "zeroMin": -7.96,
-      "zeroP50": -3.8,
-      "zeroMax": -0.07,
+      "gapP50": -0.05,
+      "gapP95": -0.05,
+      "gapMax": -0.05,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": -0.05,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 597.23,
-      "groundAtAnchor": 600.44,
-      "gapP50": -2.15,
-      "gapMax": 0.63,
-      "zeroMin": -5.39,
-      "zeroP50": -2.15,
-      "zeroMax": 0.63,
-      "floatingRimShare": 0.04
+      "baseElevation": 600.35,
+      "groundAtAnchor": 600.4,
+      "gapP50": -0.05,
+      "gapMax": -0.05,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The fifteen mapped steps and pedestal shapes (0.2 to 10 m high, ways 378577297 to 378577321, 378578496 and 378578497) go, and the model has the same eight-sided steps, pedestal and figure in their place, centers 0.1 m apart. The round plaza terrace (way 159117399, 61 m across) goes with them: the map gives it no height, so it was drawn as an ordinary building around the statue, and the model does not include it. The museum hall to the north-west stays and no road crosses. The ground is wrong: the plaza is level in reality, but the published terrain falls from 599.4 m behind the statue to 590 m in front, and the floor lies at 593.1 m on the south slope. So the base is covered by 0.1 to 2.7 m of ground at the front and up to 8 m at the back, with the pedestal's lower half; on the regional terrain it is up to 5.4 m at the back, and the east corner is 0.6 m free. A level grade of about 31 m radius near 597 m, the middle height under the statue, is needed, with the datum on it."
+  "notes": "The model takes the place of fifteen mapped steps and pedestal shapes and of the round mapped terrace (way 159117399); the outlines overlap by 0.83 and the middles lie 0.1 m apart. The elevation data has no level hilltop there: it had covered the pedestal by up to 8 m at the back and left the east corner 0.6 m in the air on the regional terrain. ICESat-2 laser heights show the terrace level at 600.4 to 600.6 m and the ground outside its south wall at 597.5 m, so two site grades now draw it: the hilltop after the Copernicus GLO-30 model, and on top of it, after the streets, the level terrace of 31 m radius with the path 3 m lower around it. The base is fixed at 600.35 m and its lowest step stands 5 cm in the ground along the whole rim, on both terrains. In the explorer the steps meet the level lawn on all sides seen, the path runs around the foot of the terrace, and the street with its houses in the southeast stands on the hillside below. The terrace is drawn as a grass bank, without its wall, stairs and paving, which the model does not include. The height of the path away from the laser line is an estimate."
 }

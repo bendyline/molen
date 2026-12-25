@@ -30,6 +30,7 @@ const ballast = rgb('898371');
 const steel = rgb('555654');
 const railHead = rgb('898581');
 const wood = rgb('6f6150');
+const mast = rgb('7c6759');
 const { axis, stations, trackPaths, length, width, grade, masonryStart, masonryEnd } = site.bridge;
 const w = width * 0.5;
 const gradeDelta = grade.at(-1)[1] - grade[0][1];
@@ -437,24 +438,47 @@ function railway(out, level) {
   }
 }
 
+/**
+ * Overhead line. A pair of masts stands at every second pier, one on each side of the deck, as the
+ * open photographs of 2013 to 2021 show: the poles are fixed to the outside of the parapets and
+ * end in the spandrel below the roundel. Each pole carries the arm over its own track.
+ */
 function wires(out, level) {
   if (level < 1) return;
-  const mast = [12, 38.9, 67.1, 96.1, 125.4, 154.1, 182.9];
-  for (const s of mast) {
+  const marks = site.bridge.upperStations.filter((_, i) => i % 2 === 1);
+  const pole = 0.12;
+  const face = w + 0.3;
+  for (const s of marks) {
     const f = bridgeFrame(s),
       y = railY(s);
-    const side = -w + 0.67;
-    fbox(out, 'dress', f, -0.32, 0.32, y - 0.23, y + 0.18, side - 0.31, side + 0.31, weathered);
-    fbox(out, 'steel', f, -0.086, 0.086, y + 0.16, y + 6.32, side - 0.087, side + 0.087, steel);
-    if (level < 2) continue;
-    beam(out, 'steel', f.P(0, y + 5.9, side), f.P(0, y + 5.9, 3.23), 0.1, 0.09, steel);
-    beam(out, 'steel', f.P(0, y + 4.95, side), f.P(0, y + 5.85, 1.51), 0.042, 0.046, steel);
+    for (const side of [-1, 1]) {
+      const box = (u, y0, y1, d0, d1, tint) =>
+        fbox(
+          out,
+          'steel',
+          f,
+          -u,
+          u,
+          y0,
+          y1,
+          Math.min(side * d0, side * d1),
+          Math.max(side * d0, side * d1),
+          tint,
+          { bottom: true },
+        );
+      box(pole, y - 5.9, y + 7.3, face, face + pole * 2, mast);
+      if (level < 2) continue;
+      for (const at of [-5.3, -1.15]) box(0.2, y + at, y + at + 0.16, w - 0.02, face + 0.3, steel);
+      const d = (v) => side * v;
+      beam(out, 'steel', f.P(0, y + 6.35, d(face)), f.P(0, y + 6.05, d(1.35)), 0.09, 0.09, steel);
+      beam(out, 'steel', f.P(0, y + 5.1, d(face)), f.P(0, y + 6.1, d(2.9)), 0.06, 0.06, steel);
+    }
   }
   if (level < 2) return;
   for (const frame of trackFrames) {
-    for (let i = 1; i < mast.length; i++) {
-      const a = mast[i - 1],
-        b = mast[i],
+    for (let i = 1; i < marks.length; i++) {
+      const a = marks[i - 1],
+        b = marks[i],
         mid = (a + b) * 0.5;
       const p = (s, y) => frame(s).P(0, railY(s) + y);
       const w0 = p(a, 5.28),
@@ -463,9 +487,11 @@ function wires(out, level) {
       beam(out, 'steel', w0, w1, 0.018, 0.017, steel);
       beam(out, 'steel', w1, w2, 0.018, 0.017, steel);
       if (level === 2) continue;
-      beam(out, 'steel', p(a, 5.86), p(mid, 5.48), 0.018, 0.019, steel);
-      beam(out, 'steel', p(mid, 5.48), p(b, 5.86), 0.018, 0.019, steel);
+      beam(out, 'steel', p(a, 6.02), p(mid, 5.48), 0.018, 0.019, steel);
+      beam(out, 'steel', p(mid, 5.48), p(b, 6.02), 0.018, 0.019, steel);
       beam(out, 'steel', w1, p(mid, 5.48), 0.017, 0.017, steel);
+      beam(out, 'steel', w0, p(a, 6.08), 0.017, 0.017, steel);
+      if (i === marks.length - 1) beam(out, 'steel', w2, p(b, 6.08), 0.017, 0.017, steel);
     }
   }
 }

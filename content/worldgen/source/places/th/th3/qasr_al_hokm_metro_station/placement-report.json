@@ -1,0 +1,104 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.qasr_al_hokm_metro_station",
+  "inputHash": "sha256:7bc86d7cf0de63b03fd8732f032dfc8db19315b406f32d4171bd28fc7786041e",
+  "sourceHash": "sha256:05b68ff93a6baad909d85889de99b9fa1daa5d87d11189dc3e6f180fab50b944",
+  "runtimeHash": "sha256:e206a20865196c6eed766a4bc5d603c976ac2d32ffcff9cebe9725f569a874fa",
+  "placementHash": "sha256:e9eea3baa83cf54da3cc9dfd390a5f9f8e596f9c0100f6e26a72f0cd091a4af7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "qasr.al.hokm.metro.station",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "qasr.al.hokm.metro.station",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 45,
+    "baseElevation": 582.97,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 582.97,
+    "siteGrades": [],
+    "planM2": 5165,
+    "footprint": {
+      "mappedIdentity": "way/638650841",
+      "overlapIoU": 0.591,
+      "modelOutsideMapped": 0.41,
+      "centroidOffsetM": 4,
+      "buildings": [
+        {
+          "osm": "way/1385940134",
+          "id": 35185758028966,
+          "areaM2": 13606,
+          "covered": 0.38
+        },
+        {
+          "osm": "way/638650841",
+          "id": 35185010739673,
+          "areaM2": 3057,
+          "covered": 1
+        },
+        {
+          "osm": "way/1385940135",
+          "id": 35185758028967,
+          "areaM2": 7374,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185619350846,
+        "osm": "way/1247262014",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 65
+      },
+      {
+        "id": 35185619350848,
+        "osm": "way/1247262016",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 75
+      },
+      {
+        "id": 35185619664270,
+        "osm": "way/1247575438",
+        "kind": "subway",
+        "level": "tunnel",
+        "insideM": 74
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.61,
+      "gapP95": 10.32,
+      "gapMax": 13.45,
+      "zeroMin": -1.1,
+      "zeroP50": 1.03,
+      "zeroMax": 3.19,
+      "floatingRimShare": 0.1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 583,
+      "groundAtAnchor": 583,
+      "gapP50": -3.82,
+      "gapMax": 11.92,
+      "zeroMin": -1.27,
+      "zeroP50": 0.29,
+      "zeroMax": 3.12,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "Center and rim lie on OpenStreetMap way 638650841. The turn (long plaza to the southeast) follows from the buildings behind the canopy in two photographs, about 8 degrees uncertain. The cutout removes the canopy outline, the underground station and its car park, which the tiles draw as buildings over the plaza; the mosque beside it (way 1385940141) stays. The low overlap with the station outline comes from that underground plan. No street crosses the model; the metro lines below are in tunnels. The open terrain is 583.0 m under the canopy and falls to about 581 m at the southeast end, as the plaza does in the photographs; legs, walls and decks go below it, only the free edge of the canopy hangs over the ground."
+}

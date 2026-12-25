@@ -9,39 +9,36 @@
     "longitude": 50.22793,
     "latitude": 26.31924
   },
-  "visualBrief": "A bright, wide low-rise science museum with a large reflective many-panel dome, an off-white colonnade at the covered entry, gray-blue glazing and low upper services. Exterior massing excludes the sea and nearby observatory grounds.",
+  "visualBrief": "A wide, low museum of two floors on its mapped outline, with plain pale walls. A dome of many metal panels stands on a square block at the south end, over the dome theatre. A small round observatory tower with its own dome stands at the northeast corner.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Model +Z is toward the landward entrance and visitor forecourt. Published footprint locator supplies the anchor. Compass bearing and clearance from Corniche paths and shore require native review."
+    "front": "+Z faces south, +X faces east (heading 0)",
+    "origin": "Reference point near the middle of the mapped outline"
   },
   "sourceFacts": {
-    "reportedBuiltUpAreaSquareMeters": 14100,
-    "reportedSiteAreaSquareMeters": 21700,
-    "reportedMainExhibitHalls": 7,
-    "reportedEstablishedUniversityYear": 2006,
-    "reportedInteriorImaxScreenDiameterMeters": 24
+    "modelTopMeters": 19.4,
+    "builtAreaSquareMeters": 14100,
+    "mappedAreaSquareMeters": 7944,
+    "imaxScreenMeters": 24,
+    "heightNote": "No height is published. Two floors follow from the built area of 14,100 square meters on a mapped plan of 7,944; the dome is sized to its mapped block of 27 by 26 m and to the 24 m screen inside."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/1544665782",
     "https://scitech.sa/en/p/2/",
-    "https://mapcarta.com/W1544665782",
-    "https://fddb.org/venues/sultan-bin-abdulaziz-science-technology-center-scitech",
-    "https://venuewise.com/venue/scitech-imax-cinema",
     "https://scitech.sa/en/p/18/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       50.22793,
       26.31924
     ],
-    "heading": -1.45,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W1544665782",
+    "source": "https://www.openstreetmap.org/way/1544665782",
     "sourceDocument": "site-reference.json",
-    "note": "Model +Z is toward the landward entrance and visitor forecourt. Published footprint locator supplies the anchor. Compass bearing and clearance from Corniche paths and shore require native review. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Outline of OpenStreetMap way 1544665782 and the nodes of its dome and observatory, heading 0."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,73 +46,92 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "limestone": {
-        "graph": "stone_limestone",
+      "wall": {
         "slot": "wall",
-        "roughness": 0.85,
+        "graph": "concrete_plain",
+        "roughness": 0.86,
         "metallic": 0
       },
-      "concrete": {
-        "graph": "concrete_panel",
-        "slot": "foundation",
-        "roughness": 0.9,
-        "metallic": 0
-      },
-      "alloy": {
-        "graph": "metal_stainless_beadblasted",
+      "roof": {
         "slot": "roof",
-        "roughness": 0.58,
-        "metallic": 0.27
+        "graph": "membrane",
+        "roughness": 0.92,
+        "metallic": 0
       },
-      "frame": {
-        "graph": "metal_painted",
+      "dome": {
         "slot": "trim",
-        "roughness": 0.77,
-        "metallic": 0.22
+        "graph": "metal_painted",
+        "roughness": 0.34,
+        "metallic": 0.18
       },
       "glass": {
-        "localRef": "palette:#ffffff",
         "slot": "window",
-        "roughness": 0.48,
-        "metallic": 0.17,
-        "name": "Museum cool tinted glass"
+        "localRef": "palette:#ffffff",
+        "name": "Window band and joints",
+        "roughness": 0.3,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 2.2,
         "surfaces": {
-          "limestone": {
-            "graph": "stone_limestone",
+          "wall": {
             "slot": "wall",
-            "roughness": 0.85,
+            "graph": "concrete_plain",
+            "roughness": 0.86,
             "metallic": 0
           },
-          "concrete": {
-            "graph": "concrete_panel",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "alloy": {
-            "graph": "metal_stainless_beadblasted",
+          "roof": {
             "slot": "roof",
-            "roughness": 0.58,
-            "metallic": 0.27
+            "graph": "membrane",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "frame": {
-            "graph": "metal_painted",
+          "dome": {
             "slot": "trim",
-            "roughness": 0.77,
-            "metallic": 0.22
+            "graph": "metal_painted",
+            "roughness": 0.34,
+            "metallic": 0.18
           },
           "glass": {
-            "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.48,
-            "metallic": 0.17,
-            "name": "Museum cool tinted glass"
+            "localRef": "palette:#ffffff",
+            "name": "Window band and joints",
+            "roughness": 0.3,
+            "metallic": 0.12
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "wall": {
+            "slot": "wall",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "dome": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.34,
+            "metallic": 0.18
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Window band and joints",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         }
       }
@@ -124,78 +140,93 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "No openly licensed photograph of the outside was found. Heights, colors, windows and the entrance are not confirmed.",
+    "Walls are left plain; windows, doors, the entrance canopy and roof equipment are left out.",
+    "The surrounding garden and the sea front are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
-      "position": [
-        113,
-        59,
-        133
-      ],
-      "lookAt": [
-        0,
-        10,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -105,
-        61,
-        -125
-      ],
-      "lookAt": [
-        0,
-        10,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
+      "name": "dome-side",
       "position": [
         20,
-        14,
-        61
+        22,
+        150
       ],
       "lookAt": [
-        -8,
-        11,
-        15
+        8,
+        6,
+        20
       ],
-      "fov": 45
+      "fov": 46
+    },
+    {
+      "name": "observatory-side",
+      "position": [
+        130,
+        24,
+        -60
+      ],
+      "lookAt": [
+        10,
+        5,
+        -10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "north-side",
+      "position": [
+        -60,
+        30,
+        -130
+      ],
+      "lookAt": [
+        0,
+        4,
+        -10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "roof",
+      "position": [
+        -110,
+        110,
+        110
+      ],
+      "lookAt": [
+        0,
+        3,
+        0
+      ],
+      "fov": 46
     }
   ],
   "size": [
-    124,
-    25.3799991607666,
-    73
+    97.5999984741211,
+    23.399999618530273,
+    137.29999542236328
   ],
   "actualBounds": {
     "min": [
-      -62,
-      0,
-      -42
+      -48.5,
+      -4,
+      -69.0999984741211
     ],
     "max": [
-      62,
-      25.3799991607666,
-      31
+      49.099998474121094,
+      19.399999618530273,
+      68.19999694824219
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -203,18 +234,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4946,
-    "vertices": 9972,
-    "materials": 5,
-    "bytes": 421600,
-    "sha256": "sha256:7fda893c09f94ce7d220dc03905e8ca0ffda35b835875528bc3286d4e9ee60ed"
+    "triangles": 4068,
+    "vertices": 12204,
+    "materials": 4,
+    "bytes": 490952,
+    "sha256": "sha256:d3cda1a5ad9bec7e2a92d1d61f02796d65665bf962df61cdab6e8b3c07621ca8"
   }
 }

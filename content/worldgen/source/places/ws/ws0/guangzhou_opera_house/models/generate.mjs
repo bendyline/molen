@@ -24,7 +24,7 @@ const id = 'guangzhou_opera_house';
 const sourcePath = `content/worldgen/source/places/ws/ws0/${id}`;
 const title = 'Guangzhou Opera House';
 const assetId = `molen.worldgen.structure.${id}`;
-const { anchor, heading, elevation, footingBottom } = operaHouseSite;
+const { anchor, heading, elevation, footingBottom, height } = operaHouseSite;
 const check = process.argv.includes('--check');
 const references = await readOptionalJson(resolve(dir, 'reference-rights/sources.json'));
 const authoring = createArchitecturalSurfaceAuthoring(surfaces);
@@ -65,7 +65,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
 assert.equal(min[1], Math.fround(footingBottom), `${id}: footing bottom must match the site fit`);
-assert.equal(max[1], 40, `${id}: expected published envelope height`);
+assert(Math.abs(max[1] - height) < 0.3, `${id}: expected published height, got ${max[1]}`);
 const masterPath = 'models/source.glb';
 const previous = await readOptionalJson(resolve(dir, 'source.json'));
 const oldMaster = await readFile(resolve(dir, masterPath)).catch((error) => {
@@ -87,7 +87,7 @@ async function emit(name, bytes) {
   else if (!old?.equals(bytes)) await writeIndex(path, bytes);
 }
 const json = (name, value) => emit(name, Buffer.from(biomeJson(value, `${sourcePath}/${name}`)));
-const overview = { position: [-137, 87, 211], lookAt: [-4, 11, 1], fov: 42 };
+const overview = { position: [172, 62, 188], lookAt: [2, 12, -2], fov: 38 };
 await emit(masterPath, bytes);
 await json('spec.json', {
   id,
@@ -98,7 +98,7 @@ await json('spec.json', {
   quality: 'medium-fi',
   referenceCoordinate: { longitude: anchor[0], latitude: anchor[1] },
   visualBrief:
-    'Unequal charcoal and pale granite shells with angular blue-grey glazing, separated by a narrow foot passage.',
+    'Two pebble-like halls of folded granite with rounded edges and walls that lean outward: a long dark main hall with a glazed prow to the south and a raised crown, and a smaller pale hall with a sloping dark glass wall toward the pool, separated by a narrow foot passage.',
   size: max.map((value, axis) => value - min[axis]),
   actualBounds: { min, max },
   nativeAxes: {
@@ -107,16 +107,16 @@ await json('spec.json', {
     origin: 'Approximate apron datum within the mapped two-hall composition',
   },
   sourceFacts: {
-    architecturalHeightMeters: 40,
+    architecturalHeightMeters: height,
     approximateWidthMeters: 190,
     mainHallSeats: 1800,
     multipurposeHallSeats: 400,
     completed: 2010,
   },
   geometrySource:
-    'Original deterministic geometry based on the architectural site plan and exterior photographs.',
+    'Original deterministic geometry. The corners come from a joint camera fit of openly licensed photographs to the mapped outline and the mapped towers around the site.',
   materialMethod:
-    'Shared granite, concrete and painted metal with metric UVs. Blue-grey PBR glazing.',
+    'Shared granite, concrete and painted metal with metric UVs. Dark wall glazing and paler roof glazing in triangular bays.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
@@ -138,12 +138,14 @@ await json('spec.json', {
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'reviewed-medium-fi',
   limitations: [
-    'The 40 m main envelope and separate faceted shells guide the dimensions. Fold edges, smaller hall height and window layout are visual approximations.',
-    'The model covers the exterior shells and fitted footings. The intervening passage and surrounding plaza use native terrain and mapped features.',
+    'The south and east sides follow open photographs within about 3 m. The west and north walls of the main hall are known from photographs of the building site only; their finished openings are not shown.',
+    'The raised terrace, the ramps, the lawn mound and the pool around the halls are not part of the model, so the main hall reaches down to the street level instead of the terrace.',
   ],
   qaCameras: [
     { name: 'riverfront-overview', ...overview },
-    { name: 'alley-approach', position: [35, 6, 75], lookAt: [24, 10, 7], fov: 53 },
+    { name: 'pool-side-glass', position: [150, 5, 18], lookAt: [40, 12, 6], fov: 45 },
+    { name: 'prow-and-passage', position: [62, 9, 118], lookAt: [6, 14, 10], fov: 52 },
+    { name: 'prow-from-the-forecourt', position: [-48, 5, 112], lookAt: [-12, 17, 40], fov: 55 },
     { name: 'roof-and-rear', position: [149, 123, -168], lookAt: [-6, 13, 2], fov: 42 },
   ],
   importOptions: { optimize: false },

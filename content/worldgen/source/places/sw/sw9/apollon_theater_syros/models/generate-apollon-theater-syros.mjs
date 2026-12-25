@@ -220,7 +220,7 @@ for (const model of authoredPlaceModels.filter(
             },
           }
         : {}),
-      replaceFootprint: false,
+      replaceFootprint: true,
       ...(model.groundCutout ? { groundCutout: model.groundCutout } : {}),
       featureIds: frame.features.map((f) => f.id),
       source: frame.sourceUrl,

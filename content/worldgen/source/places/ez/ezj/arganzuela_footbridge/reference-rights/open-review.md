@@ -33,7 +33,7 @@ Published facts, read as text only: the [engineers MC2](https://www.mc2.es/proye
 
 The heading of 0.9865 radians is the axis of the southern body.
 
-Ground: the terrain model [MDT05](https://servicios.idee.es/wcs-inspire/mdt) of the Spanish National Geographic Institute, 5 m cells in full meters, CC BY 4.0 scne.es, read on 2026-12-24. It gives 578 m at the south portal, 570 m in the river, 583 m on the hill, 575 to 577 m in the park and 578 m at the Paseo de Yeserías. Model level 0 is 577 m. The open terrain of the viewer (Terrarium zoom 14 and the published planet terrain) differs: 579 to 580 m over river and park, no hill, and 588 m at the north end. The northern tube disappears in it, so the place waits for a grade.
+Ground: the terrain model [MDT05](https://servicios.idee.es/wcs-inspire/mdt) of the Spanish National Geographic Institute, 5 m cells in full meters, CC BY 4.0 scne.es, read on 2026-12-24. It gives 578 m at the south portal, 570 m in the river, 583 m on the hill, 575 to 577 m in the park and 578 m at the Paseo de Yeserías. Model level 0 is 577 m. The elevation data of the viewer (Terrarium zoom 14 and the published planet terrain) differ: 579 to 580 m over river and park, no hill, and 588 m at the north end. On 2026-12-24 a site grade after MDT05 was added for the canal, the park, the hill and both street ends, and the river between the edges of the map tile was given the level 570.6 m; the model gives whole meters, so ground and water are good to about half a meter.
 
 ## Estimates
 

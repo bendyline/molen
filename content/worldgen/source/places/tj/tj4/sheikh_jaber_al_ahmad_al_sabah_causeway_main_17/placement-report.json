@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_main_17",
-  "inputHash": "sha256:3d35b682bf037933a4baebefbc7a07cc23abd7e204a2bbd11a14c9279e875b11",
-  "sourceHash": "sha256:f9d13a2b2b6164df8b356b1ba1cdc7d68b5657fe85d62e5fb3cb1337984816df",
-  "runtimeHash": "sha256:3694631ea263fd3d89ea8dff38ddee37da64372bf8543a17e629274ebe425c95",
-  "placementHash": "sha256:fe3bd574c60c861f36de966abbab8282806c5045b945713fb41f5f3c9fccf2ab",
+  "inputHash": "sha256:75396d6994004a145a079ed056362fd5bb243a5cb1c9087c9d98f2f060242154",
+  "sourceHash": "sha256:3ccd7a76a73a375aa927e364d7757569b2850d8d6e8aa509d7e1f6325c71fd68",
+  "runtimeHash": "sha256:7477c6c10c3f21b32091ddaf7db0402b4a25091e4d6f07fa37d5cce7b98745df",
+  "placementHash": "sha256:467cd1144defedb10f53b937c0876a1ff2a829a65a3e3c59a722dd23f084ad33",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.main.17",
     "title": "Sheikh Jaber Causeway · Main Link viaduct 17",
@@ -70,8 +70,8 @@
         35185059492634
       ],
       "deckHeights": [
-        0.26,
-        0.26
+        12.34126,
+        12.34091
       ],
       "deckEndpoints": [
         [
@@ -86,17 +86,17 @@
       "deckProfile": [
         [
           -38.46182,
-          0.26,
+          12.34126,
           0
         ],
         [
           0,
-          8.438,
+          12.34109,
           0
         ],
         [
           38.46182,
-          0.26,
+          12.34091,
           0
         ]
       ],
@@ -148,8 +148,8 @@
             35185059492634
           ],
           "deckHeights": [
-            0.26,
-            0.26
+            12.34126,
+            12.34091
           ],
           "deckEndpoints": [
             [
@@ -164,17 +164,17 @@
           "deckProfile": [
             [
               -37.57726,
-              0.26,
+              12.34126,
               -18.60665
             ],
             [
               0.49993,
-              8.43806,
+              12.34108,
               -18.17009
             ],
             [
               38.57712,
-              0.26,
+              12.34091,
               -17.73353
             ]
           ],
@@ -185,7 +185,7 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: 12.3 m, taken from the laser heights (ICESat-2 ATL03) of the motorway on the northern island, 11.9 to 12.4 m; no pass hits the short bridge itself. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
@@ -200,9 +200,11 @@
     "datum": "sea-level",
     "heading": 67.9,
     "baseElevation": 0,
-    "groundAtAnchor": 0.08,
-    "siteGrades": [],
-    "planM2": 2087,
+    "groundAtAnchor": 3.8,
+    "siteGrades": [
+      "Sheikh Jaber Causeway north island middle road crossing, fine ground"
+    ],
+    "planM2": 2338,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0,
@@ -229,25 +231,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.48,
-      "gapP95": 4.88,
-      "gapMax": 5.39,
-      "zeroMin": -0.08,
-      "zeroP50": -0.08,
-      "zeroMax": -0.08,
-      "floatingRimShare": 0.51
+      "gapP50": 4.95,
+      "gapP95": 5.61,
+      "gapMax": 5.72,
+      "zeroMin": -12.21,
+      "zeroP50": -4.36,
+      "zeroMax": -3.8,
+      "floatingRimShare": 0.68
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": 0.55,
-      "gapMax": 5.46,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 0.51
+      "groundAtAnchor": 3.8,
+      "gapP50": 4.95,
+      "gapMax": 5.72,
+      "zeroMin": -12.21,
+      "zeroP50": -4.36,
+      "zeroMax": -3.8,
+      "floatingRimShare": 0.68
     }
   },
-  "notes": "Plan opened: the short bridge over the island road lies on way 687403787 within 0.08 m and meets the mapped motorway at 0.26 m at all four ends, on ground of 0.08 m. Its decks rise to 7.1 to 7.5 m where the two lanes of way 693939832 pass. No wall or pier stands in that road: the lowest girder edge is 3.2 m above the ground on its line and 2.5 m a step to the side. The red rim marks the free edges over the road; the ends stand in the ground. The rise is an estimate, steep for a motorway and low for lorries below, but the road passes freely."
+  "notes": "Plan opened: two single spans on way 687403787 within 0.08 m. They leave the bank and reach it again at 12.34 m. The island road, way 693939832, runs through below with 5.3 m of room under both decks. There is no pier. The bank stands within 0.3 m of the asphalt at the middle of all four ends."
 }

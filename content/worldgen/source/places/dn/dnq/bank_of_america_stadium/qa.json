@@ -1,84 +1,112 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-  "status": "pending",
-  "reviewedOn": "2026-12-20",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:e1daaac637fd753f64ca9fed7682f8a8f4123c1967f61eeaeeedc55b0e211c21",
-  "sourceHash": "sha256:c1fa66fc94fdb699a122c3a4ce8ae05acc7c2ab66e7c24c9cab4a12a50bbf7a9",
-  "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
+  "inputHash": "sha256:d83400ecd87b63114f1a6a7192b56bef79bc6b1292fd595c8ab32dac698b193d",
+  "sourceHash": "sha256:383b7d4dbd75feb1d6527081913356230577bf99896855e0f6f7f7cbf078720d",
+  "runtimeHash": "sha256:c6d9dd2a5a6bb3dc2a7f3d1be2d37d0ace14b4a933cdc04dc7e1abe8607c0408",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:0bc00d5e4c6f43bffba1cbae534933c9e069dc54a7dc6927482e7ca46333da40",
+    "captureReportHash": "sha256:ce6d7e78258270eeb17fbd1005a1220b880b2cb597b6d9b1478374b7f29e66e4",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/whole-stadium-open-bowl-six-towers.png",
+      "shots/whole-native-plan-open-field-and-complete-tiers.png",
+      "shots/southwest-twin-domed-towers-and-true-open-arch.png",
+      "shots/bowl-blue-tiered-seating-suitebands-and-end-board.png",
+      "shots/upper-open-arched-gallery-and-floodlight-trusses.png"
     ],
-    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 1.47% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.04% of one changed). The earlier findings still hold. 2026-12-19: By hand: The stands now stand on ground: a concrete plaza runs from the outer wall under the stands to the back of the lower tier, with the low wall in front of the first row and the field carried to it, so no sky shows in the ring or at the corners of the field. From afar one flat ring closes the top between stands and outer wall. Faces the runtime does not draw were also turned outward or given a back with outward(). The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Personally inspected all10 final current portable frames: complete open stadium bowl, all six actual domed entry towers, three real open arched entrance passages, complete service-side body/facade sections, lower/club/upper blue seating and gray aisles, two dark suitebands, field, two end video structures and four white floodlight banks. Whole turntables/plan cover full extent. First-pass sloping backing faces/service-wall omissions and overdeep portal cuts were corrected; final passage depths follow actual connector envelopes. Rows/aisles/fine facade sections/light census/hidden construction are bounded original estimates. No copied logos/people/ads/sculpture/city/landscape."
+    "notes": "The blue bowl with its pale aisles, the green field, the pale arcade and the dark outer ring with domed towers are at once recognizable. The three gates open at one level again, and a terrace with three flights of stairs now leads up to the southwest one. Seating, suites and outer walls are closed from all four angles."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:025f843ed425ef037507c31390e58d81663b1bb43294e1619da307af730e4242",
+    "captureReportHash": "sha256:1487bd286d1fe4f27c0ab903db37385f9a86c74aa42085ebb1ce39165a4acb9d",
     "inspectedFrames": [
-      "shots/shared/upper-open-arched-gallery-and-floodlight-trusses.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/whole-stadium-open-bowl-six-towers.png",
+      "shots/shared/whole-native-plan-open-field-and-complete-tiers.png",
+      "shots/shared/southwest-twin-domed-towers-and-true-open-arch.png",
+      "shots/shared/bowl-blue-tiered-seating-suitebands-and-end-board.png",
+      "shots/shared/upper-open-arched-gallery-and-floodlight-trusses.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Personally inspected all10 final current shared frames. Granite/concrete/painted-metal graph bindings and separate local dark glazing/blank screens/green field retain black-silver-blue palette without missing materials. Actual north-up magenta perimeter matches complete98-control envelope; all six towers/open bowl remain present. Focused entrance/seating/gallery views intentionally crop other parts; whole turntables and plan cover scope. Bounded-placement/target-only/adaptive-clipping, bowl ground opening and unload/ground restoration checks passed. Shared flat ground is a fixture."
+    "notes": "The shared materials keep blue seats, dark suites, pale concrete and near-black walls apart on lit and shaded sides. The pale lines on the outer wall and the floodlight frames stay clean. On the dark walls a few faint dotted seams show where mapped wall pieces meet; no larger flicker."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c46ac4ece7e51a5b83b811171d3e31e6d60554eb77a5c584cf03096c29e7ba1e",
+    "captureReportHash": "sha256:98c406323255fcab88475d43fe62b6c3619c0c5ac7a9a057d89d951e7ddcb471",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/whole-stadium-open-bowl-six-towers.png",
+      "medium-fi/whole-native-plan-open-field-and-complete-tiers.png",
+      "medium-fi/southwest-twin-domed-towers-and-true-open-arch.png",
+      "medium-fi/bowl-blue-tiered-seating-suitebands-and-end-board.png",
+      "medium-fi/upper-open-arched-gallery-and-floodlight-trusses.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Personally inspected all22 final current context frames, including actual rebuilt distance meshes: noon/late/economy/high street/district/skyline/silhouette, five focused whole/detail views and four transitions. Lower tiers use clean coarse ring lofts; row/aisle/arched-gallery/frame census simplifies or disappears at distance while open bowl/field/boards and tower locations remain. Actual788/3777/14786/61416 triangles, four skyline/six higher material combinations. Closeup retains stepped rows/seatbacks and physical upper gallery voids. Synthetic neighboring fixture houses intrude inside the large bowl in some standard fixture views; they are absent from asset and shared/portable views. No remaining source backing planes protruding through detailed seating. Distant meshes are intentionally coarse/angular, not a survey or exact individual seating model."
+    "notes": "At street and block distance the bowl, boards, towers and arcade read well at noon and late in both modes. The far level replaces arcade and dark ring by one gray wall up to the rim, so the outside turns lighter at that change; height, plan, blue seats and boards stay the same."
   },
-  "captureReportHash": "sha256:0bc00d5e4c6f43bffba1cbae534933c9e069dc54a7dc6927482e7ca46333da40",
+  "captureReportHash": "sha256:ce6d7e78258270eeb17fbd1005a1220b880b2cb597b6d9b1478374b7f29e66e4",
   "geographicReview": {
-    "inputHash": "sha256:e1daaac637fd753f64ca9fed7682f8a8f4123c1967f61eeaeeedc55b0e211c21",
-    "sourceHash": "sha256:c1fa66fc94fdb699a122c3a4ce8ae05acc7c2ab66e7c24c9cab4a12a50bbf7a9",
-    "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
-    "placementHash": "sha256:92fe4135aecd3cea61dd9bc76bc3b846eec2687a33af737512e20054eed3ed99",
+    "inputHash": "sha256:d83400ecd87b63114f1a6a7192b56bef79bc6b1292fd595c8ab32dac698b193d",
+    "sourceHash": "sha256:383b7d4dbd75feb1d6527081913356230577bf99896855e0f6f7f7cbf078720d",
+    "runtimeHash": "sha256:c6d9dd2a5a6bb3dc2a7f3d1be2d37d0ace14b4a933cdc04dc7e1abe8607c0408",
+    "placementHash": "sha256:036cfaea299ff504625c13ba9985e4e84900e24fa4d0d2b1cd43089694b6703f",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "bank-of-america-stadium",
     "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:da23e910fcc1b59d0ac85a743e17199048e5102ec28db8468690d5ed0a5dca5a",
-    "notes": "The bowl, the towers and the outer blocks lie on relation 12346952 and its parts (centers 4.8 m apart because the field counts as open). All of them now go, also the part that covered the field and the ring of lowest rows, which the model has below the ground; the buildings around and two small ones beside the walls stay. The entry floors are 6.2 to 6.5 m below the model's zero, at 214.9 m on the planet terrain. That fits the ground on the north and west. At the north-east and south-east gates the ground is at 220.2 to 220.6 m, so it buries the gates by 5.2 to 5.9 m, and at the south-west gate by 1.5 to 4.9 m. The ground at the reference point is 2.7 m lower on the planet terrain than on the regional one, where the first two gates are still buried by about 3 m. The entry floors there should be at about 220.5 m. The walls end 7 m or more in the ground (4 m on the regional terrain); what the fit shows as floating are two floodlight banks high up outside the wall."
+    "reportHash": "sha256:b7bda9ec7b6380a70a10af7417e61aa76c09f7448de8b2a2ece3f7b20d6666a1",
+    "notes": "The model lies on the mapped stadium and its parts, overlap 0.796 because the open field and the new southwest stairs are not building in the map; all parts go once and the two small buildings beside the walls stay. The height now hangs on the level plaza at the southeast gate, 220.6 m in the survey. Before, the gates were buried by up to 5.9 m and two floodlight banks counted as floating. Now all three gate floors meet the plaza, the walls end 3.7 m below the ground, 3.0 m on the regional terrain, and nothing floats. A footway to the southwest gate runs under the stairs."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Whole actual open-air Bank of America Stadium/Q806673/nativebuildingrelation12346952:98-control exterior,40-control open field/bowl boundary, actual mapped lower/club/upper bowl rings, six domed entrance towers/three massive arched portals, native surrounding facade/service/escalator components, two end video/light structures, tiered blue seating/gray aisles/dark suite glazing. Bowl stays open, field remains intrinsically inside stadium; no generic capped oval. Separate practice fields/dome, parking decks, surrounding towers/landscape/panther sculptures/artwork excluded.",
-    "notes": "Recognizable enduring open-air1996 stadium shell from exact published USGS2002 whole aerial plus Gardner2021 CC0 bowl view: black entrance/facade massing, six domed towers/three massive arches, blue tiers/gray aisles, suite glazing bands, end video boards and angled white lighting structures. Current native whole/components control plan and tagged heights, operator factual archive supports architecture/palette and field-to-scoreboard dimension. Source heights are not surveyed sections. Original field offset−6.3128m reconciles tagged58m fixtures with operator211ft field-to-board fact, but exact field/plaza contact remains an estimate. Rows/aisles/fine facade and support construction/hidden details/current finishes/light census approximate. Blank boards and unbranded field omit artwork; future renovation not represented."
+    "scope": "Bank of America Stadium in Charlotte: field, seating tiers, suite band, arcade, outer ring with three gates and six domed towers, video boards and floodlights",
+    "notes": "Field, front row, concourse, gates, deck rims and tower tops follow the laser survey of 2016. The real outer ring has dark piers with glass bays between them where the model has a closed wall with pale lines. The gray seats in the middle deck are shown blue, and seat rows, suites and light counts are generic."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-25",
-    "inputHash": "sha256:140555c4b6bd3f638ae05a6f7cb025990fa9d1eb7f2fff5abb0510851dc625f7",
-    "referenceInputHash": "0f49f7a5dc9eec4faa88f1b503bf8bfe934fe1b73f87ee5a11ecbdb4e63f4fc2",
-    "acceptedReferencePaths": [
-      "_m/d/n/q/8/bank-of-america-stadium-wp/bank-of-america-stadium-satell.png",
-      "_m/d/n/q/8/bank-of-america-stadium-wp/2021-duke-s-mayo-bowl-stadium-.jpg"
-    ],
-    "auxiliaryReferencePaths": [],
-    "imageryEvidenceHash": "sha256:4585edc24f48cf51d0b02aafe21308441d57fbe2c280ee381f990f599fb2d1a5",
-    "excludedHistoricalImagery": [],
-    "notes": "Qualla-first48 candidate families/zero conflicts. Two exact cleared published originals first/only: explicit USGS2002 Urban Area orthoimage extracted with WorldWind (native/local SHA1 6b9b86119a35b869aecbf9d9698ff8fa86b700d8; author/source USGS and federal agency orthoimagery PD policy), plus B.J.Gardner2021 CC0 bowl photograph with confirmed VRT2022012110005493 (native/local SHA1 ef2344edf573e14ea5a5d7fe728224f719e476db). Both personally inspected, original hashes supplied to unchanged imagery guard and inventory passed. No unidentified WorldWind provider, questionable source, supplemental image, rights repair/reclassification/guard change or same-photo bypass. Other subjects/photos unselected; no source pixels embedded."
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Public-domain USGS laser survey and bare-ground model for all levels, OpenStreetMap for the plan, two CC BY 4.0 photographs of 2025 and two CC0 photographs of 2021 and 2023 for the look."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:9edf80cd12ea8bec125ea0877d745a0349671adf66ee296143d4562388c98d7f",
+    "recipeHash": "sha256:7b887829ad28b9649a655939aebd2c1d5478aa2224c8985c0445b70e2fdb490f",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:3498c036b9db03a182ee53b5d6e212b7a7f593f0e5d8086caf3fe944547c88fc",
-        "bytes": 79248,
-        "gzipBytes": 24032,
+        "hash": "sha256:36680ae68f8f22fca819520de82d8b823708046b50a18bc5fa5d9501ddf0126e",
+        "bytes": 79196,
+        "gzipBytes": 24083,
         "triangles": 984,
         "cpuBytes": 74376,
         "gpuBytes": 74376,
@@ -88,36 +116,36 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:9b14b3eb3dc3199364e615f4a29a1944de1998f608bf24c58d0a80798f15758f",
-        "bytes": 359240,
-        "gzipBytes": 105361,
+        "hash": "sha256:4b055364c9a604db56742cdc058fc838a8f69b65a33589baeaa91ddad208037d",
+        "bytes": 357640,
+        "gzipBytes": 105066,
         "triangles": 4000,
-        "cpuBytes": 352036,
-        "gpuBytes": 352036,
+        "cpuBytes": 350528,
+        "gpuBytes": 350528,
         "errorMeters": 2.5,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:2dfa3841865ae8b175c5b52106fe4023918d39e22cc5557666be28d6b8dafbbe",
-        "bytes": 1396288,
-        "gzipBytes": 393220,
+        "hash": "sha256:15d729ae7fbf1ed0f8ddb032a42498aadc03a89c0003db4a6916e3c43d8740e3",
+        "bytes": 1392928,
+        "gzipBytes": 388345,
         "triangles": 16000,
-        "cpuBytes": 1389052,
-        "gpuBytes": 1389052,
+        "cpuBytes": 1385772,
+        "gpuBytes": 1385772,
         "errorMeters": 0.8,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:8accbcf7bcc31ca671b50ca6b2a824c13ef574ed18d658a1b0130d8d815a9549",
-        "bytes": 5555088,
-        "gzipBytes": 1532004,
+        "hash": "sha256:384f927d039909678e8525c10dc9123fbb9e0fa85b978a7426cfa81748ca710d",
+        "bytes": 5533776,
+        "gzipBytes": 1515991,
         "triangles": 64000,
-        "cpuBytes": 5547820,
-        "gpuBytes": 5547820,
+        "cpuBytes": 5526584,
+        "gpuBytes": 5526584,
         "errorMeters": 0,
         "drawCalls": 6
       }
@@ -125,37 +153,13 @@
   },
   "validation": {
     "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 3,
-    "activePlacement": "bank-of-america-stadium",
-    "storyAnnotation": "linked-and-zero-change-repeat-verified",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:2f23ffcbe403f596312e5b529529531cb58bfebf8b7f33e7085bb22f63096914",
-    "sharedCaptureScope": "bounded-placement,target-only,adaptive-clipping",
-    "geometryAndTerrainChecks": 3525,
-    "storyWrites": 1,
-    "storyRepeatChanges": 0,
-    "storySemanticContentUnchanged": true,
-    "articleBytesAndCurationUnchanged": true,
-    "originalFieldViewInspected": true,
-    "runtimeLodForcedRegeneration": true,
-    "runtimeDetailMeshesMatchCurrentRegionalRecipe": true,
-    "indexRegistrationRebinding": {
-      "reason": "Regional authoring index now registers the same local recipe already included in accepted bundle fingerprint, plus its sole thin re-export adapter. No authored input/geometry/material/terrain/placement/render bytes changed.",
-      "acceptedAuthoredFilesHash": "sha256:08176611cb5d9ff6b7cda08b93bec0fbc8bff10c3c830437e39f9573c2006a1a",
-      "currentIndexedInputHash": "sha256:140555c4b6bd3f638ae05a6f7cb025990fa9d1eb7f2fff5abb0510851dc625f7",
-      "sourceRuntimeAndEveryCapturedFrameBytesUnchanged": true,
-      "rerenderRequired": false
-    }
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/southwest-twin-domed-towers-and-true-open-arch.png, shots/shared/upper-open-arched-gallery-and-floodlight-trusses.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 42
   },
   "limitations": [
-    "Actual native complete stadium building relation12346952/outerway180768146/inner1245929758 plus physically associated mapped bowl/tower/facade/light components, whole bbox anchor/heading0 frozen before independent field/floor/sections/geometry. OSM heights are source-tagged estimates, not a survey.",
-    "Native stadium whole98/openfield40 controls retained everyLOD. Native lower140/club180/upper51 contour points and physically associated facade/tower/service/light parts retained in detailedLODs; distant seating and domes simplify while retaining exact native whole footprint/open field and component locations. Source OSM heights7/15/43m tiers,24/27/31m facades,33m tower surrounds/38m domes/58m light structures are approximate tagged controls, not survey heights. No offsite high-rise polygons used.",
-    "Original independent512m129x12916641samples/two rawtiles/SW224.186m providerdatum fixed before once-only southwest entry exterior floor-7.0036m and all sections/geometry. Field−6.3128m inferred consistently from native58m upper fixtures and operator211ft field-to-scoreboard; not surveyed field excavation. Native tiers7/15/43m, upperstart20m, twin suitebands15–20m, towers33/36/38m, portal.8/13/27m, boards41.0968–58.0128m/60.452m wide selected once before geometry. Bowl row counts/aisles/support thickness/hiddenprofile/finish/light census/contact original bounded estimates. No fitting/flattening/reacquire/reframe/late raise. Intrinsic bowl terrain opening bounded by actual upper-bowl masonry contour; source DEM bytes untouched, preview/replacementfalse.",
-    "Two exact published public-domain/CC0 originals first/only; no questionable sources or metadata repair. Native plan and enduring shell represented, no speculative future renovation. Row counts/individual seats/aisles/hidden support and rear details are original simplified estimates. Blank screens/field omit protected branding/ads/art, no surrounding city/practice facilities/parking/sculptures copied.",
-    "Original independent512mfield/two raw tiles preserved. Below-grade field offset inferred from native fixture height/primary field-to-scoreboard dimension, not survey. Intrinsic native bowl ground opening for preview; portable low ground/context neighbors are fixtures; exact plaza/foundation/field contacts unverified, replacementfalse."
+    "The outer ring is a closed dark wall with pale lines instead of piers with glass bays.",
+    "The gray seats of the middle deck are shown blue; seat rows, suites and floodlights are generic.",
+    "The far level shows the outer ring as one gray wall without the arcade.",
+    "The number of steps at the southwest gate and the depth of the foundation are estimates."
   ]
 }

@@ -26,3 +26,11 @@ Text only: 2002–2005 and 72,000 m² from [the architects](https://www.zda.hu/e
 - The scatter of small windows, stone strips and slanted joints follows a repeatable rule; the number of rows follows the photographs.
 - The end towards the car park is simplified after the aerial view and one oblique street picture.
 - The undercroft along the bridge side is closed, and small roof plant is left out.
+
+## Ground under the placement
+
+- [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), NASA / National Snow and Ice Data Center, free and open data with the request to cite it, read 2026-12-25. Pass of 2026-09-08 over the building, heights above EGM2008: forecourt 104.6 to 105.0 m, street on the bridge side 104.1 to 104.3 m, ramp of the bridge 111 to 112 m, flat roofs 125.4 m and 134 to 135 m.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), OpenGeoHub, CC BY 4.0, read 2026-12-25: the ground runs evenly along the bridge side.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain: the ground of the World, 5 to 7 m too low in this quarter.
+
+The open data rose 2 to 3 m from the forecourt to the bridge side and covered the wall up to the lowest windows. The site grade "Müpa Budapest, street on the bridge side" sets the street at 98.8 m, 0.6 m below the model zero of 99.4 m, as measured in proportion to the forecourt. The ramp of the bridge keeps its height. Estimates: the level at the west and east ends of the building, where the laser does not pass.

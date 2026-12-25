@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-    "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff"
+    "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1"
   },
-  "sourceHash": "sha256:45d69ae15e5bd2dc8738fe0adf511b30d9c87e6ffc11dadd13f828eee4dff349",
-  "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-  "fixtureHash": "sha256:208c9a48d4335d6bd35f5fbfee105fdd6e4addd9eda40d4df71d1d116da2a0ae",
+  "sourceHash": "sha256:94febab2ed62566a5eb8127a98e5b86b819608520dc60880663711f82e2bf922",
+  "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -17,14 +17,22 @@
       "nightZenith": "#020510",
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
-      "sun": "#fff1d8",
-      "moon": "#dae5f5"
+      "sun": "#fff8f0",
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 4.4,
-      "dayAmbient": 2,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
-      "skyLightSaturation": 0.18
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
+      "skyLightSaturation": 0.3,
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -34,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
-      "bytes": 71876,
-      "gzipBytes": 20046,
-      "triangles": 834,
-      "cpuBytes": 65740,
-      "gpuBytes": 65740,
+      "hash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
+      "bytes": 91688,
+      "gzipBytes": 27406,
+      "triangles": 975,
+      "cpuBytes": 85556,
+      "gpuBytes": 85556,
       "errorMeters": 1.4,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:48a08343d1a5aed4e453410aca0d9976d666de87cfd57167c9687658c3f080aa",
-      "bytes": 317296,
-      "gzipBytes": 92278,
-      "triangles": 3517,
-      "cpuBytes": 311120,
-      "gpuBytes": 311120,
+      "hash": "sha256:20db6d79c22e52e23c9401e20955014047d6b5fc53d08b6b0ebfd5959937ebd7",
+      "bytes": 327640,
+      "gzipBytes": 101466,
+      "triangles": 3380,
+      "cpuBytes": 321460,
+      "gpuBytes": 321460,
       "errorMeters": 0.6,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:827fc2d2845de830550d09867756499035887a058636ee0c231b45a265b3f58e",
-      "bytes": 1330460,
-      "gzipBytes": 371222,
-      "triangles": 14655,
-      "cpuBytes": 1324244,
-      "gpuBytes": 1324244,
+      "hash": "sha256:ba96def2bd9a4a1875e61e1625a4f1c83831a70231c82215139a0aafce8e8386",
+      "bytes": 1390180,
+      "gzipBytes": 398072,
+      "triangles": 15620,
+      "cpuBytes": 1383964,
+      "gpuBytes": 1383964,
       "errorMeters": 0.18,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
-      "bytes": 2702764,
-      "gzipBytes": 728045,
-      "triangles": 30715,
-      "cpuBytes": 2696516,
-      "gpuBytes": 2696516,
+      "hash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
+      "bytes": 3013924,
+      "gzipBytes": 862398,
+      "triangles": 34276,
+      "cpuBytes": 3007684,
+      "gpuBytes": 3007684,
       "errorMeters": 0,
       "drawCalls": 5
     }
@@ -87,17 +95,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:15108839eb6e6faae6e76d468c8c7da301ff49ddb777f7783a041051f181129d",
+      "hash": "sha256:a0cd79f89b97fa0e57a4f5078766281addd1a009061d94be80c28d592b0f7bcc",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -121,23 +129,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:b650b802819b855a08a5b348ea4ba60e8c885df109064938a2adf5cd827bee48",
+      "hash": "sha256:d565e1382bf473ec076094e67f6e43c6932ab80d8987c5602fbfeb5003ba6dc0",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -161,23 +177,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:cff15d18fc37a88b19dffd7d91c3245a278552eb5a4a222f179ccbc16854de6e",
+      "hash": "sha256:d4ff4cf5736ac304894b8f56cd1447621b87964dabd26cf0e7e59067bc767942",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -201,23 +225,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:62ce1b16adb6014598d2e6802514dad68a6f299e0e550c78fb9bd6fafc47b399",
+      "hash": "sha256:85fc5d3428acf368c2a48432f1721a3816a9322eb993fd3bd59c0eaab136ff55",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -241,23 +273,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:052559ad9e825bdaf9f4ef617f432d01d4e455faa210f63852a80b7e927501aa",
+      "hash": "sha256:e3f8d65e0c579bc487b0f61ca905508f573a7eacfcc7393b0269c934dd1d9774",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:48a08343d1a5aed4e453410aca0d9976d666de87cfd57167c9687658c3f080aa",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:20db6d79c22e52e23c9401e20955014047d6b5fc53d08b6b0ebfd5959937ebd7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9759,
+        "triangles": 9622,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -281,23 +321,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:7380ae207436551e72efbd01765a682f927bdf7960f45334b6cee14167183920",
+      "hash": "sha256:0719418d7cdde88708a992490c05d0cdbd7e00e47bc17829fd31847e81240dd6",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:48a08343d1a5aed4e453410aca0d9976d666de87cfd57167c9687658c3f080aa",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:20db6d79c22e52e23c9401e20955014047d6b5fc53d08b6b0ebfd5959937ebd7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9759,
+        "triangles": 9622,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -321,23 +369,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:02b5b61432fc084e3bc60d9f62daa69940816d1908282a08b9233c4f36a8e5b3",
+      "hash": "sha256:1178ee443a3243e6c76366ddbff0624ce783a17857f24a37b44dcc9b632bd6e4",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:48a08343d1a5aed4e453410aca0d9976d666de87cfd57167c9687658c3f080aa",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:20db6d79c22e52e23c9401e20955014047d6b5fc53d08b6b0ebfd5959937ebd7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 9759,
+        "triangles": 9622,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -361,23 +417,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:bc44e48f2bc26fe808716db854f704a322a389f4868b06d382542436f0284cff",
+      "hash": "sha256:67913b164888a44b58618363c51a82b58bbfe29812cd95b2cf923c6254922a43",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:48a08343d1a5aed4e453410aca0d9976d666de87cfd57167c9687658c3f080aa",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:20db6d79c22e52e23c9401e20955014047d6b5fc53d08b6b0ebfd5959937ebd7",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9759,
+        "triangles": 9622,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -401,23 +465,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:61ebb1a11228a75ca246a12c2ce17ffeedf50f9df759acf5e06cee7d5a7eb37a",
+      "hash": "sha256:0e1a8afd3b75ca917cf323957d6aa04620e1fda0023d27e786bc94abf52fe594",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7076,
+        "triangles": 7217,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -441,23 +513,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:c44bc9bcfa867c77485421a3067d7ea6e3609cb698ac60073bf52f08cfb63d03",
+      "hash": "sha256:4c79ce7ad87304bede3dffcd532fdea6677eb9618ba361911d604b24bdc6582c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7076,
+        "triangles": 7217,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -481,23 +561,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:89246cb208b0d5f1f7a1149a22b87c7c40bb540ecf68f507bb3b351ab30a9911",
+      "hash": "sha256:7565ff78cfbc377d61020472d820fc7c3a299eec6af9574c915d9f2946932b3a",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 10,
-        "triangles": 7076,
+        "triangles": 7217,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -521,23 +609,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:d814731eac1227f68bf0eb1d8c6a066129579e4127025f827db0c80d2664f5cf",
+      "hash": "sha256:815f78824d14f82b6ca02cb5e7b19c3538f6e5e2f739482c4680392aa40d4893",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7076,
+        "triangles": 7217,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -561,23 +657,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:9e626d4750f86e024b4ba05160a7fdc9f32c42ef4f60afec94a1e9702942b231",
+      "hash": "sha256:5879d11cd641a63db9a93a427a4dec2422ad5d3115688aeb228ad2df8994d121",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 6,
-        "triangles": 836,
+        "triangles": 977,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -601,23 +705,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-opposite-church-wing-and-connector.png",
-      "hash": "sha256:7559dff77aa4399a5a654dedf840d5ba20301496106f969b348961bcaaba53cd",
+      "hash": "sha256:c633d17528f43b89312a51f845c570495dbb4c8bbd2cc9d05e63976e6b632f80",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -641,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/tower-deep-door-tripartite-window-and-lancets.png",
-      "hash": "sha256:9c334de182213e53efa235a71d0dd9f3e1115c348e8708494082a2bfb65c6901",
+      "hash": "sha256:75006061074b90f62e837cca4f486c943493349363026c88c956d6a773397f4f",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -681,33 +801,41 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/gabled-louvered-belfry-pinnacles-and-slate-spire.png",
-      "hash": "sha256:c5e35c1a084c2166c234d64a550430b9f8f13a4965be569e7e114907624cb01f",
+      "hash": "sha256:87fcd8720a071446d0c01a11d4ef278cf6f191150368681a8b9cf075a0c6eb7c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
-          55.85203756124813,
-          37.7179,
-          20.653084521613906
+          58.42826578911906,
+          32.7179,
+          21.820581038919627
         ],
         "lookAt": [
           31.683323442328227,
-          34.7179,
+          29.2179,
           9.59277190903728
         ],
         "graphReads": {
@@ -721,23 +849,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transept-rose-sideaisle-and-five-bay-clerestory.png",
-      "hash": "sha256:6205d4df4d63fe53725cd13f39d4e3cdf000995006f964fe877ced2a8cc69bc6",
+      "hash": "sha256:d5147908ba696ede3aae594803660adc447f62a6d5327719d09910fce5a56040",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -761,23 +897,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-modern-attached-wing-and-open-courtyard.png",
-      "hash": "sha256:1f1d6ad5cff2508737f8e4551f88f876665e186223a80bd25fc16a9acb349a61",
+      "hash": "sha256:376c3649cad01e1cceafe7518ce7b565ef4bb4cf701d79c23d2b66329ae033af",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -801,23 +945,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:ba5fb38c353aadc58b15c37dfd236fb04accdf86c87bf46a5f3607a311b79127",
+      "hash": "sha256:f0f0bf6787ff4e257b65b12c39690af062b29c306bb0e55ca65ea3bbcc5dde9c",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:11a78d388e403c4655604f0ed5930b18a891304447946faccc193205a0c38d7c",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:9c2e943356180b9071f410184c1709f4dd6f2dcc29c9bdaa57929d74cb1ac7cc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 7076,
+        "triangles": 7217,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -841,23 +993,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:7380ae207436551e72efbd01765a682f927bdf7960f45334b6cee14167183920",
+      "hash": "sha256:0719418d7cdde88708a992490c05d0cdbd7e00e47bc17829fd31847e81240dd6",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:48a08343d1a5aed4e453410aca0d9976d666de87cfd57167c9687658c3f080aa",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:20db6d79c22e52e23c9401e20955014047d6b5fc53d08b6b0ebfd5959937ebd7",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 9759,
+        "triangles": 9622,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -881,23 +1041,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5bce2ac3003a04c01aa57ba69ab4b88736ecc09e1a561ca4d03a4be4b5e780eb",
+      "hash": "sha256:13ac72e0de5e3dc634c9e9811a3c837ef66a42367c49d37ffc715876e4a04688",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:827fc2d2845de830550d09867756499035887a058636ee0c231b45a265b3f58e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:ba96def2bd9a4a1875e61e1625a4f1c83831a70231c82215139a0aafce8e8386",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 20897,
+        "triangles": 21862,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -921,23 +1089,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c5008bb5233d07094bbd40c086242cde3787d5a91e8c79ffd1c09c7754c11e4a",
+      "hash": "sha256:376bd533972721281106d52b605483f887f191fdfc9abf3436320dfb02da16a0",
       "state": {
         "assetId": "molen.worldgen.structure.basilica_of_st_peter_columbia_south_carolina",
-        "runtimeHash": "sha256:1102a25da7163dd0c5adf8e97bdeef9757e99e3fc23cdabe6e654c9903af4dff",
-        "lodHash": "sha256:4fffd6b2948c1582741a406ea91576377881d6a2d30d195004b50f03217ead3e",
+        "runtimeHash": "sha256:750da1f2e05fcd897709dfd3f73102ee5a2b9a7cc6182c69685a240e84390ba1",
+        "lodHash": "sha256:6a93fbb11f3eedba1cec8191f0dc5bbe5e2d779cd437b7a1eaf5740c481d53c5",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 10,
-        "triangles": 36957,
+        "triangles": 40518,
         "groundY": 0.1179,
         "terrainFixture": null,
         "position": [
@@ -961,6 +1137,14 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1.1,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
         "reflections": "none"
       }

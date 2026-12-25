@@ -69,6 +69,15 @@ function lower(out,tier){
         if(j===positions.length-2||!position(F,b,positions[j+2]).publicFace)
           quad4(out,'trim',F.P(b,foot,d),F.P(b,foot,0),F.P(b,height.base,0),F.P(b,height.base,d),frames);
       }
+      if(publicFace){
+        // The post on the corner of the two glass walls has its outer sides too.
+        const joins=(k,end)=>{
+          const G=wallFace(outer[k],outer[(k+1)%outer.length]);
+          return position(G,end?G.length-1:0,end?G.length:1).publicFace;
+        };
+        if(a<.001&&joins((i+outer.length-1)%outer.length,true))plane(out,F,'trim',a,a-d,foot,height.base,0,frames);
+        if(b>F.length-.001&&joins((i+1)%outer.length,false))plane(out,F,'trim',b+d,b,foot,height.base,0,frames);
+      }
       if(publicFace&&tier>0){
         const divisions=Math.max(1,Math.ceil((b-a)/(tier===1?2.8:1.5)));
         for(let k=0;k<divisions;k++){
@@ -90,11 +99,13 @@ function lower(out,tier){
       }
     }
     for(const p of portals){
-      const u=p.u-1.04,v=p.u+1.04,depth=-.73,start=p.grade-.04;
+      const u=p.u-1.04,v=p.u+1.04,depth=-.73,start=foot;
       quad4(out,'concrete',F.P(u,start,0),F.P(u,start,depth),F.P(u,p.head,depth),F.P(u,p.head,0),stone);
       quad4(out,'concrete',F.P(v,start,depth),F.P(v,start,0),F.P(v,p.head,0),F.P(v,p.head,depth),stone);
       quad4(out,'concrete',F.P(v,p.head,0),F.P(u,p.head,0),F.P(u,p.head,depth),F.P(v,p.head,depth),brown);
       plane(out,F,'trim',u,v,p.head,p.head+.13,.014,frames);
+      // The passage behind is not drawn: it ends in the dark at the back of the reveal.
+      plane(out,F,'dark',u,v,foot,p.head,depth,charcoal);
     }
   }
 }

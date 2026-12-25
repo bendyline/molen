@@ -557,7 +557,8 @@ function caroline(out, detail) {
       const t = (deg * Math.PI) / 180,
         [ux, uy] = [s * Math.sin(t), Math.cos(t)];
       const at = (r, w, d) => F.P(ux * r - uy * w * s, 14.5 + uy * r + Math.abs(ux) * w, d);
-      const rim = [[0.3, -0.25], [reach, -half], [reach + 0.2, 0], [reach, half], [0.3, 0.25]];
+      const outline = [[0.3, -0.25], [reach, -half], [reach + 0.2, 0], [reach, half], [0.3, 0.25]],
+        rim = s > 0 ? outline : outline.toReversed();
       const front = rim.map(([r, w]) => at(r, w, depth + 0.2)),
         back = rim.map(([r, w]) => at(r, w, depth - 0.25));
       fan(out, 'stone', front, MARBLE);

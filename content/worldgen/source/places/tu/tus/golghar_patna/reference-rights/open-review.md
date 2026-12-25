@@ -33,3 +33,12 @@ Ground heights: the published planet terrain and [Mapzen Terrain Tiles](https://
 - The turn of the building follows the southern path. The shadows of the lamp frames give the same direction within about 15 degrees.
 - The colors are those of the photographs of 2022 and 2026: dark weathered dome, light ochre stair walls. Fresh paint made the building pink in 2017.
 - Stair width, lamp frames, posts and steps are generic.
+
+## Ground under the placement
+
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), Yufeng Ho and Tomislav Hengl, a global bare-earth terrain model, CC BY 4.0, read 2026-12-24: the shape of the ground. 54.7 m under the granary, an even fall of about 1 m from the street in the north to the park.
+- [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM), © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA, free licence that allows commercial use, read 2026-12-24: only to check that the hollow in the map's terrain southeast of the granary is not in this survey.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: the drawn streets within 100 m of the granary stand 5.3 m above GEDTM30 (median), and the heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: streets, paths and the fountain of the park.
+
+Two site grades carry the site: "Golghar paved platform, Patna" (level at 60.0 m) and "Golghar park and the street north of it, Patna". The level paving is what two of the photographs above show (Andrew Moore, 2013). 60.0 m is the bare-earth height raised to the drawn streets, not a surveyed height.

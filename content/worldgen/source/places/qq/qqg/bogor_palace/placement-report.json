@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bogor_palace",
-  "inputHash": "sha256:91df3eea9ca88570d87a887eec12a0317cdc8847b4d710b1a791630ec87867f5",
-  "sourceHash": "sha256:355c4ada3c3eccf613edf86141115ba6a0052ed9ba95743cf794f8b483e29d93",
-  "runtimeHash": "sha256:4378cca16640510e5716fff619447e14483881bfdd04c9bdf78c6204d1dd0fb0",
-  "placementHash": "sha256:896bee8e511fae52d901060d1cd4ce41bb09af15c02e167674b94ec558d0371d",
+  "inputHash": "sha256:af5462951516df4325724c4b18a5020a6360e337e75cfa97d48a813597422915",
+  "sourceHash": "sha256:6a57b8204d808ebac6b57c56bba7b263302507a120f4e70f26695f4860ac1650",
+  "runtimeHash": "sha256:7725adcc432d747d165994060161bc9962fe9fce0a53692e643ee376761537fe",
+  "placementHash": "sha256:8b80bd1e7ad467852f0722110a4f3214ab88b34a7f72befa7e7f44a691a4d68a",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "bogor-palace",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -15,17 +15,20 @@
   "checks": {
     "placement": "bogor-palace",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 0.7,
-    "baseElevation": 270.46,
-    "groundAtAnchor": 269.33,
-    "siteGrades": [],
-    "planM2": 7500,
+    "baseElevation": 269,
+    "groundAtAnchor": 269,
+    "siteGrades": [
+      "Bogor Palace, lawns and drives round the palace",
+      "Bogor Palace, pond northeast of the palace"
+    ],
+    "planM2": 7325,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.827,
-      "modelOutsideMapped": 0.12,
-      "centroidOffsetM": 3.7,
+      "overlapIoU": 0.847,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 2.4,
       "buildings": [
         {
           "osm": "way/244071888",
@@ -67,25 +70,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.86,
-      "gapP95": -1.41,
-      "gapMax": 5.8,
-      "zeroMin": -6.92,
-      "zeroP50": -0.12,
-      "zeroMax": 5.57,
-      "floatingRimShare": 0.04
+      "gapP50": -5,
+      "gapP95": -5,
+      "gapMax": -4.97,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.04,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 269.17,
-      "groundAtAnchor": 268.25,
-      "gapP50": -5.26,
-      "gapMax": 7.16,
-      "zeroMin": -6.77,
-      "zeroP50": -0.43,
-      "zeroMax": 6.27,
-      "floatingRimShare": 0.04
+      "baseElevation": 269,
+      "groundAtAnchor": 269,
+      "gapP50": -5,
+      "gapMax": -4.97,
+      "zeroMin": -0.02,
+      "zeroP50": 0,
+      "zeroMax": 0.04,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped palace (way 244071888, 6,780 m2) goes and nothing mapped is left inside. The published tiles still show an older outline that lies some 2.5 m farther west (IoU 0.83); against today's OpenStreetMap outline the model fits without any shift (IoU 0.92), so the position is right. The central block stands at the ground, 0.1 to 0.7 m above it at the south steps. The terrain under this level palace falls from 277 m in the east to 264 m in the west; the model steps its wings by only 3 m, so the eastern pavilion, floor at 4.0 m, is buried by up to 3 m and the western end stands on 6 m of bare foundation. The red dots in the east are the porch roof of that pavilion, 3 to 6 m above the ground, not a wall. The site should be level at about 270 m on the planet terrain, 269 m on the regional one."
+  "notes": "The mapped palace (way 244071888) goes and nothing mapped is left inside. The published tiles still hold an older outline about 2.5 m farther west (overlap 0.85); the model follows today's outline, so its position is right. Both terrains let the level palace site fall from 277 m in the east to 264 m in the west, and the model had taken over a part of that slope: the eastern pavilion was buried by up to 3 m and the western end stood on 6 m of bare foundation. The model now has one level for the whole row, a site grade makes the lawn level at 269 m, and the record has that fixed height. On both terrains the foundation goes 4.9 m or more into the ground, nothing hangs. Looked at in the explorer from the north, west and south, from the lawn in front of the east gallery and twice from the air: the drives and the lawn run level along the walls, and the floors stand about one meter above them. Two mapped drives go down short ramps to the galleries, because they are mapped as tunnels, and seem to end at the deep foundation there. The lawn is level only near the palace and falls gently to the ponds: the north lake lies at about 261.5 m with a natural bank of about 3 m, the pond in the south level with its shore. A second grade lifts the ground round the small pond in the northeast, so that its water stands 0.5 to 1.3 m below the shore on both terrains instead of up to 0.9 m above it. Looked at again from the north and south air and from the lake after this change. The level of 269 m is an assumption between the terrain models."
 }

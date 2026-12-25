@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.woolworth_building",
-  "inputHash": "sha256:eeb68e885cf1895bb002fdd6845d928ccb0fcc4872c32eb950cb7ba9031256cc",
-  "sourceHash": "sha256:77bf8822184dc51134b52d99db03a748be8fd06e79ffc2efaa42caedd508cae9",
-  "runtimeHash": "sha256:1194eca2fd860d8cd7a337c592f4702d6f42eb33bcaad700a4cf003b911ecbc9",
-  "placementHash": "sha256:771b1b7560123a83d06e04be0811a76caff4e32afabed0d635c865d45beeb935",
+  "inputHash": "sha256:c7268bd6673ded284c2a9cc8187b7dbab88a5b50dc7855aa8e5bde09e6f3a993",
+  "sourceHash": "sha256:7f3ad937375745d43636b2cfb0a0056a7fb6d0eae5cfe157e1ce87c0bc12d783",
+  "runtimeHash": "sha256:b117bcf0a3d94886045fab91df5c0401b9cf5e9fc803a7562a6f658c8f83f9fd",
+  "placementHash": "sha256:c4ec1debf8d687eeb985709d670f02ce3f8a98fd4daa9105fab30190d12cd960",
   "entry": {
     "id": "woolworth.building",
     "title": "Woolworth Building",
@@ -16,6 +16,14 @@
     "heading": -0.546670875127,
     "datum": "terrain",
     "elevation": 0,
+    "terrainReference": {
+      "anchor": [
+        -74.0079995,
+        40.7123008
+      ],
+      "modelHeight": 0,
+      "basis": "The Broadway pavement in front of the main portal. The model zero is the floor level of this front; the block falls by about 1.7 m to its west side."
+    },
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q217652",
@@ -25,13 +33,13 @@
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/75363809",
-    "note": "Fresh public OSM API2026-10-10 confirms exact Q217652 base75363809 and eleven upper tower/tourelle/crown parts unchanged. Retain anchor and heading without scale change: native+X southeast toward Broadway and tall tower; -X northwest to the U-shaped open light court; -Z northeast Park Place; +Z southwest Barclay Street. Published Broadway portal and asymmetric western light court resolve the signed frame. The two API entrance nodes belong to the neighboring30Park Place/27Barclay parcel and are explicitly excluded. Accepted map/reconstruction tolerance2m/1degree. GroundY0 is contact datum; terrain slope/absolute grade unmeasured. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Fresh public OSM API2026-10-10 confirms exact Q217652 base75363809 and eleven upper tower/tourelle/crown parts unchanged. Retain anchor and heading without scale change: native+X southeast toward Broadway and tall tower; -X northwest to the U-shaped open light court; -Z northeast Park Place; +Z southwest Barclay Street. Published Broadway portal and asymmetric western light court resolve the signed frame. The two API entrance nodes belong to the neighboring30Park Place/27Barclay parcel and are explicitly excluded. Accepted map/reconstruction tolerance2m/1degree. The model zero is the pavement at the Broadway portal, and the height is now read there (planet terrain 10.93 m, regional 10.81 m, USGS 3DEP 10.78 m) instead of at the anchor in the middle of the block. The granite base of the model goes 2 m below its zero for the fall toward the west side."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "woolworth.building",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -39,7 +47,7 @@
     "status": "preview",
     "datum": "terrain",
     "heading": -31.3,
-    "baseElevation": 10.58,
+    "baseElevation": 10.93,
     "groundAtAnchor": 10.58,
     "siteGrades": [],
     "planM2": 2341,
@@ -133,25 +141,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.14,
-      "gapP95": 0.91,
-      "gapMax": 1.02,
-      "zeroMin": -0.44,
-      "zeroP50": 0.14,
-      "zeroMax": 1.02,
-      "floatingRimShare": 0.33
+      "gapP50": -1.51,
+      "gapP95": -0.74,
+      "gapMax": -0.63,
+      "zeroMin": -0.09,
+      "zeroP50": 0.49,
+      "zeroMax": 1.37,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 10.36,
+      "baseElevation": 10.81,
       "groundAtAnchor": 10.36,
-      "gapP50": 0.11,
-      "gapMax": 1.1,
-      "zeroMin": -0.66,
-      "zeroP50": 0.11,
-      "zeroMax": 1.1,
-      "floatingRimShare": 0.31
+      "gapP50": -1.44,
+      "gapMax": -0.45,
+      "zeroMin": -0.21,
+      "zeroP50": 0.56,
+      "zeroMax": 1.55,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The base block way/75363809 and the mapped tower, corner turrets and crown parts above it now go, all of them wholly under the model. Overlap 0.95, centers 0.2 m apart; the light court opens to the west as on the map, and the two small houses behind it stay. The ground is the fault: the flat base at 10.58 m has no foundation and the terrain falls away from Broadway. The western halves of both wings float, 0.5 to 0.7 m at the end of the Park Place wing and up to 1.02 m at the end of the Barclay Street wing (33% of the rim over 0.15 m; up to 1.10 m on the regional terrain). The Broadway front itself is 0.2 to 0.44 m in the ground. A foundation of about 1.4 m would close it."
+  "notes": "The base block way/75363809 goes with the mapped tower, corner turrets and crown parts above it, all of them under the model; the two small houses behind the light court stay. Overlap 0.95, centers 0.2 m apart. Mended on 25 December in two steps. The height is now read at the pavement before the Broadway portal (10.93 m on the planet terrain, 10.81 m on the regional one) instead of in the middle of the block, so the portal floor lies about 0.2 m above the pavement; before, this front stood 0.2 to 0.44 m in the ground. And the granite base goes 2 m below the model's zero, because Barclay Street and Park Place fall by up to 1.37 m and 1.55 m toward the west. Before, the west halves of both wings hung up to 1.02 m and 1.10 m over the ground on 33 and 31 percent of the rim. Now nothing floats: the foot is at least 0.63 m below the planet terrain and 0.45 m below the regional one. Two street views in the explorer show the Broadway door at the pavement and, at the lowest corner on Barclay Street, a closed granite base down to the sidewalk; the third view, on Park Place, failed when the browser crashed, but the gap there was smaller and the numbers cover it. The ground survey of the United States agrees with the terrain within 0.4 m (10.78 m on Broadway, 9.08 m at the west end)."
 }

@@ -351,6 +351,8 @@ function build(out, detail) {
   sides(out, plan.lobby, plan.foundation, 0.17, 'base', detail);
   sides(out, plan.lobby, 0.17, 12, 'lobby', detail);
   horizontal(out, plan.roofs.podiumRoof, 12, 'roof', roofTint);
+  // A second sheet just below, without the hole for the shaft, closes the slits at its joints and piers.
+  if (detail > 0) horizontal(out, plan.lobby.map(([outer]) => [outer]), 11.96, 'roof', roofTint);
   shaft(out, detail);
   if (detail > 0) sides(out, plan.canopies, 11.52, 12, 'canopy', detail);
   horizontal(out, plan.canopies, 12, 'metal', silver);

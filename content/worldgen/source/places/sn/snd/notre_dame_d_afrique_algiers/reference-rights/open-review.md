@@ -27,3 +27,14 @@ Facts taken: three bays in the porch, doors in the outer two and a pulpit before
 - The back walls of the sacristy, the belfry's far side and the main apse repeat what the west side shows.
 - The tile patterns are reduced to a chequer and crosses.
 - The walls go 13 m below the paving, because the open terrain has no terrace and falls away under the porch.
+
+## Ground under the placement
+
+Read on 2026-12-25 for the site grade "Notre-Dame d'Afrique terrace, Algiers", on which the church stands:
+
+- [Copernicus DEM GLO-30](https://doi.org/10.5270/ESA-c5d3d65), © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Licence: free, full and open access for any use, commercial use included, with this credit. Read from the [AWS copy](https://registry.opendata.aws/copernicus-dem/). Facts taken: 127.2 to 128.7 m on the open forecourt before the porch, 128.6 m in the median inside the walls, 14 m and more from their edge.
+- [ATLAS/ICESat-2 ATL03 photon heights, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA, free to use without restriction with citation, through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service, less the EGM2008 geoid (NGA, public domain, [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif)). Passes of track 755 on 2024-08-05 (132.0 to 136.1 m on the slope 107 to 114 m west of the church) and 2020-02-14 (104.7 to 107.1 m below the cliff, 108 m east). No pass crosses the terrace.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain: 129.0 and 130.2 m at the south gate, 132 m at the west gate, 115 to 119 m at the sea wall.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL: the terrace (way 1420070451, version 4), its retaining walls (ways 1420070432 and 1420070433), the gates (ways 1420070440 and 1420070441), the footbridge over the street (way 1420071027) and the streets.
+
+The level of 129.0 m can be wrong by a metre. The fall outside the walls is drawn about 4 m wide; the real walls are not modelled.

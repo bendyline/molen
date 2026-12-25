@@ -1,16 +1,20 @@
 # Rizal Memorial Library and Museum geometry review
 
-The mapped footprint and attached covered entrance align with Osmeña Boulevard. The five arches, pale wings and twin stair flights read clearly. The fitted toe and entry surfaces meet native grade in the normal renderer while named roads and independent neighbors remain visible.
+Reviewed on 2026-12-25 against the photographs of [the open-source review](reference-rights/open-review.md). The first model had the plan right, but it was 3 m too low, its stairs ran the wrong way, from the wings down to the middle, and the wings had plain windows instead of the balcony fronts. It was built anew on the same plan.
 
-The z13 provider elevation is shown in authentic z15 vector context and provides representative exterior grade. Exterior ornament, statue, concealed doors and fine rear fenestration are simplified.
+| Part | Photographs show | Model |
+| --- | --- | --- |
+| Court front | Five green arched windows, raised arches, octagonal cartouches, scrolls, small lamps | Same, scrolls as thin ribbons |
+| Top | Bracketed cornice, parapet with the name in dark letters | Same, letters as simple strokes |
+| Terrace | Balustrade between four piers with iron urns, seated group on a pedestal with a dark plaque | Same, figures simplified |
+| Library door | Arch, dark leaf, flat canopy, dark sign, grooved wall, green shutters | Same, sign without words |
+| Stairs | Red steps from beside the door outward to a landing, second flight back along the wing | Same, balustrade in front |
+| Wing fronts | Tall window with wrought-iron balcony on two brackets, broken pediment with a crest, small window above | Same on both wings |
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 686 |
-| district | 1920 |
-| street | 2370 |
-| closeup | 2370 |
+## Uncertain
 
-Source sha256:37d7839e69e68e6a4746623a40f14e39028540589ad354b218b6d1193fd4cec8. Runtime sha256:5fc9150d4dbd2432d0e860b59032124176619117ceae72d1378ea16b4205a7cf.
+- Heights are about 5 percent uncertain.
+- The outer sides, the rear and the roof are not shown by any open photograph.
+- The ground falls along the boulevard; the open terrain differs by about 1 m between its two sources, so the foundation reaches 2.9 m below the paving.
 
-[Native geographic placement review](native-placement-review.json)
+[native-placement-review.json](native-placement-review.json) describes the site as it was checked with the first model.

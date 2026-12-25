@@ -244,7 +244,7 @@ function tower(out, detail) {
   const paint = tint.fin;
   face(out, 'colored', corner.map(([u, y]) => fin(u, y, front)).reverse(), paint);
   face(out, 'colored', corner.map(([u, y]) => fin(u, y, back)), paint);
-  for (const [a, b] of [[corner[0], corner[1]], [corner[1], corner[2]], [corner[2], corner[3]]])
+  for (const [a, b] of corner.map((point, i) => [point, corner[(i + 1) % 4]]))
     face(out, 'colored', [fin(...a, back), fin(...b, back), fin(...b, front), fin(...a, front)].reverse(), paint);
 }
 
@@ -268,7 +268,9 @@ function culturalBlocks(out, detail) {
     const ring = [...plan, [-14, 0], [-27, 6]].map(at);
     walls(out, ring, from, to, (_, [x, z]) => {
       const u = AXIS[1] * x - AXIS[0] * z;
-      return alongAxis([x, z]) < 0.05 || (u < -14 && alongAxis([x, z]) < 7.9) ? null : ['colored', color];
+      // The top band stands free above the roof of the blocks behind it.
+      const hidden = to < 27 && (alongAxis([x, z]) < 0.05 || (u < -14 && alongAxis([x, z]) < 7.9));
+      return hidden ? null : ['colored', color];
     });
     cap(out, 'roof', ring, from, false, tint.recess);
     cap(out, 'roof', ring, to, true, tint.recess);
@@ -398,6 +400,9 @@ function entrance(out, detail) {
   };
   wallOf('colored', tint.recess, screen, -1.6, 3.8);
   wallOf('glass', tint.dark, doors, -1.6, 3.8);
+  // Their inner sides, seen from the side through the gap between the two roofs.
+  wallOf('colored', tint.recess, [...screen].reverse(), -1.6, 3.8, 0.1);
+  wallOf('glass', tint.dark, [...doors].reverse(), -1.6, 3.8, 0.1);
   wallOf('steel', tint.white, doors, 2.25, 2.5, 0.05);
   if (detail !== 'master') return;
   wallOf('steel', tint.white, doors, 3.1, 3.18, 0.05);

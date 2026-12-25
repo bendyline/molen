@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.yangon_city_hall",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:9ac16e52d82c64c839b6a115bb0f2c0a468004f26316ed132a19ef818fa7d6b3",
+  "sourceHash": "sha256:9ea35c23900c5623499bef5ebfde4686e9ad1d498ea0f54bc6a34b42c8b47424",
+  "runtimeHash": "sha256:6cc64db7e9b4029ab07501907cf20d1566cdf9bd90d0df829cc462f5e6a94ac2",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f838a6e9cba2125b9a4773b4f71f7dc9440df724dab73902f66d070eeb0a7ff4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front-from-the-park.png",
+      "shots/entrance-pavilion.png",
+      "shots/concave-southwest-front.png",
+      "shots/roofs-and-courtyard.png"
+    ],
+    "notes": "The white block now has its attic, five arched bays in each front wing, chamfered buttresses, the tall pavilion with three cusped arches and a porch terrace, the three-step hall roof with horns and slender tiered towers, as in the photographs of 2016 and 2020. The concave southwest front carries three arches between two tower piers. No open or missing faces show in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1828e2b79aac0a9280c173ee79e322bed2ba05488127b350690f6929bbcd9b3a",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front-from-the-park.png",
+      "shots/shared/entrance-pavilion.png",
+      "shots/shared/concave-southwest-front.png",
+      "shots/shared/roofs-and-courtyard.png"
+    ],
+    "notes": "With the shared materials the walls read as warm white, the lattice and belts as gray, the roofs as pale green sheet, and the naga figures and the peacock as deep green. The foundation shows only in the frames without ground."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1546dca21695be7e465e53f928f706359d643d1478e8b7a9510ebc53138b899f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front-from-the-park.png",
+      "medium-fi/entrance-pavilion.png",
+      "medium-fi/concave-southwest-front.png",
+      "medium-fi/roofs-and-courtyard.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Arches, attic openings and tiered roofs stay readable from the street to the block, at noon and late, in both modes. The skyline level keeps the court, the pavilion with its three arches and the towers as pointed blocks. The four transitions keep the outline. The brown gabled buildings on the block frames belong to the synthetic setting."
+  },
+  "captureReportHash": "sha256:f838a6e9cba2125b9a4773b4f71f7dc9440df724dab73902f66d070eeb0a7ff4",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Yangon City Hall: white court building with the entrance pavilion on Maha Bandula Road, five wings with attic, corner towers, courtyard side",
+    "notes": "Heights and widths are measured in open photographs with the mapped width of the pavilion as scale and match them within about 1 m. The north and east sides, the northeast tower and the court walls repeat the west side, because no open photograph shows them."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs named in the open review, OpenStreetMap relation 5677100 for the outline and the court."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:1aeec0164e0ab92bdcbb3d8021b36e3890abd1e095addf5e5e774d2ad015185a",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:d83bc0bf19fb90abccaed07a75571c7e05d6e886343761b45efde2802424472d",
+        "bytes": 83828,
+        "gzipBytes": 18804,
+        "triangles": 1000,
+        "cpuBytes": 78940,
+        "gpuBytes": 78940,
+        "errorMeters": 5,
+        "drawCalls": 4
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e995322880f5df09bc294e448006935104553f2c24131264252fa7b8896ac0ef",
+        "bytes": 240324,
+        "gzipBytes": 49872,
+        "triangles": 3203,
+        "cpuBytes": 235400,
+        "gpuBytes": 235400,
+        "errorMeters": 2.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8ed09140ba51e1eae60943af9b5732bf3518dc8635e4ebf88ed4918af6c3f7f8",
+        "bytes": 848940,
+        "gzipBytes": 192545,
+        "triangles": 12552,
+        "cpuBytes": 843988,
+        "gpuBytes": 843988,
+        "errorMeters": 1.2,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:269eb7da9ce254bdf1f2200f5fadc70515936bb1af00fd5a316b578ea9249b23",
+        "bytes": 2886040,
+        "gzipBytes": 555255,
+        "triangles": 31850,
+        "cpuBytes": 2883408,
+        "gpuBytes": 2883408,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-noon-high.png, shots/shared/concave-southwest-front.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "North and east sides, northeast tower and court walls repeat the west side; no open photograph shows them.",
+    "Ornament on belts, attic and roof edges is simplified.",
+    "The depth of the porch, 5 m, is an estimate from one photograph."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:9ac16e52d82c64c839b6a115bb0f2c0a468004f26316ed132a19ef818fa7d6b3",
+    "sourceHash": "sha256:9ea35c23900c5623499bef5ebfde4686e9ad1d498ea0f54bc6a34b42c8b47424",
+    "runtimeHash": "sha256:6cc64db7e9b4029ab07501907cf20d1566cdf9bd90d0df829cc462f5e6a94ac2",
+    "placementHash": "sha256:dae1b9c5d114fafe2000314d84f2818f5dc1c53e0b3820f475e76cac14edc033",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "yangon.city.hall",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:039f5cac99d093324321c6fd1511e08be6667f20da3f7d121632871f0afb57fb",
+    "notes": "Position and heading follow relation 5677100 and the pavilion faces Maha Bandula Road. The terrain slopes across the block from about 12 m in the southwest to 19 m in the north, while the streets beside it read 12.1 to 12.7 m. With the base at 14.54 m, 61% of the outline lies more than 0.3 m under the ground, up to 4.5 m in the north, and the foundation shows up to 2.5 m high in the southwest. It needs a site grade of about 12.3 m under the block, with the record set to the same level."
+  }
+}

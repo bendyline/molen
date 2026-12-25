@@ -1,7 +1,7 @@
 /**
  * Belarusian State Museum of the History of the Great Patriotic War, Minsk, drawn from open sources: the
- * mapped outline and dome (OpenStreetMap, ODbL), the published descriptions and an open photograph of the
- * main front whose camera was solved against that outline. See reference-rights/open-review.md.
+ * mapped outline and dome (OpenStreetMap, ODbL), the published descriptions and open photographs of
+ * the main front, two of whose cameras were solved against that outline. See reference-rights/open-review.md.
  * +Z faces the obelisk on Heroes Square, +X the park; units are metres.
  */
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
@@ -16,7 +16,7 @@ import {
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
-import { dome, foundation, outline, rays } from './plan.mjs';
+import { dome, foundation, land, outline, parkDoor, rays } from './plan.mjs';
 
 export const surfaces = {
   panel: { graph: 'concrete_panel', slot: 'wall', roughness: 0.88 },
@@ -40,9 +40,12 @@ const STONE = rgb('aeaa9c'),
   SMOKE = rgb('38403f'),
   MIRROR = rgb('6f8a92'),
   FRAME = rgb('5d625f'),
-  BLUE = rgb('6f9cc8'),
-  BLUE_DEEP = rgb('5787b6'),
-  SAND = rgb('cdc7a0'),
+  PARK_GLASS = rgb('50625f'),
+  BLUE = rgb('62798f'),
+  BLUE_DEEP = rgb('4a6484'),
+  BLUE_PALE = rgb('8295a6'),
+  SAND = rgb('b4ad93'),
+  SAND_GREY = rgb('989382'),
   RIB = rgb('dfe3e2'),
   RED = rgb('b8322b');
 
@@ -102,19 +105,22 @@ function wall(out, i, block, color) {
     y0 = h(outline[(i + 1) % outline.length]),
     y1 = h(outline[i]);
   poly(out, 'panel', F, [[0, foundation], [F.length, foundation], [F.length, y1], [0, y0]], 0, color);
-  return { F, top: (u) => y0 + ((y1 - y0) * u) / F.length, length: F.length };
+  const a = land[(i + 1) % outline.length],
+    b = land[i];
+  return { F, top: (u) => y0 + ((y1 - y0) * u) / F.length, foot: (u) => a + ((b - a) * u) / F.length, length: F.length };
 }
-/** Slanted field of glass or darker stone let into a wall. */
+/** Slanted field of glass or darker stone let into a wall; `low` is one height or follows the wall. */
 function field(out, W, [b0, b1, t1, t0], low, slot, color, d, L) {
-  const y = (u) => W.top(u) - (slot === 'glass' ? 0.25 : 0.04);
-  poly(out, slot, W.F, [[b0, low], [b1, low], [t1, y(t1)], [t0, y(t0)]], d, color);
+  const y = (u) => W.top(u) - (slot === 'glass' ? 0.25 : 0.04),
+    [l0, l1] = typeof low === 'function' ? [low(b0), low(b1)] : [low, low];
+  poly(out, slot, W.F, [[b0, l0], [b1, l1], [t1, y(t1)], [t0, y(t0)]], d, color);
   if (slot !== 'glass' || L < 2) return;
-  const rows = 5;
+  const rows = Math.max(4, Math.round((y(t0) - Math.max(l0, l1)) / 1.55)),
+    base = Math.max(l0, l1);
   for (let k = 1; k < rows; k++) {
-    const t = k / rows,
-      h = low + (Math.min(y(t0), y(t1)) - low) * t,
-      a = b0 + ((t0 - b0) * (h - low)) / (y(t0) - low),
-      b = b1 + ((t1 - b1) * (h - low)) / (y(t1) - low);
+    const h = base + ((Math.min(y(t0), y(t1)) - base) * k) / rows,
+      a = b0 + ((t0 - b0) * (h - l0)) / (y(t0) - l0),
+      b = b1 + ((t1 - b1) * (h - l1)) / (y(t1) - l1);
     if (b - a > 0.3) poly(out, 'steel', W.F, [[a, h - 0.05], [b, h - 0.05], [b, h + 0.05], [a, h + 0.05]], d + 0.04, FRAME);
   }
 }
@@ -196,7 +202,14 @@ function slabs(out, L) {
   quad4(out, 'panel', at(B, 0, foundation, -SLAB), at(B, 0, foundation), at(B, 0, 0.5), at(B, 0, 0.5, -SLAB), STONE_PALE);
   fan(out, 'panel', [at(B, RIGHT_CUT + INNER, foundation, -SLAB), at(B, 0, foundation, -SLAB), at(B, 0, 0.5, -SLAB), at(B, RIGHT_CUT, t(RIGHT_CUT), -SLAB), at(B, RIGHT_CUT + INNER, t(RIGHT_CUT), -SLAB)], STONE_DARK);
   if (L >= 1) poly(out, 'panel', B, [[0.4, 0.6], [4.6, 0.2], [m - 0.1, t(m) - 0.05], [RIGHT_CUT + 0.05, t(RIGHT_CUT) - 0.05]], 0.03, STONE_DARK);
-  if (L >= 2) poly(out, 'glass', B, [[5.6, 3.6], [8.6, 5], [6.9, 5.1]], 0.08, GOLD);
+  if (L >= 1) poly(out, 'glass', B, [[7.6, -0.4], [11.4, -0.45], [m - 0.05, 2.8], [m - 0.05, 5.6]], 0.06, SMOKE);
+  if (L < 2) return;
+  poly(out, 'glass', B, [[5.6, 3.6], [8.6, 5], [6.9, 5.1]], 0.08, GOLD);
+  for (const y of [1.6, 2.8, 4]) {
+    const u0 = 7.6 + ((m - 7.65) * (y + 0.4)) / 6,
+      u1 = Math.min(m - 0.05, 11.4 + ((m - 11.45) * (y + 0.45)) / 3.25);
+    poly(out, 'steel', B, [[u0, y - 0.05], [u1, y - 0.05], [u1, y + 0.05], [u0, y + 0.05]], 0.1, FRAME);
+  }
 }
 
 /** Glass wall behind the rays, golden towards both ends, under the dark edge of the roof. */
@@ -280,33 +293,38 @@ function salute(out, L) {
   }
 }
 
-/** Rear and park fronts. */
+/** Rear and park fronts: they stand on the falling ground, so the park side shows a storey more than the main front. */
 function sides(out, L) {
-  const low = [1.5, 1, 0.5, 0, -0.5, -0.6];
+  const over = (W, h) => (u) => W.foot(u) + h;
   // Heavy stepped blocks towards the west, each with a leaning dark field and a glass corner.
   for (const [k, [i, b]] of [[2, 'west'], [3, 'slope'], [4, 'slope'], [5, 'middle'], [6, 'middle'], [7, 'north'], [8, 'north']].entries()) {
     const W = wall(out, i, b, k % 2 ? STONE_DARK : STONE),
       n = W.length;
     if (L < 1 || n < 8) continue;
-    field(out, W, [n * 0.3, n * 0.62, n * 0.98, n * 0.68], 0.2, 'panel', k % 2 ? STONE : STONE_DARK, 0.03, L);
-    field(out, W, [0.2, Math.min(4.5, n * 0.28), Math.min(1.6, n * 0.1), 0.2], low[Math.min(5, k)], 'glass', SMOKE, 0.06, L);
+    field(out, W, [n * 0.3, n * 0.62, n * 0.98, n * 0.68], over(W, 0.2), 'panel', k % 2 ? STONE : STONE_DARK, 0.03, L);
+    field(out, W, [0.2, Math.min(4.5, n * 0.28), Math.min(1.6, n * 0.1), 0.2], over(W, 0.5), 'glass', SMOKE, 0.06, L);
   }
   for (const [i, bays] of [[9, 3], [10, 2], [11, 0], [12, 0], [13, 2], [14, 0], [15, 1], [16, 3], [17, 2]]) {
     const W = wall(out, i, 'hall', STONE),
       w = W.length / Math.max(1, bays);
-    if (L >= 1) for (let k = 0; k < bays; k++) field(out, W, [w * (k + 0.1), w * (k + 0.55), w * (k + 0.85), w * (k + 0.4)], -0.4, 'glass', MIRROR, 0.05, L);
+    if (L >= 1) for (let k = 0; k < bays; k++) field(out, W, [w * (k + 0.1), w * (k + 0.55), w * (k + 0.85), w * (k + 0.4)], over(W, 0.5), 'glass', MIRROR, 0.05, L);
   }
-  // Leaning fields of glass between slabs of stone beside the park entrance.
-  const S = wall(out, 19, 'hall', STONE);
-  if (L >= 1) for (const u of [1.2, 7.6, 14]) field(out, S, [u, u + 3.6, u + 5.6, u + 2.2], -0.4, 'glass', SMOKE, 0.05, L);
+  // Down the slope from the terrace: a leaning field of glass, a slab of stone with leaning edges, and from
+  // there mirror glass over both storeys, round the corner to the park entrance.
+  const S = wall(out, 19, 'hall', STONE),
+    [FOOT, HEAD] = [11.7, 15.1];
+  if (L >= 1) field(out, S, [4.5, 7.6, 10.8, 7.9], over(S, 0.1), 'glass', SMOKE, 0.05, L);
+  field(out, S, [FOOT, S.length, S.length, HEAD], over(S, 0.1), 'glass', PARK_GLASS, 0.05, 0);
   wall(out, 20, 'hall', STONE_DARK);
-  // Mirror glass towards the park with the lower public entrance.
+  // Mirror glass over both storeys towards the park, with the visitors' entrance in the lower one.
   const M = wall(out, 18, 'hall', STONE),
-    n = M.length;
-  field(out, M, [0.6, n - 0.6, n - 0.6, 0.6], 0.15, 'glass', MIRROR, 0.05, L);
+    n = M.length,
+    sill = parkDoor + 0.2;
+  field(out, M, [0, n - 0.6, n - 0.6, 0], sill, 'glass', PARK_GLASS, 0.05, 0);
   if (L < 1) return;
-  const c = n / 2;
-  poly(out, 'glass', M.F, [[c - 4.6, -0.05], [c + 4.6, -0.05], [c + 4.6, 3], [c - 4.6, 3]], 0.12, SMOKE);
+  const c = n / 2,
+    door = parkDoor + 3;
+  poly(out, 'glass', M.F, [[c - 4.6, parkDoor - 0.1], [c + 4.6, parkDoor - 0.1], [c + 4.6, door], [c - 4.6, door]], 0.12, SMOKE);
   const box = (u0, u1, y0, y1, d0, d1, color) => {
     const p = (u, y, d) => M.F.P(u, y, d);
     quad4(out, 'steel', p(u0, y0, d1), p(u1, y0, d1), p(u1, y1, d1), p(u0, y1, d1), color);
@@ -315,66 +333,148 @@ function sides(out, L) {
     quad4(out, 'steel', p(u0, y0, d0), p(u0, y0, d1), p(u0, y1, d1), p(u0, y1, d0), color);
     quad4(out, 'steel', p(u1, y0, d1), p(u1, y0, d0), p(u1, y1, d0), p(u1, y1, d1), color);
   };
-  box(c - 5.2, c + 5.2, 3, 3.3, 0, 2.2, SILVER);
+  box(c - 5.2, c + 5.2, door, door + 0.3, 0, 2.2, SILVER);
   if (L < 2) return;
-  const m = L === 3 ? 13 : 7;
-  for (let k = 1; k < m; k++) {
-    const u = (n * k) / m;
-    poly(out, 'steel', M.F, [[u - 0.05, 0.15], [u + 0.05, 0.15], [u + 0.05, 6.4], [u - 0.05, 6.4]], 0.08, FRAME);
+  const m = L === 3 ? 13 : 7,
+    bar = (u, y0, y1, d, color) => poly(out, 'steel', M.F, [[u - 0.05, y0], [u + 0.05, y0], [u + 0.05, y1], [u - 0.05, y1]], d, color);
+  for (let k = 0; k < m; k++) bar(Math.max(0.15, (n * k) / m), sill, M.top((n * k) / m) - 0.25, 0.08, FRAME);
+  // Three bands on both sides of the corner, 3 m apart as the photograph shows them.
+  const lean = (y, y0, y1) => FOOT + ((HEAD - FOOT) * (y - y0)) / (y1 - y0),
+    [e0, e1] = [S.foot(FOOT) + 0.1, S.top(HEAD) - 0.25],
+    s = S.length;
+  for (const y of [-1.5, 1.45, 4.4]) {
+    const h = y === 1.45 ? 0.12 : 0.05;
+    poly(out, 'steel', M.F, [[0.1, y - h], [n - 0.6, y - h], [n - 0.6, y + h], [0.1, y + h]], 0.1, FRAME);
+    poly(out, 'steel', S.F, [[lean(y - h, e0, e1), y - h], [s - 0.1, y - h], [s - 0.1, y + h], [lean(y + h, e0, e1), y + h]], 0.1, FRAME);
   }
-  for (let k = 0; k <= 8; k++) poly(out, 'steel', M.F, [[c - 4.6 + 1.15 * k - 0.05, -0.05], [c - 4.6 + 1.15 * k + 0.05, -0.05], [c - 4.6 + 1.15 * k + 0.05, 3], [c - 4.6 + 1.15 * k - 0.05, 3]], 0.18, RIB);
+  const step = n / m;
+  for (let u = s - 0.15; u > FOOT + 0.3; u -= step) {
+    const y1 = u < HEAD ? e0 + ((e1 - e0) * (u - FOOT)) / (HEAD - FOOT) : S.top(u) - 0.25;
+    if (y1 - S.foot(u) > 0.5) poly(out, 'steel', S.F, [[u - 0.05, S.foot(u) + 0.1], [u + 0.05, S.foot(u) + 0.1], [u + 0.05, y1], [u - 0.05, y1]], 0.08, FRAME);
+  }
+  for (let k = 0; k <= 8; k++) bar(c - 4.6 + 1.15 * k, parkDoor - 0.1, door, 0.18, RIB);
+  poly(out, 'steel', M.F, [[c - 4.6, parkDoor + 2.2], [c + 4.6, parkDoor + 2.2], [c + 4.6, parkDoor + 2.32], [c - 4.6, parkDoor + 2.32]], 0.17, RIB);
 }
 
-/** Dome of the Hall of Victory: pale pointed fields in blue glass under crossing white ribs, and the red flag. */
+/**
+ * Dome of the Hall of Victory with its red flag. The white ribs lie on great circles that lean a few degrees out of the vertical, one set to
+ * each side, so they cross in two rows; between them the panes are sand-coloured up to the first row
+ * and grey-blue elsewhere. Count, lean and rows follow three open photographs.
+ */
 function hallOfVictory(out, L) {
   const [cx, cz] = dome.center,
-    lobes = [12, 15, 30, 30][L],
-    per = [1, 2, 2, 4][L],
-    sides = lobes * per,
-    rows = [3, 5, 8, 10][L],
+    lobes = L ? 24 : 12,
+    step = (2 * Math.PI) / lobes,
+    crossing = 0.85,
+    crown = 1.38,
+    foot = 0.096,
+    lean = Math.tan(crossing) / Math.sin(foot),
+    rows = [
+      [0, 0.45, 0.9, crown],
+      [0, 0.45, crossing, crown],
+      [0, 0.3, 0.6, crossing, 1.03, 1.21, crown],
+      [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.73, crossing, 0.97, 1.09, 1.21, crown],
+    ][L],
     P = (a, t, by = 0) => [cx + (dome.radius + by) * Math.cos(a) * Math.cos(t), dome.spring + (dome.apex - dome.spring + by) * Math.sin(t), cz + (dome.radius + by) * Math.sin(a) * Math.cos(t)],
-    A = (i) => (i / sides) * 2 * Math.PI,
-    T = (j) => ((j / rows) * Math.PI) / 2;
-  lathe(out, 'steel', dome.center, [[6.2, dome.radius + 0.2, dome.radius + 0.2], [7.7, dome.radius + 0.2, dome.radius + 0.2], [7.72, dome.radius - 0.1, dome.radius - 0.1]], Math.min(60, sides), RIB, { capTop: false });
-  lathe(out, 'glass', dome.center, [[7.6, dome.radius, dome.radius], [dome.spring, dome.radius, dome.radius]], Math.min(60, sides), SAND, { capTop: false });
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < sides; i++) {
-      const phase = Math.abs((((i % per) + 0.5) / per - 0.5) * 2),
-        h = (j + 0.5) / rows,
-        pale = L > 0 ? phase < 0.95 - h * 1.35 : j === 0,
-        color = pale ? SAND : (i + j) % 3 ? BLUE : BLUE_DEEP;
-      const q = [P(A(i + 1), T(j)), P(A(i), T(j)), P(A(i), T(j + 1)), P(A(i + 1), T(j + 1))];
-      if (j === rows - 1) tri(out, 'glass', q[0], q[1], q[2], color);
-      else quad4(out, 'glass', ...q, color);
+    // Half the opening between the two ribs of one foot: positive below the crossing, negative above it.
+    opening = (t) => foot - Math.asin(Math.min(1, Math.tan(t) / lean)),
+    pane = (a0, b0, t0, a1, b1, t1, color) => {
+      if (b1 - a1 < 0.002) tri(out, 'glass', P(b0, t0), P(a0, t0), P((a1 + b1) / 2, t1), color);
+      else if (b0 - a0 < 0.002) tri(out, 'glass', P((a0 + b0) / 2, t0), P(a1, t1), P(b1, t1), color);
+      else quad4(out, 'glass', P(b0, t0), P(a0, t0), P(a1, t1), P(b1, t1), color);
+    };
+  lathe(out, 'steel', dome.center, [[6.2, dome.radius + 0.2, dome.radius + 0.2], [7.7, dome.radius + 0.2, dome.radius + 0.2], [7.72, dome.radius - 0.1, dome.radius - 0.1]], [12, 24, 48, 48][L], RIB, { capTop: false });
+  lathe(out, 'glass', dome.center, [[7.6, dome.radius, dome.radius], [dome.spring, dome.radius, dome.radius]], [12, 24, 48, 48][L], SAND_GREY, { capTop: false });
+  for (let j = 0; j + 1 < rows.length; j++) {
+    const t0 = rows[j],
+      t1 = rows[j + 1];
+    for (let k = 0; k < lobes; k++) {
+      const a = k * step,
+        shade = (k * 7 + j * 5) % 11,
+        sky = shade < 2 ? BLUE_DEEP : shade < 4 ? BLUE_PALE : BLUE,
+        half = (t) => Math.min(step / 2, Math.abs(opening(t)));
+      if (L === 0 || (L === 1 && t0 >= crossing)) {
+        pane(a - step / 2, a + step / 2, t0, a - step / 2, a + step / 2, t1, j === 0 ? SAND_GREY : BLUE);
+        continue;
+      }
+      const w0 = half(t0),
+        w1 = half(t1);
+      pane(a - w0, a + w0, t0, a - w1, a + w1, t1, t0 < crossing ? (shade % 3 === 1 ? SAND_GREY : SAND) : sky);
+      if (step / 2 - Math.min(w0, w1) > 0.001) pane(a + w0, a + step - w0, t0, a + w1, a + step - w1, t1, (k * 5 + j * 3) % 9 < 2 ? BLUE_DEEP : (k * 5 + j * 3) % 9 < 4 ? BLUE_PALE : BLUE);
     }
+  }
+  lathe(out, L ? 'steel' : 'glass', dome.center, [[P(0, crown)[1], 2.16, 2.16], [dome.apex + 0.05, 1.5, 1.5]], L ? 24 : 12, L ? SILVER_BACK : BLUE);
   if (L >= 2) {
-    // Pairs of ribs that lean against each other and meet below the crown.
-    const steps = L === 3 ? 7 : 4,
-      w = L === 3 ? 0.075 : 0.1;
+    const w = L === 3 ? 0.075 : 0.1,
+      e = (t) => w / (dome.radius * Math.max(0.19, Math.cos(t)));
     for (let k = 0; k < lobes; k++)
-      for (const s of [-1, 1])
-        for (let j = 0; j < steps; j++) {
-          const t0 = (j / steps) * 1.36,
-            t1 = ((j + 1) / steps) * 1.36,
-            a = (t) => ((k + 0.5 + s * 0.5 * (1 - t / 0.78)) / lobes) * 2 * Math.PI,
-            e = (t) => w / (dome.radius * Math.max(0.25, Math.cos(t)));
+      for (const s of [-1, 1]) {
+        const a = (t) => k * step + s * opening(t);
+        cylinderRib(out, a, e, k * step + s * foot);
+        for (let j = 0; j + 1 < rows.length; j++) {
+          const t0 = rows[j],
+            t1 = rows[j + 1];
           quad4(out, 'steel', P(a(t0) + e(t0), t0, 0.07), P(a(t0) - e(t0), t0, 0.07), P(a(t1) - e(t1), t1, 0.07), P(a(t1) + e(t1), t1, 0.07), RIB);
         }
-    if (L === 3)
-      for (let j = 1; j < 8; j++) {
-        const t = (j / 9) * (Math.PI / 2);
-        for (let i = 0; i < 60; i++) {
-          const a = (i / 60) * 2 * Math.PI,
-            b = ((i + 1) / 60) * 2 * Math.PI;
-          quad4(out, 'steel', P(b, t - 0.004, 0.05), P(a, t - 0.004, 0.05), P(a, t + 0.004, 0.05), P(b, t + 0.004, 0.05), SILVER_BACK);
-        }
       }
-    lathe(out, 'steel', dome.center, [[dome.apex - 0.35, 2.1, 2.1], [dome.apex + 0.15, 2, 2], [dome.apex + 0.3, 0.4, 0.4]], 16, RIB);
+    if (L === 3) {
+      for (const t of rows.slice(0, -1))
+        for (let i = 0; i < 48; i++) {
+          const a = (i / 48) * 2 * Math.PI,
+            b = ((i + 1) / 48) * 2 * Math.PI;
+          quad4(out, 'steel', P(b, t - 0.005, 0.05), P(a, t - 0.005, 0.05), P(a, t + 0.005, 0.05), P(b, t + 0.005, 0.05), SILVER_BACK);
+        }
+      crownLadder(out, P);
+    }
   }
-  abox(out, 'steel', [cx - 0.07, dome.apex - 0.3, cz - 0.07], [cx + 0.07, 23.8, cz + 0.07], RIB);
-  const flag = [[cx - 0.07, 23.7, cz], [cx - 1.75, 22.35, cz + 0.25], [cx - 0.75, 21.2, cz + 0.2], [cx - 0.07, 22, cz]];
+  const [mx, mz] = L >= 2 ? [cx - 0.85, cz + 0.3] : [cx, cz];
+  abox(out, 'steel', [mx - 0.07, dome.apex - 0.3, mz - 0.07], [mx + 0.07, 23.8, mz + 0.07], RIB);
+  const flag = [[mx - 0.07, 23.7, mz], [mx - 1.75, 22.35, mz + 0.25], [mx - 0.75, 21.2, mz + 0.2], [mx - 0.07, 22, mz]];
   fan(out, 'textile', flag.toReversed(), RED);
   fan(out, 'textile', flag, RED);
+}
+/** The foot of a rib on the upright glass below the springing line. */
+function cylinderRib(out, a, e, at) {
+  const [cx, cz] = dome.center,
+    r = dome.radius + 0.07,
+    w = e(0),
+    p = (b, y) => [cx + r * Math.cos(b), y, cz + r * Math.sin(b)];
+  quad4(out, 'steel', p(at + w, 7.72), p(at - w, 7.72), p(at - w, dome.spring), p(at + w, dome.spring), RIB);
+}
+/** The curved service ladder that leaves the crown towards the park, on the right in all three photographs. */
+function crownLadder(out, P) {
+  const az = Math.atan2(-0.333, 0.944),
+    from = 1.52,
+    to = 1.02,
+    n = 7,
+    at = (i) => from + ((to - from) * i) / n,
+    side = 0.035,
+    lift = (i) => 0.25 + 0.55 * Math.sin((Math.PI * i) / n),
+    rail = (i, s) => {
+      const t = at(i),
+        spread = (s * 0.4) / (dome.radius * Math.max(0.06, Math.cos(t)));
+      return P(az + Math.max(-1.2, Math.min(1.2, spread)), t, lift(i));
+    };
+  for (let i = 0; i <= n; i++) {
+    const l = rail(i, -1),
+      r = rail(i, 1);
+    beam(out, l, r, side);
+    if (i < n) for (const s of [-1, 1]) beam(out, rail(i, s), rail(i + 1, s), side);
+    if (i % 2 === 0) for (const s of [-1, 1]) beam(out, rail(i, s), P(az, at(i), -0.05), side);
+  }
+}
+/** A square bar between two points. */
+function beam(out, a, b, r) {
+  const d = b.map((v, i) => v - a[i]),
+    l = Math.hypot(...d),
+    u = d.map((v) => v / l),
+    h = Math.abs(u[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0],
+    x = [u[1] * h[2] - u[2] * h[1], u[2] * h[0] - u[0] * h[2], u[0] * h[1] - u[1] * h[0]],
+    m = Math.hypot(...x),
+    p = x.map((v) => (v / m) * r),
+    q = [u[1] * p[2] - u[2] * p[1], u[2] * p[0] - u[0] * p[2], u[0] * p[1] - u[1] * p[0]],
+    c = (o, i) => o.map((v, k) => v + (i === 0 ? p[k] : i === 1 ? q[k] : i === 2 ? -p[k] : -q[k]));
+  for (let i = 0; i < 4; i++) quad4(out, 'steel', c(a, i), c(a, (i + 1) % 4), c(b, (i + 1) % 4), c(b, i), SILVER_BACK);
 }
 
 function build(out, L) {
@@ -385,7 +485,7 @@ function build(out, L) {
   sides(out, L);
   hallOfVictory(out, L);
 }
-export const buildSkyline = outward((out) => build(out, 0), { grade: -2, maxTriangles: 1000 });
-export const buildDistrict = outward((out) => build(out, 1), { grade: -2, maxTriangles: 4000 });
-export const buildStreet = outward((out) => build(out, 2), { grade: -2, maxTriangles: 16000 });
-export const buildCloseup = outward((out) => build(out, 3), { grade: -2 });
+export const buildSkyline = outward((out) => build(out, 0), { grade: -3, maxTriangles: 1000 });
+export const buildDistrict = outward((out) => build(out, 1), { grade: -3, maxTriangles: 4000 });
+export const buildStreet = outward((out) => build(out, 2), { grade: -3, maxTriangles: 16000 });
+export const buildCloseup = outward((out) => build(out, 3), { grade: -3 });

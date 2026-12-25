@@ -1,81 +1,109 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.chateau_frontenac",
-  "reviewedOn": "2026-12-20",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:df84db0bcfc334c2c1d30f6eb6a1e9ffe3157d07e05769d1cfa8fd6e9bcbce33",
-  "sourceHash": "sha256:e36f39a17d23316f2c400af89d15a8c6cff280caf736298e0a76875efc4d7dc8",
-  "runtimeHash": "sha256:fc06db4973e7ac147923b90ebc5559d90fc9c6f58cb34e299ea817f0b50c94cf",
-  "captureReportHash": "sha256:bbd3fe2b6e09920f42beb3fa85fc7fe9875f01577e3133ec62b8b0395d4402d6",
+  "inputHash": "sha256:945cd25874806bdd402ef5e60a18bf85cbe1c84266fa96b48be27818477bc698",
+  "sourceHash": "sha256:2801ae1f2a34612269993948cc74049edb7ffac44671159a12ecf387995ba83d",
+  "runtimeHash": "sha256:e54ada3e4e34517d48893f31f4f46ce53c4cce989e6017c5d6545c386c73cd9f",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:bbd3fe2b6e09920f42beb3fa85fc7fe9875f01577e3133ec62b8b0395d4402d6",
+    "captureReportHash": "sha256:eaf341bc07817bb65bdfbd7df598eb007d748e2ea62f9cdb8acb79ace718bef6",
     "inspectedFrames": [
-      "shots/turntable/angle_3.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front.png",
+      "shots/back.png",
+      "shots/west-roof-vents.png",
+      "shots/east-roof-stacks.png"
     ],
-    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (trim on top; otherwise the smaller on the larger). In the worst of the views tried 0.27% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.19% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (trim on top; otherwise the smaller on the larger). In the worst of the views tried 0.27% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.19% of one changed). The earlier findings still hold. All9final portable views inspected, including native west-roof-vents/east-roof-stacks. Three roof fittings are supported on the original tower roof; actual louver depth/gaps and diamond seams visible. Four old central mid-tier dormers removed; revised stacks interleave upper dormers. Complete connected hotel, two courts, through passage, round rooms and source-ground terrace steps retained."
+    "notes": "The hotel stands on its shelf above the cliff. The gate with its one wide and two narrow arches stands on the street with closed piers and no light below them; the round towers and the brick wings on the river side end in the ground above the edge of the cliff. The low terrace walls on the garden side come up as a pale strip, as before. The tall central tower, its louver banks and the copper roofs are unchanged. The eaves meet the brick on every wing now, and from the street no strip of sky is left under them."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a1528fc7d60e2329189631a46dbb3428b3e56bdb012621b6c78a2d3b5c78207a",
+    "captureReportHash": "sha256:7a4d3e73b1001e3c02319fb7e2e6fecc4a1caa095d8d5fa3cec164b8f578e04f",
     "inspectedFrames": [
-      "shots/shared/west-roof-vents.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front.png",
+      "shots/shared/back.png",
+      "shots/shared/west-roof-vents.png",
+      "shots/shared/east-roof-stacks.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. All9final shared-material views inspected, including native roof details and mapped overlay. Brown copper/green patinated wings, limestone trim, brick and windows remain distinct. Original placement transform/hash and footprint overlay retained; unload leaves zero live model geometries. Shared fixture is geographic flat terrain; portable source ground retains independent slope context.",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.brick": {
-        "path": "materials/brick.matgraph.json",
-        "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
-      },
-      "matgraph:molen.worldgen.material.metal_standing_seam": {
-        "path": "materials/metal_standing_seam.matgraph.json",
-        "hash": "sha256:d6c852efae1a3f20609dcca277110e774af539a79579dbd73533118a9c64f51d"
-      },
-      "matgraph:molen.worldgen.material.stone_limestone": {
-        "path": "materials/stone_limestone.matgraph.json",
-        "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
-      }
-    }
+    "notes": "Brick, limestone trim, green copper and the brown copper of the tower stay apart as before. On the flat stage the pale foundations below the zero level show, up to about 4 m under the south-west wing; on the real ground they are hidden."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:3223af22c306be554b376052bb7b04c972608563710232c93fdbe86553a2601b",
+    "captureReportHash": "sha256:8a80f56eb5ca6d7afc4e8351d164b71fdf61f5b5b4a8e41d62d5819ce4933810",
     "inspectedFrames": [
-      "medium-fi/silhouette.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front.png",
+      "medium-fi/back.png",
+      "medium-fi/west-roof-vents.png",
+      "medium-fi/east-roof-stacks.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. All21final version2frames inspected: noon/late light, economy/high, front/back, two roof detail cameras, original source ground and four forced levels. New physical vent fittings visible at close; exact lower levels retain complete hotel/tower/wing/round-room silhouette. Synthetic neighbors are style fixtures only."
+    "notes": "Street and block frames at noon and in late light show the arches open and their piers on the ground; the two coarser levels close the arches to plain walls, which is what they did before. The silhouette keeps the stepped wings, both round towers and the central tower."
   },
+  "captureReportHash": "sha256:eaf341bc07817bb65bdfbd7df598eb007d748e2ea62f9cdb8acb79ace718bef6",
   "geographicReview": {
-    "inputHash": "sha256:d483743a52c095ea03edff03eabb224d7681e5ac01e2f0224d989d188283eccb",
-    "sourceHash": "sha256:e36f39a17d23316f2c400af89d15a8c6cff280caf736298e0a76875efc4d7dc8",
-    "runtimeHash": "sha256:fc06db4973e7ac147923b90ebc5559d90fc9c6f58cb34e299ea817f0b50c94cf",
-    "placementHash": "sha256:a9b3227bcd80fd118ab26281099d82f21fa94f6dee2b37ab2442a4489423c9b6",
+    "inputHash": "sha256:945cd25874806bdd402ef5e60a18bf85cbe1c84266fa96b48be27818477bc698",
+    "sourceHash": "sha256:2801ae1f2a34612269993948cc74049edb7ffac44671159a12ecf387995ba83d",
+    "runtimeHash": "sha256:e54ada3e4e34517d48893f31f4f46ce53c4cce989e6017c5d6545c386c73cd9f",
+    "placementHash": "sha256:17fd0e35a7b9355add8fa300852d7a93f8882d973be488ec3abdf3484fa0231e",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "chateau-frontenac",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:76fc57a8b6f2ccbd67f6b641bbd72c189519758513fd42eebee524474ca2210f",
-    "notes": "The mapped hotel, relation/32580 (7,697 m2), and its eleven mapped parts now go. The model covers 91% of it; what it leaves out are strips of the east wing, a turret in the eastern court and the link between the two western courts, all parts of the hotel. Overlap 0.83, centers 4.8 m apart. The houses in Rue Saint-Louis and by the garden stay. The ground is wrong: the model hangs on the sidewalk in Rue Saint-Louis, for which the Canadian laser terrain it was built on has 57.3 m and the planet terrain 62.1 m, almost 5 m too high. On the river side the planet terrain then falls to 54 to 60 m, while the laser survey lies only about 1 m below the street there. So the round tower and the east wing above the terrace float 0.4 to 5.1 m along some 70 m of wall, although their foundation is 4 m deep. On the regional terrain they float up to 2.5 m. The south-west wing stands up to 7.75 m in the slope; the laser survey has the same rise there, up to 8.8 m. Rue Saint-Louis runs under the model only in the mapped passages."
+    "reportHash": "sha256:976a84391fe081705c92f6795983511f4f79af8dd3b05f074fd64b65778a3864",
+    "notes": "The hotel stands at a fixed 57.3 m above the sea, the surveyed Rue Saint-Louis before its gate, on a new site grade after Canada's laser model with the upper town, the terrace and the cliff down to Rue du Petit-Champlain at 11 to 14 m. Before, the terrain had 62.1 m in that street and only 54 to 60 m on the river side: the round tower and the east wing hung up to 5.1 m in the air (2.5 m on the regional terrain), 13 % of the foot. Now the walls stand 1.0 m or more in the ground everywhere on both terrains and nothing floats. The mapped hotel (relation/32580) and its eleven parts go, near and far; overlap 0.83, because strips of the east wing, a turret in the eastern court and a link between the western courts are not modeled. The mapped passages of the street (way/249295313, 249295316, 249295319) run through the gate. The top of the low terrace wall at the south-west lies up to 0.8 m under the surveyed ground for about 30 m. Streets inside the grade moved by -5.5 to +2 m, and in the outer belt the ground runs evenly out to the old one, so the lower town there is a transition and no survey."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Present hotel central tower, connected wings, steep copper roofs and principal retaining terrace; distinguish later additions by massing.",
-    "notes": "Full fixed surviving hotel, Maxwell tower, connected historic/later wings, round rooms, two courts, steep copper roofscape, Saint-Louis passage and principal hotel retaining terraces retained. Five exact native photographer-own CC0 exterior originals from2020/2022/2024 inspected, including opposite long tower faces, street/river views and native west chimney/east hooded-stack crops. Built a capped octagonal copper-clad shaft with physical diamond seams, two rectangular copper vent stacks with louvered tapered hoods, and two five-bay louver banks with120closed tilted blades, open front gaps, recessed dark backing and sloped copper hoods. Four old mid-tier dormers, two per long face, removed behind banks. Stack positions estimated between retained upper dormers after correcting visible clashes. All three original lower levels and all source attributes outside bounded new roof fittings/dormer regions retained. Map/terrain/placement unchanged. Heights, coordinates, widths, blade counts/depths, patina, roof joins, hidden service elevations, fine stone carving and current condition remain medium-fi estimates; no survey or mechanical interiors claimed. Original scope is not reduced; entire public promenade, separate kiosks, landscaping and interiors remain excluded."
+    "scope": "Both contact sheets and two full-size frames were looked at after the overhanging edges of all roofs were closed from below, because sky showed between wall and roof from the street. Before that, on the same day, the piers beside the arches of the Rue Saint-Louis gate got footings 1.8 m deep and some wrongly directed shading at arch soffits and roof vents was put right. The rest is the model reviewed in December 2026.",
+    "notes": "Changed were only the foot, the undersides of the eaves and the direction of light on soffits and vents. The undersides are plain closures without the real brackets. Roofs, floors and openings rest on the five photographs listed in the bundle and were not touched."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Ground heights from Canada's bare-ground laser model (HRDEM, Open Government Licence - Canada), outlines from OpenStreetMap; the look rests on the CC0 photographs already named in the bundle."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:aa9a40d9f93a4a3279f18b4af0145a19c126a6c881298ed9e3d092d0ed956f0a",
+    "recipeHash": "sha256:fb45caae3e6d76a08fc9d3db726122fab5ee8202c8cfa605bc2a686ba225a547",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:9d1e043c7515478722f3c550bbdfdb113cc5c6d8b0d22b3b6ff908b9e57f19ad",
+        "hash": "sha256:eb7db58418b18b68f7e28e0d199ff92b2fc7b064acbaaab0ee0f269c9c55c3bd",
         "bytes": 79216,
-        "gzipBytes": 17736,
+        "gzipBytes": 17756,
         "triangles": 998,
         "cpuBytes": 75396,
         "gpuBytes": 75396,
@@ -85,199 +113,55 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:92eda40b06e78d509cf0175d19028b6ac9eb3fd1221332111e69fb6adaea14b4",
-        "bytes": 294836,
-        "gzipBytes": 57160,
-        "triangles": 3852,
-        "cpuBytes": 289872,
-        "gpuBytes": 289872,
+        "hash": "sha256:c857c7f60f262d111581fe77da0ec8879751881b0a6c70d06749e3e7ef68de75",
+        "bytes": 297176,
+        "gzipBytes": 57873,
+        "triangles": 3882,
+        "cpuBytes": 292212,
+        "gpuBytes": 292212,
         "errorMeters": 0.7,
         "drawCalls": 4
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:9179f25d0348279b55ac5dcbc91a21e54b45800782c7d0391a5788245af7ab26",
-        "bytes": 1148788,
-        "gzipBytes": 229677,
-        "triangles": 15012,
-        "cpuBytes": 1143792,
-        "gpuBytes": 1143792,
+        "hash": "sha256:fb6b0ac8694ac46c3cd2691296dc379313ae7ef93da91fbcfab04cf151c857c3",
+        "bytes": 1151128,
+        "gzipBytes": 230796,
+        "triangles": 15042,
+        "cpuBytes": 1146132,
+        "gpuBytes": 1146132,
         "errorMeters": 0.25,
         "drawCalls": 4
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:82c7c0ed96a631c42cfdb22490fe1f15a3ff6777ade697c1d6deceabcad2193b",
-        "bytes": 5897756,
-        "gzipBytes": 1025806,
-        "triangles": 49126,
-        "cpuBytes": 5895120,
-        "gpuBytes": 5895120,
+        "hash": "sha256:349877a10a5e3ae3367fca13adffd23342d986ddd8cbaa03eb70602300cf78d4",
+        "bytes": 5901356,
+        "gzipBytes": 1026799,
+        "triangles": 49156,
+        "cpuBytes": 5898720,
+        "gpuBytes": 5898720,
         "errorMeters": 0,
         "drawCalls": 4
       }
-    ],
-    "notes": "986/3834/14994/49066triangles and1/4/4/4draws pass strict limits. Three lower levels exact; close adds2920triangles. All original attributes outside two bank/dormer regions and three new roof stacks retained. Four central old mid-tier dormers removed; new fittings below original spike skyline. Lower levels retain original simplification. Error figures remain authoring estimates."
+    ]
   },
-  "geometryValidation": {
-    "status": "passed",
-    "sourceRegeneration": "exact",
-    "sourceRuntimeVerified": true,
-    "sourceTriangles": 49066,
-    "sourceMaterials": 4,
-    "runtimeLodsVerified": 4,
-    "actualImportedChecks": [
-      {
-        "level": "skyline",
-        "triangles": 986,
-        "drawCalls": 1,
-        "addedTriangles": 0,
-        "retainedTriangles": 986,
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "district",
-        "triangles": 3834,
-        "drawCalls": 4,
-        "addedTriangles": 0,
-        "retainedTriangles": 3834,
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "street",
-        "triangles": 14994,
-        "drawCalls": 4,
-        "addedTriangles": 0,
-        "retainedTriangles": 14994,
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "closeup",
-        "triangles": 49066,
-        "drawCalls": 4,
-        "addedTriangles": 2920,
-        "retainedTriangles": 45982,
-        "controls": 287,
-        "failed": 0
-      }
-    ],
-    "retainedMapAndTerrainFiles": [
-      "map-frame.json",
-      "terrain-grid.json",
-      "terrain-review.terrain.json",
-      "terrain-review.height.png"
-    ],
-    "embeddedImages": 0,
-    "khronosValidated": false,
-    "verification": [
-      "node content/worldgen/source/places/f2/f2m/chateau_frontenac/verify-roof-vents.mjs"
-    ],
-    "notes": "Imported1/1/1/287controls pass: closed octagonal shaft/cap, paired rectangular shafts and12hood-louver fronts, all120projecting closed bank blades and120real front gaps, recessed dark backing, copper separating piers/hoods, removal of both old central panes/peaks on each long face and exact surrounding attributes. Targeted generation/import/exact source, normals/winding/UVs/counts/runtime hashes and strict material/LOD limits pass. Immutable pre-edit baseline preserved; original map/terrain/placement unchanged. Initial primary snapshot lacked revision IDs; separately pinnedV2records provide exact revision/native/release binding without changing the original geometry baseline or weakening grants."
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/back.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 39
   },
   "limitations": [
+    "The south-west terrace wall disappears in the surveyed ground for about 30 m.",
+    "Dufferin Terrace itself, its boardwalk and its kiosks are not modeled; the ground there is the bare laser ground.",
+    "The undersides of the eaves are plain surfaces; their brackets and mouldings are not modeled.",
     "New tower roof work uses five exact native photographer-own CC0 originals from2020/2022/2024 after cleared Qualla search, including native octagonal chimney/diamond seams and opposite paired hooded vent stacks. Earlier attribution/private later plan/satellite imagery excluded as current construction control. Fixed full hotel/tower/wings/roofs/retaining terrace scope retained.",
     "Built one octagonal copper-clad stack with physical diamond seams, two rectangular copper shafts with louvered tapered hoods and two five-bay physical louver banks. Three lower levels retained. All roof details, positions, sizes,12blades per bank bay and.24m recess are medium-fi authoring estimates; exact mechanical interiors are excluded.",
     "Central tower height follows the 77 m architectural record approximately; official tourism rounds to 80 m. Individual storeys, roof junctions, hidden service elevations and sculptural ornament are photographic interpretations, not a measured survey.",
     "Later western ranges are represented by massing; interiors, whole Dufferin promenade, separate kiosks, landscaping and later unverified rooftop changes are excluded.",
     "Independent NRCan DTM retains real southwest rise and river cliff. Small hotel terraces are simplified; runtime terrain may differ. Footprint suppression remains disabled.",
     "No photograph pixels embedded; roof colors preserve the differing copper patina visible in the dated references."
-  ],
-  "identityMigration": {
-    "record": "content/worldgen/source/qualla-structures/batches/naming-migration.json",
-    "previousInputHash": "sha256:d016a3f17b64328728bc3fe0772964390e1d00a3d53787083c59781dfb12e373",
-    "basis": "Identity-only rename; exact source/runtime/LOD/heightfield/capture bytes verified unchanged. Existing visual inspection findings retained. No new capture or changed geometry is claimed.",
-    "historical": true
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:e12388a7406d17fbf6068141d65d1852e95b72ac9628892ce27275ba5ab9e77d",
-    "referenceInputHash": "sha256:af1474197ccff4538ea1873651e507db824684ee965356b74e24ea770a134025",
-    "acceptedReferencePaths": [],
-    "auxiliaryReferencePaths": [
-      ".artifacts/reference-photos/exterior-0.jpg",
-      ".artifacts/reference-photos/exterior-1.jpg",
-      ".artifacts/reference-photos/exterior-2.jpg",
-      ".artifacts/reference-photos/exterior-3.jpg",
-      ".artifacts/reference-photos/exterior-4.jpg"
-    ],
-    "imageryEvidenceHash": "sha256:4864c96f0e10da5b4ce963eaf38297a8957cfd24f5b75fe732761963cbe9514f",
-    "excludedHistoricalImagery": [
-      {
-        "path": "_m/f/2/m/6/ch-teau-frontenac-wp/chateau-frontenac-queb.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:2016-11_Ch%C3%A2teau_Frontenac_06.jpg",
-        "reason": "Earlier attribution/private later plan/satellite imagery excluded as current roof-construction controls; original mapped geometry/full fixed scope retained."
-      },
-      {
-        "path": "_m/f/2/m/6/quebec-city-walled-wk/chateau-frontenac-seen.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Frontenac_02.jpg",
-        "reason": "Earlier attribution/private later plan/satellite imagery excluded as current roof-construction controls; original mapped geometry/full fixed scope retained."
-      },
-      {
-        "path": "_m/f/2/m/6/ch-teau-frontenac-wp/hero.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Chateau_Frontenac_37.JPG",
-        "reason": "Earlier attribution/private later plan/satellite imagery excluded as current roof-construction controls; original mapped geometry/full fixed scope retained."
-      }
-    ],
-    "inventoryStatus": "passed",
-    "notes": "Qualla first. Only local public-domain candidate is a wartime reception, unsuitable for current exterior; earlier local contemporary attribution photos excluded. Five exact native Wilfredor own-work CC0 originals from primary Commons records adopted after explicit self|cc-zero/creator/no-attribution/no-restrictions verification. Native SHA1/dimensions, primary revision IDs and full photos/native chimney/vent crops bound and inspected. Initial category snapshot retained, targetedV2with revision IDs supplies complete primary proof. Private later plan/satellite imagery excluded as current controls. No photo texture, questionable grant, exact sculptural carving or illumination scheme copied."
-  },
-  "constructionReview": {
-    "status": "completed-for-bounded-medium-fi-exterior",
-    "model": "chateau_frontenac",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:e12388a7406d17fbf6068141d65d1852e95b72ac9628892ce27275ba5ab9e77d",
-    "sourceHash": "sha256:0d4966af1c9cf1a457192466ccf86cf203ad077585e9426199c546cd1a82d95e",
-    "runtimeHash": "sha256:f5323bf25de4f3235d5b5d9ee7c1fbed8328c1cdeb72660ab463463e8c568d28",
-    "built": [
-      "Capped octagonal copper-clad roof chimney with physical diamond seams",
-      "Two rectangular copper vent shafts with louvered tapered hoods",
-      "Two five-bay roof louver banks with120closed tilted blades and real front gaps",
-      "Recessed vent backing, copper piers and sloped hoods",
-      "Cleared four obsolete mid-tier dormers and interleaved stacks with upper dormers"
-    ],
-    "framesInspected": 39,
-    "portableFrames": 9,
-    "sharedFrames": 9,
-    "mediumFiV2Frames": 21,
-    "terrainFilesChanged": 0,
-    "mapFrameChanged": false,
-    "placementChanged": false,
-    "storyWrites": 1,
-    "triangles": [
-      986,
-      3834,
-      14994,
-      49066
-    ],
-    "drawCalls": [
-      1,
-      4,
-      4,
-      4
-    ],
-    "limits": "Full fixed surviving hotel, Maxwell tower, connected historic/later wings, round rooms, two courts, steep copper roofscape, Saint-Louis passage and principal hotel retaining terraces retained. Five exact native photographer-own CC0 exterior originals from2020/2022/2024 inspected, including opposite long tower faces, street/river views and native west chimney/east hooded-stack crops. Built a capped octagonal copper-clad shaft with physical diamond seams, two rectangular copper vent stacks with louvered tapered hoods, and two five-bay louver banks with120closed tilted blades, open front gaps, recessed dark backing and sloped copper hoods. Four old mid-tier dormers, two per long face, removed behind banks. Stack positions estimated between retained upper dormers after correcting visible clashes. All three original lower levels and all source attributes outside bounded new roof fittings/dormer regions retained. Map/terrain/placement unchanged. Heights, coordinates, widths, blade counts/depths, patina, roof joins, hidden service elevations, fine stone carving and current condition remain medium-fi estimates; no survey or mechanical interiors claimed. Original scope is not reduced; entire public promenade, separate kiosks, landscaping and interiors remain excluded.",
-    "publicDomainPrimaryOriginals": 5,
-    "roofStacks": 3,
-    "ventBanks": 2,
-    "ventBays": 10,
-    "bankBlades": 120,
-    "hoodBlades": 12,
-    "removedOldMidTierDormers": 4,
-    "exactThreeOriginalLowerLevels": true,
-    "retainedFixedWholeHotelScope": true,
-    "storyState": "ready",
-    "completedStorySync": {
-      "linkedStories": 1,
-      "writtenArticles": 1,
-      "repeatChanges": 0
-    }
-  }
+  ]
 }

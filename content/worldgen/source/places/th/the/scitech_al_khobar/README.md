@@ -1,5 +1,7 @@
 # Sultan Bin Abdulaziz Science and Technology Center
 
-A bright, wide low-rise science museum with a large reflective many-panel dome, an off-white colonnade at the covered entry, gray-blue glazing and low upper services. Exterior massing excludes the sea and nearby observatory grounds.
+The Sultan Bin Abdulaziz Science and Technology Center (SciTech) on the Corniche of Al Khobar. The model shows the plain mass of the museum on its mapped outline with the dome theatre and the observatory.
 
-Model +Z is toward the landward entrance and visitor forecourt. Published footprint locator supplies the anchor. Compass bearing and clearance from Corniche paths and shore require native review. Pending native viewer footprint, terrain contact and overlap review.
+Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/th/the/scitech_al_khobar/models/generate.mjs`; add `--check` to compare.

@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.dadong_arts_center_kaohsiung",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:39ed6d12aafabb17501da30146228393d93727ce2b31d6f21fa40969ee01c4aa",
+  "sourceHash": "sha256:dae575f72b3dee0195b02d6901dbf3764561166850ebb48709164880b72e572a",
+  "runtimeHash": "sha256:eb0a3875a55bf637c58e7832f46132f00e4c10483aaa93a0408a54e6026999f7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:9c91909b517fe065ac2447b1e56be2242510b91b3b1af0f108347d159c20e73f",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/guangyuan-roofscape.png",
+      "shots/theatre-and-education.png",
+      "shots/street-front.png",
+      "shots/court-under-funnels.png"
+    ],
+    "notes": "The former model had flat tent roofs. The new one was compared part by part with the open photographs: funnels hanging below a level rim pipe on slim posts, steel rings with thin rods over round benches, the concrete lattice with dark glass, the closed wall with small panes, strip windows in the long wing, and the smooth stage tower with one rounded end. No holes or torn faces in the turntable."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:a79642c1e55fe846077a2150c55b830b4ade0e5fa8adfb9e173fd48d22310361",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/guangyuan-roofscape.png",
+      "shots/shared/theatre-and-education.png",
+      "shots/shared/street-front.png",
+      "shots/shared/court-under-funnels.png"
+    ],
+    "notes": "With the shared materials the membranes stay white above and warm yellow below, the lattice keeps its fine board lines, and the glass is dark blue-green without black patches. The rods and ring pipes stay readable from the court and from the street."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ca19b606e1768f78ee8e8c8d31cb46579f79c7e60df31849652e395eba158891",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/guangyuan-roofscape.png",
+      "medium-fi/theatre-and-education.png",
+      "medium-fi/street-front.png",
+      "medium-fi/court-under-funnels.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late, in both modes, the row of white funnels and the grey stage tower mark the place at street and block distance. The far level closes the lattice into plain walls, a little paler than the near lattice with its glass, and keeps the funnels as shallow dips; the mean brightness of the whole model differs by 8 percent."
+  },
+  "captureReportHash": "sha256:9c91909b517fe065ac2447b1e56be2242510b91b3b1af0f108347d159c20e73f",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Dadong Arts Center exterior: eleven membrane funnels with rings, three pavilions, education wing and stage tower",
+    "notes": "Rim height, ring size and height, lattice spacing and the stage tower come from a camera solved on the street photograph with an error within 3 pixels. Satellite laser heights confirm the court level and show the raised middle of the library and exhibition roofs. The parts seen in no photograph are listed as estimates."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five photographs from Wikimedia Commons under CC BY-SA 3.0 and 4.0, OpenStreetMap ways for the plan, NASA ICESat-2 and GEDTM30 for heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:be774152820095f3a44849477d066beac83dbc15d9c148c128ea0fd7262d6a11",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:243104f863f6894cce39bc8ea682a61d358e1b342a83d71b42bb734e7ba71f66",
+        "bytes": 78900,
+        "gzipBytes": 17396,
+        "triangles": 740,
+        "cpuBytes": 77484,
+        "gpuBytes": 77484,
+        "errorMeters": 2.15,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:ca6cfe733a88bb5a668b322ead537e32674efc821cd26398354e2a7d002fc737",
+        "bytes": 303044,
+        "gzipBytes": 83032,
+        "triangles": 3442,
+        "cpuBytes": 295840,
+        "gpuBytes": 295840,
+        "errorMeters": 1.26,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:3a3d2a7a17b43d24983b1ad6959d878e226dab400e32a1d1b8691419bde1bcf4",
+        "bytes": 1153956,
+        "gzipBytes": 304932,
+        "triangles": 13146,
+        "cpuBytes": 1146712,
+        "gpuBytes": 1146712,
+        "errorMeters": 1,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:6015c7578329218896e66530e45719af56123fbf66c3b8e6944f926f7347a91c",
+        "bytes": 2689204,
+        "gzipBytes": 780451,
+        "triangles": 28018,
+        "cpuBytes": 2685864,
+        "gpuBytes": 2685864,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/street-front.png, shots/guangyuan-roofscape.png, medium-fi/transition-skyline.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The south side of the stage tower and the court walls between the photographed parts repeat the visible sides.",
+    "The outline of the raised roof parts of the library and the exhibition hall is estimated.",
+    "Interiors, planting and furniture other than the round benches are not modeled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:39ed6d12aafabb17501da30146228393d93727ce2b31d6f21fa40969ee01c4aa",
+    "sourceHash": "sha256:dae575f72b3dee0195b02d6901dbf3764561166850ebb48709164880b72e572a",
+    "runtimeHash": "sha256:eb0a3875a55bf637c58e7832f46132f00e4c10483aaa93a0408a54e6026999f7",
+    "placementHash": "sha256:76f78bc5fe87335ee3b245d2fa871df403a1d8342a51a77b9eaf6f3d739e5f9b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "dadong.arts.center.kaohsiung",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d78a1121a33b6a8fe136e0d760e2758dddf5afb9611bd4eb459176920c8b7675",
+    "notes": "Needs a site grade at 13.2 m. The plan matches the mapped pavilions and roof with an overlap of 0.933, and no generic building is left inside; footway 337012374 runs under the roof as it does in reality. Laser points give 13.1 to 13.3 m in the court, 12.7 m at the street and 12.1 m in the south, but the open terrain follows roofs and trees from 8 to 21 m, so part of the level court lies below it."
+  }
+}

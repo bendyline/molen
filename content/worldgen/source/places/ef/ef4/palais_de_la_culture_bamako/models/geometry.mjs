@@ -1,4 +1,4 @@
-/** Palais de la Culture, Bamako: broad venue of salmon-pink cast panels on its mapped outline, with paired louvred windows, an aged ledge over the ground storey and a raised hall. */
+/** Palais de la Culture, Bamako: broad venue of salmon-pink cast panels on its mapped outline, with a tall windowless block, a porch and round windows at the front, a lower wing with pale pilasters beside it, and paired louvred windows on the other sides. */
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
@@ -30,8 +30,11 @@ const PINK = rgb('cf9a7f'),
   JOINT = rgb('7d5949'),
   SLAT = rgb('8d7560'),
   DARK = rgb('3a332d'),
+  DOOR = rgb('5a3228'),
+  SIGN = rgb('c9a83a'),
+  WHITE = rgb('d9d5ca'),
   BASE = -5;
-/** Mapped outline, meters east and south of the anchor. */
+/** Mapped outline without the front block, meters east and south of the anchor. */
 const OUTLINE = [
   [23.5, -36.4],
   [23.6, -35.4],
@@ -48,8 +51,7 @@ const OUTLINE = [
   [49.1, 13.4],
   [49.7, 24.3],
   [32.8, 25.7],
-  [33.6, 32.7],
-  [-20, 36.6],
+  [-20.28, 29.57],
   [-20.7, 18.9],
   [-16.2, 18.9],
   [-19.1, -24.2],
@@ -60,15 +62,23 @@ const OUTLINE = [
   [-24.3, -31.6],
   [-24.5, -33.1],
 ];
-/** Raised hall over the wide middle part. */
-const HALL = [
-  [33.4, -26.5],
-  [36.9, 20.6],
-  [-12.2, 24.2],
-  [-15.6, -22.9],
+/** Front block, the southern projection of the mapped outline: inner corner, east corner, west corner, back. */
+const BLOCK = [
+  [32.8, 25.7],
+  [33.6, 32.7],
+  [-20, 36.6],
+  [-20.28, 29.57],
 ];
-const TOP = 8.2,
-  HALL_TOP = 12.6;
+/** Raised roof over the hall, where the front picture cannot see it. */
+const HALL = [
+  [27.5, -25.9],
+  [30.2, 11.5],
+  [-14, 14.7],
+  [-16.7, -22.7],
+];
+const TOP = 9.6,
+  HALL_TOP = 12.2,
+  BLOCK_TOP = 12.5;
 /** One bay of the photographed wall: blank panel, window panel, narrow strip, window panel. */
 const BAY = 4.06,
   SEAMS = [0, 1.21, 2.41, 2.87],
@@ -140,13 +150,31 @@ const strip = (out, p, q, y0, r, s, y1, want, slot, color) =>
     color,
   );
 /** Projecting band round a ring, open toward the wall. */
-function band(out, ring, e, y0, y1, slot, color, full) {
+function band(out, ring, e, y0, y1, slot, color, full, skip = () => false) {
   const o = inset(ring, -e),
     n = ring.length;
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n,
       l = Math.hypot(ring[j][0] - ring[i][0], ring[j][1] - ring[i][1]),
       w = [(ring[j][1] - ring[i][1]) / l, (ring[i][0] - ring[j][0]) / l];
+    if (skip(ring[i], ring[j])) continue;
+    for (const [at, before] of [
+      [i, ring[(i + n - 1) % n]],
+      [j, ring[(j + 1) % n]],
+    ])
+      if (skip(at === i ? before : ring[j], at === i ? ring[i] : before))
+        face(
+          out,
+          slot,
+          [
+            [ring[at][0], y0, ring[at][1]],
+            [o[at][0], y0, o[at][1]],
+            [o[at][0], y1, o[at][1]],
+            [ring[at][0], y1, ring[at][1]],
+          ],
+          at === i ? [w[1], 0, -w[0]] : [-w[1], 0, w[0]],
+          color,
+        );
     strip(out, o[i], o[j], y0, o[i], o[j], y1, [w[0], 0, w[1]], slot, color);
     strip(out, ring[i], ring[j], y1, o[i], o[j], y1, [0, 1, 0], slot, color);
     if (full) strip(out, ring[i], ring[j], y0, o[i], o[j], y0, [0, -1, 0], slot, color);
@@ -178,7 +206,7 @@ function lid(out, ring, top, tier, color) {
   cap(out, 'roof', inner, top - 0.6, ROOF);
 }
 
-function wall(out, a, b, tier, doors) {
+function wall(out, a, b, tier) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
     t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l],
     w = [t[1], -t[0]],
@@ -192,26 +220,17 @@ function wall(out, a, b, tier, doors) {
   const count = Math.max(1, Math.round((l - 0.6) / BAY)),
     scale = (l - 0.6) / count / BAY;
   if (tier === 2)
-    for (const y of [1, 3.72, 5.52, 6.17, 6.49, 7.14])
+    for (const y of [1, 3.72, 5.52, 6.17, 6.49, 7.14, 7.46, 8.11, 8.43, 9.08])
       plate(0, l, y, y + 0.04, 0.03, 'trim', JOINT);
   for (let k = 0; k < count; k++) {
-    const at = (s) => 0.3 + (k * BAY + s) * scale,
-      door = doors && Math.abs(k - (count - 1) / 2) < 2.6;
+    const at = (s) => 0.3 + (k * BAY + s) * scale;
     if (tier === 2)
       for (const s of SEAMS)
-        plate(at(s) - 0.02, at(s) + 0.02, door && s > 1 ? 3.76 : 0.35, 4.1, 0.045, 'trim', JOINT);
+        plate(at(s) - 0.02, at(s) + 0.02, 0.35, 4.1, 0.045, 'trim', JOINT);
     if (tier === 2)
       for (const [i, s] of [0.9, 2.95].entries())
-        for (const y of i ? [5.56, 6.53] : [6.21, 7.18])
-          plate(
-            at(s) - 0.02,
-            at(s) + 0.02,
-            y,
-            y + (y === 7.18 ? 0.72 : y === 6.21 ? 0.28 : 0.61),
-            0.045,
-            'trim',
-            JOINT,
-          );
+        for (const y of i ? [5.56, 6.53, 7.5, 8.47] : [6.21, 7.18, 8.15])
+          plate(at(s) - 0.02, at(s) + 0.02, y, y + (i ? 0.61 : 0.28), 0.045, 'trim', JOINT);
     if (tier === 2)
       for (const s of [0, 1.21, 2.87])
         plate(at(s) - 0.02, at(s) + 0.02, 4.57, 5.18, 0.17, 'trim', JOINT);
@@ -231,13 +250,6 @@ function wall(out, a, b, tier, doors) {
           [t[0] * d, 0, t[1] * d],
           PALE,
         );
-    if (door) {
-      plate(at(1.21) + 0.15, at(4.06) - 0.15, 0, 3.1, 0.05, 'window', DARK);
-      if (tier === 2)
-        for (const s of [1.42, 2.05, 2.7, 3.3, 3.86])
-          plate(at(s) - 0.05, at(s) + 0.05, 0, 3.1, 0.1, 'trim', SLAT);
-      continue;
-    }
     for (const s of WINDOWS) {
       plate(at(s) - 0.39, at(s) + 0.39, 1.25, 3.42, 0.05, 'window', DARK);
       if (tier === 2)
@@ -247,23 +259,145 @@ function wall(out, a, b, tier, doors) {
   }
 }
 
+/** Measures along one wall: P(along, up, out), with the direction of the wall and its outside. */
+function frame(a, b) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
+    t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l],
+    w = [t[1], -t[0]];
+  const P = (s, y, e) => [a[0] + t[0] * s + w[0] * e, y, a[1] + t[1] * s + w[1] * e];
+  return { l, t, w, P };
+}
+/** Upright plate on a wall. */
+const plate = (out, { P, w }, s0, s1, y0, y1, e, slot, color) =>
+  face(out, slot, [P(s0, y0, e), P(s1, y0, e), P(s1, y1, e), P(s0, y1, e)], [w[0], 0, w[1]], color);
+/** Box standing out from a wall, open toward it unless `back` is set. */
+function box(out, F, s0, s1, y0, y1, e0, e1, slot, color, { bottom = false, top = true, back = false } = {}) {
+  const { P, t, w } = F;
+  plate(out, F, s0, s1, y0, y1, e1, slot, color);
+  for (const [s, d] of [
+    [s0, -1],
+    [s1, 1],
+  ])
+    face(out, slot, [P(s, y0, e0), P(s, y0, e1), P(s, y1, e1), P(s, y1, e0)], [t[0] * d, 0, t[1] * d], color);
+  if (top) face(out, slot, [P(s0, y1, e0), P(s1, y1, e0), P(s1, y1, e1), P(s0, y1, e1)], [0, 1, 0], color);
+  if (bottom) face(out, slot, [P(s0, y0, e0), P(s1, y0, e0), P(s1, y0, e1), P(s0, y0, e1)], [0, -1, 0], color);
+  if (back)
+    face(out, slot, [P(s0, y0, e0), P(s1, y0, e0), P(s1, y1, e0), P(s0, y1, e0)], [-w[0], 0, -w[1]], color);
+}
+/** Round window: a dark disc on the wall. */
+function round(out, F, s, y, r, e, n) {
+  const at = (k) => F.P(s + r * Math.cos((2 * Math.PI * k) / n), y + r * Math.sin((2 * Math.PI * k) / n), e);
+  for (let k = 1; k + 1 < n; k++) face(out, 'window', [at(0), at(k), at(k + 1)], [F.w[0], 0, F.w[1]], DARK);
+}
+/** Windowless wall of the front block: large panels between thin pale strips, a band along the top. */
+function blank(out, a, b, y0, tier, from) {
+  const F = frame(a, b),
+    { l } = F;
+  plate(out, F, 0, l, y0, BLOCK_TOP, 0, 'panel', PINK);
+  if (!tier) return;
+  for (let s = from; s < l - 0.6; s += 6.2) box(out, F, s - 0.14, s + 0.14, Math.max(y0, 4.1), from === 2.8 ? 11.55 : 12.2, 0, 0.07, 'panel', PALE, { top: false });
+  if (tier === 2) {
+    if (from === 2.8) plate(out, F, 0, l, 11.5, 11.6, 0.1, 'trim', JOINT);
+    for (let s = from + 3.1; s < l - 0.4; s += 6.2) plate(out, F, s - 0.03, s + 0.03, Math.max(y0, 4.1), from === 2.8 ? 11.5 : BLOCK_TOP, 0.03, 'trim', JOINT);
+  }
+}
+/** The front: tall windowless block over a porch, round windows under its east side. */
+function front(out, tier) {
+  const [inner, east, west, back] = BLOCK,
+    RECESS = 0.9,
+    SOFFIT = 3.5,
+    SLAB = 4.05;
+  const S = frame(east, west),
+    R = frame(inner, east),
+    W = frame(west, back),
+    N = frame(back, inner);
+  blank(out, east, west, SOFFIT, tier, 2.8);
+  blank(out, west, back, 0.35, tier, 3.5);
+  plate(out, W, 0, W.l, BASE, 0.35, 0, 'panel', FOOT);
+  blank(out, inner, east, SOFFIT, tier, 3.5);
+  plate(out, N, 0, N.l, TOP, BLOCK_TOP, 0, 'panel', PINK);
+  if (tier) band(out, BLOCK, 0.22, 11.6, BLOCK_TOP, 'panel', PINK, true, (a) => a !== east);
+  lid(out, BLOCK, BLOCK_TOP, tier, LEDGE);
+  // Ground storey: the south wall, and the east wall set back under the block.
+  plate(out, S, RECESS, S.l, BASE, 0.35, 0, 'panel', FOOT);
+  plate(out, S, RECESS, S.l, 0.35, SOFFIT, 0, 'panel', PINK);
+  plate(out, R, 0, R.l, BASE, SOFFIT, -RECESS, 'panel', PINK);
+  face(out, 'panel', [S.P(0, SOFFIT, 0), S.P(RECESS, SOFFIT, 0), S.P(RECESS, SOFFIT, -R.l), S.P(0, SOFFIT, -R.l)], [0, -1, 0], PINK);
+  face(out, 'panel', [R.P(0, BASE, 0), R.P(0, BASE, -RECESS), R.P(0, SOFFIT, -RECESS), R.P(0, SOFFIT, 0)], [S.w[0], 0, S.w[1]], PINK);
+  for (const s of [1.7, 3.9, 6.1]) round(out, R, s, 1.45, 0.85, -RECESS + 0.04, tier === 2 ? 20 : tier ? 10 : 6);
+  // Porch slab on broad piers, and its ledge round the corner.
+  box(out, S, -0.4, 28.5, SOFFIT, SLAB, 0, 2.2, 'panel', PALE, { bottom: true });
+  box(out, S, -0.4, 2.7, BASE, SOFFIT, 1.1, 2.2, 'panel', PALE, { top: false, back: true });
+  box(out, S, 22.4, 26, BASE, SOFFIT, 1.1, 2.2, 'panel', PALE, { top: false, back: true });
+  if (tier) box(out, R, 0, R.l, SOFFIT, SLAB, 0, 0.4, 'panel', PALE, { bottom: true });
+  box(out, S, 14, 27.6, SLAB, 5.35, 1.7, 1.9, 'trim', SIGN, { back: true });
+  // Doors, a yellow notice wall and small openings under the porch.
+  plate(out, S, 5.4, 13, 0.05, 3.2, 0.05, 'window', DOOR);
+  plate(out, S, 15.4, 18.6, 0.05, 2.9, 0.05, 'trim', SIGN);
+  if (tier === 2) {
+    for (const s of [5.4, 7.3, 9.2, 11.1, 13]) plate(out, S, s - 0.06, s + 0.06, 0.05, 3.2, 0.09, 'trim', DARK);
+    for (const s of [20, 27.4, 29.4]) plate(out, S, s - 0.4, s + 0.4, 0.9, 2.6, 0.05, 'window', DARK);
+  }
+  // Low lean-to beside the porch.
+  box(out, S, 32.6, 42.6, BASE, 3.2, 0, 1.6, 'panel', PINK, {});
+  if (tier) {
+    box(out, S, 32.4, 42.8, 3.2, 3.42, 0, 1.85, 'panel', LEDGE, { bottom: tier === 2 });
+    for (let k = 0; k < 5; k++) plate(out, S, 33.4 + k * 1.95, 34.4 + k * 1.95, 1, 2.6, 1.65, 'window', DARK);
+  }
+}
+/** Front of the wing beside the block: pale pilasters over both storeys, tall windows, cooling units. */
+function wing(out, a, b, tier) {
+  const F = frame(a, b),
+    { l } = F;
+  plate(out, F, 0, l, BASE, 0.35, 0, 'panel', FOOT);
+  plate(out, F, 0, l, 0.35, TOP, 0, 'panel', PINK);
+  if (!tier) return;
+  for (const s of [0.26, 3.6, 7.2, 10.8, 14.1, l - 0.26]) box(out, F, l - s - 0.26, l - s + 0.26, BASE, 9.95, 0, 0.32, 'panel', PALE, { back: tier === 2 });
+  box(out, F, 0, l, 8.55, 8.75, 0, 0.18, 'panel', LEDGE, { bottom: tier === 2 });
+  for (const [s, y0, y1] of [
+    [1.85, 0.75, 2.75],
+    [5.5, 0.75, 2.75],
+    [9.1, 0.75, 2.75],
+    [1.85, 4.55, 6.65],
+    [5.5, 4.55, 6.65],
+    [9.1, 4.55, 6.65],
+    [12.5, 4.55, 6.65],
+  ]) {
+    plate(out, F, l - s - 0.8, l - s + 0.8, y0, y1, 0.05, 'window', DARK);
+    if (tier === 2)
+      for (const d of [-0.76, 0, 0.76]) plate(out, F, l - s + d - 0.04, l - s + d + 0.04, y0, y1, 0.09, 'trim', SLAT);
+  }
+  if (tier === 2) {
+    for (const [s, y] of [
+      [1, 3.75],
+      [2.7, 3.75],
+      [12.9, 1.2],
+    ])
+      box(out, F, l - s - 0.42, l - s + 0.42, y, y + 0.65, 0, 0.4, 'trim', WHITE, { bottom: true });
+    for (const y of [3.35, 7.6]) plate(out, F, 0, l, y, y + 0.04, 0.03, 'trim', JOINT);
+  }
+}
+
 function build(out, tier) {
   const ring = turn(OUTLINE),
     hall = turn(HALL),
     n = ring.length;
-  for (let i = 0; i < n; i++)
-    wall(
-      out,
-      ring[i],
-      ring[(i + 1) % n],
-      tier,
-      Math.abs(ring[i][1] + ring[(i + 1) % n][1] - 69.3) < 0.5,
-    );
-  if (tier) {
-    band(out, ring, 0.27, 4.1, 4.42, 'panel', LEDGE, true);
-    band(out, ring, 0.13, 4.55, 5.2, 'panel', PINK, tier === 2);
-    band(out, ring, 0.18, TOP - 0.3, TOP, 'panel', LEDGE, tier === 2);
+  // The wall behind the front block is inside the building; the wing beside it has a front of its own.
+  const behind = (a, b) => a[1] === 25.7 && b[1] === 29.57,
+    beside = (a, b) => a[1] === 24.3 && b[1] === 25.7,
+    own = (a, b) => behind(a, b) || beside(a, b);
+  for (let i = 0; i < n; i++) {
+    const a = ring[i],
+      b = ring[(i + 1) % n];
+    if (beside(a, b)) wing(out, a, b, tier);
+    else if (!behind(a, b)) wall(out, a, b, tier);
   }
+  if (tier) {
+    band(out, ring, 0.27, 4.1, 4.42, 'panel', LEDGE, true, own);
+    band(out, ring, 0.13, 4.55, 5.2, 'panel', PINK, tier === 2, own);
+    band(out, ring, 0.18, TOP - 0.3, TOP, 'panel', LEDGE, tier === 2, own);
+  }
+  front(out, tier);
   lid(out, ring, TOP, tier, LEDGE);
   // Hall walls with the same pale pilasters, no openings.
   for (let i = 0; i < hall.length; i++) {
@@ -307,7 +441,7 @@ function build(out, tier) {
           );
     }
     if (tier === 2)
-      for (let y = 8.45; y < HALL_TOP - 0.4; y += 0.97)
+      for (let y = TOP + 0.25; y < HALL_TOP - 0.4; y += 0.97)
         for (const [d, e] of [
           [0, 0.03],
           [0.65, 0.03],

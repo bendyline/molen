@@ -25,3 +25,15 @@
 - The published deck heights of 146 and 252 m were not used for the lower deck; photographs and mapped parts agree on a higher one.
 - Lengths of the red and white parts of the aerial are even, about 9 m each.
 - Windows of the low building are evenly spaced; aerials and ladders are generic.
+
+## Ground under the placement
+
+The planet terrain and the Terrarium tiles rise by about twelve metres from the southwest to the northeast corner of the building. The site grade "Koktobe Television Tower, level court on the hilltop, Almaty" lays the court level at 1090.5 m; the height of the model did not change.
+
+- [The tower from above](https://commons.wikimedia.org/wiki/File:Алматы,_телебашня_Кок-Тобе_сверху.jpg), Nikolai Bulykin, 17 June 2023, CC BY-SA 4.0, read 2026-12-24: a paved court round the building with its edges, the service road from the south, terraced slopes in the north.
+- [Copernicus DEM GLO-30](https://doi.org/10.5270/ESA-c5d3d65), © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, free licence with attribution, read 2026-12-24: 1088 to 1090 m on the open court east of the building.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-24: 1088 to 1093 m there.
+- The published planet terrain and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (zoom 14), read 2026-12-24: the slope that was replaced, and the ground at the edge of the area.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: course of the service road and of the paths.
+
+Estimates: the height of the court is good to about two metres, its edges to a few metres. The slopes between the court and the edge of the area are smooth surfaces without their terraces and walls.

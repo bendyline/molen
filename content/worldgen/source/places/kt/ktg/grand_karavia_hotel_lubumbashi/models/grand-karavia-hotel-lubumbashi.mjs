@@ -119,6 +119,21 @@ function rooms(out, a, b, pairs, detail) {
         );
       }
     }
+    // The free ends of the first and the last panel.
+    if (detail > 0)
+      for (const [u, d0, d1] of [
+        ...(i === 0 ? [[u0, 0, 0.72]] : []),
+        ...(i === pairs ? [[u1, 0.72, 0]] : []),
+      ])
+        quad4(
+          out,
+          'wall',
+          F.P(u, SOFFIT + 0.9, d0),
+          F.P(u, SOFFIT + 0.9, d1),
+          F.P(u, TOP + 0.04, d1),
+          F.P(u, TOP + 0.04, d0),
+          bright,
+        );
     // The tub under the blank panel: a trough whose rim sweeps up at both ends.
     const t0 = Math.max(0.3, u0 - 0.35),
       t1 = Math.min(F.length - 1.1, u1 + 0.35);

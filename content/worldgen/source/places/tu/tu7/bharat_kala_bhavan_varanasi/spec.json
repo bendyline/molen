@@ -6,37 +6,38 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 82.99591,
-    "latitude": 25.27143
+    "longitude": 82.9959269,
+    "latitude": 25.2715426
   },
-  "visualBrief": "Cream galleries with warm red cornices flank a projecting six-column porch. The higher centre includes a decorative balcony above the museum entrance.",
+  "visualBrief": "Two-storey museum in cream plaster with dark red eaves, bands and window hoods. An octagonal middle block carries a porch of white lotus-foot columns, a red lattice balcony with the blue-white name board, an open loggia and a raised parapet with pierced rosettes.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the photographed portico. Compass bearing is provisional.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z looks north-northwest over the basin and the garden; +X runs west-southwest along the front.",
+    "origin": "Axis of the porch, 19 m behind its columns, drive at zero"
   },
   "sourceFacts": {
-    "reportedThematicGaleries": 14
+    "storeys": 2,
+    "mappedAreaSquareMeters": 2891,
+    "porchFrontColumns": 6,
+    "galleries": 14
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://www.bhu.ac.in/Images/files/Annual%20Report%202024-25%282%29.pdf#page=110",
+    "https://www.openstreetmap.org/way/322459733",
     "https://commons.wikimedia.org/wiki/File:Bharat_Kala_Bhavan_Museum,_Banaras_Hindu_University,_Varanasi.jpg",
-    "https://mapcarta.com/W322459733",
-    "https://whc.unesco.org/en/tentativelists/6526",
-    "https://whc.unesco.org/en/list/927/maps/"
+    "https://en.wikipedia.org/wiki/Bharat_Kala_Bhavan"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      82.99591,
-      25.27143
+      82.9959269,
+      25.2715426
     ],
-    "heading": 0,
+    "heading": -2.65187,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/322459733",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W322459733 identifies the mapped museum shell. The university’s photograph establishes the entrance form. Tie that facade to the main garden and confirm all thresholds in World Explorer."
+    "note": "The walls follow the corners of way 322459733, with the middle block made symmetrical about the axis of the basin."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,142 +50,185 @@
         "errorMeters": 3,
         "surfaces": {
           "cream": {
+            "graph": "plaster_lime",
             "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.8
+            "roughness": 0.85,
+            "metallic": 0
+          },
+          "red": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Louvered window",
+            "slot": "window",
+            "roughness": 0.24,
+            "metallic": 0
           },
           "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.88
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.84
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.47,
-            "metallic": 0.15
-          },
-          "concrete": {
-            "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.86
+            "slot": "foundation",
+            "roughness": 0.88,
+            "metallic": 0
           },
           "roof": {
+            "graph": "concrete_plain",
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.79
+            "roughness": 0.92,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "cream": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "red": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.8,
+        "metallic": 0
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "Louvered window",
+        "slot": "window",
+        "roughness": 0.24,
+        "metallic": 0
+      },
+      "stone": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Wings and porch dimensions follow publicly photographed proportions. The collection, gardens and other BHU buildings are outside the modeled shell.",
-    "Native site orientation, contact and surrounding overlap remain pending."
+    "One open photograph shows the middle of the front; the wings, ends, rear and roof repeat its eaves and windows by rule.",
+    "Window spacing on the wings is estimated.",
+    "Basin, garden, chains and lamps in front of the porch are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "garden-front",
       "position": [
-        62,
-        23,
-        78
+        0,
+        1.6,
+        46.5
       ],
       "lookAt": [
-        0,
-        8,
-        5
+        1.4,
+        5.96,
+        18
       ],
-      "fov": 41
+      "fov": 36
     },
     {
-      "name": "Opposite aerial view",
+      "name": "porch-and-balcony",
       "position": [
-        -64,
-        39,
-        64
+        13,
+        3,
+        36
       ],
       "lookAt": [
         0,
-        9,
-        0
+        5.6,
+        18
       ],
-      "fov": 41
+      "fov": 38
     },
     {
-      "name": "Facade and footing",
+      "name": "whole-building-from-the-northeast",
       "position": [
-        12,
-        10,
-        41
+        -62,
+        34,
+        66
       ],
       "lookAt": [
-        0,
-        8,
-        12
+        2,
+        4,
+        2
       ],
-      "fov": 42
+      "fov": 46
+    },
+    {
+      "name": "western-wing-and-rear",
+      "position": [
+        88,
+        34,
+        -74
+      ],
+      "lookAt": [
+        14,
+        4,
+        -6
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    74,
-    23.189999997615814,
-    50.239999771118164
+    114.4000015258789,
+    13.940000176429749,
+    64.54999923706055
   ],
   "actualBounds": {
     "min": [
-      -37,
-      -0.1899999976158142,
-      -18.850000381469727
+      -56.150001525878906,
+      -1.600000023841858,
+      -40.54999923706055
     ],
     "max": [
-      37,
-      23,
-      31.389999389648438
+      58.25,
+      12.34000015258789,
+      24
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2460,
-    "vertices": 4824,
+    "triangles": 15119,
+    "vertices": 45357,
     "materials": 5,
-    "bytes": 206508,
-    "sha256": "sha256:f3fa17f72a9b84069df6ea1dabb86f79d5299dceeaa0ea58c7f40b6d4a0a17cf"
+    "bytes": 1817516,
+    "sha256": "sha256:8542e3b9d9d94266917c0a1a5cbbc554ebf2a42c2cbb05475ed009d30da699ec"
   }
 }

@@ -1,9 +1,7 @@
 # Yinchuan Drum Tower
 
-The Xingqing landmark stands in the street island between East Jiefang Street and Drum Tower Street. The model follows the retained W905045288 platform, with four communicating arches, the two east auxiliary doors, four corner kiosks and a three-tier pavilion above.
+The drum tower on the round street island where Jiefang East Street and Gulou Street cross in Yinchuan: a brick podium with four gates, four corner houses, and a timber pavilion of three storeys with crossed gables.
 
-The four passage floors meet the rendered terrain. The surrounding roundabout, pedestrian branches and park remain separate.
+`models/geometry.mjs` draws the tower from the sizes in `models/exterior-fit.json`. Those sizes were read from four open photographs through fitted cameras. The same functions draw all four detail levels.
 
-`models/geometry.mjs` and `models/exterior-fit.json` generate the master and four runtime detail levels.
-
-[Map frame](map-frame.json) · [References](reference-rights/sources.json) · [Geometry review](geometry-review.md)
+[Sources and estimates](reference-rights/open-review.md) · [Map frame](map-frame.json) · [References](reference-rights/sources.json) · [Geometry review](geometry-review.md)

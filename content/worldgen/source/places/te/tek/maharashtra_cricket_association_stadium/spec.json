@@ -11,35 +11,37 @@
     "latitude": 18.67444
   },
   "visualBrief": [
-    "Open circular cricket field with rings of blue seats",
-    "Taller covered north pavilion and contrasting south media stand",
-    "Interrupted upper seating arcs with exposed metal roof supports"
+    "An oval bowl of blue seats sunk into a slope around a green field with five pale pitches",
+    "One tall south stand of five bays on a braced steel front, with a raking upper deck",
+    "Six twin masts with stays that carry five white membrane canopies",
+    "Four floodlight masts, a low media block in the north and small tents in the northwest"
   ],
   "sourceFacts": {
-    "heightMeters": 57,
+    "heightMeters": 65.4,
     "heightEstimated": true,
-    "architectPublishedDesignCapacity": 59000,
-    "iccDescribedCapacity": 37000,
-    "currentOwnerCountApprox": 35374,
-    "approximateFieldLengthMeters": 145,
-    "publishedSiteAreaSquareMeters": 140000
+    "publishedCapacity": 42700,
+    "architect": "Hopkins Architects",
+    "opened": 2012,
+    "southStandBays": 5,
+    "mastPairs": 6,
+    "mappedOutlineSquareMeters": 40511
   },
   "actualBounds": {
     "min": [
-      -113,
-      0,
-      -117.86239624023438
+      -120.8655776977539,
+      -4,
+      -112.30587768554688
     ],
     "max": [
-      112.97740173339844,
-      57,
-      117.86239624023438
+      93.40148162841797,
+      65.41438293457031,
+      137.56532287597656
     ]
   },
   "size": [
-    225.97740173339844,
-    57,
-    235.72479248046875
+    214.26705932617188,
+    69.41438293457031,
+    249.87120056152344
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -50,12 +52,7 @@
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -65,28 +62,38 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.hopkins.co.uk/projects/sport/subrata-roy-stadium-pune/",
-    "https://cricketmaharashtra.com/wp-content/uploads/2024/09/stadium.8905cce11ba4702f7094-1.pdf#page=2",
-    "https://cricketmaharashtra.com/wp-content/uploads/2024/10/2024.10.01-MCA-INTERNATIONAL-CLUB-HOUSE-1.pdf#page=12",
-    "https://www.icc-cricket.com/news/maharashtra-cricket-association-stadium",
-    "https://www.wikidata.org/wiki/Q7631918"
+    "https://commons.wikimedia.org/wiki/File:Sahara_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Subrata_Roy_Sahara_Stadium,_view_from_the_parking_lot.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pune_Cricket_Stadium.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sahara_Stadium_Pune_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sahara_Stadium_Pune_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sahara_Stadium_Pune_Outside_view.jpg",
+    "https://commons.wikimedia.org/wiki/File:MCA_(MAHARASHTRA_CRICKET_ASSOCIATION)_international_cricket_stadium_in_Pune.jpg",
+    "https://commons.wikimedia.org/wiki/File:Crowd_at_the_A._R._Rahman_concert_in_Pune.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mca_Stadium_Pune_Under_Construntion.jpg",
+    "https://www.openstreetmap.org/relation/9080576",
+    "https://en.wikipedia.org/wiki/Maharashtra_Cricket_Association_Stadium"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       73.70667,
       18.67444
     ],
-    "heading": 3.141592653589793,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.wikidata.org/wiki/Q7631918",
-    "note": "The owner diagram fixes the pitch north–south. The designer places the Members’ Pavilion north and media facility south. Draft local +Z north and +X west."
+    "source": "https://www.openstreetmap.org/relation/9080576",
+    "note": "Plan, position and direction from OpenStreetMap relation 9080576. The model is drawn in east and south axes, so its heading is zero. The tall stand is in the south."
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 2.4
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -94,35 +101,29 @@
     "export": "buildSkyline",
     "errorMeters": 3.2,
     "surfaces": {
-      "wall": {
-        "slot": "wall",
+      "concrete": {
         "graph": "concrete_plain",
-        "metallic": 0,
-        "roughness": 0.85
-      },
-      "stone": {
         "slot": "foundation",
-        "graph": "stone_granite",
-        "metallic": 0,
-        "roughness": 0.88
+        "roughness": 0.9,
+        "metallic": 0
       },
       "cover": {
+        "graph": "membrane",
         "slot": "roof",
-        "graph": "fabric_canvas",
-        "metallic": 0,
-        "roughness": 0.73
+        "roughness": 0.7,
+        "metallic": 0
       },
-      "metal": {
-        "slot": "trim",
+      "steel": {
         "graph": "metal_painted",
-        "metallic": 0.23,
-        "roughness": 0.58
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.15
       },
       "color": {
-        "slot": "wall",
         "localRef": "palette:#ffffff",
-        "metallic": 0,
-        "roughness": 0.85
+        "slot": "wall",
+        "roughness": 0.85,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -130,35 +131,29 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "wall": {
-            "slot": "wall",
+          "concrete": {
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "stone": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.88
+            "roughness": 0.9,
+            "metallic": 0
           },
           "cover": {
+            "graph": "membrane",
             "slot": "roof",
-            "graph": "fabric_canvas",
-            "metallic": 0,
-            "roughness": 0.73
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
+          "steel": {
             "graph": "metal_painted",
-            "metallic": 0.23,
-            "roughness": 0.58
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "color": {
-            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "metallic": 0,
-            "roughness": 0.85
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
           }
         }
       },
@@ -166,35 +161,29 @@
         "export": "buildStreet",
         "errorMeters": 2.3,
         "surfaces": {
-          "wall": {
-            "slot": "wall",
+          "concrete": {
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "stone": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.88
+            "roughness": 0.9,
+            "metallic": 0
           },
           "cover": {
+            "graph": "membrane",
             "slot": "roof",
-            "graph": "fabric_canvas",
-            "metallic": 0,
-            "roughness": 0.73
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
+          "steel": {
             "graph": "metal_painted",
-            "metallic": 0.23,
-            "roughness": 0.58
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "color": {
-            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "metallic": 0,
-            "roughness": 0.85
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
           }
         }
       },
@@ -202,35 +191,29 @@
         "export": "buildCloseup",
         "errorMeters": 0,
         "surfaces": {
-          "wall": {
-            "slot": "wall",
+          "concrete": {
             "graph": "concrete_plain",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "stone": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "metallic": 0,
-            "roughness": 0.88
+            "roughness": 0.9,
+            "metallic": 0
           },
           "cover": {
+            "graph": "membrane",
             "slot": "roof",
-            "graph": "fabric_canvas",
-            "metallic": 0,
-            "roughness": 0.73
+            "roughness": 0.7,
+            "metallic": 0
           },
-          "metal": {
-            "slot": "trim",
+          "steel": {
             "graph": "metal_painted",
-            "metallic": 0.23,
-            "roughness": 0.58
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "color": {
-            "slot": "wall",
             "localRef": "palette:#ffffff",
-            "metallic": 0,
-            "roughness": 0.85
+            "slot": "wall",
+            "roughness": 0.85,
+            "metallic": 0
           }
         }
       }
@@ -239,76 +222,77 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The outside radius, stand subdivisions, light height and present canopy geometry use photo-based estimates.",
-    "The historic design capacity is distinct from the built seating diagram. Off-site club development and parking remain outside the model.",
-    "Native footprint fit, bowl axis and split-level park grade remain open."
+    "Heights are read off photographs with the mapped length of the stand as the scale and may be off by about a tenth.",
+    "Shown as built in 2012 with the small tents of 2025 on the northwestern rim. Later changes to the open stands are not covered by open photographs.",
+    "Steps of the seats are fewer and higher than the real rows. The stairs, box fronts and score screens are simplified.",
+    "The sponsor name of 2012 is left off, as in the photograph of 2018."
   ],
   "qaCameras": [
     {
-      "name": "pavilion-and-bowl",
+      "name": "south-stand-from-the-parking",
       "position": [
-        171,
-        125,
-        207
+        14,
+        6,
+        300
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -10,
+        28,
+        118
       ],
-      "fov": 52
+      "fov": 42
     },
     {
-      "name": "field-and-media",
+      "name": "south-stand-from-the-seats",
       "position": [
-        -172,
-        226,
-        -143
+        64,
+        15,
+        -28
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -26,
+        25,
+        86
       ],
-      "fov": 49
+      "fov": 66
     },
     {
-      "name": "north-pavilion",
+      "name": "bowl-from-the-south-stand",
       "position": [
-        44,
-        13,
-        141
+        -18,
+        38,
+        102
       ],
       "lookAt": [
-        3,
-        21,
-        111
+        -15,
+        2,
+        -50
       ],
-      "fov": 56
+      "fov": 62
     },
     {
-      "name": "inside-canopy",
+      "name": "whole-ground-from-the-southeast",
       "position": [
-        -52,
-        32,
-        39
+        212,
+        130,
+        214
       ],
       "lookAt": [
-        -17,
-        22,
-        100
+        -10,
+        6,
+        2
       ],
-      "fov": 51
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 10770,
-    "vertices": 21420,
-    "materials": 5,
-    "bytes": 903616,
-    "sha256": "sha256:9742a035629e24c2c3e6109797869e47a15e8d3da6a4ae423724b0d17a39c42d"
+    "triangles": 26070,
+    "vertices": 54298,
+    "materials": 4,
+    "bytes": 2270384,
+    "sha256": "sha256:34ac2df00711cfcafe764160a94bad06ed44fb24484922e5807c905f820e1716"
   }
 }

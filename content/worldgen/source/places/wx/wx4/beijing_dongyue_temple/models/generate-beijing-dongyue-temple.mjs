@@ -318,10 +318,7 @@ for (const model of authoredPlaceModels.filter(
     camera: { mode: 'fixed', ...camera },
     ...(usePortableTerrain
       ? {
-          terrain: {
-            descriptor: 'terrain-review.terrain.json',
-            heightmap: 'terrain-review.height.png',
-          },
+          terrain: model.mediumFiContext.terrain,
         }
       : {}),
     physics: { engine: 'none' },
@@ -369,6 +366,9 @@ for (const model of authoredPlaceModels.filter(
           'research-preparation.json',
           'construction-preparation.json',
           'plan-controls.json',
+          'site-levels.json',
+          'site-levels.terrain.json',
+          'site-levels.height.png',
           'native-map/dongyue-temple-controls.json',
           'reference-rights/commons-editq-originals.json',
           ...(hasTerrain

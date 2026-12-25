@@ -1,11 +1,113 @@
 {
- "id":"chennai_airport_terminal_2","title":"Chennai International Airport Terminal 2","category":"airport_terminal",
- "visualBrief":"A long undulating silver canopy frames a broad glass concourse and a rhythm of pale yellow branching columns over its public apron.",
- "axes":{"up":"+Y up","longitudinal":"+X roughly southwest along the terminal wing","front":"+Z north-northwest toward the modeled passenger drop-off","origin":"Ground at the provisional Terminal 2 address point"},
- "facts":{"phaseOneOpenedYear":2023,"phaseOnePublishedAreaSquareMeters":136295,"project":"New Integrated Terminal Building, Phase I"},
- "geographic":{"status":"draft","anchor":[80.1642,12.9821],"heading":-2.792526803,"groundModelY":0,"source":"https://www.distancesfrom.com/Terminal-2-latitude-longitude-Terminal-2-latitude-Terminal-2-longitude/LatLongHistory/14514340.aspx","note":"Address pin for Terminal 2 in Meenambakkam. The approximate long axis follows the terminal strip next to the runway and faces the public approach on its north side. Terminal steps and apron boundaries need construction-era footprint review."},
- "limitations":["The release gives Phase I total constructed area. The modeled exterior length, roof waves, mullion rhythm and supporting columns use approximate proportions from the completed facade.","Original terminal exterior only. Signage, passenger interiors, runway assets, airside equipment and future terminal phases are outside the model.","The standard-viewer terrain tile 15/23680/15192 is absent from local cache. Exact terminal footprint, apron elevations and native appearance remain pending."],
- "documents":["geometry-review.md","preview.png"],
- "preview":{"position":[272,131,265],"lookAt":[0,13,7],"fov":47},
- "cameras":[{"name":"column-apron","position":[62,9,112],"lookAt":[0,14,32],"fov":57},{"name":"long-glass-wall","position":[-183,33,131],"lookAt":[-6,14,17],"fov":46},{"name":"wave-roof","position":[164,193,-185],"lookAt":[0,14,0],"fov":45}]
+  "id": "chennai_airport_terminal_2",
+  "title": "Chennai International Airport Terminal 2",
+  "category": "airport_terminal",
+  "visualBrief": "A long terminal behind a raised forecourt. In the west a wide roof folds in two waves over the road, with a thick smooth edge and a brown boarded underside, on round columns with spread arms. In the east a lower roof with a straight front follows, and a flat raised roof covers the halls behind. The forecourt has a red edge beam on yellow V-shaped piers; orange portals stand in the dark glass front.",
+  "axes": {
+    "up": "+Y up",
+    "front": "+Z faces the town side, about 21 degrees east of south",
+    "origin": "Under the forecourt road, 22 m behind the front edge of the folded roof",
+    "longitudinal": "+X runs along the front toward Terminal 1"
+  },
+  "facts": {
+    "phaseOneOpenedYear": 2023,
+    "phaseOnePublishedAreaSquareMeters": 136295,
+    "project": "New Integrated Terminal Building, Phase I",
+    "lengthMetersMapped": 323,
+    "depthMetersMapped": 174,
+    "roofTopMetersEstimated": 27.8,
+    "forecourtHeightMetersEstimated": 8.2
+  },
+  "geographic": {
+    "status": "preview",
+    "anchor": [
+      80.1642,
+      12.9821
+    ],
+    "heading": 0.3694,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/1061239870",
+    "note": "The long front of OpenStreetMap way 1061239870 runs 21 degrees north of east; the road and the town lie south of it."
+  },
+  "limitations": [
+    "Heights were solved from one photograph of 2025 with the mapped outline and the even pier spacing as scale; expect about 10 percent of error, since the camera data are not known.",
+    "No open photograph shows the west end, the apron side or the roof from above. The west end repeats the east end; the apron side is plain glass with the mapped gate stubs.",
+    "The jet bridges, the white tent roofs before the terminal, the footbridges and the slip roads stay with the map. Signs are left out.",
+    "The orange portals repeat along the front in the rhythm seen at its eastern end."
+  ],
+  "documents": [
+    "geometry-review.md",
+    "preview.png"
+  ],
+  "preview": {
+    "position": [
+      178,
+      17,
+      84
+    ],
+    "lookAt": [
+      72,
+      15,
+      -20
+    ],
+    "fov": 52
+  },
+  "cameras": [
+    {
+      "name": "folded-roof-from-the-car-park",
+      "position": [
+        178,
+        17,
+        84
+      ],
+      "lookAt": [
+        72,
+        15,
+        -20
+      ],
+      "fov": 52
+    },
+    {
+      "name": "under-the-roof",
+      "position": [
+        24,
+        9.9,
+        4
+      ],
+      "lookAt": [
+        74,
+        12.6,
+        -9
+      ],
+      "fov": 66
+    },
+    {
+      "name": "folded-edge-and-yellow-piers",
+      "position": [
+        118,
+        2,
+        58
+      ],
+      "lookAt": [
+        72,
+        10,
+        -4
+      ],
+      "fov": 55
+    },
+    {
+      "name": "whole-terminal",
+      "position": [
+        215,
+        130,
+        185
+      ],
+      "lookAt": [
+        42,
+        6,
+        -55
+      ],
+      "fov": 46
+    }
+  ]
 }

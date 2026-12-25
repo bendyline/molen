@@ -6,40 +6,50 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 45.33745556,
-    "latitude": 2.03735
+    "longitude": 45.33748927,
+    "latitude": 2.03743121
   },
-  "visualBrief": "Restored curved pink-and-white theatre with a blue-grey vertical window band, yellow foyer supports and a low blue-and-white entrance canopy above a shallow platform.",
+  "visualBrief": "A white auditorium box raised on ochre columns. Its front board carries a field of narrow vertical fins over blue name signs; the seating rake falls as a sloping parapet along both flanks, with blue-grey pierced screens under a flat roof. A plain white stage tower stands behind, and a long canopy with a pale blue edge covers a blue striped fence along the forecourt.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Local +Z faces the photographed public forecourt and projecting entrance, with a provisional yaw. The newer Commons map point accompanies the named OSM relation and supersedes the distant older Wikidata coordinates for this draft."
+    "origin": "Middle of the mapped auditorium block, at forecourt level",
+    "note": "+X runs along the front, +Z faces the forecourt in the south-southeast; the stage tower is on -Z."
   },
   "sourceFacts": {
     "opened": 1967,
-    "reopened": 2020,
-    "recentPhotoYear": 2023
+    "rebuiltAndReopened": 2020,
+    "stateShown": "After rebuilding, December 2023",
+    "mappedAuditoriumMeters": [
+      31.2,
+      28.8
+    ],
+    "mappedStageBlockMeters": [
+      23,
+      14.6
+    ],
+    "estimatedRoofHeightMeters": 13.2,
+    "estimatedStageTowerHeightMeters": 21.7
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://revenuedirectorate.gov.so/sites/default/files/gbb-uploads/2023000360SOMeng003_Fiscal%20Pulse%20.pdf#page=7",
-    "https://unsom.unmissions.org/en/somalia%E2%80%99s-national-theatre-rebuilt-renovated-and-helping-renew-rich-cultural-sector",
-    "https://www.fmprc.gov.cn/mfa_eng/xw/zwbd/202507/t20250718_11672879.html",
     "https://commons.wikimedia.org/wiki/File:National_Theatre_of_Somalia.jpg",
-    "https://commons.wikimedia.org/wiki/Category:National_Theatre_of_Somalia"
+    "https://www.openstreetmap.org/relation/18919635",
+    "https://www.openstreetmap.org/way/1015399548",
+    "https://unsom.unmissions.org/en/somalia%E2%80%99s-national-theatre-rebuilt-renovated-and-helping-renew-rich-cultural-sector",
+    "https://www.fmprc.gov.cn/mfa_eng/xw/zwbd/202507/t20250718_11672879.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      45.33745556,
-      2.03735
+      45.33748927,
+      2.03743121
     ],
-    "heading": 0.28,
+    "heading": 0.4782,
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/Category:National_Theatre_of_Somalia",
+    "source": "https://www.openstreetmap.org/relation/18919635",
     "sourceDocument": "site-reference.json",
-    "note": "Local +Z faces the photographed public forecourt and projecting entrance, with a provisional yaw. The newer Commons map point accompanies the named OSM relation and supersedes the distant older Wikidata coordinates for this draft. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Center, size and direction from the two outlines of OpenStreetMap relation 18919635; the open photograph of December 2023 shows the stage tower behind the far end of the left flank, which fixes the front as the south-southeast side."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -50,33 +60,32 @@
       "wall": {
         "graph": "plaster_lime",
         "slot": "wall",
-        "roughness": 0.89,
+        "roughness": 0.88,
         "metallic": 0
       },
       "base": {
-        "graph": "stone_limestone",
+        "graph": "concrete_plain",
         "slot": "foundation",
-        "roughness": 0.93,
+        "roughness": 0.92,
         "metallic": 0
       },
-      "canopy": {
-        "graph": "metal_painted",
+      "roof": {
+        "graph": "membrane",
         "slot": "roof",
-        "roughness": 0.71,
-        "metallic": 0.14
+        "roughness": 0.88,
+        "metallic": 0
       },
       "trim": {
-        "graph": "concrete_plain",
+        "graph": "metal_painted",
         "slot": "trim",
-        "roughness": 0.84,
-        "metallic": 0
+        "roughness": 0.62,
+        "metallic": 0.05
       },
-      "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "blue-grey theatre glazing",
+      "screen": {
+        "graph": "terracotta_screen",
         "slot": "window",
-        "roughness": 0.27,
-        "metallic": 0.19
+        "roughness": 0.86,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -87,33 +96,32 @@
           "wall": {
             "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.89,
+            "roughness": 0.88,
             "metallic": 0
           },
           "base": {
-            "graph": "stone_limestone",
+            "graph": "concrete_plain",
             "slot": "foundation",
-            "roughness": 0.93,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "canopy": {
-            "graph": "metal_painted",
+          "roof": {
+            "graph": "membrane",
             "slot": "roof",
-            "roughness": 0.71,
-            "metallic": 0.14
+            "roughness": 0.88,
+            "metallic": 0
           },
           "trim": {
-            "graph": "concrete_plain",
+            "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.84,
-            "metallic": 0
+            "roughness": 0.62,
+            "metallic": 0.05
           },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "blue-grey theatre glazing",
+          "screen": {
+            "graph": "terracotta_screen",
             "slot": "window",
-            "roughness": 0.27,
-            "metallic": 0.19
+            "roughness": 0.86,
+            "metallic": 0
           }
         }
       }
@@ -122,68 +130,83 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Heights come from the perspective of one photograph, scaled by the mapped width of the auditorium; they may be off by about half a meter.",
+    "The right flank repeats the photographed left one. The rear, the ground floor behind the columns and the gallery that runs back on the left are generic.",
+    "The Arabic sign is a blank board."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "forecourt-corner-like-the-photograph",
       "position": [
-        81,
-        39,
-        124
+        -29,
+        2.4,
+        30
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -6,
+        8.2,
+        5
       ],
-      "fov": 45
+      "fov": 54
     },
     {
-      "name": "reverse-overview",
+      "name": "front-with-fins-and-foyer",
       "position": [
-        -93,
-        49,
-        -107
+        18,
+        16,
+        62
       ],
       "lookAt": [
-        0,
-        12,
-        0
+        -6,
+        7,
+        4
       ],
-      "fov": 45
+      "fov": 42
     },
     {
-      "name": "close-detail",
+      "name": "flank-with-rake-and-stage-tower",
       "position": [
-        26,
-        8.4,
-        55
+        -66,
+        24,
+        10
       ],
       "lookAt": [
-        0,
-        11,
-        18
+        -4,
+        8,
+        -6
       ],
-      "fov": 45
+      "fov": 42
+    },
+    {
+      "name": "rear-of-the-stage-tower",
+      "position": [
+        40,
+        30,
+        -72
+      ],
+      "lookAt": [
+        -2,
+        7,
+        -8
+      ],
+      "fov": 42
     }
   ],
   "size": [
-    73.5999984741211,
-    22.969999313354492,
-    60.25
+    54.77000045776367,
+    25.90000057220459,
+    44.88999938964844
   ],
   "actualBounds": {
     "min": [
-      -36.79999923706055,
-      0,
-      -24.799999237060547
+      -38.75,
+      -4.199999809265137,
+      -30.149999618530273
     ],
     "max": [
-      36.79999923706055,
-      22.969999313354492,
-      35.45000076293945
+      16.020000457763672,
+      21.700000762939453,
+      14.739999771118164
     ]
   },
   "sharedSurfaces": [
@@ -193,26 +216,31 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.terracotta_screen",
+      "slot": "window",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1092,
-    "vertices": 2136,
+    "triangles": 6288,
+    "vertices": 12320,
     "materials": 5,
-    "bytes": 93252,
-    "sha256": "sha256:817594e831c5d3ef8809bd4a38e8897555c17470dd10d2343f6ccd3dc139f249"
+    "bytes": 522340,
+    "sha256": "sha256:f994505b1c0e08c065122bd0689ec031bb07527ee83e59773047d58e353b83e2"
   }
 }

@@ -19,6 +19,10 @@ Published facts from [Brisbane Powerhouse, English Wikipedia](https://en.wikiped
 - Building parts [13860890](https://www.openstreetmap.org/way/13860890), [819655565](https://www.openstreetmap.org/way/819655565), [819655566](https://www.openstreetmap.org/way/819655566), [819655567](https://www.openstreetmap.org/way/819655567), [819655570](https://www.openstreetmap.org/way/819655570), [833368395](https://www.openstreetmap.org/way/833368395), [833368396](https://www.openstreetmap.org/way/833368396) and [833368397](https://www.openstreetmap.org/way/833368397), ODbL 1.0. Wings, land wall with its cross walls, stage box, entrance tower and canopy.
 - [Geoscience Australia 5 m elevation model from lidar](https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer), CC BY 4.0 (Commonwealth of Australia, Geoscience Australia). Read 2026-12-24. Ground 3.0 m on the river walk, 3.3 m on the forecourt, 6 m on the street beside the white wing.
 
+## Ground
+
+The site grade "Brisbane Powerhouse, river walk and grounds" takes its shape from the Geoscience Australia elevation model (river walk 3.0 to 3.2 m, forecourt 3.3 to 4 m, ground northeast of the white wing 5 to 6.3 m, river -0.1 to 0 m). The river is drawn 2.15 m above sea level at this place, so ground and model are raised by 2 m together. The river bed in the grade (0.5 m) is an estimate to keep it under the drawn water; no depths were read. Read on 2026-12-24.
+
 ## Estimates
 
 - Heights: the photograph of 2005 was measured with the mapped length of the front (nine equal bays) as its scale, and the photograph of the entrance with the mapped size of the tower. Both give the step in the land wall at the same place, 1.7 m beside the middle; their heights differ by up to 1.5 m, and the model takes the middle.

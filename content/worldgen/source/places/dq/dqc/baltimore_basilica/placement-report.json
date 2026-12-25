@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.baltimore_basilica",
-  "inputHash": "sha256:8e375eeb50dee18bc44e60516b0aac78894a5d81bf191efe63eb514b794a2c18",
-  "sourceHash": "sha256:3fc09fa041496ec15fe8bf62385df928b4dfbccd158aead593f280c27c1cb242",
-  "runtimeHash": "sha256:59d644affa76d4674dc6da1e81afdc95a0c57259b9679d7feb5d75af9e585152",
+  "inputHash": "sha256:a8e15cad5f56ce7cc3730f85ac8cc7e5557b97657c14aa536931931645e1268d",
+  "sourceHash": "sha256:f6e6fec11a542f784207683e4c63eaab647058d33cc265cb3853e9051f40a9e8",
+  "runtimeHash": "sha256:1b8fe0f330b346d34e8999d20a01707c8f68465c9affa7f7ceb4ee5278ec9d39",
   "placementHash": "sha256:5abaf2de541e1f6fc09a469f49df4a068432605f060491121cc98dc5d3ad503b",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "baltimore-basilica",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -20,23 +20,23 @@
     "baseElevation": 34.6,
     "groundAtAnchor": 34.83,
     "siteGrades": [],
-    "planM2": 2582,
+    "planM2": 2549,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.907,
-      "modelOutsideMapped": 0.09,
-      "centroidOffsetM": 1,
+      "overlapIoU": 0.922,
+      "modelOutsideMapped": 0.08,
+      "centroidOffsetM": 0.6,
       "buildings": [
         {
           "osm": "way/337697161",
           "id": 35184709785993,
-          "areaM2": 2348,
+          "areaM2": 2350,
           "covered": 1
         },
         {
           "osm": "way/1014414329",
           "id": 35185386503161,
-          "areaM2": 289,
+          "areaM2": 290,
           "covered": 1
         }
       ]
@@ -51,25 +51,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.08,
-      "gapP95": 1.19,
-      "gapMax": 1.59,
-      "zeroMin": -0.27,
-      "zeroP50": 1.32,
-      "zeroMax": 3.52,
-      "floatingRimShare": 0.29
+      "gapP50": -2.19,
+      "gapP95": -0.32,
+      "gapMax": -0.06,
+      "zeroMin": -0.33,
+      "zeroP50": 1.41,
+      "zeroMax": 3.54,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 34.39,
       "groundAtAnchor": 34.79,
-      "gapP50": -0.3,
-      "gapMax": 1.13,
+      "gapP50": -3.15,
+      "gapMax": -0.14,
       "zeroMin": -0.65,
-      "zeroP50": 0.44,
-      "zeroMax": 3.44,
-      "floatingRimShare": 0.04
+      "zeroP50": 0.45,
+      "zeroMax": 3.46,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The church and the rear building joined to it lie on way 337697161, with the dome over way 1014414329 (overlap 0.91, centers 1.0 m apart); both now go, and the houses north of it and across the streets stay. The portico faces Cathedral Street on the west. The ground falls to the rear, and the footings do not follow it far enough on the planet terrain: the south side and the arms at the crossing end 0.4 to 1.3 m above it over about 85 m, and beside the portico small parts hang 1.2 to 1.6 m. On the regional terrain only those small parts do, by up to 1.1 m, and the walls touch the ground within 0.3 m. The south and rear footings need another 1.6 m."
+  "notes": "The model covers the mapped church and dome completely, overlap 0.922; only the portico steps and cornices pass the outline, and the steps stop short of the mapped walk along Cathedral Street. Both mapped pieces go, all neighbors stay. The foot ends below the drawn ground along the whole rim, by at least 0.06 m on the planet terrain and 0.14 m on the regional one, tightest at the lower rear house; the gap of 0.22 m that stood at its northeast corner is closed."
 }

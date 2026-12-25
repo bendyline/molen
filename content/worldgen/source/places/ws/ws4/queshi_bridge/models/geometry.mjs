@@ -1,4 +1,7 @@
-/** Original model of the 906-meter Queshi cable-stayed main unit. */
+/**
+ * The 906-meter main unit of the Queshi cable-stayed bridge. The spans, the height of the pylons and
+ * the clearance are published; the pylons, stays, girder and piers follow openly licensed photographs.
+ */
 import {
   beam,
   beamPath,
@@ -18,14 +21,17 @@ export const surfaces = {
     roughness: 0.92,
   },
 };
-const white = rgb('d5d5cf');
-const concrete = rgb('aeb2ac');
+const white = rgb('d9d9d3');
+const concrete = rgb('b4b7b2');
+const weathered = rgb('838985');
 const dark = rgb('575a5a');
-const deck = rgb('546769');
+const deck = rgb('3f5a57');
 const laneWhite = rgb('d2d1c7');
-const cable = rgb('d2ab57');
-const rail = rgb('8e493d');
-const boot = rgb('98543a');
+const cable = rgb('dcb46a');
+const sleeve = rgb('e0a52f');
+const rail = rgb('a4382f');
+const boot = rgb('b23a3a');
+const letters = rgb('b5282a');
 const lamp = rgb('929d9f');
 export const roadY = (distance) => 41.8 - 4.8 * Math.pow(distance / 453, 2);
 export const southJoin = 462.25;
@@ -50,33 +56,56 @@ function pavementMark(out, lane, width, begin, end, color, y) {
   );
 }
 
+/** Two edge girders of dark green steel with cross beams under a thin slab. */
+function girders(out, z, detail) {
+  const path = (x, down) => z.map((v) => bridgePoint(x, roadY(v) - down, v));
+  beamPath(out, 'metal', path(0, 0.36), 30.35, 0.45, deck);
+  for (const x of [-13.7, 13.7]) beamPath(out, 'metal', path(x, 1.72), 0.9, 2.3, deck);
+  const count = detail > 2 ? 80 : 40;
+  for (let i = 0; i <= count; i++) {
+    const v = -358.6 + (717.2 * i) / count;
+    const y = roadY(v) - 0.55;
+    bridgeBox(out, 'metal', [-13.3, y - 1.45, v - 0.28], [13.3, y, v + 0.28], deck);
+  }
+}
+
+/** Side-span pier: two columns on a red pile cap, tied near the top; the last one is stouter and
+ * carries a head for the joint with the approach. */
+function pier(out, v, detail) {
+  const last = Math.abs(v) > 430;
+  const top = roadY(v) - (detail < 2 ? 2.85 : 2.8);
+  const [half, deep] = last ? [2.4, 2.2] : [1.9, 1.9];
+  for (const x of [-10.2, 10.2])
+    bridgeBox(out, 'concrete', [x - half, 1.4, v - deep], [x + half, top, v + deep], concrete);
+  if (!detail) return;
+  if (last)
+    bridgeBox(out, 'concrete', [-13.4, top - 2.1, v - 2.5], [13.4, top + 0.02, v + 2.5], concrete);
+  else bridgeBox(out, 'concrete', [-8.4, top - 6.6, v - 1.4], [8.4, top - 3.8, v + 1.4], concrete);
+  bridgeBox(out, 'concrete', [-14.4, -0.6, v - 3.6], [14.4, 1.6, v + 3.6], boot);
+}
+
 function base(out, detail) {
   const z = detail
     ? [-453, -406, -359, -259, -125, 0, 125, 259, 359, 406, 453, southJoin]
     : [-453, -359, 0, 359, 453, southJoin];
-  beamPath(
-    out,
+  // steel over the main and the first side spans, concrete over the short outer spans
+  const [steelPart, outer] = [z.filter((v) => Math.abs(v) <= 359), z.filter((v) => v >= 359)];
+  const whole = (part, slot, color) =>
+    beamPath(
+      out,
+      slot,
+      part.map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
+      30.35,
+      2.75,
+      color,
+    );
+  if (detail < 2) whole(steelPart, 'metal', deck);
+  else girders(out, steelPart, detail);
+  whole(outer, 'concrete', weathered);
+  whole(
+    z.filter((v) => v <= -359),
     'concrete',
-    z.filter((v) => v <= -359).map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
-    30.35,
-    2.75,
-    concrete,
-  );
-  beamPath(
-    out,
-    'metal',
-    z.filter((v) => v >= -359 && v <= 359).map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
-    30.35,
-    2.75,
-    deck,
-  );
-  beamPath(
-    out,
-    'concrete',
-    z.filter((v) => v >= 359).map((v) => bridgePoint(0, roadY(v) - 1.51, v)),
-    30.35,
-    2.75,
-    concrete,
+    weathered,
   );
   beamPath(
     out,
@@ -86,26 +115,7 @@ function base(out, detail) {
     0.22,
     dark,
   );
-  for (const side of [-1, 1]) {
-    for (const p of [359, 406, 453]) {
-      const v = side * p;
-      bridgeBox(
-        out,
-        'concrete',
-        [-10.2, roadY(v) - 4.12, v - 2.0],
-        [10.2, roadY(v) - 2.18, v + 2.0],
-        concrete,
-      );
-      for (const x of [-6.8, 6.8])
-        bridgeBox(
-          out,
-          'concrete',
-          [x - 2.08, -0.6, v - 2.15],
-          [x + 2.08, roadY(v) - 4.0, v + 2.15],
-          concrete,
-        );
-    }
-  }
+  for (const side of [-1, 1]) for (const p of [359, 406, 453]) pier(out, side * p, detail);
   if (detail) {
     for (const x of [-14.7, 14.7]) {
       beamPath(
@@ -193,72 +203,114 @@ function base(out, detail) {
   }
 }
 
+/** Half widths of a pylon across the bridge: outer and inner face of the leg, length along it. */
+const legs = {
+  lower: [
+    [3, 17.6, 9.6, 8.2],
+    [33.6, 21.4, 14.6, 8],
+    [40.4, 21.4, 13.9, 7.6],
+  ],
+  upper: [
+    [40.4, 20.1, 14.1, 7.2],
+    [84, 13.1, 8.3, 6.6],
+    [131, 6.3, 0, 6],
+  ],
+};
+const outerFace = (y) => {
+  const [, low, high] = legs.upper;
+  const [a, b] = y < low[0] ? [legs.upper[0], low] : [low, high];
+  return a[1] + ((b[1] - a[1]) * (y - a[0])) / (b[0] - a[0]);
+};
+
 function tower(out, z, detail) {
-  for (const sign of [-1, 1]) {
-    const crown = [
-      [7.62, -0.7, 8.28, 8.3],
-      [10.6, 17.6, 7.23, 7.4],
-      [18.65, 40.5, 6.58, 7.11],
-      [14.76, 72.43, 5.93, 6.81],
-      [6.1, 114.1, 5.21, 6.21],
-      [2.56, 139.0, 5.18, 6.01],
-      [2.21, 148, 4.49, 5.82],
-    ];
-    const rows = detail
-      ? crown
-      : crown.filter((_, index) => index !== 1 && index !== 3 && index !== 5);
-    const rings = rows.map(([x, y, w, d]) =>
-      chamferedRectangle(sign * x, y, z, w, d, 0.58).map(([cross, y, along]) =>
-        bridgePoint(cross, y, along),
-      ),
-    );
-    loft(out, 'concrete', rings, white);
-    bridgeBox(
-      out,
-      'concrete',
-      [sign * 7.62 - 4.72, -0.63, z - 5.27],
-      [sign * 7.62 + 4.72, 3.43, z + 5.27],
-      boot,
-    );
-  }
-  beam(
+  const point = (cross, y, along) => bridgePoint(cross, y, along);
+  for (const sign of [-1, 1])
+    for (const all of [legs.lower, legs.upper]) {
+      const rows = detail ? all : [all[0], all[2]];
+      const rings = rows.map(([y, outer, inner, d]) =>
+        chamferedRectangle(
+          (sign * (outer + inner)) / 2,
+          y,
+          z,
+          outer - inner,
+          d,
+          detail ? 0.7 : 0.4,
+        ).map((corner) => point(...corner)),
+      );
+      loft(out, 'concrete', rings, white);
+    }
+  // solid head above the slot, with a slight taper
+  loft(
     out,
     'concrete',
-    bridgePoint(-17.8, 36.32, z),
-    bridgePoint(17.8, 36.32, z),
-    7.89,
-    4.37,
-    concrete,
+    [
+      [129.4, 6.53, 6.02],
+      [148, 3.9, 5.6],
+    ].map(([y, half, d]) =>
+      chamferedRectangle(0, y, z, half * 2, d, detail ? 0.7 : 0.4).map((corner) =>
+        point(...corner),
+      ),
+    ),
+    white,
   );
-  bridgeBox(out, 'concrete', [-13.7, 83.4, z - 2.3], [13.7, 87.8, z + 2.3], white);
-  bridgeBox(out, 'concrete', [-4.9, 135.3, z - 3.08], [4.9, 147.25, z + 3.08], white);
+  // cross beam below the deck, haunched into the legs
+  bridgeBox(out, 'concrete', [-15.4, 30.9, z - 3.1], [15.4, 37.1, z + 3.1], white);
+  bridgeBox(out, 'concrete', [-9.6, 82.6, z - 1.7], [9.6, 89, z + 1.7], white);
+  // red pile cap with a plinth under each leg
+  if (detail) {
+    loft(
+      out,
+      'concrete',
+      [-0.63, 2.7].map((y) => chamferedRectangle(0, y, z, 45, 17, 3.4).map((c) => point(...c))),
+      boot,
+    );
+    for (const sign of [-1, 1])
+      bridgeBox(
+        out,
+        'concrete',
+        [sign * 13.6 - 5.2, 2.6, z - 5.3],
+        [sign * 13.6 + 5.2, 4.1, z + 5.3],
+        boot,
+      );
+  } else bridgeBox(out, 'concrete', [-22.5, -0.63, z - 8.5], [22.5, 2.7, z + 8.5], boot);
+  if (detail < 3) return;
+  // the painted name on the tie, as six red blocks on both faces
+  for (const side of [-1, 1])
+    for (let i = 0; i < 6; i++) {
+      const x = -6.2 + i * 2.48;
+      const face = z + side * 1.72;
+      bridgeBox(
+        out,
+        'metal',
+        [x - 0.8, 84.9, Math.min(face, face + side * 0.05)],
+        [x + 0.8, 87.2, Math.max(face, face + side * 0.05)],
+        letters,
+      );
+    }
 }
 
 function stays(out, detail) {
-  const n = [3, 7, 11, 15][detail];
-  for (const end of [-1, 1]) {
-    const z = 259 * end;
-    for (const bank of [-1, 1]) {
-      for (const direction of [-1, 1]) {
-        const length = direction === 1 ? 238 : 181;
+  const n = [3, 8, 14, 20][detail];
+  for (const tower of [-259, 259])
+    for (const bank of [-1, 1])
+      for (const toward of [-1, 1]) {
+        // the main span carries longer stays than the side spans
+        const main = Math.sign(tower) !== toward;
+        const reach = main ? 244 : 186;
         for (let i = 0; i < n; i++) {
           const t = i / (n - 1);
-          const dst = z - end * direction * (32 + length * 0.85 * t);
-          const topY = 97.2 + t * 47.4;
-          const x = bank * (10.55 - 8.05 * t);
-          beam(
-            out,
-            'metal',
-            bridgePoint(x, topY, z + end * direction * 0.98),
-            bridgePoint(bank * 14.82, roadY(dst) + 0.35, dst),
-            detail ? 0.21 : 0.4,
-            0.23,
-            cable,
-          );
+          const foot = tower + toward * (14 + (reach - 14) * t);
+          const top = 95 + 47.5 * t ** 0.92;
+          const head = bridgePoint(bank * (outerFace(top) - 1.9), top, tower + toward * 2.9);
+          const low = bridgePoint(bank * 14.2, roadY(foot) + 0.2, foot);
+          beam(out, 'metal', head, low, detail ? 0.2 : 0.4, 0.22, cable);
+          if (detail < 3) continue;
+          // yellow sleeve at the deck anchor
+          const share = 4.2 / Math.hypot(...head.map((value, axis) => value - low[axis]));
+          const end = low.map((value, axis) => value + (head[axis] - value) * share);
+          beam(out, 'metal', low, end, 0.42, 0.42, sleeve);
         }
       }
-    }
-  }
 }
 
 function buildBridge(out, detail) {

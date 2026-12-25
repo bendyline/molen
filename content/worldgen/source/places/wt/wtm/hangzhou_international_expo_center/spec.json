@@ -9,7 +9,7 @@
     "longitude": 120.23442,
     "latitude": 30.23179
   },
-  "visualBrief": "The original 2016 exposition complex, with a single perforated silver ribbon across two elevated gardens and sand-colored backswept office wings.",
+  "visualBrief": "The original 2016 exposition complex: a wide podium with two storeys of slender cream columns before dark glass, a planted roof at 44 m, a silver ribbon that rises and dips over the gardens on white arches and falls over the south front, a glass dome under its round opening, and four wings with banded walls and tan sail-shaped roofs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -43,7 +43,7 @@
     "https://www.openstreetmap.org/way/1016020304"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       120.23442,
       30.23179
@@ -68,13 +68,13 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.28,
-            "roughness": 0.61
+            "metallic": 0.12,
+            "roughness": 0.58
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.22,
+            "metallic": 0.1,
             "roughness": 0.65
           },
           "deck": {
@@ -98,7 +98,7 @@
           "bronze": {
             "graph": "metal_bronze_cast",
             "slot": "trim",
-            "metallic": 0.27,
+            "metallic": 0.2,
             "roughness": 0.76
           }
         }
@@ -110,13 +110,13 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.28,
-            "roughness": 0.61
+            "metallic": 0.12,
+            "roughness": 0.58
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.22,
+            "metallic": 0.1,
             "roughness": 0.65
           },
           "deck": {
@@ -140,7 +140,7 @@
           "bronze": {
             "graph": "metal_bronze_cast",
             "slot": "trim",
-            "metallic": 0.27,
+            "metallic": 0.2,
             "roughness": 0.76
           }
         }
@@ -152,13 +152,13 @@
           "roof": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.28,
-            "roughness": 0.61
+            "metallic": 0.12,
+            "roughness": 0.58
           },
           "frame": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.22,
+            "metallic": 0.1,
             "roughness": 0.65
           },
           "deck": {
@@ -182,7 +182,7 @@
           "bronze": {
             "graph": "metal_bronze_cast",
             "slot": "trim",
-            "metallic": 0.27,
+            "metallic": 0.2,
             "roughness": 0.76
           }
         }
@@ -192,13 +192,13 @@
       "roof": {
         "graph": "metal_painted",
         "slot": "roof",
-        "metallic": 0.28,
-        "roughness": 0.61
+        "metallic": 0.12,
+        "roughness": 0.58
       },
       "frame": {
         "graph": "metal_painted",
         "slot": "trim",
-        "metallic": 0.22,
+        "metallic": 0.1,
         "roughness": 0.65
       },
       "deck": {
@@ -222,57 +222,71 @@
       "bronze": {
         "graph": "metal_bronze_cast",
         "slot": "trim",
-        "metallic": 0.27,
+        "metallic": 0.2,
         "roughness": 0.76
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Original 2016 public exterior and its integral roof planting and venue wings. Roof shape, support details, mullions and individual planting groups are exterior approximations.",
-    "The 44 m roof terrace and the reported tallest wing height are public controls. The remaining roof profile and portico footing heights reflect visual and native terrain fitting."
+    "Original 2016 public exterior with its roof planting, office wings and portico. The phase 2 halls and the separate pavilion at the southeast are not part of it.",
+    "Wing heights, ribbon profile, arches and gallery rows are measured in photographs to about 3 m. The east side repeats the west side, and the south storey east of the ribbon is a plain estimate, because no open photograph shows them close."
   ],
   "qaCameras": [
     {
-      "name": "long-expo-frontage",
+      "name": "west-galleries",
       "position": [
-        215,
-        86,
-        244
+        -560,
+        70,
+        150
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        -150,
+        32,
+        -30
       ],
-      "fov": 48
+      "fov": 44
     },
     {
-      "name": "front-bays",
+      "name": "northwest-corner",
       "position": [
-        59,
-        7,
-        131
+        -430,
+        12,
+        -262
       ],
       "lookAt": [
-        0,
-        22,
-        20
+        -215,
+        44,
+        -95
       ],
-      "fov": 61
+      "fov": 52
     },
     {
-      "name": "roof-garden-and-skylights",
+      "name": "portico",
       "position": [
-        -121,
-        188,
-        -149
+        -262,
+        9,
+        214
       ],
       "lookAt": [
-        0,
-        18,
-        0
+        -203,
+        20,
+        80
+      ],
+      "fov": 56
+    },
+    {
+      "name": "roof-garden-and-ribbon",
+      "position": [
+        -330,
+        175,
+        -215
+      ],
+      "lookAt": [
+        -120,
+        40,
+        -10
       ],
       "fov": 50
     }
@@ -281,18 +295,18 @@
     "optimize": false
   },
   "size": [
-    473.0056457519531,
+    476.80799865722656,
     105.34999704360962,
-    345.0649871826172
+    344.25498962402344
   ],
   "actualBounds": {
     "min": [
       -280.00799560546875,
       -5.400000095367432,
-      -171.14999389648438
+      -170.33999633789062
     ],
     "max": [
-      192.99765014648438,
+      196.8000030517578,
       99.94999694824219,
       173.9149932861328
     ]
@@ -325,10 +339,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9329,
-    "vertices": 19195,
+    "triangles": 13392,
+    "vertices": 29804,
     "materials": 6,
-    "bytes": 806756,
-    "sha256": "sha256:ca3faef19f357d92a1dc62ac77920636a47279a7d70191a3c0a4c6f2f6f4021a"
+    "bytes": 1237440,
+    "sha256": "sha256:6365a8cb36722e7134800f84a28f4fb23dab3efb707737732a0f2c046bfba87c"
   }
 }

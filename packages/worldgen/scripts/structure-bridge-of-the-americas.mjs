@@ -51,9 +51,39 @@ const center = (x) => {
   const z = section(x);
   return (z[0] + z[1]) / 2;
 };
-const endRatio = (x) =>
-  Math.min(1, Math.max(0, (Math.abs(x) - 180) / ((x < 0 ? -minX : maxX) - 180)));
-const deckY = (x) => -30 * endRatio(x) * endRatio(x);
+// The end faces of the mapped outline: its corners west and east, from one side to the other.
+const endFace = (s) =>
+  plan.outline
+    .filter((p) => (s < 0 ? p[0] < minX + 2 : p[0] > maxX - 2))
+    .sort((a, b) => a[1] - b[1]);
+const endX = (s, z) => {
+  const face = endFace(s),
+    i = Math.max(
+      1,
+      face.findIndex((p) => p[1] >= z),
+    ),
+    [a, b] = [face[i - 1], face[i]];
+  return a[0] + ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]);
+};
+const fullWidth = [
+  Math.max(...endFace(-1).map((p) => p[0])),
+  Math.min(...endFace(1).map((p) => p[0])),
+];
+// The deck ends lie at the height to which the viewer leads the joining roads (36.35 m in the west,
+// 23.55 m in the east, 1.4 and 1.3 m above the drawn ground at the mapped abutments), with the
+// deck at midspan 66.1 m above the sea. A lower end pulls the road into the ground. Level over the
+// channel, then a crest curve and one straight grade a side.
+const endDrop = { west: 29.78, east: 42.58 },
+  crestStart = 130,
+  crestLength = 150;
+const deckY = (x) => {
+  const reach = x < 0 ? -minX : maxX,
+    run = Math.max(0, Math.abs(x) - crestStart),
+    grade = (x < 0 ? endDrop.west : endDrop.east) / (reach - crestStart - crestLength / 2);
+  return run < crestLength
+    ? (-grade * run * run) / (2 * crestLength)
+    : -grade * (run - crestLength / 2);
+};
 const p = (x, y, z) => [x, y, center(x) + z];
 const mainTop = (x) => 54 - 54 * (x / 172) * (x / 172),
   mainBottom = (x) => 34 - 64 * (x / 172) * (x / 172);
@@ -102,6 +132,24 @@ function deck(o, d) {
     ]);
   }
   loft(o, 'concrete', rings, colors.concrete);
+  // The mapped end faces are a little askew. The road runs out to them; the rails stop where the
+  // deck has its full width, or they would close the road at its end.
+  for (const s of [-1, 1]) {
+    const full = s < 0 ? fullWidth[0] : fullWidth[1],
+      [a, b] = section(full),
+      edge = [
+        [full, a + 0.9],
+        [endX(s, a + 0.9), a + 0.9],
+        [endX(s, b - 0.9), b - 0.9],
+        [full, b - 0.9],
+      ];
+    Q(
+      o,
+      'road',
+      edge.map(([x, z]) => [x, deckY(x) + 0.025, z]),
+      [0, 1, 0],
+    );
+  }
   for (let i = 1; i < xs.length; i++) {
     const x0 = xs[i - 1],
       x1 = xs[i],
@@ -109,6 +157,7 @@ function deck(o, d) {
       b = section(x1),
       y0 = deckY(x0) + 0.025,
       y1 = deckY(x1) + 0.025;
+    if (x0 < fullWidth[0] - 1e-6 || x1 > fullWidth[1] + 1e-6) continue;
     if (a[1] - a[0] > 2 && b[1] - b[0] > 2)
       Q(
         o,
@@ -215,7 +264,7 @@ function sideTrusses(o, d) {
         points = Array.from({ length: n + 1 }, (_, i) => {
           const t = i / n,
             x = sign * (172 + 153 * t);
-          return { x, bottom: -30 + 25 * t, top: deckY(x) - 0.4 };
+          return { x, bottom: -30 + (26 + deckY(sign * 325)) * t, top: deckY(x) - 0.4 };
         });
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1],
@@ -261,7 +310,7 @@ function pier(o, x, bottom, top, d, main = false) {
 function supports(o, d) {
   for (const s of [-1, 1]) {
     pier(o, s * 172, -65, -30, d, true);
-    pier(o, s * 325, -61, deckY(s * 325) - 2.7, d);
+    pier(o, s * 325, -67, deckY(s * 325) - 2.7, d);
   }
   // Eleven bounded approach spans are distributed between the cantilever supports and native abutments.
   for (const [a, b, n] of [
@@ -269,11 +318,8 @@ function supports(o, d) {
     [325, maxX, 7],
   ])
     for (let i = 1; i < n; i++) {
-      const x = a + ((b - a) * i) / n,
-        t = endRatio(x),
-        top = deckY(x) - 2.7,
-        bottom = top - (52 * (1 - t) + 6);
-      pier(o, x, bottom, top, d);
+      const x = a + ((b - a) * i) / n;
+      pier(o, x, -67, deckY(x) - 2.7, d);
     }
   for (const x of [minX + 2, maxX - 2]) {
     const z = center(x),
@@ -336,7 +382,7 @@ export const bridgeOfTheAmericasModel = {
   limitations: [
     plan.geometryBasis,
     'Complete original mapped abutment plan is retained, about1677.7mprojected length. Published1654/1669mfigures use differing end scopes; the native envelope is not rescaled. Its suspension tag is not adopted as engineering design. The separately mapped186mnewbridgepiers belong to another crossing and are excluded.',
-    'Main344mspan and46hangers have primary rehabilitation-engineer text support. Photographs control the open curved lattice/cantilever silhouette, Hpiers and roadway. Main pier placement at±172mabout the original channel crossing,54mupper/34mlower crown above deck, steel sections, side arms±325m, approach support spacing and camber/grade remain medium-fi estimates, not a survey or complete structural analysis.',
+    'Main344mspan and46hangers have primary rehabilitation-engineer text support. Photographs control the open curved lattice/cantilever silhouette, Hpiers and roadway. Main pier placement at±172mabout the original channel crossing,54mupper/34mlower crown above deck, steel sections, side arms±325m, approach support spacing and camber/grade remain medium-fi estimates, not a survey or complete structural analysis. The two approach grades (5.8% west, 5.6% east) follow from the open terrain at the mapped abutments; the deck ends lie at 36.3m and 23.5m above the sea.',
     'Exact already-cleared/published QuallaPD-selfoverview and two official USNavystaff1984/2011originals used. Their explicit primary Navy/DoDrelease categories and exact native hashes are preserved. No new image was downloaded. Pale steel/concrete/road colors, small fittings, rail and lights are authored approximations; no photographic texture, ships, people, gun, fireworks or landscape adopted.',
     'Fixed original native bridge/PanamaCanalcenterline crossing establishes approximate waterY-64 and deckY0 before terrain acquisition.2.7mslab plus61.3mhigh-waterclearance are controls; tides, pier bases, seabed, road gradient and host-terrain approach contact remain unverified. No water/mountain/port platform or terrain flattening is part of the model.',
     'Curved chord sampling, cross-bracing and suspenders simplify with distance. Skyline keeps both open arch profiles/side arms and concrete support rhythm, with merged approach piers. Fine rail posts, fourlane markings and sparse lamps appear only near. Hidden gussets, rivets, access ladders and actual maintenance gear are omitted.',

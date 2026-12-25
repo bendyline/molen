@@ -1,25 +1,27 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.parliament_hill",
-  "inputHash": "sha256:f7867029d8e0286a7a9a13242cf0b50693673c238fc7540942d239ed4c30b4e9",
-  "sourceHash": "sha256:f3d187c4285083475605712ee5cb951b50377db84d0acfe8afc396e88db99f76",
-  "runtimeHash": "sha256:027b6ebd13802e1c1c31bb215bf41a13b97639bb6f34aa8daff0cca54f154a09",
-  "placementHash": "sha256:d543d37da6afc6aaf6e851858a88aeac9293f4a770e6555ec5539555362b72b2",
+  "inputHash": "sha256:0a14e212e3e0bb9ac66fe9befac39f0c020d7859771a20235c8ee15c1b00c58e",
+  "sourceHash": "sha256:1285c2985febe9e4023d23c10e828b46c092fb62aa702ae194b510888f2b25aa",
+  "runtimeHash": "sha256:a5acc3e90d836164d718a92f36357f513f5e8d806c7f9c707dc1c39137fce32a",
+  "placementHash": "sha256:f6580ddcd9aade29e1af37740963db22976447ad8dc781669273db28ca3561a2",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "parliament-hill",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "parliament-hill",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 30.9,
-    "baseElevation": 79.82,
-    "groundAtAnchor": 79.21,
-    "siteGrades": [],
+    "baseElevation": 86.6,
+    "groundAtAnchor": 86.51,
+    "siteGrades": [
+      "Parliament Hill, the lock valley and Château Laurier, Ottawa"
+    ],
     "planM2": 23626,
     "footprint": {
       "mappedIdentity": null,
@@ -126,25 +128,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.98,
-      "gapP95": 24.69,
-      "gapMax": 27.54,
-      "zeroMin": -3.11,
-      "zeroP50": -0.83,
-      "zeroMax": 4.95,
-      "floatingRimShare": 0.09
+      "gapP50": -3.1,
+      "gapP95": 26.04,
+      "gapMax": 30.58,
+      "zeroMin": -1.31,
+      "zeroP50": 3.86,
+      "zeroMax": 6.82,
+      "floatingRimShare": 0.08
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 80.04,
-      "groundAtAnchor": 79.96,
-      "gapP50": -4.73,
-      "gapMax": 27.45,
-      "zeroMin": -3.08,
-      "zeroP50": -0.66,
-      "zeroMax": 5.35,
-      "floatingRimShare": 0.12
+      "baseElevation": 86.6,
+      "groundAtAnchor": 86.51,
+      "gapP50": -3.1,
+      "gapMax": 30.58,
+      "zeroMin": -1.31,
+      "zeroP50": 3.86,
+      "zeroMax": 6.82,
+      "floatingRimShare": 0.08
     }
   },
-  "notes": "The three mapped blocks with all their mapped parts now go: Centre Block and Peace Tower (way/68588665 and way/128127767), West Block (way/68588556) and East Block (relation/2187815 with its courtyard building). The model stands on all three; overlap 0.91, centers 1.5 m apart. The Library of Parliament behind the Centre Block stays; it is a landmark of its own. The mapped front steps of the Peace Tower, low slabs of 1 to 1.5 m, go with the setting, and the model has only narrow steps there. The ground is wrong for this group: the model was built on the Canadian laser terrain, with 86.6 m on the lawn before the Peace Tower, about 82 m round the West Block and 80 to 82 m round the East Block. The planet terrain has only 79.8 m on that lawn, but 82 to 83 m round the West Block. So the ground stands 4 to 7 m higher on the walls of the West Block than in that survey, up to 3.1 m above the zero level, and buries its lower storey; the Centre Block's west end is 3.1 m deep, and the East Block's west corner floats up to 0.75 m along 20 m. The red dots at 20 to 27 m height are eaves over recessed bays. The regional terrain is much the same."
+  "notes": "The Centre Block stands at a fixed 86.6 m above the sea, the surveyed lawn before the Peace Tower, on a new site grade that brings back the plateau, the cliff to the river and the valley of the canal locks from Canada's laser model. Before, the terrain had only 79.8 m on that lawn and 82 to 83 m round the West Block, so one block was buried by 3 m and another hung by up to 0.75 m. Now every wall ends below the ground on both terrains; the 8 % that the measure still calls floating are eaves over recessed bays, 20 to 30 m up. The mapped Centre Block and Peace Tower (way/68588665, way/128127767), West Block (way/68588556) and East Block (relation/2187815) go with all their parts, near and far; overlap 0.91, centers 1.5 m apart. The Library of Parliament behind it is a landmark of its own and now stands at 85.1 m on the same grade. Mapped steps (way/31773367) and a path (way/40627611) touch the model. The canal and the river keep the water level at which the viewer draws them, which is about 7 m above the true one in the river, so the cliff is lower here than in Ottawa."
 }

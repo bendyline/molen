@@ -1,87 +1,101 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.stowe_house",
-  "reviewedOn": "2026-12-19",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:9ff8cabfe89409a4326ddc1492b7e29d788243225399ab87aa6c8dd7b7efbe47",
-  "sourceHash": "sha256:65dbd037e4d565d6a32c9fa1e816d42ca55b141f02e08d82e3ba41c7f79f864f",
-  "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
-  "captureReportHash": "sha256:fa9dcd1c4a21a6dc5ecfe68a7b7b14852ddedab57ff62bee73a39cfa885d5441",
+  "inputHash": "sha256:313c6f851091435045916dfe47f6359029b7d83bdbfa1653db6ac80744161b23",
+  "sourceHash": "sha256:d6f34a38a5bd5351ead636294c0d2713cc70b72186cab9829d334003e6abb43f",
+  "runtimeHash": "sha256:040914fc27bd5ca161719b75f8b5efd8c68cdfdeae3ff7bee0fec2fc370d590f",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:fa9dcd1c4a21a6dc5ecfe68a7b7b14852ddedab57ff62bee73a39cfa885d5441",
+    "captureReportHash": "sha256:0aed6fa176329f93b61fed80beca7a72af64774ed3471aed23d29deab972e3c9",
     "inspectedFrames": [
+      "preview.png",
       "shots/turntable/angle_0.png",
       "shots/turntable/angle_1.png",
       "shots/turntable/angle_2.png",
-      "shots/turntable/angle_3.png"
+      "shots/turntable/angle_3.png",
+      "shots/front.png",
+      "shots/back.png",
+      "shots/south-capital-crown.png",
+      "shots/south-portico-capitals.png"
     ],
-    "notes": "2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 1.67% of the closeup was seen through in its worst view before, 0.03% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All9final portable views inspected, including native south-capital-crown/portico details. Six capitals now have two layers of eight closed splayed leaf stocks and four continuous closed corner-scroll tubes each, replacing48square leaf blocks. Actual layered crowns read under original abaci; original shafts/flared bells/abaci and all other architecture retained. Whole-exterior review pending."
+    "notes": "The long south front with the six-column portico and the broad steps is whole, and so is the north side with its small portico, side flights and curved colonnades. Steps, landings and pedestals now go down as solid blocks below the ground line; above it nothing has changed except the cornice, which no longer shows a gap over the wall. The roofs of the colonnades end a hand above their end walls."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:92e3c9bc15abfa8fc80b4f3380d51ed8c30837889b30c1f09c33ec802320ff41",
+    "captureReportHash": "sha256:64c9e41f30a79828a3526064bb2959d3a1c134bfb4dc31d0005988ca7dd8b709",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
-      "shots/shared/placement.png"
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front.png",
+      "shots/shared/back.png",
+      "shots/shared/south-capital-crown.png",
+      "shots/shared/south-portico-capitals.png"
     ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All9final shared/geographic views inspected, including both native capital details and placement overlay. New capitalStone uses smooth concrete_plain/.88roughness with retained original light-stone palette and metric UVs; original sandstone shafts/roof/wood/glass bindings retained. New leaf/scroll stocks form attached silhouettes without unsupported masonry courses. Flat material fixture separate from raw source ground; unload disposes geometry.",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.stone_sandstone": {
-        "path": "materials/stone_sandstone.matgraph.json",
-        "hash": "sha256:2f5b48da5259f2cee9850edef58b8e502ba23c61f64dfff79eb0dfc65e20d364"
-      },
-      "matgraph:molen.worldgen.material.slate": {
-        "path": "materials/slate.matgraph.json",
-        "hash": "sha256:415a755f4462877200571fa4137b0c5b877310fdd3d4e6e986ff361bbcceebd1"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.wood_plain": {
-        "path": "materials/wood_plain.matgraph.json",
-        "hash": "sha256:7d14a802ed2d5c801ac15c44549b866fbc5d03f4bd333101d09f13a280c7a3b2"
-      }
-    }
+    "notes": "Block courses run level on walls, columns and pediment at one size. Windows, lead roofs and the copper dome keep apart from the stone, and the leaf capitals hold their shape in the near frame."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:b1da882aca1f72a53677124667221aef0e239df301b74befbd8da17ebf2c27f6",
+    "captureReportHash": "sha256:35c7b179333338f147e46b76474ff917b08ff18c0d871d22ddbf50df4d56542d",
     "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
-      "medium-fi/block-late-high.png"
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front.png",
+      "medium-fi/back.png",
+      "medium-fi/south-capital-crown.png",
+      "medium-fi/south-portico-capitals.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All21final version2frames inspected: noon/late light, economy/high, front/back, two native capital details and all four forced levels over original independent source ground. Layered leaf crowns and attached corner scrolls read at close; three original lower levels exact. Original whole house/wings/north curves/steps retained. Synthetic neighbors are style fixtures. Broader whole-exterior fidelity pending."
+    "notes": "The five-part front with portico and low dome is plain at street, block and skyline distance, at noon and late, in both modes. The far level loses windows and balusters first; the masses and the steps stay through all four transitions."
   },
+  "captureReportHash": "sha256:0aed6fa176329f93b61fed80beca7a72af64774ed3471aed23d29deab972e3c9",
   "geographicReview": {
-    "inputHash": "sha256:9ff8cabfe89409a4326ddc1492b7e29d788243225399ab87aa6c8dd7b7efbe47",
-    "sourceHash": "sha256:65dbd037e4d565d6a32c9fa1e816d42ca55b141f02e08d82e3ba41c7f79f864f",
-    "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+    "inputHash": "sha256:313c6f851091435045916dfe47f6359029b7d83bdbfa1653db6ac80744161b23",
+    "sourceHash": "sha256:d6f34a38a5bd5351ead636294c0d2713cc70b72186cab9829d334003e6abb43f",
+    "runtimeHash": "sha256:040914fc27bd5ca161719b75f8b5efd8c68cdfdeae3ff7bee0fec2fc370d590f",
     "placementHash": "sha256:0c084e3e5ba989379f52a181e85b94f2007d17b38cf326d113077e58e9e0e9d1",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "stowe-house",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:bba6b5b84fe2b2a7418eb27ee3e322fdf8c537d0509d5fd8604b6c25024dc8e1",
-    "notes": "A cutout along the plan of the main house now clears it out of the mapped estate building, relation/8449423 (8,527 m2), together with the mapped part of the house itself, relation/13761901 (4,923 m2). It clips, because the outline also holds the service courts on both sides (relations 13761902, 13761903 and 13761904), which are not modelled; the plain setting would have removed them, and they now stay. The house, its pavilions and the west colonnade lie on the mapped part; the east colonnade of the model stands up to about 3 m further out than the mapped one, and a small back wing in the west is not modelled. The great south stair reaches about 13 m in front of the outline and meets the lawn within 0.34 m. Along the south and east fronts the walls end 0.7 m or more in the ground, at both colonnades 0.87 m or more. Pending for the north entrance: the wall under the four-column portico begins at 0.25 m above the zero level and the ground there is 0.5 m below it, so its foot floats 0.75 to 0.78 m between the two side stairs (0.83 m on the regional terrain). That wall should go down about 1.2 m further."
+    "reportHash": "sha256:8ca9d37b20bf28d005f90495e288bab0b62cfb435f307cd69d6da1ad8898fb13",
+    "notes": "The five mapped outlines of the house and its wings (relation/8449423 and relation/13761901 to 13761904) give way to the model, the same on the far and the near level. The model covers the main block and the pavilions but not all of the low service courts, hence the overlap of 0.51. The house keeps its reference point at 136.75 m. The north landing, the side flights, the south steps and the pedestals ended above the ground, by up to 0.78 m on the planet terrain and 0.83 m on the regional one; they now go 1 to 1.8 m deep and end at least 0.58 m below both. The open 1 m lidar has the real ground at 131 to 134 m: both terrain sets are 3 to 5 m too high here but even, so house and garden stand right against each other and only the height above the sea is off."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Main neoclassical house, central portico, flanking wings and principal steps; separate garden temples excluded.",
-    "notes": "The cleared wide south exterior confirms the long symmetrical wings, dominant pedimented six-column portico, broad central steps and arched upper wing panels. The separate cleared column detail supports the capital and soffit treatment. Current model is recognizable at the agreed medium-fi scope; northern colonnades, roof levels and sculpture remain approximate. Accepted against the existing mapped controls and current inspected render set at the agreed approximate medium-fi exterior scope. All source imagery in the current inventory is independently verified public domain. Fine hidden-detail coverage and exact thresholds are limitations rather than an additional survey requirement."
+    "scope": "Stowe House exterior: main block with south portico and steps, north portico with its landing and side flights, links, end pavilions, dome and the two curved north colonnades",
+    "notes": "The plan follows the mapped house and wings, and the south front and its capitals follow two photographs in the public domain. The north side, roof levels and sculpture are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Environment Agency 1 m lidar (Open Government Licence v3) and OpenStreetMap (ODbL), named in reference-rights/open-review.md, and the CC0 photographs named in the reference notes of the bundle."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:861184fcbd1a22e95624eaa32f0cf2030435e337fa284e3fc97b19cd7c91494d",
+    "recipeHash": "sha256:fc72af96ef73640a85d58de621ae12a28189ff99e1389e91379bf6c34a4102f5",
     "levels": [
       {
         "name": "skyline",
@@ -98,9 +112,9 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:f5c27b825c7367da4d896ce339a9cce21e0fbfca4fff0fd4529ea38bc2932ef3",
+        "hash": "sha256:766e62f3106f8f15d5c326c6b365557ded1e7f41b995edd3b6b4c81bc3a70861",
         "bytes": 300016,
-        "gzipBytes": 66624,
+        "gzipBytes": 66608,
         "triangles": 3945,
         "cpuBytes": 295076,
         "gpuBytes": 295076,
@@ -110,9 +124,9 @@
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:8da71e4273d3c55c680cb25183fabbded3e11d9da4b9b2c206641cfc5543c61f",
+        "hash": "sha256:ec985d5f5e1962aa9cfd33bca2c9f56a3da1b7c87dafcf52db0bc5d66de4a898",
         "bytes": 1195596,
-        "gzipBytes": 274693,
+        "gzipBytes": 274673,
         "triangles": 16000,
         "cpuBytes": 1189396,
         "gpuBytes": 1189396,
@@ -122,210 +136,25 @@
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:cc182a12810b61de907db12aad8b7e4b7929132d8c66a92127339278cb4f4443",
+        "hash": "sha256:7072b765077fbaa362758580ce6d9d151e4ec5cf2e70117ef888b9f997186cb6",
         "bytes": 7683276,
-        "gzipBytes": 1462417,
+        "gzipBytes": 1462318,
         "triangles": 63999,
         "cpuBytes": 7679880,
         "gpuBytes": 7679880,
         "errorMeters": 0,
         "drawCalls": 6
       }
-    ],
-    "notes": "668/3882/15529/62407triangles,1/4/5/6draws pass strict budgets. Removed576old square leaf triangles;4224new closed capital triangles added.58183outside original attribute triangles and all three original lower levels exact against immutable pre-edit fingerprints. Original shafts/flared bells/abaci retained. Error measures remain estimates."
+    ]
   },
-  "geometryValidation": {
-    "status": "passed",
-    "sourceRegeneration": "exact",
-    "sourceRuntimeVerified": true,
-    "sourceTriangles": 62407,
-    "sourceMaterials": 6,
-    "runtimeLodsVerified": 4,
-    "actualImportedChecks": [
-      {
-        "level": "skyline",
-        "triangles": 668,
-        "drawCalls": 1,
-        "retainedTriangles": 668,
-        "added": {
-          "capitalStone": 0
-        },
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "district",
-        "triangles": 3882,
-        "drawCalls": 4,
-        "retainedTriangles": 3882,
-        "added": {
-          "capitalStone": 0
-        },
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "street",
-        "triangles": 15529,
-        "drawCalls": 5,
-        "retainedTriangles": 15529,
-        "added": {
-          "capitalStone": 0
-        },
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "closeup",
-        "triangles": 62407,
-        "drawCalls": 6,
-        "retainedTriangles": 58183,
-        "added": {
-          "capitalStone": 4224
-        },
-        "controls": 386,
-        "failed": 0
-      }
-    ],
-    "retainedMapAndTerrainFiles": [
-      "map-frame.json",
-      "terrain-grid.json",
-      "terrain-review.terrain.json",
-      "terrain-review.height.png"
-    ],
-    "embeddedImages": 0,
-    "khronosValidated": false,
-    "verification": [
-      "node content/worldgen/source/places/gc/gcp/stowe_house/verify-capital-construction.mjs"
-    ],
-    "notes": "Imported1/1/1/386actual controls pass: outer bands of96splayed leaves and all192front tube segments of24corner scrolls are physical. Every physical triangle edge of the new stocks has exactly two incident faces; all96leaves/24scrolls closed. Every new source UVtriangle nondegenerate/metric; normals/winding, source/runtime hashes/counts, exact regeneration and strict budgets pass. Original map/ground hashes exact. No Khronos validator run."
-  },
-  "limitations": [
-    "Current construction uses two exact native cleared Qualla photographer-CC0 south-front/capital-detail originals. Six close capitals use closed layered leaf stocks and corner volutes; original house/wings/steps retained. Earlier attribution/private conservation/aerial sources are historical and excluded. Broader north/hidden roof fidelity remains pending; dimensions, leaf/scroll profiles and current condition are estimates.",
-    "Main house, flanking pavilions and links, north curved colonnades and south steps only; attached service courts, separate garden temples, freestanding statues and interiors excluded.",
-    "Independent unmodified Terrarium terrain retained; ground beneath buildings is interpolated composite evidence. Host terrain can differ. Footprint replacement disabled.",
-    "Corinthian acanthus, Ionic volutes, roundel sculpture, lions and fine carved ornament simplified or omitted. No photographic textures and no physical-device performance measurement."
-  ],
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:247c464342f5771e5953770e52e5fdf483a5d03dcd6eb7b8056a1acdcb73dec2",
-    "referenceInputHash": "sha256:786bf0f69b43488396b01e740a694b043a073fccc62267c6373ba8107232bc76",
-    "acceptedReferencePaths": [
-      "_m/g/c/p/r/stowe-house-wp/stowe-house-buckingham.jpg",
-      "_m/g/c/p/r/stowe-house-wp/stowe-house-buckinghamshire-en.jpg"
-    ],
-    "auxiliaryReferencePaths": [],
-    "imageryEvidenceHash": "sha256:a838f1b33f276dd9dc0ea45ad0d379bf5fef446509fbcdef5f03dd8a1187827e",
-    "excludedHistoricalImagery": [
-      {
-        "path": "_m/g/c/p/r/stowe-house-wp/stowe-house-south-facade-geogr.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Stowe_House_-_South_Facade_-_geograph.org.uk_-_7271951.jpg",
-        "reason": "Earlier attribution/private conservation/aerial controls excluded from current construction. Full fixed house/portico/flanking wings/steps retained, broader cleared fidelity pending."
-      },
-      {
-        "path": "_m/g/c/p/r/stowe-house-wp/stowe-school-and-stowe-park-ae.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Stowe_School_and_Stowe_Park,_aerial_2017_-_geograph.org.uk_-_5436828.jpg",
-        "reason": "Earlier attribution/private conservation/aerial controls excluded from current construction. Full fixed house/portico/flanking wings/steps retained, broader cleared fidelity pending."
-      },
-      {
-        "path": "_m/g/c/p/r/stowe-house-wp/stowe-house-geograph-org-uk-74-1.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Stowe_House_-_geograph.org.uk_-_7412606.jpg",
-        "reason": "Earlier attribution/private conservation/aerial controls excluded from current construction. Full fixed house/portico/flanking wings/steps retained, broader cleared fidelity pending."
-      },
-      {
-        "url": "https://www.jamesmackintosharchitects.com/north-front-repairs-stowe-house",
-        "reason": "Earlier attribution/private conservation/aerial controls excluded from current construction. Full fixed house/portico/flanking wings/steps retained, broader cleared fidelity pending."
-      },
-      {
-        "url": "https://purcellarchitecture.com/project/stowe-house/",
-        "reason": "Earlier attribution/private conservation/aerial controls excluded from current construction. Full fixed house/portico/flanking wings/steps retained, broader cleared fidelity pending."
-      }
-    ],
-    "inventoryStatus": "passed",
-    "notes": "Started with56unique Qualla candidate/reference paths. Native5381x2432published Daderot south-front and5472x3648capital/soffit originals inspected first; exact primary named-photographer own-photo self CC0dedications/native SHA1/revisions1161956814and1166313175bound. No supplemental photograph downloaded. Interior/artwork/unrelated regional imagery excluded. Earlier attribution/private conservation/aerial controls historical/excluded. No exact sculptural relief/interior/garden temples/landscape/lettering/pixels copied. Broader north/hidden roof fidelity pending."
-  },
-  "constructionReview": {
-    "status": "corinthian-leaves-and-scrolls-completed-full-exterior-awaiting-reference",
-    "model": "stowe_house",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:247c464342f5771e5953770e52e5fdf483a5d03dcd6eb7b8056a1acdcb73dec2",
-    "sourceHash": "sha256:860536554aa48dcfbc3a65dd642630e957c445c675c8400a3a6a58e7bdee44b6",
-    "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-    "built": [
-      "Ninety-six closed splayed leaf stocks in two staggered layers on six south-portico capitals",
-      "Twenty-four continuous closed corner-scroll tubes with actual counters",
-      "Smooth shared stone bindings with metric UVs",
-      "Removed48square leaf blocks; retained original shafts/flared bells/abaci"
-    ],
-    "framesInspected": 39,
-    "portableFrames": 9,
-    "sharedFrames": 9,
-    "mediumFiV2Frames": 21,
-    "terrainFilesChanged": 0,
-    "mapFrameChanged": false,
-    "placementChanged": false,
-    "storyWrites": 1,
-    "triangles": [
-      668,
-      3882,
-      15529,
-      62407
-    ],
-    "drawCalls": [
-      1,
-      4,
-      5,
-      6
-    ],
-    "limits": "Full fixed main neoclassical house, central south portico, flanking wings/pavilions, north curved colonnades and principal steps retained; separate garden temples and attached service courts remain excluded. Two exact native cleared Qualla CC0south-front/capital photographs support the six new layered leaf/corner-scroll capitals. Wider north/hidden roof/whole-exterior fidelity remains needs-review after attribution/private conservation/aerial controls excluded. Scope not narrowed to claim completion. Leaf profiles, volute radii, hidden joins, dimensions and current condition remain medium-fi photographic estimates.",
-    "publicDomainPrimaryOriginals": 2,
-    "reusedNativeQuallaOriginals": 2,
-    "rebuiltCapitals": 6,
-    "closedLayeredLeaves": 96,
-    "closedCornerScrolls": 24,
-    "removedOldTriangles": 576,
-    "addedTriangles": 4224,
-    "exactThreeOriginalLowerLevels": true,
-    "fullExteriorCompleted": false,
-    "retainedFixedWholeHouseAndWingsScope": true,
-    "storyState": "needs-review",
-    "completedStorySync": {
-      "writtenArticles": 1,
-      "repeatChanges": 0,
-      "fullExteriorCompleted": false
-    }
-  },
-  "coreFinalizationReview": {
-    "status": "passed",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:247c464342f5771e5953770e52e5fdf483a5d03dcd6eb7b8056a1acdcb73dec2",
-    "sourceHash": "sha256:860536554aa48dcfbc3a65dd642630e957c445c675c8400a3a6a58e7bdee44b6",
-    "runtimeHash": "sha256:37ab721b4f9536294267b8a0d400be0d28ebff36a7dbf16adbe5cefeae935f69",
-    "decision": "Existing geometry accepted at medium-fi exterior scope; no new construction or rendering claimed.",
-    "comparisonViews": [
-      "shots/shared/front.png",
-      "shots/shared/back.png",
-      "shots/shared/angle-0.png"
-    ],
-    "comparisonReferencePaths": [
-      "_m/g/c/p/r/stowe-house-wp/stowe-house-buckingham.jpg",
-      "_m/g/c/p/r/stowe-house-wp/stowe-house-buckinghamshire-en.jpg"
-    ],
-    "comparisonSheetHash": "sha256:820a1ae2bc87fed618aeb6addcf2bac2300370372d39953743dfbd0bcd84de5c",
-    "previousFidelityReview": {
-      "target": "medium-fi",
-      "status": "needs-review",
-      "scope": "Main neoclassical house, central portico, flanking wings and principal steps; separate garden temples excluded.",
-      "notes": "Full fixed main neoclassical house, central south portico, flanking wings/pavilions, north curved colonnades and principal steps retained; separate garden temples and attached service courts remain excluded. Two exact native cleared Qualla CC0south-front/capital photographs support the six new layered leaf/corner-scroll capitals. Wider north/hidden roof/whole-exterior fidelity remains needs-review after attribution/private conservation/aerial controls excluded. Scope not narrowed to claim completion. Leaf profiles, volute radii, hidden joins, dimensions and current condition remain medium-fi photographic estimates."
-    },
-    "notes": "The cleared wide south exterior confirms the long symmetrical wings, dominant pedimented six-column portico, broad central steps and arched upper wing panels. The separate cleared column detail supports the capital and soffit treatment. Current model is recognizable at the agreed medium-fi scope; northern colonnades, roof levels and sculpture remain approximate."
-  },
-  "status": "pending",
   "validation": {
     "completed": true,
-    "storyAnnotation": true
-  }
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/back.png, shots/shared/south-portico-capitals.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The north side, roof levels and the dome are estimated from few views; two round windows there lie across the rows of tall windows.",
+    "Service courts, garden temples, statues and the lions are left out.",
+    "The terrain drawn round the house lies 3 to 5 m above the surveyed ground, and the house with it."
+  ]
 }

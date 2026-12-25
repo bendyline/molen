@@ -35,6 +35,8 @@ const CREAM = rgb('e2ddcf'),
   WHITE = rgb('eeebe3'),
   OLD = rgb('cdc8ba'),
   GOLD = rgb('c99b3d'),
+  GILT = rgb('b59a45'),
+  MOSS = rgb('5f6d4a'),
   PAVE = rgb('a39d92'),
   PAVE2 = rgb('b1aa9d'),
   GLASS = rgb('24463e'),
@@ -336,11 +338,21 @@ function mondop(out, at, k, d) {
     pane(0, 0.62, 0.62 + (d === 3 ? 0.06 : 0.12));
     if (d > 1) for (const e of [-1, 1]) pane(e * 2.35, 0.42, (d === 3 ? 0.06 : 0.12));
   }
-  const mini = { ...look, border: rgb('7f9a83'), field: rgb('c9bd8f'), pediment: OCHRE, flat: undefined, relief: PALE, barge: PALE, bargeSlot: 'porcelain', pedimentSlot: 'porcelain', trimSlot: 'porcelain', trim: PALE, soffitSlot: 'porcelain', soffit: GREY };
+  const mini = { ...look, border: rgb('5f6d4a'), field: rgb('b1933f'), pediment: rgb('a8843c'), flat: undefined, relief: PALE, barge: rgb('b3a878'), bargeSlot: 'porcelain', pedimentSlot: 'porcelain', trimSlot: 'porcelain', trim: PALE, soffitSlot: 'porcelain', soffit: GREY };
   const D = Math.min(d, d === 3 ? 2 : 1);
   roofLength(out, F, -4.1, 4.1, [[0, 13.7, 1.7, 12.1]], mini, D, { chofa: 1.1, eave: 0.16 });
   if (d > 1) roofLength(out, facade([at[0], at[1]], F.normal), -2.75, 2.75, [[0, 14.3, 1.65, 12.1]], mini, D, { chofa: 1.2, eave: 0.16 });
-  needle(out, 'porcelain', at, PLANS.square, 13, 18.9, 1.55, [SAGE, OCHRE], d === 3 ? 3 : 1, { bell: 0.36, turns: 4 });
+  // Four stepped courses of olive and gold tiles carry the slender spire.
+  if (d > 1) {
+    const steps = d === 3 ? 4 : 2;
+    const rows = [];
+    for (let i = 0; i < steps; i++) {
+      const [y, w] = [13.2 + (2.3 * i) / steps, 1.95 - (1.05 * i) / steps];
+      rows.push([y, w, MOSS], [y + 0.32, w * 0.97, MOSS], [y + 2.3 / steps, w - 1.05 / steps - 0.12, GILT]);
+    }
+    stack(out, 'tile', at, PLANS.square, rows, { cap: false });
+  }
+  needle(out, 'tile', at, PLANS.square, d > 1 ? 15.4 : 13, 18.9, d > 1 ? 0.86 : 1.55, [GILT, MOSS], d === 3 ? 3 : 1, { bell: 0.36, turns: 4 });
 }
 
 // ---------------------------------------------------------------------------------- platform and court
@@ -498,9 +510,11 @@ const alongZ = [0, 1],
   alongX = [1, 0];
 
 function smallHalls(out, d) {
+  // Plain brown lattice in white walls, without gilded frames.
+  const brown = { ...look, shutter: rgb('4b372b'), frame: rgb('6f4a37'), frameSlot: 'wood' };
   const two = { length: 19.6, width: 9.8, base: 0.8, eave: 3.7, slabs: [[0, 9.7, 2.6, 6], [2.45, 5.7, 3.7, 4.7], [3.6, 4.5, 5, 3.6]], steps: 1, stepIn: 2.4, windows: 4, doors: 1, wallHalf: 3.9, head: 2.7, sill: 0.9, skirts: { out: 2.2, y: 5.2, fall: 1.5 } };
-  hall(out, at(9.4, 46.7, alongZ), two, d);
-  hall(out, at(-7, 47.1, alongZ), two, d);
+  hall(out, at(9.4, 46.7, alongZ), two, d, brown);
+  hall(out, at(-7, 47.1, alongZ), two, d, brown);
   // The long sala behind the prang and the covered gallery along the southern wall.
   hall(out, at(0.2, -35, alongX), { length: 25.6, width: 5.4, base: 0.7, eave: 3.2, slabs: [[0, 5.6, 2.8, 3.2]], steps: 0, wallHalf: 1.9, open: d > 1, columns: { a: 11.6, b: 1.9, n: 7, m: 2, r: 0.2 } }, d === 3 ? 2 : Math.min(d, 1));
   const e = [[-51.4, -40.5], [-39.2, 66.4]],

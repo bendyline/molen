@@ -1,0 +1,94 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.surat_fort",
+  "inputHash": "sha256:3ad8624d3308707bd8e4c1afb3a221d437d4bca4d54fac03a81f4aecb4c4d502",
+  "sourceHash": "sha256:6e6f8c34c472ae024b67a7116bea1d81ea752844f76715ecb9883cc060326bff",
+  "runtimeHash": "sha256:e7fcd601c9654679df413a1f5579b5e94725cd9b85bf664e324b6b803c5c2a69",
+  "placementHash": "sha256:c6a5c000a59a113a733bdc82dc86b67565a39e0860dbec05c9a5cecca7311359",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "surat.fort",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "surat.fort",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 0,
+    "baseElevation": 11.4,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 14.73,
+    "siteGrades": [],
+    "planM2": 5954,
+    "footprint": {
+      "mappedIdentity": "way/553850674",
+      "overlapIoU": 0.83,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 3,
+      "buildings": [
+        {
+          "osm": "way/553850674",
+          "id": 35184925939506,
+          "areaM2": 6626,
+          "covered": 0.86
+        },
+        {
+          "osm": "way/553850672",
+          "id": 35184925939504,
+          "areaM2": 499,
+          "covered": 0.79
+        },
+        {
+          "osm": "way/553850673",
+          "id": 35184925939505,
+          "areaM2": 477,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/553850670",
+          "id": 35184925939502,
+          "areaM2": 413,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/553850671",
+          "id": 35184925939503,
+          "areaM2": 439,
+          "covered": 0.67
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -9.24,
+      "gapP95": -3.37,
+      "gapMax": -2.78,
+      "zeroMin": -5.62,
+      "zeroP50": -1.29,
+      "zeroMax": 2.29,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 10.93,
+      "groundAtAnchor": 13.41,
+      "gapP50": -8.94,
+      "gapMax": -2.01,
+      "zeroMin": -5.48,
+      "zeroP50": -0.94,
+      "zeroMax": 4.01,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model stands on the mapped fort, way 553850674, and its four bastions; overlap 0.83 with an offset of 3 m, because the mapped bastions are drawn wider than the photographs show. No road crosses the model and no mapped building is left inside; the long building south of the fort is a mapped neighbor. Height zero is the street in the east at 11.4 m; on the river the foot goes 5 m deeper. In the southeast the open terrain rises to the lower half of the wall."
+}

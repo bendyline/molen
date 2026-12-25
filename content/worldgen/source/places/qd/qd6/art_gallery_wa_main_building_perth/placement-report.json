@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.art_gallery_wa_main_building_perth",
-  "inputHash": "sha256:67a7ae5cc3c2220d3a9a0a35e151ef2998f51bfd987c44202b14eb635676398a",
-  "sourceHash": "sha256:77e289f42242982c3f2689d7d4f727eb4f44251a3a6dbce841577f27e5a73bc1",
-  "runtimeHash": "sha256:3c3b6c274c7c11b9d3ec5044ad4584612e6b7102a8a1cc9c6cd3ca1190d778af",
-  "placementHash": "sha256:0503db33bc6a2cc249633448ca929de471342d6e0629767edb0da16dc3dfbf92",
+  "inputHash": "sha256:4a3061c7d2ecd24c249cdefbf56b9744bcb5f3fbe125162e23cb04a0f478d5b9",
+  "sourceHash": "sha256:cc8886cdfd0a73a18c3c910985f457bfbeeaea9acee78c2f32d81b2a15c9f9cf",
+  "runtimeHash": "sha256:edb043149a903f54fc9b8c7d52d9464d21b0aa93175c7bac208fed55f56ceaca",
+  "placementHash": "sha256:899cb0cafe15d093484a13e82ba883e2e8051b82e77525e6fd77daf63d87ed93",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "art.gallery.western.australia.main.perth",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -17,20 +17,23 @@
     "status": "preview",
     "datum": "sea-level",
     "heading": -87.5,
-    "baseElevation": 28.01,
-    "groundAtAnchor": 27.38,
-    "siteGrades": [],
-    "planM2": 3859,
+    "baseElevation": 27.72,
+    "groundAtAnchor": 25.43,
+    "siteGrades": [
+      "Art Gallery of Western Australia, concourse and Roe Street",
+      "Art Gallery of Western Australia, raised walkway and roof park"
+    ],
+    "planM2": 3849,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.973,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 0.3,
+      "overlapIoU": 0.975,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.1,
       "buildings": [
         {
           "osm": "way/30736563",
           "id": 35184402825395,
-          "areaM2": 3754,
+          "areaM2": 3755,
           "covered": 1
         }
       ]
@@ -42,50 +45,44 @@
     "genericBuildingsLeftInsideModel": [],
     "roadsThroughModel": [
       {
-        "id": 35184380114952,
-        "osm": "way/8026120",
-        "kind": "pedestrian",
-        "level": "ground",
-        "insideM": 7
-      },
-      {
         "id": 35184516439940,
         "osm": "way/144351108",
         "kind": "sidewalk",
         "level": "ground",
-        "insideM": 2
+        "insideM": 3
       },
       {
         "id": 35185761537573,
         "osm": "way/1389448741",
         "kind": "sidewalk",
         "level": "tunnel",
-        "insideM": 49
+        "insideM": 45
       }
     ],
     "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -7.88,
-      "gapP95": 3.31,
-      "gapMax": 4.81,
-      "zeroMin": 0.01,
-      "zeroP50": 1.27,
-      "zeroMax": 3.77,
-      "floatingRimShare": 0.08
+      "gapP50": -7.48,
+      "gapP95": -1.39,
+      "gapMax": -0.91,
+      "zeroMin": -0.39,
+      "zeroP50": 0.63,
+      "zeroMax": 6.29,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 28.01,
-      "groundAtAnchor": 26.2,
-      "gapP50": -7.18,
-      "gapMax": 5.99,
-      "zeroMin": 0.01,
-      "zeroP50": 1.97,
-      "zeroMax": 4.91,
-      "floatingRimShare": 0.08
+      "baseElevation": 27.72,
+      "groundAtAnchor": 25.43,
+      "gapP50": -7.48,
+      "gapMax": -0.91,
+      "zeroMin": -0.39,
+      "zeroP50": 0.63,
+      "zeroMax": 6.29,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The plan covers mapped way 30736563 with an overlap of 0.97. The west apron stands up to 4.81 m above the planet terrain along about 20 m (5.99 m on the regional one). Two open photographs by Orderinchaos now confirm why: from the west (2012, CC BY-SA 3.0) the forecourt runs level into the glazed entrance, and from the walkway beside the gallery (2022, CC BY-SA 4.0) one looks down on Roe Street a full storey below. The apron therefore belongs at the height of the raised pedestrian way 8026120. One point stays open: the model's own review saw a stock parapet across the entrance side of that walkway, and this check has no view of the viewer's walkway to clear it."
+  "notes": "The foot of the walls lies at least 0.9 m in the ground all round and on both terrains; before, the apron stood up to 4.8 m above it. Two new site grades give Roe Street, the concourse and the raised walkway their lidar shape, raised by 10 m. The entrance lies 0.08 m above the concourse, and Roe Street runs about 6 m below it, as photographed. The stock parapet across the entrance is settled: the viewer sets walls and a rail on both sides wherever a mapped path is raised more than about 1 m, so it did cross the entrance. The model now carries this strip of walkway itself, and way 8026120 is cut there. In the viewer's own road code it joins again at both ends at the height of the forecourt, west at the walkway and south at the Gallery Walk bridge, and so does the footpath toward the car park roof. The plan covers mapped way 30736563 with an overlap of 0.98. The mapped tunnel path under the building stays below ground."
 }

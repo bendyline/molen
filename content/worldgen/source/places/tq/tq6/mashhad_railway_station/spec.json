@@ -6,38 +6,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 59.62373,
-    "latitude": 36.30436
+    "longitude": 59.6237351,
+    "latitude": 36.3043575
   },
-  "visualBrief": "A long pale concrete terminal beneath a continuous rising wave roof, with deep repeating portico bays facing Rah Ahan Square.",
+  "visualBrief": "A station hall 168 m long under three concrete wave shells. The middle shell is a barrel over the glazed hall; the outer two rise from the valleys to thin flat lips and shade the square and the platforms. An arcade of forty-seven stone fins faces the square: open bays with arches in blue-grey tile at both ends, louvers of two storeys between them, a glass porch and a sign board at the main entrance.",
   "size": [
-    183,
-    22.54094123840332,
-    61.810001373291016
+    167.39999389648438,
+    16.5,
+    71.5999984741211
   ],
   "actualBounds": {
     "min": [
-      -91.5,
-      0,
-      -28
+      -83.69999694824219,
+      -1.5,
+      -35.79999923706055
     ],
     "max": [
-      91.5,
-      22.54094123840332,
-      33.810001373291016
+      83.69999694824219,
+      15,
+      35.79999923706055
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X northwest along the station's public facade",
-    "front": "+Z southwest toward the railway square",
-    "origin": "Grade below the mapped main station building"
+    "longitudinal": "+X faces southeast along the station",
+    "front": "+Z faces southwest over the forecourt to Rah Ahan Square",
+    "origin": "Center of the mapped roof at forecourt level"
   },
   "sourceFacts": {
     "locality": "Rah Ahan Square, Mashhad",
     "publicCompletionYear": 1966,
     "designers": "Fernand Pouillon, Heydar Ghiai and Mohsen Foroughi",
-    "architecturalForm": "Two parallel rows of oval concrete columns beneath a wavy roof"
+    "publishedRoofAreaSquareMeters": 12000,
+    "roofLengthMeters": 167.4,
+    "roofHeightAboveForecourtMeters": 15
   },
   "sharedSurfaces": [
     {
@@ -46,7 +48,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -56,79 +58,115 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://roark.archi/p/mashhad-railway-station",
+    "https://commons.wikimedia.org/wiki/File:Railway_Station_Mashhad-IRAN_-_panoramio_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Railway_Station_Mashhad-IRAN_-_panoramio_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mashhad_Railway_Shahid_Raiisi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mashhad_Railway_Park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fervoja_stacidomo_en_Maŝhado_(Irano)_001.jpg",
     "https://en.wikipedia.org/wiki/Mashhad_railway_station",
-    "https://www.isau.ir/article_61957_c888860e9c489c1442f60494df027d90.pdf#page=8",
-    "https://mapcarta.com/W50772503",
-    "https://mapcarta.com/N14133531327",
-    "https://whc.unesco.org/en/statesparties/ir/"
+    "https://www.openstreetmap.org/way/50772503",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      59.62373,
-      36.30436
+      59.6237351,
+      36.3043575
     ],
-    "heading": -0.79,
+    "heading": -0.932,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W50772503",
-    "note": "OpenStreetMap way 50772503 distinguishes the 1966 hall from the railway stop and station approaches. The separate railway metro reference is southwest, consistent with the current Rah Ahan Square arrival. +Z serves that public elevation with a provisional bearing. Exact retained native polygon and z15 tile 21811/12833 are absent."
+    "source": "https://www.openstreetmap.org/way/50772503",
+    "note": "OpenStreetMap way 50772503 maps the roof, 167.6 m by 71.6 m; that is the area of twelve thousand square meters given in a newspaper of 1966. Its long sides fix the heading. The mapped arcade with the entrance rooms lies on the southwest side."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Original model represents the central terminal, immediate steps and platform edge. Separate station buildings, active rail systems and interiors are outside scope.",
-    "Envelope and repeating bay dimensions are photo-based approximations.",
-    "Native station approach and finished rail/road levels remain pending review."
+    "The platform side is known only from its mapped outline and one newspaper print of 1966; its ground floor is a plain estimate.",
+    "The southeast end repeats the northwest end, which three photographs show.",
+    "The Persian name on the sign board is drawn as plain strokes; lamps, flags and planters are not part of the model.",
+    "Heights come from fitted photographs of 2014 and 2025 and may be 0.7 m off at the roof lip."
   ],
   "qaCameras": [
     {
-      "name": "rah-ahan-square-and-front-wave",
+      "name": "northwest-end-and-arcade",
       "position": [
-        -24,
+        -104,
+        3,
+        48
+      ],
+      "lookAt": [
+        -66,
         8,
-        78
+        18
       ],
-      "lookAt": [
-        0,
-        12,
-        15
-      ],
-      "fov": 67
+      "fov": 52
     },
     {
-      "name": "recessed-portico-bays",
+      "name": "main-entrance",
       "position": [
-        46,
+        -30,
+        1.8,
+        58
+      ],
+      "lookAt": [
+        -20,
+        6.5,
+        28
+      ],
+      "fov": 48
+    },
+    {
+      "name": "louvers-and-clock",
+      "position": [
+        20,
+        1.8,
+        52
+      ],
+      "lookAt": [
         4,
-        45
+        6.5,
+        28
       ],
-      "lookAt": [
-        -13,
-        9,
-        11
-      ],
-      "fov": 65
+      "fov": 50
     },
     {
-      "name": "terminal-roof-and-rail-side",
+      "name": "arcade-under-the-canopy",
       "position": [
-        -76,
-        114,
-        -59
+        -88,
+        1.8,
+        38
       ],
       "lookAt": [
-        0,
-        6,
+        -50,
+        6.5,
+        27
+      ],
+      "fov": 62
+    },
+    {
+      "name": "wave-roof-and-platform-side",
+      "position": [
+        122,
+        34,
+        -84
+      ],
+      "lookAt": [
+        20,
+        7,
         0
       ],
-      "fov": 56
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -139,41 +177,40 @@
     "surfaces": {
       "base": {
         "slot": "foundation",
-        "graph": "stone_granite",
-        "roughness": 0.87,
+        "graph": "concrete_plain",
+        "roughness": 0.92,
         "metallic": 0
       },
-      "wall": {
+      "stone": {
         "slot": "wall",
         "graph": "stone_limestone",
-        "roughness": 0.85,
+        "roughness": 0.82,
         "metallic": 0
       },
-      "roof": {
+      "shell": {
         "slot": "roof",
-        "graph": "concrete_panel",
-        "roughness": 0.69,
-        "metallic": 0.08
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
       },
-      "trim": {
+      "tile": {
+        "slot": "door",
+        "graph": "tile_mosaic",
+        "roughness": 0.6,
+        "metallic": 0
+      },
+      "metal": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.61,
-        "metallic": 0.16
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#68796e",
-        "name": "Inlaid terminal glazing",
-        "roughness": 0.39,
-        "metallic": 0.13
-      },
-      "door": {
-        "slot": "door",
-        "localRef": "palette:#4a5148",
-        "name": "Station entrance doors",
-        "roughness": 0.6,
-        "metallic": 0.13
+        "localRef": "palette:#ffffff",
+        "name": "Hall glazing",
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -183,41 +220,83 @@
         "surfaces": {
           "base": {
             "slot": "foundation",
-            "graph": "stone_granite",
-            "roughness": 0.87,
+            "graph": "concrete_plain",
+            "roughness": 0.92,
             "metallic": 0
           },
-          "wall": {
+          "stone": {
             "slot": "wall",
             "graph": "stone_limestone",
-            "roughness": 0.85,
+            "roughness": 0.82,
             "metallic": 0
           },
-          "roof": {
+          "shell": {
             "slot": "roof",
-            "graph": "concrete_panel",
-            "roughness": 0.69,
-            "metallic": 0.08
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
           },
-          "trim": {
+          "tile": {
+            "slot": "door",
+            "graph": "tile_mosaic",
+            "roughness": 0.6,
+            "metallic": 0
+          },
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.61,
-            "metallic": 0.16
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#68796e",
-            "name": "Inlaid terminal glazing",
-            "roughness": 0.39,
-            "metallic": 0.13
+            "localRef": "palette:#ffffff",
+            "name": "Hall glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "door": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_limestone",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "shell": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "tile": {
             "slot": "door",
-            "localRef": "palette:#4a5148",
-            "name": "Station entrance doors",
+            "graph": "tile_mosaic",
             "roughness": 0.6,
-            "metallic": 0.13
+            "metallic": 0
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Hall glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       }
@@ -227,10 +306,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 6268,
-    "vertices": 12056,
+    "triangles": 13294,
+    "vertices": 39882,
     "materials": 6,
-    "bytes": 512816,
-    "sha256": "sha256:7e1c17cf036478368cbb0effa13704bf3d8bf6897f82a5cfa84ca3dd04b1bf0e"
+    "bytes": 1598980,
+    "sha256": "sha256:3564b3334a2b86cfac9a6d995a34581cc7864593bd44b51bd48580d165cb5633"
   }
 }

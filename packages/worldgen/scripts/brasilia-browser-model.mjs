@@ -1,18 +1,9 @@
 /** Brasília browser tiers: open triple colonnade, compression ring and recessed red bowl. */
 import { outward } from './outward-faces.mjs';
 import './install-deterministic-math.mjs';
-import { readFileSync } from 'node:fs';
 import { beam, loft, normalFor, radialRing } from './authored-structure-mesh.mjs';
 import { box } from './structure-mesh.mjs';
 
-const fit = JSON.parse(
-  readFileSync(
-    new URL(
-      '../../../content/worldgen/source/places/6v/6vj/estadio_nacional_de_brasilia/pmtiles-fit.json',
-      import.meta.url,
-    ),
-  ),
-);
 const TAU = 2 * Math.PI,
   concrete = [0.67, 0.66, 0.61],
   white = [0.88, 0.89, 0.86],
@@ -25,19 +16,6 @@ const TAU = 2 * Math.PI,
     membrane: [0.7380356292847077, 0.7380356292847077, 0.7194874484523931],
   };
 const rad = (a, r, y = 0) => [Math.sin(a) * r, y, Math.cos(a) * r];
-function ground(x, z) {
-  const g = fit.grid,
-    u = Math.max(0, Math.min(g.width - 1.000001, (x - g.origin[0]) / g.stepMeters)),
-    v = Math.max(0, Math.min(g.height - 1.000001, (z - g.origin[1]) / g.stepMeters)),
-    i = Math.floor(u),
-    j = Math.floor(v),
-    fx = u - i,
-    fz = v - j,
-    at = (a, b) => g.heights[(j + b) * g.width + i + a] - fit.datumMeters;
-  return (
-    (at(0, 0) * (1 - fx) + at(1, 0) * fx) * (1 - fz) + (at(0, 1) * (1 - fx) + at(1, 1) * fx) * fz
-  );
-}
 function rounded(a, hx, hz, r, y) {
   const dx = Math.abs(Math.sin(a)),
     dz = Math.abs(Math.cos(a));
@@ -144,11 +122,13 @@ function build(destination, d) {
       concrete,
       [0, 1, 0],
     );
-    const p = rad(a, 168),
-      q = rad(b, 168);
-    p[1] = ground(p[0], p[2]) - 0.2;
-    q[1] = ground(q[0], q[2]) - 0.2;
-    face('concrete', [rad(a, 155.7, 0.04), rad(b, 155.7, 0.04), q, p], concrete, [0, 1, 0]);
+    // The plaza around the colonnade is level: the apron only dips under it.
+    face(
+      'concrete',
+      [rad(a, 155.7, 0.04), rad(b, 155.7, 0.04), rad(b, 168, -2.4), rad(a, 168, -2.4)],
+      concrete,
+      [0, 1, 0],
+    );
     face(
       'concrete',
       [rad(a, 130, -12.2), rad(b, 130, -12.2), rad(b, 130, 0.04), rad(a, 130, 0.04)],
@@ -235,13 +215,13 @@ function build(destination, d) {
             [
               seat(aa, t, q),
               seat(bb, t, q),
-              seat(bb, t, Q, d >= 2 ? low : high),
-              seat(aa, t, Q, d >= 2 ? low : high),
+              seat(bb, t, Q, d === 3 ? low : high),
+              seat(aa, t, Q, d === 3 ? low : high),
             ],
             c,
             [0, 1, 0],
           );
-          if (d >= 2)
+          if (d === 3)
             face(
               'plastic',
               [
@@ -254,6 +234,39 @@ function build(destination, d) {
               rad(aa, -1),
             );
         }
+      }
+    }
+  }
+  // Concrete undersides close the stands toward the colonnade; the lowest stand lies in the ground.
+  for (const t of tiers.slice(d === 0 ? 2 : 1)) {
+    const drop = t.rise + 0.45,
+      parts = d >= 2 ? 6 : 1,
+      top = t.y + t.rows * t.rise,
+      end = t.rows + 0.12,
+      under = (a, q) => seat(a, t, q, t.y + q * t.rise - drop);
+    for (let i = 0; i < bn; i++) {
+      const a = (i * TAU) / bn,
+        b = ((i + 1) * TAU) / bn;
+      for (let k = 0; k < parts; k++) {
+        const q = (k * end) / parts,
+          Q = ((k + 1) * end) / parts;
+        face(
+          'concrete',
+          [under(a, q), under(b, q), under(b, Q), under(a, Q)],
+          concrete,
+          [0, -1, 0],
+        );
+      }
+      if (d > 0) {
+        const p = seat(a, t, end, top),
+          P = seat(b, t, end, top);
+        face('concrete', [under(a, end), under(b, end), P, p], concrete, rad((a + b) / 2, 1));
+        face(
+          'concrete',
+          [seat(a, t, t.rows, top), seat(b, t, t.rows, top), P, p],
+          concrete,
+          [0, 1, 0],
+        );
       }
     }
   }
@@ -432,10 +445,12 @@ export const buildBrasiliaStreet = outward((o) => build(o, 2), {
   open: ['acrylic'],
   maxTriangles: 16000,
   dropUnseen: true,
+  bowl: true,
 });
 export const buildBrasiliaCloseup = outward((o) => build(o, 3), {
   grade: -12,
   open: ['acrylic'],
   maxTriangles: 64000,
   dropUnseen: true,
+  bowl: true,
 });

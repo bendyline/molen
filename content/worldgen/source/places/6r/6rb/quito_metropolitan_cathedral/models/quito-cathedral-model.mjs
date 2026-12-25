@@ -118,10 +118,23 @@ function clip(r, t, keepBelow) {
   }
   return out;
 }
-function roofStrip(o, lo, hi, fn) {
+function roofStrip(o, lo, hi, fn, gables = false) {
   const r = clip(clip(main, hi, true), lo, false);
   cap(o, 'roof', r, fn);
-  walls(o, 'roof', r, A.eaves - 0.15, A.eaves);
+  // The low roof of an aisle ends in a small gable; the clerestory roof has its own.
+  if (gables) {
+    const s = Math.sign(area(r));
+    for (let i = 0; i < r.length; i++) {
+      const [a, b] = [r[i], r[(i + 1) % r.length]];
+      if (Math.abs(b[1] - a[1]) < 2) continue;
+      Q(
+        o,
+        'lime',
+        [lift(a, A.eaves), lift(b, A.eaves), lift(b, fn(b)), lift(a, fn(a))],
+        [s * (b[1] - a[1]), 0, s * (a[0] - b[0])],
+      );
+    }
+  }
 }
 function ring(o, k, x, t, r, y, sides) {
   const rr = Array.from({ length: sides }, (_, i) => [
@@ -249,8 +262,40 @@ function porticoFace(o, lod) {
     solid(o, 'lime', rect(x, A.porticoFront - 0.2, 0.65, 0.5), H - 0.5, H - 0.15);
   }
 }
+/** The entry is open: the porch behind it needs its own walls, floor, ceiling and the church door. */
+function porticoInside(o) {
+  const [[ax, at], [, ft], [bx], [, bt]] = portico,
+    w = 0.45,
+    x0 = ax + w,
+    x1 = bx - w,
+    t0 = ft + 0.65,
+    t1 = Math.min(at, bt) - 0.02,
+    H = A.porticoHeight - 0.3,
+    r = [
+      [x0, t0],
+      [x1, t0],
+      [x1, t1],
+      [x0, t1],
+    ];
+  cap(
+    o,
+    'stone',
+    [[x0, A.porticoFront], [x1, A.porticoFront], r[2], r[3]],
+    0,
+  );
+  cap(o, 'lime', r, H, -1);
+  for (const [i, v] of [
+    [1, [-1, 0, 0]],
+    [2, [0, 0, -1]],
+    [3, [1, 0, 0]],
+  ]) {
+    const [a, b] = [r[i], r[(i + 1) % 4]];
+    Q(o, 'lime', [lift(a, 0), lift(b, 0), lift(b, H), lift(a, H)], v);
+  }
+  solid(o, 'wood', rect((x0 + x1) / 2, t1 - 0.06, 2.8, 0.1), 0.02, 4.6);
+}
 function accessSteps(o, lod) {
-  const count = [3, 6, 12, 12][lod],
+  const count = [2, 6, 12, 12][lod],
     sides = [12, 18, 28, 36][lod],
     X = A.porticoCenter,
     t = A.porticoFront;
@@ -276,14 +321,28 @@ function accessSteps(o, lod) {
     }
     stairEvidence.push({ count, radius: ro, height: Y + F });
   }
+  // The plaza falls away eastward: the lowest tread stands on a plain base down to the foundation.
+  const k = (i) => [
+    X + A.stairOuterRadius * Math.cos((i * Math.PI) / sides),
+    t - A.stairOuterRadius * Math.sin((i * Math.PI) / sides),
+  ];
+  for (let i = 0; i < sides; i++) {
+    const [a, b] = [k(i), k(i + 1)];
+    Q(
+      o,
+      'stone',
+      [lift(a, A.baseY), lift(b, A.baseY), lift(b, -F), lift(a, -F)],
+      [Math.cos(((i + 0.5) * Math.PI) / sides), 0, -Math.sin(((i + 0.5) * Math.PI) / sides)],
+    );
+  }
   for (const sign of [-1, 1]) {
     const r = [
-      [X + sign * A.stairInnerRadius, t],
+      [X + sign * 4.4, t],
       [X + sign * A.stairOuterRadius, t],
       [X + sign * A.stairOuterRadius, t + 0.08],
-      [X + sign * A.stairInnerRadius, t + 0.08],
+      [X + sign * 4.4, t + 0.08],
     ];
-    solid(o, 'stone', r, -F, 0);
+    solid(o, 'stone', r, A.baseY, 0);
   }
 }
 function towerBody(o, lod) {
@@ -335,11 +394,18 @@ export function buildQuitoCathedral(target, _frame, lod = 3) {
     solid(o, 'lime', main, A.baseY, A.eaves);
     for (const t of [7, 19]) {
       const r = clip(clip(main, t + 0.1, true), t - 0.1, false);
-      solid(o, 'lime', r, A.aisleJoin, A.clerestory);
+      // From the eaves up, so that the end of the nave leaves no slit beside the gable of an aisle.
+      solid(o, 'lime', r, A.eaves, A.clerestory);
     }
     const mid = 13;
-    roofStrip(o, -1, 7, (q) => A.eaves + ((A.aisleJoin - A.eaves) * q[1]) / 7);
-    roofStrip(o, 19, 28, (q) => A.eaves + ((A.aisleJoin - A.eaves) * (26.1 - q[1])) / 7.1);
+    roofStrip(o, -1, 7, (q) => A.eaves + ((A.aisleJoin - A.eaves) * q[1]) / 7, true);
+    roofStrip(
+      o,
+      19,
+      28,
+      (q) => A.eaves + ((A.aisleJoin - A.eaves) * (26.1 - q[1])) / 7.1,
+      true,
+    );
     roofStrip(o, 7, mid, (q) => A.clerestory + ((A.ridge - A.clerestory) * (q[1] - 7)) / 6);
     roofStrip(o, mid, 19, (q) => A.ridge - ((A.ridge - A.clerestory) * (q[1] - mid)) / 6);
     for (const x of [0.1, 78]) {
@@ -366,6 +432,7 @@ export function buildQuitoCathedral(target, _frame, lod = 3) {
     walls(o, 'stone', portico, A.baseY, A.porticoHeight, 1);
     cap(o, 'stone', portico, A.porticoHeight);
     porticoFace(o, lod);
+    porticoInside(o);
     ring(o, 'lime', A.porticoCenter, -3.65, 4.5, A.porticoHeight, [8, 12, 20, 28][lod]);
     dome(o, A.porticoCenter, -3.65, 4.2, A.porticoHeight + 0.18, A.porticoDomeRise, lod);
     lantern(o, A.porticoCenter, -3.65, 0.65, A.porticoHeight + 0.18 + A.porticoDomeRise, lod);
@@ -524,6 +591,6 @@ export const quitoCathedralModel = {
     p.authoringDirection,
     p.sectionBasis,
     'Accepted640x480nightphoto is limited/noisy and shows only lateralportico/partialbroadside. Wholeactualnativeplan and originalresearchtowerheight retained; hiddenpresbyteryroof/drums/towerstages/daylightcolors/windowcensus/finials andsemicircularstairs are explicitlyoriginalmedium-fiestimates. Sculpture/inscriptions/clockdetail/interiorchapels/museumdisplays not reproduced. No currentrestoration/survey/photogrammetry claim.',
-    'Originalfield/frame/floor/mainsections frozen beforegeometry. UnclassifiedurbanDEM mayinclude roof/canopyartifact; actual thresholds/grade/contact remainunverified. Physicalcathedral/stepcutout only, geographicpreview/replacementfalse. No photographicpixels embedded.',
+    'Originalfield/frame/floor/mainsections frozen beforegeometry. UnclassifiedurbanDEM mayinclude roof/canopyartifact; actual thresholds/grade/contact remainunverified. Physicalcathedral/stepcutout only, geographicpreview; the mapped building is replaced by the model. No photographicpixels embedded.',
   ],
 };

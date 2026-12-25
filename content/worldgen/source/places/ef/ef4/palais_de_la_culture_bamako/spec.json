@@ -9,7 +9,7 @@
     "longitude": -7.99079,
     "latitude": 12.62441
   },
-  "visualBrief": "A broad venue of salmon-pink cast panels stands on the mapped outline. Dark joints divide the walls into bays with paired louvred windows, an aged ledge runs over the ground storey, and pale pilasters divide the upper wall. A plain hall rises over the middle.",
+  "visualBrief": "A broad venue of salmon-pink cast panels stands on the mapped outline. At the south-east corner a tall windowless block with thin pale strips rises over a porch on broad piers, with a yellow sign, dark red doors and three round windows. The lower wing beside it has pale pilasters and tall windows. Paired louvred windows and an aged ledge run round the other sides.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z points south, to the access road.",
@@ -20,14 +20,15 @@
     "The venue has an administration building with a library and a conference room, and a performance hall with about 3,000 seats.",
     "It is reached from the south; the river Niger lies to the north."
   ],
-  "geometrySource": "Original meter-scale construction from open map data and an open photograph.",
+  "geometrySource": "Original meter-scale construction from open map data and two open photographs.",
   "referencePages": [
     "https://www.openstreetmap.org/way/143087078",
+    "https://commons.wikimedia.org/wiki/File:Palais_de_la_culture_AHB.jpg",
     "https://www.flickr.com/photos/robinelaine/102249317",
     "https://palaisdelaculturedebamako.wordpress.com/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       -7.99079,
       12.62441
@@ -36,7 +37,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/143087078",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap way 143087078 (version 7, building, community centre, Palais de la Culture) maps the outline with 28 points. The model uses this outline in east and south meters, so the heading is 0: local +X is east, +Z is south. The south side faces the access road, as the published text says. The record stays a draft until the front has been compared with an open photograph."
+    "note": "OpenStreetMap way 143087078 (version 7, building, community centre, Palais de la Culture) maps the outline with 28 points. The model uses this outline in east and south meters, so the heading is 0: local +X is east, +Z is south. The open photograph of the front shows the tall block, the step back beside it and the lower wing as the outline has them at its south-east corner."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -81,11 +82,26 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "review-in-qa.json",
   "limitations": [
-    "The front, the entrance and the total height are not seen in the open pictures that could be read. They are assumed.",
-    "One open photograph shows a part of the ground storey and the start of the upper wall. This bay is repeated on all sides.",
-    "The place and height of the raised hall are assumed. The white entrance gate, garden stage, sports grounds and trees are not modeled."
+    "The photograph of the front is small (312 by 205 picture points). It gives the masses, doors, round windows and pilasters, but not the text on the sign or fine details.",
+    "The heights are scaled with the mapped lengths of the front and may be off by about a meter.",
+    "The bay of the second photograph is repeated on the west, north and east sides. No open picture shows these sides as a whole.",
+    "The place and height of the raised roof over the hall are assumed. The white entrance gate, garden stage, sports grounds and trees are not modeled."
   ],
   "qaCameras": [
+    {
+      "name": "front-corner-from-the-road",
+      "position": [
+        88.9,
+        1.7,
+        53.5
+      ],
+      "lookAt": [
+        33.9,
+        3.2,
+        29.6
+      ],
+      "fov": 24
+    },
     {
       "name": "south-side-and-hall",
       "position": [
@@ -117,16 +133,16 @@
     {
       "name": "entrance-doors",
       "position": [
-        14,
+        27,
         2.2,
-        60
+        58
       ],
       "lookAt": [
-        6,
-        4.4,
-        34
+        17,
+        4.8,
+        33
       ],
-      "fov": 58
+      "fov": 56
     },
     {
       "name": "bay-with-louvred-windows",
@@ -148,8 +164,8 @@
   },
   "size": [
     100.46908569335938,
-    17.600000381469727,
-    74.56825637817383
+    17.5,
+    75.32980346679688
   ],
   "actualBounds": {
     "min": [
@@ -159,8 +175,8 @@
     ],
     "max": [
       49.98402786254883,
-      12.600000381469727,
-      36.88954162597656
+      12.5,
+      37.65108871459961
     ]
   },
   "sharedSurfaces": [
@@ -176,11 +192,11 @@
     }
   ],
   "mesh": {
-    "triangles": 6858,
-    "vertices": 13742,
+    "triangles": 6351,
+    "vertices": 12783,
     "materials": 4,
-    "bytes": 579704,
-    "sha256": "sha256:38fb7fb51c9a8eb38dd20b84688637f7ae6aadff54131e967aae3e2cea565d8c"
+    "bytes": 539084,
+    "sha256": "sha256:7e04528ace63dd6cc4953b2d12f96e2f624bacfc6aabec7664269ea90f80f71a"
   },
   "mediumFiContext": {
     "groundY": 0,

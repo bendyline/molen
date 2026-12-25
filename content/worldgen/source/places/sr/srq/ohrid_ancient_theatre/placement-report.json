@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ohrid_ancient_theatre",
-  "inputHash": "sha256:abd616bd2d9d5c727aa97598ced5c0b4aa46f73286242e0a3f6708bfff37ccff",
-  "sourceHash": "sha256:91c27c881220b8dcfd32c4c890c6172f6792bb60af08f086d90a9d963d2c6faf",
-  "runtimeHash": "sha256:845d3753d7f3e71044e38ca5ae7d5a2bd9f2f6459a717759450bfcc38a7af3d7",
+  "inputHash": "sha256:c03a355c1f74503c7c7833318d6a41a00b1e71ec7cdae96617d18f75aa3f5efd",
+  "sourceHash": "sha256:7eed11ac25450f9f191d3046e8db72f446284366fe2391bb3efeb4c0e1944daf",
+  "runtimeHash": "sha256:a21de57c18b2ebb56b35407b3419e4f4d40e7f9a9a8ace35b0d127833684c24b",
   "placementHash": "sha256:e9aaee50c0122cff54c3d13ff6b8494e3ad4d4eb035f02f3f30632336ea29886",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "ohrid-ancient-theatre",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -59,25 +59,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.97,
-      "gapP95": 1.46,
-      "gapMax": 1.54,
+      "gapP50": -3.04,
+      "gapP95": -0.92,
+      "gapMax": -0.84,
       "zeroMin": -6.32,
       "zeroP50": -2.79,
       "zeroMax": 0.78,
-      "floatingRimShare": 0.18
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 741.35,
       "groundAtAnchor": 744.86,
-      "gapP50": -3.67,
-      "gapMax": -0.09,
+      "gapP50": -4.53,
+      "gapMax": -2.47,
       "zeroMin": -8,
       "zeroP50": -4.3,
       "zeroMax": -0.64,
       "floatingRimShare": 0
     }
   },
-  "notes": "Both mapped parts of the theatre go, the seating (way/1447215882, 1064 m²) and the stage (way/1447215883, 401 m²); the model covers 94 % and 66 % of them, the rest of the stage outline being the low stage floor in front of the canopy. All houses around stay. The seating is set into the slope as it should be. The front edge of the stage on the south-east is not right on the planet terrain: it ends 1.2 to 1.5 m above the ground (18 % of the rim), while on the regional terrain it touches (0.1 m into the ground). The planet terrain is about 1.6 m lower there. It needs a small site grade to about 742.4 m along the stage front, or a deeper skirt on the stage."
+  "notes": "On the published terrain the ground falls away under the stage, and its front and sides stood up to 1.5 m in the air along 18 % of the rim. The stage now has a foundation of its own that goes 2.5 m down; the lowest edge lies 0.84 m below the drawn ground on the published terrain and 2.45 m below it on the regional one, and nothing floats on either. Looked at in the viewer from the west, from the front and from above: the masonry under the stage meets the slope, the seats lie in the hillside, and the top wall follows the street behind it. The model stands on a fixed sea-level height, 741.35 m. Both mapped outlines of the theatre, way/1447215882 and way/1447215883, give way to it. A mapped footpath, way/361342018, runs 86 m through the orchestra and along the seats; it is the visitors' way inside the theatre and is hidden under the model."
 }

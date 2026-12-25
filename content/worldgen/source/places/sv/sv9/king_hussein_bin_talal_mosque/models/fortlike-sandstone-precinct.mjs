@@ -111,10 +111,11 @@ function arch(half, spring, steps) {
 }
 /**
  * A wall with pointed arches at `centers`. The arches go through (`open`) or end `depth` meters
- * behind the face on a plain wall. `rear` also closes the far side of an open wall.
+ * behind the face on a plain wall. `rear` also closes the far side of an open wall, `corner` meters
+ * past both ends.
  */
 function arcade(out, level, side, plane, [u0, u1], [y0, y1], centers, options = {}) {
-  const { open = true, depth = 1.2, rear = open, trim = true, w = wide, spring = 5, color = stone } = options;
+  const { open = true, depth = 1.2, rear = open, trim = true, w = wide, spring = 5, color = stone, corner = 0 } = options;
   const p = sides[side].at(plane);
   const { out: normal, along } = sides[side];
   if (level === 0) {
@@ -130,9 +131,11 @@ function arcade(out, level, side, plane, [u0, u1], [y0, y1], centers, options = 
     return;
   }
   const line = arch(w / 2, spring, level === 1 ? 2 : 6);
-  const looks = rear ? [[0, normal], [-depth, minus(normal)]] : [[0, normal]];
+  const looks = rear === true ? [[0, normal], [-depth, minus(normal)]] : [[0, normal]];
   for (const [d, n] of looks) {
-    let edge = u0;
+    // Around a court the far side runs on past the corner to the next wall.
+    const past = d ? corner : 0;
+    let edge = u0 - past;
     for (const c of centers) {
       face(out, 'stone', [p(edge, y0, d), p(c - w / 2, y0, d), p(c - w / 2, y1, d), p(edge, y1, d)], n, color);
       edge = c + w / 2;
@@ -141,7 +144,15 @@ function arcade(out, level, side, plane, [u0, u1], [y0, y1], centers, options = 
         face(out, 'stone', [p(c + a, ya, d), p(c + b, yb, d), p(c + b, y1, d), p(c + a, y1, d)], n, color);
       }
     }
-    face(out, 'stone', [p(edge, y0, d), p(u1, y0, d), p(u1, y1, d), p(edge, y1, d)], n, color);
+    face(out, 'stone', [p(edge, y0, d), p(u1 + past, y0, d), p(u1 + past, y1, d), p(edge, y1, d)], n, color);
+  }
+  if (rear === 'plain') {
+    // Seen from some way off: straight openings on the far side, up to the ceiling behind.
+    const q = (a, b, y, top) =>
+      face(out, 'stone', [p(a, y, -depth), p(b, y, -depth), p(b, top, -depth), p(a, top, -depth)], minus(normal), color);
+    const jambs = [u0 - corner, ...centers.flatMap((c) => [c - w / 2, c + w / 2]), u1 + corner];
+    for (let i = 0; i < jambs.length; i += 2) q(jambs[i], jambs[i + 1], y0, ceiling);
+    for (const c of centers) q(c - w / 2, c + w / 2, spring + 0.65 * w, ceiling);
   }
   for (const c of centers) {
     for (const [u, way] of [
@@ -204,7 +215,18 @@ function crest(out, level, side, plane, u0, u1) {
   const step = (u1 - u0) / n;
   for (let i = 0; i < n; i++) {
     const u = u0 + (i + 0.5) * step;
-    slab('stone', u - step * 0.34, u + step * 0.34, 14.9, 15.9, -0.55, 0.05, pale);
+    const [a, b] = [u - step * 0.34, u + step * 0.34];
+    if (level === 2) {
+      slab('stone', a, b, 14.9, 15.9, -0.55, 0.05, pale);
+      continue;
+    }
+    // Without the underside, which nobody sees.
+    const { out: normal, along } = sides[side];
+    face(out, 'stone', [p(a, 14.9, 0.05), p(b, 14.9, 0.05), p(b, 15.9, 0.05), p(a, 15.9, 0.05)], normal, pale);
+    face(out, 'stone', [p(a, 14.9, -0.55), p(b, 14.9, -0.55), p(b, 15.9, -0.55), p(a, 15.9, -0.55)], minus(normal), pale);
+    face(out, 'stone', [p(a, 14.9, -0.55), p(a, 14.9, 0.05), p(a, 15.9, 0.05), p(a, 15.9, -0.55)], minus(along), pale);
+    face(out, 'stone', [p(b, 14.9, -0.55), p(b, 14.9, 0.05), p(b, 15.9, 0.05), p(b, 15.9, -0.55)], along, pale);
+    face(out, 'stone', [p(a, 15.9, -0.55), p(b, 15.9, -0.55), p(b, 15.9, 0.05), p(a, 15.9, 0.05)], [0, 1, 0], pale);
   }
 }
 
@@ -290,6 +312,8 @@ function minaret(out, level, sx, sz) {
     face(out, 'oak', [corner(roof, -1, 32.6), corner(roof, 1, 32.6), corner(roof, 1, 33.1), corner(roof, -1, 33.1)], [ax, 0, az], timber);
   }
   face(out, 'oak', [[x - roof, 32.6, z - roof], [x + roof, 32.6, z - roof], [x + roof, 32.6, z + roof], [x - roof, 32.6, z + roof]], [0, -1, 0], timber);
+  // The slopes end on a square; its corners stand out past the eight-sided core.
+  face(out, 'oak', [[x - 3, 34.7, z - 3], [x + 3, 34.7, z - 3], [x + 3, 34.7, z + 3], [x - 3, 34.7, z + 3]], [0, 1, 0], copper);
   const posts = level === 0 ? [-1, 1] : level === 1 ? [-1, 0, 1] : [-1, -1 / 3, 1 / 3, 1];
   const thick = level === 0 ? 0.35 : 0.2;
   for (const a of posts)
@@ -380,24 +404,27 @@ function hallAndCourts(out, level) {
   };
   const back = hallFront - 7.6;
   const [outX, outZ] = [wallX - 1.2, wallZ - 1.2];
+  // Close up the roofs stop behind the arcades, whose tops are drawn; from afar they run on to the courts.
+  const near = level === 2 ? 1 : 0.05;
+  const rim = level === 2 ? 15 : deck + 0.04;
   // Prayer hall, solid behind its walls.
   flat(-wallX + 0.5, wallX - 0.5, -wallZ + 0.5, back, 0, deck);
   // Ceilings and roofs of the galleries around the courts and of the covered way between them.
-  flat(-outX, outX, back, hallFront - 1, ceiling, deck);
-  flat(-outX, outX, courtZ + 1, outZ, ceiling, deck);
-  flat(-passage + 1, passage - 1, hallFront - 1, courtZ + 1, ceiling, deck);
+  flat(-outX, outX, back, hallFront - near, ceiling, deck);
+  flat(-outX, outX, courtZ + near, outZ, ceiling, deck);
+  flat(-passage + near, passage - near, hallFront - near, courtZ + near, ceiling, deck);
   for (const s of [-1, 1]) {
-    const [a, b] = [s * (courtX + 1), s * outX].sort((m, n) => m - n);
-    flat(a, b, hallFront - 1, courtZ + 1, ceiling, deck);
+    const [a, b] = [s * (courtX + near), s * outX].sort((m, n) => m - n);
+    flat(a, b, hallFront - near, courtZ + near, ceiling, deck);
     // Inner arcades around one court.
     const [c, d] = [s * passage, s * courtX].sort((m, n) => m - n);
     const across = [16, 24, 32].map((x) => x * s).sort((m, n) => m - n);
     const deep = [8.4, 18.2, 28];
-    const plain = { depth: 1, trim: level === 2, rear: level === 2, color: inner };
-    arcade(out, level, 'south', hallFront, [c, d], [0, 15], across, plain);
-    arcade(out, level, 'north', courtZ, [c, d], [0, 15], across, plain);
-    arcade(out, level, s > 0 ? 'west' : 'east', s * courtX, [hallFront, courtZ], [0, 15], deep, plain);
-    arcade(out, level, s > 0 ? 'east' : 'west', s * passage, [hallFront, courtZ], [0, 15], deep, plain);
+    const plain = { depth: 1, trim: level === 2, rear: level === 2 || (level === 1 && 'plain'), color: inner, corner: 1 };
+    arcade(out, level, 'south', hallFront, [c, d], [0, rim], across, plain);
+    arcade(out, level, 'north', courtZ, [c, d], [0, rim], across, plain);
+    arcade(out, level, s > 0 ? 'west' : 'east', s * courtX, [hallFront, courtZ], [0, rim], deep, plain);
+    arcade(out, level, s > 0 ? 'east' : 'west', s * passage, [hallFront, courtZ], [0, rim], deep, plain);
     if (level === 2) {
       const lip = (x0, x1, z0, z1) => box(out, 'stone', [x0, 14.64, z0], [x1, 15.1, z1], pale);
       lip(c - 0.9, d + 0.9, hallFront - 1.1, hallFront + 0.15);

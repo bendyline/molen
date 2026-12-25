@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.torre_del_mangia",
   "inputHash": "sha256:17f5afca7707bd4c0db041fb2166e03592e95c4db253a04d58fdca4f3882697c",
-  "placementHash": "sha256:ed155633980e0e67d027ae3066e6e94f932273cbe005f9ca2f8e398b40fb472f",
+  "sourceHash": "sha256:1fcd667c58ca9e19efb32cc6b8b3e4eedcd1ad63ac8a8edc35f92057f4f008e6",
+  "runtimeHash": "sha256:86df0ad438d61a51764aa60b507e1756697da2045abdbeeb4e072f90e1a34290",
+  "placementHash": "sha256:726cd1af1021f12cf6eb04e779ec91e36a1424d0c49e2ae23c1279b9a6d11350",
   "entry": {
     "id": "torre.del.mangia",
     "title": "Torre del Mangia",
@@ -19,11 +21,167 @@
       "wikidata": "Q2472396",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.74,
+          -10.9
+        ],
+        [
+          -2.32,
+          -10.76
+        ],
+        [
+          -2.36,
+          -10.47
+        ],
+        [
+          4.91,
+          -10.58
+        ],
+        [
+          4.92,
+          -4.32
+        ],
+        [
+          5.32,
+          -4.32
+        ],
+        [
+          4.98,
+          4.25
+        ],
+        [
+          -5.19,
+          4.33
+        ],
+        [
+          -5.17,
+          -4.28
+        ],
+        [
+          -4.9,
+          -4.28
+        ]
+      ],
+      "basis": "The mapped bell tower and the chapel at its foot, grown by 0.2 m, are cut out of the Palazzo Pubblico, which the model does not show. OpenStreetMap ODbL 1.0."
+    },
+    "bounds": [
+      11.33204361,
+      43.3182141,
+      11.3323013,
+      43.31839093
+    ],
+    "terrainReference": {
+      "anchor": [
+        11.332198478,
+        43.318289062
+      ],
+      "modelHeight": 0,
+      "basis": "Terrain at the model anchor, where the base stood before this record had bounds."
+    },
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/265416598",
     "note": "Exact-QID tower outline supplies center and axis. Independently mapped chapel way252463679 lies on native -Z toward the Campo, fixing the signed front and the attached footprint. Primary city photos confirm the clock and chapel face. The mapped crown envelope is wider than the published square shaft; native dimensions are retained without footprint stretching. The surrounding Palazzo Pubblico is a separate building. Ground elevation is terrain contact; small court/piazza level differences are not surveyed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "torre.del.mangia",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre.del.mangia",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 52.7,
+    "baseElevation": 338.76,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 338.76,
+    "siteGrades": [],
+    "planM2": 159,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.881,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/3757203",
+          "id": 52776561890451,
+          "areaM2": 1421,
+          "covered": 0.06
+        },
+        {
+          "osm": "way/265416598",
+          "id": 35184637505430,
+          "areaM2": 81,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3386729",
+          "id": 52776561519977,
+          "areaM2": 65,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3386728",
+          "id": 52776561519976,
+          "areaM2": 63,
+          "covered": 1
+        },
+        {
+          "osm": "way/252463686",
+          "id": 35184624552518,
+          "areaM2": 21,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3386731",
+          "id": 52776561519979,
+          "areaM2": 16,
+          "covered": 1
+        },
+        {
+          "osm": "relation/3386732",
+          "id": 52776561519980,
+          "areaM2": 6,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.2,
+      "gapP95": 0.45,
+      "gapMax": 0.51,
+      "zeroMin": -0.9,
+      "zeroP50": -0.2,
+      "zeroMax": 0.51,
+      "floatingRimShare": 0.09
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 339.49,
+      "groundAtAnchor": 339.49,
+      "gapP50": -0.18,
+      "gapMax": 0.53,
+      "zeroMin": -0.82,
+      "zeroP50": -0.18,
+      "zeroMax": 0.53,
+      "floatingRimShare": 0.1
+    }
+  },
+  "notes": "The exact-QID tower outline 265416598 provides the anchor and axis. Independently mapped chapel 252463679 and city museum photographs fix native -Z toward Piazza del Campo, resolving the square tower's directional ambiguity. Anchor [11.332198478,43.318289062] and heading 0.918998496 radians are preserved in the current registered placement. The north-up placement capture agrees with the mapped tower and chapel arrangement. Native dimensions retain the owner's approximately 7 m shaft and 102 m lightning-tip height. Terrain contact establishes the ground origin; minor courtyard and piazza paving differences remain host terrain details rather than a false absolute survey claim. A cutout (2026-12-25) now takes away only the mapped tower and chapel parts on their own outline; the mapped Palazzo Pubblico (relation 3757203) and its parts, which vanished before, are back. The joint was looked at in the explorer from the square and from above: the tower rises out of the palace corner with no visible slit, although its shaft is up to about 1.3 m narrower than the mapped one."
 }

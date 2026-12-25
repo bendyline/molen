@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.ou_raadsaal",
-  "inputHash": "sha256:4a277d727d08ae8d4478485a70cdc1a070091854e6f0c6fc0df1667bf74b1eff",
+  "inputHash": "sha256:a4100edd93abfc2d6fde09b9daf7f2bca24f57020f67d3d14793452a4849d5c8",
   "sourceHash": "sha256:0e784446ca447d1b9cd4f45622591c790079be475e8f32ab609ae41879855215",
   "runtimeHash": "sha256:f873b0b0be9bed3e6260e88e8dc0d831866eec3e9d52cde16965af9b70f17c81",
-  "placementHash": "sha256:d9803170c0e9e09b30f0adfbc8f3646c22b84026467bd961601c867355fc45b0",
+  "placementHash": "sha256:8b4435cb65c977a4c491c4b674dfe27f58093669b3bcf374d3813eeff0b56b04",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "ou-raadsaal",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -15,11 +15,13 @@
   "checks": {
     "placement": "ou-raadsaal",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 3.2,
-    "baseElevation": 1338,
-    "groundAtAnchor": 1339.47,
-    "siteGrades": [],
+    "baseElevation": 1335,
+    "groundAtAnchor": 1335,
+    "siteGrades": [
+      "Ou Raadsaal, Pretoria, block and streets at Church Square"
+    ],
     "planM2": 3748,
     "footprint": {
       "mappedIdentity": null,
@@ -45,25 +47,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.04,
-      "gapP95": -0.33,
-      "gapMax": 0.02,
-      "zeroMin": -6.12,
-      "zeroP50": -2.04,
-      "zeroMax": 0.02,
+      "gapP50": 0,
+      "gapP95": 0,
+      "gapMax": 0,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 1335.96,
-      "groundAtAnchor": 1337.42,
-      "gapP50": -3.81,
-      "gapMax": -1.33,
-      "zeroMin": -7.26,
-      "zeroP50": -3.81,
-      "zeroMax": -1.33,
+      "baseElevation": 1335,
+      "groundAtAnchor": 1335,
+      "gapP50": 0,
+      "gapMax": 0,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
       "floatingRimShare": 0
     }
   },
-  "notes": "The mapped building with its three courts (relation 10095211, 3,506 m2) goes and the model stands on the same outline, courts open (IoU 0.94, 0.2 m off centre), the clock tower and portico to the square in the north; the narrow block in the east and all neighbors stay. Nothing floats, but the ground is wrong. Under this level city block both terrains rise by 4 to 6 m toward the north-east and the south. The front is 0.6 m in the ground at its western end, about 1 m at the portico and 3 to 6 m along its eastern half, so the ground floor disappears there; at the back it is up to 4.9 m. The square in front reads 1337 m and the reference point before the portico 1338 m: the block should be level at about 1338 m on the planet terrain (1336 m on the regional one)."
+  "notes": "The mapped building with its three courts (relation 10095211, 3,506 m2) goes and the model stands on the same outline, courts open (overlap 0.94, 0.2 m off center), with the clock tower and portico to the square in the north; the narrow block in the east and all neighbors stay. Both terrains held the tall blocks round the square as hills and buried the front by up to 6.1 m. A site grade now levels the block at 1335 m and lets the streets rise gently, as laser passes show them, and the record has that fixed height. The foot meets the ground on both terrains, 0.05 m apart at most as the tiles draw it. Looked at in the explorer from the front, west, south-east and air: the whole ground floor is free and stands at pavement level, and the streets round it run on without a step. The level of 1335 m is an assumption fitted to the open square."
 }

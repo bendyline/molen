@@ -4,22 +4,100 @@
   "wikidataId": "Q1323293",
   "module": "royal-jewelry-museum.mjs",
   "placementId": "alexandria.royal.jewelry.museum",
-  "mapIdentity": { "featureIds": ["1008645834"], "wikidata": "Q1323293", "names": ["Royal Jewellery Museum", "Royal Jewelry Museum", "متحف المجوهرات الملكية"] },
-  "axis": "+Z faces the palace forecourt, with the documented eastern wing on +X",
-  "anchor": [29.96314, 31.24078],
-  "heading": null,
-  "headingBasis": "Named museum way 1008645834 has a corroborating Wikidata locator within a couple of metres. The Ministry of Tourism and Antiquities identifies the eastern and western wings and documents the east entry hall. The published photos establish the relative entrance and wing arrangement. A verified north-up ring or garden approach is still needed for signed orientation.",
-  "brief": "A two-wing pale plaster palace with an enclosed link, classical entrance portico, arched balconies and formal garden path.",
-  "facts": { "heightMeters": 16.15, "modeledAboveGroundStoreys": 2, "wings": 2, "constructionStartYear": 1919, "museumOpenedYear": 1986 },
-  "limits": ["The dimensions, portico depths, stair lengths, window count and gardens are working estimates based on built exterior views. The project includes the immediate landscaped approach."],
-  "cameras": [
-    { "name": "garden-front-and-two-wings", "position": [62, 34, 91], "lookAt": [1, 6.5, 6], "fov": 47 },
-    { "name": "enclosed-link-and-rear-wing", "position": [-63, 58, -63], "lookAt": [0, 7, -1], "fov": 51 },
-    { "name": "eastern-portico-and-stairs", "position": [39, 6.0, 51], "lookAt": [14, 8.1, 16], "fov": 58 },
-    { "name": "plaster-friezes-and-arched-wing", "position": [-58, 21, 39], "lookAt": [-12, 7.1, 12], "fov": 56 }
+  "mapIdentity": {
+    "osmFeature": "way/1008645834",
+    "wikidata": "Q1323293",
+    "names": [
+      "Royal Jewellery Museum",
+      "Royal Jewelry Museum",
+      "متحف المجوهرات الملكية"
+    ]
+  },
+  "axis": "+Z is the garden front toward the south-east; +X runs from the villa in the south-west to the pavilion in the north-east",
+  "anchor": [
+    29.96314,
+    31.24078
   ],
-  "reviewGround": 102,
-  "terrain": { "source": "Standard Terrarium z15/19111/13388", "limit": "No exact building ring or elevation tile was retained in the examined archive. The placement stays mapped until a signed orientation and garden fit can be verified." },
-  "mapSource": "https://mapcarta.com/W1008645834",
-  "state": "draft"
+  "heading": 0.76794,
+  "headingBasis": "Outline, turn and garden side come from OpenStreetMap way 1008645834: the villa with its two bowed bays, the narrow gallery and the pavilion with its porch all appear in the mapped outline, and the mapped garden steps lead to the round portico. The mapped covered path runs under the porch.",
+  "brief": "A white palace of three parts. The villa has two floors over a low base, two bowed bays with green shutters and iron balconies, a round portico with paired columns, a marble stair, deep curved eaves and a crest. A gallery with arched windows between half columns and a round crest crosses an open passage. The pavilion at the far end has a carriage porch with columns, a balcony with urns and a set-back upper floor under wide eaves.",
+  "facts": {
+    "heightMeters": 19,
+    "villaEavesMeters": 12.9,
+    "mappedLengthMeters": 59,
+    "storeys": 2,
+    "constructionStartYear": 1919,
+    "museumOpenedYear": 1986
+  },
+  "limits": [
+    "Heights are read from three photographs with the mapped 18.7 m width of the villa as scale; the eaves are good to about half a meter. The highest point is the tip of the two flagpoles.",
+    "The street sides, the back and the stair bow on the south-west side do not appear in open exterior photographs; they repeat the shutters of the front, and the three tall stair windows follow an interior photograph.",
+    "The ramp to the carriage porch, the garden and the outbuildings are left out."
+  ],
+  "cameras": [
+    {
+      "name": "villa-front-with-round-portico",
+      "position": [
+        -15,
+        5,
+        42
+      ],
+      "lookAt": [
+        -13,
+        7,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "pavilion-with-carriage-porch",
+      "position": [
+        4,
+        3.2,
+        28
+      ],
+      "lookAt": [
+        19,
+        5.2,
+        6
+      ],
+      "fov": 54
+    },
+    {
+      "name": "gallery-over-the-passage",
+      "position": [
+        -4,
+        2.4,
+        19
+      ],
+      "lookAt": [
+        1.5,
+        4.6,
+        0
+      ],
+      "fov": 58
+    },
+    {
+      "name": "garden-side-from-above",
+      "position": [
+        34,
+        26,
+        46
+      ],
+      "lookAt": [
+        -2,
+        4,
+        0
+      ],
+      "fov": 46
+    }
+  ],
+  "reviewGround": 110,
+  "terrain": {
+    "source": "Planet release terrain and Mapzen Terrain Tiles",
+    "limit": "The ground falls by about 2.5 m from the villa to the pavilion; the base reaches 2.4 m below the yard."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/1008645834",
+  "state": "preview",
+  "origin": "Yard level beside the entrance stair, under the middle of the mapped outline"
 }

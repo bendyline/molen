@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.guangxi_culture_arts_center",
+  "inputHash": "sha256:eac20deb86d43655a3263490bf18b648cdeaeebefcb6b190d0c3ce1b1746b845",
+  "sourceHash": "sha256:c469df134b42d7da25f850153db3d4004f11f751880c757905b9b57bee6d376b",
+  "runtimeHash": "sha256:f8355c2c1e9f35acd3626759a42bcff8144e37bd3113be77e56650e18f16f34a",
+  "placementHash": "sha256:4decc60bc951beb202356a7009390f4a1f8a11b10be1a539e074046aae9f7214",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "guangxi.culture.arts.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "guangxi.culture.arts.center",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 79.3,
+    "groundAtAnchor": 79.32,
+    "siteGrades": [],
+    "planM2": 31777,
+    "footprint": {
+      "mappedIdentity": "way/819620330",
+      "overlapIoU": 0.951,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 2.2,
+      "buildings": [
+        {
+          "osm": "way/819620330",
+          "id": 35185191709162,
+          "areaM2": 30214,
+          "covered": 1
+        },
+        {
+          "osm": "way/837932961",
+          "id": 35185210021793,
+          "areaM2": 7597,
+          "covered": 1
+        },
+        {
+          "osm": "way/837932959",
+          "id": 35185210021791,
+          "areaM2": 3706,
+          "covered": 1
+        },
+        {
+          "osm": "way/837932962",
+          "id": 35185210021794,
+          "areaM2": 2209,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4.58,
+      "gapP95": -2.26,
+      "gapMax": -2.05,
+      "zeroMin": -0.82,
+      "zeroP50": 3.02,
+      "zeroMax": 5.55,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 79.3,
+      "groundAtAnchor": 78.96,
+      "gapP50": -4.51,
+      "gapMax": -0.99,
+      "zeroMin": -0.73,
+      "zeroP50": 3.09,
+      "zeroMax": 6.61,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The roof covers the mapped outline with an overlap of 0.95, and the detailed and the far test of the viewer remove the same four mapped parts. No mapped road or water runs through the model. The base reaches at least two metres below the ground along the whole rim, and the terrace stands 3.4 metres above the reference height, so the stairs end on the plaza."
+}

@@ -277,14 +277,18 @@ function crenels(
   } = {},
 ) {
   if (d === 0) return;
-  const sign = Math.sign(area(p)) * (hole ? -1 : 1);
+  const sign = p.length === 2 ? 1 : Math.sign(area(p)) * (hole ? -1 : 1);
   for (let i = 0; i < (p.length === 2 ? 1 : p.length); i++) {
-    const a = p[i],
-      b = p[(i + 1) % p.length],
-      len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const from = p[i],
+      to = p[(i + 1) % p.length],
+      len = Math.hypot(to[0] - from[0], to[1] - from[1]);
     if (len < (d === 1 && p.length === 2 ? 5 : 0.8)) continue;
-    const u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len],
-      n = [sign * u[1], -sign * u[0]];
+    const u = [(to[0] - from[0]) / len, (to[1] - from[1]) / len],
+      n = [sign * u[1], -sign * u[0]],
+      // Flush with the wall face: an overhang has no underside and showed the sky from below.
+      inset = width / 2 - 0.05,
+      a = from.map((v, q) => v - n[q] * inset),
+      b = to.map((v, q) => v - n[q] * inset);
     if (d !== 1) edgeBox(o, a, b, y, 0.45, width, color, slot, d);
     const count = Math.max(1, Math.round(len / (d === 1 ? spacing * 1.7 : spacing)));
     for (let j = 0; j < count; j++) {
@@ -582,6 +586,36 @@ function residence(o, d) {
       : z <= 8
         ? 18
         : 17 + Math.max(0, Math.min((z - 8) * 0.8, (42 - z) * 0.7, 7.5));
+  // West end of the roof, where the residence meets the lower curtain walls.
+  if (d)
+    for (const t of triangles(rings)) {
+      const p = clip(t, (v) => v[0] - 5);
+      for (let i = 0; i < p.length && p.length > 2; i++) {
+        const ends = [p[i], p[(i + 1) % p.length]];
+        if (ends.some((v) => Math.abs(v[0] - 5) > 1e-5)) continue;
+        const [z0, z1] = ends.map((v) => v[1]).sort((a, b) => a - b),
+          stops = [z0, ...[8, 17.375, 31.2857142857, 42].filter((z) => z > z0 && z < z1), z1];
+        for (let j = 1; j < stops.length; j++) {
+          const [near, far] = [stops[j - 1], stops[j]],
+            // The roof steps at z = 8: take each side from its own half.
+            top = (z, other) => height([5, z + (other - z) * 1e-6]);
+          if (far - near < 0.01) continue;
+          face(
+            cut,
+            [
+              [5, 17, near],
+              [5, 17, far],
+              [5, top(far, near), far],
+              [5, top(near, far), near],
+            ],
+            'wall',
+            'masonry',
+            [-1, 0, 0],
+            d,
+          );
+        }
+      }
+    }
   for (let ri = 0; ri < 2; ri++)
     for (let j = 0; j < rings[ri].length; j++) {
       const a = rings[ri][j],
@@ -603,14 +637,16 @@ function residence(o, d) {
       for (let l = 0; l < times.length - 1; l++) {
         const q = times.slice(l, l + 2).map((t) => a.map((v, i) => v + (b[i] - v) * t));
         if ((q[0][0] + q[1][0]) / 2 < 5) continue;
-        const sign = Math.sign(area(rings[ri])) * (ri ? -1 : 1);
+        const sign = Math.sign(area(rings[ri])) * (ri ? -1 : 1),
+          // At a seam of two roof halves each piece takes the height of its own half.
+          own = (v, w) => height(v.map((x, i) => x + (w[i] - x) * 1e-6));
         face(
           cut,
           [
             [q[0][0], 17, q[0][1]],
             [q[1][0], 17, q[1][1]],
-            [q[1][0], height(q[1]), q[1][1]],
-            [q[0][0], height(q[0]), q[0][1]],
+            [q[1][0], own(q[1], q[0]), q[1][1]],
+            [q[0][0], own(q[0], q[1]), q[0][1]],
           ],
           'wall',
           'masonry',
@@ -626,6 +662,11 @@ function residence(o, d) {
       let a = p[i],
         b = p[(i + 1) % p.length];
       if (a[0] < 10 && b[0] < 10) continue;
+      // The high wall ends at the split: no window, battlement or buttress goes on beyond it.
+      const split = k.residence.splitX,
+        within = (v, w) =>
+          v[0] >= split ? v : v.map((c, q) => c + ((w[q] - c) * (split - v[0])) / (w[0] - v[0]));
+      [a, b] = [within(a, b), within(b, a)];
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (len < 4.6) continue;
       if (ri) [a, b] = [b, a];
@@ -712,7 +753,8 @@ function keep(o, d) {
   const outer = d === 0 ? simplify(get(k.keep.way), 1.8) : get(k.keep.way),
     inner = d === 0 ? simplify(get(k.keep.courtWay), 0.8) : get(k.keep.courtWay),
     top = k.keep.baseY + k.keep.height;
-  wallRing(o, outer, 20, top, 'rubble', 'rubble', d);
+  // Its east wing reaches past the top of the motte: the wall goes down into the slope.
+  wallRing(o, outer, 9, top, 'rubble', 'rubble', d);
   wallRing(o, inner, 20, top, 'rubble', 'rubble', d, true);
   cap(o, [outer, inner], top, 'stone', 'stone', d);
   crenels(o, outer, top, d, {
@@ -726,7 +768,8 @@ function keep(o, d) {
     ringWindows(o, outer, 20, 9, d, { spacing: 6 });
     // Attached well/stair mass reaches into the hollow keep; original photographic estimate.
     const annex = rect(-16.5, -8.1, 6.5, 5.2);
-    prism(o, annex, 20, 32.5, 'rubble', 'rubble', d);
+    // It overhangs the top of the motte, so its walls go down into the slope.
+    prism(o, annex, 13, 32.5, 'rubble', 'rubble', d);
     crenels(o, annex, 32.5, d, { spacing: 3.2, color: 'rubble', slot: 'rubble' });
   }
 }
@@ -754,13 +797,18 @@ function towers(o, d) {
           ],
           'stone',
           'stone',
-          undefined,
+          [
+            low[i][0] + low[j][0] - 2 * tower.center[0],
+            0,
+            low[i][1] + low[j][1] - 2 * tower.center[1],
+          ],
           d,
         );
       }
       prism(o, crown, tower.height - 1.1, tower.height + 0.6, 'wall', 'masonry', d);
     }
-    crenels(o, crown, tower.height + 0.6, d, { spacing: 3.5 });
+    // Only a corbelled tower has the crown block that ends 0.6 m above its height.
+    crenels(o, crown, tower.height + (tower.corbel ? 0.6 : 0), d, { spacing: 3.5 });
     ringWindows(o, p, 0, tower.height, d, { spacing: 7.5 });
     if (d >= 2 && tower.corbel)
       for (let i = 0; i < n; i += 2) {

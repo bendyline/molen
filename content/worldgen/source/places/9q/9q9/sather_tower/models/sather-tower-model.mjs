@@ -151,8 +151,8 @@ function nativeBase(o) {
     const a = r[i],
       b = r[(i + 1) % r.length],
       q = [
-        [a[0], F, a[1]],
-        [b[0], F, b[1]],
+        [a[0], F + A.foundationBottom, a[1]],
+        [b[0], F + A.foundationBottom, b[1]],
         [b[0], F + A.nativeBaseTop, b[1]],
         [a[0], F + A.nativeBaseTop, a[1]],
       ],
@@ -160,7 +160,7 @@ function nativeBase(o) {
     rawT(o, 'stone', q.slice(0, 3), n, C.stone);
     rawT(o, 'stone', [q[0], q[2], q[3]], n, C.stone);
     for (const [y, nY] of [
-      [F, -1],
+      [F + A.foundationBottom, -1],
       [F + A.nativeBaseTop, 1],
     ])
       rawT(
@@ -908,6 +908,6 @@ export const satherTowerModel = {
     p.geometryBasis,
     p.sectionBasis,
     'Exact cleared published2025RyanSchwark selfCC0 upper original first and distinct2013Daderot selfCC0 whole-height original individually inspected/nativeSHA1matched; rejected published and conflictedhero imagery excluded without repair or same-photo bypass. Clock numerals/hands original geometry with static10:24; all four faces original estimated repetition. Carillon shapes are six approximate visible bells, not a61bell interior reconstruction. Fine sculptural friezes reduced to original geometric articulation; no copiedart/inscriptions/photos/interiorrooms/fossils/adjacentgrounds/trees.',
-    'Original independent256m129x12916641sample/one rawtile/fixedSW96.7538m provider-relative field frozen before floor/section/taper/geometry. Floor1.7039m fixed once from original centre sample before geometry; no refit/flatten/reacquisition/late modelraising. Exact base/threshold/source-grade contact unresolved; geographic preview/replaceFootprint=false. Flatground/syntheticneighbors are review fixtures.',
+    'Original independent256m129x12916641sample/one rawtile/fixedSW96.7538m provider-relative field frozen before floor/section/taper/geometry. Floor1.7039m fixed once from original centre sample before geometry; no refit/flatten/reacquisition/late modelraising. Exact base/threshold/source-grade contact unresolved; a geographic preview that replaces the mapped tower. Flatground/syntheticneighbors are review fixtures.',
   ],
 };

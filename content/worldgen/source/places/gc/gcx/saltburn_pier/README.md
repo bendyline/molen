@@ -14,7 +14,7 @@ Selected surviving exterior corroborated by seven exact named Ownwork/self-CC0Ap
 
 Primary current pier length is about207m; map gives about201.5m open deck beyond arcade,216m including arcade and220.5m including front platform. Definitions/chainages differ; original outline retained without stretching to nominal dimensions.20 equally spaced transverse trestles remain estimates. Original story1250ft relates to an earlier length. No surviving end shelter is shown in inspected references.
 
-Independent terrain remains unchanged. Coastal composite and8m review interpolation do not certify tide/seabed, vertical datum or embedment. Deck.3m/fixed support bottom-8m are bounded authoring poses. Geographic preview requires current separate review; footprint replacement disabled.
+Independent terrain remains unchanged. Coastal composite and8m review interpolation do not certify tide/seabed, vertical datum or embedment. Deck.3m/fixed support bottom-8m are bounded authoring poses. Geographic preview requires current separate review; the entrance arcade has replaced its mapped building (way 60754397) since 24 December 2026. The height is fixed at 5.65 m, the surveyed promenade, since 25 December 2026.
 
 Includes integral own three-gabled entrance arcade; excludes cliff lift/stations/track, neighboring larger three-gabled venue/shops, beach/sea/water/boats, people/bins/life rings/flags/advertisements and interiors. Perforated ridge/diamond motifs and plain glyph marks are original simplified geometry. No photograph or drawing pixels embedded.
 

@@ -6,39 +6,41 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 47.95652,
-    "latitude": 29.36036
+    "longitude": 47.955,
+    "latitude": 29.3594
   },
-  "visualBrief": "Four distinct jewel-shaped theater and archive buildings with angular bronze-titanium lattice frames around cool glazing. Low limestone steps and public courts separate the buildings.",
+  "visualBrief": "Four buildings like cut stones stand in a row along the Gulf Road. Each is a folded shell of large flat triangles in pale grey metal that lean out, fold back and dip to the ground. A star pattern of thin joints covers the faces; round ten-sided, five-sided and star openings with recessed glass sit in it, dense near the ground and sparse above. The faces to the southwest have rows of narrow slits instead. The pale roofs fold down between the high corners.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The current named cultural-centre POI anchors the four-building complex. The Opera House public theatre point is about 210 m southwest. The site axis and campus faces are draft and require a full complex outline."
+    "front": "+Z faces northwest over the Gulf Road to the sea; +X faces southwest",
+    "origin": "Middle of the four mapped buildings at plaza level",
+    "note": "The plan is drawn in east and north meters and turned by the heading."
   },
   "sourceFacts": {
     "publicVolumes": 4,
     "campusSquareMeters": 290243,
     "completed": 2016
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Jacckuwait.jpg",
+    "https://kartaview.org/details/513227/193",
+    "https://en.wikipedia.org/wiki/Sheikh_Jaber_Al-Ahmad_Cultural_Centre",
     "https://www.sshic.com/our-projects/the-sheikh-jaber-al-ahmad-cultural-centre/",
-    "https://www.archnet.org/sites/21358?media_content_id=688543",
-    "https://mapcarta.com/N4559012302",
-    "https://mapcarta.com/N4559012192"
+    "https://www.openstreetmap.org/way/1470396076",
+    "https://doi.org/10.5281/zenodo.15645631"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      47.95652,
-      29.36036
+      47.955,
+      29.3594
     ],
-    "heading": 0.89,
+    "heading": 3.7945,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/N4559012302",
+    "source": "https://www.openstreetmap.org/way/1470396076",
     "sourceDocument": "site-reference.json",
-    "note": "The current named cultural-centre POI anchors the four-building complex. The Opera House public theatre point is about 210 m southwest. The site axis and campus faces are draft and require a full complex outline. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "OpenStreetMap ways 1470396073 to 1470396076 map the four buildings. One photograph and 22 street frames were fitted together against these outlines; every foot that can be seen falls within 2 m of the mapped corner."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,30 +48,30 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "plaza": {
-        "graph": "stone_limestone",
-        "slot": "foundation",
-        "metallic": 0,
-        "roughness": 0.93
+      "shell": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.12
       },
-      "ribs": {
-        "graph": "metal_stainless_beadblasted",
-        "slot": "trim",
-        "metallic": 0.42,
-        "roughness": 0.52
-      },
-      "solid": {
-        "graph": "metal_stainless",
+      "roof": {
         "slot": "roof",
-        "metallic": 0.42,
-        "roughness": 0.48
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "joint": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.8,
+        "metallic": 0
       },
       "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "blue-gray triangular curtain glazing",
         "slot": "window",
-        "metallic": 0.16,
-        "roughness": 0.34
+        "localRef": "palette:#ffffff",
+        "name": "Recessed glazing",
+        "roughness": 0.3,
+        "metallic": 0.1
       }
     },
     "authoredLevels": {
@@ -77,30 +79,61 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "plaza": {
-            "graph": "stone_limestone",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.93
+          "shell": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.12
           },
-          "ribs": {
-            "graph": "metal_stainless_beadblasted",
-            "slot": "trim",
-            "metallic": 0.42,
-            "roughness": 0.52
-          },
-          "solid": {
-            "graph": "metal_stainless",
+          "roof": {
             "slot": "roof",
-            "metallic": 0.42,
-            "roughness": 0.48
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "joint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "blue-gray triangular curtain glazing",
             "slot": "window",
-            "metallic": 0.16,
-            "roughness": 0.34
+            "localRef": "palette:#ffffff",
+            "name": "Recessed glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.8,
+        "surfaces": {
+          "shell": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.12
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "joint": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Recessed glazing",
+            "roughness": 0.3,
+            "metallic": 0.1
           }
         }
       }
@@ -109,92 +142,122 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Only the sides toward the Gulf Road and the garden are seen in open photographs. The landward sides, the courts and most of the roofs are estimates in the same language of folds and openings.",
+    "The star pattern is one regular pattern of discs, petals and stars with openings chosen at random; it follows the photograph in size and look, not panel by panel.",
+    "Heights and leans come from a joint camera fit and are about 1 m uncertain on the seaward side; tops of the landward sides may be several meters off.",
+    "The long car park behind the buildings, the plaza, pools and trees are not part of the model."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "garden-corner",
       "position": [
-        300,
-        162,
-        350
+        -238,
+        1.8,
+        50
+      ],
+      "lookAt": [
+        -190,
+        9,
+        28
+      ],
+      "fov": 50
+    },
+    {
+      "name": "gulf-road-northeast",
+      "position": [
+        -217,
+        2,
+        120
+      ],
+      "lookAt": [
+        -164,
+        9,
+        80
+      ],
+      "fov": 52
+    },
+    {
+      "name": "court-and-second-building",
+      "position": [
+        -117,
+        2,
+        119
+      ],
+      "lookAt": [
+        -66,
+        10,
+        55
+      ],
+      "fov": 54
+    },
+    {
+      "name": "low-tip-and-southwest-building",
+      "position": [
+        60,
+        2,
+        118
+      ],
+      "lookAt": [
+        104,
+        8,
+        48
+      ],
+      "fov": 58
+    },
+    {
+      "name": "all-from-the-sea",
+      "position": [
+        -10,
+        60,
+        280
       ],
       "lookAt": [
         0,
-        22,
+        8,
         0
       ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -315,
-        178,
-        -325
-      ],
-      "lookAt": [
-        0,
-        22,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        55,
-        17,
-        150
-      ],
-      "lookAt": [
-        -35,
-        23,
-        40
-      ],
-      "fov": 45
+      "fov": 60
     }
   ],
   "size": [
-    467.43646240234375,
-    49.60882568359375,
-    122.97686004638672
+    375.84056091308594,
+    32.70000076293945,
+    142.3027114868164
   ],
   "actualBounds": {
     "min": [
-      -263.5433654785156,
+      -186.41232299804688,
       0,
-      -59.568965911865234
+      -78.55426025390625
     ],
     "max": [
-      203.89309692382812,
-      49.60882568359375,
-      63.407894134521484
+      189.42823791503906,
+      32.70000076293945,
+      63.748451232910156
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 7332,
-    "vertices": 14856,
+    "triangles": 44714,
+    "vertices": 134142,
     "materials": 4,
-    "bytes": 625664,
-    "sha256": "sha256:c771f1ce3484a64111b80ca8fcf56e14f7342b0f11c4a324f0fa3b5226851325"
+    "bytes": 5368500,
+    "sha256": "sha256:ebc0dfe3f49ff699bd62657c650ecbe056334cc53b462c5197739c2b62a5c7f2"
   }
 }

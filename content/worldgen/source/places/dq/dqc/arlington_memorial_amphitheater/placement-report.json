@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.arlington_memorial_amphitheater",
-  "inputHash": "sha256:725f5c20f21923e7e12689c477ef42b8f8eb0c98ecbf11950a45cf4b2f06cdc3",
-  "sourceHash": "sha256:c724079eb55a2d94a059e99a35539492d299db3cbef8edd35b1d0dedc1afb050",
-  "runtimeHash": "sha256:663a568e83b34aad8f19b6d7973ecb02b6cde2821a1599806fa62daa17715f7b",
-  "placementHash": "sha256:e8f053f3d91f8208d170d7c1cdd60a9a78b505945ae6210661078c3aa3f83ac9",
+  "inputHash": "sha256:3f617403beddd835e025b8cdecadabb02c8aa08b466c504ae298fbbae56923b4",
+  "sourceHash": "sha256:af0b18063c02585b8e52ca885aab4bec3d22b74fcd3a6f3aa1e4b64f81661a16",
+  "runtimeHash": "sha256:c95b385a5cc02992a602b7057f4efb3cf4678bc58095029e6c486199ca18c3da",
+  "placementHash": "sha256:857c8a30b47ac41f36b4d162caa016ec1bacb557c22bf9ba3e11b8658b6a8d40",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "arlington-memorial-amphitheater",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,7 +17,7 @@
     "status": "preview",
     "datum": "terrain",
     "heading": 86.7,
-    "baseElevation": 54.35,
+    "baseElevation": 55.64,
     "groundAtAnchor": 55.8,
     "siteGrades": [],
     "planM2": 5084,
@@ -73,25 +73,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.49,
-      "gapP95": -0.71,
-      "gapMax": -0.35,
-      "zeroMin": -2.21,
-      "zeroP50": -1.22,
-      "zeroMax": -0.3,
+      "gapP50": -1.43,
+      "gapP95": -0.87,
+      "gapMax": -0.51,
+      "zeroMin": -0.92,
+      "zeroP50": 0.07,
+      "zeroMax": 0.99,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 56.05,
+      "baseElevation": 55.61,
       "groundAtAnchor": 55.84,
-      "gapP50": 0.03,
-      "gapMax": 0.89,
-      "zeroMin": -0.65,
-      "zeroP50": 0.27,
-      "zeroMax": 1.19,
-      "floatingRimShare": 0.15
+      "gapP50": -1.67,
+      "gapMax": -0.75,
+      "zeroMin": -1.09,
+      "zeroP50": -0.17,
+      "zeroMax": 0.75,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The oval colonnade, the open arena and the hall on the east lie on relation 15311889 with its part way 1065498812; both now go, and nothing else is mapped near. The overlap is 0.48 because the map leaves the arena open and the model has its floor and benches; the mapped paths inside the plan are the aisles and the walk round. The height is wrong on the planet terrain: the reference point on the east side reads 54.35 m there and 56.05 m on the regional terrain. So the model sits 0.3 to 2.2 m deep in the planet ground, and the ground covers 18% of the plan, the arena floor and lower benches, by up to 1.3 m. On the regional terrain it fits, with small gaps of up to 0.9 m by the hall. Both terrains have the middle of the arena at 55.8 m. It needs level ground at about 56.0 m, including the reference point."
+  "notes": "Ring and hall lie on the mapped building and its part; both go, and nothing else is mapped near. The overlap of 0.475 comes from the open arena, which the map leaves out and the model fills with floor and benches. The height hung on a point that the planet terrain has 1.7 m lower than the regional one, so ground covered 18% of the plan. The height now hangs on the level lawn south of the hall, where both terrains agree with the survey, and the model base stands at 55.64 m and 55.61 m. The foot now ends at least 0.51 m below the ground, 0.75 m on the regional terrain, and no ground shows in the arena. The mapped paths inside the plan lie hidden under the arena floor."
 }

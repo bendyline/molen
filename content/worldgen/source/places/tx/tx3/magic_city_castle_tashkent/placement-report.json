@@ -1,0 +1,78 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.magic_city_castle_tashkent",
+  "inputHash": "sha256:73dcb9940a77e188c6d0b493ee10e4c39fb4cb54ba0e140c58e5e15354defa4c",
+  "sourceHash": "sha256:fe73a05a256e1ddc0693cfea5994cf23ed188228d1c98d636efa4b739efd1918",
+  "runtimeHash": "sha256:fbc12b0c04e0817f8fa92087b19ef197c2c08a2902e48f77a316c3e6025496eb",
+  "placementHash": "sha256:03fe77db2a3d95a1497a31214ecb4ca08c03bb2b2c126272834a41ecf45d56e6",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "magic.city.castle.tashkent",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "magic.city.castle.tashkent",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 106.4,
+    "baseElevation": 442.94,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 441.24,
+    "siteGrades": [],
+    "planM2": 1618,
+    "footprint": {
+      "mappedIdentity": "way/1156064841",
+      "overlapIoU": 0.94,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/1156064841",
+          "id": 35185528153673,
+          "areaM2": 1534,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184461129141,
+        "osm": "way/89040309",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 49
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.76,
+      "gapP95": -0.26,
+      "gapMax": -0.12,
+      "zeroMin": -3.79,
+      "zeroP50": 0.24,
+      "zeroMax": 1.88,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 442.32,
+      "groundAtAnchor": 441.2,
+      "gapP50": -2.36,
+      "gapMax": -0.54,
+      "zeroMin": -2.92,
+      "zeroP50": -0.36,
+      "zeroMax": 1.46,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Needs a site grade at about 442.3 m. Position and direction follow the mapped outline way/1156064841 (overlap 0.94), which the model replaces; the viewer removes the same outline as the fit. The photographs show level paving around the castle, but the open terrain climbs from about 441 m to 446 m under it, so the ground covers up to 3.8 m of the walls on one side. The mapped footway 89040309 passes through the gate as built."
+}

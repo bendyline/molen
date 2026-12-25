@@ -9,7 +9,7 @@
     "longitude": 116.74495638038674,
     "latitude": 23.332100788553817
   },
-  "visualBrief": "White concrete suspension portals, paired steel cables and the high gray-blue motorway over the southern navigation channel.",
+  "visualBrief": "A concrete suspension bridge of 1995 high over the southern channel. Two portals with legs that are flat toward the road and round outside, a deep top beam with a hollow upper line, an arched soffit and the bridge's name in red, one beam above the road and one below it. Portals and cables are painted a pale blue-green; close hangers carry a thin gray girder with white railings, a red top rail and two-armed lamps along the median.",
   "size": [
     963.719970703125,
     98.72000002861023,
@@ -81,10 +81,12 @@
     "https://www.e-periodica.ch/cntmng?pid=bse-re-003%3A1995%3A73%2F1%3A73%2F2%3A%3A617#page=3",
     "https://www.chaoshang.net/show.asp?id=201",
     "https://www.msa.gov.cn/public/documents/document/mdg1/odqy/~edisp/20230320085842590.pdf#page=49",
-    "https://www.upc.pbs.bridgemeister.com/bridge.php?bid=492",
-    "https://whc.unesco.org/en/statesparties/cn/",
     "https://www.fx361.com/page/2024/0407/23367482.shtml",
-    "https://doc.irasia.com/listco/hk/yuexiutransport/annual/2025/ar2025.pdf#page=11"
+    "https://civil.swjtu.edu.cn/info/1333/61512.htm",
+    "https://www.openstreetmap.org/way/583148033",
+    "https://commons.wikimedia.org/wiki/File:%E6%B1%95%E5%A4%B4%E6%B5%B7%E6%B9%BE%E5%A4%A7%E6%A1%A5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Suspension_bridge_in_Shantou0342.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shantou_Bay_Bridge_-_panoramio.jpg"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -101,37 +103,54 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Medium-fi exterior of the 959.12 m suspension and immediate approach unit. The remaining expressway and Mayu Island bridge segments use native geometry.",
-    "Deck profile and anchorage geometry use engineering drawings and the mapped anchorage widenings of OSM way 583148033. Heights follow the scene representation of the published navigation water plane."
+    "The model covers the 959.12 m of the suspension unit and its immediate approaches. The rest of the expressway and the bridge north of Mayu Island stay on the map.",
+    "The openly licensed photographs date from 2009 to 2013. The portals were white in 2009 and pale blue-green in July 2012; the later color is used and today's color is not confirmed.",
+    "The section of the girder, the approach piers and the anchorages are estimates between published lengths. No open photograph shows them from nearby.",
+    "Each hanger stands for four thin ropes. The signature beside the name is left out.",
+    "The road's profile and heights rest on engineering drawings above the published navigation water level."
   ],
   "qaCameras": [
     {
       "name": "harbor-suspension",
       "position": [
-        272,
-        219,
-        -760
+        300,
+        105,
+        -520
       ],
       "lookAt": [
-        0,
-        43,
+        -10,
+        55,
         0
       ],
-      "fov": 55
+      "fov": 58
     },
     {
-      "name": "cable-and-portals",
+      "name": "portal-over-the-road",
       "position": [
-        116,
-        64,
-        -171
+        -345,
+        56,
+        2.5
       ],
       "lookAt": [
-        -91,
-        46,
+        -226,
+        72,
         0
       ],
-      "fov": 57
+      "fov": 52
+    },
+    {
+      "name": "portal-from-the-water",
+      "position": [
+        -372,
+        24,
+        -112
+      ],
+      "lookAt": [
+        -214,
+        62,
+        0
+      ],
+      "fov": 52
     },
     {
       "name": "anchorage-and-piers",
@@ -225,10 +244,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 8656,
-    "vertices": 20304,
+    "triangles": 28160,
+    "vertices": 61868,
     "materials": 3,
-    "bytes": 837144,
-    "sha256": "sha256:3b954dee83ecb308c22cccf46ac99cc8310570e753ceef3208d012a0ee8dbc9c"
+    "bytes": 2567504,
+    "sha256": "sha256:6fd18074bb2ece897cdfac866a16f8159a306cb6bc8819462e217fb995627664"
   }
 }

@@ -1,6 +1,6 @@
 # Varso Tower · Exterior review
 
-2026-12-24 · Fresh exterior review; the shaft was drawn anew from the openly licensed photographs below, all read on 2026-12-24. The architects' press photographs that served the first build are no longer used.
+2026-12-24 · Fresh exterior review, renewed 2026-12-25 after slits at the lobby roof were closed; the shaft was drawn anew from the openly licensed photographs below, all read on 2026-12-24. The architects' press photographs that served the first build are no longer used.
 
 ## Appearance
 

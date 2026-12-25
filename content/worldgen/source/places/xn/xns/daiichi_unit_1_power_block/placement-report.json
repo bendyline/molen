@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.daiichi_unit_1_power_block",
-  "inputHash": "sha256:2517860d756b29e344dbeab0d36134aa7791097fabe6ce7ec7fda59e4eb66878",
-  "sourceHash": "sha256:211fa56261dc8b65c002ea5c9d863e98c3a6556616994b7504360d988dd808d6",
-  "runtimeHash": "sha256:4bdce4d3ee1f996561d7280be806fa2bd68aabd2fa1b5f3ad293c61fa7bf2699",
+  "inputHash": "sha256:e7f9bcc81b3b5aafa170ce6dfc4859212fe7d1e4aa5101e1419370f5faed0255",
+  "sourceHash": "sha256:c99743f4de387224e945d5aaede6545a78367e7d559ec54fa77e57c69ca24d2f",
+  "runtimeHash": "sha256:b4f2137e59b316d5c9465ae2d51c30cbf9be482edc4aef669a3f6d758032fcb8",
   "placementHash": "sha256:2f0980182a64ed3cf754fb1721d41908b7526a8a7768d29a1cdb0718bc601ab6",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
@@ -22,11 +22,11 @@
     "siteGrades": [
       "Fukushima Daiichi, yard of Units 1 to 4"
     ],
-    "planM2": 6447,
+    "planM2": 6411,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.823,
-      "modelOutsideMapped": 0.08,
+      "overlapIoU": 0.828,
+      "modelOutsideMapped": 0.07,
       "centroidOffsetM": 3,
       "buildings": [
         {
@@ -51,7 +51,7 @@
           "osm": "way/105829018",
           "id": 35184477917850,
           "areaM2": 716,
-          "covered": 0.02
+          "covered": 0.01
         },
         {
           "osm": "way/103816840",
@@ -77,7 +77,7 @@
       "zeroMin": -0.47,
       "zeroP50": -0.2,
       "zeroMax": 0.15,
-      "floatingRimShare": 0.09
+      "floatingRimShare": 0.08
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
@@ -88,8 +88,8 @@
       "zeroMin": -0.47,
       "zeroP50": -0.2,
       "zeroMax": 0.15,
-      "floatingRimShare": 0.09
+      "floatingRimShare": 0.08
     }
   },
-  "notes": "Original Unit 1 reactor GERS35b39187-428e-4aaf-82ec-382205fedced / OSMw631991787@2 gives identity/centre, not a literal remaining bare-reactor footprint. Original explicit First turbine hall GERS783809b3-9f8f-44cf-ba7e-2c6096fb7dfb / OSMw105829010@6 retains all 14 outer points; 10-control high roof section is inferred. Stack point [-13.477596177177693,51.67450762580789] relative to anchor [141.03293245,37.4230142] reuses the established approximate cleared-aerial location with 25 m uncertainty. Heading 0, reactor/turbine 3 degree and stack-facing 15 degree uncertainty. Own original 512 m 129 x 129 field /16641 values/four raw tiles/datum11.4928 m was fixed before floor .25 and main sections. An omitted signed-axis text label was added before QA; geographic coordinates/heading/geometry/contact were unchanged, with the hash correction recorded. Personally inspected its original unmasked field. Most reactor base, stack footings and building thresholds are buried in source grade. A narrow pale footing/toe edge remains exposed at the turbine front/right corner. Source terrain rises behind the block and may contain building or cliff returns; actual 2021 ground contact and vertical tie are unverified. No mask, flatten, refit, reframe or floor/main-section adjustment. Update of 24 December 2026: the block now stands at 10.0 m on the corrected yard (GSI DEM5A), with its zero 0.47 m under to 0.15 m above the ground, so the thresholds are at most half a metre in the ground. In the plan the turbine building fills way 105829010 and the reactor lies in the middle of the larger mapped way 631991787; both plain blocks and the small one at the stack are replaced. Two parts of the rim hang: the open lattice of the stack, up to 28 m, and a small triangle of the high turbine roof at the north-east inner corner, 17 m up, which the lower walls do not follow. That corner is a fault of the model, not of the placement."
+  "notes": "The block stands at 10.0 m on the levelled yard, its zero between 0.47 m under and 0.15 m above the ground. The turbine building fills its mapped outline (way 105829010); the reactor block lies in the middle of the larger mapped way 631991787, so the overlap is 0.83. Both plain blocks are replaced. The only parts of the rim over open ground are the braces of the stack, up to 28 m high, as they should be. The place of the stack may be off by 25 m."
 }

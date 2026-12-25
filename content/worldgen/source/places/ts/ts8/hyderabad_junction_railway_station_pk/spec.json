@@ -7,73 +7,72 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 68.37349891662598,
+    "longitude": 68.3735,
     "latitude": 25.3811
   },
   "sourceFacts": {
     "stationOpened": 1861,
     "stationCode": "HDR"
   },
-  "visualBrief": "Low, pale arrival front with a framed central gable. Deep portal bay and repeated arched openings. Pale masonry, muted blue-green door panels and flat side roofs.",
+  "visualBrief": "Long white station front with a tall square hall in the middle, a projecting carriage porch with three pointed arches, a ground-floor arcade framed in blue and white tile, a set-back upper storey with pierced parapets and small domed kiosks on the corners.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Dated front photos were taken west of the mapped station control. The draft frontage faces approximately west, with the platforms to the east.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z looks north-northwest over the forecourt toward Station Road.",
+    "origin": "Middle of the mapped front range, forecourt at zero"
   },
   "referencePages": [
-    "https://en.wikipedia.org/wiki/Hyderabad_Junction_railway_station",
-    "https://commons.wikimedia.org/wiki/File:PK_Hyderabad_asv2020-02_img30_Railway_station.jpg",
-    "https://commons.wikimedia.org/wiki/File:PK_Hyderabad_asv2020-02_img31_Railway_station.jpg",
-    "https://whc.unesco.org/en/statesparties/pk",
-    "https://en.wikipedia.org/wiki/Hyderabad_Junction_railway_station",
-    "https://whc.unesco.org/en/statesparties/pk"
+    "https://www.openstreetmap.org/way/925243283",
+    "https://commons.wikimedia.org/wiki/File:Hyderabad_railway_station_outside.JPG",
+    "https://commons.wikimedia.org/wiki/File:Hyderabad_Junction_railway_station_(inside_view).jpg"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from the mapped outline and openly licensed photographs.",
   "limitations": [
-    "The model draws the extant passenger-building frontage shown in 2020. The year pertains to the station, not necessarily every visible wall. Tracks, goods buildings and outbuildings are excluded."
+    "One open photograph shows the forecourt side and one the arches toward platform 1; the end ranges and the rest of the platform side are plain estimates.",
+    "Heights are read from one photograph and may be off by about half a meter; the hall and the porch are not part of the mapped outline.",
+    "The name board is blank. Tracks, footbridge and the other platform roofs are left out."
   ],
   "qaCameras": [
     {
-      "name": "Station Road arrival",
+      "name": "forecourt-from-the-southwest-end",
       "position": [
-        64,
-        29,
-        69
+        42,
+        2.4,
+        42
       ],
       "lookAt": [
-        0,
-        7,
-        0
-      ],
-      "fov": 44
-    },
-    {
-      "name": "platform-facing walls",
-      "position": [
-        -62,
-        32,
-        -67
-      ],
-      "lookAt": [
-        0,
-        8,
-        0
-      ],
-      "fov": 44
-    },
-    {
-      "name": "central pediment and arches",
-      "position": [
-        18,
         6,
-        36
+        6.5,
+        6
+      ],
+      "fov": 58
+    },
+    {
+      "name": "hall-and-porch",
+      "position": [
+        -22,
+        9,
+        48
       ],
       "lookAt": [
-        0,
+        -1.8,
         7,
-        10
+        6
       ],
-      "fov": 51
+      "fov": 50
+    },
+    {
+      "name": "platform-side",
+      "position": [
+        -34,
+        14,
+        -52
+      ],
+      "lookAt": [
+        2,
+        5,
+        -4
+      ],
+      "fov": 52
     }
   ],
   "runtimeLodOverlay": {
@@ -86,62 +85,103 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
+          "plaster": {
             "graph": "plaster_lime",
             "slot": "wall",
-            "roughness": 0.87,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "stone": {
-            "graph": "stone_limestone",
-            "slot": "trim",
-            "roughness": 0.8,
-            "metallic": 0
-          },
-          "cement": {
+          "trim": {
             "graph": "concrete_plain",
-            "slot": "foundation",
+            "slot": "trim",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "tile": {
+            "localRef": "palette:#fefefe",
+            "name": "Blue and white glazed tile",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.03
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
             "roughness": 0.92,
             "metallic": 0
           },
-          "roof": {
-            "graph": "tile_ceramic",
+          "dome": {
+            "graph": "plaster_lime",
             "slot": "roof",
-            "roughness": 0.87,
+            "roughness": 0.85,
             "metallic": 0
           },
-          "doors": {
-            "graph": "wood_vertical",
-            "slot": "door",
-            "roughness": 0.79,
-            "metallic": 0
-          },
-          "glass": {
+          "wood": {
             "localRef": "palette:#ffffff",
-            "name": "recessed platform and ticket glazing",
-            "slot": "window",
-            "roughness": 0.47,
-            "metallic": 0.08
+            "name": "Doors, shutters, screens and passages",
+            "slot": "door",
+            "roughness": 0.8,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "plaster": {
+        "graph": "plaster_lime",
+        "slot": "wall",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "concrete_plain",
+        "slot": "trim",
+        "roughness": 0.86,
+        "metallic": 0
+      },
+      "tile": {
+        "localRef": "palette:#fefefe",
+        "name": "Blue and white glazed tile",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.03
+      },
+      "roof": {
+        "graph": "membrane",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "dome": {
+        "graph": "plaster_lime",
+        "slot": "roof",
+        "roughness": 0.85,
+        "metallic": 0
+      },
+      "wood": {
+        "localRef": "palette:#ffffff",
+        "name": "Doors, shutters, screens and passages",
+        "slot": "door",
+        "roughness": 0.8,
+        "metallic": 0
       }
     }
   },
   "size": [
-    78,
-    14.6899995803833,
-    35.43000030517578
+    194.68000030517578,
+    19.83880090713501,
+    32.59999942779541
   ],
   "actualBounds": {
     "min": [
-      -39,
-      0,
-      -18.399999618530273
+      -87.63999938964844,
+      -3.4000000953674316,
+      -15.699999809265137
     ],
     "max": [
-      39,
-      14.6899995803833,
-      17.030000686645508
+      107.04000091552734,
+      16.438800811767578,
+      16.899999618530273
     ]
   },
   "sharedSurfaces": [
@@ -151,31 +191,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
-      "slot": "door",
+      "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1252,
-    "vertices": 2594,
+    "triangles": 15886,
+    "vertices": 47658,
     "materials": 6,
-    "bytes": 112100,
-    "sha256": "sha256:7fa253031fd3ffe3841de973e7c5b704d05fc513fd1ae23248c4e6897924f5bc"
+    "bytes": 1909972,
+    "sha256": "sha256:a9304471338d394614b17f5314d57ef5e054a54534aa2ff2db9bf9a83d78e578"
   }
 }

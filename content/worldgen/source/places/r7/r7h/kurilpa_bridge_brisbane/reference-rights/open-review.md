@@ -25,3 +25,14 @@ The older model showed a generic row of masts. It was replaced; nothing in the p
 - Supports under the approaches: positions are estimated where the photographs show them only in part. Cable pairs follow the photographs in their pattern, not strand by strand.
 - Screens on the north approach: photographed as slatted panels; slat spacing is simplified.
 - Foundations go down to 5 m below water level, a round figure without a source.
+
+## Terrain correction of 2026-12-25
+
+- The same [Queensland LiDAR Data, South East Queensland 2014 Project](https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D), © The State of Queensland, CC BY 4.0, read again 2026-12-25 in 1 m cells for 1.4 km around the bridge. It is the source of the site grade "Kurilpa Bridge, Brisbane River and North Quay to Turbot Street": median of nine cells each 10 m. It reads the river surface at about -0.6 m.
+- The river bed of the grade (1.0 m) and the drawn water level (2.15 m) are values for display, not measurements: the viewer draws tidal water at 2.15 m.
+
+## Roads under the bridge, 2026-12-25
+
+- Satellite laser [ICESat-2 ATL03](https://nsidc.org/data/atl03/versions/7), NASA, free to use, read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/), pass of 2019-03-31. The heights above EGM2008 were lowered by 0.3 m, the median difference to the bare ground of the Queensland 2014 lidar along the same track. Where they pass below the bridge, the outbound Riverside Expressway and its two ramps lie at about 10.6 to 11.1 m.
+- The same pass finds the bridge deck over the expressway at 17.6 to 18.1 m and the canopy at 21.6 to 22.0 m. The model has 16.5 m and 20.0 m there, so it is about 1.3 m too low at this place. Not changed.
+- Signed clearances on the roadways below, 5.3 m and 5.6 m: OpenStreetMap ways [42747349](https://www.openstreetmap.org/way/42747349) and [61959500](https://www.openstreetmap.org/way/61959500), © OpenStreetMap contributors, ODbL 1.0, read 2026-12-25.

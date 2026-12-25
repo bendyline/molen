@@ -1,7 +1,9 @@
 # Jeddah Superdome
 
-Low, pale freestanding geodesic dome with fine triangular roof seams and low perimeter access additions.
+Event hall of 2021 beside the Madinah Road north of Jeddah: a white geodesic dome without columns, 210 m across and 46 m high.
 
-The operator reports 220 m outside diameter, 210 m clear inside and 46 m apex height. The model uses a shallow geodesic cap with a narrow pale facade skirt, subtle original triangular seams and low access structures estimated from aerial images.
+The model shows the dome with its triangular panels on a low round wall, the entrance building on the west side and two goods doors on the east side. The drop-off loop, the car parks and the inside are not part of it.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+`models/shallow-geodesic-roof.mjs` holds the shape for all levels. Regenerate with `node content/worldgen/source/places/sg/sgg/jeddah_superdome/models/generate.mjs`; add `--check` to verify the bytes.
+
+No openly licensed photograph was found, so the look of the dome is not checked. Sources and estimates: `reference-rights/open-review.md`.

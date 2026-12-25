@@ -6,113 +6,120 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 69.275,
-    "latitude": 41.3353
+    "longitude": 69.2750048,
+    "latitude": 41.3353063
   },
-  "visualBrief": "White marble mosque with a blue main dome, two 38 m white minarets, tall carved pointed entrance and low arcaded courtyard wings.",
+  "visualBrief": "White marble mosque on a red granite foot beside the Ankhor canal. An eight-sided prayer hall carries a round drum with sixteen windows and a pointed turquoise dome. In front of it lies a courtyard inside a low marble building, with a high tiled portal at each end: the entrance portal has a stepped stalactite vault behind a pointed arch, blue and white tile fields and a wooden door. Two slim white minarets with flared galleries and small blue caps stand at the corners between hall and courtyard.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The mapped mosque point sits on the Ankhor canal site. Local positive Z faces the public courtyard approximately east-northeast. Independent geotagged public exterior photographs locate the approach. The facade bearing and river-facing boundary remain draft."
+    "front": "+Z, toward the entrance side (north-east)",
+    "origin": "Axis of the dome at the height of the lawn in front of the entrance portal"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 38,
-    "minarets": 2,
-    "opened": 2014
+    "publishedMinaretHeightMeters": 38,
+    "mappedMinaretHeightMeters": 40,
+    "modelMinaretHeightMeters": {
+      "rim": 40.5,
+      "tip": 44.4
+    },
+    "opened": 2014,
+    "plan": "OpenStreetMap relation 4827007 version 8 with ways 293807161 and 340233425, building parts 1328003447 to 1328003450, and minarets 1334917067 and 1334917068.",
+    "heights": "Read from two open photographs solved together against the mapped plan."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original procedural modeling from the mapped outlines, published dimensions and openly licensed photographs.",
   "referencePages": [
-    "https://uzbekistan.travel/en/o/the-minor-mosque/",
-    "https://legacy.uz/en/mechet-minor/",
-    "https://www.safron.uz/places/minor-mosque",
-    "https://commons.wikimedia.org/wiki/File:Minor_masjidi_30.jpg"
+    "https://www.openstreetmap.org/relation/4827007",
+    "https://commons.wikimedia.org/wiki/File:Minor_Mosque_Tashkent.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tashkent_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minor_masjid.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minor_masjidi_23.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minor_masjidi_26.jpg",
+    "https://legacy.uz/en/mechet-minor/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      69.275,
-      41.3353
+      69.2750048,
+      41.3353063
     ],
-    "heading": 2.09,
+    "heading": 2.3457,
     "groundModelY": 0,
-    "source": "https://www.safron.uz/places/minor-mosque",
-    "sourceDocument": "site-reference.json",
-    "note": "The mapped mosque point sits on the Ankhor canal site. Local positive Z faces the public courtyard approximately east-northeast. Independent geotagged public exterior photographs locate the approach. The facade bearing and river-facing boundary remain draft. Pending native viewer footprint, terrain contact and overlap review."
+    "source": "https://www.openstreetmap.org/relation/4827007",
+    "note": "Anchor and heading come from the mapped plan of the mosque (OpenStreetMap relation 4827007, version 8): the mapped dome gives the anchor, the front edge, the courtyard and the line through both minarets give the heading. The model replaces that outline and the two mapped minarets (ways 1334917067 and 1334917068). The ground falls by about 2 m from the hall toward the south-east minaret; the granite foot goes 3.5 m into the ground."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tx/tx3/minor_mosque_tashkent/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
     "surfaces": {
       "marble": {
-        "graph": "stone_marble",
         "slot": "wall",
-        "roughness": 0.67,
-        "metallic": 0
+        "graph": "stone_marble",
+        "roughness": 0.62
       },
-      "stone": {
-        "graph": "stone_ashlar",
-        "slot": "foundation",
-        "roughness": 0.91,
-        "metallic": 0
-      },
-      "glazed": {
-        "graph": "tile_glazed",
-        "slot": "roof",
-        "roughness": 0.53,
-        "metallic": 0.06
-      },
-      "edging": {
-        "graph": "stone_limestone",
+      "tile": {
         "slot": "trim",
-        "roughness": 0.8,
-        "metallic": 0
+        "graph": "tile_mosaic",
+        "roughness": 0.5
       },
-      "void": {
-        "localRef": "palette:#ffffff",
-        "name": "recessed bronze and dark entrance glass",
+      "dome": {
+        "slot": "roof",
+        "graph": "tile_glazed",
+        "roughness": 0.34
+      },
+      "granite": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.55
+      },
+      "glass": {
         "slot": "window",
-        "roughness": 0.55,
-        "metallic": 0.11
+        "localRef": "palette:#ffffff",
+        "name": "Dark blue glazing",
+        "roughness": 0.24
+      },
+      "wood": {
+        "slot": "door",
+        "graph": "wood_plain",
+        "roughness": 0.6
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.2,
         "surfaces": {
           "marble": {
-            "graph": "stone_marble",
             "slot": "wall",
-            "roughness": 0.67,
-            "metallic": 0
+            "graph": "stone_marble",
+            "roughness": 0.62
           },
-          "stone": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.91,
-            "metallic": 0
-          },
-          "glazed": {
-            "graph": "tile_glazed",
-            "slot": "roof",
-            "roughness": 0.53,
-            "metallic": 0.06
-          },
-          "edging": {
-            "graph": "stone_limestone",
+          "tile": {
             "slot": "trim",
-            "roughness": 0.8,
-            "metallic": 0
+            "graph": "tile_mosaic",
+            "roughness": 0.5
           },
-          "void": {
-            "localRef": "palette:#ffffff",
-            "name": "recessed bronze and dark entrance glass",
+          "dome": {
+            "slot": "roof",
+            "graph": "tile_glazed",
+            "roughness": 0.34
+          },
+          "granite": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "roughness": 0.55
+          },
+          "glass": {
             "slot": "window",
-            "roughness": 0.55,
-            "metallic": 0.11
+            "localRef": "palette:#ffffff",
+            "name": "Dark blue glazing",
+            "roughness": 0.24
+          },
+          "wood": {
+            "slot": "door",
+            "graph": "wood_plain",
+            "roughness": 0.6
           }
         }
       }
@@ -121,68 +128,98 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "A published text gives the minarets as 38 m and the map as 40 m. Against the mapped plan the photographs give about 40.5 m to the rim of the gallery and 44.5 m to the tip, with an uncertainty of about 2 m.",
+    "The painted scrolls and inscriptions of the tile fields are replaced by simple blue and white ornaments; the model carries no text.",
+    "No open photograph shows the courtyard or the back of the prayer hall. The arches in the courtyard walls, the lower half of the inner portal and three bays on every rear face are estimates.",
+    "The flights of steps at the entrance and at the hall doors are estimated; the side door landing follows a photograph."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "entrance-from-north-east",
       "position": [
-        69,
-        43,
+        -30,
+        3.5,
+        132
+      ],
+      "lookAt": [
+        1,
+        16,
+        36
+      ],
+      "fov": 34
+    },
+    {
+      "name": "entrance-portal",
+      "position": [
+        3,
+        5,
+        92
+      ],
+      "lookAt": [
+        0,
+        10.5,
+        65
+      ],
+      "fov": 44
+    },
+    {
+      "name": "side-door-and-minaret-from-south-east",
+      "position": [
+        -62,
+        14,
+        34
+      ],
+      "lookAt": [
+        -12,
+        11,
+        32
+      ],
+      "fov": 50
+    },
+    {
+      "name": "hall-from-the-canal",
+      "position": [
+        44,
+        20,
+        -58
+      ],
+      "lookAt": [
+        0,
+        12,
+        5
+      ],
+      "fov": 44
+    },
+    {
+      "name": "aerial-courtyard",
+      "position": [
+        -60,
+        62,
         95
       ],
       "lookAt": [
         0,
-        14,
-        0
+        6,
+        24
       ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -77,
-        49,
-        -84
-      ],
-      "lookAt": [
-        0,
-        14,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        16,
-        8,
-        54
-      ],
-      "lookAt": [
-        0,
-        11,
-        25
-      ],
-      "fov": 45
+      "fov": 40
     }
   ],
   "size": [
-    63.599998474121094,
-    38,
-    55.579999923706055
+    60.939998626708984,
+    47.80490493774414,
+    90.92000007629395
   ],
   "actualBounds": {
     "min": [
-      -31.799999237060547,
-      0,
-      -28.639999389648438
+      -30.469999313354492,
+      -3.5,
+      -22.3799991607666
     ],
     "max": [
-      31.799999237060547,
-      38,
-      26.940000534057617
+      30.469999313354492,
+      44.30490493774414,
+      68.54000091552734
     ]
   },
   "sharedSurfaces": [
@@ -197,21 +234,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.tile_mosaic",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3038,
-    "vertices": 6178,
-    "materials": 5,
-    "bytes": 262100,
-    "sha256": "sha256:0913c70f4b381e935cfdc4bf63eecc149c0f268aa5b523aa864cbd1164c7505d"
+    "triangles": 13110,
+    "vertices": 39330,
+    "materials": 6,
+    "bytes": 1576892,
+    "sha256": "sha256:9073be3920e19e4ff6f73454839b97b9845adc2619e4a17a30b2622f14925e7e"
   }
 }

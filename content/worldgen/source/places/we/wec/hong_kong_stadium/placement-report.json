@@ -4,22 +4,24 @@
   "inputHash": "sha256:1dc8e5b5c8c5f748ca336c735a64023bccf9768970a3aec42fd797e61c24b5af",
   "sourceHash": "sha256:4362ab9aebaa53aea1db929f9ae04fcce1129e140df3022938019ef338a4db8d",
   "runtimeHash": "sha256:8ba4c769e4be8b23f504f71a785f4d7342684d360854dd99cf807aa5f7c500bf",
-  "placementHash": "sha256:4fd19e98b63fcd5f73ee0a448caa9a9364ba11fcccdcd16ba973ab5b69b2d621",
+  "placementHash": "sha256:cd98d7549678854dd8cdfe0e8247d134e55f99758b7ea567d544a464962a7ec1",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "hong-kong-stadium",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "hong-kong-stadium",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": -1.8,
-    "baseElevation": 28.09,
-    "groundAtAnchor": 53.87,
-    "siteGrades": [],
+    "baseElevation": 16.5,
+    "groundAtAnchor": 16.5,
+    "siteGrades": [
+      "Hong Kong Stadium, Causeway Bay and the foot of Happy Valley"
+    ],
     "planM2": 20100,
     "footprint": {
       "mappedIdentity": null,
@@ -71,25 +73,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -8.82,
-      "gapP95": 6.07,
-      "gapMax": 7.28,
-      "zeroMin": -23.23,
-      "zeroP50": -8.57,
-      "zeroMax": 7.53,
-      "floatingRimShare": 0.14
+      "gapP50": -0.25,
+      "gapP95": 0,
+      "gapMax": 4.35,
+      "zeroMin": -0.56,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.01
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 27.06,
-      "groundAtAnchor": 50.39,
-      "gapP50": -6.84,
-      "gapMax": 6.61,
-      "zeroMin": -25.88,
-      "zeroP50": -6.62,
-      "zeroMax": 6.86,
-      "floatingRimShare": 0.15
+      "baseElevation": 16.5,
+      "groundAtAnchor": 16.5,
+      "gapP50": -0.25,
+      "gapMax": 4.35,
+      "zeroMin": -0.56,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.01
     }
   },
-  "notes": "The setting takes away the mapped stadium (relation 9077109, 21,277 m2, nine tenths under the model), its two grandstand roofs (ways 230843882 and 230843885) and the entry hall in the northwest (relation 10823159). Bowl, stands and hall of the model lie on them, overlap 0.89 and centre offset 0.5 m; the strips beside the model are corners of the pitch opening. The neighbouring buildings stay. Pending because the open terrain runs over the bowl as if it were a hillside: it lies 7 to 24 m above the pitch, so the grass and the lower seats are under ground, and the western stand is covered by 17 to 23 m. At the northeast corner the wall hangs up to 7.3 m. The official ground model shows the bowl level at 16 m above datum and the street to the north at 17 to 20 m; the record starts from terrain of 28.1 m."
+  "notes": "The four mapped parts of the stadium go: the bowl, relation 9077109 with 21277 m2, the two roofs, and the entrance hall, relation 10823159 with 556 m2. The plan overlaps them by 0.89 with the centre 0.5 m off, and no map building is left inside. The mapped service road round the bowl, way 50213976, runs 290 m under the stands. Before, both terrains had the stands in the ground: it rose from 18 m at the northern gate to about 50 m on the pitch, the model stood at 28.1 m and 27.1 m, and 14 and 15 percent of the rim were in the air, by up to 7.3 m. Now one site grade gives pitch, stands and entrance hall the level of 16.5 m and carries the valley floor north of it on satellite laser heights; the record has the same height. On both terrains the ground meets the walls, only 1 percent of the rim counts as open, and the largest gap of 4.35 m is under the overhanging edge of the entrance hall. In the explorer the pitch is free inside the bowl, and the outer wall stands on level ground at the west side, at the south end beside the ring road, and round the red entrance hall in the north. The level of 16.5 m is an estimate from two open height models and may be wrong by about 2 m; the wooded slopes beside the bowl are steep, as before."
 }

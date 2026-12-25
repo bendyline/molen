@@ -6,36 +6,43 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.2030833,
-    "latitude": 21.2083056
+    "longitude": 79.2031835,
+    "latitude": 21.2083986
   },
-  "visualBrief": "The white prayer hall rises behind its everyday courtyard on twin stairways. A broad triangular gable and a balcony on pale columns frame blue-gray glazing and warm gold finials.",
+  "visualBrief": "A white two-storey hall under a pale blue-gray metal roof. The low hipped roof reaches far out over a balcony with dark rails and carries two crossing gables of the same height, whose fronts lean outward over panels of three. Below are dark horseshoe arches with green panes; wide stairs climb to the balcony on three sides, and an inscribed stone pillar stands left of the entrance path.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z represents the front twin stairways. Draft heading assumes the longer visitor approach axis pending geo-confirmation.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the entrance path, about 29 degrees south of east",
+    "origin": "Middle of the mapped main rectangle at ground level"
   },
   "sourceFacts": {
-    "openingYear": 1999
+    "storeys": 2,
+    "lengthMetersMapped": 47.2,
+    "widthMetersMapped": 32,
+    "heightMetersEstimated": 17.4,
+    "completed": 1999,
+    "founder": "Ogawa Society"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://nagpur.gov.in/historical-places/",
     "https://commons.wikimedia.org/wiki/File:Dragon_Palace_Temple.jpg",
-    "https://mapcarta.com/W392786028",
-    "https://commons.wikimedia.org/wiki/Category:Dragon_Palace_Temple"
+    "https://commons.wikimedia.org/wiki/File:Dragon_Palace_Temple,_Kamptee,_India._-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dragon_Palace_Temple_seen_from_entrance,_Kamptee,_India._-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/664385048",
+    "https://www.openstreetmap.org/way/659347820",
+    "https://en.wikipedia.org/wiki/Dragon_Palace_Temple"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.2030833,
-      21.2083056
+      79.2031835,
+      21.2083986
     ],
-    "heading": 3.141592653589793,
+    "heading": 1.0699,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/392786028",
+    "source": "https://www.openstreetmap.org/way/664385048",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W392786028 labels the temple grounds. Its map center is about 68 m southeast of the independently published temple subject position used for this draft. Confirm the hall outline, approach bearing and landing grade in native context."
+    "note": "Center, size and direction from the main rectangle of OpenStreetMap way 664385048, Dragon Palace. The front is the narrow end with a stair, towards the fountain and the gate path."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -47,86 +54,157 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cream": {
+          "white": {
             "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.83
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
-            "roughness": 0.86
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.79
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.46,
-            "metallic": 0.12
-          },
-          "concrete": {
-            "slot": "wall",
-            "graph": "concrete_plain",
+            "graph": "plaster_lime",
+            "metallic": 0,
             "roughness": 0.84
           },
           "roof": {
             "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.72
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.5
+          },
+          "concrete": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "metallic": 0,
+            "roughness": 0.84
+          },
+          "dark": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.05,
+            "roughness": 0.62
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.78
+          },
+          "stele": {
+            "slot": "trim",
+            "graph": "stone_granite",
+            "metallic": 0,
+            "roughness": 0.7
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.1,
+            "roughness": 0.35
           }
         }
+      }
+    },
+    "surfaces": {
+      "white": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_painted",
+        "metallic": 0.08,
+        "roughness": 0.5
+      },
+      "concrete": {
+        "slot": "trim",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "dark": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.05,
+        "roughness": 0.62
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.78
+      },
+      "stele": {
+        "slot": "trim",
+        "graph": "stone_granite",
+        "metallic": 0,
+        "roughness": 0.7
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.1,
+        "roughness": 0.35
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The main white hall and stairways are recreated from exterior references. The plaza garden, meditation center, outdoor decorations and interior are outside the model."
+    "Heights and depths were solved from two photographs with the mapped outline as scale; expect about 0.3 m of error for the walls and 0.5 m for the roof.",
+    "No open photograph shows the northwest end. It repeats the windows and arches of the front, without a stair, as the map shows none there.",
+    "The characters on the pillar are only suggested. Pond, paths and planting are left out."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "from-the-pond",
       "position": [
-        55,
-        29,
-        76
+        43,
+        3,
+        50
       ],
       "lookAt": [
-        0,
-        9,
-        8
-      ],
-      "fov": 42
-    },
-    {
-      "name": "Opposite elevation",
-      "position": [
-        -50,
-        45,
-        60
-      ],
-      "lookAt": [
-        0,
-        10,
+        1,
+        7,
         0
       ],
-      "fov": 42
+      "fov": 46
     },
     {
-      "name": "Entrance and foundation",
+      "name": "entrance-axis",
       "position": [
-        13,
+        7,
+        2.6,
+        66
+      ],
+      "lookAt": [
+        -2,
+        7.5,
+        10
+      ],
+      "fov": 46
+    },
+    {
+      "name": "balcony-and-stair",
+      "position": [
+        19,
         10,
-        55
+        39
+      ],
+      "lookAt": [
+        2,
+        6,
+        12
+      ],
+      "fov": 52
+    },
+    {
+      "name": "roof-from-the-rear",
+      "position": [
+        -38,
+        30,
+        -44
       ],
       "lookAt": [
         0,
-        10,
-        14
+        6,
+        0
       ],
       "fov": 42
     }
@@ -135,36 +213,36 @@
     "optimize": false
   },
   "size": [
-    48.5,
-    23.280000388622284,
-    63.39999961853027
+    52.36000061035156,
+    18.77000081539154,
+    57.779998779296875
   ],
   "actualBounds": {
     "min": [
-      -24.25,
-      -0.18000000715255737,
-      -22.600000381469727
+      -26.18000030517578,
+      -1.399999976158142,
+      -24
     ],
     "max": [
-      24.25,
-      23.100000381469727,
-      40.79999923706055
+      26.18000030517578,
+      17.3700008392334,
+      33.779998779296875
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -173,16 +251,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2051,
-    "vertices": 4081,
-    "materials": 5,
-    "bytes": 174872,
-    "sha256": "sha256:5a0a8441e5bbc54b3961c6646828c54d18d68a89a68a0469f5f323b146815172"
+    "triangles": 5688,
+    "vertices": 12178,
+    "materials": 7,
+    "bytes": 510844,
+    "sha256": "sha256:e72a57d632ea4d9a6dec568808acbc0361d4b21c9e62d965131766ac201cc387"
   }
 }

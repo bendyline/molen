@@ -4,12 +4,12 @@
   "status": "completed",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:be66806ead529ea7781fb9cd914a4e4edd981a2197ae3c3952820a15acd437aa",
-  "sourceHash": "sha256:69c9e0ef4dbf7ba99454e2541becabb32734b0b5b995ca6c5f826fe78386c484",
-  "runtimeHash": "sha256:03ac524006219bdd8a34b9ee0b35b824fa78e3c2302b99f10175d62f8ae5621d",
+  "inputHash": "sha256:8a921edbafec86ee47bc5b4b77e2301dc958acf989d69013b880ea7495b4c103",
+  "sourceHash": "sha256:14e2f4bb5f904eacd5227a4fd0a1c0c49a4b00a8bb1bea35e65c655da94ff083",
+  "runtimeHash": "sha256:12a887b647fcb6cf156293a59f76a7e83e4e3fbe6b44298263915d6ee2243908",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:410fb1a239bf075b9f68bab4464fbd2342bc8f370a3f5f8d10174dc74d3cb516",
+    "captureReportHash": "sha256:7be8eb937a3e8b9b717b65210e65e34c4d5d00fc1288342e8a84891d9a303c2a",
     "inspectedFrames": [
       "preview.png",
       "shots/turntable/angle_0.png",
@@ -27,7 +27,7 @@
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:13323884103006c7ce1b9aa3efc12e81499b2d1c352a604a74418ae5bb02eccb",
+    "captureReportHash": "sha256:18115335f942e4d579cc6cf6445b776720cd52f19dd28c9b26b46af0ca05ad6a",
     "inspectedFrames": [
       "shots/shared/angle-0.png",
       "shots/shared/angle-1.png",
@@ -40,11 +40,11 @@
       "shots/shared/north-east-fin-and-hotel.png",
       "shots/shared/north-west-over-the-railway.png"
     ],
-    "notes": "With the shared materials the roof is a pale membrane with white seams, the walls are beige board-marked concrete and the bays keep a readable pane grid. No flicker, gap or loose part shows in the shared views."
+    "notes": "With the shared materials the roof is a pale membrane with white seams, the walls are beige board-marked concrete and the bays keep a readable pane grid. No flicker, gap or loose part shows in the shared views. The low roofs between the hotel ring, the arches and the side walls are closed when seen from above."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:8c92263fc7cad09eac17bf048878846bb5aaea5a3ac449dd589cb779067d3f28",
+    "captureReportHash": "sha256:7363472df0154b066d146378b4d9a10067e757b76f10c1e2f1d9b15f17004d3f",
     "inspectedFrames": [
       "medium-fi/street-noon-economy.png",
       "medium-fi/street-noon-high.png",
@@ -72,7 +72,22 @@
     ],
     "notes": "Noon and late frames at street, block and skyline distance keep the roof steps, the fins and the hotel ring. Pane grids turn into bands at the district level and into plain dark fields at the skyline level without a change of the mass."
   },
-  "captureReportHash": "sha256:410fb1a239bf075b9f68bab4464fbd2342bc8f370a3f5f8d10174dc74d3cb516",
+  "captureReportHash": "sha256:7be8eb937a3e8b9b717b65210e65e34c4d5d00fc1288342e8a84891d9a303c2a",
+  "geographicReview": {
+    "inputHash": "sha256:8a921edbafec86ee47bc5b4b77e2301dc958acf989d69013b880ea7495b4c103",
+    "sourceHash": "sha256:14e2f4bb5f904eacd5227a4fd0a1c0c49a4b00a8bb1bea35e65c655da94ff083",
+    "runtimeHash": "sha256:12a887b647fcb6cf156293a59f76a7e83e4e3fbe6b44298263915d6ee2243908",
+    "placementHash": "sha256:2b59dd37bbbef76f48d20bc6c0fe580c7451b3fcda9623619c76bbdf7d87f8fe",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "toronto.rogers.centre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:79bba277483d3b3ab2a5717fa07e461169ee3ce10d0ede8682cd3c80f24ba266",
+    "notes": "Plan overlap with mapped way 7969701 is 0.965 and the centres lie 0.6 m apart. The model takes the place of the mapped building and covers all its parts. The CN Tower with its base stands about 50 m east of the wall, so the two do not touch. Model zero is tied to the southern paving; the terrain rises to the northern decks as in the survey, and the foundation reaches down to 4.2 m below zero. The parts without ground contact are canopies and projecting fin heads. The mapped paths inside the plan pass under the canopies."
+  },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
@@ -86,53 +101,53 @@
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:bf25c0b65191bfff1943e0524ed75a820f693a5a2e037f329cf0831a6f3ee54f",
+    "recipeHash": "sha256:700c2147896388ab9c42af0be40fcf3baff00fa045717f39741f02ea558e8563",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:e97b3df6c3eb7bd60d0a957bf30119b1d4cc9fe1cff5f1114fdd44da6969b53e",
-        "bytes": 80992,
-        "gzipBytes": 23031,
-        "triangles": 974,
-        "cpuBytes": 73704,
-        "gpuBytes": 73704,
+        "hash": "sha256:9319c9c42b5c2353baf202131b73089a93410dc63aade432e8ced9b922a09f95",
+        "bytes": 82268,
+        "gzipBytes": 23287,
+        "triangles": 990,
+        "cpuBytes": 74952,
+        "gpuBytes": 74952,
         "errorMeters": 2.8,
         "drawCalls": 6
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:608a5645827ac5b14ee0639cf557907ce704a21de6a352ed56286086a6c5794d",
-        "bytes": 269064,
-        "gzipBytes": 71659,
-        "triangles": 3486,
-        "cpuBytes": 261720,
-        "gpuBytes": 261720,
+        "hash": "sha256:b192e7237ea0655a46fc25c5b840aa925f87832294fb775ce1665751ba6566f9",
+        "bytes": 270340,
+        "gzipBytes": 71955,
+        "triangles": 3502,
+        "cpuBytes": 262968,
+        "gpuBytes": 262968,
         "errorMeters": 0.9,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:937a15b69cc0980de05ee73b3fedf3d9a5f41a2f6237966d9ea60f330adb0960",
-        "bytes": 1172624,
-        "gzipBytes": 321130,
-        "triangles": 15408,
-        "cpuBytes": 1165248,
-        "gpuBytes": 1165248,
+        "hash": "sha256:6a9cdeb4de66d148021e16a635288127b7ded4a58a5188be60b8517e15ec59d2",
+        "bytes": 1175432,
+        "gzipBytes": 321745,
+        "triangles": 15439,
+        "cpuBytes": 1168028,
+        "gpuBytes": 1168028,
         "errorMeters": 0,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:a136c8a0b64f961bc54f9cbdfcb3dad2f0eaaac1010baed945e97f94975f2f95",
-        "bytes": 1572204,
-        "gzipBytes": 418114,
-        "triangles": 21308,
-        "cpuBytes": 1564824,
-        "gpuBytes": 1564824,
+        "hash": "sha256:07d170bf366bd8931665cd5616e49434a8fe89324572b55f2bbd3f2b609195c6",
+        "bytes": 1575012,
+        "gzipBytes": 418895,
+        "triangles": 21339,
+        "cpuBytes": 1567604,
+        "gpuBytes": 1567604,
         "errorMeters": 0,
         "drawCalls": 6
       }
@@ -140,27 +155,12 @@
   },
   "validation": {
     "completed": true,
-    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-east-with-the-four-panels.png, shots/shared/north-east-fin-and-hotel.png, shots/shared/east-wall-toward-the-tower.png, shots/shared/south-front.png, medium-fi/street-noon-high.png",
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/closed-roof-from-the-tower-side.png, shots/shared/north-east-fin-and-hotel.png, shots/shared/south-east-with-the-four-panels.png, shots/shared/north-west-over-the-railway.png",
     "currentFramesInspected": 44
   },
   "limitations": [
     "The southern half of the west wall repeats the east wall, because no open photograph shows it.",
     "Hotel panes, plant rooms, openings of the low blocks and recess depths are estimates.",
     "Club emblems, hotel lettering, banners and street boards are left out, and the gilded figures are simplified."
-  ],
-  "geographicReview": {
-    "inputHash": "sha256:be66806ead529ea7781fb9cd914a4e4edd981a2197ae3c3952820a15acd437aa",
-    "sourceHash": "sha256:69c9e0ef4dbf7ba99454e2541becabb32734b0b5b995ca6c5f826fe78386c484",
-    "runtimeHash": "sha256:03ac524006219bdd8a34b9ee0b35b824fa78e3c2302b99f10175d62f8ae5621d",
-    "placementHash": "sha256:2b59dd37bbbef76f48d20bc6c0fe580c7451b3fcda9623619c76bbdf7d87f8fe",
-    "reviewedOn": "2026-12-25",
-    "reviewedBy": "Claude",
-    "status": "passed",
-    "placementId": "toronto.rogers.centre",
-    "groundContactVerified": true,
-    "approximateGeographicPreview": true,
-    "report": "placement-report.json",
-    "reportHash": "sha256:fc839f41b61fa7be8e296c9cabd37d6f4c12896a84cda7b68a4872af8136110a",
-    "notes": "Plan overlap with mapped way 7969701 is 0.965 and the centres lie 0.6 m apart. The model takes the place of the mapped building and covers all its parts. The CN Tower with its base stands about 50 m east of the wall, so the two do not touch. Model zero is tied to the southern paving; the terrain rises to the northern decks as in the survey, and the foundation reaches down to 4.2 m below zero. The parts without ground contact are canopies and projecting fin heads. The mapped paths inside the plan pass under the canopies."
-  }
+  ]
 }

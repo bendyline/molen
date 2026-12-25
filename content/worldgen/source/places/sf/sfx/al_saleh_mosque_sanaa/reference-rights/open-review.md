@@ -23,3 +23,13 @@
 - The lower minarets stand 88 m apart, as the photograph from the hills and the corners of the mapped outline say. The two mapped nodes are 79 m apart.
 - The small domes at the southern corners repeat those at the northern ones. One finial seen from the west supports them.
 - The front toward the forecourt, its gate and the open court behind it are not shown by any open photograph.
+
+## Ground under the placement
+
+- [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/), © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA, free and open licence, read 2026-12-25: median 2,267.9 m on the open ground 25 to 75 m around the platform.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-25: median 2,268.6 m on the same ground.
+- [ATLAS/ICESat-2 L2A Global Geolocated Photon Data (ATL03), Version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA National Snow and Ice Data Center, read 2026-12-25 through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service. Licence, from NASA's catalogue record: "These data are freely, openly, and fully available to use without restrictions, provided that you cite the data". Passes of 2023-06-27, 2024-09-23 and 2025-12-21 (track 113) and 2025-10-21 (track 563), heights turned to the EGM2008 geoid with the [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif) of the public-domain NGA grid. The nearest line passes 400 m from the mosque. Facts taken: 872 ground heights within 900 m; GLO-30 reads 0.5 m more, GEDTM30 0.8 m more and the terrain of the map 2.6 m more than they (medians).
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: 2,264 to 2,274 m around the platform, and the heights at the outer edge of the grade.
+- The two views from the west by Anas Alhajj (above): level lawn, paving less than a meter higher.
+
+The site grade "Al-Saleh Mosque, Sanaa, paved platform and lawns" sets the ground at 2,268.3 m under the platform and 2,267.9 m around it. The paving stands at 2,268.6 m, an estimate good to about 1 m. The earlier value of 2,270.3 m was a mean of the uneven terrain.

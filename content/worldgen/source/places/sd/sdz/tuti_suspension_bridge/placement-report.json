@@ -4,7 +4,7 @@
   "inputHash": "sha256:7bdfa6da0caf37f628135ce948fc1c58eac0ed6f702cc6b974b9564ad26f9e98",
   "sourceHash": "sha256:25347b3390dd8995a46aeb7a9e558fefa50a2d6234f5cdff7e1df8024643b0ed",
   "runtimeHash": "sha256:98561864175e4c1c67e9a8bcd54f705ffdd9ec787de1ad4f1ee58d0e6af67346",
-  "placementHash": "sha256:a31c46d28990a0a376348cfaa2ca239e05f60e0ac71f1b3d10449571853302ed",
+  "placementHash": "sha256:4368852505557bfaed4fced313b33fecce574c8041a5345b2a9e48b682d34336",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "status": "passed",
@@ -19,7 +19,9 @@
     "heading": 86.6,
     "baseElevation": 378,
     "groundAtAnchor": 379.11,
-    "siteGrades": [],
+    "siteGrades": [
+      "Corinthia Hotel Khartoum, hotel and drive"
+    ],
     "planM2": 13063,
     "footprint": {
       "mappedIdentity": "node/4617489792",
@@ -42,8 +44,8 @@
       ]
     },
     "removesMappedBuilding": {
-      "replaceFootprint": true,
-      "buildingCutout": false
+      "replaceFootprint": false,
+      "buildingCutout": true
     },
     "genericBuildingsLeftInsideModel": [],
     "roadsThroughModel": [
@@ -74,11 +76,11 @@
     "waterShare": 0.26,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.13,
+      "gapP50": -4.11,
       "gapP95": 11.69,
       "gapMax": 12.57,
       "zeroMin": -9,
-      "zeroP50": -4.79,
+      "zeroP50": -4.71,
       "zeroMax": 0.68,
       "floatingRimShare": 0.38
     },
@@ -86,13 +88,13 @@
       "note": "the same on Terrarium z14",
       "baseElevation": 378,
       "groundAtAnchor": 378.77,
-      "gapP50": -4.29,
+      "gapP50": -4.16,
       "gapMax": 12.66,
       "zeroMin": -8.82,
-      "zeroP50": -4.73,
+      "zeroP50": -4.65,
       "zeroMax": 1.14,
       "floatingRimShare": 0.38
     }
   },
-  "notes": "The deck follows both mapped carriageways over the river, up to the bend at the northern end and round the curve in Khartoum. The towers stand on the two banks, where the mapped footways and stairs end. The mapped bridge lines are replaced, and one mapped generic hut of 31 square metres under the northern side span goes away with replaceFootprint. Towers, blocks and ramps reach into the ground on both terrains; the dots mark the open spans over the river and over the riverside street. The open terrain under the southern side span is too high, because it still contains the ramp, so the street passes with only about 2 to 3 m of clearance there."
+  "notes": "The deck follows both mapped carriageways over the river, up to the bend at the northern end and round the curve in Khartoum. The towers stand on the two banks, where the mapped footways and stairs end. The mapped bridge lines are replaced, and mapped huts under the northern side span go away. Towers, blocks and ramps reach into the ground on both terrains; the dots mark the open spans over the river and over the riverside street. The open terrain under the southern side span is too high, because it still contains the ramp, so the street passes with only about 2 to 3 m of clearance there. A cutout now takes away the two mapped service huts in which the northern tower legs stand; a third hut beside the ramp, which the model does not touch, stays."
 }

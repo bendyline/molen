@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.corinthia_hotel_khartoum",
+  "inputHash": "sha256:5e9744c505027c26544dc7e8abafe0f400ee42b26fe5ca225fe28d6a104bd568",
+  "sourceHash": "sha256:8ad11c1c4aa76d2c610a4bedbbfc31b39ab34ac0c8d37ff410b80bb4389c61e6",
+  "runtimeHash": "sha256:5e82d277f8b6220afead04103742ecedb4ec2b98518dd41d137f507b8a42f15e",
+  "placementHash": "sha256:e9b3ffc623cda8f289fa6148ff1e524cf877012798868d7e4823b84ffc171fcf",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "corinthia.hotel.khartoum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "corinthia.hotel.khartoum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 384,
+    "groundAtAnchor": 384,
+    "siteGrades": [
+      "Corinthia Hotel Khartoum, hotel and drive"
+    ],
+    "planM2": 6100,
+    "footprint": {
+      "mappedIdentity": "way/164057589",
+      "overlapIoU": 0.922,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.5,
+      "buildings": [
+        {
+          "osm": "way/164057589",
+          "id": 35184536146421,
+          "areaM2": 5867,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -4,
+      "gapP95": -3.98,
+      "gapMax": 18.9,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0.04
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 384,
+      "groundAtAnchor": 384,
+      "gapP50": -4,
+      "gapMax": 18.9,
+      "zeroMin": -0.05,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0.04
+    }
+  },
+  "notes": "The plan covers 98 percent of the mapped hotel way 164057589, which it replaces, and the centers differ by half a meter. No road runs through the model and no generic building is left inside. The ground is now level under the hotel and the same on both terrains: the drive, model height 0, lies on it, and with the streets graded it stands 0.4 m under to 0.7 m over the ground along the walls and 0.2 to 0.5 m over it before the entrance. Before, the base stood up to 2.8 m free on one side and up to 2.0 m in the ground on the other, with a base height that differed by 1 m between the terrains. The stone base reaches 4 m down, so no foot floats. The 4 percent of the rim marked as floating is the overhang of the east shell and of the hall roof. The drives round the hotel became flatter, and the ramp of the Tuti bridge beside it moved by 0.5 m at most."
+}

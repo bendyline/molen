@@ -10,31 +10,32 @@
     "longitude": 106.573933,
     "latitude": 29.573466
   },
-  "visualBrief": "The built museum has a tall, curving blue-glass fan in Zone A and a lower rectangular Zone B, separated by a granite court. Limestone bands follow the curved galleries and both roofs show narrow skylights.",
+  "visualBrief": "The main hall is a fan of dark blue glass whose roof winds upward from the court to a raking corner at the river end. A limestone tower stands at the court, a lower limestone gallery with long dark window strips follows the street curve, and a stepped granite court separates the hall from the rectangular Annex B.",
   "sourceFacts": {
     "heightMeters": 57,
     "publishedLowPointMeters": 24,
     "publishedGrossAreaSquareMeters": 48300,
     "publishedSiteSquareMeters": 24700,
     "openingYear": 2009,
-    "foundationY": -9.4
+    "foundationY": -9.4,
+    "publishedHeightDatumY": -3.3
   },
   "actualBounds": {
     "min": [
-      -76.51514434814453,
+      -76.74117279052734,
       -9.399999618530273,
-      -157.88771057128906
+      -157.8777313232422
     ],
     "max": [
       72.6510009765625,
-      57.114227294921875,
-      72.7708740234375
+      53.91999816894531,
+      78.44325256347656
     ]
   },
   "size": [
-    149.16614532470703,
-    66.51422691345215,
-    230.65858459472656
+    149.39217376708984,
+    63.319997787475586,
+    236.32098388671875
   ],
   "nativeAxes": {
     "up": "+Y",
@@ -66,6 +67,8 @@
     }
   ],
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E5%8C%97%E7%A7%91%E6%8A%80%E9%A6%86_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E5%BA%86%E7%A7%91%E6%8A%80%E9%A6%86%E4%B8%8E%E6%B8%9D%E4%B8%AD%E5%8D%8A%E5%B2%9B_-_panoramio.jpg",
     "https://english.cq.gov.cn/aboutchongqing/culture/ScienceandTechnologyMuseums/202606/t20260613_15751595.html",
     "https://www.cqkjg.cn/web/column/col5000337.html",
     "https://www.cqjb.gov.cn/zwxx_190/zjjb/yjjb/zjjb_jbwl/202311/t20231121_12586382.html",
@@ -89,7 +92,7 @@
     "heading": -0.187446147207051,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/relation/9817953",
-    "note": "The two exact members of R9817953 place the curved Zone A and the lower rectangular Zone B. The signed station approach follows the south-west raised footway and Entrance 6. The bus-side doorway and inter-building court follow the existing east and north access geometry."
+    "note": "The two members of relation/9817953 place the curved main hall and the northern Annex B. The mapped court path, the park path and the approach along the river end meet the doors."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -242,76 +245,90 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed",
   "limitations": [
-    "The original museum exterior follows the operation and architectural institute photographs. Glass finish, door hardware and roof vent dimensions are approximated.",
-    "The native pavement and road service grades place the architectural footings. The lower independent bare-earth estimates represent the regional hillside under the built podium and walkways.",
-    "The independent station access, Grand Theatre, Jinshamen Road and Central Park keep their mapped representation."
+    "Two open photographs show the court corner with the street curve and the park side with the raking corner. The depth of the limestone gallery behind its front, the river end and the roof strips are estimates.",
+    "Annex B has no open photograph. Its plan is mapped; its two heights and its wall pattern are estimates.",
+    "The mapped outdoor escalator in the court, the sunken planter at the court corner and the lettering of the sign are left out."
   ],
   "qaCameras": [
     {
-      "name": "station-and-zone-a",
+      "name": "court-corner-and-tower",
       "position": [
-        -158,
-        104,
-        110
+        94,
+        4,
+        -76
       ],
       "lookAt": [
-        -7,
-        26,
-        -40
-      ],
-      "fov": 55
-    },
-    {
-      "name": "public-court-and-annex",
-      "position": [
-        83,
-        29,
-        -72
-      ],
-      "lookAt": [
-        7,
-        20,
-        -106
-      ],
-      "fov": 58
-    },
-    {
-      "name": "curved-roof-and-lower-annex",
-      "position": [
-        102,
-        199,
-        99
-      ],
-      "lookAt": [
-        14,
+        24,
         16,
-        -41
+        -20
+      ],
+      "fov": 60
+    },
+    {
+      "name": "raking-corner-from-the-park",
+      "position": [
+        -112,
+        20,
+        -92
+      ],
+      "lookAt": [
+        -34,
+        24,
+        10
+      ],
+      "fov": 52
+    },
+    {
+      "name": "stone-gallery-and-ramp-roof",
+      "position": [
+        104,
+        72,
+        96
+      ],
+      "lookAt": [
+        0,
+        18,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front-doors-and-stairs",
+      "position": [
+        40,
+        8,
+        -88
+      ],
+      "lookAt": [
+        18,
+        7,
+        -60
       ],
       "fov": 56
     },
     {
-      "name": "public-stair-and-sill",
+      "name": "river-end-and-approach",
       "position": [
-        -86,
-        13.9,
-        72
+        -104,
+        18,
+        84
       ],
       "lookAt": [
-        -47,
-        21,
-        27
+        -46,
+        20,
+        40
       ],
-      "fov": 58
+      "fov": 60
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 19524,
-    "vertices": 39114,
+    "triangles": 11766,
+    "vertices": 23744,
     "materials": 5,
-    "bytes": 1645704,
-    "sha256": "sha256:646286b694257519b8cbb4abee05e40fbb8f851cc3142c0da9fa400e2a18bd45"
+    "bytes": 999280,
+    "sha256": "sha256:365f1ae9ebe768460931991cc9c5d3fca8b1f7479fcc6110323b52104b6de00e"
   }
 }

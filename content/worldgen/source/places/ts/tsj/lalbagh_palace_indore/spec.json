@@ -9,33 +9,33 @@
     "longitude": 75.8471,
     "latitude": 22.7001
   },
-  "visualBrief": "Pale Renaissance-revival Holkar palace with a central projecting carriage portico, paired columns, rhythmic arched openings and layered cornices.",
+  "visualBrief": "Long white stucco palace of two storeys with a three-storey block near each end: open column galleries over arched doors, a carriage porch under a scrolled gable with a fan window on the west side, brown awnings and wooden screens, garlands and oval wreaths, and a vestibule with a round dark iron canopy on the north end.",
   "size": [
-    64.4000015258789,
-    18.34999966621399,
-    45.532501220703125
+    42.88999938964844,
+    24.399999976158142,
+    137.22999954223633
   ],
   "actualBounds": {
     "min": [
-      -32.20000076293945,
-      -0.5299999713897705,
-      -19.600000381469727
+      -21.899999618530273,
+      -1.399999976158142,
+      -73.98999786376953
     ],
     "max": [
-      32.20000076293945,
-      17.81999969482422,
-      25.9325008392334
+      20.989999771118164,
+      23,
+      63.2400016784668
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+X along the north–south palace mass; +Z nominal east frontage",
-    "origin": "Building center at assumed grade"
+    "front": "+Z the north front, +X the west side with the carriage porch",
+    "origin": "A point near the middle of the palace at outside grade"
   },
   "sourceFacts": [
-    "Indore District attributes the palace to Bernard Triggs and describes its Renaissance, Palladian and Baroque elements.",
-    "Dated street-side and preservation photographs show symmetrical two-level wings, the projecting columned portico, curved moulding, three arched entrance windows and a low restrained roof.",
-    "The palace assistant curator documents the principal north–south direction."
+    "OpenStreetMap maps the outline (way 700066822, about 117 m long and 26 m wide without the garden terrace), with three levels.",
+    "The information board in the garden (photographed in 2024) names Bernard Trigges as architect and dates the palace and garden to the reigns of Tukojirao II, Shivajirao and Tukojirao III (1844 to 1926).",
+    "Open photographs of 2010, 2016, 2018 and 2019 show the north end, the whole west side, the south end with its carriage porch and the raised landings with side stairs."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -66,11 +66,11 @@
     }
   ],
   "referencePages": [
-    "https://indore.nic.in/en/tourist-place/lalbag-palace/",
-    "https://www.tripuntold.com/india/madhya-pradesh/indore/lal-bagh-palace/",
-    "https://timesofindia.indiatimes.com/city/bhopal/the-palace-of-allusions/articleshow/129871679.cms",
-    "https://commons.wikimedia.org/wiki/Category:Lalbagh_Palace",
-    "https://mapcarta.com/W192149966"
+    "https://www.openstreetmap.org/way/700066822",
+    "https://commons.wikimedia.org/wiki/File:Lalbagh_Front_facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Exterior_View_Lalbaug_Palace.JPG",
+    "https://commons.wikimedia.org/wiki/File:Lalbag_palace_india.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lalbag_palace,_Indore.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -78,57 +78,73 @@
       75.8471,
       22.7001
     ],
-    "heading": 1.5707963267948966,
+    "heading": 3.034255,
     "groundModelY": 0,
-    "source": "https://commons.wikimedia.org/wiki/Category:Lalbagh_Palace",
+    "source": "https://www.openstreetmap.org/way/700066822",
     "orientationPolicy": "approximate-visualization",
-    "note": "The protected-monument locator identifies the palace. The mapped W192149966 estate way centers about 220 m away and is retained as surrounding context. The main long axis is documented; signed entrance and occupied grade still need native verification."
+    "note": "The model is drawn over the mapped outline (way 700066822, version 2). Its long axis runs 6 degrees west of north. The west side with the porch and the narrow north end with the vestibule are told apart by the outline itself (the porch reaches out at the middle of the west side, the vestibule in the north) and by the dated photographs."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Width, height, roof sections and architectural detail are photo-scaled. The formal garden, independent metal gates and lion sculptures are outside the model."
+    "Heights are scaled from one straight photograph of the north end with the mapped width: parapet of the two-storey parts about 11.7 m, of the three-storey blocks about 15.4 m. Expect an error of about 0.5 m.",
+    "No open photograph shows the east side. It repeats the windows of the west side in plain rhythm; the long terrace there follows the mapped outline and its railing is seen only from the north.",
+    "Statues, lamps, garden urns, rain pipes, the garden and its iron gates are left out."
   ],
   "qaCameras": [
     {
-      "name": "portico-and-symmetrical-wings",
+      "name": "north-end-and-west-side",
       "position": [
-        67,
-        38,
-        83
+        44,
+        15,
+        92
       ],
       "lookAt": [
-        0,
-        8,
-        2
+        2,
+        6,
+        28
       ],
-      "fov": 48
+      "fov": 46
     },
     {
-      "name": "arched-entrance-and-upper-balcony",
+      "name": "west-porch-and-galleries",
       "position": [
-        -23,
-        13,
-        44
+        52,
+        7,
+        -26
       ],
       "lookAt": [
-        0,
-        8,
-        15
+        12,
+        7,
+        -8
       ],
       "fov": 52
     },
     {
-      "name": "roof-cornices-and-rear-bays",
+      "name": "south-porch-and-landing",
       "position": [
-        -68,
-        49,
-        -77
+        44,
+        12,
+        -96
       ],
       "lookAt": [
-        0,
-        8,
-        0
+        4,
+        6,
+        -52
+      ],
+      "fov": 46
+    },
+    {
+      "name": "vestibule-and-canopy",
+      "position": [
+        -9,
+        4.5,
+        76
+      ],
+      "lookAt": [
+        1,
+        4.6,
+        57
       ],
       "fov": 50
     }
@@ -139,11 +155,6 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "stone_ashlar",
-        "roughness": 0.9
-      },
       "wall": {
         "slot": "wall",
         "graph": "plaster_lime",
@@ -154,32 +165,32 @@
         "graph": "stone_sandstone",
         "roughness": 0.86
       },
+      "stone": {
+        "slot": "foundation",
+        "graph": "stone_ashlar",
+        "roughness": 0.9
+      },
       "roof": {
         "slot": "roof",
         "graph": "metal_standing_seam",
-        "roughness": 0.82
+        "roughness": 0.75
       },
       "iron": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.68
+        "roughness": 0.66
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#515d58",
-        "name": "Dark palace window bays",
-        "roughness": 0.45
+        "localRef": "palette:#ffffff",
+        "name": "Window glass and shaded openings",
+        "roughness": 0.5
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.9
-          },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
@@ -190,21 +201,26 @@
             "graph": "stone_sandstone",
             "roughness": 0.86
           },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.82
+            "roughness": 0.75
           },
           "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#515d58",
-            "name": "Dark palace window bays",
-            "roughness": 0.45
+            "localRef": "palette:#ffffff",
+            "name": "Window glass and shaded openings",
+            "roughness": 0.5
           }
         },
         "errorMeters": 2.2
@@ -212,11 +228,6 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "stone_ashlar",
-            "roughness": 0.9
-          },
           "wall": {
             "slot": "wall",
             "graph": "plaster_lime",
@@ -227,21 +238,26 @@
             "graph": "stone_sandstone",
             "roughness": 0.86
           },
+          "stone": {
+            "slot": "foundation",
+            "graph": "stone_ashlar",
+            "roughness": 0.9
+          },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
-            "roughness": 0.82
+            "roughness": 0.75
           },
           "iron": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.68
+            "roughness": 0.66
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#515d58",
-            "name": "Dark palace window bays",
-            "roughness": 0.45
+            "localRef": "palette:#ffffff",
+            "name": "Window glass and shaded openings",
+            "roughness": 0.5
           }
         },
         "errorMeters": 1.2
@@ -252,10 +268,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4151,
-    "vertices": 7609,
+    "triangles": 63125,
+    "vertices": 189375,
     "materials": 6,
-    "bytes": 327456,
-    "sha256": "sha256:2803366f0da6a8b7cffa3dca8b0b825e418ff14f5f4d602544939e1d693d800a"
+    "bytes": 7578748,
+    "sha256": "sha256:fc142d5538c93a03a5e182278902e51c05c9927ab0b20875a78e7165e0c46ec9"
   }
 }

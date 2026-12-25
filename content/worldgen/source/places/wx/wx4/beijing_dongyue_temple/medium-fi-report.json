@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-    "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5"
+    "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98"
   },
-  "sourceHash": "sha256:b644be2d252a8b36c3da926c9bb4359e75decd06243edc68178414e2c38aa232",
-  "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:dcdaf2a7b9d8cade3adc70ccc4bb8e467f8a45bb488009e00d2fbda43932d6e8",
+  "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,60 +42,60 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
-      "bytes": 74028,
-      "gzipBytes": 22162,
-      "triangles": 847,
-      "cpuBytes": 68984,
-      "gpuBytes": 68984,
+      "hash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
+      "bytes": 83088,
+      "gzipBytes": 22100,
+      "triangles": 969,
+      "cpuBytes": 76916,
+      "gpuBytes": 76916,
       "errorMeters": 0.55,
-      "drawCalls": 4
+      "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
-      "bytes": 269160,
-      "gzipBytes": 68469,
-      "triangles": 3335,
-      "cpuBytes": 261788,
-      "gpuBytes": 261788,
+      "hash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
+      "bytes": 206900,
+      "gzipBytes": 47382,
+      "triangles": 2585,
+      "cpuBytes": 199544,
+      "gpuBytes": 199544,
       "errorMeters": 0.27,
       "drawCalls": 6
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:c7b0483a0a6f41de27ac9420442e5198d0a2c4da9eda6f0661b11bfb76790cf7",
-      "bytes": 1254592,
-      "gzipBytes": 312775,
-      "triangles": 15958,
-      "cpuBytes": 1247176,
-      "gpuBytes": 1247176,
+      "hash": "sha256:b16a56c65194f4c0d6a3c733a1f35a38ad36bbb350d50c417fee9d36cd195019",
+      "bytes": 1251516,
+      "gzipBytes": 306602,
+      "triangles": 15783,
+      "cpuBytes": 1244108,
+      "gpuBytes": 1244108,
       "errorMeters": 0.12,
       "drawCalls": 6
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
-      "bytes": 2360840,
-      "gzipBytes": 659954,
-      "triangles": 29802,
-      "cpuBytes": 2353396,
-      "gpuBytes": 2353396,
+      "hash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
+      "bytes": 2717272,
+      "gzipBytes": 769787,
+      "triangles": 33942,
+      "cpuBytes": 2709832,
+      "gpuBytes": 2709832,
       "errorMeters": 0.04,
       "drawCalls": 6
     }
   ],
   "terrainFixture": {
     "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:a6801345356063e51c8f136349c83d3240be85927bd0330765a5e1e03facd617"
+      "path": "site-levels.terrain.json",
+      "hash": "sha256:c8d0cda0c0b1173b34d9b4bc120def3e05d13443ee7cf786bfe5987b9d89b7c7"
     },
     "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:91e69c6ffc2947e97147256a045de2bf362f5083236c8acf54fb8772950866cd"
+      "path": "site-levels.height.png",
+      "hash": "sha256:ad1cf5c7dad4d91c4c37110339169ee55aac0e5b27bb496a2eb8d245c57db3d0"
     }
   },
   "fixtureEntities": [],
@@ -97,31 +104,31 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:d65f2508d9ef6985760b35c366e82eeb1b054719740b8878bd9595b1ff2e056a",
+      "hash": "sha256:022cdb4d413ea48e07927137ec58b1acf1c9b8e646bedce991a383bee9401e4e",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           52.3296,
-          32.821600000000004,
-          109.2349
+          32.0572,
+          127.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -130,50 +137,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:d983670c04ffdbba1afdc8107fdd737efeb2fab91fabc97324688eea70610c94",
+      "hash": "sha256:7787cd6c07c8c53c7aa40657fb2cda3aeecbcb72fa3b4464ae32b20ad4b3d915",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           52.3296,
-          32.821600000000004,
-          109.2349
+          32.0572,
+          127.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -182,50 +189,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:46a05bd03618b543cbe11ad48061190e70d319f94ca8dbf46e64fc7dbca90c89",
+      "hash": "sha256:a162894d3b2c5a43b3f9c324ac995114b1faf9852f6545eec080ca1cd9a29d87",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           52.3296,
-          32.821600000000004,
-          109.2349
+          32.0572,
+          127.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -234,50 +241,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:986d5d4684311a331d32c902d75e26a9be5ae5ee4572a0e62aa2403f884f8d57",
+      "hash": "sha256:3acefa5c68ad1896779e59ffdf84c8f40f8fae75f0a5aacf649b800c23bff60f",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           52.3296,
-          32.821600000000004,
-          109.2349
+          32.0572,
+          127.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -286,50 +293,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b977766f8370d21f165b9dfe14441c13238b1ecf46faa27fd941ff634e8bdb83",
+      "hash": "sha256:3bd18b2d207c742fe6f1dd6695fa2d16602bcbfcab75042e281e536013af9e8e",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60777,
+        "triangles": 60027,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -338,50 +345,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b1b17b96b19436aff6fec5f767c4dfab78a510ef5987f119423158de3f7446e4",
+      "hash": "sha256:13b81ec0845bf420480dbdf4b6de8f4017f277ad12d9730fc60df4a2f96d9a99",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60777,
+        "triangles": 60027,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -390,50 +397,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:abfaf43d310a3cd53ef953c680ba9e8a3756a85df2e03de4c06ddcbd8d51b5a1",
+      "hash": "sha256:04e2699036701ae4371a523733f15a02846dbad432beeb1baa6ad2256c3bc53a",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 12,
-        "triangles": 60777,
+        "triangles": 60027,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -442,50 +449,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:cf7ee824a948ac67d996839cd08726104eb8dcefdfd3451b2c4fd6d75add0a08",
+      "hash": "sha256:1f66caae14b79f35f36dd67df8b1d18607c6b393972990dc9c3ef08a5b6c4169",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60777,
+        "triangles": 60027,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -494,50 +501,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:624e55cf40d8511470d8abd4232dd4f856a102991e22649382d3b4061e30d814",
+      "hash": "sha256:b04fccf6803aac444a91f6b6b1709e1f8d7f3dfcc7b8a70b43092b65a9741318",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 58289,
+        "drawCalls": 11,
+        "triangles": 58411,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           198.3296,
-          106.8216,
-          362.2349
+          106.0572,
+          380.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -546,50 +553,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:0a70fbb1856468fa3f9fa71080ea6f792ba43f4348fe3d5ab3061100d8cd47fe",
+      "hash": "sha256:391137256c57c849008d8c54de688bfff7044e4e8a2c9b9f35e02a8774d5e44b",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 58289,
+        "drawCalls": 11,
+        "triangles": 58411,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           198.3296,
-          106.8216,
-          362.2349
+          106.0572,
+          380.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -598,50 +605,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:4743da1d83cd39ebc55031ed3279c43a77ff80a65be7fffb58e86020f61a8721",
+      "hash": "sha256:da4d9fb6fad445db76af1114e15ed84045cd61d4004ab1c84cad9684eacdb766",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 58289,
+        "drawCalls": 11,
+        "triangles": 58411,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           198.3296,
-          106.8216,
-          362.2349
+          106.0572,
+          380.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -650,50 +657,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:8d7497c76cedb62337b239b89f069cbd0a6e8faa88174af17d0e16f4ea8956e4",
+      "hash": "sha256:9187189c66dc1958eb7b296a91600535de5579d0fc894ed658689b93e5285c56",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 58289,
+        "drawCalls": 11,
+        "triangles": 58411,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           198.3296,
-          106.8216,
-          362.2349
+          106.0572,
+          380.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -702,50 +709,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:6aaea6f2dbe7a73ae830f9971cfe0798dfa4921ce3aced879a7aa1715f0522a8",
+      "hash": "sha256:785a79387e05c8f8ce5962abe392fcfbb7bb0739af73ab15bfdac64a5396c5fb",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 6,
-        "triangles": 52049,
+        "drawCalls": 7,
+        "triangles": 52171,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           198.3296,
-          106.8216,
-          362.2349
+          106.0572,
+          380.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -754,40 +761,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-gate-and-southern-range.png",
-      "hash": "sha256:751f50352c1de51692238c3032ae61a10b0a6e972bb193e050bc8145a79d2934",
+      "hash": "sha256:35865363363817c034789de359cc1603745c556e912a60f6282775d52bde2d5c",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           20,
@@ -806,40 +813,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/daizong-courtyard-and-stele.png",
-      "hash": "sha256:20d403a32f78e5940a824f3f1f36b82d1553f2ca3435ca444c0886d408d6b44c",
+      "hash": "sha256:418bcba9209dc2c950468ed3eb3102180fab823656e44ef3edf6a0e8271b864c",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           0,
@@ -858,40 +865,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/bell-and-drum-towers.png",
-      "hash": "sha256:a3098f1587642a5ac80e4b72aeff6b70d972523d686d5ff560c7845a1deb26ca",
+      "path": "medium-fi/stele-pavilions.png",
+      "hash": "sha256:7b84b1cb4d7a0b6c1c6509810e0ff22670d3c1aebd9aeeecd04033445e0886eb",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           -7,
@@ -910,40 +917,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/north-halls-and-galleries.png",
-      "hash": "sha256:85f7579bdafef0bc1849fe7c101d02f89be366ec757d6addb7bf9e7bf726f3f6",
+      "hash": "sha256:2e0eccd8384e7050095267138ad3e762a912ccfbd8a8aa2498137cd34bc3f548",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           66,
@@ -962,50 +969,102 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/drum-tower.png",
+      "hash": "sha256:933ff40b81b6f2f43c6b9e479f80fa3600c021730b37eb09316a75c2d6fbbd4f",
+      "state": {
+        "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 12,
+        "triangles": 91384,
+        "groundY": -7,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
+        },
+        "position": [
+          -3,
+          2.2,
+          124
+        ],
+        "lookAt": [
+          17,
+          4.2,
+          107
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
+          "molen.worldgen.material.tile_ceramic": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 1,
+        "reviewCenter": [
+          4.3296,
+          6.0572,
+          44.8835
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/glazed-ming-paifang.png",
-      "hash": "sha256:d3cc821778dd8d78e3ff020b8b62b8aca2834e5d2c1695e1537136c607a9294d",
+      "hash": "sha256:14ed4cceac0fcbc6e0549f29877eb0ccba75757d6bcac7e53a133806909cf3ab",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
-          7,
-          12,
-          191
+          4,
+          8,
+          228
         ],
         "lookAt": [
-          -6,
-          5.25,
-          156
+          -11,
+          4,
+          193.3
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1014,40 +1073,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-skyline.png",
-      "hash": "sha256:7160ed7e71fe2d17f79d7c36f37cdb75ca989e7954e4aa8bfd7b508ddea488df",
+      "hash": "sha256:09e46722098962af7f55f62384817d2fe170e21d2bb87a10c4d10b63e7f7376b",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 58289,
+        "drawCalls": 11,
+        "triangles": 58411,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           109,
@@ -1066,40 +1125,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-district.png",
-      "hash": "sha256:6f4a12d3d846932a24542db5afb3b4f8e191beec69d74ef24d0943f1582858c0",
+      "hash": "sha256:1a22848183f5ab5bdb8d3f18bc3c77103d5d1f539483371893e1f68b5ae56df9",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60777,
+        "triangles": 60027,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           109,
@@ -1118,40 +1177,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-street.png",
-      "hash": "sha256:3274b0884e9239fa58bf1904cd78fbef59f715980302a82c899d93d6a18e12cb",
+      "hash": "sha256:a44b77f79070deb96a7d6b349e44be9fd2657408a974989ba5f7ba6f645ba86b",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:c7b0483a0a6f41de27ac9420442e5198d0a2c4da9eda6f0661b11bfb76790cf7",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:b16a56c65194f4c0d6a3c733a1f35a38ad36bbb350d50c417fee9d36cd195019",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73400,
+        "triangles": 73225,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           109,
@@ -1170,40 +1229,40 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/temple-closeup.png",
-      "hash": "sha256:ca91026595e8630221c3c19dbf62d26ee62be3deda59ba2e036fc816777d9121",
+      "hash": "sha256:7263cf5ef2123da35e19884db673e355e8a123dbca2c5e0bb8d3d1d3e79dedff",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           109,
@@ -1222,50 +1281,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:5e637ca5deaed7dc33fb80a98359d9c5f38aff8e20951ba6653420fa79233fec",
+      "hash": "sha256:3c218a68064ba60257c1108ba984e7943745ab5aa41cdb57c2eec555aab4f378",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:7f329127ee02d03221ec4f54b10d9bd0902d69d823853aeeb30691c9d9d6b8dc",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:a870adc45aff06a59eb4c6351f25e98aca09733c21c5ea9996383806165609ca",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 58289,
+        "drawCalls": 11,
+        "triangles": 58411,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1274,50 +1333,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b1b17b96b19436aff6fec5f767c4dfab78a510ef5987f119423158de3f7446e4",
+      "hash": "sha256:13b81ec0845bf420480dbdf4b6de8f4017f277ad12d9730fc60df4a2f96d9a99",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:9e5f4460d66abaf7bc54449cc887608594d8f09a1821057cf6a7f610d34dbb43",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:39af254b414a9c0aab56bb05bb7a9d1651fc11a7e21ea84d0631966c36a00a52",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 60777,
+        "triangles": 60027,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1326,50 +1385,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:5d20993c1fbff4a2b5620db8eeb44693ffe782f0f01263b165357cd3ebf41053",
+      "hash": "sha256:7c31e9bd03f9a83fab9ba3e1aa2922eed733b873d325d35162bfb610dfdc09b9",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:c7b0483a0a6f41de27ac9420442e5198d0a2c4da9eda6f0661b11bfb76790cf7",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:b16a56c65194f4c0d6a3c733a1f35a38ad36bbb350d50c417fee9d36cd195019",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 73400,
+        "triangles": 73225,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1378,50 +1437,50 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:b4ed068c09d6c1b577e054415983f19059fe03d44cfc9bc727b831e0d76d852e",
+      "hash": "sha256:31b61c5b4615d70922e573a8845c25bb69ce47d982e4a86d73a1990767954e52",
       "state": {
         "assetId": "molen.worldgen.structure.beijing_dongyue_temple",
-        "runtimeHash": "sha256:404ae2f2363a08569f0ae764d4a1d9e36e755fd18e3d132597c849e2c24f28b5",
-        "lodHash": "sha256:fe5f64938bbd7a324aded5e4ce02afd23bb1a8b2150ff5335b569d143825b82a",
+        "runtimeHash": "sha256:e7f9e20a9456102e2cbb42886da4c00f87a798180fade63f481d9fd95573fc98",
+        "lodHash": "sha256:6af4298555b4562f2124098001c3ec58c68fda4b76f34380af0a4cd010c7a3fc",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 12,
-        "triangles": 87244,
+        "triangles": 91384,
         "groundY": -7,
         "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/terrain-review.height.png"
+          "descriptor": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.terrain.json",
+          "heightmap": "content/worldgen/source/places/wx/wx4/beijing_dongyue_temple/site-levels.height.png"
         },
         "position": [
           101.3296,
-          68.8216,
-          194.2349
+          68.0572,
+          212.8835
         ],
         "lookAt": [
           4.3296,
-          17.8216,
-          26.2349
+          17.0572,
+          44.8835
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1430,21 +1489,21 @@
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.wood_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 1,
         "reviewCenter": [
           4.3296,
-          6.8216,
-          26.2349
+          6.0572,
+          44.8835
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -1,25 +1,28 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hotel_nutibara",
-  "inputHash": "sha256:2945f2d7aa1f5cc5663e314b110f2ba2d860f93e15a5005682226548806a0770",
-  "sourceHash": "sha256:c67e66a01b84711545aecd11308461d303a85026790505cfcfb50852f28f9e07",
-  "runtimeHash": "sha256:4bd1565f34534c66ed0f6c42e6cbdda5c8bf40409937b19c6f0d9e0b87d23b44",
-  "placementHash": "sha256:15b8f1ab7c1c293c09272690703ddc7ad167b530d16a789e05ca47cb12d1a600",
+  "inputHash": "sha256:2482d9bd2aa818c2b9de6085f86ec9a30b81e049dbf1e328b82f5037ceda1c06",
+  "sourceHash": "sha256:465dfed8a8b2728666fae9017095bf2aa042b99125be3a35f60fc8129d96ca8e",
+  "runtimeHash": "sha256:4985177bceffc7a030324a37a0a8b8b5720e3ab1eb4e717de1b52bd0e7385cd6",
+  "placementHash": "sha256:a2995a38cc79c6db880227d28d401f428744e76591ef99412475fcdd9d0916fd",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "hotel-nutibara-medellin",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "hotel-nutibara-medellin",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": -31.4,
-    "baseElevation": 1495.23,
-    "groundAtAnchor": 1491.04,
-    "siteGrades": [],
+    "baseElevation": 1488.4,
+    "groundAtAnchor": 1488.31,
+    "siteGrades": [
+      "Hotel Nutibara and the streets round it, Medellín",
+      "Plazuela Nutibara in front of the Hotel Nutibara, Medellín"
+    ],
     "planM2": 1686,
     "footprint": {
       "mappedIdentity": null,
@@ -53,25 +56,25 @@
     "waterShare": 0.02,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 5,
-      "gapP95": 7.73,
-      "gapMax": 8.27,
-      "zeroMin": 1.46,
-      "zeroP50": 4.91,
-      "zeroMax": 8.27,
-      "floatingRimShare": 1
+      "gapP50": -3.35,
+      "gapP95": -3.07,
+      "gapMax": 4.45,
+      "zeroMin": -0.44,
+      "zeroP50": 0.05,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0.02
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 1492.88,
-      "groundAtAnchor": 1488.64,
-      "gapP50": 3.19,
-      "gapMax": 7.7,
-      "zeroMin": -0.38,
-      "zeroP50": 2.88,
-      "zeroMax": 7.7,
-      "floatingRimShare": 0.91
+      "baseElevation": 1488.4,
+      "groundAtAnchor": 1488.31,
+      "gapP50": -3.35,
+      "gapMax": 4.45,
+      "zeroMin": -0.44,
+      "zeroP50": 0.05,
+      "zeroMax": 0.34,
+      "floatingRimShare": 0.02
     }
   },
-  "notes": "The hotel covers way 31965744 (1,543 m2, overlap 0.92, centers 0.4 m apart). That mapped building now goes; the high building to the south-east stays. The round porch on the south reaches over the mapped service lane there, 8 m of it. The whole base hangs in the air: 1.6 to 8.3 m on the planet terrain, most on the north-west, and up to 7.7 m on the regional one, because the height is taken from a point to the south-west where the terrain carries a hill of rooftops. The model stands at 1495.2 m; the ground under it and a plane through the streets within 100 m both give about 1491 m."
+  "notes": "The hotel covers way 31965744 (1,543 m2, overlap 0.92, centers 0.4 m apart). That mapped building goes; the high building to the southeast stays. The round porch on the south reaches over the mapped service lane for 8 m. The terrain rose from 1486 to 1493 m under the hotel and held a ridge of roofs and viaduct on the little square in front, so the base hung 1.6 to 8.3 m in the air. Two site grades now give the hotel, the streets beside it and Plazuela Nutibara one gentle rise from west to east, fitted to the corrected avenue at the Palace of Culture. The record stands at 1488.4 m on both terrains; the ground along the front lies within 0.5 m of that. At the west wing the leveled street draws the ground down to 1485.5 m, and the first walls, 1.2 m deep, hung up to 1.7 m over it. The walls now reach 3.4 m down and end at least 0.4 m in the ground all round, with streets and water counted; the porch columns reach 1.2 m down. The only part with air under it is the porch roof on its columns, 2% of the rim. In the explorer the hotel stands on its lawn and pavement on the front, the west wing goes into the falling street without a gap, and the viaduct passes in front of it at the height of the first floors. The drawn district lies about 10 m above its true height."
 }

@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.union_church_hong_kong",
-  "inputHash": "sha256:4de585196bd8eceac5de11dcf0c878beebe4ce70ef4993fa018da753dcb01e79",
-  "sourceHash": "sha256:4526b6977621ecf87a09b2198e70fbe9a96445b46267363cf21a9e6c2bd99290",
-  "runtimeHash": "sha256:5aaa281bde18087116ba4f0a547a52f05de4c816d1aab9cdd59e3b93311772c6",
-  "placementHash": "sha256:46d1426403be195faa952195d8eab78317ec58b494adafc41361d9b23b564851",
+  "inputHash": "sha256:d249847278890e253f93ae7f24a1f63220f828f8be55338962336b2e05af5da7",
+  "sourceHash": "sha256:06e73beeffd60e1bd2a7da56290515cf3987e2c991d220ecdb159f7f8338eac6",
+  "runtimeHash": "sha256:7a85027f0611de642cedecafcf0d05d6d36c0c1d41fda31b37952963bea162cb",
+  "placementHash": "sha256:40850f891dccc53d238b097cbb861d78a2b52f622fc9b1790433c60cfe1435be",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "union-church-hong-kong",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,102 +17,68 @@
     "status": "historical",
     "datum": "sea-level",
     "heading": -19,
-    "baseElevation": 56.78,
-    "groundAtAnchor": 59.69,
+    "baseElevation": 57.8,
+    "groundAtAnchor": 61.5,
     "siteGrades": [
-      "Zetland Hall, Kennedy Road and the slope round it"
+      "Zetland Hall, Kennedy Road and the slope round it",
+      "Union Church, Kennedy Road: the level church plot"
     ],
-    "planM2": 1004,
+    "planM2": 803,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.325,
-      "modelOutsideMapped": 0.65,
-      "centroidOffsetM": 9.2,
+      "overlapIoU": 0.533,
+      "modelOutsideMapped": 0.46,
+      "centroidOffsetM": 3.8,
       "buildings": [
         {
           "osm": "way/1204073999",
           "id": 35185576162831,
           "areaM2": 434,
-          "covered": 0.81
+          "covered": 0.99
         },
         {
           "osm": "way/533552158",
           "id": 35184905640990,
           "areaM2": 728,
-          "covered": 0.22
-        },
-        {
-          "osm": "way/1204073998",
-          "id": 35185576162830,
-          "areaM2": 329,
-          "covered": 0.13
+          "covered": 0.27
         },
         {
           "osm": "way/1204074000",
           "id": 35185576162832,
           "areaM2": 231,
-          "covered": 0.15
+          "covered": 0.21
         }
       ]
     },
     "removesMappedBuilding": {
       "replaceFootprint": false,
-      "buildingCutout": false
+      "buildingCutout": true
     },
-    "genericBuildingsLeftInsideModel": [
-      {
-        "osm": "way/1204073999",
-        "areaM2": 434,
-        "coveredByModel": 0.81
-      }
-    ],
-    "replaceFootprintWouldRemove": [
-      {
-        "osm": "way/1204073999",
-        "areaM2": 434,
-        "outsideModelM2": 81
-      }
-    ],
-    "staysInside": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184394687021,
-        "osm": "way/22598189",
-        "kind": "tertiary",
-        "level": "ground",
-        "insideM": 37
-      },
-      {
-        "id": 35184952360809,
-        "osm": "way/580271977",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 43
-      }
-    ],
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
     "roadsReplaced": 0,
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.04,
-      "gapP95": 1.55,
-      "gapMax": 2.34,
-      "zeroMin": -10.07,
-      "zeroP50": -3.18,
-      "zeroMax": -0.69,
-      "floatingRimShare": 0.34
+      "gapP50": -4.9,
+      "gapP95": -2.32,
+      "gapMax": -1.84,
+      "zeroMin": -7.09,
+      "zeroP50": -3.7,
+      "zeroMax": -0.64,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 56.78,
-      "groundAtAnchor": 59.69,
-      "gapP50": -1.04,
-      "gapMax": 2.34,
-      "zeroMin": -10.07,
-      "zeroP50": -3.18,
-      "zeroMax": -0.69,
-      "floatingRimShare": 0.34
+      "baseElevation": 57.8,
+      "groundAtAnchor": 61.5,
+      "gapP50": -4.9,
+      "gapMax": -1.84,
+      "zeroMin": -7.09,
+      "zeroP50": -3.7,
+      "zeroMax": -0.64,
+      "floatingRimShare": 0
     }
   },
-  "notes": "Historical model of the church as it stood until 2017, over the later church building (way 1204073999), between Kennedy Road and the slope behind it. Its ground was wrong by about 55 to 75 m, a false hill of roofs, and 80 percent of the edge hung by up to 36 m. The site grade made for Zetland Hall next door gives the block the heights of the Hong Kong Lands Department crop that this model was built on, and the base now stands at a fixed 56.78 m, the ground at the wall on Kennedy Road. The sanctuary stands in the slope as it should. Pending because of the model: the terrace beside the sanctuary is an open slab, 0.4 m thick at 3.8 to 4.1 m over the zero level, without a wall at its west and east ends, and the ground there lies lower. So 34 percent of the edge, all of it at those two ends and at the foot of the stair, hangs by up to 2.3 m. The terrace needs end walls down into the ground."
+  "notes": "The church stood until 2017; its plan is set into the mapped lot by the back edge of the south pavement of Kennedy Road and is not a surveyed outline. The old position put 37 m of Kennedy Road and 43 m of its pavement through the model, because the map had the block over the road until it was moved in 2021; the drawn plan now lies clear of both. The generic blocks of today's church on the same lot are cut out. Before, 20 to 34 % of the rim hung by up to 2.3 m; now the foundation ends at least 1.8 m below the drawn ground along the whole rim on both terrains, on a level plot of 61.5 m. Kennedy Road and Tramway Path keep their slopes."
 }

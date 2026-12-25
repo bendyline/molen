@@ -17,15 +17,15 @@ const p = JSON.parse(
   ),
   ref = 'palette:#ffffff',
   C = {
-    wall: rgb('dddccc'),
+    wall: rgb('e6e4dc'),
     fin: rgb('c2bfae'),
     trim: rgb('d5d4c7'),
     roof: rgb('a2a698'),
-    glass: rgb('414c49'),
-    metal: rgb('666e68'),
+    glass: rgb('3b3d40'),
+    metal: rgb('43403f'),
   },
   surfaces = {
-    wall: { slot: 'wall', graph: 'stone_limestone', roughness: 0.94, metallic: 0 },
+    wall: { slot: 'wall', graph: 'stone_limestone_raw', roughness: 0.94, metallic: 0 },
     fin: { slot: 'wall', graph: 'concrete_panel', roughness: 0.96, metallic: 0 },
     trim: { slot: 'trim', graph: 'concrete_plain', roughness: 0.92, metallic: 0 },
     roof: { slot: 'roof', graph: 'concrete_boardformed', roughness: 0.97, metallic: 0 },
@@ -130,7 +130,7 @@ function rect(x, y, w, h) {
     [x - w / 2, y + h],
   ];
 }
-function face(o, s, f, y0, y1, holes = [], depth = 0.38) {
+function face(o, s, f, y0, y1, holes = [], depth = 0.38, reveal = 'trim') {
   const rings = [
       [
         [0, y0],
@@ -160,7 +160,7 @@ function face(o, s, f, y0, y1, holes = [], depth = 0.38) {
       const a = h[i],
         b = h[(i + 1) % h.length],
         into = f.P(k * (a[1] - b[1]), k * (b[0] - a[0])).map((v, j) => v - o0[j]);
-      Q(o, 'trim', [f.P(...a), f.P(...b), f.P(...b, -depth), f.P(...a, -depth)], into);
+      Q(o, reveal, [f.P(...a), f.P(...b), f.P(...b, -depth), f.P(...a, -depth)], into);
     }
     const ids = earcut(h.flat());
     for (let i = 0; i < ids.length; i += 3)
@@ -172,6 +172,8 @@ function face(o, s, f, y0, y1, holes = [], depth = 0.38) {
       );
   }
 }
+// The street falls some 1.5 m along the plan, so walls and columns reach below the pavement of the south front.
+const footingY = -2;
 function base(o, d) {
   const r = p.outline,
     core = p.core;
@@ -189,7 +191,7 @@ function base(o, d) {
     face(o, 'wall', f, 4.2, 12.6, holes, 0.55);
     for (const y of [4.2, 8.4, 12.2]) strip(o, 'trim', f, f.len / 2, y, f.len, 0.24, 0.08);
     if (d < 2)
-      for (const y of [4.8, 8.8]) strip(o, 'glass', f, f.len / 2, y, f.len * 0.92, 3.0, 0.12);
+      for (const y of [4.7, 8.7]) strip(o, 'glass', f, f.len / 2, y, f.len * 0.75, 3.25, 0.12);
   }
   for (let i = 0; i < core.length; i++) {
     const f = F(core[i], core[(i + 1) % core.length]),
@@ -198,12 +200,12 @@ function base(o, d) {
       const n = Math.max(1, Math.floor(f.len / 5.5));
       for (let j = 0; j < n; j++)
         holes.push(rect(((j + 0.5) * f.len) / n, 0.15, (f.len / n) * 0.72, 3.7));
-    }
-    face(o, 'wall', f, 0, 4.2, holes, 0.85);
+    } else if (d === 1) strip(o, 'glass', f, f.len / 2, 0.15, f.len * 0.72, 3.7, 0.12);
+    face(o, 'wall', f, footingY, 4.2, holes, 0.85);
   }
   for (const q of p.platform) {
-    B(o, 'wall', q[0], 0, q[1], 0.62, 4.2, 0.62);
-    if (d >= 2) B(o, 'trim', q[0], 0, q[1], 0.85, 0.3, 0.85);
+    B(o, 'wall', q[0], footingY, q[1], 0.62, 4.2 - footingY, 0.62);
+    if (d >= 2) B(o, 'trim', q[0], footingY, q[1], 0.85, 0.3 - footingY, 0.85);
   }
   const r0 = p.platform[1],
     r1 = p.platform[2],
@@ -212,7 +214,7 @@ function base(o, d) {
     const t = i / n,
       x = r0[0] + (r1[0] - r0[0]) * t,
       z = r0[1] + (r1[1] - r0[1]) * t;
-    B(o, 'wall', x, 0, z, 0.56, 4.2, 0.56);
+    B(o, 'wall', x, footingY, z, 0.56, 4.2 - footingY, 0.56);
   }
   if (d >= 2) {
     const a = p.platform[0],
@@ -240,29 +242,29 @@ function shaft(o, d) {
       broad = i === 0 || i === 2 || i === 3,
       holes = [];
     if (broad) {
-      const cols = Math.max(1, Math.round(f.len / [8, 5, 3.3, 1.25][d])),
-        rows = d === 3 ? 33 : 17;
-      if (d >= 2) {
-        for (let col = 0; col < cols; col++)
-          for (let row = 0; row < rows; row++) {
-            const h = (151 - 12.6) / rows,
-              x = ((col + 0.5) * f.len) / cols,
-              y = 12.6 + row * h + 0.25;
-            holes.push(rect(x, y, (f.len / cols) * 0.67, h - 0.55));
-          }
-        face(o, 'wall', f, 12.6, 151, holes, 0.5);
-      } else {
-        face(o, 'wall', f, 12.6, 151);
-        const rows = d === 0 ? 4 : 12;
-        for (let j = 0; j < rows; j++) {
-          const h = (151 - 12.6) / rows;
-          strip(o, 'glass', f, f.len / 2, 12.6 + j * h + 0.45, f.len - 0.5, h - 0.8, 0.12);
-        }
-      }
+      // Fins and floors have their true spacing on every level but the farthest: from the side the
+      // fins hide the glass, so fewer of them would change the tone of the whole front with distance.
+      const cols = Math.max(1, Math.round(f.len / (d === 0 ? 8 : 1.5))),
+        rows = d === 0 ? 4 : 33,
+        h = (151 - 12.6) / rows,
+        width = f.len - 0.4;
+      // Dark metal between the floors, one band of glass a floor; the fins stand in front of both.
+      if (d >= 2)
+        for (let row = 0; row < rows; row++)
+          holes.push(rect(f.len / 2, 12.6 + row * h + 0.25, width, h - 0.55));
+      face(o, 'metal', f, 12.6, 151, holes, 0.2, 'metal');
+      if (d < 2)
+        for (let row = 0; row < rows; row++)
+          strip(o, 'glass', f, f.len / 2, 12.6 + row * h + 0.25, width, h - 0.55, 0.05);
+      if (d === 3)
+        for (let row = 0; row < rows; row++)
+          strip(o, 'metal', f, f.len / 2, 12.6 + row * h + 1.35, width, 0.1, -0.12);
       for (let j = 0; j <= cols; j++) {
         const x = (j * f.len) / cols;
-        if (d === 0) strip(o, 'fin', f, x, 12.6, 0.4, 138.4, 0.12);
-        else facadeFin(o, f, x, 12.6, 151, d === 1 ? 0.35 : 0.38, d === 1 ? 0.55 : 0.75);
+        // Every second fin is slimmer, as the photographs from the street show.
+        if (d === 0) strip(o, 'fin', f, x, 12.6, 2.6, 138.4, 0.12);
+        else if (j % 2 && j < cols) facadeFin(o, f, x, 12.6, 151, 0.3, 0.45);
+        else facadeFin(o, f, x, 12.6, 151, 0.42, 0.75);
       }
     } else {
       const rows = d === 3 ? 33 : d === 2 ? 17 : 8;
@@ -318,10 +320,11 @@ function crown(o, d) {
     [3, 175],
   ]) {
     const f = F(r[i], r[(i + 1) % r.length]);
-    face(o, 'wall', f, 151, y);
+    // Raw board-marked concrete over the glass fronts; only the end walls are white.
+    face(o, 'roof', f, 151, y);
     Q(
       o,
-      'wall',
+      'roof',
       [f.P(0, 151, -0.6), f.P(f.len, 151, -0.6), f.P(f.len, y, -0.6), f.P(0, y, -0.6)],
       f.n.map((v) => -v),
     );
@@ -334,18 +337,6 @@ function crown(o, d) {
         [f.P(x, 151), f.P(x, y), f.P(x, y, -0.6), f.P(x, 151, -0.6)],
         f.P(x ? 1 : -1, 0).map((v, j) => v - f.P(0, 0)[j]),
       );
-    if (d > 0) {
-      const n = Math.max(1, Math.floor(f.len / (d === 1 ? 4 : 1.5)));
-      for (let j = 0; j < n; j++) {
-        const x = ((j + 0.5) * f.len) / n;
-        strip(o, 'roof', f, x, y - 5.8, 0.12, 4.2, 0.12);
-      }
-      if (d >= 2)
-        for (let j = 1; j < n; j++) {
-          const x = (j * f.len) / n;
-          beam(o, 'fin', f.P(x, 151, 0.08), f.P(x, y, 0.08), 0.13, 0.23, C.fin);
-        }
-    }
     strip(o, 'trim', f, f.len / 2, y - 0.12, f.len, 0.12, 0.15);
   }
   curvedCrown(o, F(r[1], r[2]), true, d);
@@ -420,8 +411,8 @@ export const coltejerModel = {
     p.geometryBasis,
     'Completeoriginal7vertexwholemappedbuildinggroundenvelope, tallshaft/fullback/sides/roof andlowconnectedcommercialreturn, asymmetric175mtallnorth/165msecondarycrown andcurvedendwalls/upperhorizontalwindoweye. Native38levelsnotblindlyadopted; municipal175m/36floors honorprincipalsilhouette. Internalshaft0/1/2/3/6 vsplatform3/4/5/6 allocation/12.6mbase/151mroofyard/165msecondaryblade areboundedphoto/textsectioninterpretation, not measurednativecomponentheights.',
     'Exact1200x1600publishedQuallaSajoR2007original individuallyinspected/SHA1matched/nativeownPD-selfreleasebound/existingpolicy passes. Qualla-first22families/0conflicts. Do notmistakesamecreatorCentroColtejer-Medellin.JPG/CC-BY-SA2.5forPD; otherCONOCERtransfer/attributionpictures unused. No sourcebitmap/generatedphototexture/downloadedmesh/municipalvideo/photo/architecturaldiagram adopted.',
-    'Broadnorth/southfinnedfacades haveactualdetailedstonejambs/recessedglazing/floorbreaks; narrowendwalls predominantlywhitewithcentralverticalwindowstack/upperwidewindow. Detailedrepresentative33officebands/3lowlevels andcolumn/fin/portal countsdonotclaimspecificcurrentfloor/windowcensus. Distantflattenedwindowcues/coarserfins; whole175mcrown/lowreturn retained. Exactrefit/currentpaint/interiorrooms/tenantbrands/rooftopantennas/flags/basements omitted.',
+    'The broad fronts have concrete fins 1.5 m apart, every second one slimmer, before dark glass with dark lines between the floors, and raw concrete above them; the narrow end walls are white with one stack of windows and a wide window near the top. Fins were counted in one photograph of 2007 (24 bays on the north front). Detailedrepresentative33officebands/3lowlevels andcolumn/fin/portal countsdonotclaimspecificcurrentfloor/windowcensus. Only the farthest level has fewer and wider fins; whole175mcrown/lowreturn retained. Exactrefit/currentpaint/interiorrooms/tenantbrands/rooftopantennas/flags/basements omitted.',
     'ForegroundQuallaphotochurch/trees obscurelowerbase, so retailglazing/passage/roofs/backfineprofiles andexactshaft-platformboundary are boundedwholeexteriorestimates ratherthanfront-onlycrop. Groundcommercialreturnphysicallyopenbelow4.2mcolumn-supportedlevels, withboundedstairs/portalrhythm. No adjacentindependentParqueBerrio/church/CulturePalace/building/plaza/road/tree/people/traffic/sitefloor.',
-    'Independent400m129x129field/16641originalvalues/rawsource tilebytes frozenbeforegeometry/unchanged withoutfit/flatten/reacquire. Compositeurbanheightsmayinterpolatestructures/vegetation; notsurveyedstreet/threshold/passagegrade. Portable/shared/contextflatgroundseparate. Ordinarynativepreview/replaceFootprint=false; actualhostattachmentunverified.',
+    'Independent400m129x129field/16641originalvalues/rawsource tilebytes frozenbeforegeometry/unchanged withoutfit/flatten/reacquire. Compositeurbanheightsmayinterpolatestructures/vegetation; notsurveyedstreet/threshold/passagegrade. Portable/shared/contextflatgroundseparate. Walls and columns run 2 m below the pavement of the south front, because the ground falls to the west and north; the depth is an estimate. The placement hides the mapped building the model stands for.',
   ],
 };

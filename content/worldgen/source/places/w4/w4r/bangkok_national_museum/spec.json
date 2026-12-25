@@ -12,22 +12,22 @@
   },
   "size": [
     240.05926132202148,
-    22.744845390319824,
+    19.831552863121033,
     145.94093322753906
   ],
   "actualBounds": {
     "min": [
       -200.3048858642578,
-      -3.87747859954834,
+      -0.8999999761581421,
       -75.27693939208984
     ],
     "max": [
       39.75437545776367,
-      18.867366790771484,
+      18.93155288696289,
       70.66399383544922
     ]
   },
-  "visualBrief": "Bangkok National Museum’s surviving Front Palace compounds, with stepped Thai roofs, the white Buddhaisawan Chapel, the raised Red House, the connected Phra Wiman residences and later exhibition halls.",
+  "visualBrief": "Bangkok National Museum’s surviving Front Palace compounds on one level court, with stepped Thai roofs: the white throne hall Siwamokkhaphiman with its arched portal, the Buddhaisawan Chapel inside a ring of white pillars, the timber Red House behind its open verandah, the audience hall with its columned porch, the white half-timbered chariot halls, the connected Phra Wiman residences and later exhibition halls.",
   "nativeAxes": {
     "x": "along the main hall long axis",
     "y": "up",
@@ -241,11 +241,7 @@
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 1,
-    "groundY": 0,
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    }
+    "groundY": 0
   },
   "fidelityStatus": "review-in-qa.json",
   "reviewStatus": "review-in-qa.json",
@@ -323,15 +319,6 @@
       ]
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_plain",
-      "slot": "trim",
-      "uv": "repeats",
-      "repeatMeters": [
-        2,
-        0.25
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.tile_ceramic",
       "slot": "roof",
       "uv": "repeats",
@@ -339,15 +326,24 @@
         2.4,
         2.4
       ]
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
+      "slot": "trim",
+      "uv": "repeats",
+      "repeatMeters": [
+        2,
+        0.25
+      ]
     }
   ],
   "limitations": [
-    "The native map defines each building footprint and the two Phra Wiman courtyard openings. Roof pitch, wall section, distribution of doors and windows, and heights of associated museum buildings are architectural estimates.",
-    "Three exact 2017 reference images support the entrances and hall finishes. Written Thai architectural records supply the building types, ceremonial roof forms and relationships elsewhere in the compound.",
+    "The native map defines each building footprint and the two Phra Wiman courtyard openings. Heights, roof pitches and the inner lines of the walls are estimates from photographs, good to about half a meter near the ground and one meter at the ridges.",
+    "No open photograph shows the later museum wings, the Phra Wiman residences behind the audience hall, the rear faces of the halls or the north side of the chariot halls. Their walls, doors and windows are architectural estimates; written Thai records supply the building types.",
     "Gilt reliefs, roof finials and fretwork are simplified. The depicted carvings, murals, Buddhist images and portable collections are outside the modeled scope.",
-    "The original elevation samples include effects from trees, roofs and the nearby river. Finished paving, stairs and exact historical foundation heights are approximate."
+    "All halls stand on one level court at model height 0, because photographs and laser heights show nearly level ground; the elevation data holds a false hill here, and terrain-grid.json is kept only as a record of it. Floor heights above the court, paving and stairs are estimates."
   ],
-  "sourceLicense": "Original geometry under repository license. Three CC0 original photos by Iudexvivorum inform architectural details. Native OpenStreetMap geometry under ODbL 1.0.",
+  "sourceLicense": "Original geometry under repository license. Three CC0 original photos by Iudexvivorum inform architectural details. The forms, colors, floors and steps of the halls follow openly licensed photographs named in reference-rights/open-review.md. Native OpenStreetMap geometry under ODbL 1.0.",
   "qaLodCameras": [
     {
       "name": "front-palace-skyline",
@@ -436,14 +432,40 @@
     {
       "name": "red-house-and-chapel",
       "position": [
-        -34,
-        6.1,
-        19
+        -27,
+        5.2,
+        15.5
       ],
       "lookAt": [
-        -47,
-        3.4,
-        33.3
+        -46,
+        2.2,
+        30
+      ]
+    },
+    {
+      "name": "audience-hall-front-and-pavilion",
+      "position": [
+        -36,
+        7,
+        -27
+      ],
+      "lookAt": [
+        -57,
+        2.4,
+        -8
+      ]
+    },
+    {
+      "name": "chariot-halls",
+      "position": [
+        -27,
+        4,
+        -21
+      ],
+      "lookAt": [
+        -66,
+        5.5,
+        -45
       ]
     },
     {
@@ -464,10 +486,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 14448,
-    "vertices": 43344,
+    "triangles": 17582,
+    "vertices": 52746,
     "materials": 6,
-    "bytes": 1935228,
-    "sha256": "sha256:797296eacd98521527c27bcbdde8ec2b56c670810e780d63f2308f4cab724c55"
+    "bytes": 2311312,
+    "sha256": "sha256:71b60afe687fcf7856b7e793a9c60b5d0aa8e1a0f632f548fb192f0aa8055657"
   }
 }

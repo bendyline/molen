@@ -6,127 +6,146 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 9.18435833,
-    "latitude": 45.48141667
+    "longitude": 9.1835297,
+    "latitude": 45.4816208
   },
-  "visualBrief": "Two narrow concrete and glass buildings run along Porta Volta with sharp gables and closely spaced diagonal ribs.",
+  "visualBrief": "Two long, steep-gabled buildings of pale concrete and glass stand on one line with a narrow slanted passage between them. Thin concrete frames, all cut on the same slant, run from the ground over the roof to a toothed ridge. The outer gables are glazed from top to bottom.",
   "size": [
-    194,
-    32.157840728759766,
-    30.399999618530273
+    207.73760223388672,
+    34.75,
+    19.300000190734863
   ],
   "actualBounds": {
     "min": [
-      -97,
-      0,
-      -15.899999618530273
+      -103.81880187988281,
+      -2,
+      -9.050000190734863
     ],
     "max": [
-      97,
-      32.157840728759766,
-      14.5
+      103.9188003540039,
+      32.75,
+      10.25
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
-    "longitudinal": "+X east along Viale Pasubio",
-    "front": "+Z approximately south toward the street-side public corridor",
-    "origin": "Grade beneath the published Porta Volta ensemble point"
+    "longitudinal": "+X along Viale Pasubio to the east-southeast",
+    "front": "+Z toward the open square, south-southwest",
+    "origin": "Middle of both mapped outlines at ground level"
   },
   "sourceFacts": {
     "address": "Viale Pasubio 5, Milan",
     "designer": "Herzog & de Meuron",
     "completionYear": 2016,
-    "foundationStories": 5,
-    "reportedComplexLengthMeters": 188,
-    "reportedHeightMeters": 32
+    "levelsBelowEaves": 4,
+    "levelsInRoof": 4,
+    "reportedLengthMeters": 188,
+    "mappedLengthMeters": 187,
+    "mappedWidthMeters": 15.8,
+    "ridgeHeightMeters": 32,
+    "baysReadFromPhotographs": {
+      "foundation": 22,
+      "longBuilding": 48
+    }
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.fabric_canvas",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://fondazionefeltrinelli.it/la-fondazione/la-sede/",
-    "https://www.herzogdemeuron.com/projects/327-porta-volta-fondazione-feltrinelli/",
-    "https://www.agc-yourglass.com/en-EG/project-case-studies/feltrinelli-porta-volta-complex",
-    "https://www.inexhibit.com/case-studies/feltrinelli-porta-volta-milan-herzog-de-meuron/",
-    "https://it.wikipedia.org/wiki/Feltrinelli_Porta_Volta",
-    "https://mapcarta.com/W460008832",
-    "https://whc.unesco.org/en/list/0093/maps/"
+    "https://commons.wikimedia.org/wiki/File:Facciata_di_Fondazione_Giangiacomo_Feltrinelli.jpg",
+    "https://commons.wikimedia.org/wiki/File:MI9_v_le_Pasubio_LU03542.jpg",
+    "https://commons.wikimedia.org/wiki/File:Porta_Volta_Feltrinelli.jpg",
+    "https://www.openstreetmap.org/way/459404449",
+    "https://it.wikipedia.org/wiki/Feltrinelli_Porta_Volta"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      9.18435833,
-      45.48141667
+      9.1835297,
+      45.4816208
     ],
-    "heading": 0.12,
+    "heading": -0.3585,
     "groundModelY": 0,
-    "source": "https://it.wikipedia.org/wiki/Feltrinelli_Porta_Volta",
-    "note": "The published complex point identifies both buildings at Viale Pasubio 5. +X follows the approximate eastward street alignment along the adjacent mapped Boris Pasternak promenade, with +Z facing out toward Viale Pasubio. No exact retained polygon or Terrarium tile 17219/11725 was found."
+    "source": "https://www.openstreetmap.org/way/459404449",
+    "note": "The middle of ways 459404449 and 459404450 is the anchor. The heading follows their long walls: +X runs 20.5 degrees south of east, +Z faces the square."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior represents both commissioned gabled volumes and the small intervening gap. Interior program, roof equipment and surrounding offices are outside scope.",
-    "The two relative wing lengths, facade grid and path direction are based on public observations and reported enclosure dimensions.",
-    "Native grade, exact street bearing and plaza contact await review."
+    "The number of bays in the long building follows from the spacing in the photographs.",
+    "The far west gable is modelled like the photographed east gable.",
+    "Lettering behind the glass, interior floors and roof equipment are left out."
   ],
   "qaCameras": [
     {
-      "name": "gable-and-street-entrance",
+      "name": "glazed-gable-and-square-side",
       "position": [
-        108,
-        8,
-        48
+        150,
+        1.8,
+        14
       ],
       "lookAt": [
-        71,
-        13,
+        78,
+        14,
         0
       ],
-      "fov": 61
+      "fov": 50
     },
     {
-      "name": "repeated-concrete-ribs",
+      "name": "passage-between-the-buildings",
       "position": [
-        -78,
-        12,
-        39
+        72,
+        1.8,
+        50
       ],
       "lookAt": [
-        -24,
-        16,
-        4
+        27,
+        14,
+        0
       ],
-      "fov": 67
+      "fov": 62
     },
     {
-      "name": "two-buildings-and-gap",
+      "name": "both-buildings-from-the-square",
       "position": [
-        47,
-        134,
-        -117
+        70,
+        48,
+        130
       ],
       "lookAt": [
         0,
-        12,
+        8,
         0
       ],
-      "fov": 59
+      "fov": 56
+    },
+    {
+      "name": "viale-pasubio-side",
+      "position": [
+        -20,
+        1.8,
+        -34
+      ],
+      "lookAt": [
+        30,
+        14,
+        0
+      ],
+      "fov": 70
     }
   ],
   "runtimeLodOverlay": {
@@ -135,43 +154,30 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "base": {
-        "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.89,
-        "metallic": 0
-      },
       "concrete": {
         "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.8,
+        "graph": "concrete_plain",
+        "roughness": 0.86,
         "metallic": 0
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_painted",
-        "roughness": 0.62,
-        "metallic": 0.16
-      },
-      "roof": {
-        "slot": "roof",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.62,
-        "metallic": 0.14
       },
       "glass": {
         "slot": "window",
-        "localRef": "palette:#6c8083",
-        "name": "Porta Volta curtain wall",
-        "roughness": 0.33,
-        "metallic": 0.14
+        "localRef": "palette:#ffffff",
+        "name": "glass and drawn screens",
+        "roughness": 0.24,
+        "metallic": 0.05
       },
-      "door": {
-        "slot": "door",
-        "localRef": "palette:#525e59",
-        "name": "Viale Pasubio entries",
-        "roughness": 0.63,
-        "metallic": 0.12
+      "frame": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.08
+      },
+      "awning": {
+        "slot": "trim",
+        "graph": "fabric_canvas",
+        "roughness": 0.9,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -179,43 +185,30 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.89,
-            "metallic": 0
-          },
           "concrete": {
             "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.8,
+            "graph": "concrete_plain",
+            "roughness": 0.86,
             "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.62,
-            "metallic": 0.16
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.62,
-            "metallic": 0.14
           },
           "glass": {
             "slot": "window",
-            "localRef": "palette:#6c8083",
-            "name": "Porta Volta curtain wall",
-            "roughness": 0.33,
-            "metallic": 0.14
+            "localRef": "palette:#ffffff",
+            "name": "glass and drawn screens",
+            "roughness": 0.24,
+            "metallic": 0.05
           },
-          "door": {
-            "slot": "door",
-            "localRef": "palette:#525e59",
-            "name": "Viale Pasubio entries",
-            "roughness": 0.63,
-            "metallic": 0.12
+          "frame": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.08
+          },
+          "awning": {
+            "slot": "trim",
+            "graph": "fabric_canvas",
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
@@ -225,10 +218,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3616,
-    "vertices": 9308,
-    "materials": 5,
-    "bytes": 381604,
-    "sha256": "sha256:383af136570c490eec431f129bfc586acf96f5da04bc482787502355e25f2ae7"
+    "triangles": 4608,
+    "vertices": 9216,
+    "materials": 4,
+    "bytes": 389844,
+    "sha256": "sha256:8719a83ed993d3a5df35ada7e798bd9c328c44bd56646fb843c23cfbe7d2111b"
   }
 }

@@ -1,5 +1,7 @@
 # Stadio Olimpico
 
-Studio Majowiecki and Italprogetti for the 1990 roof designed this sports stadium in Foro Italico, Rome. The exterior model depicts white annular membrane canopy around an open oval, low external triangulated compression ring and twelve larger supports, exposed blue seating, running track and grass pitch.
+The stadium in the Foro Italico opened in 1953 and got its cable roof in 1990. The model shows the white fabric bays with their tent peaks, the round-tube truss on sixteen columns, the leaning concrete stand over a dark glass front, two tiers of blue seats, the blue track and the pitch.
 
-The engineered canopy dimensions are documented. The exact surveyed outer wall, site approach and local grade remain to be reviewed. The landmark asset covers the stadium bowl, not the other venues of the Foro Italico.
+Plan and roof bays follow OpenStreetMap. Heights come from open photographs fitted to the mapped columns.
+
+Sources and estimates: [open review](reference-rights/open-review.md).

@@ -1,108 +1,200 @@
 {
-  "format": "molen/scene@3",
-  "name": "Athens Olympic Stadium exterior preview",
-  "seed": "athens_olympic_stadium",
-  "tickRate": 30,
-  "entities": [
-    {
-      "id": "structure",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            0,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ]
-        },
-        "renderable": {
-          "kind": "gltf",
-          "ref": "molen.worldgen.structure.athens_olympic_stadium",
-          "shadows": {
-            "cast": true,
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "grade",
-      "components": {
-        "transform": {
-          "pos": [
-            0,
-            -0.13,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0,
-            1
-          ],
-          "scale": [
-            715,
-            0.2,
-            585
-          ]
-        },
-        "renderable": {
-          "kind": "primitive",
-          "ref": "box",
-          "materialRef": "palette:#b4b2a8",
-          "shadows": {
-            "receive": true
-          }
-        }
-      }
-    },
-    {
-      "id": "environment",
-      "components": {
-        "environment": {
-          "ambient": {
-            "sky": "#c4dcec",
-            "ground": "#8a8074",
-            "intensity": 1.4
-          },
-          "sun": {
-            "direction": [
-              -8,
-              14,
-              9
-            ],
-            "color": "#fff6e7",
-            "intensity": 3,
-            "castShadow": true
-          },
-          "background": "#c4dcec",
-          "toneMapping": "neutral",
-          "exposure": 1.03,
-          "shadows": "high"
-        }
-      }
-    }
-  ],
-  "camera": {
-    "mode": "fixed",
-    "position": [
-      212,
-      168,
-      286
-    ],
-    "lookAt": [
-      0,
-      21,
-      0
-    ],
-    "fov": 48
-  },
-  "physics": {
-    "engine": "none"
-  }
+	"format": "molen/scene@3",
+	"name": "Athens Olympic Stadium exterior preview",
+	"seed": "athens_olympic_stadium",
+	"tickRate": 30,
+	"entities": [
+		{
+			"id": "structure",
+			"components": {
+				"transform": {
+					"pos": [0, 0, 0],
+					"rot": [0, 0, 0, 1]
+				},
+				"renderable": {
+					"kind": "gltf",
+					"ref": "molen.worldgen.structure.athens_olympic_stadium",
+					"shadows": {
+						"cast": true,
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_1",
+			"components": {
+				"transform": {
+					"pos": [168.81991, -0.13, 172.6511],
+					"rot": [0, -0.9575, 0, 0.28844],
+					"scale": [290.26206, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_2",
+			"components": {
+				"transform": {
+					"pos": [0, -0.131, 220.90975],
+					"rot": [0, -1, 0, 0],
+					"scale": [307.50893, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_3",
+			"components": {
+				"transform": {
+					"pos": [-168.81991, -0.13, 172.6511],
+					"rot": [0, 0.9575, 0, 0.28844],
+					"scale": [290.26206, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_4",
+			"components": {
+				"transform": {
+					"pos": [-267.19611, -0.131, 0],
+					"rot": [0, 0.70711, 0, 0.70711],
+					"scale": [269.16405, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_5",
+			"components": {
+				"transform": {
+					"pos": [-168.81991, -0.13, -172.6511],
+					"rot": [0, 0.28844, 0, 0.9575],
+					"scale": [290.26206, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_6",
+			"components": {
+				"transform": {
+					"pos": [0, -0.131, -220.90975],
+					"rot": [0, 0, 0, 1],
+					"scale": [307.50893, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_7",
+			"components": {
+				"transform": {
+					"pos": [168.81991, -0.13, -172.6511],
+					"rot": [0, -0.28844, 0, 0.9575],
+					"scale": [290.26206, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "grade_8",
+			"components": {
+				"transform": {
+					"pos": [267.19611, -0.131, 0],
+					"rot": [0, -0.70711, 0, 0.70711],
+					"scale": [269.16405, 0.2, 260]
+				},
+				"renderable": {
+					"kind": "primitive",
+					"ref": "box",
+					"materialRef": "palette:#b4b2a8",
+					"shadows": {
+						"receive": true
+					}
+				}
+			}
+		},
+		{
+			"id": "environment",
+			"components": {
+				"environment": {
+					"ambient": {
+						"sky": "#c4dcec",
+						"ground": "#8a8074",
+						"intensity": 1.4
+					},
+					"sun": {
+						"direction": [-8, 14, 9],
+						"color": "#fff6e7",
+						"intensity": 3,
+						"castShadow": true
+					},
+					"background": "#c4dcec",
+					"toneMapping": "neutral",
+					"exposure": 1.03,
+					"shadows": "high"
+				}
+			}
+		}
+	],
+	"camera": {
+		"mode": "fixed",
+		"position": [-250, 150, 250],
+		"lookAt": [0, 12, 0],
+		"fov": 46
+	},
+	"physics": {
+		"engine": "none"
+	}
 }

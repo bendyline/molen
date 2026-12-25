@@ -4,7 +4,7 @@
   "inputHash": "sha256:fcd21e4b8967d264800b672c23d970367443521e8534877e55ccae84c56dc8b0",
   "sourceHash": "sha256:27c8f92b5da5cedbe5e4c5e1ebca2e0246597039c4b6575b24884aa0d59824c1",
   "runtimeHash": "sha256:caca9110abe7c73087cc84f1eb30489b5a89cb3c98932587248e13549cd10cb1",
-  "placementHash": "sha256:14c841fd1ad38c8ad05b067be7dc48b646349f46617279ce115846ae3909fb72",
+  "placementHash": "sha256:b4ffaef88ec57462dafaedf4a7ab15ebe5804f1e17587c30155484175a318d99",
   "entry": {
     "id": "alcatraz-island-lighthouse",
     "title": "Alcatraz Island Lighthouse",
@@ -14,17 +14,9 @@
       37.82625346085028
     ],
     "heading": 0.7722984760596018,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 41.15,
     "orientation": "fixed",
-    "terrainReference": {
-      "anchor": [
-        -122.42227703340262,
-        37.82619228634254
-      ],
-      "modelHeight": 0,
-      "basis": "Actual native dry footway vertex6.955m southwest of tower centroid, outside every extracted building footprint. Independent original USGS raster is resampled in this tower frame before geometry, without fitting or flattening."
-    },
     "replaceFootprint": false,
     "buildingCutout": {
       "outline": [
@@ -252,23 +244,25 @@
       ]
     },
     "source": "https://build.protomaps.com/20261012.pmtiles",
-    "note": "Surviving1909 lighthouse only; separate prison/ruins/cistern excluded. Native tower centroid/retained octagon, photo/historic square base and original USGS2023 ground. Overall height endpoints disagree; current exterior is approximate. Preview under review; completion annotation requires current qa.json."
+    "note": "Surviving1909 lighthouse only; separate prison/ruins/cistern excluded. Native tower centroid/retained octagon, photo/historic square base and original USGS2023 ground. Overall height endpoints disagree; current exterior is approximate. Preview under review; completion annotation requires current qa.json. Height fixed on 25 December 2026 at 41.15 m, the zero the model was built on: the footway 7 m southwest of the tower (-122.4222770, 37.8261923) in the USGS survey CA_SanFrancisco_B23, which the site grade \"Alcatraz Island, San Francisco Bay\" now carries."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "alcatraz-island-lighthouse",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "alcatraz-island-lighthouse",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 44.2,
-    "baseElevation": 37.05,
-    "groundAtAnchor": 39.46,
-    "siteGrades": [],
+    "baseElevation": 41.15,
+    "groundAtAnchor": 41.61,
+    "siteGrades": [
+      "Alcatraz Island, San Francisco Bay"
+    ],
     "planM2": 20,
     "footprint": {
       "mappedIdentity": null,
@@ -287,25 +281,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.07,
-      "gapP95": -2.88,
-      "gapMax": -2.75,
-      "zeroMin": -3.59,
-      "zeroP50": -2.57,
-      "zeroMax": -1.25,
+      "gapP50": -1.98,
+      "gapP95": -1.81,
+      "gapMax": -1.79,
+      "zeroMin": -0.58,
+      "zeroP50": -0.48,
+      "zeroMax": -0.29,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 40.94,
-      "groundAtAnchor": 41.79,
-      "gapP50": -2.37,
-      "gapMax": -2.2,
-      "zeroMin": -1.01,
-      "zeroP50": -0.87,
-      "zeroMax": -0.7,
+      "baseElevation": 41.15,
+      "groundAtAnchor": 41.61,
+      "gapP50": -1.98,
+      "gapMax": -1.79,
+      "zeroMin": -0.58,
+      "zeroP50": -0.48,
+      "zeroMax": -0.29,
       "floatingRimShare": 0
     }
   },
-  "notes": "The published map tiles hold the lighthouse outline (way 99202294, 12 m²) in an old place, 13 m east of the model on open yard; OpenStreetMap moved it in February 2026 and its center is now the anchor of this model. A USGS NAIP orthophoto shows the tower where the model stands. The new building cutout names both places, so the mapped octagon goes in either map release; the two buildings to the east and north-east stay. The height is wrong: the base is taken 7 m down the slope to the south-west (37.05 m on the published terrain), and the ground at the tower stands 1.2 m above it on the south side and 2.5 to 3.3 m on the north-west side, where the three entrance treads are. On the regional terrain the difference is 0.7 to 1.0 m. The base should be near 40.2 m on the published terrain. Nothing floats."
+  "notes": "The tower was sunk by 4 m together with the old rounded hill. It is now fixed at 41.15 m, its own survey height, on the site grade that carries the USGS ground of the whole island and serves the prison as well. The square base reaches 1.6 to 1.8 m into the ground on both terrains, and the lawn covers 0.3 to 0.6 m of its lowest course. Seen from the yard in the explorer with the present records of both landmarks: the door sill is just above the grass, the path passes in front, and the prison front behind stands on the same level. The mapped lighthouse in the published tiles lies 13 m farther east, where the outline was before February 2026, so the plans do not overlap; the cutout takes that old outline away (way 99202294, covered to 99 %) and leaves the ruin and the residences alone."
 }

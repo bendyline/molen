@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.palm_tree_mosque",
-  "inputHash": "sha256:39a08b71763f84bb02d32724fc5ce50069ce178d7ee3adaf715e6cf11a7046fb",
-  "sourceHash": "sha256:291560a740f4cfa274c77352ea41975323f680eb3ffb5fe0945d2dee54bd026b",
-  "runtimeHash": "sha256:a0f6cb9b06a582df49b94eaba56f3ebb9d9e0f6efcfc54a560f57d5a4876567e",
-  "placementHash": "sha256:aca9fa74751c45e43b5441aa781ce67bd3007600baafe0cdeaea5d4b7616a213",
+  "inputHash": "sha256:1272e084d8e247792d86b9df40044661eae6fe4381fd833d83156675d99e9040",
+  "sourceHash": "sha256:8a6881e311ec651517156cdf7d6b7db4e1f7b6ba0664a88c7df96c2663bf1a61",
+  "runtimeHash": "sha256:b24ed07af5f9f75ff76940f6897b15788a910c1ddf2728395edf30e3ee0d95c8",
+  "placementHash": "sha256:8ef8bf42867bb749fb5eb816f399ba66374c240718b8bb5fb936950fddba8a20",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "palm-tree-mosque",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -17,27 +17,22 @@
     "status": "preview",
     "datum": "terrain",
     "heading": 46.7,
-    "baseElevation": 29.63,
+    "baseElevation": 30.36,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 29.27,
     "siteGrades": [],
-    "planM2": 202,
+    "planM2": 227,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.887,
-      "modelOutsideMapped": 0.11,
-      "centroidOffsetM": 0.7,
+      "overlapIoU": 0.79,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 1.8,
       "buildings": [
         {
           "osm": "way/1006207472",
           "id": 35185378296304,
           "areaM2": 180,
           "covered": 1
-        },
-        {
-          "osm": "way/1006207480",
-          "id": 35185378296312,
-          "areaM2": 246,
-          "covered": 0.05
         }
       ]
     },
@@ -51,25 +46,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1,
-      "gapP95": -0.45,
-      "gapMax": -0.35,
-      "zeroMin": -0.6,
-      "zeroP50": 0.23,
-      "zeroMax": 0.6,
-      "floatingRimShare": 0
+      "gapP50": -1.37,
+      "gapP95": 3.96,
+      "gapMax": 4.1,
+      "zeroMin": -0.47,
+      "zeroP50": 0.13,
+      "zeroMax": 1.33,
+      "floatingRimShare": 0.22
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 30.44,
+      "baseElevation": 31.14,
       "groundAtAnchor": 30.23,
-      "gapP50": -1,
-      "gapMax": -0.16,
-      "zeroMin": -0.8,
-      "zeroP50": 0.25,
-      "zeroMax": 0.79,
-      "floatingRimShare": 0
+      "gapP50": -1.4,
+      "gapMax": 4.65,
+      "zeroMin": -0.23,
+      "zeroP50": 0.36,
+      "zeroMax": 1.51,
+      "floatingRimShare": 0.22
     }
   },
-  "notes": "The mapped house (way 1006207472, 180 m2) goes and the model takes its outline, with the angled rear wing (IoU 0.89; the rest is the palm's crown); the neighbors stay, and nothing mapped is left inside. The ground fits: the base is 0.35 to 1.9 m in the ground all round. The front is on the wrong wall: the model's street door, threshold and palm are on its south-west side, which stands against the neighboring building (way 1006207480), while Long Street runs 10 m in front of the north-west wall, at bearing 42 degrees. The outline is right, so the model's front has to move to the next wall; turning the placement would not help."
+  "notes": "The mapped house (way 1006207472, 180 m2) goes and the model takes its outline with the angled rear wing; the neighbors stay and nothing mapped is left inside. The overlap of 0.79 comes from the crown of the palm, which reaches past the house as in the photographs. The front had stood on the south-west wall against the neighboring house; it is now on the north-west wall, along Long Street. The height is read from the terrain in front of the door. The door stands at pavement level, and the walls end at least 0.9 m in the ground all round on both terrains; the share that fit reports as floating (0.22, up to 4.7 m) is the crown alone. Looked at in the explorer from the street, the door and the south-west: door, windows and trunk meet the pavement. The rear yard is closed in by neighbors and could not be seen; there the numbers were used."
 }

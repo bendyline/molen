@@ -29,3 +29,12 @@ Ground heights: the published planet terrain and [Mapzen Terrain Tiles](https://
 - The number of diagonals in the ring (24 pairs) is counted from the visible part and carried round.
 - The north-eastern stair repeats the south-western one, with its own passage to the ring.
 - Section of the ring, vents, joints of the lift tower and rail details are generic.
+
+## Ground under the placement
+
+- [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4), Maarten Pronk, 4TU.ResearchData, CC BY 4.0, read 2026-12-24 (tile N22E088), and [GEDTM30](https://doi.org/10.5281/zenodo.15645631), Yufeng Ho and Tomislav Hengl, CC BY 4.0, read 2026-12-24: bare ground without trees and roofs. Both show flat land of 2.0 to 3.4 m at the junction and northeast of it, 2.4 to 2.6 m under the gate.
+- [Biswa Bangla Gate 01](https://commons.wikimedia.org/wiki/File:Biswa_Bangla_Gate_01.jpg), Indrajit Das, 2020-01-03, Wikimedia Commons, CC BY-SA 4.0, read 2026-12-24: the junction is level between the feet.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: the drawn streets between 100 and 480 m from the gate lie 1.5 to 1.6 m below DeltaDTM (median), and the heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: the streets, the underpass and the pond in the east.
+
+The site grade "Biswa Bangla Gate junction, New Town, Kolkata" takes the shape of DeltaDTM, lowered by 1.6 m to the drawn streets. The gate stands at 0.8 m. This is the level of the map's terrain, not a surveyed height; the true ground is about 1.6 m higher.

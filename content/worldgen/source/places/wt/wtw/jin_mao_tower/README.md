@@ -2,7 +2,7 @@
 
 ![Molen preview](preview.png)
 
-Compact Jin Mao exterior preserves the mapped star-shaped base, twelve occupied setbacks, horizontal courses and eight crown stages. Far levels merge corner facets and glazing; closer levels restore fins and bracing. Detailed original master stays reproducible.
+Compact Jin Mao exterior: the mapped star-shaped street storey, three open entrance vaults on piers with the drives running under them, the closed link to the podium, twelve occupied setbacks, horizontal courses and eight crown stages. Far levels merge corner facets and glazing; closer levels restore fins, bracing and the panel joints of the entrance vaults.
 
 ## Evidence and reconstruction
 
@@ -17,11 +17,11 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-29,601 triangles; 88,803 vertices; 3 material groups; 3,554,468 bytes. Native bounds: -40.437, 0.000, -39.491 to 40.437, 420.500, 39.491. Source hash: `sha256:1eec5337a770b7d2407155ff6f18390365110187c586c234ff14da4dd5af9b3d`.
+33,764 triangles; 101,292 vertices; 3 material groups; 4,054,032 bytes. Native bounds: -40.423, 0.000, -39.477 to 40.423, 420.500, 39.477. Source hash: `sha256:9a6c49505e9c994b277c93398855bdbd12ee6e3af1f864b08ad6597022547627`.
 
 {"up":"+Y","longitudinal":"+X along the mapped building long axis","front":"+Z","origin":"Ground-level center of exact-QID mapped footprint frame"}
 
-One inspected architect exterior picture confirms the silver pagoda form, repeated setbacks, horizontal courses, corner ribs and stepped crown. Preserve original420.5m height, twelve authored occupied setback zones and eight crown stages. Retain the existing exact-QID star-shaped ground envelope and signed eightfold axes; standard viewer PMTiles confirms the Lujiazui tower/road context. Off-footprint PMTiles[0,80]12.9977m sets approximate terrain contact; center17.5403m is coarse. Raw terrain remains separate from bounded local preview contacts. Exact setback elevations, crown widths, stainless finishes, rib sections, glazing schedule and thresholds remain approximations; separate attached exhibition/retail podium excluded.
+The silver pagoda form, repeated setbacks, horizontal courses, corner ribs and stepped crown follow open photographs and published facts (420.5 m, 88 floors). The street storey follows the mapped tower body (way 188377486) and the closed link to the podium (way 524263611). The entrance roofs in the north, east and south stand on their mapped outlines (ways 167061961, 167061956 and 167061957): barrel vaults open underneath from 8 m, with the ridge pointing outward, metal panels with dark joints and a glazed middle, as photographs of 2009 and 2016 show them. Their rise of 3.5 m is read from the 2009 photograph (the map estimates 2 m); the piers, 1.3 m square, and the ribs underneath are reconstructed. Setback elevations, crown widths, rib sections and the glazing schedule are approximations; the separate exhibition and retail podium in the west is excluded.
 
 ## Reproduce
 
@@ -29,7 +29,7 @@ Run `node packages/worldgen/scripts/generate-signature-towers.mjs --ids=jin_mao_
 
 ## Pending work
 
-- One inspected architect exterior picture confirms the silver pagoda form, repeated setbacks, horizontal courses, corner ribs and stepped crown. Preserve original420.5m height, twelve authored occupied setback zones and eight crown stages. Retain the existing exact-QID star-shaped ground envelope and signed eightfold axes; standard viewer PMTiles confirms the Lujiazui tower/road context. Off-footprint PMTiles[0,80]12.9977m sets approximate terrain contact; center17.5403m is coarse. Raw terrain remains separate from bounded local preview contacts. Exact setback elevations, crown widths, stainless finishes, rib sections, glazing schedule and thresholds remain approximations; separate attached exhibition/retail podium excluded.
+- The silver pagoda form, repeated setbacks, horizontal courses, corner ribs and stepped crown follow open photographs and published facts (420.5 m, 88 floors). The street storey follows the mapped tower body (way 188377486) and the closed link to the podium (way 524263611). The entrance roofs in the north, east and south stand on their mapped outlines (ways 167061961, 167061956 and 167061957): barrel vaults open underneath from 8 m, with the ridge pointing outward, metal panels with dark joints and a glazed middle, as photographs of 2009 and 2016 show them. Their rise of 3.5 m is read from the 2009 photograph (the map estimates 2 m); the piers, 1.3 m square, and the ribs underneath are reconstructed. Setback elevations, crown widths, rib sections and the glazing schedule are approximations; the separate exhibition and retail podium in the west is excluded.
 - Two shared granite/painted-metal graphs reused with opaque glass PBR and zero copied textures. Silver vertex tint approximates the metal finish using the common graph. Low tiers merge facade bays and eightfold corner facets; street and closeup restore full facets, fins and crown bracing. Physical-device timings pending.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.

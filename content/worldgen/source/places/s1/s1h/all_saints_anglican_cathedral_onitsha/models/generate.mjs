@@ -42,6 +42,8 @@ const {
   limits,
   cameras,
   mapSource,
+  mediumFiContext,
+  state,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -79,7 +81,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] <= 0 && min[1] >= -16);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -119,17 +121,18 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the freestanding bell tower and main entrance plaza',
-    origin: 'Ground datum at the geographic anchor',
+    front:
+      '+Z faces the drive in front of the red-screened transept; -X faces the plaza and the bell tower',
+    origin: 'Crossing of nave and transept; the floor of the red portal lies at y = 2.05',
   },
   geometrySource:
-    'Original deterministic exterior based on published dimensions, built exterior views and geographic reference data.',
+    'Original deterministic exterior measured from three openly licensed photographs and the mapped outline.',
   materialMethod:
     'Metric UVs for shared surfaces and original geometry and vertex tints for the exterior.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: state,
     anchor,
     heading,
     groundModelY: 0,
@@ -152,6 +155,7 @@ await json('spec.json', {
   fidelityStatus: 'pending',
   limitations: limits,
   qaCameras: cameras,
+  mediumFiContext,
   importOptions: { optimize: false },
   mesh: {
     triangles: mesh.triangleCount,
@@ -179,7 +183,11 @@ await json('scene.json', {
     {
       id: 'ground',
       components: {
-        transform: { pos: [0, -0.11, 0], rot: [0, 0, 0, 1], scale: [150, 0.2, 150] },
+        transform: {
+          pos: [0, mediumFiContext.groundY - 0.11, 0],
+          rot: [0, 0, 0, 1],
+          scale: [150, 0.2, 150],
+        },
         renderable: {
           kind: 'primitive',
           ref: 'box',

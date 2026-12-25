@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.aami_park_melbourne",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "inputHash": "sha256:2cfb268dba21cfd550a3faa9f6d5fd21e2d7ecd105f0b689a92f562204dd3929",
@@ -146,15 +146,15 @@
     "inputHash": "sha256:2cfb268dba21cfd550a3faa9f6d5fd21e2d7ecd105f0b689a92f562204dd3929",
     "sourceHash": "sha256:efc93a362aec801db61cc44d6b29896c5e42ff8fb040c4dbaadfd1d5acf19d94",
     "runtimeHash": "sha256:00a69380011bcce5e0455de25b7ece0bd63dd46f372436ea872c486bf40aea47",
-    "placementHash": "sha256:fb7acceceb08d34e779ce29ac2f33ad28a534880fe3d86de20845ccbbff56fe1",
+    "placementHash": "sha256:26425c6a21b3fbb7e6bcd89ffeca931c0dc46898c6a05ad7da75038f75754180",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "melbourne.aami.park",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:cb072fc9ddc7f27e9beb7bb8ee28b901aede5e4d9923c51770ba6978f71a39b8",
-    "notes": "Needs a site grade. The mapped outline (way 60116158) and the shells of the model lie on each other, and the model replaces only that mapped building. The open terrain tiles give 7 to 20 m over the stadium, while open lidar gives 5.5 to 7 m around it, so ground stands over the pitch and the podium. A grade from the lidar data was tried in the fit tool and brings the ground to the podium foot (median 0.7 m over it, so that nothing floats). A mapped service road runs under the south end shells and stays mapped."
+    "reportHash": "sha256:2fbb56447dbe20bb8d760141e309197a0db92b8f672d704e6a65a1ac48afff4c",
+    "notes": "The new site grade gives the stadium level ground: 10.7 to 12.1 m around the podium with the model's zero at 11 m, on both terrains. No ground stands over the pitch or the podium any more. The podium walls and stairs reach 0.1 to 1.9 m into the ground all round, also where the streets are graded. The red dots at both ends (up to 6.8 m) are the shells, which hang over the set-back walls there. Grade and model stand 5.5 m above the true height, like the elevation data of the whole neighborhood, so Olympic Boulevard and the Yarra meet the site without a step. The outline lies on the mapped stadium (way 60116158) and replaces only that building; a mapped service road stays under the south shells."
   }
 }

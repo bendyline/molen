@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.gujarat_science_city_aquatic_gallery",
+  "inputHash": "sha256:a773f9c7de2c3e5279828f65da7e3f2f7bf928fe541e8035ceb61d30a70c0ed3",
+  "sourceHash": "sha256:a733b98440893cc58b27795e22e40b87ab6d956d291442aa0be871081a00edcb",
+  "runtimeHash": "sha256:8e6055ecb53a61688a37160e95e2212f5e749be64a125de454076bfd1bafb4f8",
+  "placementHash": "sha256:22135c56a210353c024914efa6b4dd3e6b685142fb909dd0c5a4f6ae0965fc98",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "gujarat.science.city.aquatic.gallery",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "gujarat.science.city.aquatic.gallery",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 60,
+    "baseElevation": 51.2,
+    "groundAtAnchor": 51.2,
+    "siteGrades": [
+      "Aquatic Gallery, Gujarat Science City, the level plaza"
+    ],
+    "planM2": 5364,
+    "footprint": {
+      "mappedIdentity": "way/1196756502",
+      "overlapIoU": 0.635,
+      "modelOutsideMapped": 0.36,
+      "centroidOffsetM": 4.8,
+      "buildings": [
+        {
+          "osm": "way/1196756502",
+          "id": 35185568845334,
+          "areaM2": 3503,
+          "covered": 0.98
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.5,
+      "gapP95": 8.9,
+      "gapMax": 8.9,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.33
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 51.2,
+      "groundAtAnchor": 51.2,
+      "gapP50": -1.5,
+      "gapMax": 8.9,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.33
+    }
+  },
+  "notes": "Way 1196756502 is the mapped ring of the wings. The model covers 0.98 of it. The overlap is only 0.635 and the centres differ by 4.8 m because the map leaves out the court, the hall, the lattice and the pools, which the model has. No road runs through the building. A site grade levels the ground under it at 51.2 m, and the walls and pools stand on it."
+}

@@ -6,123 +6,111 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 69.244916,
-    "latitude": 41.303535
+    "longitude": 69.2434626,
+    "latitude": 41.3031745
   },
-  "visualBrief": "A fairy-tale pink and ivory gatehouse with stepped turrets, tall blue conical roofs, a central pointed public entrance and a lake-side frontage.",
+  "visualBrief": "Fairy-tale castle between the lake of Magic City and the lake of Navoi Park. A gate with three round arches under a lattice band opens a passage through the middle. Over it stand a gabled bay with two lancet windows and a balcony, a tall block with a blue mansard roof, and an eight-sided main tower with a studded blue spire and a small turret that hangs beside its crown. Round towers with pale drums and blue cones, a square stepped tower and a broad tower stand around it, and two curved wings with glazed arches and a battlement run to both sides. Walls are gray-blue stone with cream trim.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The published named park point fixes the geographic search area. The castle is an individual waterfront park building. Local positive Z faces the public fountain promenade provisionally. A feature-specific castle outline and bearing remain to be confirmed."
+    "front": "+Z, toward the lake and fountain of Magic City (east by a little north)",
+    "origin": "Middle of the mapped outline on the axis of the passage, plaza level"
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 60
+    "publishedHeightMeters": 57,
+    "modelHeightMeters": 51.3,
+    "mappedOutlineMeters": [
+      71.6,
+      28.2
+    ],
+    "opened": 2021,
+    "plan": "OpenStreetMap way 1156064841 version 2 (22 points) and the mapped footway 1276453779 through the passage.",
+    "heights": "Read from three open photographs (two from the lake, one from Navoi Park) solved together against the mapped outline."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original procedural modeling from the mapped outlines, published dimensions and openly licensed photographs.",
   "referencePages": [
-    "https://visittashkent.uz/places/magic-city/",
-    "https://www.advantour.com/uzbekistan/tashkent/magic-city.htm",
-    "https://aboutthepoint.com/en/point/enh-magic-city",
-    "https://commons.wikimedia.org/wiki/File:Magic_City_parkining_tungi_ko%CA%BBrinishi.jpg"
+    "https://www.openstreetmap.org/way/1156064841",
+    "https://commons.wikimedia.org/wiki/File:Magic_city_%D1%84%D0%BE%D1%82%D0%BE.jpg",
+    "https://commons.wikimedia.org/wiki/File:Magic_City_park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Magic_city_fantan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Magic_city_manzarasi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Magic_city_park.jpg",
+    "https://commons.wikimedia.org/wiki/File:Magic_city_Tashkent.jpg",
+    "https://ru.wikipedia.org/wiki/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B0%D1%80%D0%BA_%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%D0%B0_%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8_%D0%90%D0%BB%D0%B8%D1%88%D0%B5%D1%80%D0%B0_%D0%9D%D0%B0%D0%B2%D0%BE%D0%B8"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      69.244916,
-      41.303535
+      69.2434626,
+      41.3031745
     ],
-    "heading": -1.16,
+    "heading": 1.8566,
     "groundModelY": 0,
-    "source": "https://aboutthepoint.com/en/point/enh-magic-city",
-    "sourceDocument": "site-reference.json",
-    "note": "The published named park point fixes the geographic search area. The castle is an individual waterfront park building. Local positive Z faces the public fountain promenade provisionally. A feature-specific castle outline and bearing remain to be confirmed. Pending native viewer footprint, terrain contact and overlap review."
+    "source": "https://www.openstreetmap.org/way/1156064841",
+    "note": "Anchor and heading come from the mapped outline of the castle (OpenStreetMap way 1156064841, version 2): the axis through the middle of both gates. The mapped footway 1276453779 runs through the passage and stays open. The model stands on the plaza between the lake of Magic City and the lake of Navoi Park. The outline replaced here is that one way; the small buildings beside it stay."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tx/tx3/magic_city_castle_tashkent/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
     "surfaces": {
-      "base": {
-        "graph": "stone_ashlar",
-        "slot": "foundation",
-        "roughness": 0.9,
-        "metallic": 0
-      },
-      "wall": {
-        "graph": "plaster_lime",
+      "stone": {
         "slot": "wall",
-        "roughness": 0.86,
-        "metallic": 0
+        "graph": "stone_ashlar",
+        "roughness": 0.92
       },
-      "trim": {
-        "graph": "stone_limestone",
+      "cream": {
         "slot": "trim",
-        "roughness": 0.83,
-        "metallic": 0
+        "graph": "plaster_lime",
+        "roughness": 0.86
       },
-      "tile": {
-        "graph": "tile_glazed",
+      "blue": {
         "slot": "roof",
-        "roughness": 0.59,
-        "metallic": 0.04
+        "graph": "tile_flat",
+        "roughness": 0.62
       },
-      "gold": {
-        "graph": "metal_bronze_cast",
-        "slot": "trim",
-        "roughness": 0.53,
-        "metallic": 0.34
+      "floor": {
+        "slot": "foundation",
+        "graph": "concrete_plain",
+        "roughness": 0.92
       },
-      "dark": {
-        "localRef": "palette:#ffffff",
-        "name": "muted slate and entrance glazing",
+      "glass": {
         "slot": "window",
-        "roughness": 0.5,
-        "metallic": 0.1
+        "localRef": "palette:#ffffff",
+        "name": "Shop glazing and lancet windows",
+        "roughness": 0.32
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.2,
         "surfaces": {
-          "base": {
-            "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.9,
-            "metallic": 0
-          },
-          "wall": {
-            "graph": "plaster_lime",
+          "stone": {
             "slot": "wall",
-            "roughness": 0.86,
-            "metallic": 0
+            "graph": "stone_ashlar",
+            "roughness": 0.92
           },
-          "trim": {
-            "graph": "stone_limestone",
+          "cream": {
             "slot": "trim",
-            "roughness": 0.83,
-            "metallic": 0
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
-          "tile": {
-            "graph": "tile_glazed",
+          "blue": {
             "slot": "roof",
-            "roughness": 0.59,
-            "metallic": 0.04
+            "graph": "tile_flat",
+            "roughness": 0.62
           },
-          "gold": {
-            "graph": "metal_bronze_cast",
-            "slot": "trim",
-            "roughness": 0.53,
-            "metallic": 0.34
+          "floor": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.92
           },
-          "dark": {
-            "localRef": "palette:#ffffff",
-            "name": "muted slate and entrance glazing",
+          "glass": {
             "slot": "window",
-            "roughness": 0.5,
-            "metallic": 0.1
+            "localRef": "palette:#ffffff",
+            "name": "Shop glazing and lancet windows",
+            "roughness": 0.32
           }
         }
       }
@@ -131,102 +119,113 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "A published text gives 57 m. Against the mapped width of the wings the three photographs give 51 m to the tip of the spire (about 53 m with the thin rod on it). The model keeps the proportions of the photographs.",
+    "The passage hall is simplified: two rows of columns and a flat ceiling. The end walls of the wings are known only at a flat angle; three arches there are an estimate.",
+    "Shop signs, posters, lamps, floodlights and the fence at the lake are not drawn. The model carries no text.",
+    "The front gate measures about 20 m in the photographs and 22 m on the map; the model uses 20 m."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "front-from-the-lake",
       "position": [
-        77,
-        55,
-        106
+        8,
+        6,
+        82
       ],
       "lookAt": [
         0,
-        22,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "reverse-overview",
-      "position": [
-        -85,
-        62,
-        -99
-      ],
-      "lookAt": [
-        0,
-        22,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "close-detail",
-      "position": [
-        27,
-        12,
-        65
-      ],
-      "lookAt": [
-        4,
         18,
-        23
+        0
       ],
-      "fov": 45
+      "fov": 44
+    },
+    {
+      "name": "bay-tower-and-gate",
+      "position": [
+        -8,
+        9,
+        40
+      ],
+      "lookAt": [
+        1,
+        21,
+        4
+      ],
+      "fov": 52
+    },
+    {
+      "name": "park-side-from-south-west",
+      "position": [
+        -24,
+        16,
+        -74
+      ],
+      "lookAt": [
+        -2,
+        16,
+        0
+      ],
+      "fov": 42
+    },
+    {
+      "name": "aerial-from-north-east",
+      "position": [
+        62,
+        58,
+        62
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 42
     }
   ],
   "size": [
-    63.400001525878906,
-    60,
-    44.09000015258789
+    72.97820663452148,
+    53.29999923706055,
+    29.35910415649414
   ],
   "actualBounds": {
     "min": [
-      -31.700000762939453,
-      0,
-      -21.309999465942383
+      -37.03910446166992,
+      -2,
+      -14.220000267028809
     ],
     "max": [
-      31.700000762939453,
-      60,
-      22.780000686645508
+      35.93910217285156,
+      51.29999923706055,
+      15.139103889465332
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_glazed",
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3366,
-    "vertices": 6870,
-    "materials": 6,
-    "bytes": 291416,
-    "sha256": "sha256:53d044f07912651ea489a2ff65bb02d4bfa592cecf3a425005a6ab6cc9fb9904"
+    "triangles": 15984,
+    "vertices": 47952,
+    "materials": 5,
+    "bytes": 1921332,
+    "sha256": "sha256:fe73a05a256e1ddc0693cfea5994cf23ed188228d1c98d636efa4b739efd1918"
   }
 }

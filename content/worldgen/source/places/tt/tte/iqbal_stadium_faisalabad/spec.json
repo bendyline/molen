@@ -6,42 +6,40 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.0858,
-    "latitude": 31.43385
+    "longitude": 73.0858265,
+    "latitude": 31.433825
   },
-  "visualBrief": "Open cricket oval with low blue and pale terraces, a taller straight main pavilion, cricket wicket and four tall perimeter floodlights.",
+  "visualBrief": "A round cricket ground inside a ring of open concrete terraces with a pale rim wall, a three-storey building with a flat roof slab and camera booths at the golf course end, a wider pavilion on the entrance side, a scoreboard and four tall floodlights.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately south-southeast toward the main pavilion. Local −Z faces the golf course end."
+    "front": "+Z looks south to the entrance side; the building at the golf course end stands at −Z.",
+    "origin": "Middle of the ring of terraces, edge of the field at zero"
   },
   "sourceFacts": {
-    "publishedStraightBoundaryRadiusMeters": 70,
-    "publishedSquareBoundaryRadiusMeters": 65,
-    "observedFloodlightTowerCount": 4
+    "opened": 1978,
+    "seatingCapacity": 18000
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://www.pcb.com.pk/photos-gallery/match-1-punjab-vs-balochistan-at-iqbal-stadium-faisalabad-1110.html",
-    "https://tribune.com.pk/story/2538647/faisalabad-set-to-host-international-cricket-after-17-years",
-    "https://www.cricketarchive.com/Grounds/1483.html",
-    "https://mapcarta.com/W854510895",
-    "https://cricketground.info/iqbal-stadium.html",
-    "https://mapcarta.com/W883351701",
-    "https://whc.unesco.org/en/statesparties/pk/"
+    "https://www.openstreetmap.org/way/883351701",
+    "https://commons.wikimedia.org/wiki/File:Iqbal_Cricket_Stadium_Faisalabad_PAKISTAN.jpg",
+    "https://commons.wikimedia.org/wiki/File:At_iqbal_stadium_faisalabad.jpg",
+    "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+    "https://en.wikipedia.org/wiki/Iqbal_Stadium",
+    "https://www.dawn.com/news/1319194",
+    "https://www.thenews.com.pk/latest/112875-Renovated-Iqbal-Stadium-to-host-Pakistan-Cricket-Cup"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.0858,
-      31.43385
+      73.0858265,
+      31.433825
     ],
-    "heading": 0.57,
+    "heading": 0,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/883351701",
     "sourceDocument": "site-reference.json",
-    "note": "Named venue way matches the local cricket ground. Published match records label the Pavilion End and Golf Course End. The mapped Lyallpur Golf and Country Club lies north-northwest and gives a signed cricket axis, with the main pavilion on the opposite side. Stadium envelope and precise pavilion class remain draft."
+    "note": "Position from OpenStreetMap way 883351701 (Iqbal Stadium, cricket) and from the ring of terraces on Sentinel-2 images, whose middle lies 4 m from the middle of the mapped circle."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -53,116 +51,112 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "paving": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.9
-          },
           "wall": {
             "graph": "concrete_plain",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.83
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "roof": {
-            "graph": "metal_painted",
+          "deck": {
+            "graph": "concrete_plain",
             "slot": "roof",
-            "metallic": 0.45,
-            "roughness": 0.59
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "metal": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.51,
-            "roughness": 0.56
+          "field": {
+            "localRef": "palette:#ffffff",
+            "name": "Grass, pitches and painted seats",
+            "slot": "foundation",
+            "roughness": 0.96,
+            "metallic": 0
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "dark shaded pavilion glass",
+            "localRef": "palette:#fefefe",
+            "name": "Dark panes, shade cloth and displays",
             "slot": "window",
-            "metallic": 0.21,
-            "roughness": 0.31
+            "roughness": 0.5,
+            "metallic": 0.05
           },
-          "ground": {
-            "localRef": "palette:#ffffff",
-            "name": "field, wicket and seat colours",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.96
+          "trim": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.15
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The main pavilion on the entrance side is a plain stand-in: no open photograph shows it, and only its width, depth and height come from its roof and shadow on satellite images.",
+    "The open photograph does not say which end it shows. The model takes the photographed building for the north one, because its width of 33 m fits the gap in the ring there and not the wider south building.",
+    "The terraces are bare concrete as on images of 2017 to 2026; in 2015 they were painted blue with red and white balls.",
+    "The two southern floodlights repeat the photographed northern ones, and the street side of the ring is estimated."
   ],
   "qaCameras": [
     {
-      "name": "oval-and-pavilion",
+      "name": "along-the-pitch-to-the-north-building",
       "position": [
-        143,
-        104,
-        125
+        2,
+        8.2,
+        78
       ],
       "lookAt": [
         0,
-        8,
-        0
+        6.5,
+        -74
       ],
-      "fov": 50
+      "fov": 56
     },
     {
-      "name": "seating-and-covered-pavilion",
+      "name": "north-building-and-scoreboard",
       "position": [
-        40,
-        12,
-        30
+        -24,
+        3,
+        -22
       ],
       "lookAt": [
-        1,
-        10,
-        81
+        14,
+        8.5,
+        -76
       ],
-      "fov": 58
+      "fov": 62
     },
     {
-      "name": "cricket-boundary-and-lighting",
+      "name": "whole-ground-from-the-east-southeast",
       "position": [
-        -102,
-        145,
-        -136
+        135,
+        80,
+        95
       ],
       "lookAt": [
-        0,
-        11,
-        0
+        4,
+        2,
+        4
       ],
-      "fov": 52
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    184,
-    36.720001220703125,
-    197.73595428466797
+    184.1199951171875,
+    52.400001525878906,
+    194.79999542236328
   ],
   "actualBounds": {
     "min": [
-      -92,
-      0,
-      -95.93595123291016
+      -92.05999755859375,
+      -1,
+      -91.5999984741211
     ],
     "max": [
-      92,
-      36.720001220703125,
-      101.80000305175781
+      92.05999755859375,
+      51.400001525878906,
+      103.19999694824219
     ]
   },
   "sharedSurfaces": [
@@ -172,7 +166,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -180,18 +174,13 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 7302,
-    "vertices": 14662,
-    "materials": 6,
-    "bytes": 619048,
-    "sha256": "sha256:b297af5ad8d9b8cd3af22f115ac265a65729850220b4238f2ab5df050b1576fc"
+    "triangles": 12612,
+    "vertices": 37836,
+    "materials": 5,
+    "bytes": 1516612,
+    "sha256": "sha256:ac40a1c4fe16e4923441b8ef3eb258d44b431ce56a7de2ae78c78296dafee047"
   }
 }

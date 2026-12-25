@@ -18,7 +18,7 @@ import {
   root,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildCloseup, buildDistrict, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
+import { buildDistrict, buildMaster, buildSkyline, surfaces } from './geometry.mjs';
 
 const dir = fileURLToPath(new URL('../', import.meta.url));
 const meta = await readOptionalJson(resolve(dir, 'design.json'));
@@ -43,10 +43,9 @@ function meshFor(build, label, cap) {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 }
-const { mesh, materials } = meshFor(buildCloseup, 'master', 64000);
+const { mesh, materials } = meshFor(buildMaster, 'master', 16000);
 const skyline = meshFor(buildSkyline, 'skyline', 1000);
 const district = meshFor(buildDistrict, 'district', 4000);
-const street = meshFor(buildStreet, 'street', 16000);
 const bytes = Buffer.from(encodeGlb(mesh, materials, title));
 const sha256 = hashBytes(bytes);
 const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
@@ -98,18 +97,18 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status,
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',
   fidelityStatus: 'pending',
   limitations: meta.limitations,
   qaCameras: cameras,
+  mediumFiContext: { groundY: frame.reviewGroundY },
   runtimeLodOverlay: {
     level: 'skyline',
     module: `${sourcePath}/models/geometry.mjs`,
@@ -118,7 +117,6 @@ await emit('spec.json', {
     surfaces,
     authoredLevels: {
       district: { export: 'buildDistrict', surfaces, errorMeters: 2.2 },
-      street: { export: 'buildStreet', surfaces, errorMeters: 1.2 },
     },
   },
   importOptions: { optimize: false },
@@ -141,6 +139,22 @@ await emit('scene.json', {
       components: {
         transform: { pos: [0, 0, 0], rot: [0, 0, 0, 1] },
         renderable: { kind: 'gltf', ref: assetId, shadows: { cast: true, receive: true } },
+      },
+    },
+    {
+      id: 'ground',
+      components: {
+        transform: {
+          pos: [0, frame.reviewGroundY - 0.13, 0],
+          rot: [0, 0, 0, 1],
+          scale: [360, 0.2, 360],
+        },
+        renderable: {
+          kind: 'primitive',
+          ref: 'box',
+          materialRef: 'palette:#b4b2a8',
+          shadows: { receive: true },
+        },
       },
     },
     {
@@ -203,5 +217,5 @@ await emit('source.json', {
 });
 await emit(modelPath, bytes);
 console.log(
-  `${id} ${mesh.triangleCount} master, ${street.mesh.triangleCount} street, ${district.mesh.triangleCount} district, ${skyline.mesh.triangleCount} skyline · ${sha256}`,
+  `${id} ${mesh.triangleCount} master, ${district.mesh.triangleCount} district, ${skyline.mesh.triangleCount} skyline · ${sha256}`,
 );

@@ -1,22 +1,24 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-  "inputHash": "sha256:23347148215c993ee6be7075b52ca6e280f193084a00d12aadf81e4f325d158c",
-  "sourceHash": "sha256:984bb1c896cd433a3dfcf83c073ba4106e04c62bcfa0e72453914801de2af83e",
-  "runtimeHash": "sha256:7df0cb573ad01761051274a1db156e3542a08141e3f651a481abb9184de7d444",
+  "inputHash": "sha256:f3ea3607008cc77821240802eb167ed5dc342185ad21f3c5f48d92bacce92ce0",
+  "sourceHash": "sha256:5ff48f3460568758a419311f9588789a6ba3bfd29cf417dd110178bbfed83d18",
+  "runtimeHash": "sha256:b0af52e02dbcf840f92c5f474b5d84c8038017cf99032c77b2efcd68b761db3f",
   "reviewGroundY": -10.15,
-  "fixtureHash": "sha256:0b7e9bf619455ee90988d3cd937060fae8fce2babe9ac0299152445b8568f406",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:7ac8c72f154a64852807dd3bebbce01532894b22d3099da3507bc4916d837cd1",
   "footprintLabel": "All26 original architecturalfootprintcontrols/threebuildings; compoundfence contextualonly; verticalsections/roofhiddenfaces estimated",
-  "reflectionMode": "none",
+  "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:2c54990eff44a0c2d7d1d96e852430789e210fa737ea919001fdb1e3f04d75d7",
+  "placementHash": "sha256:b54e3ea9e45a1da5553af7d163edbd1294f79342b3c47ac940ea3a26126f9a16",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.brick_longformat": {
       "path": "materials/brick_longformat.matgraph.json",
       "hash": "sha256:4fdf393d228a5d543b82290a8f382b2cbfd7a67279bc504e4e526d59ed2335a8"
+    },
+    "matgraph:molen.worldgen.material.concrete_panel": {
+      "path": "materials/concrete_panel.matgraph.json",
+      "hash": "sha256:abe4cae93974b54fcec791eeaf719abfc7b069c87e136f4c371cebdaed7321f4"
     },
     "matgraph:molen.worldgen.material.stucco": {
       "path": "materials/stucco.matgraph.json",
@@ -26,355 +28,271 @@
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
+    "matgraph:molen.worldgen.material.metal_corrugated": {
+      "path": "materials/metal_corrugated.matgraph.json",
+      "hash": "sha256:f2d0648da95df58305679176365fd55b9656f3666312eea610394737e1c5001f"
+    },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
+    },
+    "matgraph:molen.worldgen.material.concrete_boardformed": {
+      "path": "materials/concrete_boardformed.matgraph.json",
+      "hash": "sha256:a1c5097003fb4092f88f2fe596e1d3d66e7e27d01f38f77c47eb9110f3a0b32d"
     }
   },
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:ed943ff2a32dd37013e2dcabec4f24ecd3b17074284fcc267d59616ba677c11c",
+      "hash": "sha256:da15dc065801c9c0aec350bc34cff8410dcab7b59b52ee3afd73cb459553ca3d",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:ee025905636f1094ae6a453bf50ce270c6a489f7abaacd73801df67647dd0915",
+      "hash": "sha256:85e3693fe40ab9a923e30604e1d25f8ac5f8ecd1f60b3eb5d35298564538ea33",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:a1e8671861aca0f5221e402df473866d7551ce0d9148d7a5b4bfa4dee012a802",
+      "hash": "sha256:878d0dda6fdaa18c546684b22ac317a59349ade3dc556e53ce728dc11e02a18e",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:c22e0119830eba106c40ad59c63554589dd141cfcb1c89953a2785fd0898778d",
+      "hash": "sha256:0c6376b47e8c5355fe866804d5f9d05cdccfc486450ad32f9e22c8bbb7c61cd7",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
       "path": "shots/shared/whole-three-building-chancery-stepped-roof-and-native-plan.png",
-      "hash": "sha256:2d1e4fe51abe37bf436875df5ec5a89393e0b547b3219090ed264a6309a01645",
+      "hash": "sha256:5c13a0a7c14900a97fd8b82b25c65e7c32462b9e5249b6ec5b85abf324533a9c",
       "camera": {
         "name": "whole-three-building-chancery-stepped-roof-and-native-plan",
         "position": [
@@ -391,87 +309,64 @@
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
-      "path": "shots/shared/main-brick-chancery-native-raised-southend-and-narrow-window-recesses.png",
-      "hash": "sha256:d0d9bbc48f4bd5e689a4f5fc8f932a7f035c666eeee9e3559effca2ec6b675ac",
+      "path": "shots/shared/main-brick-chancery-south-end-and-narrow-window-recesses.png",
+      "hash": "sha256:3f1e279489c5769f46e404f5f4b0c3f93d11cd38f8ed7e9030148533b8edcb62",
       "camera": {
-        "name": "main-brick-chancery-native-raised-southend-and-narrow-window-recesses",
+        "name": "main-brick-chancery-south-end-and-narrow-window-recesses",
         "position": [
           101,
           23,
@@ -479,281 +374,283 @@
         ],
         "lookAt": [
           31,
-          2,
+          -2,
           37
         ]
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
-      "path": "shots/shared/northern-brick-block-and-two-stepped-roof-volumes.png",
-      "hash": "sha256:1aaa76b24237aaf5fc0cce49e3f72a5c7d522ac67c27da61a66edea9c718cf2c",
+      "path": "shots/shared/entrance-side-window-bands-canopy-and-stair.png",
+      "hash": "sha256:bf14ed62d7c79e5e1f2cad04b79137a1212dbe98c40b6491f46c76fd2f65b25b",
       "camera": {
-        "name": "northern-brick-block-and-two-stepped-roof-volumes",
+        "name": "entrance-side-window-bands-canopy-and-stair",
+        "position": [
+          92,
+          3,
+          40
+        ],
+        "lookAt": [
+          44,
+          -5,
+          8
+        ]
+      },
+      "state": {
+        "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
+        "mode": "asset-review",
+        "placementId": null,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "heading": 0,
+        "meshes": 8,
+        "triangles": 4881,
+        "bounds": {
+          "min": [
+            -50.16144943237305,
+            -13.5,
+            -70.59882354736328
+          ],
+          "max": [
+            53.099998474121094,
+            12.220000267028809,
+            70.59882354736328
+          ]
+        },
+        "reviewGroundY": -10.15,
+        "surfaces": {
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
+        },
+        "loads": [
+          "molen.worldgen.structure.embassy_of_the_united_states_caracas"
+        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
+        "groundCutoutActive": false,
+        "groundCoversCutoutProbe": null,
+        "groundCutoutProbes": 0,
+        "surfaceReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
+          "molen.worldgen.material.stucco": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
+        },
+        "draws": 9,
+        "renderedTriangles": 4883
+      }
+    },
+    {
+      "path": "shots/shared/northern-block-and-two-stage-roof-penthouse.png",
+      "hash": "sha256:fc9f8acbf5d90bffc28324de7599a3f2ac2e8b715a9d1ab3b8f1f17d0e1068f6",
+      "camera": {
+        "name": "northern-block-and-two-stage-roof-penthouse",
         "position": [
           -65,
           33,
           -101
         ],
         "lookAt": [
+          8,
           2,
-          9,
-          -48
+          -30
         ]
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
       "path": "shots/shared/bounded-roof-mechanical-volumes-and-dishes.png",
-      "hash": "sha256:fd556b75b5d2f8d91ea1225ac4d554479be652236da966df71c70608e3bc4697",
+      "hash": "sha256:587574927e07495f182756b3964ed5f2156fe0f0c48400e84561ba3f699aa56f",
       "camera": {
         "name": "bounded-roof-mechanical-volumes-and-dishes",
         "position": [
-          73,
-          31,
-          13
+          84,
+          27,
+          62
         ],
         "lookAt": [
-          31,
-          12,
-          -6
+          27,
+          6,
+          10
         ]
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     },
     {
-      "path": "shots/shared/western-intrinsic-service-building-on-separate-structural-reference-floor.png",
-      "hash": "sha256:c0dd745527cb09dc963e8b52e109b82c3afd7771b8689533f0ac2fa338940ab7",
+      "path": "shots/shared/western-service-block-on-the-terrace.png",
+      "hash": "sha256:13200cde143b7d56545c38d7ffdb82b66fa02c51188bf7d522d427339869267b",
       "camera": {
-        "name": "western-intrinsic-service-building-on-separate-structural-reference-floor",
+        "name": "western-service-block-on-the-terrace",
         "position": [
           -80,
           22,
@@ -761,171 +658,63 @@
         ],
         "lookAt": [
           -33,
-          7,
+          3,
           -28
         ]
       },
       "state": {
         "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
+        "mode": "asset-review",
+        "placementId": null,
         "position": [
-          -128,
           0,
-          -128
+          0,
+          0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
+        "meshes": 8,
+        "triangles": 4881,
         "bounds": {
           "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
             -50.16144943237305,
-            -10,
+            -13.5,
             -70.59882354736328
           ],
           "max": [
-            50.16144943237305,
-            20.420000076293945,
+            53.099998474121094,
+            12.220000267028809,
             70.59882354736328
           ]
         },
         "reviewGroundY": -10.15,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
+          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "02e18092-e7e7-47d0-974d-b9c0ef13a5fb",
+          "worldgen:matgraph:molen.worldgen.material.concrete_panel": "11df75bd-ac85-4228-ad93-13d2ac7f738f",
+          "worldgen:matgraph:molen.worldgen.material.stucco": "57817dc4-80b2-43ba-bde1-1cc527416240",
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "827f8f36-f0ae-47cd-bdda-8a57c904bb02",
+          "worldgen:matgraph:molen.worldgen.material.metal_corrugated": "66b55557-c592-48b6-bb34-032ac0f264d8",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "6b7d41a7-5abd-4a6e-8ae9-d0ec43b063b0",
+          "worldgen:matgraph:molen.worldgen.material.concrete_boardformed": "151523ec-302a-49d4-bab3-f174c11d36b6"
         },
         "loads": [
           "molen.worldgen.structure.embassy_of_the_united_states_caracas"
         ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
+        "terrainSamples": [],
+        "visibleStructures": [],
         "groundCutoutActive": false,
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.concrete_panel": 1,
           "molen.worldgen.material.stucco": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
+          "molen.worldgen.material.metal_corrugated": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.concrete_boardformed": 1
         },
-        "draws": 6,
-        "renderedTriangles": 10682
-      }
-    },
-    {
-      "path": "shots/shared/placement.png",
-      "hash": "sha256:4a7f6333bc2c09a027d3bcfa420064538bc8eb05abb17f3f4104bdfd639d553c",
-      "camera": {
-        "name": "placement",
-        "placement": true
-      },
-      "state": {
-        "asset": "molen.worldgen.structure.embassy_of_the_united_states_caracas",
-        "mode": "geographic-flat-terrain",
-        "placementId": "us-embassy-caracas",
-        "position": [
-          -128,
-          0,
-          -128
-        ],
-        "heading": 0,
-        "meshes": 5,
-        "triangles": 10680,
-        "bounds": {
-          "min": [
-            -50.16145324707031,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16145324707031,
-            20.420000076293945,
-            70.59881591796875
-          ]
-        },
-        "expectedBoundedPlacementBounds": {
-          "min": [
-            -50.16144943237305,
-            -10,
-            -70.59882354736328
-          ],
-          "max": [
-            50.16144943237305,
-            20.420000076293945,
-            70.59882354736328
-          ]
-        },
-        "reviewGroundY": -10.15,
-        "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.brick_longformat": "f031fc62-ec8d-476d-b5f9-4d36fa91a861",
-          "worldgen:matgraph:molen.worldgen.material.stucco": "a51028b9-a841-4fe9-bb70-6a056ac31348",
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "ed79860c-ac4c-4a71-982e-945b5fb2994c",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "079211a2-a671-436f-93a4-4ccabe2e75a7"
-        },
-        "loads": [
-          "molen.worldgen.structure.embassy_of_the_united_states_caracas"
-        ],
-        "selectionBounds": [
-          -66.87285909417659,
-          10.477274454302473,
-          -66.87052040582343,
-          10.479574141429678
-        ],
-        "terrainSamples": [
-          {
-            "placementId": "us-embassy-caracas",
-            "coordinate": [
-              -66.87222108158058,
-              10.477718238006997
-            ],
-            "height": 0
-          }
-        ],
-        "visibleStructures": [
-          "us-embassy-caracas"
-        ],
-        "groundCutoutActive": false,
-        "groundCoversCutoutProbe": null,
-        "groundCutoutProbes": 0,
-        "surfaceReads": {
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.metal_painted": 1
-        },
-        "draws": 7,
-        "renderedTriangles": 10682
+        "draws": 9,
+        "renderedTriangles": 4883
       }
     }
   ],

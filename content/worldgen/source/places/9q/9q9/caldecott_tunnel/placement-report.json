@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.caldecott_tunnel",
-  "inputHash": "sha256:8f199060571adafa40a0d0ea7eeca62207f1bf1a23d36c5cfa30c90676bcffdb",
-  "sourceHash": "sha256:fb4ba236d9da514f928cca8fc5f45e77157fb0aa7e9ea82e1ca6fb5c76fe9098",
-  "runtimeHash": "sha256:2470e2bee5d5c150f62c0476caa1c08cd9c9fdd730ef88998369232c3ce89f3c",
-  "placementHash": "sha256:9b9ecf6031dbaf68f173e91d588162f0ea88b4eb32dc929976806f2dae4e4586",
+  "inputHash": "sha256:d33c7e015d3515133d6ec81f190e23e540d63b47634975347e87da6e936b6a5a",
+  "sourceHash": "sha256:69d1fba6cd7b06370f3d1b169b66bcad430d86e338890e4ecede0251333067dd",
+  "runtimeHash": "sha256:3d074f192fde1c0e12cc301c5964b318d5d9736cb1ae0bc1169fd48bef86fbdc",
+  "placementHash": "sha256:18e12b393f1c11bdac9cbd6ae7d57d94cf54402c27e26747bc13d5aa5f9b77c7",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "status": "pending",
@@ -15,17 +15,20 @@
   "checks": {
     "placement": "caldecott-tunnel",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": -42.2,
-    "baseElevation": 230.99,
+    "baseElevation": 228.4,
     "groundAtAnchor": 421.79,
-    "siteGrades": [],
-    "planM2": 5857,
+    "siteGrades": [
+      "Caldecott Tunnel, east portals, Orinda",
+      "Caldecott Tunnel, west portals, Oakland"
+    ],
+    "planM2": 5768,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.182,
+      "overlapIoU": 0.181,
       "modelOutsideMapped": 0.82,
-      "centroidOffsetM": 84.5,
+      "centroidOffsetM": 82.2,
       "buildings": [
         {
           "osm": "way/471964237",
@@ -49,13 +52,13 @@
           "osm": "way/471964197",
           "id": 35184844053029,
           "areaM2": 125,
-          "covered": 0.79
+          "covered": 0.71
         },
         {
           "osm": "way/471964196",
           "id": 35184844053028,
           "areaM2": 40,
-          "covered": 0.89
+          "covered": 0.67
         }
       ]
     },
@@ -112,7 +115,7 @@
         "osm": "way/9900203",
         "kind": "motorway",
         "level": "ground",
-        "insideM": 8
+        "insideM": 6
       },
       {
         "id": 35184381987454,
@@ -140,25 +143,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.37,
-      "gapP95": 13.16,
-      "gapMax": 14.44,
-      "zeroMin": -58.54,
-      "zeroP50": -7.36,
-      "zeroMax": 8.19,
-      "floatingRimShare": 0.27
+      "gapP50": -7.23,
+      "gapP95": 8.38,
+      "gapMax": 9.2,
+      "zeroMin": -61.58,
+      "zeroP50": -8.56,
+      "zeroMax": 5.75,
+      "floatingRimShare": 0.25
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 228.92,
+      "baseElevation": 228.4,
       "groundAtAnchor": 421.85,
-      "gapP50": -3.94,
-      "gapMax": 12.16,
-      "zeroMin": -60.83,
-      "zeroP50": -9.49,
-      "zeroMax": 5.91,
-      "floatingRimShare": 0.2
+      "gapP50": -7.23,
+      "gapMax": 9.2,
+      "zeroMin": -61.58,
+      "zeroP50": -8.56,
+      "zeroMax": 5.75,
+      "floatingRimShare": 0.25
     }
   },
-  "notes": "The two mapped vent houses at the west end (way 471964237 over the first two bores, 405 m², and way 105058294 over the third, 391 m²) go and the model has both on the same outlines. Three small shapes over the mouths of the fourth bore go too (ways 471964197 and 471964196 at the west, 125 and 40 m², and way 1106712480 at the east, 178 m²); they stood across the open tunnel mouth, and the model has the portal walls and lining there but no house on top. The service building between the west portals and the east vent house over the first two bores have no part in the model and stay. The mouths lie on their mapped motorway lines. The floor of bores 1 to 3 meets the road in the west within about 1 m and in the east within 0.8 m. At the fourth bore the published ground falls from 231 m at the portal to 223 m within 45 m, so the wing wall hangs up to 3.1 m, and the curved service bridge stands 12 to 14 m over the road, with two pairs of piers that end 4 to 7.5 m above the ground. The approach of bores 3 and 4 needs a grade near 230 m."
+  "notes": "Still open: the third east mouth. The mouths used to hover 3.6 to 8.5 m above the drawn road. Now both ends have a site grade from the USGS survey, the model stands at a fixed 228.4 m, and every mouth sits on its own surveyed roadway. Seen from the road, all four west mouths and the first two in the east stand in their cuttings with the road running through. In the fourth east mouth about 3.5 m of the opening stays free. In the third the drawn road climbs almost to the lintel and leaves about one meter, so that road is not open. The viewer sets the road at a mouth from the ground above the bore, not from the survey, and ends 2.4 m too high at the third and 2.9 m at the fourth east mouth. A false dip in the hill would mend that, a true one does not exist; the road level belongs in the road alignment file. The mapped service bridges are also drawn beside the modelled decks at other heights, so they show double. The free share of the rim, 25 % and up to 9.2 m, is the bridge deck in the air. Five mapped shapes at the vent houses go."
 }

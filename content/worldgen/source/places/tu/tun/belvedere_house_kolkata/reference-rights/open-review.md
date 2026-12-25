@@ -32,3 +32,12 @@ Ground heights: the published planet terrain and [Mapzen Terrain Tiles](https://
 - The depth of the lower west bay and the depth of the terrace over the carriage openings are read from single pictures.
 
 A picture of the north portico from the early twentieth century without a known author was not used.
+
+## Ground under the placement
+
+- [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4), Maarten Pronk, 4TU.ResearchData, CC BY 4.0, read 2026-12-24 (tile N22E088): bare ground without trees and roofs, 4.8 to 5.1 m under the house and the drives round it, so the land is flat.
+- [Lieut. Governors Palace, Calcutta](https://commons.wikimedia.org/wiki/File:Lieut._Governors_Palace,_Calcutta_by_Francis_Frith.jpg), Francis Frith, 1850s to 1870s, Wikimedia Commons, public domain, and [Annex and Laboratory Buildings](https://commons.wikimedia.org/wiki/File:Annex_and_Laboratory_Buildings_-_Indian_National_Library_-_Belvedere_Estate_-_Kolkata_2014-05-02_4738.JPG), Biswarup Ganguly, 2014-05-02, CC BY 3.0, read 2026-12-24: level lawn before the house, level paved drive on the estate.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: median heights over house and drives of 12.5 and 12.9 m, and the heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: the drives and the neighboring buildings.
+
+The site grade "Belvedere House, Kolkata, house and garden drives" makes the house and its drives level at 12.7 m. That height fits the terrain as the map draws it; it is not a surveyed height and lies some 8 m above the true ground.

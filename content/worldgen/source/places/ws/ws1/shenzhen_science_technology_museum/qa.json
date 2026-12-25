@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.shenzhen_science_technology_museum",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:0d105403adbe33f23c8ededf68917168211a3ffce20aef32fea1873b46c52327",
+  "sourceHash": "sha256:416247325f1b069f2b0b2f1b2dffb7f138523c30898213a563bdddb1b73ea383",
+  "runtimeHash": "sha256:8a82315deceebf2725e10e535e7249b2710562d98bd355db5b3ff56d352052dd",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:b2ff412771b613a5488c8a9cd7c791445b9338cd626d0f3c87c3a2a789c634ce",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/park-terraces.png",
+      "shots/city-shell.png",
+      "shots/terrace-roof.png",
+      "shots/park-walk.png"
+    ],
+    "notes": "Seen from the city the shell is a closed gray boat with three broken window bands, each running out into blue plates, and it draws in toward the foot. Toward the park two wings step back in rounded terraces with pale edges and planted strips, and hold a tall curved glass wall below a dark saddle. The ground floor of the south flank has its low arched opening. These parts, their order and their colors agree with the photographs of the east end, the south flank and the south wing from 2025 and 2026."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:bb30e1b5b0110d017655fbba6ff51d60d850d825da817b483de569516072928c",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/park-terraces.png",
+      "shots/shared/city-shell.png",
+      "shots/shared/terrace-roof.png",
+      "shots/shared/park-walk.png"
+    ],
+    "notes": "In the shared-material frames the plates keep their warm to blue gray range, the blue plates stay blue and the glass stays dark green. No surface is missing from the four sides and from above."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:36d2802acf64180e2bc01d4dd58486ce7f11684d0005be6689139ddd7810e014",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/park-terraces.png",
+      "medium-fi/city-shell.png",
+      "medium-fi/terrace-roof.png",
+      "medium-fi/park-walk.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Noon and late light, economy and high quality were read. The terraces read clearly and the shell stands on the ground all around. A few dotted shadow edges on narrow terraces come from the shadow map, not from doubled faces; the street frames look out from inside the wing, which is where that camera is always put."
+  },
+  "captureReportHash": "sha256:b2ff412771b613a5488c8a9cd7c791445b9338cd626d0f3c87c3a2a789c634ce",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the museum: the shell with its window bands, the terraced wings, the glass wall between them, the saddle above it and the sunken roof light. The plaza, its broad steps, the walls around it, the steel bridge in the west and the metro station are not part of the model.",
+    "notes": "Closeup and street are the same mesh. District and skyline keep the outline within three percent, all six terraces, the glass wall, the window bands and the roof light; the planted strips are left out from the district level on. The mean tone changes by at most five of 255."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Seven photographs at Wikimedia Commons by I am smiling (CC BY 4.0) and Lhzss8 (CC BY-SA 4.0), the six mapped contours in OpenStreetMap, and the published height of 57 m and outer size of about 200 by 112 m."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:13f2351b2e9e2aec000726bb6deb5c32d694c682daf792b724be1e4d0ef3fddc",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:838db59752c187bb3bf642ccf69a96d6ff78495044f3a28c63e220f71f0a303e",
+        "bytes": 77808,
+        "gzipBytes": 18457,
+        "triangles": 956,
+        "cpuBytes": 76404,
+        "gpuBytes": 76404,
+        "errorMeters": 2.8,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:78d77f11996bc4a0c5dd901198874d7253ca91d236965cd0d992d097c67b8c99",
+        "bytes": 201424,
+        "gzipBytes": 80130,
+        "triangles": 2802,
+        "cpuBytes": 195304,
+        "gpuBytes": 195304,
+        "errorMeters": 0.9,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:5782f5623f01d337214bc0a41260c5806bfdbfc49dbf9e1099cf330e6f55b8d4",
+        "bytes": 972096,
+        "gzipBytes": 369258,
+        "triangles": 13463,
+        "cpuBytes": 964868,
+        "gpuBytes": 964868,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:5782f5623f01d337214bc0a41260c5806bfdbfc49dbf9e1099cf330e6f55b8d4",
+        "bytes": 972096,
+        "gzipBytes": 369258,
+        "triangles": 13463,
+        "cpuBytes": 964868,
+        "gpuBytes": 964868,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/park-terraces.png, shots/shared/city-shell.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Terrace heights were measured in perspective to about 2 m.",
+    "No open photograph shows the roof or the north flank; the roof follows the mapped contours.",
+    "The plates are about three times as large as the real ones.",
+    "The plaza level of 15 m is an estimate good to about 2 m, and its steps and ramps are not modeled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:0d105403adbe33f23c8ededf68917168211a3ffce20aef32fea1873b46c52327",
+    "sourceHash": "sha256:416247325f1b069f2b0b2f1b2dffb7f138523c30898213a563bdddb1b73ea383",
+    "runtimeHash": "sha256:8a82315deceebf2725e10e535e7249b2710562d98bd355db5b3ff56d352052dd",
+    "placementHash": "sha256:530c2f4fe1498b56aa8ed2b0a615646e0cf4c0dbbb71955f08a8e778f6d2b3bb",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "shenzhen.science.technology.museum",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:3cd9ba1a3ee4312f92bb7e1394ef6f268b2f599c5b08a6087d078f9db88e4f17",
+    "notes": "The plan covers the mapped outline with an overlap of 0.98 and middles 0.3 m apart. All six nested mapped parts are removed and no other building is touched. The terrain data is older than the building and fell by 6 m inside the outline; the new site grade makes the level plaza of the photographs at 15 m, on which the whole foot stands."
+  }
+}

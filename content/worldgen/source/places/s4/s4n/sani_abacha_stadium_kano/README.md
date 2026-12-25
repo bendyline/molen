@@ -1,8 +1,8 @@
 # Sani Abacha Stadium
 
-The municipal stadium of Kano is an open football ground with an athletics track, ten separate stands and one sheet roof.
+The municipal stadium of Kano is an open football ground with an athletics track, ten separate stands and one roofed stand with boxes.
 
-The whole plan follows OpenStreetMap. Heights and colors are estimates, because no openly licensed photograph was found.
+The plan follows OpenStreetMap. The west side follows an open photograph of 2011. The other stands are estimates in the same manner.
 
 The sources and the estimates are in [reference-rights/open-review.md](reference-rights/open-review.md).
 

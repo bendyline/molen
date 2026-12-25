@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.c18_rialto_bridge_venice",
-  "inputHash": "sha256:63c5ffcc49d0ed801d239beef82600236605ee9681aa45217b726de860bdfe62",
-  "sourceHash": "sha256:506ce29185ee4ca3fcbbe872d5448983a4484fbd00d2c9d90643b64b5ed55f0e",
-  "runtimeHash": "sha256:755ceac84d9ee191d196e5e01ecb26122cad177a837e21c30f6309cfea709f35",
-  "placementHash": "sha256:1f10777280e71a9f71ac256ab4107abf266a1127d2bf88031c5ecf0d58c5fdfa",
+  "inputHash": "sha256:1fe8475b1eb99933014e128ea38e4795b2ecc5124b9a9d823e39074f8d7a8fe1",
+  "sourceHash": "sha256:4f582d9bbdfc5fb3880a5d36714dda107eb4083a99455cd7257425f424ba5755",
+  "runtimeHash": "sha256:e5e4502ff104d699341cf772a3dc588e5f2c65af8eca2db83818d29d9636bd6f",
+  "placementHash": "sha256:b5b7a324300873b1f30d580dd13e1a861cc0f8a3891ba603a993e5aaf24ce7c4",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "c18-rialto-bridge-venice",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -18,38 +18,40 @@
     "datum": "sea-level",
     "heading": 0,
     "baseElevation": 0,
-    "groundAtAnchor": 5.71,
-    "siteGrades": [],
-    "planM2": 1088,
+    "groundAtAnchor": 0.9,
+    "siteGrades": [
+      "Rialto Bridge, Venice, ends of the bridge"
+    ],
+    "planM2": 1160,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.902,
-      "modelOutsideMapped": 0.05,
+      "overlapIoU": 0.932,
+      "modelOutsideMapped": 0.07,
       "centroidOffsetM": 0.2,
       "buildings": [
         {
           "osm": "way/1287188470",
           "id": 35185659277302,
-          "areaM2": 1081,
-          "covered": 0.95
+          "areaM2": 1082,
+          "covered": 1
         },
         {
           "osm": "way/815397722",
           "id": 35185187486554,
           "areaM2": 457,
-          "covered": 0.95
+          "covered": 1
         },
         {
           "osm": "way/815397720",
           "id": 35185187486552,
           "areaM2": 451,
-          "covered": 0.95
+          "covered": 1
         },
         {
           "osm": "way/815397724",
           "id": 35185187486556,
-          "areaM2": 175,
-          "covered": 0.95
+          "areaM2": 176,
+          "covered": 1
         },
         {
           "osm": "way/815190433",
@@ -112,21 +114,21 @@
         "osm": "way/421515967",
         "kind": "ferry",
         "level": "ground",
-        "insideM": 22
+        "insideM": 23
       },
       {
         "id": 35184793604806,
         "osm": "way/421515974",
         "kind": "ferry",
         "level": "ground",
-        "insideM": 22
+        "insideM": 23
       },
       {
         "id": 35184793604811,
         "osm": "way/421515979",
         "kind": "ferry",
         "level": "ground",
-        "insideM": 22
+        "insideM": 23
       }
     ],
     "roadsReplaced": 5,
@@ -134,25 +136,25 @@
     "waterShare": 0.66,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.47,
-      "gapP95": 2.71,
-      "gapMax": 3.55,
-      "zeroMin": -6.91,
-      "zeroP50": -5.22,
-      "zeroMax": -3.88,
-      "floatingRimShare": 0.24
+      "gapP50": -5.37,
+      "gapP95": 6.8,
+      "gapMax": 7.2,
+      "zeroMin": -2.4,
+      "zeroP50": -2.37,
+      "zeroMax": -0.9,
+      "floatingRimShare": 0.31
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 0,
-      "groundAtAnchor": 5.68,
-      "gapP50": -2.02,
-      "gapMax": 3.01,
-      "zeroMin": -6.29,
-      "zeroP50": -5.02,
-      "zeroMax": -3.4,
-      "floatingRimShare": 0.26
+      "groundAtAnchor": 0.9,
+      "gapP50": -5.37,
+      "gapMax": 7.2,
+      "zeroMin": -2.4,
+      "zeroP50": -2.37,
+      "zeroMax": -0.9,
+      "floatingRimShare": 0.31
     }
   },
-  "notes": "Needs a site grade. The bridge lies on its mapped outline (overlap 0.90, 0.2 m offset), all 18 mapped parts go and the five mapped bridge ways are replaced, so nothing is drawn twice. But the open terrain fills the Grand Canal under it with ground at 5.3 to 6.4 m, over the water at 2.15 m, and stands at 3.2 to 4.3 m at the northwest end and 6.4 to 6.7 m at the southeast end, where the stairs should start at 2.5 m. The lowest steps and shops are buried. Both banks belong at about 2.4 m and the canal bed below the water."
+  "notes": "The bridge lies on its mapped axis and outline. In the real viewer the arch springs from the drawn water (2.15 m) with its feet below it, both ends of the stairs meet the quays (2.4 m) without a step or gap, the ferry lines pass under the arch, and all mapped stair ways and shop buildings below the model are gone. The quay walks, which the viewer had led up to the mapped stairs as walled ramps of up to 3.5 m, now stay on the pavement, because the area of the replaced ways reaches 12 m onto the west quay and 9 m onto the east quay. The rim reported as floating (31 percent, 7.2 m at most) is the open arch over the canal. The height of the quays is an estimate, and mapped passages under the houses at the northwest end are still drawn as cuts under those houses, not in front of the stairs."
 }

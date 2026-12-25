@@ -1,0 +1,98 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.trans_studio_bandung",
+  "inputHash": "sha256:d9b7aed8652e4a52d252de9e552b880f23b58a87161212c2e84491c7844974b2",
+  "sourceHash": "sha256:f95810bf7d5521ef8981f27ab6a170c2048f74ee588f2fbd3d6cbb001b8740a9",
+  "runtimeHash": "sha256:24afb0df3d4be7ea3785dd8941065ace2e3cccc6e62737f15f2e7b289954484f",
+  "placementHash": "sha256:909842b6cf1b54c93b1c48826b493f42d2e990f356ecdd899d2fe5e5f1c45ec8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "trans.studio.bandung",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "trans.studio.bandung",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -10.8,
+    "baseElevation": 686,
+    "groundAtAnchor": 686,
+    "siteGrades": [
+      "Trans Studio Bandung and mall block"
+    ],
+    "planM2": 23004,
+    "footprint": {
+      "mappedIdentity": "way/154204630",
+      "overlapIoU": 0.935,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 4.7,
+      "buildings": [
+        {
+          "osm": "way/154204630",
+          "id": 35184526293462,
+          "areaM2": 21532,
+          "covered": 1
+        },
+        {
+          "osm": "way/154204393",
+          "id": 35184526293225,
+          "areaM2": 20272,
+          "covered": 0.01
+        },
+        {
+          "osm": "way/636403976",
+          "id": 35185008492808,
+          "areaM2": 186,
+          "covered": 0.15
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184552490800,
+        "osm": "way/180401968",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 57
+      },
+      {
+        "id": 35185196246761,
+        "osm": "way/824157929",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 191
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": 9.04,
+      "gapMax": 30.24,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0.15
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 686,
+      "groundAtAnchor": 686,
+      "gapP50": -1.2,
+      "gapMax": 30.24,
+      "zeroMin": -0.01,
+      "zeroP50": 0,
+      "zeroMax": 0.02,
+      "floatingRimShare": 0.15
+    }
+  },
+  "notes": "The plan was looked at on the map: hall, drum and canopy cover the mapped building (overlap 0.935), the plaza front points south-southwest to the mapped forecourt and the coaster stands in its mapped area. The site grade \"Trans Studio Bandung and mall block\" removes the false hill of up to 697 m: on both terrains the ground now lies at the zero height of the model, 686.0 m, along the whole rim (largest difference 0.02 m), and the walls reach 1.2 m into it. The red dots, 15 percent of the rim with gaps up to 30 m, are the track of the coaster and the rock in front of the southern side, which hang free between supports that reach the ground. The mapped drive passes under the entrance canopy for 57 m, and the mapped underpass runs below the hall. The mall beside the hall keeps its mapped block."
+}

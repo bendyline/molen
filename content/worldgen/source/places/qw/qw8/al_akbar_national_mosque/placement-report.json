@@ -1,0 +1,87 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.al_akbar_national_mosque",
+  "inputHash": "sha256:ca65ad81c82b6b2687e63877f42f0e82fd55dccff4a7b2659c0c482c13129463",
+  "sourceHash": "sha256:62222d88758eb538032f3d281ee5729aad5753b8a19542ee10597df50cd6cb0f",
+  "runtimeHash": "sha256:e548eaa0e008426338f3878273b6b54792f434af2975f44a42efebc6c2dad297",
+  "placementHash": "sha256:f089308a82abc5198ae38065122e965d41aed225cf1f55cee149b1a53faa4833",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "al.akbar.national.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "al.akbar.national.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 63.4,
+    "baseElevation": 7.3,
+    "groundAtAnchor": 7.3,
+    "siteGrades": [
+      "Al-Akbar National Mosque and its drives, Surabaya",
+      "Al-Akbar National Mosque, drive under the covered walk"
+    ],
+    "planM2": 20272,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.856,
+      "modelOutsideMapped": 0.14,
+      "centroidOffsetM": 4.4,
+      "buildings": [
+        {
+          "osm": "way/35603368",
+          "id": 35184407692200,
+          "areaM2": 17380,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184884465165,
+        "osm": "way/512376333",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 17
+      },
+      {
+        "id": 35184955481833,
+        "osm": "way/583393001",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 5
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -0.35,
+      "gapMax": 4.7,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 7.3,
+      "groundAtAnchor": 7.3,
+      "gapP50": -1.2,
+      "gapMax": 4.7,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.3,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "The plan was looked at on the map again after the rebuild: the model covers the mapped mosque completely (overlap 0.856, the stairs and the porch lie outside the mapped outline), the minaret stands on the mapped foot, the walk lies on its mapped strip and the portal faces the mapped forecourt. The planet release has the outline 5.6 m beside the present OpenStreetMap one; its position is kept because the kerb of the western drive in two photographs fits it. The site grade holds the drives round the mosque at the 7.3 m of the laser heights, which is the zero height of the model. On both terrains the ground lies 0 to 0.3 m under zero along the whole rim and the walls reach 0.6 to 1.2 m below zero, so they stand in it. The few red dots, 2 percent of the rim with a gap of up to 4.7 m, are the canopy over the western drive. The mapped drive under the covered walk is drawn as a passage at ground level, with the canopy 7.7 m above it."
+}

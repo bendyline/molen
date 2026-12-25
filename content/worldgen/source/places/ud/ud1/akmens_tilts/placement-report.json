@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.akmens_tilts",
-  "inputHash": "sha256:7417b92393b125da27f1e20146f5138526b180b473903b538542a306b391976c",
+  "inputHash": "sha256:f8f62cd7f0f85e5e603c9ccb7b8fd0868075cf84e921614a1325cf3c0d8a5191",
+  "sourceHash": "sha256:ce3d5e805fdca0fba1df6eefe938983bc5c56b602849bc993bad769d035d8832",
+  "runtimeHash": "sha256:8904d1cbe88491a196260ef146eb4ecea4e5c1a043dab503a806348e63b085e0",
   "placementHash": "sha256:f2790984409bff2f1004f482318a1ff201589ed07f219f8c767ded53e9d38743",
   "entry": {
     "id": "akmens.tilts",
@@ -427,709 +429,158 @@
     ],
     "note": "Original granite-pier and haunched-steel-beam reconstruction, eight seven-globe torch fixtures, complete tram/road deck and both sidewalks. Exact-QID plan and current PMTiles establish horizontal fit; support stations, ornament, sections and vertical grades are photo/map approximations."
   },
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
   "status": "passed",
-  "reviewedOn": "2026-10-29",
-  "basis": "Exact-QID way170091344 provides mapped521.983m by34.486m envelope including flared end platforms; core width approximately27m. Published503.12m length is retained as a distinct catalog fact. Road/walk geometry extends524m for bank seam overlap. Current PMTiles main crossing35184377084000,tram35184894933680 and distinct walkway records establish fit. Anchor[24.101202266,56.944660601],heading0.732835788672: +X northeast/Old Riga,-X southwest/Pardaugava,+Z southeast/upstream,-Z northwest/downstream. Native water-relative origin5.151400089263916m follows the standard viewer water plane; this is not surveyed sea level. Internal torch stations nearX-137 and99 follow mapped side bulges; support stations,haunches,sections,vertical grades and ornament remain photo/map approximations.",
-  "fit": "All five loaded tiers preserve577 building records,the independent road records,the original1146 raw transportation inputs,rawDEM,ground mesh and water. The bounded crossing/connected approach replacement reduces1146to1123 rendered road records. Six outside-end roadway/tram-width samples stay within0.031371m of the authored end datum across every tier. Small rectangular end allowances fix the earlier skewed-vector tram seam. Other raw roads may remain beneath the visible bridge or have different sidewalk/rail paving lifts. The separate Railway Bridge records remain independent; no replacement or resurvey claim for that structure. Coarse shore heights and generated approach supports create steep terraces at both banks; exact embankment/underpass geometry and the surrounding road system remain outside this bridge asset. Failed model loading retains all1146 roads and native ground/water. Unloading releases all model/support geometry and restores the unmodified viewer inputs.",
-  "nativeVerification": {
-    "path": ".artifacts/akmens-review/native/final-report.json",
-    "hash": "sha256:18594197de3ae3ab0983dea6edfd5d30fb1b47a7769e0fde4c24ee5880c2ea99",
-    "status": "passed",
-    "maximumEndErrorMeters": 0.03137101997644187,
-    "scenarios": [
+  "placementId": "akmens.tilts",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "akmens.tilts",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 42,
+    "baseElevation": 5.15,
+    "groundAtAnchor": 4.96,
+    "siteGrades": [],
+    "planM2": 15260,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
       {
-        "level": "closeup",
-        "buildings": 577,
-        "roads": 1123,
-        "independentRoads": 1100,
-        "endpointSamples": [
-          {
-            "name": "south-lane--7",
-            "point": [
-              -262.1,
-              -7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.2994
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.299400329589844,
-            "rawGround": 2.8719026359357436,
-            "modelHeight": null,
-            "visibleHeight": 12.299400329589844
-          },
-          {
-            "name": "south-lane--1",
-            "point": [
-              -262.1,
-              -1
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.285029,
-              12.269574
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.285029069287475,
-            "rawGround": 2.8762292390980697,
-            "modelHeight": null,
-            "visibleHeight": 12.285029069287475
-          },
-          {
-            "name": "south-lane-7",
-            "point": [
-              -262.1,
-              7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.3014
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.301400184631348,
-            "rawGround": 2.8248977641718565,
-            "modelHeight": null,
-            "visibleHeight": 12.301400184631348
-          },
-          {
-            "name": "north-lane--7",
-            "point": [
-              262.1,
-              -7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501242
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.50124207113663,
-            "rawGround": 2.9665522948564895,
-            "modelHeight": null,
-            "visibleHeight": 12.50124207113663
-          },
-          {
-            "name": "north-lane--1",
-            "point": [
-              262.1,
-              -1
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501334,
-              12.496775,
-              12.220857
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.501333509137112,
-            "rawGround": 3.054760970480209,
-            "modelHeight": null,
-            "visibleHeight": 12.501333509137112
-          },
-          {
-            "name": "north-lane-7",
-            "point": [
-              262.1,
-              7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.499135
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.499135184356646,
-            "rawGround": 3.1736170963621264,
-            "modelHeight": null,
-            "visibleHeight": 12.499135184356646
-          }
-        ],
-        "inputsGroundAndWaterRetained": true,
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
+        "id": 35184541778312,
+        "osm": "way/169689480",
+        "kind": "primary",
+        "level": "ground",
+        "insideM": 4
       },
       {
-        "level": "failure",
-        "buildings": 577,
-        "roads": 1146,
-        "independentRoads": 1100,
-        "endpointSamples": [
-          {
-            "name": "south-lane--7",
-            "point": [
-              -262.1,
-              -7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              3.191973
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 3.191973163731973,
-            "rawGround": 2.8719026359357436,
-            "modelHeight": null,
-            "visibleHeight": 3.191973163731973
-          },
-          {
-            "name": "south-lane--1",
-            "point": [
-              -262.1,
-              -1
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              3.217491,
-              3.21549
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 3.2174905598133137,
-            "rawGround": 2.8762292390980697,
-            "modelHeight": null,
-            "visibleHeight": 3.2174905598133137
-          },
-          {
-            "name": "south-lane-7",
-            "point": [
-              -262.1,
-              7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              3.144898
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 3.1448978465687105,
-            "rawGround": 2.8248977641718565,
-            "modelHeight": null,
-            "visibleHeight": 3.1448978465687105
-          },
-          {
-            "name": "north-lane--7",
-            "point": [
-              262.1,
-              -7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              3.282395
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 3.2823950025460817,
-            "rawGround": 2.9665522948564895,
-            "modelHeight": null,
-            "visibleHeight": 3.2823950025460817
-          },
-          {
-            "name": "north-lane--1",
-            "point": [
-              262.1,
-              -1
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              3.371638,
-              3.371636,
-              3.369638
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 3.3716376749766823,
-            "rawGround": 3.054760970480209,
-            "modelHeight": null,
-            "visibleHeight": 3.3716376749766823
-          },
-          {
-            "name": "north-lane-7",
-            "point": [
-              262.1,
-              7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              3.493621
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 3.4936213552184654,
-            "rawGround": 3.1736170963621264,
-            "modelHeight": null,
-            "visibleHeight": 3.4936213552184654
-          }
-        ],
-        "inputsGroundAndWaterRetained": true,
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
+        "id": 35184377084004,
+        "osm": "way/4995172",
+        "kind": "secondary",
+        "level": "bridge",
+        "insideM": 406
       },
       {
-        "level": "master",
-        "buildings": 577,
-        "roads": 1123,
-        "independentRoads": 1100,
-        "endpointSamples": [
-          {
-            "name": "south-lane--7",
-            "point": [
-              -262.1,
-              -7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.2994
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.299400329589844,
-            "rawGround": 2.8719026359357436,
-            "modelHeight": null,
-            "visibleHeight": 12.299400329589844
-          },
-          {
-            "name": "south-lane--1",
-            "point": [
-              -262.1,
-              -1
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.285029,
-              12.269574
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.285029069287475,
-            "rawGround": 2.8762292390980697,
-            "modelHeight": null,
-            "visibleHeight": 12.285029069287475
-          },
-          {
-            "name": "south-lane-7",
-            "point": [
-              -262.1,
-              7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.3014
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.301400184631348,
-            "rawGround": 2.8248977641718565,
-            "modelHeight": null,
-            "visibleHeight": 12.301400184631348
-          },
-          {
-            "name": "north-lane--7",
-            "point": [
-              262.1,
-              -7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501242
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.50124207113663,
-            "rawGround": 2.9665522948564895,
-            "modelHeight": null,
-            "visibleHeight": 12.50124207113663
-          },
-          {
-            "name": "north-lane--1",
-            "point": [
-              262.1,
-              -1
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501334,
-              12.496775,
-              12.220857
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.501333509137112,
-            "rawGround": 3.054760970480209,
-            "modelHeight": null,
-            "visibleHeight": 12.501333509137112
-          },
-          {
-            "name": "north-lane-7",
-            "point": [
-              262.1,
-              7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.499135
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.499135184356646,
-            "rawGround": 3.1736170963621264,
-            "modelHeight": null,
-            "visibleHeight": 12.499135184356646
-          }
-        ],
-        "inputsGroundAndWaterRetained": true,
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
+        "id": 35184411470674,
+        "osm": "way/39381842",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 15
       },
       {
-        "level": "skyline",
-        "buildings": 577,
-        "roads": 1123,
-        "independentRoads": 1100,
-        "endpointSamples": [
-          {
-            "name": "south-lane--7",
-            "point": [
-              -262.1,
-              -7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.2994
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.299400329589844,
-            "rawGround": 2.8719026359357436,
-            "modelHeight": null,
-            "visibleHeight": 12.299400329589844
-          },
-          {
-            "name": "south-lane--1",
-            "point": [
-              -262.1,
-              -1
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.285029,
-              12.269574
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.285029069287475,
-            "rawGround": 2.8762292390980697,
-            "modelHeight": null,
-            "visibleHeight": 12.285029069287475
-          },
-          {
-            "name": "south-lane-7",
-            "point": [
-              -262.1,
-              7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.3014
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.301400184631348,
-            "rawGround": 2.8248977641718565,
-            "modelHeight": null,
-            "visibleHeight": 12.301400184631348
-          },
-          {
-            "name": "north-lane--7",
-            "point": [
-              262.1,
-              -7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501242
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.50124207113663,
-            "rawGround": 2.9665522948564895,
-            "modelHeight": null,
-            "visibleHeight": 12.50124207113663
-          },
-          {
-            "name": "north-lane--1",
-            "point": [
-              262.1,
-              -1
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501334,
-              12.496775,
-              12.220857
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.501333509137112,
-            "rawGround": 3.054760970480209,
-            "modelHeight": null,
-            "visibleHeight": 12.501333509137112
-          },
-          {
-            "name": "north-lane-7",
-            "point": [
-              262.1,
-              7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.499135
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.499135184356646,
-            "rawGround": 3.1736170963621264,
-            "modelHeight": null,
-            "visibleHeight": 12.499135184356646
-          }
-        ],
-        "inputsGroundAndWaterRetained": true,
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
+        "id": 35184541778268,
+        "osm": "way/169689436",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 9
       },
       {
-        "level": "district",
-        "buildings": 577,
-        "roads": 1123,
-        "independentRoads": 1100,
-        "endpointSamples": [
-          {
-            "name": "south-lane--7",
-            "point": [
-              -262.1,
-              -7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.2994
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.299400329589844,
-            "rawGround": 2.8719026359357436,
-            "modelHeight": null,
-            "visibleHeight": 12.299400329589844
-          },
-          {
-            "name": "south-lane--1",
-            "point": [
-              -262.1,
-              -1
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.285029,
-              12.269574
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.285029069287475,
-            "rawGround": 2.8762292390980697,
-            "modelHeight": null,
-            "visibleHeight": 12.285029069287475
-          },
-          {
-            "name": "south-lane-7",
-            "point": [
-              -262.1,
-              7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.3014
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.301400184631348,
-            "rawGround": 2.8248977641718565,
-            "modelHeight": null,
-            "visibleHeight": 12.301400184631348
-          },
-          {
-            "name": "north-lane--7",
-            "point": [
-              262.1,
-              -7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501242
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.50124207113663,
-            "rawGround": 2.9665522948564895,
-            "modelHeight": null,
-            "visibleHeight": 12.50124207113663
-          },
-          {
-            "name": "north-lane--1",
-            "point": [
-              262.1,
-              -1
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501334,
-              12.496775,
-              12.220857
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.501333509137112,
-            "rawGround": 3.054760970480209,
-            "modelHeight": null,
-            "visibleHeight": 12.501333509137112
-          },
-          {
-            "name": "north-lane-7",
-            "point": [
-              262.1,
-              7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.499135
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.499135184356646,
-            "rawGround": 3.1736170963621264,
-            "modelHeight": null,
-            "visibleHeight": 12.499135184356646
-          }
-        ],
-        "inputsGroundAndWaterRetained": true,
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
+        "id": 35184542180199,
+        "osm": "way/170091367",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 403
       },
       {
-        "level": "street",
-        "buildings": 577,
-        "roads": 1123,
-        "independentRoads": 1100,
-        "endpointSamples": [
-          {
-            "name": "south-lane--7",
-            "point": [
-              -262.1,
-              -7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.2994
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.299400329589844,
-            "rawGround": 2.8719026359357436,
-            "modelHeight": null,
-            "visibleHeight": 12.299400329589844
-          },
-          {
-            "name": "south-lane--1",
-            "point": [
-              -262.1,
-              -1
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.285029,
-              12.269574
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.285029069287475,
-            "rawGround": 2.8762292390980697,
-            "modelHeight": null,
-            "visibleHeight": 12.285029069287475
-          },
-          {
-            "name": "south-lane-7",
-            "point": [
-              -262.1,
-              7
-            ],
-            "expectedDeck": 12.316400089263917,
-            "roadPavingHeights": [
-              12.3014
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.301400184631348,
-            "rawGround": 2.8248977641718565,
-            "modelHeight": null,
-            "visibleHeight": 12.301400184631348
-          },
-          {
-            "name": "north-lane--7",
-            "point": [
-              262.1,
-              -7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501242
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.50124207113663,
-            "rawGround": 2.9665522948564895,
-            "modelHeight": null,
-            "visibleHeight": 12.50124207113663
-          },
-          {
-            "name": "north-lane--1",
-            "point": [
-              262.1,
-              -1
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.501334,
-              12.496775,
-              12.220857
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.501333509137112,
-            "rawGround": 3.054760970480209,
-            "modelHeight": null,
-            "visibleHeight": 12.501333509137112
-          },
-          {
-            "name": "north-lane-7",
-            "point": [
-              262.1,
-              7
-            ],
-            "expectedDeck": 12.516400089263916,
-            "roadPavingHeights": [
-              12.499135
-            ],
-            "roadSurface": "semantic:transportation",
-            "roadHeight": 12.499135184356646,
-            "rawGround": 3.1736170963621264,
-            "modelHeight": null,
-            "visibleHeight": 12.499135184356646
-          }
-        ],
-        "inputsGroundAndWaterRetained": true,
-        "unloaded": {
-          "groundRetained": true,
-          "waterRetained": true,
-          "liveGeometries": 0,
-          "liveSupportGeometries": 0
-        }
+        "id": 35184894933681,
+        "osm": "way/522844849",
+        "kind": "tram",
+        "level": "bridge",
+        "insideM": 409
+      },
+      {
+        "id": 35184376478155,
+        "osm": "way/4389323",
+        "kind": "secondary",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184377084004,
+        "osm": "way/4995172",
+        "kind": "secondary",
+        "level": "bridge",
+        "insideM": 654
+      },
+      {
+        "id": 35184487083348,
+        "osm": "way/114994516",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35184542180186,
+        "osm": "way/170091354",
+        "kind": "footway",
+        "level": "bridge",
+        "insideM": 11
+      },
+      {
+        "id": 35184400412999,
+        "osm": "way/28324167",
+        "kind": "tram",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184487083345,
+        "osm": "way/114994513",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 10
+      },
+      {
+        "id": 35184542180199,
+        "osm": "way/170091367",
+        "kind": "sidewalk",
+        "level": "bridge",
+        "insideM": 651
+      },
+      {
+        "id": 35184894933681,
+        "osm": "way/522844849",
+        "kind": "tram",
+        "level": "bridge",
+        "insideM": 654
       }
-    ]
+    ],
+    "roadsReplaced": 0,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.91,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 6.68,
+      "gapP95": 9.38,
+      "gapMax": 11.12,
+      "zeroMin": -0.11,
+      "zeroP50": 0.19,
+      "zeroMax": 4.16,
+      "floatingRimShare": 0.81
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.15,
+      "groundAtAnchor": 5.02,
+      "gapP50": 6.63,
+      "gapMax": 11.05,
+      "zeroMin": -0.05,
+      "zeroP50": 0.16,
+      "zeroMax": 4.12,
+      "floatingRimShare": 0.81
+    }
   },
-  "limitations": [
-    "Original static medium-fi exterior from ordinary photographs and standard PMTiles. Exact-QID mapped envelope is521.983m by34.486m including wider end platforms; the core bridge is approximately27m wide. The503.12m catalog length remains distinct. Source road/sidewalks extend to524m to overlap coarse mapped bank seams; this is an explicit fit allowance, not a measured structural length.",
-    "Granite-faced intermediate piers, dark haunched steel girders, vertical stiffeners and bearings, pale fascia, complete crowned roadway, two tram tracks, sidewalks, open iron railing cells with solid ornament panels, eight seven-globe fixtures and modern streetlight/catenary poles are modeled. Intermediate support stations, underside sections, pier batter, vertical profiles and ornate motifs are photo/map reconstructions, not surveyed/engineering measurements. The two internal torch stations follow mapped side bulges nearX-137 and99m.",
-    "Detailed master preserves eight longitudinal girders, dense stiffeners and transverse diaphragms, fully modeled cast lamp profiles/scrolls, individual globe/post shapes, raised three-dimensional railing ornaments and masonry course seams. Close-up uses four girders, coarser stiffeners, planar motif badges and texture-led masonry. Street/district aggregate rail cells, supports, lamps and wires; skyline keeps deck, piers and torch-pilaster silhouette.",
-    "Four existing shared256px graphs: stone_granite,stone_limestone_raw,metal_painted and concrete_plain with metric UVs and linear vertex tints; local opaque globe and marking materials. No new/private/embedded images. Granite grain plus modeled courses approximates block masonry; concrete grain approximates road surfacing. Globes are static daytime opaque glass; no night-light/traffic simulation.",
-    "Native placement uses the standard viewer water plane from current PMTiles/Mapzen, not surveyed sea level. Raw river terrain/water and neighboring records are retained. Coarse shore heights and generated road/rail approach supports can produce steep terraces; bank retaining works, ramps, historic buildings and the separate Railway Bridge are outside this asset. Current physical device timings remain unmeasured.",
-    "Bank road-replacement outline includes a small rectangular seam allowance at both ends, to cover coarse vector segmentation. This replaces only the crossing and connected approaches; independent bank roads remain. Model road/sidewalk overlap covers these seams; support grades outside the bridge remain approximate.",
-    "Current hash-bound acceptance is in qa.json and placement-report.json. Native-fit.json and integration-review.json preserve source-promotion controls; their pending text is historical. This is a static exterior and scoped approximate map fit, not engineering dimensions, traffic legality or accessibility verification. Native bulk captures remain local."
-  ]
+  "notes": "Plan looked at again after the rebuild. The bridge lies on its mapped line from bank to bank at heading 42, 91 % of it over the river, with no mapped building under it, and the mapped roads and tram tracks run along its deck. The viewer draws the river here in two pieces, at 5.0 to 5.2 m on the south side and 5.5 to 5.9 m on the north side. All feet now end at -0.05 m, about 5 m under the water and below the banks, so none hangs, also if the river is later drawn at 2.15 m. The girders stay more than 4 m above the water. The 81 % free rim, up to 11.1 m, are the open spans. The step of up to 0.8 m between the two river pieces under the bridge was there before and stays."
 }

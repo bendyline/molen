@@ -1,0 +1,90 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chongqing_grand_theatre",
+  "inputHash": "sha256:f64b26840a78935a2ec19a56f9766d38ec904f0b71ded4dd2ca387261d552aa0",
+  "sourceHash": "sha256:568baa27246a2dbe6553edea43cc3829ed64cabf2b2d8198d8a5d936c301859c",
+  "runtimeHash": "sha256:8333c04afe95cdf96a242d3f2f561707f20d48152c373c8953d088252f1aa06c",
+  "placementHash": "sha256:51d7d8633635bcb4e4d1f06772ef9de79b7bd245552675ff708186d3e762da6c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chongqing.grand.theatre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chongqing.grand.theatre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 89.5,
+    "baseElevation": 174.5,
+    "groundAtAnchor": 203.38,
+    "siteGrades": [
+      "Chongqing Grand Theatre north stepped plaza landing",
+      "Chongqing Grand Theatre landward inner terrace bay 3",
+      "Chongqing Grand Theatre landward inner terrace bay 2",
+      "Chongqing Grand Theatre landward inner terrace bay 1",
+      "Chongqing Grand Theatre west entrance throat",
+      "Chongqing Grand Theatre south plaza lower contact"
+    ],
+    "planM2": 51325,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.389,
+      "modelOutsideMapped": 0.61,
+      "centroidOffsetM": 23.7,
+      "buildings": [
+        {
+          "osm": "way/486221629",
+          "id": 35184858310461,
+          "areaM2": 19625,
+          "covered": 1
+        },
+        {
+          "osm": "way/923516022",
+          "id": 35185295604854,
+          "areaM2": 360,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185181802338,
+        "osm": "way/809713506",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 114
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.58,
+      "gapP95": -2.47,
+      "gapMax": -1.88,
+      "zeroMin": -36.87,
+      "zeroP50": -27.66,
+      "zeroMax": -3.53,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 174.5,
+      "groundAtAnchor": 203.31,
+      "gapP50": -9.26,
+      "gapMax": -2.22,
+      "zeroMin": -36.55,
+      "zeroP50": -27.72,
+      "zeroMax": -2.42,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The glass building fills its mapped outline, and the deck follows the mapped deck. The record's cutout was widened by six metres, so that the narrow mapped building under the south-east corner of the deck goes together with the theatre; the detailed and the far test of the viewer agree on both. The base of the deck reaches at least 1.9 metres below the ground along the whole rim. A mapped service road runs 114 metres under the deck, about nine metres below its surface, and is hidden there. The terrain carried a hump of up to 4 metres over the level deck on the land side; the record now caps the ground 0.3 metres below the paving there, and along the edge of that cap the ground as drawn lies at or below the deck at every surface budget."
+}

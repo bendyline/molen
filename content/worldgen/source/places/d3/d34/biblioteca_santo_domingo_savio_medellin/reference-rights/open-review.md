@@ -59,7 +59,7 @@ entrance walls and the former name on a wall in the southeast are left out.
 - Height: the photograph from the street shows the square beside it at nearly the same level, and two sets of open terrain data give
   about 1836 m there. The deck is set at 1835.5 m. In the photographs the slope meets the blocks about 9 m below the deck at the
   classrooms, 15 m at the west corner of the library, 10 m at the south corner of the auditorium and 3 m at its east corner. Both
-  terrain sets lie up to about ten metres lower than that on the west side, so the stone walls under the blocks show there.
+  terrain sets lie up to about ten metres lower than that on the west side; the last section says how the ground was corrected.
 
 ## Estimates
 
@@ -69,3 +69,14 @@ entrance walls and the former name on a wall in the southeast are left out.
   seats on the square are representative.
 - The mapped square has an arm in the southeast. In the photograph from there it is a path that climbs beside the auditorium to stairs
   at the edge of the deck; the path and the stairs are not built.
+
+## Ground under the placement
+
+On the valley side the planet terrain and the Terrarium tiles lie up to about ten metres lower than the ground in the photographs
+above. An entry in `content/earth/terrain/site-grades.json` sets the ground there to the heights read from those photographs: about
+1827 m at the west foot of the classrooms, 1820 m at the west corner of the library, 1825.5 m at the south corner and 1832.5 m at the
+east corner of the auditorium, 1835.2 m under the square, just below its deck. From the walls to the edge of the area the slope is a
+smooth surface that ends on the terrain as it was. The heights are good to about one metre. The slope below the blocks is an
+estimate.
+
+Terrain data: © Mapzen Terrain Tiles, [sources and attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).

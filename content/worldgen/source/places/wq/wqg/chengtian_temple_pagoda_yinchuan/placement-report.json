@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.chengtian_temple_pagoda_yinchuan",
+  "inputHash": "sha256:808c497a7d4a2e1c68de21fc139dcb3add977bf07b46d2e511e5a470d362a1ac",
+  "sourceHash": "sha256:5790d17c5ae7d0aff5deeebd54ae544f0ea7f3f048479492c7cd6e9f8128aa9a",
+  "runtimeHash": "sha256:05b58e51f945023d0490641855880be577e3108adfe8061d9622d76c3b455c48",
+  "placementHash": "sha256:caa568eb40e8f7a7a00871a551031f862f975ca70148db5fe0774260beecd87e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "chengtian.temple.pagoda.yinchuan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "chengtian.temple.pagoda.yinchuan",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 72.9,
+    "baseElevation": 1116,
+    "groundAtAnchor": 1115.12,
+    "siteGrades": [],
+    "planM2": 692,
+    "footprint": {
+      "mappedIdentity": "way/628248642",
+      "overlapIoU": 0.183,
+      "modelOutsideMapped": 0.82,
+      "centroidOffsetM": 1.4,
+      "buildings": [
+        {
+          "osm": "way/628248642",
+          "id": 35185000337474,
+          "areaM2": 127,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.47,
+      "gapP95": -2.56,
+      "gapMax": -2.39,
+      "zeroMin": 0.03,
+      "zeroP50": 1.03,
+      "zeroMax": 2.11,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1116,
+      "groundAtAnchor": 1114.96,
+      "gapP50": -3.31,
+      "gapMax": -2.6,
+      "zeroMin": 0.12,
+      "zeroP50": 1.19,
+      "zeroMax": 1.9,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stands on the mapped ring, which is the one mapped building that the detailed and the far test of the viewer remove. The platform is larger than the mapped tower and stays clear of the mapped halls to the west and east. Its wall reaches at least 2.4 metres below the ground along the whole rim, and no mapped road runs through it. The stair points east to the front hall."
+}

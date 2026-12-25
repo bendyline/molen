@@ -13,6 +13,7 @@ import {
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import { buildKykkosCourtyard } from './kykkos-courtyard.mjs';
+import { hipRoof } from './kykkos-roofs.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
@@ -20,6 +21,7 @@ const map = read('map-frame.json');
 const grade = read('terrain-grid.json');
 const courts = read('courtyard-controls.json');
 const section = plan.section;
+const front = section.entranceFront;
 
 const surfaces = {
   rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.95, metallic: 0 },
@@ -61,11 +63,9 @@ const campanile = features['western-bell-tower'];
 const museum = features['museum-end-range'];
 const courtRings = [courts.principal.points, courts.lower.points];
 const ref = 'palette:#ffffff';
-const museumPoints = new Set(museum.map((p) => p.join(',')));
 const average = (ring) =>
   ring.reduce(([x, z], [u, v]) => [x + u / ring.length, z + v / ring.length], [0, 0]);
 const lerp = (a, b, t) => a + (b - a) * t;
-const midpoint = (a, b) => [lerp(a[0], b[0], 0.5), lerp(a[1], b[1], 0.5)];
 
 /** Metres of plain wall below the visible foot, for terrain that lies lower than the bundle's field. */
 const FOOTING = 4.7;
@@ -84,26 +84,75 @@ function relativeGround(x, z) {
     ) - grade.modelDatumElevationMeters
   );
 }
-function boundaryDistance([x, z], ring) {
-  let distance = Infinity;
-  for (let i = 0; i < ring.length; i++) {
-    const [a, b] = ring[i],
-      [c, d] = ring[(i + 1) % ring.length];
-    const dx = c - a,
-      dz = d - b;
-    const along = Math.max(0, Math.min(1, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz)));
-    distance = Math.min(distance, Math.hypot(x - a - along * dx, z - b - along * dz));
-  }
-  return distance;
-}
 
-function wingEaves(p) {
-  const west = Math.max(0, section.westernRiseStartsX - p[0]) * section.westernRisePerMeter;
-  const lower = Math.max(0, 1 - boundaryDistance(p, courts.lower.points) / 11);
-  const principal = Math.min(1, boundaryDistance(p, courts.principal.points) / 3);
-  const rise = lower * lower * (3 - 2 * lower);
-  return section.wingEaves + west + (courts.lower.eaves - section.wingEaves) * rise * principal;
-}
+/** The ranges climb toward the museum end: the eaves rise evenly west of one line. */
+const wingEaves = ([x]) =>
+  section.wingEaves +
+  Math.max(0, section.westernRiseStartsX - x) * section.westernRisePerMeter;
+const upperEaves = () => courts.lower.eaves;
+
+// The block round the lower court stands on higher ground and is taller than the ranges beside it:
+// its walls rise above their roofs along three lines (upperBlock in courtyard-controls.json).
+const block = courts.upperBlock;
+const corner = ([x, z]) => {
+  const i = envelope.findIndex((p) => Math.hypot(p[0] - x, p[1] - z) < 0.01);
+  if (i < 0) throw Error(`The Kykkos outline has no corner at ${x}, ${z}`);
+  return i;
+};
+/** Outline corners from one to another, in the order of the outline. */
+const along = (from, to) => {
+  const out = [];
+  for (let i = corner(from); ; i = (i + 1) % envelope.length) {
+    out.push(envelope[i]);
+    if (i === corner(to)) return out;
+  }
+};
+const inMuseum = (p) => museum.some((q) => q[0] === p[0] && q[1] === p[1]);
+const [westNorth, westSouth] = block.westWall;
+const onWestWall = (z) => [
+  lerp(westNorth[0], westSouth[0], (z - westNorth[1]) / (westSouth[1] - westNorth[1])),
+  z,
+];
+const northWest = onWestWall(block.northZ),
+  southWest = onWestWall(block.southZ),
+  southEast = [block.eastCorner[0], block.southZ];
+const museumStart = museum.find((p) => p[0] > -71 && p[1] < 50),
+  museumEndPoint = museum.find((p) => p[0] < -77 && p[1] < 50);
+
+/** Outer walls with their eaves; an edge is cut where its eaves step or begin to climb. */
+const outerWalls = envelope.flatMap((a, edge) => {
+  const b = envelope[(edge + 1) % envelope.length];
+  if (inMuseum(a) && inMuseum(b)) return [];
+  if (edge === corner(westNorth))
+    return [
+      { a, b: northWest, edge, top: wingEaves },
+      { a: northWest, b: southWest, edge, top: upperEaves },
+      { a: southWest, b, edge, top: wingEaves },
+    ];
+  const upper = along(block.eastCorner, block.northEnd);
+  if (upper.includes(a) && upper.includes(b)) return [{ a, b, edge, top: upperEaves }];
+  const fold = section.westernRiseStartsX;
+  if ((a[0] - fold) * (b[0] - fold) >= 0) return [{ a, b, edge, top: wingEaves }];
+  const cut = [fold, lerp(a[1], b[1], (fold - a[0]) / (b[0] - a[0]))];
+  return [
+    { a, b: cut, edge, top: wingEaves },
+    { a: cut, b, edge, top: wingEaves },
+  ];
+});
+const outlineSamples = outerWalls.flatMap(({ a, b }) => {
+  const count = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3);
+  return Array.from({ length: count + 1 }, (_, i) => [
+    lerp(a[0], b[0], i / count),
+    lerp(a[1], b[1], i / count),
+  ]);
+});
+/** Lowest ground along the outer walls within the width of a range, so that both walls go as deep. */
+const lowGround = ([x, z]) =>
+  Math.min(
+    ...outlineSamples
+      .filter(([u, v]) => Math.hypot(u - x, v - z) < 18)
+      .map(([u, v]) => relativeGround(u, v)),
+  );
 
 function triangles(ring, holes) {
   const raw = new MeshBufferBuilder();
@@ -122,37 +171,79 @@ function triangles(ring, holes) {
   return Array.from(indices, (i) => [positions[i * 3], positions[i * 3 + 2]]);
 }
 
-const wingBase = triangles(envelope, courtRings);
-const churchBase = triangles(church, []);
+const wingRoofs = [
+  [
+    [
+      ...along(museumStart, block.eastCorner),
+      southEast,
+      southWest,
+      ...along(westSouth, museumEndPoint),
+    ],
+    courts.principal.points,
+  ],
+  [[...along(block.northEnd, westNorth), northWest]],
+].flatMap((rings) =>
+  hipRoof(rings, triangles, {
+    eave: wingEaves,
+    pitch: 0.43,
+    fold: section.westernRiseStartsX,
+  }),
+);
+wingRoofs.push(
+  ...hipRoof(
+    [
+      [...along(block.eastCorner, block.northEnd), northWest, southWest, southEast],
+      courts.lower.points,
+    ],
+    triangles,
+    { eave: upperEaves, pitch: 0.43 },
+  ),
+);
+// The church has a gabled nave along its north wall, crossed by lower gables under the drum.
+const nave = section.church;
+const naveStart = nave.northWall[0];
+const naveAlong = (() => {
+  const [[a, b], [c, d]] = nave.northWall;
+  const length = Math.hypot(c - a, d - b);
+  return [(c - a) / length, (d - b) / length];
+})();
+const naveAcross = [naveAlong[1], -naveAlong[0]];
+const churchPoint = (u, v) => [
+  naveStart[0] + naveAlong[0] * u + naveAcross[0] * v,
+  naveStart[1] + naveAlong[1] * u + naveAcross[1] * v,
+];
+const fromNorthWall = ([x, z]) =>
+  (x - naveStart[0]) * naveAcross[0] + (z - naveStart[1]) * naveAcross[1];
+const churchTop = (p) => {
+  const v = fromNorthWall(p),
+    ridge = nave.ridgeFromNorthWall;
+  const t = v < ridge ? v / ridge : (nave.depth - v) / (nave.depth - ridge);
+  return lerp(section.churchEaves, nave.ridge, Math.max(0, t));
+};
+const churchWalls = church.flatMap((a, edge) => {
+  const b = church[(edge + 1) % church.length];
+  const u = fromNorthWall(a) - nave.ridgeFromNorthWall,
+    v = fromNorthWall(b) - nave.ridgeFromNorthWall;
+  if (u * v >= 0) return [{ a, b, edge, top: churchTop }];
+  const cut = [lerp(a[0], b[0], u / (u - v)), lerp(a[1], b[1], u / (u - v))];
+  return [
+    { a, b: cut, edge, top: churchTop },
+    { a: cut, b, edge, top: churchTop },
+  ];
+});
+const churchRoof = [-1, 1].flatMap((side) => {
+  const half = churchWalls
+    .map(({ a }) => a)
+    .filter((p) => (fromNorthWall(p) - nave.ridgeFromNorthWall) * side >= -1e-6);
+  const flat = triangles(half, []);
+  return Array.from({ length: flat.length / 3 }, (_, i) =>
+    flat.slice(i * 3, i * 3 + 3).map((p) => [p[0], churchTop(p), p[1]]),
+  );
+});
 const courtSlabs = courtRings.map((ring) => triangles(ring, []));
 
-function roof(out, base, rings, height, pitch, maxRise, depth, tint) {
-  const cache = new Map();
-  const point = (p) => {
-    const key = p.join(',');
-    if (!cache.has(key)) {
-      const distance = Math.min(...rings.map((ring) => boundaryDistance(p, ring)));
-      cache.set(key, [p[0], height(p) + Math.min(maxRise, distance * pitch), p[1]]);
-    }
-    return cache.get(key);
-  };
-  const fill = (a, b, c, level) => {
-    if (level === 0) {
-      triangle(out, 'tile', [point(a), point(b), point(c)], tint);
-      return;
-    }
-    const ab = midpoint(a, b),
-      bc = midpoint(b, c),
-      ca = midpoint(c, a);
-    fill(a, ab, ca, level - 1);
-    fill(ab, b, bc, level - 1);
-    fill(ca, bc, c, level - 1);
-    fill(ab, bc, ca, level - 1);
-  };
-  for (let i = 0; i < base.length; i += 3) {
-    const [a, b, c] = base.slice(i, i + 3);
-    if (Math.abs(area([a, b, c])) > 1e-5) fill(a, b, c, depth);
-  }
+function roof(out, planes, tint) {
+  for (const p of planes) triangle(out, 'tile', p, tint);
 }
 
 function rectangle(out, slot, a, b, y0, y1, z, color) {
@@ -173,16 +264,72 @@ function glazedOpening(out, x, y, width, height, lod) {
   const a = x - width / 2,
     b = x + width / 2;
   rectangle(out, 'dress', a - 0.11, b + 0.11, y - 0.13, y + height + 0.11, 0.035, tone.cut);
-  rectangle(out, 'recess', a, b, y, y + height, 0.047, tone.dusk);
+  rectangle(out, 'recess', a, b, y, y + height, 0.07, tone.dusk);
   if (lod > 1) {
-    rectangle(out, 'recess', a + 0.07, b - 0.07, y + 0.08, y + height - 0.08, 0.049, tone.glass);
-    rectangle(out, 'timber', x - 0.038, x + 0.038, y + 0.06, y + height - 0.06, 0.062, tone.timber);
+    rectangle(out, 'recess', a + 0.07, b - 0.07, y + 0.08, y + height - 0.08, 0.105, tone.glass);
+    rectangle(out, 'timber', x - 0.038, x + 0.038, y + 0.06, y + height - 0.06, 0.14, tone.timber);
   }
 }
 
-function shell(out, ring, top, lod, { basilica = false } = {}) {
-  const strip = (edge, a, b) => {
-    if (!basilica && museumPoints.has(a.join(',')) && museumPoints.has(b.join(','))) return;
+/** One blind arch of the entrance front: a flat band with its two jambs, standing out of the wall. */
+function blindArch(facade, x, { half, rise, crown, jambFoot }, lod) {
+  const width = front.band,
+    depth = lod > 1 ? front.relief : 0.06;
+  const spring = crown - rise;
+  const sides = [0, 6, 12, 16][lod];
+  const at = (i, inset, z) => {
+    const angle = Math.PI * (i / sides);
+    return [
+      x + Math.cos(angle) * (half - inset),
+      spring + Math.sin(angle) * (rise - inset),
+      z,
+    ];
+  };
+  for (let i = 0; i < sides; i++) {
+    const quadOf = (inset, z) => [at(i, inset, z), at(i + 1, inset, z)];
+    const [p, q] = quadOf(0, depth),
+      [u, v] = quadOf(width, depth);
+    face(facade, 'dress', [u, p, q, v], tone.cream);
+    if (lod < 2) continue;
+    const [pp, qq] = quadOf(0, 0),
+      [uu, vv] = quadOf(width, 0);
+    face(facade, 'dress', [p, pp, qq, q], tone.cut);
+    face(facade, 'dress', [uu, u, v, vv], tone.cut);
+  }
+  for (const sign of [-1, 1]) {
+    const [a, b] = [x + sign * half, x + sign * (half - width)].sort((m, n) => m - n);
+    const foot = jambFoot(a);
+    if (lod > 1) box(facade, 'dress', [a, foot, 0], [b, spring, depth], tone.cream);
+    else rectangle(facade, 'dress', a, b, foot, spring, depth, tone.cream);
+  }
+}
+
+/** Arches and framed windows of the entrance front that lie on one piece of the wall. */
+function entranceFront(facade, a, b, top, lod) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const place = (x) => ((x - a[0]) / (b[0] - a[0])) * length;
+  const on = (s) => [lerp(a[0], b[0], s / length), lerp(a[1], b[1], s / length)];
+  const inside = (x) => place(x) > 0 && place(x) < length;
+  for (const { x, half, below, rise } of front.arches)
+    if (inside(x)) {
+      const crown = top(on(place(x))) - below;
+      const jambFoot = (s) => relativeGround(...on(s)) - 0.5 - FOOTING;
+      blindArch(facade, place(x), { half, rise, crown, jambFoot }, lod);
+    }
+  for (const [x, below] of front.windows)
+    if (inside(x)) {
+      const s = place(x),
+        y = top(on(s)) - below;
+      rectangle(facade, 'dress', s - 0.75, s + 0.75, y - 0.35, y + 1.7, 0.035, tone.cream);
+      rectangle(facade, 'recess', s - 0.42, s + 0.42, y, y + 1.35, 0.07, tone.dusk);
+      if (lod < 2) continue;
+      rectangle(facade, 'recess', s - 0.35, s + 0.35, y + 0.08, y + 1.27, 0.105, tone.glass);
+      rectangle(facade, 'dress', s - 0.04, s + 0.04, y + 0.06, y + 1.29, 0.14, tone.cream);
+    }
+}
+
+function shell(out, walls, lod, { basilica = false } = {}) {
+  const strip = ({ edge, a, b, top }) => {
     const [x, z] = a,
       [xx, zz] = b;
     const length = Math.hypot(xx - x, zz - z);
@@ -197,11 +344,15 @@ function shell(out, ring, top, lod, { basilica = false } = {}) {
       const yp = top(p),
         yq = top(q);
       const base = ([gx, gz], y) => Math.min(y - 5.4, relativeGround(gx, gz) - 0.95);
+      const foot0 = base(p, yp),
+        foot1 = base(q, yq);
       // The footing goes on below the ledge: open terrain models differ by up to 4.2 m here.
-      const floor0 = base(p, yp) - FOOTING,
-        floor1 = base(q, yq) - FOOTING;
-      const ledge0 = Math.min(yp - 3.45, floor0 + FOOTING + 2.8),
-        ledge1 = Math.min(yq - 3.45, floor1 + FOOTING + 2.8);
+      const deep = ([gx, gz], foot) =>
+        (basilica ? foot : Math.min(foot, lowGround([gx, gz]) - 0.95)) - FOOTING;
+      const floor0 = deep(p, foot0),
+        floor1 = deep(q, foot1);
+      const ledge0 = Math.min(yp - 3.45, foot0 + 2.8),
+        ledge1 = Math.min(yq - 3.45, foot1 + 2.8);
       const x0 = u * length,
         x1 = v * length;
       if (lod === 0) {
@@ -254,6 +405,10 @@ function shell(out, ring, top, lod, { basilica = false } = {}) {
         );
     }
     if (lod === 0 || length < 3.4) return;
+    if (!basilica && Math.min(a[1], b[1]) > front.southOf) {
+      entranceFront(facade, a, b, top, lod);
+      return;
+    }
     const count = Math.max(1, Math.round(length / (basilica ? 4.9 : 4.25)));
     for (let j = 0; j < count; j++) {
       const s = (j + 0.5) / count;
@@ -279,9 +434,22 @@ function shell(out, ring, top, lod, { basilica = false } = {}) {
       }
     }
   };
-  ring.forEach((a, i) => {
-    strip(i, a, ring[(i + 1) % ring.length]);
-  });
+  walls.forEach(strip);
+}
+
+/** The upper block's walls above the lower roofs. */
+function stepWalls(out, lod) {
+  for (const [a, b] of [
+    [southWest, southEast],
+    [southEast, block.eastCorner],
+    [block.northEnd, northWest],
+  ]) {
+    const facade = transform(out, -Math.atan2(b[1] - a[1], b[0] - a[0]), [a[0], 0, a[1]]);
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const top = upperEaves();
+    rectangle(facade, 'rubble', 0, length, section.wingEaves - 0.05, top, 0, tone.rubble);
+    if (lod > 0) rectangle(facade, 'timber', 0, length, top - 0.23, top + 0.04, 0.045, tone.timber);
+  }
 }
 
 function portal(out, half, start, spring, clearance, top, depth, lod) {
@@ -383,8 +551,9 @@ function westernBellTower(out, lod) {
     }
   }
   portal(tower, 1.04, 6.08, 7.35, 1.14, 8.89, 1.58, lod);
+  box(tower, 'dress', [-1.42, 8.85, -0.9], [1.42, 9.03, 0.9], tone.cream);
   if (lod > 0) {
-    cross(tower, 0, 8.87, 0, 2.23, false);
+    cross(tower, 0, 9, 0, 2.1, false);
     glazedOpening(transform(tower, 0, [0, 0, 3.44]), 0, 2.62, 0.79, 1.48, lod);
   }
 }
@@ -429,30 +598,99 @@ function dome(out, x, z, base, radius, lod, slopes) {
   }
 }
 
-function basilica(out, lod) {
-  const eaves = () => section.churchEaves;
-  shell(out, church, eaves, lod, { basilica: true });
-  roof(
+/** Eight-sided drum with small windows under an eight-sided tiled roof. */
+function churchDrum(out, lod) {
+  const { along, radius, foot, eaves, overhang, rise, cross: height } = nave.drum;
+  const center = churchPoint(along, nave.ridgeFromNorthWall);
+  const ring = (y, size) => radialRing(y, size, size, 8, center);
+  loft(out, 'dress', [ring(foot, radius), ring(eaves + 0.2, radius)], tone.cream);
+  const slope = rise / overhang;
+  loft(
     out,
-    churchBase,
-    [church],
-    eaves,
-    0.58,
-    section.churchRise,
-    [1, 2, 2, 3][lod],
-    tone.tileShade,
+    'tile',
+    [ring(eaves - 0.1, overhang), ring(eaves + 0.08, overhang), ring(eaves + rise, 0.08)],
+    tone.tiles,
   );
-  const [x, z] = section.domeCenter;
-  dome(out, x, z, section.domeSpring - 1.9, section.domeRadius, lod, { drum: 2.63, cross: 1.36 });
-  const [bx, bz] = section.churchBellCenter;
-  const source = map.features.find(({ role }) => role === 'main-church').points;
-  const angle = -Math.atan2(source[6][1] - source[5][1], source[6][0] - source[5][0]);
-  const bell = transform(out, angle, [bx, 0, bz]);
-  box(bell, 'dress', [-2.25, section.churchFloor - 0.3, -2.25], [2.25, 10.48, 2.25], tone.cream);
+  loft(out, 'timber', [ring(eaves + 0.1, radius - 0.05), ring(eaves - 0.1, overhang)], tone.timber);
+  if (lod === 0) return;
+  cross(out, center[0], eaves + rise - slope * 0.1, center[1], height, true);
+  if (lod < 2) return;
+  for (let i = 0; i < 8; i++) {
+    const a = ((i + 0.5) / 8) * Math.PI * 2;
+    const r = radius * Math.cos(Math.PI / 8);
+    const side = transform(out, a, [center[0] + r * Math.sin(a), 0, center[1] + r * Math.cos(a)]);
+    glazedOpening(side, 0, eaves - 1.75, 0.6, 1.15, lod);
+  }
+}
+
+function crossGables(out, lod) {
+  const { along, halfWidth, rise } = nave.crossGable;
+  const eave = section.churchEaves;
+  const ridge = nave.ridgeFromNorthWall;
+  const reach = (h) => ((h - eave) / (nave.ridge - eave)) * ridge + 0.4;
+  const low = eave + 0.02,
+    high = eave + rise;
+  const at = (u, v, y) => {
+    const [x, z] = churchPoint(u, v);
+    return [x, y, z];
+  };
+  const front = -0.06;
+  const [a, b] = [along - halfWidth, along + halfWidth];
+  triangle(
+    out,
+    'dress',
+    [at(a, front, low), at(b, front, low), at(along, front, high)],
+    tone.paleStone,
+  );
+  face(
+    out,
+    'tile',
+    [at(b, front, low), at(b, 0.4, low), at(along, reach(high), high), at(along, front, high)],
+    tone.tiles,
+  );
+  face(
+    out,
+    'tile',
+    [at(along, front, high), at(along, reach(high), high), at(a, 0.4, low), at(a, front, low)],
+    tone.tiles,
+  );
+  if (lod > 1) {
+    const [x, z] = churchPoint(along, front);
+    const gable = transform(out, -Math.atan2(naveAlong[1], naveAlong[0]), [x, 0, z]);
+    glazedOpening(gable, 0, eave + 0.25, 0.6, 0.9, lod);
+  }
+}
+
+/** Bell tower at the west end of the range between the two courts. */
+function churchTower(out, lod) {
+  const { center, foot, lift } = section.bellTower;
+  const bell = transform(out, 0, [center[0], lift, center[1]]);
+  box(bell, 'dress', [-2.25, foot - lift, -2.25], [2.25, 10.12, 2.25], tone.cream);
+  box(bell, 'dress', [-2.75, 10.1, -2.75], [2.75, 10.48, 2.75], tone.paleStone);
   portal(bell, 1.56, 10.47, 12.62, 1.45, 14.66, 3.75, lod);
   box(bell, 'dress', [-2.11, 14.63, -2.12], [2.11, 14.93, 2.12], tone.cream);
-  if (lod > 0) suspendedBell(bell, 0, 11.57, 0, 0.64, lod);
   dome(bell, 0, 0, 14.89, 1.65, lod, { drum: 1.43, cross: 1.2 });
+  if (lod === 0) return;
+  suspendedBell(bell, 0, 11.57, 0, 0.64, lod);
+  for (const s of [-1, 1]) {
+    const [n, f] = [2.56 * s, 2.74 * s].sort((p, q) => p - q);
+    box(bell, 'dress', [-2.74, 11.2, n], [2.74, 11.36, f], tone.cream);
+    box(bell, 'dress', [n, 11.2, -2.55], [f, 11.36, 2.55], tone.cream);
+    for (let i = 0; lod > 1 && i < 9; i++) {
+      const w = lerp(-2.65, 2.65, i / 8);
+      box(bell, 'dress', [w - 0.07, 10.47, n + 0.02], [w + 0.07, 11.21, f - 0.02], tone.cream);
+      if (i % 8)
+        box(bell, 'dress', [n + 0.02, 10.47, w - 0.07], [f - 0.02, 11.21, w + 0.07], tone.cream);
+    }
+  }
+}
+
+function basilica(out, lod) {
+  shell(out, churchWalls, lod, { basilica: true });
+  roof(out, churchRoof, tone.tiles);
+  crossGables(out, lod);
+  churchDrum(out, lod);
+  churchTower(out, lod);
 }
 
 function museumEnd(out, lod) {
@@ -475,7 +713,7 @@ function museumEnd(out, lod) {
 }
 
 function courtyard(out, key, lod) {
-  const { points, floor, eaves, well } = courts[key];
+  const { points, floor, eaves, well, plainNorthOf } = courts[key];
   const flat = courtSlabs[key === 'principal' ? 0 : 1];
   for (let i = 0; i < flat.length; i += 3) {
     const p = flat.slice(i, i + 3);
@@ -487,21 +725,13 @@ function courtyard(out, key, lod) {
         tone.floor,
       );
   }
-  buildKykkosCourtyard(out, points, floor, eaves, lod, { well });
+  buildKykkosCourtyard(out, points, floor, eaves, lod, { well, plainNorthOf });
 }
 
 function build(out, lod) {
-  shell(out, envelope, wingEaves, lod);
-  roof(
-    out,
-    wingBase,
-    [envelope, ...courtRings],
-    wingEaves,
-    0.43,
-    4.3,
-    [1, 1, 2, 3][lod],
-    tone.tiles,
-  );
+  shell(out, outerWalls, lod);
+  stepWalls(out, lod);
+  roof(out, wingRoofs, tone.tiles);
   courtyard(out, 'principal', lod);
   courtyard(out, 'lower', lod);
   basilica(out, lod);
@@ -554,7 +784,9 @@ export const kykkosModel = {
     { name: 'main-courtyard-arcades', position: [36, 5.2, 33.4], lookAt: [12, 5.6, 35.3] },
     { name: 'well-and-stone-galleries', position: [-10.6, 7.1, 24.23], lookAt: [-1.05, 7.6, 15.6] },
     { name: 'basilica-and-campanile', position: [1, 22, -64], lookAt: [-32, 16, -4] },
+    { name: 'church-tower-and-both-courts', position: [4, 52, -72], lookAt: [-6, 8, 6] },
     { name: '1882-belfry', position: [-37, 34, -11], lookAt: [-62, 28.4, -6.8] },
+    { name: 'entrance-front-blind-arches', position: [70, 13, 92], lookAt: [17, 6, 48] },
     { name: 'museum-end-and-hillside-wings', position: [-97, 28, 91], lookAt: [-53, 15, 43] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
@@ -579,5 +811,5 @@ export const kykkosModel = {
   },
   limitations: plan.limitations,
   sourceLicense:
-    'Original geometry under repository license. Three verified public-domain photographs by Olavfin informed the architecture. Native OpenStreetMap geometry under ODbL 1.0.',
+    'Original geometry under repository license. Three verified public-domain photographs by Olavfin informed the architecture; further openly licensed Commons photographs served as reference only. Native OpenStreetMap geometry under ODbL 1.0.',
 };

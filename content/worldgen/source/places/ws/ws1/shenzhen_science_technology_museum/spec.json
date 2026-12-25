@@ -10,7 +10,7 @@
     "longitude": 113.9390273,
     "latitude": 22.7748564
   },
-  "visualBrief": "A sweeping silver and blue-gray shell opens into deep stepped terraces, a dark glazed atrium and a recessed roof skylight.",
+  "visualBrief": "A dark steel shell, closed and rounded toward the city, opens in the west into two wings of stepped, planted terraces with a tall recessed glass wall between them. Long lens-shaped window bands with a scatter of blue plates cut the shell.",
   "sourceFacts": {
     "heightMeters": 57,
     "widthMeters": 112,
@@ -19,31 +19,31 @@
   },
   "actualBounds": {
     "min": [
-      -56.61201858520508,
+      -56.64699935913086,
       -5.5,
-      -88.93399810791016
+      -88.93900299072266
     ],
     "max": [
-      63.109275817871094,
+      63.13199996948242,
       57,
-      104.89851379394531
+      105.68897247314453
     ]
   },
   "size": [
-    119.72129440307617,
+    119.77899932861328,
     62.5,
-    193.83251190185547
+    194.6279754638672
   ],
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces the park terraces and glazed atrium",
-    "origin": "Mapzen terrain datum at the geographic anchor"
+    "origin": "Plaza level at the geographic anchor"
   },
-  "geometrySource": "Original deterministic exterior constrained by the mapped shell and architect photographs.",
+  "geometrySource": "Original deterministic exterior constrained by the mapped contours and openly licensed photographs.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -53,21 +53,30 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://www.zha.com/projects/architecture/shenzhen-science-technology-museum?disclaimer=true",
     "https://www.windoorexpo.com/exhibition-news-view-7335.htm",
     "https://szwb.sz.gov.cn/gwsztzl/zdlyxxgk/sport/content/post_11537680.html",
     "https://english.cscec.com/CompanyNews/CorporateNews/202605/3943785.html",
-    "https://mapcarta.com/W1455699525",
+    "https://www.openstreetmap.org/way/1455699525",
     "https://whc.unesco.org/en/statesparties/cn/",
     "https://whc.unesco.org/en/list/1112/maps/",
     "https://whc.unesco.org/en/list/1335/maps/",
-    "https://www.openstreetmap.org/relation/19390442"
+    "https://www.openstreetmap.org/relation/19390442",
+    "https://commons.wikimedia.org/wiki/File:Shenzhen_Science_%26_Technology_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E9%A6%86%E4%B8%9C%E4%BE%A7.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E9%A6%86%E5%8D%97%E4%BE%A7.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E9%A6%86%E5%90%8E%E9%83%A8_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E6%B7%B1%E5%9C%B3%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF%E9%A6%86%E5%90%8E%E9%83%A8.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -92,15 +101,21 @@
         "surfaces": {
           "panel": {
             "slot": "wall",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.42,
-            "metallic": 0.49
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.18
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.18
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.56,
-            "metallic": 0.3
+            "metallic": 0.2
           },
           "grade": {
             "slot": "foundation",
@@ -111,8 +126,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.26,
-            "metallic": 0.18
+            "roughness": 0.24,
+            "metallic": 0.15
           },
           "planter": {
             "slot": "trim",
@@ -128,15 +143,21 @@
         "surfaces": {
           "panel": {
             "slot": "wall",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.42,
-            "metallic": 0.49
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.18
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.18
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.56,
-            "metallic": 0.3
+            "metallic": 0.2
           },
           "grade": {
             "slot": "foundation",
@@ -147,8 +168,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.26,
-            "metallic": 0.18
+            "roughness": 0.24,
+            "metallic": 0.15
           },
           "planter": {
             "slot": "trim",
@@ -164,15 +185,21 @@
         "surfaces": {
           "panel": {
             "slot": "wall",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.42,
-            "metallic": 0.49
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.18
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.45,
+            "metallic": 0.18
           },
           "roof": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.56,
-            "metallic": 0.3
+            "metallic": 0.2
           },
           "grade": {
             "slot": "foundation",
@@ -183,8 +210,8 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.26,
-            "metallic": 0.18
+            "roughness": 0.24,
+            "metallic": 0.15
           },
           "planter": {
             "slot": "trim",
@@ -199,8 +226,9 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exact mapped upper contours, with reconstructed lower tiers inside the base outline. West deck depths, band spacing and ground entrances are approximate.",
-    "The named grounds, independently mapped park annex, station and viaduct retain their base geometry. Only the occupied museum shell is in the proposed cutout."
+    "The six contours come from OpenStreetMap. The heights of the terraces and window bands are read from perspective in photographs and are good to about 2 m; only the total height of 57 m is published.",
+    "The roof is known only from its mapped contours and skylight; no openly licensed aerial view was found.",
+    "Facade plates, window bands and planters are drawn larger and fewer than in reality. The plaza steps, white ramps and the separately mapped park annex, station and passage are not part of the model."
   ],
   "qaCameras": [
     {
@@ -264,10 +292,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7394,
-    "vertices": 14888,
-    "materials": 5,
-    "bytes": 627908,
-    "sha256": "sha256:bf03e0569d5946d410e8a2f944acfdb46dc957b67267965991405cc197016fe9"
+    "triangles": 13463,
+    "vertices": 28465,
+    "materials": 6,
+    "bytes": 1189948,
+    "sha256": "sha256:416247325f1b069f2b0b2f1b2dffb7f138523c30898213a563bdddb1b73ea383"
   }
 }

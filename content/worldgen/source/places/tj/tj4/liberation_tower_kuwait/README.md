@@ -1,5 +1,7 @@
 # Liberation Tower
 
-A very tall pale geometric tile shaft, a flared observation pod carried on exposed radial supports, an upper equipment pod, and a tapering antenna reaching 372 meters.
+The Liberation Tower (Burj al-Tahreer) in Kuwait City, a telecommunications tower of 372 m. The model shows the tower alone, without the office buildings at its foot.
 
-The named OSM way ties the axis to the tower shaft. The rotationally symmetric shaft and two platforms have north-aligned local axes for the draft. Native review must align the base edges, adjacent ministry buildings and contact elevation. Pending native viewer footprint, terrain contact and overlap review.
+Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/tj/tj4/liberation_tower_kuwait/models/generate.mjs`; add `--check` to compare.

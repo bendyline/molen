@@ -22,7 +22,8 @@ Ground heights of the World from its published terrain. The ground is cut open o
 
 ## Changes made in this review
 
-- None. Ring, roof, rim, gate, seats, track and field agree with the photographs.
+- The floor of the bowl ended a few metres before the stairs of the Marathon Gate, so the sky showed through on both sides of the tunnel. The paving now runs on to the stairs.
+- Nothing else. Ring, roof, rim, gate, seats, track and field agree with the photographs.
 
 ## Estimates
 

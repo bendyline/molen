@@ -4,22 +4,24 @@
   "inputHash": "sha256:994a4d0e2764ada580691c49e933cda45274cfc7acb47ae503e3b18b15efb62c",
   "sourceHash": "sha256:e56679819133c27150befc42b8e669679ab01cb8a8d0a17bb5f1a08f4cfc4923",
   "runtimeHash": "sha256:7ea76583432f6f5c6e633f3c13f9ab9462258592b2d7cfa181e7fadc2c06cf79",
-  "placementHash": "sha256:17a01074f55cc3e57353c0a81578d4d607cd01bdf343d3890cee0c90c146d465",
+  "placementHash": "sha256:b2063e06337f7335d514fa34a149c7aa4f5a782a34844a9450329b689e0dd5e2",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "hotel-corones",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "hotel-corones",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": -55.4,
-    "baseElevation": 300.48,
-    "groundAtAnchor": 300.39,
-    "siteGrades": [],
+    "baseElevation": 299.95,
+    "groundAtAnchor": 300.4,
+    "siteGrades": [
+      "Hotel Corones, Charleville, block and Wills Street frontage"
+    ],
     "planM2": 1948,
     "footprint": {
       "mappedIdentity": null,
@@ -45,25 +47,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.66,
-      "gapP95": 1.68,
-      "gapMax": 1.88,
-      "zeroMin": -0.51,
-      "zeroP50": 0.41,
-      "zeroMax": 1.48,
-      "floatingRimShare": 0.86
+      "gapP50": -0.2,
+      "gapP95": -0.05,
+      "gapMax": -0.05,
+      "zeroMin": -0.45,
+      "zeroP50": -0.45,
+      "zeroMax": -0.45,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 301.12,
-      "groundAtAnchor": 301.03,
-      "gapP50": 1.34,
-      "gapMax": 2.32,
-      "zeroMin": -0.11,
-      "zeroP50": 1.09,
-      "zeroMax": 1.92,
-      "floatingRimShare": 0.95
+      "baseElevation": 299.95,
+      "groundAtAnchor": 300.4,
+      "gapP50": -0.2,
+      "gapMax": -0.05,
+      "zeroMin": -0.45,
+      "zeroP50": -0.45,
+      "zeroMax": -0.45,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped hotel (way 546158499, 1,275 m2) goes; the model has the main building on that outline and in addition the ballroom and Corones Hall in the north-east, which the map does not draw (IoU 0.62). No neighbor is touched. The model has no foundation below its floor line and the town ground falls from 301 m on Wills Street to 299 m behind: 86% of the rim is free on the planet terrain, 0.6 to 0.8 m along the north and up to 1.9 m at the south-east corner, and 95% on the regional one, up to 2.3 m. Only the street front meets the ground. It needs a foundation about 2.5 m deep."
+  "notes": "Both elevation sources of the viewer are drawn in whole meters here and fell from 301 m at the Galatea Street corner to 299 m at the far end of the front, so nearly the whole rim hung free, up to 1.9 m on the planet terrain and 2.3 m on the regional one. Photographs of 2013 to 2019 (CC BY-SA) show the veranda posts on a nearly level pavement along the whole front. The block and Wills Street before it are now a level site grade at 300.4 m, laid over the street profile, and the model stands at a fixed 299.95 m with its veranda floor 0.15 m above the street. No part of the rim is free on either terrain. In the explorer by day the Wills Street front, its east end, the Galatea Street side and the rear yard were looked at: the veranda runs level along the pavement from end to end, the ballroom and Corones Hall open at the level of the footpath, and the brick side of the Hall meets the yard. The mapped block of the hotel is gone; the motel and the Old Fire Station stay as mapped buildings. A fall of up to half a meter toward the east, which the photographs allow, is left out, and without a survey the height above the sea is good to about a meter."
 }

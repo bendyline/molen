@@ -7,73 +7,106 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.1587,
-    "latitude": 36.2198
+    "longitude": 37.1587968,
+    "latitude": 36.2198662
   },
   "sourceFacts": {
-    "consecrated": 1983,
-    "groundbreaking": 1972
+    "osmWay": 1144649901,
+    "osmNode": 10060918489,
+    "photographedState": "2009 and 2010"
   },
-  "visualBrief": "Cream stone Armenian church with a broad entry stair. Octagonal windowed drum and pointed stone crown. Gabled side masses and a narrow separate bell tower at the frontage.",
+  "visualBrief": "Armenian church of pale limestone on a cross-shaped plan. Two square towers with open eight-sided belfries flank a tall front gable with a cross-shaped window, and a gabled porch with a wide round arch and a stepped band stands before it. Over the crossing rises a sixteen-sided drum with slender windows and a tall pointed stone roof with a metal cross; the side front has a wheel window and stepped shoulders. Red tiles cover the arms.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The positive local Z front follows the provisional south-facing street approach. Identify the exact entrance axis in native imagery.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z is the entrance front to the west-north-west; +X is the side with the wheel window toward the street in the south-south-west.",
+    "origin": "Middle of the crossing under the drum, at the level of the churchyard"
   },
   "referencePages": [
-    "https://en.wikipedia.org/wiki/Church_of_the_Holy_Mother_of_God_(Aleppo)",
-    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2009_(2).jpg",
-    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2010_(1).jpg",
-    "https://whc.unesco.org/document/119296",
-    "https://commons.wikimedia.org/wiki/Category:Church_of_the_Holy_Mother_of_God,_Aleppo",
-    "https://whc.unesco.org/document/119296"
+    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2010_(3).jpg",
+    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2010_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2010_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Armenian_Church_of_the_Holy_Mother_of_God,_Aleppo,_2010_(5).jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Mother_of_God,_Aleppo,_2009_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Armenian_Genocide_memorial,_Aleppo.jpg",
+    "https://www.openstreetmap.org/way/1144649901"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "limitations": [
-    "The church exterior follows the 2009–2010 photographs. Model dimensions, street geometry and church grade are approximate pending georeferenced façade and ground controls."
+    "The state shown is that of photographs of 2009 and 2010. No open photograph after 2012 was found, so later damage or repair is not shown.",
+    "The rear arm and the north-east side were not seen. The north-east side repeats the visible side front; the rear is a plain gable.",
+    "The size comes from camera positions on the mapped streets and may be off by about 8 percent; the mapped outline is only a rough rectangle.",
+    "The street gate, the fence with its gabled piers, the trees and the lettering are left out."
   ],
   "qaCameras": [
     {
-      "name": "public stairs and central drum",
+      "name": "entrance-front",
       "position": [
-        58,
-        44,
-        72
+        9,
+        7,
+        42
       ],
       "lookAt": [
         0,
-        15,
+        13,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "street-corner",
+      "position": [
+        26,
+        5,
+        40
+      ],
+      "lookAt": [
+        1,
+        14,
         0
       ],
       "fov": 44
     },
     {
-      "name": "gable and rear facade",
+      "name": "side-front",
       "position": [
-        -56,
-        39,
-        -57
+        36,
+        9,
+        16
       ],
       "lookAt": [
         0,
-        15,
+        13,
         0
       ],
-      "fov": 44
+      "fov": 48
     },
     {
-      "name": "entrance and bell tower",
+      "name": "drum-and-belfries",
       "position": [
+        17,
+        30,
+        24
+      ],
+      "lookAt": [
+        0,
         21,
-        11,
-        44
+        3
+      ],
+      "fov": 46
+    },
+    {
+      "name": "rear",
+      "position": [
+        -28,
+        16,
+        -32
       ],
       "lookAt": [
         0,
         12,
-        6
+        0
       ],
-      "fov": 47
+      "fov": 48
     }
   ],
   "runtimeLodOverlay": {
@@ -87,72 +120,88 @@
         "errorMeters": 3,
         "surfaces": {
           "limestone": {
-            "graph": "stone_limestone",
-            "slot": "wall",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "masonry": {
             "graph": "stone_ashlar",
-            "slot": "foundation",
-            "roughness": 0.87,
-            "metallic": 0
-          },
-          "roof": {
-            "graph": "tile_ceramic",
-            "slot": "roof",
-            "roughness": 0.81,
+            "slot": "wall",
+            "roughness": 0.88,
             "metallic": 0
           },
           "trim": {
             "graph": "stone_limestone",
             "slot": "trim",
-            "roughness": 0.79,
+            "roughness": 0.84,
+            "metallic": 0
+          },
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "tiles": {
+            "graph": "tile_flat",
+            "slot": "roof",
+            "roughness": 0.88,
             "metallic": 0
           },
           "wood": {
             "graph": "wood_vertical",
             "slot": "trim",
-            "roughness": 0.68,
+            "roughness": 0.75,
             "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
           },
           "window": {
             "localRef": "palette:#ffffff",
-            "name": "dark interior glazing",
+            "name": "dark church glazing",
             "slot": "window",
-            "roughness": 0.56,
-            "metallic": 0
+            "roughness": 0.42,
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "size": [
-    33.80000114440918,
-    40.349998474121094,
-    40.959999084472656
+    16.860000610351562,
+    33.349998474121094,
+    29.429999351501465
   ],
   "actualBounds": {
     "min": [
-      -16.600000381469727,
-      0,
-      -20
+      -8.430000305175781,
+      -1,
+      -12.199999809265137
     ],
     "max": [
-      17.200000762939453,
-      40.349998474121094,
-      20.959999084472656
+      8.430000305175781,
+      32.349998474121094,
+      17.229999542236328
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -164,18 +213,13 @@
       "ref": "matgraph:molen.worldgen.material.wood_vertical",
       "slot": "trim",
       "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
-      "slot": "foundation",
-      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 749,
-    "vertices": 1499,
-    "materials": 6,
-    "bytes": 66640,
-    "sha256": "sha256:6120a6f00503b70f9b5920520f90b02afc7535c9da43e5e4aadfd8d1f1c1fc46"
+    "triangles": 9007,
+    "vertices": 17749,
+    "materials": 7,
+    "bytes": 751228,
+    "sha256": "sha256:f620ae3396098f30c14361cd9dff03e736cb35ec5c84e4c8436e90fe7e8a8739"
   }
 }

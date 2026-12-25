@@ -1,32 +1,32 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.palais_de_la_culture_bamako",
-  "inputHash": "sha256:e6699c0b5cf28f53c225a986984ed9a961de3763fe770d2f3e7fe1c7e9c610a5",
-  "sourceHash": "sha256:38fb7fb51c9a8eb38dd20b84688637f7ae6aadff54131e967aae3e2cea565d8c",
-  "runtimeHash": "sha256:17319feaecd991c23cafe684ad37904f9f56f83335d074cf3146021370daeeb4",
-  "placementHash": "sha256:33694ca9c6edaa48df02f0d897dce711fb797948cc9cad0164b7bb033211e8ec",
+  "inputHash": "sha256:28fd77c2e42aa8a1dbe7eaa9a6dd38c46bc02cfc1c04a75ac22fd0827024b378",
+  "sourceHash": "sha256:7e04528ace63dd6cc4953b2d12f96e2f624bacfc6aabec7664269ea90f80f71a",
+  "runtimeHash": "sha256:2f8877b9bbc3be4a21e5daa4f6cf8aefab12c1f75d849ff9f2ce3ba56da232ec",
+  "placementHash": "sha256:46370e7258513cd9a78474fa8104874d689493560cf38fde508ee61bb8b2f845",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "palais.de.la.culture.bamako",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "palais.de.la.culture.bamako",
-    "status": "draft",
+    "status": "preview",
     "datum": "terrain",
     "heading": 0,
     "baseElevation": 326.63,
     "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 328.7,
     "siteGrades": [],
-    "planM2": 4881,
+    "planM2": 4952,
     "footprint": {
       "mappedIdentity": "way/143087078",
-      "overlapIoU": 0.973,
-      "modelOutsideMapped": 0.03,
-      "centroidOffsetM": 0.2,
+      "overlapIoU": 0.959,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.5,
       "buildings": [
         {
           "osm": "way/143087078",
@@ -46,11 +46,11 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.42,
-      "gapP95": -3.44,
+      "gapP50": -5.32,
+      "gapP95": -3.34,
       "gapMax": -2.58,
       "zeroMin": -4.21,
-      "zeroP50": -0.42,
+      "zeroP50": -0.32,
       "zeroMax": 2.42,
       "floatingRimShare": 0
     },
@@ -58,13 +58,13 @@
       "note": "the same on Terrarium z14",
       "baseElevation": 327.29,
       "groundAtAnchor": 329.52,
-      "gapP50": -5.17,
+      "gapP50": -5.11,
       "gapMax": -3.62,
       "zeroMin": -3.2,
-      "zeroP50": -0.17,
+      "zeroP50": -0.11,
       "zeroMax": 1.38,
       "floatingRimShare": 0
     }
   },
-  "notes": "Position and heading are ready: the model fits the mapped building (overlap 0.97), the mapped building is replaced, no road crosses it and no part floats. The record stays a draft because the front is not confirmed. The open terrain rises from the south side to the north side, so the north wall is buried up to 4.2 m while the south-east corner shows up to 2.4 m of its foot. The real ground height of the site is not known from open sources."
+  "notes": "The model fits the mapped building way 143087078 (overlap 0.96, centre 0.5 m off); the 4 percent outside are the porch, the lean-to and small ledges. The mapped building is replaced, no road crosses the model and no generic building is left inside. The front of the photograph lies on the south side toward the access road, so the heading is confirmed. The open terrain rises from south to north: the north wall is buried up to 4.2 m, and the south-east corner shows up to 2.4 m of its foot. All walls reach at least 2.6 m below the ground, so nothing floats. The real ground height of the site is not known from open sources."
 }

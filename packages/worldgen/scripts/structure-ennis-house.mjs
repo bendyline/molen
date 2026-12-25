@@ -652,6 +652,13 @@ export function ennis(o, frame, d = 3) {
       b = approach[i + 1],
       top = Math.max(a[2], b[2]);
     wallRun(o, a, b, top - 2.4, top, d === 3 ? 2 : d, { pattern: 'border', thick: 0.42 });
+    // Plain foundation down into the street, which lies up to 2 m below the foot of the block courses.
+    // The last length crosses the open entrance and stays clear of it.
+    if (i < approach.length - 2) {
+      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
+        run = facing(o, Math.atan2(a[1] - b[1], b[0] - a[0]), ...mid);
+      B(run, 'wall', 0, 1.1, 0, Math.hypot(b[0] - a[0], b[1] - a[1]), top - 3.5, 0.42, buff);
+    }
   }
   // Living-room high transom and stepped projecting window frame seen on the scenic elevation.
   if (d) {
@@ -805,7 +812,7 @@ export const ennisModel = {
     'Original government HABS CA-1942 west elevation and gate detail by Jean Davis,1969, establish the textile-block hierarchy and measured15ft10.75in portal. Gate figures, rods and relief are simplified. Current condition and unseen faces are approximate; earlier attribution/private/satellite imagery is excluded from the current review.',
     'The retained mapped full compound and HABS exterior are corroborated by public USGS B23 point measurements acquired2023-01-08 through2024-01-07. Court datum is unchanged; bridge depth/height and the raised sloping entrance are corrected as approximate architecture. This derived local registration conservatively allows2m horizontal uncertainty, without an independent epoch/datum correction; inferred under-bridge paving is not an observed navigable survey.',
     'House, linked garage/servant wing, bridge, court, terraces and pool basin included. Interiors, vegetation, neighboring houses, vehicles, temporary scaffolds, furniture and photo pixels excluded.',
-    'Original USGS raster, review grid and source heights remain exact. A bounded rendered-ground opening exists only under the authored solid entrance paving; the original raster interpolates bridge returns across this covered passage. Isolated portable views use a flat floor below the foundations; medium-fi views retain the original ground and exercise the opening. Host datasets may differ; placement remains a preview with footprint replacement disabled.',
+    'Original USGS raster, review grid and source heights remain exact. A bounded rendered-ground opening exists only under the authored solid entrance paving; the original raster interpolates bridge returns across this covered passage. Isolated portable views use a flat floor below the foundations; medium-fi views retain the original ground and exercise the opening. Host datasets may differ; placement remains a preview. The placement removes the mapped house (see the placement report).',
     '16-inch block course spacing is retained; ornate block relief and leaded-glass geometry are simplified at medium-fi and progressively omitted at distant detail levels.',
   ],
 };

@@ -21,3 +21,8 @@ The older model had a round arena drum with a raised hood and wing roofs that th
 - Highest point 25 m above the forecourt, on the eyebrow lens; hall vaults and slab heights come from the same camera.
 - Highway side: slab and canopy positions follow the mapped canopy and the two street photographs, without a solved camera.
 - North end: height of the hall end wall and its door band are estimates. Foundations go 7.6 m below the forecourt, down to about sea level.
+
+## Terrain correction of 2026-12-25
+
+- [Queensland LiDAR Data, South East Queensland 2014 Project](https://qldspatial.information.qld.gov.au/catalogue/custom/viewMetadataDetails.page?uuid=%7B3594F263-F8B4-4F21-923D-0E78B7D02C80%7D), © The State of Queensland, CC BY 4.0, read again 2026-12-25 in 1 m cells for 1.6 km around the building. It is the source of the site grade "Gold Coast Convention Centre, Little Tallebudgera Creek and Gold Coast Highway": platform at 7.5 to 7.7 m, creek paths at 1.4 to 2 m, highway at 3.5 to 5 m.
+- The creek bed of the grade (1.0 m) and the lowest land beside the water (2.4 m) are values for display: the viewer draws the tidal creek at 2.15 m, above the real paths.

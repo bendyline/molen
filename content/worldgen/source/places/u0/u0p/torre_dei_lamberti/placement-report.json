@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.torre_dei_lamberti",
   "inputHash": "sha256:967ccb7c11f439219026305ee9b9f68934d3d74fa20a41e38867607edfb20084",
-  "placementHash": "sha256:41dc96598f856614120450373b0d7c5cd964aece990b272c475d7cd02007a3eb",
+  "sourceHash": "sha256:b741403ffec1690b3a0b8c29847dc72f2fe58fffc447627e6d0d8739c2793dd3",
+  "runtimeHash": "sha256:0d0ac473c4067299415e669bba0bb58e18d90b4af804f29759b98c1bb5925692",
+  "placementHash": "sha256:e96f543a840a769caad382f717ba5f5c94faca3f04cf8701c66a0213475933ba",
   "entry": {
     "id": "torre.dei.lamberti",
     "title": "Torre dei Lamberti",
@@ -19,11 +21,121 @@
       "wikidata": "Q1819804",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -4.64,
+          4.91
+        ],
+        [
+          -4.78,
+          -4.77
+        ],
+        [
+          4.62,
+          -4.8
+        ],
+        [
+          4.75,
+          4.88
+        ]
+      ],
+      "basis": "The mapped tower, grown by 0.2 m, is cut out of the Palazzo della Ragione, which the model does not show. OpenStreetMap ODbL 1.0."
+    },
+    "bounds": [
+      10.99762011,
+      45.44289885,
+      10.9978256,
+      45.44304223
+    ],
+    "terrainReference": {
+      "anchor": [
+        10.997722857,
+        45.442970539
+      ],
+      "modelHeight": 0,
+      "basis": "Terrain at the model anchor, where the base stood before this record had bounds."
+    },
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/138829597",
     "note": "Exact Q1819804 tower footprint way138829597. The operator photographs DSCF8933 and DSCF8939-1 are viewed southeastward from Palazzo Maffei at the northwest end of Piazza delle Erbe: the broad northwest face has the small arched window, and the adjoining southwest face has the clock. Native +Z is that southwest clock face (bearing about 245.38 degrees); +X points southeast. The adjacent Palazzo della Ragione wings and Arco della Costa are separate buildings and are not included in this tower mesh. Ordinary ground contact. Attached Palazzo della Ragione and Arco della Costa are separate structures, so their volumes are not duplicated in this tower asset. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "torre.dei.lamberti",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "torre.dei.lamberti",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -65.4,
+    "baseElevation": 67.16,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 67.16,
+    "siteGrades": [],
+    "planM2": 115,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.723,
+      "modelOutsideMapped": 0.28,
+      "centroidOffsetM": 0.1,
+      "buildings": [
+        {
+          "osm": "way/138829597",
+          "id": 35184510918429,
+          "areaM2": 83,
+          "covered": 1
+        },
+        {
+          "osm": "relation/1868906",
+          "id": 52776560002154,
+          "areaM2": 1016,
+          "covered": 0.03
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184739607145,
+        "osm": "way/367518313",
+        "kind": "pedestrian",
+        "level": "ground",
+        "insideM": 4
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 0,
+      "gapP95": 0.07,
+      "gapMax": 0.08,
+      "zeroMin": -0.06,
+      "zeroP50": 0,
+      "zeroMax": 0.08,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 67.18,
+      "groundAtAnchor": 67.18,
+      "gapP50": 0,
+      "gapMax": 0.06,
+      "zeroMin": -0.03,
+      "zeroP50": 0,
+      "zeroMax": 0.06,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Retained Q1819804 tower way138829597,9.04x9.27m shaft, anchor[10.997722857,45.442970539], heading-1.1411119762658966. Native+Z is the southwest clock face toward Piazza delle Erbe;+X is southeast. Current north-up placement matches that shaft outline with the expected projecting terraces. Ordinary host ground contact and photo-proportioned intermediate heights remain approximate; Palazzo della Ragione wings, palace roofs and Arco della Costa remain independent excluded buildings. A cutout (2026-12-25) now takes away only the mapped tower and its own outline out of the Palazzo della Ragione (relation 1868906). The palace still does not show, because the map gives it layer -1 and the explorer draws no building below layer 0; the tower therefore stands free on an empty square, as before."
 }

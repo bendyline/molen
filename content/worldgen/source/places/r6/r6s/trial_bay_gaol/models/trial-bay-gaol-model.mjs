@@ -11,7 +11,15 @@ import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-
 const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url))),
   frame = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
   F = p.parameters.floorY,
-  A = p.parameters.architecturalSections;
+  A = p.parameters.architecturalSections,
+  S = p.parameters.siteLevels;
+// The gaol stands on a slope: each part is lifted from the gate floor to its own surveyed ground.
+let lift = () => 0;
+function at(level, run) {
+  lift = typeof level === 'function' ? level : () => level;
+  run();
+  lift = () => 0;
+}
 const C = {
     stone: rgb('b6b2a4'),
     cell: rgb('93988f'),
@@ -35,7 +43,7 @@ export const partEvidence = [],
   roofEvidence = [];
 const sub = (a, b) => a.map((v, i) => v - b[i]),
   dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0),
-  G = (q) => [q[0], q[1] + F, q[2]],
+  G = (q) => [q[0], q[1] + F + lift(q[0], q[2]), q[2]],
   mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t),
   area = (r) =>
     r.reduce((s, a, i) => {
@@ -249,12 +257,14 @@ function wall(o, k, a, b, depth, y, Y, holes, lod, col = C[k], courses = false) 
     for (let i = 0; i < ring.length; i++) edge(ring[i], ring[(i + 1) % ring.length], -1);
   }
   for (const h of list) openingEvidence.push({ kind: k, a, b, depth, ...h });
-  if (!courses || lod < 2) return;
+  if (courses === false || lod < 2) return;
+  // A number starts the stone courses there: the plain foundation below stays under ground.
+  const base = courses === true ? y : courses;
   const n = [u[1], -u[0]],
     row = lod === 2 ? 0.84 : 0.42,
     w = lod === 2 ? 4.8 : 1.9;
-  for (let j = 0; j < Math.ceil((Y - y) / row); j++) {
-    const yy = y + j * row + 0.018,
+  for (let j = 0; j < Math.ceil((Y - base) / row); j++) {
+    const yy = base + j * row + 0.018,
       YY = Math.min(Y - 0.012, yy + row - 0.034);
     if (YY <= yy) continue;
     for (let i = -1; i < Math.ceil(L / w); i++) {
@@ -296,9 +306,7 @@ function roof(o, id, eave, ridge, col, lod) {
   const r = R(id),
     b = bounds(r),
     cx = (b.x + b.X) / 2,
-    cz = (b.z + b.Z) / 2,
-    spanX = b.X - b.x,
-    spanZ = b.Z - b.z;
+    cz = (b.z + b.Z) / 2;
   // A continuous faceted hip over the exact concave native roof outline. Interior ridge/hips
   // are original sections; every native eave vertex is retained.
   const inner = r.map((q) => [cx + (q[0] - cx) * 0.55, cz + (q[1] - cz) * 0.55]);
@@ -331,16 +339,29 @@ function roof(o, id, eave, ridge, col, lod) {
         t = r[(i + 1) % r.length];
       B(o, 'metal', [q[0], eave, q[1]], [t[0], eave, t[1]], 0.1, 0.12, C.sheet);
     }
-  if (lod >= 2) {
-    const N = Math.ceil(Math.max(spanX, spanZ) / 0.6);
-    for (let i = 1; i < N; i++) {
-      const t = i / N,
-        xx = b.x + t * spanX;
-      if (spanX > spanZ)
-        B(o, 'roof', [xx, eave + 0.04, b.z], [xx, ridge + 0.04, cz], 0.035, 0.025, col);
+  // Sheet ribs run up each roof face, from the eave to the ridge line of that face.
+  if (lod >= 2)
+    for (let i = 0; i < r.length; i++) {
+      const j = (i + 1) % r.length,
+        N = Math.floor(Math.hypot(...sub(r[j], r[i])) / (lod === 2 ? 2.8 : 0.9)),
+        on = (line, u) => line[i].map((v, k) => v + (line[j][k] - v) * u);
+      for (let k = 1; k < N; k++) {
+        const e = on(r, k / N),
+          h = on(inner, k / N);
+        B(o, 'roof', [e[0], eave + 0.04, e[1]], [h[0], ridge + 0.04, h[1]], 0.035, 0.025, col);
+      }
     }
-  }
   roofEvidence.push({ id, eave, ridge, originalEstimate: true });
+}
+/** Ground level along one run of the enclosing wall, straight between its two corners. */
+function wallLift(ring, a, b) {
+  const level = (q) => S.wall[ring.findIndex((v) => v[0] === q[0] && v[1] === q[1])],
+    d = sub(b, a),
+    L2 = d[0] * d[0] + d[1] * d[1];
+  return (x, z) => {
+    const t = Math.min(1, Math.max(0, ((x - a[0]) * d[0] + (z - a[1]) * d[1]) / L2));
+    return level(a) + (level(b) - level(a)) * t;
+  };
 }
 function enclosingWall(o, lod) {
   const r = R(1069791216),
@@ -357,29 +378,31 @@ function enclosingWall(o, lod) {
       Math.max(a[1], b[1]) <= gate.Z + 0.1
     )
       continue;
-    wall(
-      o,
-      'stone',
-      a,
-      b,
-      A.wallThickness,
-      A.foundationBottom,
-      A.wallHeight,
-      [],
-      lod,
-      C.stone,
-      true,
-    );
-    if (lod >= 2)
-      B(
+    at(wallLift(r, a, b), () => {
+      wall(
         o,
         'stone',
-        [a[0], A.wallHeight + 0.05, a[1]],
-        [b[0], A.wallHeight + 0.05, b[1]],
-        0.9,
-        0.18,
-        colors[1],
+        a,
+        b,
+        A.wallThickness,
+        S.wallFoundation,
+        A.wallHeight,
+        [],
+        lod,
+        C.stone,
+        A.foundationBottom,
       );
+      if (lod >= 2)
+        B(
+          o,
+          'stone',
+          [a[0], A.wallHeight + 0.05, a[1]],
+          [b[0], A.wallHeight + 0.05, b[1]],
+          0.9,
+          0.18,
+          colors[1],
+        );
+    });
   }
 }
 function gate(o, lod) {
@@ -418,7 +441,19 @@ function gate(o, lod) {
         role: 'gate-upper-arched-barred-window',
       });
     }
-  wall(o, 'stone', a, z, b.X - b.x, A.foundationBottom, A.gateEave, holes, lod, colors[1], true);
+  wall(
+    o,
+    'stone',
+    a,
+    z,
+    b.X - b.x,
+    S.buildingFoundation,
+    A.gateEave,
+    holes,
+    lod,
+    colors[1],
+    A.foundationBottom,
+  );
   for (const q of r) nativeEvidence.push({ id: 1069791223, local: [q[0], A.gateEave, q[1]] });
   if (lod > 0) box(o, 'stone', b.x, b.X, 7.0, 7.22, cz - 3.1, cz + 3.1, colors[0]);
   box(o, 'stone', b.x + 0.1, b.X + 0.12, 7.22, 7.7, cz - 2.7, cz + 2.7, colors[1]);
@@ -496,8 +531,8 @@ function gate(o, lod) {
   roof(o, 1069791223, A.gateEave, A.gateEave + 0.38, C.roof, lod);
 }
 function quarters(o, id, lod) {
-  shell(o, id, A.foundationBottom, A.quartersEave, 'stone', lod, {
-    courses: true,
+  shell(o, id, S.buildingFoundation, A.quartersEave, 'stone', lod, {
+    courses: A.foundationBottom,
     thickness: 0.55,
     holes: (a, b) => {
       const L = Math.hypot(...sub(b, a));
@@ -562,7 +597,19 @@ function cells(o, id, lod) {
             role: external ? 'cell-upper-exterior-window' : 'cell-upper-aisle-door',
           });
       }
-    wall(o, 'cell', a, b, A.cellWallThickness, A.foundationBottom, y, hs, lod, C.cell, lod === 3);
+    wall(
+      o,
+      'cell',
+      a,
+      b,
+      A.cellWallThickness,
+      S.buildingFoundation,
+      y,
+      hs,
+      lod,
+      C.cell,
+      lod === 3 && A.foundationBottom,
+    );
   }
   // Two native U arms supply exact cell-row strips. Their open central aisle is never capped.
   const pairs =
@@ -631,9 +678,9 @@ function mess(o, lod) {
     });
   // Native outer mass is modeled as thin standing walls, preserving roofless main hall and
   // all three mapped east recesses. Their external archways are physical holes.
-  shell(o, 1069791228, A.foundationBottom, A.messWall, 'stone', lod, {
+  shell(o, 1069791228, S.buildingFoundation, A.messWall, 'stone', lod, {
     thickness: 0.55,
-    courses: true,
+    courses: A.foundationBottom,
     holes: (a, b) => {
       const L = Math.hypot(...sub(b, a));
       if (Math.abs(a[0] - b[0]) > 0.2 || Math.min(a[0], b[0]) < main.X + 0.3 || L < 7) return [];
@@ -776,28 +823,44 @@ function mess(o, lod) {
       }
 }
 function support(o, lod) {
-  shell(o, 1069791232, A.foundationBottom, A.kitchenEave, 'stone', lod, {
-    thickness: 0.45,
-    courses: true,
+  at(S.kitchen, () => {
+    shell(o, 1069791232, S.buildingFoundation, A.kitchenEave, 'stone', lod, {
+      thickness: 0.45,
+      courses: A.foundationBottom,
+    });
+    roof(o, 1069791232, A.kitchenEave, A.kitchenRidge, C.sheet, lod);
   });
-  roof(o, 1069791232, A.kitchenEave, A.kitchenRidge, C.sheet, lod);
-  roof(o, 1069791233, A.shelterEave, A.shelterRidge, C.sheet, lod);
-  roof(o, 1069791234, A.shelterEave, A.shelterRidge, C.sheet, lod);
-  for (const id of [1069791233, 1069791234]) {
-    const r = R(id);
-    for (const q of r) {
-      nativeEvidence.push({ id, local: [q[0], A.shelterEave, q[1]] });
-      if (lod >= 1) B(o, 'metal', [q[0], 0, q[1]], [q[0], A.shelterEave, q[1]], 0.11, 0.11);
-    }
-  }
-  shell(o, 1069791226, A.foundationBottom, A.supportEave, 'stone', lod, {
-    thickness: 0.4,
-    courses: true,
+  for (const [id, level] of [
+    [1069791233, S.coveredWalk],
+    [1069791234, S.northShelter],
+  ])
+    at(level, () => {
+      roof(o, id, A.shelterEave, A.shelterRidge, C.sheet, lod);
+      for (const q of R(id)) {
+        nativeEvidence.push({ id, local: [q[0], A.shelterEave, q[1]] });
+        if (lod >= 1)
+          B(
+            o,
+            'metal',
+            [q[0], S.buildingFoundation, q[1]],
+            [q[0], A.shelterEave, q[1]],
+            0.11,
+            0.11,
+          );
+      }
+    });
+  at(S.support, () => {
+    shell(o, 1069791226, S.buildingFoundation, A.supportEave, 'stone', lod, {
+      thickness: 0.4,
+      courses: A.foundationBottom,
+    });
+    roof(o, 1069791226, A.supportEave, A.supportRidge, C.sheet, lod);
   });
-  roof(o, 1069791226, A.supportEave, A.supportRidge, C.sheet, lod);
+}
+function ruin(o, lod) {
   // Current low archaeology within the full native southern support footprint, not a
   // conjectural restored hospital. The exposed bath channels/dividers are original estimates.
-  shell(o, 1069791222, -0.24, A.ruinHeight, 'cell', lod, { thickness: 0.37 });
+  shell(o, 1069791222, S.buildingFoundation, A.ruinHeight, 'cell', lod, { thickness: 0.37 });
   const b = bounds(R(1069791222)),
     n = [2, 4, 7, 9][lod];
   for (let i = 1; i < n; i++) {
@@ -833,6 +896,7 @@ function towers(o, lod) {
       x = q[0],
       z = q[1],
       r = rect(x - h, x + h, z - h, z + h);
+    lift = () => S.wall[i];
     if (lod > 0) solid(o, 'stone', r, A.watchtowerBase, A.watchtowerBase + 0.18, C.stone);
     for (let j = 0; j < 4; j++) {
       const a = r[j],
@@ -862,6 +926,7 @@ function towers(o, lod) {
         lod === 3,
       );
     }
+    lift = () => 0;
     towerEvidence.push({
       center: q,
       originalEstimate: true,
@@ -904,12 +969,22 @@ export function buildTrialBayGaol(o, _frame, lod = 3) {
     quarters(o, 1069791235, lod);
     quarters(o, 1069791236, lod);
   });
-  part('cells', () => {
-    cells(o, 1069791225, lod);
-    cells(o, 1069791224, lod);
-  });
-  part('mess', () => mess(o, lod));
+  part('cells', () =>
+    at(S.cells, () => {
+      cells(o, 1069791225, lod);
+      cells(o, 1069791224, lod);
+    }),
+  );
+  part('mess', () => at(S.mess, () => mess(o, lod)));
   part('support', () => support(o, lod));
+  part('ruin', () =>
+    at(
+      (x) =>
+        S.ruin.lift[0] +
+        ((x - S.ruin.x[0]) / (S.ruin.x[1] - S.ruin.x[0])) * (S.ruin.lift[1] - S.ruin.lift[0]),
+      () => ruin(o, lod),
+    ),
+  );
   part('towers', () => towers(o, lod));
 }
 export const trialBayGaolSkyline = (o) => buildTrialBayGaol(o, null, 0),
@@ -932,10 +1007,9 @@ export const trialBayGaolModel = {
   orientationPolicy: 'approximate-visualization',
   groundContactBasis: p.sectionBasis,
   brief:
-    'Whole surviving Trial Bay Gaol compound in exact native regional frame: enclosing granite wall/four original inferred open watchtowers, stepped central arched east gatehouse/barred windows/terracotta wings and connected quarters; two angled double-row roofless cell wings with exposed divisions and open aisles; roofless mess hall/three real arches/standing gables; native western kitchen/bakehouse/covered walk/north shelter/southeast small support roof; full low southern support archaeology. No whole-yard slab or restored ruined roofs. Nine cleared published2025creatorCC0 Qualla originals first/only imagery, no copied pixels. Heights/towercount-finefootprints/roof sections/cell census/exposed rubble/hiddenparts and exact hostground-contact are original estimates; preview/replaceFootprintfalse.',
+    'Whole surviving Trial Bay Gaol compound in exact native regional frame: enclosing granite wall/four original inferred open watchtowers, stepped central arched east gatehouse/barred windows/terracotta wings and connected quarters; two angled double-row roofless cell wings with exposed divisions and open aisles; roofless mess hall/three real arches/standing gables; native western kitchen/bakehouse/covered walk/north shelter/southeast small support roof; full low southern support archaeology. No whole-yard slab or restored ruined roofs. Nine cleared published2025creatorCC0 Qualla originals first/only imagery, no copied pixels. Heights/towercount-finefootprints/roof sections/cell census/exposed rubble/hiddenparts are original estimates. Every part stands at the ground level of the Geoscience Australia 5 m lidar elevation model: cell blocks and hall on the hilltop, the gate 1.2 m lower, the wall falling 4.3 m to the south-east corner. The model replaces the mapped buildings.',
   camera: [155, F + 100, 145],
   lookAt: [0, F + 3, -1],
-  portableGroundY: F - 0.24,
   sunDirection: [8, 14, -9],
   mediumFiContext: { scale: '1.1', groundY: F - 0.1 },
   embeddedCanonicalGraphs: ['stone_limestone_raw', 'concrete_plain', 'metal_painted'],
@@ -982,6 +1056,6 @@ export const trialBayGaolModel = {
     p.geometryBasis,
     p.sectionBasis,
     'Nine exact published July2025 Aliceinthealice own/self-CC0 originals individually/contactsheet inspected and nativeSHA1 matched; unchanged published inventory policy passed. No supplementary images, questionable rights, source repairs/reclassification/guard changes or copied photographic textures. Complete native wall and physical component controls retained; operatorQID not adopted. Original inferred watchtowers/roof ridges/cell-wall/partitions and low archaeological form/census are bounded estimates; no survey or authoritative current reconstruction.',
-    'Original independent400m129x12916641sample/one rawtile field, fixed nativebboxanchor/heading0 and SW12.0236m provider-relative datum frozen before floor/sections/geometry. Once-only eastgatefloor3.636m remains fixed. Extreme coastalDEM negatives retained, not archaeology/bathymetry. No fit/flatten/reacquire/reframe/late raising; precise ground and ruin-level contact unverified. Geographic preview/replaceFootprintfalse; flat portableground and contextneighbors are review fixtures only.',
+    'The ground levels rest on the Geoscience Australia 5 m lidar elevation model (CC BY 4.0), read on 2026-12-25; until then the gaol stood on one level taken from the Terrarium elevation, 2.6 m too low at the gate and 3.7 m too low at the cell blocks. With 5 m cells the model fixes the levels of the yards to a few decimetres. Steps, thresholds, footings and the exact foot of the walls are estimates.',
   ],
 };

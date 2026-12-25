@@ -4,12 +4,12 @@
   "inputHash": "sha256:0233cecdb30504709d2a01dcd6833a1255cb55caa1d905d1bc211715347d6e8a",
   "sourceHash": "sha256:0a93e68e70114f896396d6583f53a1280c8ec4f4d26440456f113587f82c416d",
   "runtimeHash": "sha256:9f3c3eaad05049218cee805369185971ffe03e76126c6435a616c342be049aac",
-  "placementHash": "sha256:1d3f40429d228f31346fc534bc9a8a3176b512cbf1b700d794dce9fea9f8aa14",
+  "placementHash": "sha256:c174fb5f0fbef26d251c6e3bed3f134e9a1d0a85854b4b222400c870132ff53b",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "b19-shanghai-tower",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,9 +17,11 @@
     "status": "preview",
     "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 7.39,
-    "groundAtAnchor": 7.97,
-    "siteGrades": [],
+    "baseElevation": 3,
+    "groundAtAnchor": 3,
+    "siteGrades": [
+      "Shanghai Tower, Jin Mao Tower and World Financial Center, Century Avenue to Dongchang Road"
+    ],
     "planM2": 7567,
     "footprint": {
       "mappedIdentity": null,
@@ -99,25 +101,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 3.8,
-      "gapP95": 16.55,
-      "gapMax": 18.39,
-      "zeroMin": -4.59,
-      "zeroP50": -3.05,
-      "zeroMax": 7.17,
-      "floatingRimShare": 0.56
+      "gapP50": -2.5,
+      "gapP95": 12.4,
+      "gapMax": 12.42,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0.33
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 7.39,
-      "groundAtAnchor": 7.62,
-      "gapP50": 3.89,
-      "gapMax": 17.74,
-      "zeroMin": -4.61,
-      "zeroP50": -2.25,
-      "zeroMax": 6.88,
-      "floatingRimShare": 0.6
+      "baseElevation": 3,
+      "groundAtAnchor": 3,
+      "gapP50": -2.5,
+      "gapMax": 12.42,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0.22,
+      "floatingRimShare": 0.33
     }
   },
-  "notes": "The tower stands on its mapped outline (way 165792123, 6,583 m2); it goes with the seven stacked parts of the map, and the lower podium building in the north and west (way 967281057), which the model does not show, stays. The model reaches past the outline by up to 10 m in the northwest and south: that is the bulging glass skin, whose edge ends 12.2 m above the base and makes a part of the red dots. minLevel only sets from which map level the tower is shown. Pending for the ground: the open terrain falls from 11.7 m in the south to 1 m in the north through a level city block. The base at 7.39 m, with a foundation of 2.5 m, therefore hangs about 4 m in the air along the northeast side, and its south side is covered by up to 4.6 m, an entrance storey. The regional terrain shows the same. The bare-ground model GEDTM30 has a level 2.6 to 3.1 m. The site needs level ground at one height and the base set to it."
+  "notes": "The base ring lies on the mapped outline (way 165792123); it goes with the seven stacked parts of the map, and the lower mapped podium in the north and west, which the model does not show, stays. No street crosses the plan. The tower stood at 7.4 m on a hill of the elevation data, 4.6 m deep in the south and up to 7 m above the ground in the northeast. A site grade from laser heights now makes the block between Century Avenue and Dongchang Road level, with 3.0 m under the tower on both terrains; the model zero stands there and the base goes 2.5 m deep all round. The red dots, a third of the rim, are not a floating wall: there the glass skin bulges up to 10 m past the base, with its lower edge 12.2 m above the ground, as the model is built. Jin Mao Tower and the World Financial Center stand on the same grade, and the streets around are drawn at 2 to 3 m, as the laser reads them. minLevel only sets from which map level the tower is shown."
 }

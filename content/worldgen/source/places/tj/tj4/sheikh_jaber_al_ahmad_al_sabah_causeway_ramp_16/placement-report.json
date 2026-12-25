@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_16",
-  "inputHash": "sha256:25d2e845f8bb33f35f7066b2ac56b4d559a1afa3b9a8310a6fbf2b1fe43cc3aa",
-  "sourceHash": "sha256:89990a6fc6f1ed5413c04d40e4096a41df1e5e8706fb2c059ec3c2ba4a48bc09",
-  "runtimeHash": "sha256:02bee9fc577346b49f90fbca36183b01dd4916f3b101fa12846edae07d5573b4",
-  "placementHash": "sha256:72094d14c0c32e42ca439c6543eeb6a1183417e51bfc7c7c5c3113fcfd71d5dd",
+  "inputHash": "sha256:623e2460d8cdbd01ed5d391631af1aed415d99a0669aa363de12585378688cb8",
+  "sourceHash": "sha256:e0928be532d63cca817aa2cada4e6fc9dde1ecef44fead9deb021ed02f390755",
+  "runtimeHash": "sha256:52b857d7a9e0e4aa87e4a3f85738047b0a7354c17e5c78fee24d27404c139308",
+  "placementHash": "sha256:493ce018e5c578ea550d55e1a2de3ef72349140d773d234cb549c751e7ed8984",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.16",
     "title": "Sheikh Jaber Causeway · Causeway interchange ramp 16",
@@ -66,7 +66,7 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: ICESat-2 laser passes (ATL03) hit this link at 12.1 to 12.2 m near its island end; the small rise to viaduct 16 is an estimate. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
@@ -81,9 +81,12 @@
     "datum": "sea-level",
     "heading": -105.7,
     "baseElevation": 0,
-    "groundAtAnchor": 0.08,
-    "siteGrades": [],
-    "planM2": 534,
+    "groundAtAnchor": 3.8,
+    "siteGrades": [
+      "Sheikh Jaber Causeway north island southern bridge end, fine ground",
+      "Sheikh Jaber Causeway north island motorway embankment and slip roads"
+    ],
+    "planM2": 603,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0,
@@ -110,25 +113,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 1.95,
-      "gapP95": 6.02,
-      "gapMax": 6.14,
-      "zeroMin": -0.08,
-      "zeroP50": -0.08,
-      "zeroMax": -0.08,
-      "floatingRimShare": 0.7
+      "gapP50": 6.68,
+      "gapP95": 6.83,
+      "gapMax": 6.83,
+      "zeroMin": -11.91,
+      "zeroP50": -3.8,
+      "zeroMax": -3.8,
+      "floatingRimShare": 0.79
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": 2.03,
-      "gapMax": 6.22,
-      "zeroMin": 0,
-      "zeroP50": 0,
-      "zeroMax": 0,
-      "floatingRimShare": 0.71
+      "groundAtAnchor": 3.8,
+      "gapP50": 6.68,
+      "gapMax": 6.83,
+      "zeroMin": -11.91,
+      "zeroP50": -3.8,
+      "zeroMax": -3.8,
+      "floatingRimShare": 0.79
     }
   },
-  "notes": "Plan opened: the link on the west side of main_16 rises from 0.23 m, over ground of 0.08 m, to 8.08 m, where it joins that deck 0.11 to 0.13 m lower, without a gap. It lies on its mapped way within 0.03 m, and the mapped link road carries on beyond the low end. One pier, 1.2 m in the ground. The shore is south of the piece, and no road crosses under it."
+  "notes": "Plan opened: way 693939830, 0.03 m off. The island end at 12.01 m rests on the bank, where slip road 687403784 arrives; the other end at 12.28 m lies 0.06 m under the southbound deck of viaduct 16. The red rim ends 10 to 15 m before the island end, where the made ground takes the deck. One pier, 5 m in the ground."
 }

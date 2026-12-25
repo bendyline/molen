@@ -23,7 +23,7 @@ import {
 
 export const surfaces = {
   wall: { graph: 'stone_limestone', slot: 'wall', roughness: 0.88, metallic: 0 },
-  base: { graph: 'stone_limestone_weathered', slot: 'foundation', roughness: 0.92, metallic: 0 },
+  base: { graph: 'stone_limestone', slot: 'foundation', roughness: 0.92, metallic: 0 },
   dome: { graph: 'stucco', slot: 'roof', roughness: 0.86, metallic: 0 },
   trim: { graph: 'stone_limestone', slot: 'trim', roughness: 0.85, metallic: 0 },
   tile: { graph: 'tile_glazed', slot: 'trim', roughness: 0.55, metallic: 0 },
@@ -39,7 +39,7 @@ export const surfaces = {
 };
 const stone = rgb('d9c5a2'),
   pale = rgb('e2d2b4'),
-  dark = rgb('ab8a62'),
+  dark = rgb('b8966c'),
   grey = rgb('b5a88f'),
   white = rgb('e6dcca'),
   panel = rgb('bdb096'),
@@ -148,7 +148,7 @@ function merlons(out, F, length, y, h, pitch, level) {
   const n = Math.round(length / pitch);
   for (let i = 0; i < n; i++) {
     const u = ((i + 0.5) * length) / n;
-    fbox(out, 'trim', F, u - pitch * 0.32, u + pitch * 0.32, y, y + h, -0.2, 0, pale);
+    fbox(out, 'trim', F, u - pitch * 0.3, u + pitch * 0.3, y, y + h, -0.1, 0, pale);
   }
 }
 
@@ -482,7 +482,9 @@ function apse(out, k, level) {
     T('base', [[FOOT, 6.9], [2.85, 6.8]], dark);
     T('wall', [[2.85, 6.7], [11.3, 6.85]], stone);
   }
-  T('dome', level > 1 ? [[11.25, 6.35], [12.6, 6.2], [14.2, 5.6], [15.8, 4.35], [17, 2.6], [17.6, 1], [17.75, 0]] : level ? [[11.25, 6.35], [13.4, 6], [15.8, 4.35], [17.75, 0]] : [[11.3, 6.6], [14.4, 5.5], [17.7, 0]], white);
+  // The half dome turns on into the wall behind it, so that no slit stays open between them.
+  const half = level > 1 ? [[11.25, 6.35], [12.6, 6.2], [14.2, 5.6], [15.8, 4.35], [17, 2.6], [17.6, 1], [17.75, 0]] : level ? [[11.25, 6.35], [13.4, 6], [15.8, 4.35], [17.75, 0]] : [[11.3, 6.6], [14.4, 5.5], [17.7, 0]];
+  turned(out, 'dome', center, half, level > 1 ? 40 : level ? 14 : 8, white, dir - Math.PI, dir + Math.PI);
   if (!level) return;
   if (level > 1) palmettes(out, center, 6.9, 11.25, 1, 34, from, to);
   for (const g of [-0.92, 0, 0.92])
@@ -603,6 +605,6 @@ function build(out, level) {
   dome(out, level);
   sacristy(out, level);
 }
-export const buildMaster = outward((out) => build(out, 2), { maxTriangles: 23000 });
+export const buildMaster = outward((out) => build(out, 2), { maxTriangles: 23600 });
 export const buildDistrict = outward((out) => build(out, 1), { maxTriangles: 3940 });
 export const buildSkyline = outward((out) => build(out, 0), { maxTriangles: 990 });

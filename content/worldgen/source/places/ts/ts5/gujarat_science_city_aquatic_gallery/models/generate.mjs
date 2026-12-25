@@ -9,7 +9,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import { structureAssetPathFromSource } from '../../../../../../../../packages/worldgen/scripts/structure-asset-paths.mjs';
 import {
@@ -36,6 +39,7 @@ function meshFor(build, label, cap) {
   const authoring = createArchitecturalSurfaceAuthoring(surfaces);
   build(authoring.wrap(builder));
   const mesh = builder.finalize();
+  if (label === 'master') smoothMeshNormals(mesh, ['wall', 'roof'], 12);
   validateAuthoredMesh(mesh, `${id}/${label}`);
   assert(
     mesh.triangleCount > 0 && mesh.triangleCount <= cap,
@@ -98,12 +102,11 @@ await emit('spec.json', {
   sharedSurfaces: materials.flatMap((mat) => (mat.sharedSurface ? [mat.sharedSurface] : [])),
   referencePages: rights.references.map((entry) => entry.url),
   geographicProposal: {
-    status: 'draft',
+    status: frame.status ?? 'draft',
     anchor: frame.anchor,
     heading: frame.heading,
     groundModelY: frame.reviewGradeModelY ?? 0,
     source: frame.sourceUrl,
-    orientationPolicy: 'approximate-visualization',
     note: frame.note,
   },
   fidelityTarget: 'medium-fi',

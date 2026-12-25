@@ -6,38 +6,43 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 74.180309,
-    "latitude": 32.1587
+    "longitude": 74.1803663,
+    "latitude": 32.1586766
   },
-  "visualBrief": "A narrow red-brick clock tower with a tall dark base, four circular pale dials, stacked white mouldings, and a small finial.",
+  "visualBrief": "A slender eight-sided tower of red brick in six storeys with dark ledges, pointed blind arches on every side, four clock dials and a plastered spire with eight curled leaves and a ball.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named tower point locates the four-faced shaft. Relative placement in the intersection is a draft. Local Z is an illustrative face until surveyed."
+    "front": "+Z looks west: the side with the door.",
+    "origin": "Middle of the tower, street level at zero"
   },
   "sourceFacts": {
-    "constructionEra": "Early twentieth century",
+    "opened": 1901,
     "clockFaces": 4
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://jrap.neduet.edu.pk/arch-journal/JRAP_2013%28FirstIssue%29/JRAP-2013%28FirstIssue%29.pdf#page=32",
-    "https://en.wikipedia.org/wiki/Clock_Tower%2C_Gujranwala",
+    "https://www.openstreetmap.org/way/1510260999",
+    "https://en.wikipedia.org/wiki/Clock_Tower,_Gujranwala",
     "https://www.dawn.com/news/1991446/gujranwala-clock-tower-being-revamped",
-    "https://commons.wikimedia.org/wiki/File:Clock_Tower_and_Temple_view2.jpg"
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower,_Hafizabad_road_side,_Gujranwala.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_view07,_Clock_Tower_road_between_Circular_road_%26_link_Hafizabad_road,_Gujranwala..jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_view08,_Gurunank-pura_road_begin,_Gujranwala..jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_view10,_Clock_Tower_entry_gate,_link_Hafizabad_road,_Gujranwala..jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_and_Temple_view9.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_and_Temple_view5.jpg",
+    "https://commons.wikimedia.org/wiki/File:Clock_Tower_and_Temple_view4.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      74.180309,
-      32.1587
+      74.1803663,
+      32.1586766
     ],
-    "heading": 0,
+    "heading": -1.632,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/Clock_Tower%2C_Gujranwala",
+    "source": "https://www.openstreetmap.org/way/1510260999",
     "sourceDocument": "site-reference.json",
-    "note": "The named tower point locates the four-faced shaft. Relative placement in the intersection is a draft. Local Z is an illustrative face until surveyed. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Position from the outline of OpenStreetMap way 1510260999 (man_made=tower, name Ghanta Ghar). The turn comes from photographs taken along Ghanta Ghar Road and Mayor Aslam Butt Road."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -45,29 +50,42 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "brick": {
-        "graph": "brick_longformat",
+      "wall": {
+        "graph": "brick",
         "slot": "wall",
-        "roughness": 0.87,
+        "roughness": 0.92,
         "metallic": 0
       },
-      "plaster": {
-        "graph": "plaster_lime",
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "concrete_plain",
         "slot": "trim",
         "roughness": 0.9,
         "metallic": 0
       },
-      "stone": {
-        "graph": "stone_limestone",
-        "slot": "foundation",
-        "roughness": 0.86,
+      "dial": {
+        "localRef": "palette:#ffffff",
+        "name": "Clock glass, dark openings and window frames",
+        "slot": "window",
+        "roughness": 0.6,
         "metallic": 0
       },
-      "iron": {
-        "graph": "metal_painted",
-        "slot": "trim",
-        "roughness": 0.74,
-        "metallic": 0.15
+      "door": {
+        "graph": "wood_vertical",
+        "slot": "door",
+        "roughness": 0.9,
+        "metallic": 0
+      },
+      "base": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.93,
+        "metallic": 0
       }
     },
     "authoredLevels": {
@@ -75,128 +93,147 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "brick": {
-            "graph": "brick_longformat",
+          "wall": {
+            "graph": "brick",
             "slot": "wall",
-            "roughness": 0.87,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "plaster": {
-            "graph": "plaster_lime",
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "concrete_plain",
             "slot": "trim",
             "roughness": 0.9,
             "metallic": 0
           },
-          "stone": {
-            "graph": "stone_limestone",
-            "slot": "foundation",
-            "roughness": 0.86,
+          "dial": {
+            "localRef": "palette:#ffffff",
+            "name": "Clock glass, dark openings and window frames",
+            "slot": "window",
+            "roughness": 0.6,
             "metallic": 0
           },
-          "iron": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "roughness": 0.74,
-            "metallic": 0.15
+          "door": {
+            "graph": "wood_vertical",
+            "slot": "door",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "base": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.93,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The model shows the tower as photographed in 2014. The renovation and the new compound of 2026 are not shown, because no open photograph of them was found.",
+    "Shape and proportions are solved from four photographs; the scale rests on the brick courses and the mapped outline and may be off by 5 percent. OpenStreetMap gives a height of 31 m, which fits neither.",
+    "Letters of the name plate and the numerals of the dials are simplified."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "whole-tower-from-the-northwest",
       "position": [
-        16,
-        15,
-        22
+        17,
+        1.8,
+        33
       ],
       "lookAt": [
         0,
-        8.8,
+        13.2,
         0
       ],
-      "fov": 45
+      "fov": 48
     },
     {
-      "name": "reverse-overview",
+      "name": "door-and-lower-arches",
       "position": [
-        -15,
-        15,
-        -20
+        5,
+        1.7,
+        9
       ],
       "lookAt": [
         0,
-        8.8,
+        3.4,
         0
       ],
-      "fov": 45
+      "fov": 62
     },
     {
-      "name": "close-detail",
+      "name": "clock-storey-and-spire",
       "position": [
-        8.8,
-        7.6,
-        13
+        9,
+        20,
+        11
       ],
       "lookAt": [
         0,
-        10,
+        22,
         0
       ],
-      "fov": 45
+      "fov": 48
     }
   ],
   "size": [
-    4.099999904632568,
-    18.540000915527344,
-    4.099999904632568
+    4.496319055557251,
+    28.1299991607666,
+    4.506319046020508
   ],
   "actualBounds": {
     "min": [
-      -2.049999952316284,
-      0,
-      -2.049999952316284
+      -2.43631911277771,
+      -1.5,
+      -2.43631911277771
     ],
     "max": [
-      2.049999952316284,
-      18.540000915527344,
-      2.049999952316284
+      2.059999942779541,
+      26.6299991607666,
+      2.069999933242798
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.brick_longformat",
+      "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.plaster_lime",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "slot": "door",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 1024,
-    "vertices": 1736,
-    "materials": 4,
-    "bytes": 77668,
-    "sha256": "sha256:0481231b95b8a25037f916fdb2c68accdf81ffc1489a2ce57e35c33da29538e5"
+    "triangles": 15852,
+    "vertices": 47556,
+    "materials": 6,
+    "bytes": 1905968,
+    "sha256": "sha256:5a719ff9c78e6a4705ca0604303fccb45bd16d011cc78755fbffafb148e0b908"
   }
 }

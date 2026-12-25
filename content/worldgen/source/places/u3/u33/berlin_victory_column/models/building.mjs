@@ -253,7 +253,7 @@ const shaft = (y) => 2.87 - ((y - FOOT) * 0.42) / (4 * DRUM);
 function column(out, detail) {
   const O = [0, 0],
     n = pick(detail, 8, 12, 24, 60);
-  turn(out, 'stone', O, detail > 1 ? [[3.75, 17.8], [3.75, 18.6], [3.5, 18.7], [3.55, 19], [3.5, 19.3], [3.15, 19.5], [3.05, 20], [3.1, 20.3], [3.1, FOOT]] : [[3.7, 17.8], [3.5, 19.2], [3.05, FOOT]], n, SAND_LIGHT);
+  turn(out, 'stone', O, detail > 1 ? [[3.75, 17.8], [3.75, 18.6], [3.5, 18.7], [3.55, 19], [3.5, 19.3], [3.15, 19.5], [3.05, 20], [3.1, 20.3], [3.1, FOOT], [2.8, FOOT]] : [[3.7, 17.8], [3.5, 19.2], [3.05, FOOT], [2.7, FOOT]], n, SAND_LIGHT);
   for (let i = 0; i < 4; i++) {
     const y = FOOT + i * DRUM,
       top = y + DRUM,

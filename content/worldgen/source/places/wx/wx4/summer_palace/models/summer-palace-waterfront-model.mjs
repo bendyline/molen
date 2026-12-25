@@ -74,8 +74,19 @@ function courtBay(out, width, depth, y, height, bays, detail, options = {}) {
     }
 }
 
-function quays(out, rings, water) {
-  for (const ring of rings) {
+/** Bank points at least 3 m apart, for the view from afar; a change of height is kept. */
+function coarseRing(ring) {
+  const kept = [];
+  for (const p of ring) {
+    const q = kept.at(-1);
+    if (!q || q[2] !== p[2] || Math.hypot(q[0] - p[0], q[1] - p[1]) >= 3) kept.push(p);
+  }
+  return kept;
+}
+
+function quays(out, rings, water, detail) {
+  for (const full of rings) {
+    const ring = detail === 0 ? coarseRing(full) : full;
     const area = ring.reduce((sum, [x, z], i) => {
       const [a, b] = ring[(i + 1) % ring.length];
       return sum + x * b - z * a;
@@ -91,31 +102,118 @@ function quays(out, rings, water) {
         [a, Math.max(water + 0.025, h), b],
         [x, Math.max(water + 0.025, y), z],
       ];
-      face(out, 'stone', points, granite, [(z - b) * direction, 0, (a - x) * direction]);
+      const toWater = [(z - b) * direction, 0, (a - x) * direction];
+      face(out, 'stone', points, granite, toWater);
+      if (detail < 1 || y !== h) continue;
+      // The wall is a course 0.42 m thick, with its coping and the side towards the bank.
+      const reach = 0.42 / Math.hypot(a - x, b - z);
+      const back = (px, py, pz) => [px - toWater[0] * reach, py, pz - toWater[2] * reach];
+      face(out, 'stone', [[x, y, z], [a, y, b], back(a, y, b), back(x, y, z)], granite, up);
+      face(
+        out,
+        'stone',
+        [back(x, base, z), back(a, base, b), back(a, y, b), back(x, y, z)],
+        granite,
+        toWater.map((v) => -v),
+      );
     }
   }
 }
 
-function terrace(out, { path, side, width }, water, detail) {
-  for (let i = 1; i < path.length; i++) {
-    const [x, z, y] = path[i - 1];
-    const [a, b, h] = path[i];
+/** Distance from a walkway edge to the canal wall behind it, or undefined where the wall is far. */
+function wallDistance([x, z], [nx, nz], rings, limit) {
+  let nearest;
+  for (const ring of rings)
+    for (const [i, [px, pz]] of ring.entries()) {
+      const [qx, qz] = ring[(i + 1) % ring.length];
+      const [ex, ez] = [qx - px, qz - pz];
+      const turn = nx * ez - nz * ex;
+      if (Math.abs(turn) < 1e-6) continue;
+      const reach = ((px - x) * ez - (pz - z) * ex) / turn;
+      const along = ((px - x) * nz - (pz - z) * nx) / turn;
+      if (along < 0 || along > 1 || reach < 0 || reach > limit) continue;
+      nearest = Math.min(nearest ?? limit, reach);
+    }
+  return nearest;
+}
+
+/** A walkway along the canal: joints are mitred, `width` lies over the water, and the paving reaches the wall behind it. */
+function terrace(out, { path, side, width, reach: farthest = 6 }, rings, water, detail) {
+  const normals = path.slice(1).map(([a, b], i) => {
+    const [x, z] = path[i];
     const span = Math.hypot(a - x, b - z);
-    if (span < 0.4) continue;
-    const normal = [((b - z) / span) * side, (-(a - x) / span) * side];
-    const near = [x, y, z];
-    const far = [a, h, b];
-    const bank = (p) => [p[0] + normal[0] * width, p[1], p[2] + normal[1] * width];
-    face(out, 'stone', [near, far, bank(far), bank(near)], marble, up);
-    const bottom = Math.min(water - 0.4, Math.min(y, h) - 0.3);
-    face(out, 'stone', [[x, bottom, z], [a, bottom, b], far, near], granite, [
-      -normal[0],
-      0,
-      -normal[1],
-    ]);
-    if (detail < 2) continue;
-    beam(out, 'stone', near, far, 0.22, 0.15, marble);
+    return [((b - z) / span) * side, (-(a - x) / span) * side];
+  });
+  const joints = path.map((at, i) => {
+    const [before, after] = [normals[i - 1] ?? normals[i], normals[i] ?? normals[i - 1]];
+    const sum = [before[0] + after[0], before[1] + after[1]];
+    const scale = 2 / Math.max(0.5, sum[0] ** 2 + sum[1] ** 2);
+    return { at, out: [sum[0] * scale, sum[1] * scale] };
+  });
+  const pace = detail > 1 ? 1.6 : detail === 1 ? 6 : 99;
+  /** The walkway at a place along the path; whole numbers are its joints. */
+  const station = (place) => {
+    const i = Math.min(Math.floor(place), joints.length - 1);
+    const next = joints[i + 1] ?? joints[i];
+    const blend = (a, b) => a + (b - a) * (place - i);
+    const [x, z, y] = joints[i].at.map((v, n) => blend(v, next.at[n]));
+    const [nx, nz] = joints[i].out.map((v, n) => blend(v, next.out[n]));
+    const wall = wallDistance([x, z], [-nx, -nz], rings, farthest);
+    const back = wall === undefined ? 0 : wall + 0.2;
+    return {
+      place,
+      back,
+      edge: [x + nx * width, y, z + nz * width],
+      bank: [x - nx * back, y, z - nz * back],
+    };
+  };
+  const stations = [];
+  // The canal wall steps back at its corners: the paving follows each step, not a line across it.
+  const refine = (low, high, depth) => {
+    const middle = station((low.place + high.place) / 2);
+    if (depth > 0 && Math.abs(middle.back - (low.back + high.back) / 2) > 0.1) {
+      refine(low, middle, depth - 1);
+      refine(middle, high, depth - 1);
+    } else stations.push(high);
+  };
+  const add = (place) => {
+    const low = stations.at(-1);
+    if (low) refine(low, station(place), detail > 2 ? 6 : detail === 2 ? 4 : 0);
+    else stations.push(station(place));
+  };
+  for (const [i, { at }] of joints.entries()) {
+    const next = joints[i + 1]?.at ?? at;
+    const steps = Math.max(1, Math.round(Math.hypot(next[0] - at[0], next[1] - at[1]) / pace));
+    for (let k = 0; k < steps; k++) add(i + k / steps);
   }
+  const sink = (p) => [p[0], Math.min(water - 0.4, p[1] - 0.3), p[2]];
+  const wall = (p, q, normal) => face(out, 'stone', [sink(p), sink(q), q, p], granite, normal);
+  for (const [i, end] of stations.entries()) {
+    const start = stations[i - 1];
+    if (!start) continue;
+    const toWater = [start.edge[0] - start.bank[0], 0, start.edge[2] - start.bank[2]];
+    face(out, 'stone', [start.edge, end.edge, end.bank, start.bank], marble, up);
+    wall(start.edge, end.edge, toWater);
+    if (detail > 1)
+      wall(
+        start.bank,
+        end.bank,
+        toWater.map((v) => -v),
+      );
+  }
+  for (const [end, inner] of [
+    [stations[0], stations[1]],
+    [stations.at(-1), stations.at(-2)],
+  ])
+    wall(end.edge, end.bank, [end.edge[0] - inner.edge[0], 0, end.edge[2] - inner.edge[2]]);
+  if (detail < 2) return;
+  const curb = joints.map(({ at: [x, z, y], out: [nx, nz] }) => [
+    x + nx * (width - 0.12),
+    y,
+    z + nz * (width - 0.12),
+  ]);
+  for (const [i, p] of curb.slice(1).entries())
+    beam(out, 'stone', curb[i], p, 0.22, 0.15, marble);
 }
 
 function shopFacade(out, w, d, h, stories, detail) {
@@ -233,7 +331,7 @@ function marketShop(out, site, detail) {
 }
 
 function shortCrossing(out, crossing, detail) {
-  const { ends, width, deckHeights, crown, water, style, offset, openings } = crossing;
+  const { ends, width, deckHeights, crown, water, style, offset, openings, arches } = crossing;
   const first = ends[0][0];
   const last = ends[1][0];
   const length = last - first;
@@ -245,16 +343,11 @@ function shortCrossing(out, crossing, detail) {
     return deckHeights[0] * (1 - t) + deckHeights[1] * t + crown * 4 * t * (1 - t);
   };
   const invert = Math.min(water - 0.58, ...deckHeights.map((h) => h - 1.3));
-  const arches = canal
-    ? [
-        { center: -4.95, half: 1.54, rise: 1.85 },
-        { center: 0.52, half: 3.03, rise: 3.83 },
-        { center: 6.03, half: 1.51, rise: 1.85 },
-      ]
-    : openings;
+  // Canal arches are round and stand on upright jambs; pond openings are flat beams.
+  const spans = canal ? arches : openings;
   const strips = [];
   let edge = first;
-  for (const arch of arches) {
+  for (const arch of spans) {
     const left = arch.center - arch.half;
     const right = arch.center + arch.half;
     strips.push({ left: edge, right: left }, { left, right, arch });
@@ -269,7 +362,8 @@ function shortCrossing(out, crossing, detail) {
       const x =
         arch && canal ? arch.center - arch.half * Math.cos(theta) : left + (right - left) * t;
       const top = deck(x);
-      const bottom = canal ? water - 0.18 + (arch?.rise ?? 0) * Math.sin(theta) : top - 0.44;
+      const spring = water - 0.18 + (arch?.jamb ?? 0);
+      const bottom = canal ? spring + (arch?.half ?? 0) * Math.sin(theta) : top - 0.44;
       return {
         x,
         top,
@@ -335,7 +429,7 @@ function shortCrossing(out, crossing, detail) {
           [0, -1, 0],
         );
     }
-    if (arch && !canal) {
+    if (arch) {
       for (const [i, side] of [
         [0, 1],
         [step, -1],
@@ -374,6 +468,25 @@ function shortCrossing(out, crossing, detail) {
     }
   }
   if (!canal) fishGate(path, first + 1.1, deck(first + 1.1), width, detail);
+  for (const { from, to } of crossing.approaches ?? [])
+    bridgeApproach(path, from, to, deck(from < first ? first : last), half, invert, rail, detail);
+}
+
+/** Level masonry between the end of the deck and the ground behind the quay. */
+function bridgeApproach(out, from, to, y, half, bottom, rail, detail) {
+  box(out, 'stone', [from, bottom, -half], [to, y, half], marble);
+  if (detail < 1) return;
+  const bays = Math.max(1, Math.round((to - from) / 2.05));
+  for (const side of [-1, 1]) {
+    const z = side * (half - 0.14);
+    beam(out, 'marble', [from, y + rail, z], [to, y + rail, z], 0.125, 0.155, marble);
+    for (let i = 0; i <= bays; i++) {
+      const x = from + 0.13 + ((to - from - 0.26) * i) / bays;
+      beam(out, 'stone', [x, y, z], [x, y + rail + 0.105, z], 0.23, 0.24, marble);
+    }
+    if (detail >= 2)
+      beam(out, 'stone', [from + 0.12, y + 0.24, z], [to - 0.12, y + 0.24, z], 0.18, 0.3, marble);
+  }
 }
 
 function fishGate(out, x, y, width, detail) {
@@ -677,8 +790,8 @@ export function buildSummerPalaceMember(out, layout, level) {
       layout.crossing.water,
       false,
     );
-  if (layout.banks) quays(out, layout.banks, layout.crossing.water);
-  for (const item of layout.terraces ?? []) terrace(out, item, layout.crossing.water, detail);
+  if (layout.banks) quays(out, layout.banks, layout.crossing.water, detail);
+  for (const item of layout.terraces ?? []) terrace(out, item, layout.banks ?? [], layout.crossing.water, detail);
   if (layout.galleries) gardenGallery(out, layout.galleries, detail);
   for (const site of layout.sites) (roles[site.role] ?? hall)(out, site, detail);
 }

@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.bank_of_america_stadium",
-  "inputHash": "sha256:e1daaac637fd753f64ca9fed7682f8a8f4123c1967f61eeaeeedc55b0e211c21",
-  "sourceHash": "sha256:c1fa66fc94fdb699a122c3a4ce8ae05acc7c2ab66e7c24c9cab4a12a50bbf7a9",
-  "runtimeHash": "sha256:2b5aaa997469a9568f992221fc6897ba8f24f9fb9bfd13f18ed758e929896d93",
-  "placementHash": "sha256:92fe4135aecd3cea61dd9bc76bc3b846eec2687a33af737512e20054eed3ed99",
+  "inputHash": "sha256:d83400ecd87b63114f1a6a7192b56bef79bc6b1292fd595c8ab32dac698b193d",
+  "sourceHash": "sha256:383b7d4dbd75feb1d6527081913356230577bf99896855e0f6f7f7cbf078720d",
+  "runtimeHash": "sha256:c6d9dd2a5a6bb3dc2a7f3d1be2d37d0ace14b4a933cdc04dc7e1abe8607c0408",
+  "placementHash": "sha256:036cfaea299ff504625c13ba9985e4e84900e24fa4d0d2b1cd43089694b6703f",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "bank-of-america-stadium",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -17,27 +17,28 @@
     "status": "preview",
     "datum": "terrain",
     "heading": 0,
-    "baseElevation": 221.23,
+    "baseElevation": 214.95,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 215.62,
     "siteGrades": [],
-    "planM2": 36065,
+    "planM2": 46220,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.644,
-      "modelOutsideMapped": 0.02,
-      "centroidOffsetM": 4.8,
+      "overlapIoU": 0.796,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 3.3,
       "buildings": [
         {
           "osm": "relation/12346952",
           "id": 52776570480200,
           "areaM2": 44449,
-          "covered": 0.8
+          "covered": 1
         },
         {
           "osm": "way/1245929760",
           "id": 35185618018592,
           "areaM2": 53449,
-          "covered": 0.65
+          "covered": 0.82
         },
         {
           "osm": "relation/17917766",
@@ -46,16 +47,22 @@
           "covered": 1
         },
         {
+          "osm": "relation/17145756",
+          "id": 52776575279004,
+          "areaM2": 8883,
+          "covered": 1
+        },
+        {
           "osm": "relation/17917759",
           "id": 52776576051007,
           "areaM2": 8083,
-          "covered": 0.97
+          "covered": 1
         },
         {
           "osm": "way/1306253442",
           "id": 35185678342274,
           "areaM2": 1920,
-          "covered": 0.99
+          "covered": 1
         },
         {
           "osm": "way/1306253461",
@@ -92,12 +99,6 @@
           "id": 35185678343240,
           "areaM2": 426,
           "covered": 1
-        },
-        {
-          "osm": "way/1306253451",
-          "id": 35185678342283,
-          "areaM2": 382,
-          "covered": 1
         }
       ]
     },
@@ -112,32 +113,46 @@
         "osm": "way/512978690",
         "kind": "footway",
         "level": "ground",
-        "insideM": 41
+        "insideM": 69
+      },
+      {
+        "id": 35185281541893,
+        "osm": "way/909453061",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 11
+      },
+      {
+        "id": 35185584615433,
+        "osm": "way/1212526601",
+        "kind": "cycleway",
+        "level": "ground",
+        "insideM": 6
       }
     ],
     "roadsReplaced": 0,
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -12.02,
-      "gapP95": 16.71,
-      "gapMax": 22.73,
-      "zeroMin": 0.5,
-      "zeroP50": 1.67,
-      "zeroMax": 6.56,
-      "floatingRimShare": 0.07
+      "gapP50": -8.58,
+      "gapP95": -4.16,
+      "gapMax": -3.72,
+      "zeroMin": -5.77,
+      "zeroP50": -4.58,
+      "zeroMax": 0.28,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 223.96,
+      "baseElevation": 215.18,
       "groundAtAnchor": 215.54,
-      "gapP50": -8.81,
-      "gapMax": 25.93,
-      "zeroMin": 3.02,
-      "zeroP50": 4.31,
-      "zeroMax": 9.83,
-      "floatingRimShare": 0.08
+      "gapP50": -8.45,
+      "gapMax": -2.96,
+      "zeroMin": -5.77,
+      "zeroP50": -4.45,
+      "zeroMax": 1.04,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The bowl, the towers and the outer blocks lie on relation 12346952 and its parts (centers 4.8 m apart because the field counts as open). All of them now go, also the part that covered the field and the ring of lowest rows, which the model has below the ground; the buildings around and two small ones beside the walls stay. The entry floors are 6.2 to 6.5 m below the model's zero, at 214.9 m on the planet terrain. That fits the ground on the north and west. At the north-east and south-east gates the ground is at 220.2 to 220.6 m, so it buries the gates by 5.2 to 5.9 m, and at the south-west gate by 1.5 to 4.9 m. The ground at the reference point is 2.7 m lower on the planet terrain than on the regional one, where the first two gates are still buried by about 3 m. The entry floors there should be at about 220.5 m. The walls end 7 m or more in the ground (4 m on the regional terrain); what the fit shows as floating are two floodlight banks high up outside the wall."
+  "notes": "The model lies on the mapped stadium and its parts, overlap 0.796 because the open field and the new southwest stairs are not building in the map; all parts go once and the two small buildings beside the walls stay. The height now hangs on the level plaza at the southeast gate, 220.6 m in the survey. Before, the gates were buried by up to 5.9 m and two floodlight banks counted as floating. Now all three gate floors meet the plaza, the walls end 3.7 m below the ground, 3.0 m on the regional terrain, and nothing floats. A footway to the southwest gate runs under the stairs."
 }

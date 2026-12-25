@@ -241,16 +241,16 @@ function terrace(out, detail) {
   const n = detail ? 43 : 22;
   const angles = Array.from({ length: n + 1 }, (_, i) => GATE + (i * (360 - 2 * GATE)) / n);
   const edge = Math.sqrt(21.3 ** 2 - PIT.back ** 2);
-  const arc = (from, to) =>
+  const arc = (from, to, r = 21.3) =>
     angles
       .filter((a) => a > from && a < to)
-      .map((a) => at(a, 21.3, 0))
+      .map((a) => at(a, r, 0))
       .map(([x, , z]) => [x, z]);
   const limit = (Math.asin(edge / 21.3) * 180) / Math.PI;
   ground(
     out,
     'bank',
-    [[edge, PIT.back], ...arc(limit + 0.5, 359.5 - limit), [-edge, PIT.back]],
+    [[edge, PIT.back], ...arc(limit + 0.5, 359.5 - limit, 21.55), [-edge, PIT.back]],
     TOP,
     grass,
   );

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.colombo_fort_clock_tower",
+  "inputHash": "sha256:cc422a392602d554c3a82d60f12727d8aef97f37000a43ae1ba990a42de4b706",
+  "sourceHash": "sha256:d70d1a346609ec1a45fc300235158e481a037b61ce761ea0042e881db130e6eb",
+  "runtimeHash": "sha256:6cf578f8c1a3e9a910928a5b43747fef192be8fc1534451f0f823b8d97b157fe",
+  "placementHash": "sha256:ba4f042ebddaf8362fee72b7490da0f0eb7a0b7594197ecb5d9518ab4e94ace7",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "colombo.fort.clock.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "colombo.fort.clock.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -10.3,
+    "baseElevation": 21.42,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 21.42,
+    "siteGrades": [],
+    "planM2": 56,
+    "footprint": {
+      "mappedIdentity": "way/1465741240",
+      "overlapIoU": 0.657,
+      "modelOutsideMapped": 0.34,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1465741240",
+          "id": 35185837830072,
+          "areaM2": 36,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.69,
+      "gapP95": -0.9,
+      "gapMax": -0.86,
+      "zeroMin": -0.76,
+      "zeroP50": 0.01,
+      "zeroMax": 0.84,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 19.99,
+      "groundAtAnchor": 19.99,
+      "gapP50": -1.69,
+      "gapMax": -1.32,
+      "zeroMin": -0.54,
+      "zeroP50": 0.01,
+      "zeroMax": 0.38,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stands on its mapped outline at the crossing of Chatham Street and Janadhipathi Mawatha; overlap with the small mapped outline 0.66. No road crosses the model and no mapped building is left inside it. The open terrain lies between 0.8 m above and 0.8 m below the model's street level; the foundation reaches below it along the whole rim on both terrain sources."
+}

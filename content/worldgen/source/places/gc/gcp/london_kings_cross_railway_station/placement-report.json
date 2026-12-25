@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.london_kings_cross_railway_station",
-  "inputHash": "sha256:29fa91cfbffd2e10f7ad7cdc68c98650564db5bd5d84d0f626a5ff71ad93bf21",
-  "sourceHash": "sha256:243fb45927fe51ccf98c6d1dc18ad7acd1bab563e0010b03cb187f115ccddac5",
-  "runtimeHash": "sha256:06588a21dde09525905c09c60bccc0acafbeaef6e54ad1411cf4633edbab433a",
+  "inputHash": "sha256:e0df2caaca920d9124063ec65059a75754f17ac92485b3a9467f18ddc824f508",
+  "sourceHash": "sha256:147b50ad1b8233800e3a5dd94d76b0d43fd63a482a62376d6d5010a529056a78",
+  "runtimeHash": "sha256:f9f9d4a7069eea4565f727689e5bdec066eae2533334481c7838f174096ee9fc",
   "placementHash": "sha256:908dfd9f7293cf19994df26b0244d75ae971bf39b02203bd3fd303099f3c3913",
   "entry": {
     "id": "london.kings.cross.railway.station",
@@ -178,9 +178,9 @@
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "london.kings.cross.railway.station",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -191,10 +191,10 @@
     "baseElevation": 16.12,
     "groundAtAnchor": 16.12,
     "siteGrades": [],
-    "planM2": 32459,
+    "planM2": 32461,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.931,
+      "overlapIoU": 0.932,
       "modelOutsideMapped": 0.02,
       "centroidOffsetM": 3.5,
       "buildings": [
@@ -374,25 +374,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.47,
-      "gapP95": 0.59,
-      "gapMax": 0.78,
+      "gapP50": -1.5,
+      "gapP95": -0.31,
+      "gapMax": -0.15,
       "zeroMin": -1.6,
       "zeroP50": -0.49,
       "zeroMax": 0.78,
-      "floatingRimShare": 0.12
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 16.37,
       "groundAtAnchor": 16.37,
-      "gapP50": -0.29,
-      "gapMax": 1.05,
+      "gapP50": -1.21,
+      "gapMax": 0.07,
       "zeroMin": -1.75,
       "zeroP50": -0.33,
       "zeroMax": 1.05,
-      "floatingRimShare": 0.16
+      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped station, way/260720558 (33,397 m2), its suburban shed roof and the mapped parts of the concourse now go; the model covers them. Overlap 0.93, centers 3.5 m apart. The sheds, the concourse and the clock front lie on their outlines; the mapped building reaches 3 to 5 m further north than the train sheds of the model. The curved hotel south-west of the concourse (way/46821177) stays, as it should: 26% of it lies under the edge of the concourse roof. The tracks run into the sheds through their open north end. South, east and west sides end 0.05 m or more in the ground. Pending for the north end: the floor there ends at the zero level and the ground is 0.36 to 0.78 m lower for about 70 m along the shed ends and 30 m down the north-west side (up to 1.05 m on the regional terrain), so the edge of the platforms floats where the tracks come in. An apron or skirt about 1.3 m deep along that edge would mend it."
+  "notes": "Thirty mapped parts of the station give way to the model, the same on the far level and on the near one: the main outline (way/260720558) with the sheds, ranges and the western concourse. Overlap 0.93, centers 3.5 m apart. The station stands on the reference point in front of the clock facade at 16.1 m; the tracks and the yard at the north end lie 0.7 m lower (15.4 m surveyed), so the west, north and east edges had shown a gap of up to 0.78 m on the planet terrain and 1.05 m on the regional one. A closed skirt now goes 2 m below the floor along these three sides; the largest gap left is 0.11 m under one corner of the regional terrain. The tracks and footways into the station stay mapped. The River Fleet, which runs in a sewer under Euston Road, was drawn as open water before the facade; a water entry now keeps its covered part hidden."
 }

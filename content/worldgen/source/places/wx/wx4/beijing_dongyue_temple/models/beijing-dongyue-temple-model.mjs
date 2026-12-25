@@ -8,12 +8,17 @@ import {
 } from '../../../../../../../../packages/worldgen/scripts/heritage-tower-detail-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { dongyueEntranceTower, dongyueHipRoof } from './entrance-towers.mjs';
+import {
+  dongyueDrumTower,
+  dongyueHipRoof,
+  dongyuePaifang,
+  dongyueStelePavilion,
+} from './entrance-towers.mjs';
 
 const read = (name) => JSON.parse(readFileSync(new URL('../' + name, import.meta.url)));
 const plan = read('plan-controls.json');
 const map = read('map-frame.json');
-const terrain = read('terrain-grid.json');
+const levels = read('site-levels.json');
 const { towers } = read('entrance-tower-controls.json');
 const arch = read('archway-controls.json');
 const { ranges, minorEaves, minorRise, gatePassage } = plan.section;
@@ -32,28 +37,17 @@ const color = Object.fromEntries(
     dark: '49342b',
     sill: 'aaa196',
     stone: '898a80',
-    green: '47694e',
+    tile: '8b887c',
     blue: '436274',
     teal: '2d6767',
-    gold: 'b29150',
     haunch: 'aa814b',
-    ochre: 'bf994e',
     paving: 'a9a498',
   }).map(([key, value]) => [key, rgb(value)]),
 );
 const mix = (a, b, t) => a + t * (b - a);
 
-function ground([x, z]) {
-  const u = (x - terrain.origin[0]) / terrain.stepMeters;
-  const v = (z - terrain.origin[1]) / terrain.stepMeters;
-  const a = Math.floor(u),
-    b = Math.floor(v),
-    h = terrain.heightsMeters;
-  return (
-    mix(mix(h[b][a], h[b][a + 1], u - a), mix(h[b + 1][a], h[b + 1][a + 1], u - a), v - b) -
-    terrain.modelDatumElevationMeters
-  );
-}
+/** All courts lie on one level; site-levels.json says why the open elevation data are not followed. */
+const court = levels.courtMeters;
 
 const point = (p, y) => [p[0], y, p[1]];
 const area = (ring) =>
@@ -79,7 +73,7 @@ function roofCap(ring) {
       () => 0,
       [0, 1, 0],
       (p) => p,
-      color.green,
+      color.tile,
     )
   )
     throw Error('Temple footprint could not be triangulated');
@@ -119,10 +113,15 @@ for (const [way, points] of measured) {
 for (const hall of halls) {
   hall.ring = outward(hall.ring);
   hall.cap = roofCap(hall.ring);
-  hall.floor = hall.ring.map(ground).sort((a, b) => a - b)[Math.floor(hall.ring.length / 2)] + 0.4;
+  hall.floor ??= levels.courtMeters + levels.plinthMeters;
 }
 
-function hip(out, { width, depth, eave, rise, gable }, detailed, tint = color.green) {
+/** Gray tiles; the halls on the axis have green glazed ridges and eaves. */
+const finishes = {
+  plain: { tile: 'grey', edge: 'grey' },
+  trimmed: { tile: 'grey', crest: 'green', edge: 'green' },
+};
+function hip(out, { width, depth, eave, rise, finish = 'plain' }, detailed, tint = color.tile) {
   if (detailed >= 0) {
     const longitudinal = depth > width;
     const frame = longitudinal ? transform(out, Math.PI / 2) : out;
@@ -133,6 +132,7 @@ function hip(out, { width, depth, eave, rise, gable }, detailed, tint = color.gr
         depth: longitudinal ? width : depth,
         eave,
         rise,
+        ...finishes[finish],
       },
       detailed,
     );
@@ -171,7 +171,7 @@ function hip(out, { width, depth, eave, rise, gable }, detailed, tint = color.gr
   }
 }
 
-function edgeWall(out, a, b, floorAt, eaves, hasGap, lod) {
+function edgeWall(out, a, b, floor, eaves, hasGap, lod) {
   const splits = hasGap
     ? gatePassage
         .map((x) => (x - a[0]) / (b[0] - a[0]))
@@ -184,23 +184,23 @@ function edgeWall(out, a, b, floorAt, eaves, hasGap, lod) {
       q = cut[i];
     const x = (p[0] + q[0]) / 2;
     const pass = hasGap && x >= gatePassage[0] && x <= gatePassage[1];
-    const low = (v) => Math.min(ground(v) - 0.68, floorAt(v) - 0.13);
+    const low = court - levels.footingMeters;
     if (!pass && lod > 0)
       face(
         out,
         'stone',
-        [point(q, low(q)), point(p, low(p)), point(p, floorAt(p)), point(q, floorAt(q))],
+        [point(q, low), point(p, low), point(p, floor), point(q, floor)],
         color.stone,
       );
-    const base = (v) => (pass ? floorAt(v) + 3.75 : lod > 0 ? floorAt(v) : low(v));
+    const base = pass ? floor + 3.75 : lod > 0 ? floor : low;
     face(
       out,
       'wall',
       [
-        point(q, base(q)),
-        point(p, base(p)),
-        point(p, floorAt(p) + eaves),
-        point(q, floorAt(q) + eaves),
+        point(q, base),
+        point(p, base),
+        point(p, floor + eaves),
+        point(q, floor + eaves),
       ],
       color.red,
     );
@@ -295,48 +295,34 @@ function courtSide(a, b, style) {
   return Math.abs(x) < 39 || z < -89;
 }
 
-function floorAt(hall, [, z]) {
-  const profile = hall.floorProfile;
-  if (!profile) return hall.floor;
-  const after = profile.findIndex(([v]) => v > z);
-  if (after < 0) return profile.at(-1)[1];
-  if (after === 0) return profile[0][1];
-  const [a, floorA] = profile[after - 1],
-    [b, floorB] = profile[after];
-  return mix(floorA, floorB, (z - a) / (b - a));
-}
-
 function buildHall(out, hall, lod) {
-  const { ring, roofs, portico } = hall;
-  const floor = (p) => floorAt(hall, p);
-  const eave = (p) => floor(p) + hall.eaves;
+  const { ring, roofs, portico, floor } = hall;
+  const eave = floor + hall.eaves;
   forEdges(ring, (a, b) => {
     const x1 = Math.min(a[0], b[0]),
       x2 = Math.max(a[0], b[0]);
     const gap =
       portico === 'gate' && x1 < gatePassage[1] && x2 > gatePassage[0] && Math.abs(a[1] - b[1]) < 1;
     edgeWall(out, a, b, floor, hall.eaves, gap, lod);
-    const mid = at(a, b, 0.5);
     if ((lod > 1 || (lod === 1 && portico === 'south')) && courtSide(a, b, portico))
-      bayLine(out, a, b, floor(mid), eave(mid), lod, gap);
+      bayLine(out, a, b, floor, eave, lod, gap);
   });
   for (const f of hall.cap)
     triangle(
       out,
       'roof',
-      f.map((p) => point(p, eave(p))),
-      color.green,
+      f.map((p) => point(p, eave)),
+      color.tile,
     );
   for (const roof of roofs) {
     const { x, z, width, depth } = roof;
-    const center = [x, z];
-    const y = floor(center) + (roof.eave ?? hall.eaves + 0.12);
+    const y = floor + (roof.eave ?? hall.eaves + 0.12);
     const rise = roof.rise ?? hall.rise;
     const building = transform(out, roof.angle ?? 0, [x, 0, z]);
-    if (roof.eave && y > eave(center) + 0.65) {
+    if (roof.eave && y > eave + 0.65) {
       const w = width / 2 - 0.93,
         d = depth / 2 - 0.97;
-      box(building, 'wall', [-w, eave(center) - 0.47, -d], [w, y - 0.08, d], color.red);
+      box(building, 'wall', [-w, eave - 0.47, -d], [w, y - 0.08, d], color.red);
       if (lod > 0)
         box(
           building,
@@ -347,70 +333,17 @@ function buildHall(out, hall, lod) {
         );
     }
     const detail = lod === 0 ? -1 : roof.eave ? lod - 1 : lod - 2;
-    hip(building, { width, depth, eave: y, rise, gable: roof.gable }, detail);
+    hip(building, { width, depth, eave: y, rise, finish: roof.eave ? 'trimmed' : 'plain' }, detail);
   }
 }
 
 function archway(out, lod) {
   const [x, z] = arch.center;
-  const floor = ground(arch.center) - 0.14;
-  const frame = transform(out, 0, [x, floor, z]);
-  const outer = arch.widthMeters / 2;
-  const h = arch.riseMeters;
-  const depth = arch.depthMeters;
-  const columns = [-8.42, -3.25, 3.25, 8.42];
-  for (const [i, c] of columns.entries()) {
-    const inner = i === 1 || i === 2;
-    const top = h * (inner ? 0.82 : 0.65);
-    const base = Math.min(-0.65, ground([x + c, z]) - floor - 0.63);
-    box(frame, 'stone', [c - 0.7, base, -0.75], [c + 0.7, 0.78, 0.75], color.sill);
-    box(frame, 'wall', [c - 0.42, 0.78, -0.55], [c + 0.42, top + 0.46, 0.55], color.ochre);
-    if (lod > 0)
-      box(frame, 'trim', [c - 0.64, top - 0.68, -0.76], [c + 0.64, top - 0.47, 0.76], color.gold);
-    hip(
-      transform(frame, 0, [c, 0, 0]),
-      {
-        width: inner ? 2.83 : (outer - c * Math.sign(c)) * 2,
-        depth: 2.83,
-        eave: top + 0.45,
-        rise: 1.16,
-      },
-      lod - 2,
-    );
-  }
-  for (const [a, b] of [
-    [-8.42, -3.25],
-    [-3.25, 3.25],
-    [3.25, 8.42],
-  ]) {
-    const middle = (a + b) / 2;
-    const center = middle === 0;
-    const y = h * (center ? 0.84 : 0.63);
-    box(frame, 'wall', [a, y - 1.44, -0.71], [b, y + 0.06, 0.71], color.haunch);
-    if (lod > 0) box(frame, 'trim', [a, y - 0.29, -0.83], [b, y - 0.11, 0.83], color.teal);
-    if (lod > 1)
-      box(
-        frame,
-        'trim',
-        [middle - 0.77, y - 1.06, -0.82],
-        [middle + 0.77, y - 0.45, 0.82],
-        color.gold,
-      );
-    hip(
-      transform(frame, 0, [middle, 0, 0]),
-      {
-        width: b - a + 1.53,
-        depth: center ? depth : depth * 0.8,
-        eave: y,
-        rise: center ? h - y - 0.18 : 1.38,
-      },
-      center ? lod - 1 : lod - 2,
-    );
-  }
+  dongyuePaifang(transform(out, 0, [x, arch.floorMeters, z]), arch, lod);
 }
 
 function steppedApproach(out, x, z, width, top, count) {
-  const low = Math.min(top - 0.12, ground([x, z + count * 0.46]) - 0.1);
+  const low = Math.min(top - 0.12, court - 0.1);
   for (let i = 0; i < count; i++)
     box(
       out,
@@ -424,12 +357,37 @@ function steppedApproach(out, x, z, width, top, count) {
 function courtyards(out, lod) {
   const [a, b] = gatePassage;
   const gateFloor = halls[1].floor;
-  box(out, 'stone', [a, gateFloor - 0.34, 66.8], [b, gateFloor + 0.02, 82.8], color.sill);
-  if (lod < 1) return;
-  steppedApproach(out, -5.27, 82.1, 17.0, gateFloor + 0.07, 5);
-  steppedApproach(out, -3.72, 10.4, 16.1, floorAt(halls[0], [-3.72, 10.4]) + 0.04, 4);
-  if (lod < 2) return;
+  box(out, 'stone', [a, gateFloor - 0.34, 66.8], [b, gateFloor + 0.02, 82.3], color.sill);
+  // The passage has side walls and a ceiling, so the gallery behind it is not seen from inside.
+  const [low, high] = [gateFloor, gateFloor + 3.75];
+  const [north, south] = [
+    [67.3, 67.47],
+    [82.37, 82.52],
+  ];
+  const sides = [
+    [
+      [a, low, north[0]],
+      [a, high, north[0]],
+      [a, high, south[0]],
+      [a, low, south[0]],
+    ],
+    [
+      [b, low, north[1]],
+      [b, low, south[1]],
+      [b, high, south[1]],
+      [b, high, north[1]],
+    ],
+  ];
+  for (const side of sides) face(out, 'wall', side, color.red);
+  const ceiling = [
+    [a, high, north[0]],
+    [b, high, north[1]],
+    [b, high, south[1]],
+    [a, high, south[0]],
+  ];
+  face(out, 'timber', ceiling, color.dark);
   const pave = (left, right, near, far, offset, tint) => {
+    const y = court + offset;
     const corners = [
       [left, near],
       [left, far],
@@ -439,19 +397,25 @@ function courtyards(out, lod) {
     face(
       out,
       'stone',
-      corners.map((p) => point(p, ground(p) + offset)),
+      corners.map((p) => point(p, y)),
       tint,
     );
   };
-  for (let z = 13; z < 67; z += 3) {
+  if (lod < 3) pave(-32, 28, 13, 67, 0.086, color.stone);
+  if (lod < 1) return;
+  // A causeway leads from the gate hall over the court to the terrace of Daizong Hall, all on one height.
+  box(out, 'stone', [-17, court - 0.3, 10.4], [9.6, halls[0].floor, 22], color.sill);
+  box(out, 'stone', [-5.82, court - 0.3, 22], [0.18, gateFloor, 66.8], color.paving);
+  box(out, 'stone', [-18.2, court - 1.1, 82.3], [7.6, gateFloor, 84.1], color.sill);
+  steppedApproach(out, -5.32, 84.1, 6.2, gateFloor, 6);
+  if (lod < 2) return;
+  for (let z = 13; lod > 2 && z < 67; z += 3)
     for (let x = -32; x < 27; x += 5) pave(x, x + 5.01, z, z + 3.01, 0.086, color.stone);
-    pave(-5.32, -0.3, z, z + 3.01, 0.15, color.paving);
-  }
   for (let i = 0; i < 7; i++)
     for (const sign of [-1, 1]) {
-      const x = -3 + sign * (10.2 + (i % 2) * 4.35),
-        z = 15.6 + Math.floor(i / 2) * 5.4;
-      const y = ground([x, z]);
+      const x = -3.5 + sign * (14.3 + (i % 2) * 4.35),
+        z = 14.5 + Math.floor(i / 2) * 4.6;
+      const y = court;
       const width = 0.62 + (i % 3) * 0.14;
       const h = 1.48 + (i % 3) * 0.29;
       box(out, 'stone', [x - 0.56, y - 0.15, z - 0.36], [x + 0.56, y + 0.35, z + 0.36], color.sill);
@@ -473,23 +437,19 @@ function courtyards(out, lod) {
     }
 }
 
-function skylineTower(out, { width, depth, floor, stonePodium }) {
+function skylineTower(out, { width, depth, floor }) {
   const half = width / 2,
     far = depth / 2;
   box(out, 'stone', [-half, floor - 0.6, -far], [half, floor + 0.48, far], color.stone);
-  if (stonePodium) {
-    box(out, 'stone', [-half, floor + 0.48, -far], [half, floor + 5.5, far], color.stone);
-  } else {
-    for (const x of [-half + 0.25, half - 0.25])
-      for (const z of [-far + 0.25, far - 0.25])
-        box(
-          out,
-          'timber',
-          [x - 0.15, floor + 0.45, z - 0.15],
-          [x + 0.15, floor + 5.51, z + 0.15],
-          color.red,
-        );
-  }
+  for (const x of [-half + 0.25, half - 0.25])
+    for (const z of [-far + 0.25, far - 0.25])
+      box(
+        out,
+        'timber',
+        [x - 0.15, floor + 0.45, z - 0.15],
+        [x + 0.15, floor + 5.51, z + 0.15],
+        color.red,
+      );
   box(
     out,
     'wall',
@@ -497,7 +457,7 @@ function skylineTower(out, { width, depth, floor, stonePodium }) {
     [half * 0.68, floor + 9.03, far * 0.68],
     color.red,
   );
-  const tint = stonePodium ? color.green : color.haunch;
+  const tint = color.haunch;
   hip(out, { width: width + 1.85, depth: depth + 1.77, eave: floor + 5.55, rise: 2.11 }, -1, tint);
   hip(
     out,
@@ -509,12 +469,11 @@ function skylineTower(out, { width, depth, floor, stonePodium }) {
 
 function build(out, lod) {
   for (const hall of halls) buildHall(out, hall, lod);
-  for (const tower of towers)
-    (lod === 0 ? skylineTower : dongyueEntranceTower)(
-      transform(out, 0, [tower.center[0], 0, tower.center[1]]),
-      tower,
-      lod,
-    );
+  for (const tower of towers) {
+    const pavilion = lod === 0 ? skylineTower : dongyueStelePavilion;
+    const draw = tower.role === 'drum-tower' ? dongyueDrumTower : pavilion;
+    draw(transform(out, tower.angle ?? 0, [tower.center[0], 0, tower.center[1]]), tower, lod);
+  }
   archway(out, lod);
   courtyards(out, lod);
 }
@@ -543,14 +502,14 @@ export const templeModel = {
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-003.PROGRESS.md',
   brief:
-    'Dongyue Temple in Beijing in 2023, with linked central halls, green tiled courtyard galleries, the distinct bell and drum towers, and the glazed paifang across Chaoyangmenwai Avenue.',
+    'Dongyue Temple in Beijing in 2023, with linked central halls, gray tiled courtyard galleries, two pavilions over imperial steles, the drum tower, and the glazed paifang south of Chaoyangmen Outer Street.',
   camera,
   lookAt,
   sunDirection: [-42, 49, 71],
   mediumFiContext: {
     scale: 1,
-    groundY: -1.6,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
+    groundY: 0,
+    terrain: { descriptor: 'site-levels.terrain.json', heightmap: 'site-levels.height.png' },
   },
   embeddedCanonicalGraphs: [
     'tile_ceramic',
@@ -562,9 +521,10 @@ export const templeModel = {
   qaCameras: [
     { name: 'main-gate-and-southern-range', position: [20, 15, 120], lookAt: [-5, 5, 73] },
     { name: 'daizong-courtyard-and-stele', position: [0, 7.5, 48], lookAt: [-4, 5.9, 4] },
-    { name: 'bell-and-drum-towers', position: [-7, 9.3, 64], lookAt: [-4.3, 5, 39] },
+    { name: 'stele-pavilions', position: [-7, 9.3, 64], lookAt: [-4.3, 5, 39] },
     { name: 'north-halls-and-galleries', position: [66, 35, -117], lookAt: [-3, 4, -64] },
-    { name: 'glazed-ming-paifang', position: [7, 12, 191], lookAt: [-6, 5.25, 156] },
+    { name: 'drum-tower', position: [-3, 2.2, 124], lookAt: [17, 4.2, 107] },
+    { name: 'glazed-ming-paifang', position: [4, 8, 228], lookAt: [-11, 4, 193.3] },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
     name: 'temple-' + reviewLod,

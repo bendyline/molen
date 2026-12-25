@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.tung_wah_hospital",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.tung_wah_hospital",
-    "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f"
+    "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c"
   },
-  "sourceHash": "sha256:70e3f1fb2b07eeab17b245f6189cad855e7efc62d9a6358c1bdb9c036defd290",
-  "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-  "fixtureHash": "sha256:32ff3d20ca2a621f1091852afd95dea2840eb12a24484c8ed56090adfe317dcf",
+  "sourceHash": "sha256:673c49a00c4c2c764f7a8e552d822fd3f3bc056006a10d4dbb93a746f683d065",
+  "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,92 +42,80 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
-      "bytes": 34360,
-      "gzipBytes": 9087,
-      "triangles": 371,
-      "cpuBytes": 29408,
-      "gpuBytes": 29408,
+      "hash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
+      "bytes": 59856,
+      "gzipBytes": 13118,
+      "triangles": 712,
+      "cpuBytes": 54888,
+      "gpuBytes": 54888,
       "errorMeters": 0.63,
       "drawCalls": 4
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
-      "bytes": 84816,
-      "gzipBytes": 19859,
-      "triangles": 1013,
-      "cpuBytes": 79844,
-      "gpuBytes": 79844,
+      "hash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
+      "bytes": 88400,
+      "gzipBytes": 19724,
+      "triangles": 1080,
+      "cpuBytes": 83448,
+      "gpuBytes": 83448,
       "errorMeters": 0.29,
       "drawCalls": 4
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:90fe019aac6adfce75290f3548f65b5245143888ce2b02edff7f1847eb66c8d1",
-      "bytes": 339956,
-      "gzipBytes": 79415,
-      "triangles": 4279,
-      "cpuBytes": 334952,
-      "gpuBytes": 334952,
+      "hash": "sha256:9cb240654801b8a8ae0c5f6b4c146a40054d1dde11a2da19626754571c4c571f",
+      "bytes": 158164,
+      "gzipBytes": 37706,
+      "triangles": 1974,
+      "cpuBytes": 153180,
+      "gpuBytes": 153180,
       "errorMeters": 0.12,
       "drawCalls": 4
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
-      "bytes": 373656,
-      "gzipBytes": 87744,
-      "triangles": 4711,
-      "cpuBytes": 368648,
-      "gpuBytes": 368648,
+      "hash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
+      "bytes": 190460,
+      "gzipBytes": 46137,
+      "triangles": 2388,
+      "cpuBytes": 185472,
+      "gpuBytes": 185472,
       "errorMeters": 0.042,
       "drawCalls": 4
     }
   ],
-  "terrainFixture": {
-    "descriptor": {
-      "path": "terrain-review.terrain.json",
-      "hash": "sha256:1029bfabf1981b7afcbef21c9e05cef628d8fa493c02fd6c4d41ae2c8072db12"
-    },
-    "heightmap": {
-      "path": "terrain-review.height.png",
-      "hash": "sha256:f6ee4a3e6e0c0ccee5199dea62e56395b93f2d1dd56d81787a0c4368085b47d1"
-    }
-  },
+  "terrainFixture": {},
   "fixtureEntities": [],
-  "context": "Source-local research hill with synthetic neighbors outside its bounds; not evidence of geographic fit.",
+  "context": "Synthetic procedural neighbors at review Y=-4.9; not evidence of geographic fit.",
   "status": "captures-pending-inspection",
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:1e4960cae7ebfa4f1aa3ecb859c282887e2d5a52f6586aa63616ba399e31edb8",
+      "hash": "sha256:ac419a938d54f2a6a1d0e296adf05aea59ef6ac6b7bee0dbd8a93decfbe0fabc",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           45.599999999999994,
-          29.377499999999998,
+          24.7,
           78.85
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -129,48 +124,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:dc38936358bb4f23b5bc6503dff17fc12f3a5cd514c3e1b38c6af7450afb966b",
+      "hash": "sha256:8a6349122435ecda84c2251d00fad7ccea8853628b3ec25a2782db847156fd2c",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           45.599999999999994,
-          29.377499999999998,
+          24.7,
           78.85
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -179,48 +171,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:6a7ffb48476068e0c1d5d7e7ac4acda617f976179ffc56cad08d5a36f3cd0b3a",
+      "hash": "sha256:cc415c3734308dcb6f4e7d047614a35091c844332533d0ad9150426ae7cf908e",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           45.599999999999994,
-          29.377499999999998,
+          24.7,
           78.85
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -229,48 +218,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:a77be87db1a4b6bd4f75bb924332507227888b63a203dbaa512491dd0b92ff94",
+      "hash": "sha256:a64362e7956d8f8bce3687ab21d5c1838119840de0c9130a2b2b7ede2271b1bf",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           45.599999999999994,
-          29.377499999999998,
+          24.7,
           78.85
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -279,48 +265,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:1b9c03ba8bde17536c07b2360cd7c5afd4193b4cc59d34f6850fe343213d11bd",
+      "hash": "sha256:0358a19f2cb2fc1d0f9d0ade125dd3e0b3edd80657862f7789b37c950db5961a",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 40023,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7322,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -329,48 +312,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b839d2675f964b3dcc89e6c0d8289afed06d5cbf6016555133e92e2f1e9f4818",
+      "hash": "sha256:d81ebdc1935aa976277cca422a613e6e252a5e037105fdb126fc80aa66afdc10",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40023,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7322,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -379,48 +359,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:94b2de4544066476526958dff97a03d8814cccb3ff2e2b3cfc1391808db2693c",
+      "hash": "sha256:aa3785d609012e4ce87f46e8bdafebd0b8482332c4b20173fdadfee229210e69",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 40023,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7322,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -429,48 +406,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:98564a15dde4dac4ce3a76e717682e0602f0e8e5f24d5766cd1c69c6d8a77d0d",
+      "hash": "sha256:a0761e26d2ee6004a55d724ef9e2af19127c95bae18c2f5ce4949c35a8ebb80f",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40023,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7322,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -479,48 +453,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:c6fd498d9fe2ebeaa76899e5b3764b95eb73485e00cf010caf49014344e4d398",
+      "hash": "sha256:5977cf51f52a40cd27ec00ead928030294d2af271d71f0cce7856e909736fbfb",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 39381,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 6954,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           184.29999999999998,
-          99.6775,
+          95,
           319.2
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -529,48 +500,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:8aa3bc803ba3d6b7bccf37135f6ccd28299d8c4bb99745464045a4843580cd77",
+      "hash": "sha256:a43f56fe38a54e9182d38403b77bc855f249fdfb8e31ede8883858d760420e59",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39381,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 6954,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           184.29999999999998,
-          99.6775,
+          95,
           319.2
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -579,48 +547,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:69fa24064474c8259d77d33654f109c91ba9120ee7c45b74d054189c719134f4",
+      "hash": "sha256:d2d01e44469b6b4860e489eb47a588f30dc9e6168a88731d098c42295a9048b0",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
-        "drawCalls": 10,
-        "triangles": 39381,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 6954,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           184.29999999999998,
-          99.6775,
+          95,
           319.2
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -629,48 +594,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:76b2bdc77f85f703a135d2e03074243ba6fbcdcbc0fb18ab3da390316abf1aa5",
+      "hash": "sha256:188f512095c52bfbd22ebdd97b5c98344cccbbdbcce086032e22eef55730eab2",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39381,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 6954,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           184.29999999999998,
-          99.6775,
+          95,
           319.2
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -679,48 +641,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:832e81ab84ef208a4a6f29f01a6a9fa0206a3defcc3c854959c0346bc24e9003",
+      "hash": "sha256:4d5a26078899cd18e415712054e691612d825e05ed10daef8064e4cfc82fe6d1",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
-        "drawCalls": 6,
-        "triangles": 33141,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 5,
+        "triangles": 714,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           184.29999999999998,
-          99.6775,
+          95,
           319.2
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -729,49 +688,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/classical-assembly-hall-porch.png",
-      "hash": "sha256:a4f087a47daa3fbc302f1a89d16ff2336268450c30f3a0f0c372e6daa95a301e",
+      "path": "medium-fi/granite-portico.png",
+      "hash": "sha256:cee7af2824e06e3bd3115e0e8464431aec9bbdd15a73a42a3eb256271ff0c099",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          -6.757060755966343,
-          3,
-          -21.43226842730791
+          19.262654931779082,
+          -0.6,
+          9.74423547433081
         ],
         "lookAt": [
-          -0.6305428722201256,
-          -1.6,
-          -11.797135910308585
+          5.344553719677997,
+          0.2,
+          4.520591281843127
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -779,49 +735,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/historic-main-block-and-two-porches.png",
-      "hash": "sha256:bf9e8c838ba8525759095fcd37d0875c49e67b656d12a811f338b31cbdeba008",
+      "path": "medium-fi/po-yan-street-front.png",
+      "hash": "sha256:ec59e2b09d74e8da04d59cd488b2e014be48f07619329a367b491a50400950d5",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          -23.029340361881342,
-          13,
-          -54.84204119557023
-        ],
-        "lookAt": [
-          -2.2905230227191415,
+          19.15134722708762,
           6,
-          -1.9373962636470545
+          42.39370117585304
+        ],
+        "lookAt": [
+          0,
+          5,
+          0
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -829,49 +782,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
-      "path": "medium-fi/parapet-and-banded-elevations.png",
-      "hash": "sha256:58bde03f4ba4c056759714c7e80cd3619e9686b7dc62b0e6cd2ff7e88ba42307",
+      "path": "medium-fi/court-canopy.png",
+      "hash": "sha256:ae148ae33967195e78c0249b1f68024d8a1feff6dd78c7063a4057bdcfd2d0d1",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          4.822865099818905,
-          29,
-          40.75217751518253
+          9.387908107759111,
+          0.5,
+          -40.519960283300755
         ],
         "lookAt": [
-          -0.6457987545490181,
-          9,
-          0.7635076742397138
+          9.979653313712202,
+          -1,
+          -16.444042074201615
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -879,49 +829,93 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/court-side-and-roof.png",
+      "hash": "sha256:5736960b2753a68e345332d5cd6fef7c3027652e51665de8d566b32c2b8cc40e",
+      "state": {
+        "assetId": "molen.worldgen.structure.tung_wah_hospital",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
+        "position": [
+          -49.914269606059094,
+          32,
+          -2.926719954769311
+        ],
+        "lookAt": [
+          0,
+          6,
+          0
+        ],
+        "graphReads": {
+          "molen.worldgen.material.brick_longformat": 1,
+          "molen.worldgen.material.tile_glazed": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.plaster_lime": 1,
+          "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.siheyuan",
+        "contextScale": 0.95,
+        "reviewCenter": [
+          0,
+          0,
+          0
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-block-skyline.png",
-      "hash": "sha256:85f954ce3383ef641399eb6bafafccb2bfda9e02b475bf5c3e7d44755830faa4",
+      "hash": "sha256:b055fdbeadbd7a44a73f68ff788ac63d08702c107a01c92fe2c4219536c288af",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39381,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 6954,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          -65.65205816211653,
-          21,
-          -4.450534695749127
+          64.3604606530185,
+          19,
+          5.977550044228554
         ],
         "lookAt": [
-          0,
-          7,
-          0
+          2.1728141030284456,
+          4.5,
+          0.5280898348583225
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -929,49 +923,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-block-district.png",
-      "hash": "sha256:324ad07aa0e44e23bfa81d2c0943e9b7f8aa650a276e9100607b94bb8c4bd7ed",
+      "hash": "sha256:5ed0aa1fcfea1ce25ee03d3649d234eeac4cc1ea0ceb482a5a431b000b5d72a1",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40023,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7322,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          -65.65205816211653,
-          21,
-          -4.450534695749127
+          64.3604606530185,
+          19,
+          5.977550044228554
         ],
         "lookAt": [
-          0,
-          7,
-          0
+          2.1728141030284456,
+          4.5,
+          0.5280898348583225
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -979,49 +970,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-block-street.png",
-      "hash": "sha256:dd6b0d6adfebd6bd106f9d89c8481e96c4d4ae22e70105a4baae9d309ecfe42e",
+      "hash": "sha256:aba21cbfee68b54c4624c4b7e8a68afd5ff7cb0a3fe023306f1cca6b43e73b3e",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:90fe019aac6adfce75290f3548f65b5245143888ce2b02edff7f1847eb66c8d1",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:9cb240654801b8a8ae0c5f6b4c146a40054d1dde11a2da19626754571c4c571f",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43289,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8216,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          -65.65205816211653,
-          21,
-          -4.450534695749127
+          64.3604606530185,
+          19,
+          5.977550044228554
         ],
         "lookAt": [
-          0,
-          7,
-          0
+          2.1728141030284456,
+          4.5,
+          0.5280898348583225
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1029,49 +1017,46 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/main-block-closeup.png",
-      "hash": "sha256:6d89d81b6bf3052303d1fd716fb19aba8bb8b448b6bd7fdf28588e4a2dfc9bf8",
+      "hash": "sha256:7aff78a799cdd22a9e9c97bad261b4fe361b716ab4fe96a72600c72d9c9094bc",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
-          -65.65205816211653,
-          21,
-          -4.450534695749127
+          64.3604606530185,
+          19,
+          5.977550044228554
         ],
         "lookAt": [
-          0,
-          7,
-          0
+          2.1728141030284456,
+          4.5,
+          0.5280898348583225
         ],
         "graphReads": {
           "molen.worldgen.material.brick_longformat": 1,
@@ -1079,48 +1064,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1e07638710c713915ebe740121e9e5f6d2ac6652f09f70bd6233d72090d75858",
+      "hash": "sha256:96473047dca56c89533d91b7fb4908e82d2363e7d4f45804cc32b2640670717f",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:ec0c9ca27d1fc2f005af786aec28bae981de7f98eab8d0ccfa8e286b6931c163",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:5029a96498df1260f735a9f9734bd8ee5753f3f4c799f5931dc05930364dfff8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 39381,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 6954,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -1129,48 +1111,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b839d2675f964b3dcc89e6c0d8289afed06d5cbf6016555133e92e2f1e9f4818",
+      "hash": "sha256:d81ebdc1935aa976277cca422a613e6e252a5e037105fdb126fc80aa66afdc10",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:76f1f5b41a26db88803d6464885ecf2a5fc0c607aa1f1293b137f0820456d033",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:7905b5531a068a40f873ce3d86fdeede62d83abe6d2dd1ba4e38ec577d76122a",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 40023,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 7322,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -1179,48 +1158,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:4aa467b843bb8b524fbe94343374f030fbf8ce70b6620e6609ed802a482b76cc",
+      "hash": "sha256:a5c4acb2ced037745f88a208cd927048b6e1ff885e3ddc103c4253d40819f382",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:90fe019aac6adfce75290f3548f65b5245143888ce2b02edff7f1847eb66c8d1",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:9cb240654801b8a8ae0c5f6b4c146a40054d1dde11a2da19626754571c4c571f",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43289,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8216,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -1229,48 +1205,45 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:817ed4ac71ba3cc947cf7ff38af5aa17d1c4dad3cbe0a55155a12f25ff33db5b",
+      "hash": "sha256:6297c53a79c747dcfca4c7a975b4a168b6f6666a52bedcffc0084dc78686a51d",
       "state": {
         "assetId": "molen.worldgen.structure.tung_wah_hospital",
-        "runtimeHash": "sha256:48fe5209232284aa7dd534393ff67c9c578b13ab3892c5094a38da633fdfcf4f",
-        "lodHash": "sha256:fdd1f173293bf2fb32132e324d1c17a8922b680da18890eae4cbe60e2c07763f",
+        "runtimeHash": "sha256:9164f905d055f7b1da7dd273d2ce4521d80de418800f0c5b78ed598a134e471c",
+        "lodHash": "sha256:838ed3983e01bde34a0380af9a0a666938925742b2c1eb8be5c54d8952e279a0",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
-        "drawCalls": 10,
-        "triangles": 43721,
-        "groundY": -56,
-        "terrainFixture": {
-          "descriptor": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.terrain.json",
-          "heightmap": "content/worldgen/source/places/we/wec/tung_wah_hospital/terrain-review.height.png"
-        },
+        "drawCalls": 9,
+        "triangles": 8630,
+        "groundY": -4.9,
+        "terrainFixture": null,
         "position": [
           92.14999999999999,
-          63.5775,
+          58.9,
           159.6
         ],
         "lookAt": [
           0,
-          15.1275,
+          10.45,
           0
         ],
         "graphReads": {
@@ -1279,20 +1252,20 @@
           "molen.worldgen.material.window_punched": 1,
           "molen.worldgen.material.plaster_lime": 1,
           "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stone_limestone": 1
+          "molen.worldgen.material.stone_granite": 1
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 0.95,
         "reviewCenter": [
           0,
-          4.6775,
+          0,
           0
         ],
         "cameraFar": 3000,
         "cameraNear": 0.5,
         "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

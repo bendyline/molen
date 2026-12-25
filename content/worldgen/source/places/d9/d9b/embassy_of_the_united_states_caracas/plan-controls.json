@@ -89,10 +89,11 @@
       ],
       "parameters": {
         "floorY": -10,
+        "footY": -13.5,
         "architecturalSections": {
-          "bodyTop": 9.5,
-          "southRaisedTop": 14,
-          "northRaisedTop": 12
+          "bodyTop": 4.1,
+          "penthouseTop": 8.3,
+          "penthouseUpperTop": 11.8
         }
       }
     },
@@ -122,11 +123,11 @@
         ]
       ],
       "parameters": {
-        "floorY": -6,
+        "floorY": -3,
+        "footY": -5,
         "architecturalSections": {
-          "bodyTop": 8,
-          "roofLowerBoxTop": 13,
-          "roofUpperBoxTop": 20
+          "bodyTop": 3.8,
+          "roofPlantTop": 5
         }
       }
     },
@@ -156,9 +157,10 @@
         ]
       ],
       "parameters": {
-        "floorY": 3,
+        "floorY": 0,
+        "footY": -2.8,
         "architecturalSections": {
-          "bodyTop": 9.6
+          "bodyTop": 6.6
         }
       }
     }
@@ -172,32 +174,269 @@
   "parameters": {
     "floorY": -10,
     "architecturalSections": {
-      "mainTop": 9.5,
-      "mainRaisedSouth": {
-        "z": 27,
-        "top": 14
+      "mainTop": 4.1,
+      "penthouse": {
+        "x0": 6,
+        "x1": 30,
+        "z0": -12.5,
+        "z1": 18,
+        "top": 8.3
       },
-      "mainRaisedNorth": {
-        "z": -20,
-        "top": 12
+      "penthouseUpper": {
+        "x0": 10.5,
+        "x1": 29.5,
+        "z0": -12,
+        "z1": 2.5,
+        "top": 11.8
       },
       "mainWindowRows": [
-        -5.7,
-        -0.6,
-        4.5
+        -4.7,
+        -0.2
       ],
-      "mainUpperWindowRow": 11,
-      "windowWidth": 0.68,
+      "windowWidth": 0.6,
       "windowHeight": 1.8,
       "windowPitch": 3.8,
       "recessDepth": 0.24,
       "parapetHeight": 0.42,
       "parapetWidth": 0.25,
-      "roofPlantTop": 13,
-      "dishRadius": 1.9
+      "dishRadius": 2.4,
+      "entranceSide": {
+        "bandSills": [
+          -0.35,
+          -4.85,
+          -9.35
+        ],
+        "bandHeight": 2.3,
+        "bandDepth": 0.55,
+        "bandMargin": 0.9,
+        "groundFloor": -10.2,
+        "groundHead": -6.9,
+        "groundDepth": 2.2,
+        "groundMargin": 1.2,
+        "pierPitch": 6.4,
+        "pierWidth": 1.2,
+        "walls": [
+          {
+            "middle": [
+              44.382,
+              -46.726
+            ],
+            "ground": "none"
+          },
+          {
+            "middle": [
+              46.839,
+              -34.147
+            ],
+            "ground": "none"
+          },
+          {
+            "middle": [
+              48.153,
+              -17.984
+            ],
+            "ground": "open"
+          },
+          {
+            "middle": [
+              49.33,
+              -5.349
+            ],
+            "ground": "open"
+          },
+          {
+            "middle": [
+              47.496,
+              8.427
+            ],
+            "ground": "open"
+          },
+          {
+            "middle": [
+              47.655,
+              23.939
+            ],
+            "ground": "open"
+          },
+          {
+            "middle": [
+              49.773,
+              35.082
+            ],
+            "ground": "open"
+          },
+          {
+            "middle": [
+              47.534,
+              44.862
+            ],
+            "ground": "band"
+          },
+          {
+            "middle": [
+              44.852,
+              57.051
+            ],
+            "ground": "band"
+          },
+          {
+            "middle": [
+              40.299,
+              66.491
+            ],
+            "from": [
+              35.8,
+              70.599
+            ],
+            "rows": [
+              [
+                5.0,
+                6.5,
+                8.1,
+                9.7
+              ],
+              [
+                3.5,
+                5.1,
+                6.7,
+                8.3,
+                9.9
+              ]
+            ]
+          },
+          {
+            "middle": [
+              29.281,
+              63.285
+            ],
+            "from": [
+              22.763,
+              55.971
+            ],
+            "rows": [
+              [
+                5.0,
+                6.4,
+                9.1,
+                10.5,
+                11.9,
+                13.3,
+                14.6
+              ],
+              [
+                13.3,
+                14.6,
+                16.0,
+                17.3
+              ]
+            ]
+          }
+        ],
+        "entrance": {
+          "canopy": [
+            [
+              47.5,
+              7.5
+            ],
+            [
+              51.2,
+              7.5
+            ],
+            [
+              53.1,
+              10.0
+            ],
+            [
+              53.1,
+              21.5
+            ],
+            [
+              51.2,
+              24.0
+            ],
+            [
+              47.5,
+              24.0
+            ],
+            [
+              45.75,
+              15.72
+            ]
+          ],
+          "canopySoffit": -6.0,
+          "canopyTop": -5.1,
+          "columns": [
+            [
+              52.2,
+              11.1
+            ],
+            [
+              52.2,
+              20.4
+            ]
+          ],
+          "columnRadius": 0.6,
+          "capitalHeight": 0.9,
+          "landing": [
+            [
+              46.55,
+              12.2
+            ],
+            [
+              49.0,
+              12.2
+            ],
+            [
+              49.0,
+              19.2
+            ],
+            [
+              46.55,
+              19.2
+            ],
+            [
+              45.8,
+              15.72
+            ]
+          ],
+          "stairX": [
+            49.0,
+            52.0
+          ],
+          "stairZ": [
+            12.2,
+            19.2
+          ],
+          "stairFoot": -11.9,
+          "steps": 10,
+          "wall": 0.35,
+          "footY": -13.5
+        }
+      },
+      "brickWing": {
+        "outline": [
+          [
+            23.578,
+            56.585
+          ],
+          [
+            29.499,
+            63.229
+          ],
+          [
+            27.409,
+            65.092
+          ],
+          [
+            21.487,
+            58.448
+          ]
+        ],
+        "top": 0.3
+      }
     }
   },
-  "authoringDirection": "Whole photographed USembassyCaracas mainchancery and two intrinsicnorthern/westernsupportblocks inside actualway342998158/Q20994812 compound: fullnative18controlmainbuilding330875684/fourcontrolnorthblock153825282/fourcontrolwestserviceblock816348036, redbrick stepped flatroofmasses, narrow recessedwindowrows, tallerend/cornerblocks and boundedroofmechanicalvolumes. Preserveall26native architecturalcontrols and completeall-sidebuildingbodies. Compoundfence/park/roads/vegetation/guardentrance/vehicles/flag/lettering/privateinteriors excluded; no wholelandscapeextrusion. Hiddenback/roof/sections/individualblockroles andcurrentfinish estimated from clear2015publishedQuallaCC0photo plus actualnativegeometry. Operational/diplomaticstatus is not model geometry.",
+  "authoringDirection": "Main chancery on way 330875684 (18 corners), northern block on way 153825282 and western service block on way 816348036, inside the compound way 342998158 (Q20994812). The main building is a long flat-roofed body on one roof level, clad in pale red stone panels. The folded east side with the entrance has bands of gray windows, an open ground floor behind square piers, a canopy on concrete columns and a wide concrete stair; the south and west sides have groups of narrow recessed windows. A two-stage orange-red brick penthouse, small plant and dishes stand on the roof, and a low brick volume stands before the south-west wall. The building is set into the slope: about one storey above the terrace on the west, about 14 m above the ground at the south end. The northern block is lower, of pale finish, on the terrace. Fence, park, roads, plants, guard entrance, vehicles, bollards, flag, lettering and interiors are left out. The place of the entrance along the east side, the north end, roof plant and the height of the western block are estimates.",
   "requiredSourceDocuments": [
     "plan-controls.json",
     "architectural-facts.json",
@@ -248,5 +487,5 @@
     "modelDatumElevationMeters": 994.0135,
     "immutable": true
   },
-  "sectionBasis": "Independent600mfield/16641samples/four originalrawtiles frozen before everyfloor/section/geometry decision. FixedSWproviderdatum994.0135m; separateflatstructural referencefloors main-10m/north-6m/west+3m are bounded unsurveyed architectural estimates on a steep hillside, never edits/fits to originalground. Main whole18controlbody floor-10..9.5m with highernative-clipped southend14m/northend12m, three narrowwindowranks andsouthendupperrank, .24mwindowrecesses/.42mparapet. Northernfourcontrolblock floor-6..8m andtwo insetsteppedroofvolumes to13/20m, westernfourcontrolserviceblock floor3..9.6m. Mainroofequipment/smallbowldishes from visiblephotofamily, exactconfiguration/census estimated. Separatefloorlevels andcoarse urbanDEM cannotcertify precisehostfooting/thresholdcontact: diagnosticflatground mayleave higherblocks suspended; inspectunchangedsourceground separately. Wholethreebuildinggroup/all26 nativecontrols retained, no compoundfence/guardbooth/landscapeplate/roads/vegetation/privateinterior. Hiddenbacks/blockroles/sections/currentfinish originalboundedestimates; sourcegrid/PNG/rawtilesunchanged, geographicpreview/replaceFootprintfalse."
+  "sectionBasis": "Level 0 is 992.5 m above the sea, half a metre above the terrace between the three buildings. Heights come from one pass of the laser altimeter ICESat-2 (NASA ATL03, public domain) that runs north to south through the main building, less the EGM2008 geoid: terrace 992.0 m, ground along the northern block 991.5 to 989.0 m, ground at the south end 982.4 m, main roof 996.4 to 996.8 m from end to end, penthouse 1,000.8 m with a second stage at 1,004.3 m, roof of the northern block 996.3 m. The plan of the penthouse is estimated from its edges in the photograph and in the laser pass. The western block is not on the pass and not in the photograph: its floor stands on the terrace and its height of 6.6 m is an estimate. The walls reach 1.5 m or more below the ground beside them; the real foundations are unknown. Entrance side: storeys of 4.5 m as the two rows of narrow windows at the south end give them; bands of windows 2.3 m high with their recess, panels, open ground floor with piers, canopy and stair in the proportions of the photographs of 2026 (United States Government, public domain), sizes to about half a metre, places along the wall estimated. South-west and south-east walls: windows and the low brick volume at the places read from the photograph of 2015."
 }

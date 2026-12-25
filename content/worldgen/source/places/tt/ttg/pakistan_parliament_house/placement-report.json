@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.pakistan_parliament_house",
+  "inputHash": "sha256:cb92955efedd15f2d1efd4ace1bb36bfc17b1539850c2895218bd5bcbe034c68",
+  "sourceHash": "sha256:3cb4116205d8542eacc0303c5a6bd1edc9849bada9c279dd272ee334cde1f944",
+  "runtimeHash": "sha256:f37009f2d1c206ec79173a074f74b10a8163ab35964cca3ba2b04f6bd594af3c",
+  "placementHash": "sha256:697bd17b5391c5676176028de2d5702d248af79bea775c7badd0dd85ea335a7e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "pakistan.parliament.house",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "pakistan.parliament.house",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -58.8,
+    "baseElevation": 575,
+    "groundAtAnchor": 576.04,
+    "siteGrades": [],
+    "planM2": 12784,
+    "footprint": {
+      "mappedIdentity": "way/23511096",
+      "overlapIoU": 0.949,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 2.6,
+      "buildings": [
+        {
+          "osm": "way/23511096",
+          "id": 35184395599928,
+          "areaM2": 12136,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -8.6,
+      "gapP95": -1.92,
+      "gapMax": 0.36,
+      "zeroMin": -3.42,
+      "zeroP50": -0.66,
+      "zeroMax": 6.12,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 575,
+      "groundAtAnchor": 576.02,
+      "gapP50": -8.91,
+      "gapMax": 2.48,
+      "zeroMin": -4.03,
+      "zeroP50": -0.91,
+      "zeroMax": 6.41,
+      "floatingRimShare": 0.03
+    }
+  },
+  "notes": "Needs a site grade. The plan sits on way 23511096 (overlap 0.949) with the front to Constitution Avenue and replaces the mapped shape. The floor is set at 575.0 m, about 1.5 m uncertain. The open terrain is plainly wrong here: it falls 4 to 11 m from the middle of the front to the forecourt and the road, while photographs of 2004 to 2014 show entrance, forecourt and road level with one another. Until the ground is leveled at 575.0 m the front stands on a tall blank foot."
+}

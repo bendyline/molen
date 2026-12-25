@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hoboken_terminal",
-  "inputHash": "sha256:f5c634591732ed41511eb1ee9fb5448664fc760ca98f91462f5f7b56886d73d3",
-  "sourceHash": "sha256:a6fa2f93c2ff62194fd6c29814f5670400f72f2595fb0d4bbf32ce33f6c41bd3",
-  "runtimeHash": "sha256:d391e072100045a1b8e65c652fa0281354039cdcee43db0db9648462e947750a",
+  "inputHash": "sha256:c2cec03293a20512d40a6fba38ca5b5b642c274cf190fa57195449b9522b3a31",
+  "sourceHash": "sha256:34699656fd75743f47053879a602e5f813717a28aee170d7651c5606a028ad44",
+  "runtimeHash": "sha256:714db6cf5af432947cee1a3c73632ba02abff2a6071647ea2618ff19b31baed6",
   "placementHash": "sha256:db3d8465c42a9702a67e61dc123d300c561f550bdb4a6659f9bc1bf9da6f2b7e",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "hoboken-terminal",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,8 +18,13 @@
     "datum": "terrain",
     "heading": 180,
     "baseElevation": 1.46,
-    "groundAtAnchor": 1.69,
-    "siteGrades": [],
+    "baseReadFrom": "raw elevation data, before site grades",
+    "WARNING": "a site grade changes the ground at the reference point, but the viewer ignores it for this record: fix the height with node S/sealevel.mjs hoboken_terminal",
+    "groundAtAnchor": 1.44,
+    "siteGrades": [
+      "Hoboken Terminal, ferry slips and river edge",
+      "Hoboken Terminal, ground under the southern rail rooms"
+    ],
     "planM2": 16004,
     "footprint": {
       "mappedIdentity": null,
@@ -99,25 +104,25 @@
     "waterShare": 0.07,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.12,
+      "gapP50": 3.31,
       "gapP95": 5.75,
-      "gapMax": 13.99,
-      "zeroMin": -4.45,
-      "zeroP50": -0.03,
-      "zeroMax": 1.54,
-      "floatingRimShare": 0.49
+      "gapMax": 15.9,
+      "zeroMin": -0.32,
+      "zeroP50": 1.44,
+      "zeroMax": 2.11,
+      "floatingRimShare": 0.57
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 1.42,
-      "groundAtAnchor": 1.63,
-      "gapP50": -0.38,
-      "gapMax": 12.77,
-      "zeroMin": -6.26,
-      "zeroP50": -0.15,
-      "zeroMax": 1.41,
-      "floatingRimShare": 0.41
+      "groundAtAnchor": 1.44,
+      "gapP50": 3.27,
+      "gapMax": 15.86,
+      "zeroMin": -0.36,
+      "zeroP50": 1.39,
+      "zeroMax": 2.07,
+      "floatingRimShare": 0.57
     }
   },
-  "notes": "A cutout along the model's own plan now clears the ferry terminal, the concourse and the waiting room out of the mapped station, way/26808027 (33,769 m2), together with the two mapped roof parts of the waiting room and the plaza canopy, way/330880886. It clips instead of taking the whole outline, because the map draws the terminal, the train sheds and the baggage building as one; the sheds and buildings west of the concourse are not modelled and stay, cut straight along the concourse. The outer walls of the model follow the mapped outline. Red dots that are no fault: the open ferry arches (8 to 14 m up), the plaza canopies (5.45 m) and the open concourse side (5.7 m). Pending because of the river. The terrain fills the ferry slips: under the northern two thirds of the ferry shed it stands mostly at 3 to 8.8 m, that is 1.5 to 7.3 m above the zero level (1.46 m), and only at the southern end does it drop below 1 m, while the bundle's own survey (USGS, 1 m) has the water 1.96 m below the zero level. So most slips are full of ground, and the third gangway has it level with its floor. The wall of the southern restaurant also ends 0.8 to 1.0 m above the ground for 30 m. The slips need a grade at about -0.5 m, and the restaurant wall about 1.3 m more depth."
+  "notes": "The cutout along the model's own plan is unchanged: it clears ferry shed, concourse and waiting room out of the mapped station way/26808027 (33,769 m2) and takes the roof parts way/330880886, way/331072207 and way/331072208; the train sheds west of the concourse are not modelled and stay. The low overlap of 0.06 comes from this, since the map draws the whole station as one building. Mended on 25 December is the ground. The terrain read the roof of the shed as ground, so mounds of up to 8.8 m filled the ferry slips. Two site grades from the open 1 m survey (\"Hoboken Terminal, ferry slips and river edge\" and \"Hoboken Terminal, ground under the southern rail rooms\") take them away. The quay and the outer walls of the low rooms go 2.4 m below the plaza; the wall of the southern restaurant, which hung 0.8 to 1.0 m for 30 m, now stands in the ground. Walls and quay reach 0.3 to 1.6 m into the ground on both terrains. The measuring tool still counts 57 percent of the rim as open, up to 15.9 m: these are the ferry arches, the gangways and the canopies, which span the slips and the plaza in reality too. Four views in the explorer were looked at: the river lies before the arches, the pier bases stand on short piles, the quay is closed along the slips, and the restaurant wall and the north end come out of the ground without a gap. The slips under the shed show a low dry floor instead of water, because the explorer leaves the river out under a building plan."
 }

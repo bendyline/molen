@@ -1,7 +1,10 @@
-import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  beam,
+  normalFor,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
-import { footing, inner, outer, track } from './plan.mjs';
+import { footing, inner, outer } from './plan.mjs';
 import { outward } from '../../../../../../../../packages/worldgen/scripts/outward-faces.mjs';
 
 export const surfaces = {
@@ -52,6 +55,10 @@ function intersectRay(direction, ring) {
   }
   throw new Error('The concentric mapped rings must surround the pitch center');
 }
+/** +1 or -1: which way round the outline is listed. */
+const around = Math.sign(
+  outer.reduce((sum, a, i) => sum - cross(a, outer[(i + 1) % outer.length]), 0),
+);
 function shellBand(out, slot, a, b, t0, y0, t1, y1, tint, toward) {
   const points = [
     position(mix(a.o, a.i, t0), y0),
@@ -61,8 +68,14 @@ function shellBand(out, slot, a, b, t0, y0, t1, y1, tint, toward) {
   ];
   const metric = Math.hypot(points[0][0] - points[1][0], points[0][2] - points[1][2]);
   const normal = normalFor(points[0], points[1], points[2]);
-  const desired =
-    toward === 'up' ? [0, 1, 0] : [(a.o[0] + b.o[0]) * toward, 0, (a.o[1] + b.o[1]) * toward];
+  // Where the outline steps in at the two openings a wall runs toward the field, so walls face away
+  // from the edge they stand on, not from the middle of the stadium.
+  const [from, to] = toward === -1 ? [a.i, b.i] : [a.o, b.o];
+  const desired = { up: [0, 1, 0], down: [0, -1, 0] }[toward] ?? [
+    (from[1] - to[1]) * toward * around,
+    0,
+    (to[0] - from[0]) * toward * around,
+  ];
   const dot = normal.reduce((sum, component, i) => sum + component * desired[i], 0);
   const flipped = dot < 0 ? normal.map((n) => -n) : normal;
   out.addQuad(
@@ -98,7 +111,9 @@ function bowl(out, tier) {
     const section = Math.floor(i / (splits * 2));
     const tint = seatColors[section % seatColors.length];
     shellBand(out, 'base', a, b, 0.08, footing, 0.08, 4, palette.plinth, 1);
+    shellBand(out, 'base', a, b, 0.08, 4, 0.09, 4, palette.plinth, 'up');
     shellBand(out, 'glazing', a, b, 0.09, 4, 0.09, 9, gate ? palette.stained : palette.dark, 1);
+    if (tier) shellBand(out, 'base', a, b, 0.09, 9, 0.08, 9, palette.concourse, 'down');
     shellBand(out, 'base', a, b, 0.08, 9, 0, 11.15, palette.concourse, 1);
     shellBand(out, 'base', a, b, 0, 11.15, 0, 13.1, palette.wall, 1);
     shellBand(out, 'base', a, b, 0, 13.1, 0.095, 13.1, palette.concourse, 'up');
@@ -134,8 +149,13 @@ function sampleWing(angle, phase, crest, depth, outward) {
   const end = mix(o, i, 0.09 + depth * bump);
   const eave = 22.8 + outward * bump;
   const peak = eave + (crest - 22.8 - outward) * bump;
-  return (profile, rise = 0) =>
+  const point = (profile, rise = 0) =>
     position(mix(start, end, profile), lerp(eave, peak, Math.sin((profile * Math.PI) / 2)) + rise);
+  // A post stands on the gangway behind the upper seats, just inside the outer wall.
+  const post = 0.1;
+  point.foot = position(mix(o, i, post), 22.7);
+  point.head = point((post - 0.045) / (0.045 + depth * bump), -0.36);
+  return point;
 }
 function skin(out, slot, a, b, c, d, tint, direction = 1) {
   const n = normalFor(a, b, c);
@@ -196,78 +216,54 @@ function wings(out, tier) {
             -1,
           );
       }
-      skin(out, 'frame', a(1, -0.36), b(1, -0.36), b(1), a(1), palette.bright);
+      // Far away the underside is one sheet and the thin edge is left out.
+      if (tier) skin(out, 'frame', a(1, -0.36), b(1, -0.36), b(1), a(1), palette.bright);
+      else skin(out, 'roof', a(0, -0.36), b(0, -0.36), b(1), a(1), palette.shadow, -1);
       if (tier >= 2 && i > 0 && i % [1, 1, 4, 4][tier] === 0) {
         const root = a(0, -0.22),
           mid = a(0.55, -1.28),
           tip = a(0.96, -0.44);
         spar(out, root, mid, 0.32);
         spar(out, mid, tip, 0.26);
-        spar(
-          out,
-          root.map((v, j) => (j === 1 ? 18.6 : v)),
-          mid,
-          0.26,
-        );
+        beam(out, 'frame', a.foot, a.head, 0.5, 0.5, palette.steel);
+        spar(out, a.foot, mid, 0.26);
         spar(out, mid, a(0.53, -0.35), 0.19);
       }
     }
   }
 }
-function sectionPoint(section, fraction, lift) {
-  const t = fraction * 4;
-  const i = Math.min(Math.floor(t), 3);
-  const result = mix(section[i], section[i + 1], t - i);
-  result[1] += lift;
-  return result;
-}
+/** The 400 m track lies level around the field: two straights and two half circles. */
+const TRACK = { straight: 42, inner: 38.35, outer: 48.11 };
 function athletics(out, tier) {
-  const step = [6, 3, 2, 1][tier];
-  const subdivide = [1, 2, 4, 4][tier];
-  const clearance = [0.31, 0.245, 0.195, 0.155][tier];
-  for (let i = 0; i < track.length; i += step) {
-    const a = track[i],
-      b = track[(i + step) % track.length];
-    for (let j = 0; j < subdivide; j++) {
-      const r = j / subdivide,
-        s = (j + 1) / subdivide;
-      skin(
-        out,
-        'track',
-        sectionPoint(a, r, clearance),
-        sectionPoint(b, r, clearance),
-        sectionPoint(b, s, clearance),
-        sectionPoint(a, s, clearance),
-        palette.track,
-      );
+  const arc = [6, 12, 20, 32][tier];
+  const height = [0.31, 0.245, 0.195, 0.155][tier];
+  const at = (radius, lift) =>
+    [1, -1].flatMap((end) =>
+      Array.from({ length: arc + 1 }, (_, i) => {
+        const angle = (Math.PI * i) / arc + (end > 0 ? 0 : Math.PI);
+        return [
+          radius * Math.cos(angle),
+          height + lift,
+          end * TRACK.straight + radius * Math.sin(angle),
+        ];
+      }),
+    );
+  const band = (r0, y0, r1, y1, tint) => {
+    const [a, b] = [at(r0, y0), at(r1, y1)];
+    for (const [i, p] of a.entries()) {
+      const j = (i + 1) % a.length;
+      skin(out, 'track', p, a[j], b[j], b[i], tint);
     }
-    const lineCount = [1, 2, 8, 8][tier];
-    for (let lane = 0; tier > 0 && lane <= lineCount; lane++) {
-      const t = lane / lineCount,
-        u = Math.max(0, t - 0.003),
-        v = Math.min(1, t + 0.003);
-      skin(
-        out,
-        'track',
-        sectionPoint(a, u, clearance + 0.018),
-        sectionPoint(b, u, clearance + 0.018),
-        sectionPoint(b, v, clearance + 0.018),
-        sectionPoint(a, v, clearance + 0.018),
-        palette.bright,
-      );
-    }
-    if (tier >= 2) {
-      for (const edge of [0, 1])
-        skin(
-          out,
-          'track',
-          sectionPoint(a, edge, -0.25),
-          sectionPoint(b, edge, -0.25),
-          sectionPoint(b, edge, clearance),
-          sectionPoint(a, edge, clearance),
-          palette.trackEdge,
-        );
-    }
+  };
+  band(TRACK.inner, 0, TRACK.outer, 0, palette.track);
+  const lanes = [0, 2, 8, 8][tier];
+  for (let lane = 0; tier > 0 && lane <= lanes; lane++) {
+    const middle = lerp(TRACK.inner + 0.05, TRACK.outer - 0.05, lane / lanes);
+    band(middle - 0.03, 0.018, middle + 0.03, 0.018, palette.bright);
+  }
+  if (tier >= 2) {
+    band(TRACK.outer, 0, TRACK.outer + 0.05, -0.6, palette.trackEdge);
+    band(TRACK.inner - 0.05, -0.6, TRACK.inner, 0, palette.trackEdge);
   }
 }
 function draw(out, tier) {

@@ -6,46 +6,51 @@
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 85.230001522,
-    "latitude": 25.595982558
+    "longitude": 85.2299947,
+    "latitude": 25.5959275
   },
-  "visualBrief": "Cream-white Sikh shrine with a large fluted dome and golden finials. Layered arcaded balconies and smaller chhatri domes. Recessed entry centered on the courtyard facade.",
+  "visualBrief": "The marble-faced gurdwara at the birthplace of Guru Gobind Singh, rebuilt from 1948 to 1957: two like fronts to the north and south with square corner towers under ribbed domes, oriels and balconies over a dark string line, a bowed roof pavilion above the inscription, a west wing with a third pavilion, a five-storey east block and a main tower with bowed eaves, corner kiosks and the great dome, and two tall flag poles wrapped in orange.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the principal courtyard elevation. Proposed yaw is provisional.",
-    "origin": "Provisional building-grade origin"
+    "front": "+Z looks north over the entrance court to the gate.",
+    "origin": "Near the middle of the house, marble court at zero"
   },
   "sourceFacts": {
-    "precinctOsmWay": 771685751,
-    "midCenturyReconstruction": 1954
+    "rebuiltInterval": [
+      1948,
+      1957
+    ],
+    "cornerTowers": 4,
+    "roofPavilions": 3,
+    "flagPoles": 2,
+    "mainDomeCrownHeightMeters": 31.1,
+    "cornerDomeCrownHeightMeters": 18.1
   },
-  "geometrySource": "Original meter-scale deterministic exterior geometry.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://tourism.bihar.gov.in/en/destinations/patna/takht-shri-harmandir-sahib",
-    "https://www.wikidata.org/wiki/Q65713915",
-    "https://whc.unesco.org/en/statesparties/IN",
-    "https://tourism.bihar.gov.in/content/dam/bihar-tourism/e_brochures/guru-circuit/guru-circuit-eng.pdf#page=2",
-    "https://www.openstreetmap.org/way/771685751"
+    "https://www.openstreetmap.org/way/387149403",
+    "https://sites.research.google/gr/open-buildings/temporal/",
+    "https://commons.wikimedia.org/wiki/File:Har_Mandir_Thakth_,_Patna_Saheb,_Patna_601.JPG",
+    "https://commons.wikimedia.org/wiki/File:Harmandir_Patna.jpg",
+    "https://commons.wikimedia.org/wiki/File:Takhat_Shri_Harimandir_Ji_Patna_Sahib_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Takhat_Shri_Harimandir_Ji_Patna_Sahib_(5).jpg",
+    "https://commons.wikimedia.org/wiki/File:Takhat_Shri_Harimandir_Ji_Patna_Sahib_(4).jpg",
+    "https://commons.wikimedia.org/wiki/File:Takhat_Shri_Harimandir_Ji_Patna_Sahib_(6).jpg",
+    "https://commons.wikimedia.org/wiki/File:Takht_Sri_Patna_Sahib.jpg",
+    "https://commons.wikimedia.org/wiki/File:Patna_Sahib_Gurudwara.jpg",
+    "https://en.wikipedia.org/wiki/Takht_Sri_Patna_Sahib"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      85.230001522,
-      25.595982558
+      85.2299947,
+      25.5959275
     ],
-    "heading": 2.443460952792061,
+    "heading": 2.8166,
     "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/387149403",
     "sourceDocument": "site-reference.json",
-    "source": "https://www.wikidata.org/wiki/Q65713915",
-    "terrainReference": {
-      "anchor": [
-        85.230001522,
-        25.595982558
-      ],
-      "modelHeight": 0,
-      "basis": "Trial terrain datum at the proposed anchor. Surveyed threshold and surrounding relief remain pending."
-    },
-    "note": "The published shrine point is used instead of the differently centered OSM religious precinct W771685751. The courtyard-facing front is estimated from geotagged images and needs exact building-orientation review."
+    "note": "Way 387149403 maps the house together with its marble courts. The house stands inside it where the open height raster shows it, after the raster was moved 0.7 m west and 6 m south onto the mapped gate and streets; the east block then meets the east edge of the mapped outline."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -57,121 +62,237 @@
         "export": "buildDistrict",
         "errorMeters": 2.5,
         "surfaces": {
-          "white": {
+          "wall": {
             "graph": "stone_marble",
             "slot": "wall",
-            "roughness": 0.76,
+            "roughness": 0.78,
             "metallic": 0
           },
-          "stone": {
-            "graph": "stone_limestone",
+          "trim": {
+            "graph": "plaster_lime",
             "slot": "trim",
             "roughness": 0.82,
             "metallic": 0
           },
-          "base": {
-            "graph": "stone_sandstone",
+          "dome": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "stone_marble",
             "slot": "foundation",
-            "roughness": 0.9,
+            "roughness": 0.74,
             "metallic": 0
           },
           "gold": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.48,
-            "metallic": 0.47
-          },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "slot": "trim",
-            "roughness": 0.38,
-            "metallic": 0.13
+            "roughness": 0.5,
+            "metallic": 0.2
           }
         }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_marble",
+            "slot": "wall",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "trim": {
+            "graph": "plaster_lime",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "dome": {
+            "graph": "plaster_lime",
+            "slot": "roof",
+            "roughness": 0.78,
+            "metallic": 0
+          },
+          "deck": {
+            "graph": "concrete_plain",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "paving": {
+            "graph": "stone_marble",
+            "slot": "foundation",
+            "roughness": 0.74,
+            "metallic": 0
+          },
+          "gold": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.5,
+            "metallic": 0.2
+          }
+        }
+      }
+    },
+    "surfaces": {
+      "wall": {
+        "graph": "stone_marble",
+        "slot": "wall",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "trim": {
+        "graph": "plaster_lime",
+        "slot": "trim",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "dome": {
+        "graph": "plaster_lime",
+        "slot": "roof",
+        "roughness": 0.78,
+        "metallic": 0
+      },
+      "deck": {
+        "graph": "concrete_plain",
+        "slot": "roof",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "paving": {
+        "graph": "stone_marble",
+        "slot": "foundation",
+        "roughness": 0.74,
+        "metallic": 0
+      },
+      "gold": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.5,
+        "metallic": 0.2
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "exterior-review",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Model of the principal shrine exterior; auxiliary structures, inscriptions, tall flagpoles, marble plaza and interiors are excluded. Overall height and occupied wall dimensions are photographic estimates."
+    "The east side of the tall block is not shown by any open photograph; its bays repeat those of the north side.",
+    "The galleries round the courts, the gate and the arches before the north court are not part of the model.",
+    "OpenStreetMap outlines the house together with its courts, so the place of the house inside them comes from open height data and may be off by about two metres."
   ],
   "qaCameras": [
     {
-      "name": "front-quarter",
+      "name": "north-front",
       "position": [
-        46,
-        35,
-        66
+        3.5,
+        1.8,
+        43
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        3.6,
+        11.5,
+        16
       ],
-      "fov": 46
+      "fov": 56
     },
     {
-      "name": "street-front",
+      "name": "northwest-corner",
       "position": [
-        4,
-        9,
-        59
+        31,
+        1.8,
+        43
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        1,
+        11,
+        3
       ],
-      "fov": 46
+      "fov": 50
     },
     {
-      "name": "rear-quarter",
+      "name": "south-front-and-domed-house",
       "position": [
-        -40,
-        29,
-        -59
+        15,
+        1.8,
+        -39
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        1,
+        10.5,
+        -10
       ],
-      "fov": 46
+      "fov": 58
     },
     {
-      "name": "roof-and-plan",
+      "name": "west-wing",
       "position": [
+        44,
+        2,
+        -6
+      ],
+      "lookAt": [
         8,
-        92,
-        13
+        9,
+        1
+      ],
+      "fov": 52
+    },
+    {
+      "name": "oriels-of-the-north-front",
+      "position": [
+        13,
+        1.7,
+        29
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        7,
+        6.5,
+        16.5
       ],
-      "fov": 46
+      "fov": 58
+    },
+    {
+      "name": "main-tower-from-the-northeast",
+      "position": [
+        -44,
+        16,
+        38
+      ],
+      "lookAt": [
+        -5,
+        17,
+        1
+      ],
+      "fov": 48
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    42.79999923706055,
-    34.29999923706055,
-    35.60000038146973
+    38.95000076293945,
+    41.40000081062317,
+    67.5
   ],
   "actualBounds": {
     "min": [
-      -21.399999618530273,
-      0,
-      -16.200000762939453
+      -17.75,
+      -2.200000047683716,
+      -20.799999237060547
     ],
     "max": [
-      21.399999618530273,
-      34.29999923706055,
-      19.399999618530273
+      21.200000762939453,
+      39.20000076293945,
+      46.70000076293945
     ]
   },
   "sharedSurfaces": [
@@ -181,26 +302,36 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 4773,
-    "vertices": 9651,
-    "materials": 5,
-    "bytes": 407976,
-    "sha256": "sha256:2428e5cf59ebed73f0e19e19f39bf6f66e1dff240f5335434e8374383a294ab0"
+    "triangles": 62104,
+    "vertices": 186312,
+    "materials": 6,
+    "bytes": 7456316,
+    "sha256": "sha256:69528fba0364cdd2dddb86f0e589358c24cbd768b00ddb45a410dac1c5513094"
   }
 }

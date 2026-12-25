@@ -8,7 +8,7 @@ import {
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
 import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './geometry.mjs';
+import { buildDistrict, buildMaster, buildSkyline, buildStreet, surfaces } from './geometry.mjs';
 
 const check = process.argv.includes('--check');
 const dir = new URL('..', import.meta.url);
@@ -29,7 +29,8 @@ function encode(build, maximum) {
   return { mesh, materials: resolved, bytes: Buffer.from(encodeGlb(mesh, resolved, spec.title)) };
 }
 
-const master = encode(buildMaster, 16_000);
+const master = encode(buildMaster, 64_000);
+const street = encode(buildStreet, 16_000);
 const district = encode(buildDistrict, 4_000);
 const skyline = encode(buildSkyline, 1_000);
 const min = [Infinity, Infinity, Infinity];
@@ -39,10 +40,8 @@ for (let i = 0; i < master.mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], master.mesh.positions[i]);
   max[axis] = Math.max(max[axis], master.mesh.positions[i]);
 }
-assert.equal(min[1], 0);
-if (spec.sourceFacts.architecturalHeightMeters !== undefined) {
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
-}
+assert(min[1] <= 0);
+assert(Math.abs(max[1] - spec.sourceFacts.modelTopMeters) < 0.01);
 if (spec.sourceFacts.architecturalWidthMeters !== undefined) {
   assert(Math.abs(max[0] - min[0] - spec.sourceFacts.architecturalWidthMeters) < 0.01);
 }
@@ -67,6 +66,7 @@ const outputs = {
   'spec.json': json(spec),
 };
 if (process.argv.includes('--stage-lods')) {
+  outputs['models/stage-street.glb'] = street.bytes;
   outputs['models/stage-district.glb'] = district.bytes;
   outputs['models/stage-skyline.glb'] = skyline.bytes;
 }
@@ -76,5 +76,5 @@ for (const [name, bytes] of Object.entries(outputs)) {
   else await writeFile(file(name), bytes);
 }
 console.log(
-  `${spec.id}: master ${master.mesh.triangleCount}, district ${district.mesh.triangleCount}, skyline ${skyline.mesh.triangleCount} triangles. ${hash(master.bytes)}`,
+  `${spec.id}: master ${master.mesh.triangleCount}, street ${street.mesh.triangleCount}, district ${district.mesh.triangleCount}, skyline ${skyline.mesh.triangleCount} triangles. ${hash(master.bytes)}`,
 );

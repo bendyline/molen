@@ -65,8 +65,8 @@
     "westernApproachSpans": 6,
     "easternApproachSpans": 3
   },
-  "limits": "Nativecentral polygon geometry/physicalapproachspanreconciliation, asymmetric6west/3east layout/mainarchposition, endpointgrade/archspringings and width not yetfinalauthoringparameters. Inferphotosections after independent512m129square4m field frozen; keeporiginalrawtiles/values, nofieldfit.",
-  "geometryBasis": "Actualnamedwholebridgepolygonway291093994/Q5592519/HeritageNZ16 and mappedroad/sidewalks anchor[174.76507147,-36.85928809], heading0.924112180865449; +Zsoutheast/eastGraftonRd, +Xsouthwestside. Nativepolygon283.047m x~11.3m spans coreelevateddeck; primary296mwholelength includesendabutments/approaches, representedby~6.5mexplicit extensions beyondnativecaps. Primarytwin97.6march/25.6mrise and6west23-24.4m/3east11-12.8mapproachports reconcileas142.2mwest+97.6mcentre+36meast=275.8mplusendabutments. Mainarchcentrelocalz53m, springs4.2/101.8; primaryspanlayout/photoproportions, not individuallymappedpierfootings. Width11.2m from actualnativepolygon; roadgrade from fixedfrozenapproachsourcecontrols beforegeometry, exactdeck/arch/piersections/footingdatum/guard/lamp hardware approximate.",
+  "limits": "Pier places, sections, foundations and hidden parts are estimates from photographs and the ground survey; widths are from the mapped outline.",
+  "geometryBasis": "The bridge follows the mapped outline (OpenStreetMap way 291093994, Wikidata Q5592519, Heritage New Zealand list 16), anchor [174.76507147,-36.85928809], heading 0.924112180865449; +Z runs southeast to the Grafton side, +X is the southwest side. The outline is 283 m long and 11.3 m wide; the published 296 m include the abutments, drawn as 6.5 m more at each end. The twin 97.6 m arches with 25.6 m rise have their centre at z 21.5 m and spring at z -27.3 and 70.3 m: there the survey of 2024 shows the ground at the springing level on both sides, and the outline of the eastern tower in the ground lies at z 70 to 85 m. Towers stand at z -33.5 and 76.5 m, as photographs show them. Six western bays of 11.8 m match the published 11 to 12.8 m. The three eastern spans are read as about 24, 23 and 13 m, with a later pier in the first one; these piers stand between the motorway carriageways, which cross at z 98, 121 and 134 m. Pier places are read from photographs and the survey, not measured on site.",
   "parameters": {
     "length": 296,
     "width": 11.2,
@@ -75,21 +75,20 @@
     "westEnd": -148,
     "eastEnd": 148,
     "westPorts": [
-      -138,
-      -114.3,
-      -90.6,
-      -66.9,
-      -43.2,
-      -19.5,
-      4.2
+      -106,
+      -94.2,
+      -82.4,
+      -70.6,
+      -58.8,
+      -47
     ],
     "eastPorts": [
-      101.8,
-      113.8,
-      125.8,
-      137.8
+      90.5,
+      104.2,
+      127.3,
+      140.5
     ],
-    "archCentre": 53,
+    "archCentre": 21.5,
     "archSpan": 97.6,
     "archRise": 25.6,
     "archCrownDrop": 3,
@@ -97,14 +96,26 @@
     "ribWidth": 1.35,
     "approachDeckAllowance": 0.35,
     "canopyHeight": 2.2,
-    "deckWest": 45.46211916666666,
-    "deckEast": 42.266869166666666,
+    "deckWest": 45.77,
+    "deckEast": 41.45,
     "gradeControlZ": [
       -150,
       150
     ],
     "deckAtArchCentre": 43.3,
-    "deckHeightBasis": "Primary43.3m valley clearance intrinsic to bridge; fixed external valley reference, source approach fall only. Endpoint natural source returns are not bridge deck level."
+    "deckHeightBasis": "The published clearance of 43.3 m above the old valley floor holds at the crown of the arch, where the roadway lies at 69.9 m (NZVD2016). The deck falls by 1.44 percent from west to east, read along the roadway in the surface model of the same survey (72.4 m at the west end, 68.2 m at the east end).",
+    "falsePiers": [
+      -33.5,
+      76.5
+    ],
+    "falsePierLedgeDrop": 21,
+    "spandrelPitch": 6.8,
+    "footingDepth": 1.6,
+    "motorwayCut": {
+      "from": 112,
+      "to": 148,
+      "level": 29.2
+    }
   },
   "fixedApproachGradeControls": [
     {
@@ -138,7 +149,7 @@
         -150
       ],
       "role": "externalwesternroadgrade",
-      "sourceGroundRelative": 18.279549999999993
+      "sourceGroundRelative": 45.635
     },
     {
       "local": [
@@ -146,25 +157,17 @@
         150
       ],
       "role": "externaleasternroadgrade",
-      "sourceGroundRelative": 15.084299999999999
+      "sourceGroundRelative": 41.567
     }
   ],
   "terrainFrozenBeforeGeometry": {
-    "date": "2026-10-22",
-    "gridHash": "sha256:6f95ce40049bec36fbaa529ae5dab4c03363dbe652b84ea5987df76d8932bb40",
-    "heightfieldHash": "sha256:088b48ed4777417a171fe6c4f14e92ca003a9f8d044a2c6dbbc58f1a8ff218a3",
-    "sourceFiles": [
-      {
-        "path": "terrain-sources/terrarium-15-32291-19997.png",
-        "sha256": "sha256:36509b17a33b1d86303c5a1643de7346815c51411ef5251d4bb554cf7efe88fa"
-      },
-      {
-        "path": "terrain-sources/terrarium-15-32291-19998.png",
-        "sha256": "sha256:f65b91a9b2a7b3f6fe879f1574041516d6aa8e19c2bf1b37e6723aa3a67f383d"
-      }
-    ],
+    "date": "2026-12-25",
+    "gridHash": "sha256:005edb4a109700c9925572097b139551059e78368f9848098bb23d4c1e8a1649",
+    "heightfieldHash": "sha256:40433165bdca17e03378a26680c7cf742717ad7f69b67f8eed69c5f248874e61",
     "samples": 16641,
-    "geometryAuthoredAtFreeze": false
+    "datum": 26.6,
+    "source": "https://nz-elevation.s3-ap-southeast-2.amazonaws.com/auckland/auckland-part-1_2024/dem_1m/2193/collection.json",
+    "geometryAuthoredAtFreeze": true
   },
-  "baseDecision": "Independent512m129square4m field/16641values/two originalTerrariumtiles frozen before any geometry; fixed external valleyreference[20,53] datum46.5598m. Original external approach samples retained unchanged: western18.27955/eastern15.0843m relative, with sourcegradefall3.19525m over300m. Native coarseterrain cannot establish elevated deck level: applying these returns directly would bury the published25.6m mainarch rise. Before geometry, use independently published43.3m valley clearance as intrinsic deckheight at mainarchcentre z53, with sourcegradefall only controlling longitudinal slope; resulting west/east control deck45.462119/42.266869m relative. This is explicit source-dimension placement, not surveyed absolute roadgrade or a fitted terrain field. Actualapproach/footing contacts remain unverified; footingtoes sample unchanged originalfield. Ground never flattened/fitted/reacquired, all originalbytes/values preserved; coarse~3.82m outputpixel mayoversample coarserDEM. Approximatepreview requires compatible valleyhost; replacementdisabled."
+  "baseDecision": "Ground and levels follow the 1 m lidar survey of Auckland (Toitū Te Whenua Land Information New Zealand, 2024, CC BY 4.0), read on 2026-12-25. Model zero is 26.6 m (NZVD2016), 43.3 m below the roadway at the crown of the arch. Footings and abutments end 1.6 m below the lowest surveyed ground beside them; beside the eastern carriageways (z 112 to 148 m) they reach 1.6 m below 55.8 m, the level at which the viewer draws the motorway. The Terrarium elevation used before had filled the gully and could not carry the bridge."
 }

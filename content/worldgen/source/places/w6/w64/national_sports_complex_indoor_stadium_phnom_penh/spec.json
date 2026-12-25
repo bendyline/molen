@@ -17,14 +17,14 @@
     "umbrellaSideMeters": 34,
     "documentedColumnCrossSectionMeters": 2,
     "documentedColumnHeightMeters": 20,
-    "baseMinMeters": -5.7,
+    "baseMinMeters": -5,
     "exactOutdoorBowlWay": 51360738
   },
-  "visualBrief": "Four cast-concrete umbrella roofs around a cruciform skylight, folded ventilation screens, and a raised public concourse with a broad west stair and two ramps.",
+  "visualBrief": "Four square concrete umbrella roofs with gold edges and a gilt spire each round a cross-shaped skylight with gold crests, upright fins over a raised deck, raked concrete frames with outside stairs on the north and south sides, a broad west stair and two ramps, and to the east the main grandstand of the outdoor stadium with open ends, with blue seats on both sides of a pale middle block, rising under the same roofs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "Local +Z faces the wide west entrance and plaza. Local −Z faces the separately mapped outdoor bowl.",
-    "origin": "At the retained mapped indoor-stadium point and sampled ground."
+    "origin": "At the retained mapped indoor-stadium point; Y = 0 is the level plaza."
   },
   "geometrySource": "Original metre-scale exterior based on Vann Molyvann’s published building description, site photos and exact W72858196 footprint.",
   "referencePages": [
@@ -92,9 +92,9 @@
           },
           "eave": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "metallic": 0.3,
-            "roughness": 0.71
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.7
           },
           "glazing": {
             "slot": "window",
@@ -141,9 +141,9 @@
           },
           "eave": {
             "slot": "trim",
-            "graph": "metal_bronze_cast",
-            "metallic": 0.3,
-            "roughness": 0.71
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.7
           },
           "glazing": {
             "slot": "window",
@@ -158,8 +158,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Medium-fi exterior of the four-roof Indoor Stadium, its own east apron, and three west approaches. Roof detail, folded screens, public ramps and thresholds are reconstructed from documents and appearance.",
-    "The adjacent outdoor bowl, interior seating and exhibits, pools, tracks, paths, and other independent facilities remain part of the ordinary world. The regional grade approximates the exterior transitions."
+    "The west side with its screens, broad stair and ramps follows the published description and the map outline: no open photograph of it was found. The north and south sides follow photographs of parts of one side; their heights are read against doors and people, to about 1 m.",
+    "The sunken wells beside the hall are drawn as dark areas on the deck. The grandstand is part of the mapped hall. The outdoor bowl, pools, courts, water basins and the interior are not modeled."
   ],
   "qaCameras": [
     {
@@ -189,26 +189,54 @@
         0
       ],
       "fov": 47
+    },
+    {
+      "name": "grandstand-from-the-bowl",
+      "position": [
+        33,
+        11.5,
+        -178
+      ],
+      "lookAt": [
+        -5,
+        13,
+        -40
+      ],
+      "fov": 36
+    },
+    {
+      "name": "north-side-with-the-raked-frames",
+      "position": [
+        -92,
+        17,
+        48
+      ],
+      "lookAt": [
+        -12,
+        10,
+        -2
+      ],
+      "fov": 42
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    93.0999984741211,
-    28.3100004196167,
-    96.61999893188477
+    106.19999694824219,
+    40.20000076293945,
+    101.85000228881836
   ],
   "actualBounds": {
     "min": [
-      -46.54999923706055,
-      -5.699999809265137,
-      -46.52000045776367
+      -53.099998474121094,
+      -5,
+      -51.20000076293945
     ],
     "max": [
-      46.54999923706055,
-      22.610000610351562,
-      50.099998474121094
+      53.099998474121094,
+      35.20000076293945,
+      50.650001525878906
     ]
   },
   "sharedSurfaces": [
@@ -228,7 +256,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -249,10 +277,10 @@
     }
   ],
   "mesh": {
-    "triangles": 10136,
-    "vertices": 20436,
+    "triangles": 14425,
+    "vertices": 29091,
     "materials": 8,
-    "bytes": 862048,
-    "sha256": "sha256:da280a858fbe1797a0fe65673bad896cb4ca875699ed08fd09096642e82067ce"
+    "bytes": 1225076,
+    "sha256": "sha256:801057efc0611857cfa6f2194f5fa26b93b68b4ee1c325191581942811921966"
   }
 }

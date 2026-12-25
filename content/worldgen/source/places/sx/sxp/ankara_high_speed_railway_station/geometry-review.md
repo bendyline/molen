@@ -1,16 +1,7 @@
 # Ankara High-Speed Train Station geometry review
 
-Reviewed December 1, 2026. Inspected seven offline views. The long terminal envelope and rising road-side eave are identifiable at skyline distance. The street frame shows the angled pale fins in front of the recessed concourse and the tall glazing. The rail-side frame shows the low service edge and rooflights. The draft signs the principal southwest frontage with two retained mapped facade nodes.
+2026-12-25. The former model was a straight box with a folded roof and fins, and it did not follow the mapped outline. The station was built again from an open photograph and the outline.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 132 |
-| District | 2,232 |
-| Street | 3,480 |
-| Closeup | 5,040 |
+The model now has the bulging plan of the mapped outline, the vaulted roof with its deep grey edge and plant boxes, the flaring glass wall with fourteen slanted bars, the white shell with three arches, the glass and beige bays of the boulevard side with the large poster, the terrace building with canopy and struts, and the 103 m wide sloping glass front with canopy and tension rods. The space below the hall is open at both ends, so that the mapped tracks run through.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-Named high-speed terminal way W1079040723 gives the modern building’s center. The code front faces the Celal Bayar side, toward the southwest. Native curb slope, floor slabs and replacement checks remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:a651f6aa7693a0e9aa646eb66d52a3a8e55c677f838a13633024a60d2c8b5233`.
+A camera fitted to the photograph puts the roof edge 33 to 36 m, the crest 43 m and the terrace 12 m above the forecourt. Rendered through that camera, the edges of roof, wall and terrace fall within about 10 pixels of the photograph, which is 1280 pixels wide.

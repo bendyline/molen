@@ -322,7 +322,8 @@ function balustrade(o, w, y, d) {
 }
 function cornice(o, w, y, d) {
   if (d < 2) {
-    B(o, 'stone', 0, y, 0, w + 0.7, 0.75, 0.8, light);
+    // Some centimeters above every wall top, so that no two lie on one plane.
+    B(o, 'stone', 0, y, 0, w + 0.7, 0.84, 0.8, light);
     return;
   }
   B(o, 'stone', 0, y, 0, w, 0.35, 0.42, stone);
@@ -511,13 +512,13 @@ function southPortico(o, d) {
     const y = (4.5 * (i + 1)) / n,
       z0 = 5,
       z1 = 19.3 - (i / n) * 14.3;
-    B(f, 'stone', 0, -0.12, (z0 + z1) / 2, 24.0, y + 0.12, z1 - z0, stone);
+    B(f, 'stone', 0, -1, (z0 + z1) / 2, 24.0, y + 1, z1 - z0, stone);
   }
   for (const sign of [-1, 1]) {
     const x = sign * 12.4;
     B(f, 'stone', x, -0.3, 7.2, 1.0, 4.8, 4.4, stone);
     B(f, 'stone', x, 3.8, 5.4, 1.3, 0.9, 1.3, light);
-    B(f, 'stone', x, -0.3, 19.0, 1.25, 0.85, 1.25, stone);
+    B(f, 'stone', x, -1, 19.0, 1.25, 1.55, 1.25, stone);
     beam(f, 'stone', [x, 0.65, 19.0], [x, 5.4, 5.4], 0.45, 0.5, light);
     if (d > 1)
       for (let i = 1; i < 15; i++) {
@@ -528,7 +529,8 @@ function southPortico(o, d) {
 }
 function northFront(o, d) {
   const f = facing(o, Math.PI, 4.3, -22.7);
-  B(f, 'stone', 0, 0.25, 1.7, 16.1, 3.2, 5.4, stone);
+  // Landing and side flights stand in the drive, up to 0.8 m below model zero: they reach down like the walls.
+  B(f, 'stone', 0, -1.8, 1.7, 16.1, 5.25, 5.4, stone);
   for (const x of [-6.2, -2.06, 2.06, 6.2]) column(f, x, 3.45, 3.9, 11.5, 0.58, d);
   B(f, 'stone', 0, 14.95, 3.9, 16.1, 1.25, 1.4, stone);
   cornice(facing(f, 0, 0, 3.9), 16.1, 15.55, d);
@@ -560,7 +562,7 @@ function northFront(o, d) {
       n = d > 1 ? 19 : d ? 5 : 3;
     for (let i = 0; i < n; i++) {
       const t = (i + 1) / n;
-      B(f, 'stone', sign * (14.1 - 7.3 * t), -0.75, 2.1, 7.3 / n + 0.06, h * t + 0.75, 4.2, stone);
+      B(f, 'stone', sign * (14.1 - 7.3 * t), -1.8, 2.1, 7.3 / n + 0.06, h * t + 1.8, 4.2, stone);
     }
     beam(f, 'stone', [sign * 14.3, 0.4, 4.2], [sign * 6.8, 4.55, 4.2], 0.4, 0.4, light);
   }
@@ -833,7 +835,7 @@ export const stoweModel = {
   limitations: [
     'Current construction uses two exact native cleared Qualla photographer-CC0 south-front/capital-detail originals. Six close capitals use closed layered leaf stocks and corner volutes; original house/wings/steps retained. Earlier attribution/private conservation/aerial sources are historical and excluded. Broader north/hidden roof fidelity remains pending; dimensions, leaf/scroll profiles and current condition are estimates.',
     'Main house, flanking pavilions and links, north curved colonnades and south steps only; attached service courts, separate garden temples, freestanding statues and interiors excluded.',
-    'Independent unmodified Terrarium terrain retained; ground beneath buildings is interpolated composite evidence. Host terrain can differ. Footprint replacement disabled.',
+    'Independent unmodified Terrarium terrain retained; ground beneath buildings is interpolated composite evidence. Host terrain can differ. The mapped main house gives way to the model through a building cutout; the attached service courts stay mapped.',
     'Corinthian acanthus, Ionic volutes, roundel sculpture, lions and fine carved ornament simplified or omitted. No photographic textures and no physical-device performance measurement.',
   ],
 };

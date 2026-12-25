@@ -7,43 +7,43 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.89727,
-    "latitude": 18.49163
+    "longitude": 73.8972217,
+    "latitude": 18.4916359
   },
-  "visualBrief": [
-    "Pale yellow sandstone hall with two levels of cusped openings",
-    "Dark basalt plinth and broad eastern stairs",
-    "Miniature crown chhatris and one adjacent tall temple shikhara"
-  ],
+  "visualBrief": "A pale yellow sandstone hall of two storeys on a high plinth, with five arched bays to the front and six to the side, blue roundels, red window frames with diamond panes, two deep cornices and a row of seated figures on the parapet. Straight behind it stands the older, darker Shiva temple: porches with ribbed domes, clusters of small spires with gilt tips and a tall curved tower that rises well above the hall.",
   "sourceFacts": {
-    "heightMeters": 20.8,
+    "heightMeters": 20.6,
     "heightEstimated": true,
-    "mainPavilionFloors": 2,
-    "architecture": "Anglo-Rajasthani hall beside the Shiva temple"
+    "hallStoreys": 2,
+    "frontBays": 5,
+    "sideBays": 6,
+    "temple": "Built in 1794 by Mahadji Shinde for Shiva",
+    "memorialHall": "About 1910, for Madho Rao Scindia",
+    "commemorates": "Mahadji Shinde, died 1794"
   },
   "actualBounds": {
     "min": [
-      -13.550000190734863,
-      0,
-      -7.75
+      -6.25,
+      -1.2300000190734863,
+      -14.199999809265137
     ],
     "max": [
-      13.75,
-      20.799999237060547,
-      10.319999694824219
+      6.25,
+      20.600000381469727,
+      16.649999618530273
     ]
   },
   "size": [
-    27.300000190734863,
-    20.799999237060547,
-    18.06999969482422
+    12.5,
+    21.830000400543213,
+    30.84999942779541
   ],
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z faces the public approach",
-    "origin": "Ground datum at the geographic anchor"
+    "front": "+Z faces the front stairs and the gate, to the east; +X runs north",
+    "origin": "Middle of the two mapped buildings, hall and temple, at courtyard level"
   },
-  "geometrySource": "Original deterministic exterior based on the published dimensions and credited views.",
+  "geometrySource": "Original deterministic exterior from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "materialMethod": "Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.",
   "sharedSurfaces": [
     {
@@ -54,6 +54,11 @@
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -73,22 +78,28 @@
     }
   ],
   "referencePages": [
-    "https://indianexpress.com/article/cities/pune/know-your-city-shinde-chhatri-resting-place-of-great-maratha-mahadji-shinde-pune-suburb-8101439/",
-    "https://www.telegraphindia.com/amp/my-kolkata/places/punes-shinde-chhatri-a-memorial-dedicated-to-maratha-statesman-and-ruler-of-ujjain-mahadaji-shinde-ancestor-of-madhav-rao/cid/1893196",
-    "https://www.researchgate.net/publication/361305805_CONSERVATION_OF_SHINDE_CHHATRI_PUNE",
-    "https://commons.wikimedia.org/wiki/File:Front_of_Shinde_Chhatri.jpg",
-    "https://mapcarta.com/W53350109"
+    "https://commons.wikimedia.org/wiki/File:Shinde_Chhatri_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shinde_Chhatri_2a.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pune_-_Shinde_Chatri_Temple_-_Wanawadi_-_001.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pune_-_Shinde_Chatri_Temple_-_Wanawadi_-_004.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shinde_chatri_mahadev_mandir.JPG",
+    "https://commons.wikimedia.org/wiki/File:Close_up_of_Upper_floor_of_Shinde_Chhatri_,_Pune_09.jpg",
+    "https://commons.wikimedia.org/wiki/File:Back_of_Shinde_Chhatri.jpg",
+    "https://www.openstreetmap.org/way/106242475",
+    "https://www.openstreetmap.org/way/285606040",
+    "https://www.openstreetmap.org/way/53350109",
+    "https://en.wikipedia.org/wiki/Shinde_Chhatri"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.89727,
-      18.49163
+      73.8972217,
+      18.4916359
     ],
-    "heading": 1.5707963267948966,
+    "heading": 1.58214,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/53350109",
-    "note": "The heritage account identifies the hall stairs on the east side and shows the Shiva temple beside them. Draft +Z east toward the public stairs and +X approximately north toward the temple."
+    "source": "https://www.openstreetmap.org/way/106242475",
+    "note": "Center, size and direction from OpenStreetMap ways 106242475 (hall) and 285606040 (temple) inside way 53350109, Shinde Chhatri. Photographs show the front stairs on the side away from the temple, which is east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -108,11 +119,11 @@
         "metallic": 0,
         "roughness": 0.9
       },
-      "roof": {
+      "temple": {
         "slot": "roof",
         "graph": "stone_sandstone",
         "metallic": 0,
-        "roughness": 0.84
+        "roughness": 0.9
       },
       "trim": {
         "slot": "trim",
@@ -123,7 +134,7 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "metallic": 0.09,
+        "metallic": 0.05,
         "roughness": 0.5
       },
       "door": {
@@ -131,6 +142,12 @@
         "graph": "wood_plain",
         "metallic": 0,
         "roughness": 0.89
+      },
+      "gold": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.15,
+        "roughness": 0.42
       }
     },
     "authoredLevels": {
@@ -150,11 +167,11 @@
             "metallic": 0,
             "roughness": 0.9
           },
-          "roof": {
+          "temple": {
             "slot": "roof",
             "graph": "stone_sandstone",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
@@ -165,7 +182,7 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.09,
+            "metallic": 0.05,
             "roughness": 0.5
           },
           "door": {
@@ -173,6 +190,12 @@
             "graph": "wood_plain",
             "metallic": 0,
             "roughness": 0.89
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.15,
+            "roughness": 0.42
           }
         }
       },
@@ -192,11 +215,11 @@
             "metallic": 0,
             "roughness": 0.9
           },
-          "roof": {
+          "temple": {
             "slot": "roof",
             "graph": "stone_sandstone",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
@@ -207,7 +230,7 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.09,
+            "metallic": 0.05,
             "roughness": 0.5
           },
           "door": {
@@ -215,6 +238,12 @@
             "graph": "wood_plain",
             "metallic": 0,
             "roughness": 0.89
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.15,
+            "roughness": 0.42
           }
         }
       },
@@ -234,11 +263,11 @@
             "metallic": 0,
             "roughness": 0.9
           },
-          "roof": {
+          "temple": {
             "slot": "roof",
             "graph": "stone_sandstone",
             "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.9
           },
           "trim": {
             "slot": "trim",
@@ -249,7 +278,7 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "metallic": 0.09,
+            "metallic": 0.05,
             "roughness": 0.5
           },
           "door": {
@@ -257,6 +286,12 @@
             "graph": "wood_plain",
             "metallic": 0,
             "roughness": 0.89
+          },
+          "gold": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.15,
+            "roughness": 0.42
           }
         }
       }
@@ -265,76 +300,76 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Photo-based approximate survey dimensions and decorative profiles. Carved human figures, interior and separate boundary gatehouse are outside the scope.",
-    "Includes the primary memorial hall and beside it the originally separate temple. Retained adjoining temple buildings and courtyard remain native context.",
-    "Native building polygon and forecourt grade remain open."
+    "Heights were measured in photographs with the mapped width of the hall as scale. The hall is good to about 0.3 m, the tip of the tower to about 1 m.",
+    "Carved bands, brackets and the figures on the parapet are simplified. The rear doorways behind the temple passage are generic.",
+    "The courtyard, its walls, the gatehouse and the small shrines are left to the map."
   ],
   "qaCameras": [
     {
-      "name": "east-stairs",
+      "name": "hall-from-the-courtyard",
       "position": [
-        19,
-        13,
-        43
+        -17,
+        2.2,
+        36
+      ],
+      "lookAt": [
+        0.5,
+        6.8,
+        6
+      ],
+      "fov": 44
+    },
+    {
+      "name": "temple-and-hall-from-the-northwest",
+      "position": [
+        29,
+        4,
+        -27
+      ],
+      "lookAt": [
+        -0.5,
+        8.6,
+        -3
+      ],
+      "fov": 46
+    },
+    {
+      "name": "arched-front-bays",
+      "position": [
+        -3.5,
+        4.5,
+        25.5
+      ],
+      "lookAt": [
+        -1.6,
+        6.4,
+        13
+      ],
+      "fov": 50
+    },
+    {
+      "name": "rear-with-domes-and-tower",
+      "position": [
+        -11,
+        5,
+        -33
       ],
       "lookAt": [
         0,
-        9.5,
-        0
+        9.2,
+        -8
       ],
-      "fov": 47
-    },
-    {
-      "name": "rear-shikhara",
-      "position": [
-        -30,
-        24,
-        -36
-      ],
-      "lookAt": [
-        0,
-        9,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "cusped-arches",
-      "position": [
-        -13.4,
-        5.8,
-        21.6
-      ],
-      "lookAt": [
-        -4.7,
-        8.25,
-        6.15
-      ],
-      "fov": 51
-    },
-    {
-      "name": "temple-and-crest",
-      "position": [
-        18,
-        17,
-        12.5
-      ],
-      "lookAt": [
-        4.1,
-        14.5,
-        0.7
-      ],
-      "fov": 48
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "mesh": {
-    "triangles": 6828,
-    "vertices": 13488,
-    "materials": 6,
-    "bytes": 571192,
-    "sha256": "sha256:9f6a450f4befde84abdf32a6bc5272d9dd00b7535c99a7dc376da2f7160c4d86"
+    "triangles": 20792,
+    "vertices": 40904,
+    "materials": 7,
+    "bytes": 1726232,
+    "sha256": "sha256:50e4e87dfe20822a67703dc0795571563b44cb7ac706bba6268df3bf3c247797"
   }
 }

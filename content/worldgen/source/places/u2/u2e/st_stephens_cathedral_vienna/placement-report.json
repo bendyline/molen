@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_stephens_cathedral_vienna",
-  "inputHash": "sha256:a0d30fa6f30d953007ea39db149e2e42055503f8fb4be1b751cf3d691a4718d2",
+  "inputHash": "sha256:651ac92fdc8c625f02a27c48bc414e5494d31f46c9ec9049ae96374a7b315d6b",
+  "sourceHash": "sha256:505cd738e829604e7db1ff648732237027417427085c5007e0854d5080829b2d",
+  "runtimeHash": "sha256:ddc50a2d0127e10756bb803b15bcce089d261afbe18486fcd8b223c69c4f5e44",
   "placementHash": "sha256:62f02f25d2b3e1f8e9d4153295bb817f2ff0fbcbf13e1877a5506544f44b268b",
   "entry": {
     "id": "st.stephens.cathedral.vienna",
@@ -129,5 +131,141 @@
     "source": "https://www.openstreetmap.org/way/212496461",
     "note": "X runs to the choir and Z to the south tower from a point on the axis between the two great towers. Y = 0 is the floor and the square at 171.6 m, levelled in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st.stephens.cathedral.vienna",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st.stephens.cathedral.vienna",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -35,
+    "baseElevation": 171.6,
+    "groundAtAnchor": 171.6,
+    "siteGrades": [
+      "St. Stephen's Cathedral, Vienna, floor"
+    ],
+    "planM2": 5624,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.936,
+      "modelOutsideMapped": 0.04,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/212496461",
+          "id": 35184584585293,
+          "areaM2": 5547,
+          "covered": 0.97
+        },
+        {
+          "osm": "way/664194118",
+          "id": 35185036282950,
+          "areaM2": 2016,
+          "covered": 1
+        },
+        {
+          "osm": "way/664361943",
+          "id": 35185036450775,
+          "areaM2": 859,
+          "covered": 1
+        },
+        {
+          "osm": "way/485310800",
+          "id": 35184857399632,
+          "areaM2": 344,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/664680639",
+          "id": 35185036769471,
+          "areaM2": 381,
+          "covered": 0.81
+        },
+        {
+          "osm": "way/485310801",
+          "id": 35184857399633,
+          "areaM2": 320,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/664680632",
+          "id": 35185036769464,
+          "areaM2": 271,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/664607078",
+          "id": 35185036695910,
+          "areaM2": 249,
+          "covered": 1
+        },
+        {
+          "osm": "way/665015831",
+          "id": 35185037104663,
+          "areaM2": 224,
+          "covered": 1
+        },
+        {
+          "osm": "way/664607080",
+          "id": 35185036695912,
+          "areaM2": 221,
+          "covered": 1
+        },
+        {
+          "osm": "way/664607077",
+          "id": 35185036695909,
+          "areaM2": 178,
+          "covered": 1
+        },
+        {
+          "osm": "way/664607079",
+          "id": 35185036695911,
+          "areaM2": 153,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184777910164,
+        "osm": "way/405821332",
+        "kind": "corridor",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 171.6,
+      "groundAtAnchor": 171.6,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Both towers, the nave bays, choir and annexes lie on their mapped parts of way 212496461, overlap 0.936 and centre 0.6 m off. The square has its own site grade and the base ends 1.2 m below it all round. Inside runs only a mapped indoor corridor (way 405821332), no street. A small mapped building at the north-east edge of the choir stands outside the cutout and stays."
 }

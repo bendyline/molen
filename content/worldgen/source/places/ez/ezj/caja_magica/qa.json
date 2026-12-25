@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.caja_magica",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "inputHash": "sha256:d8514f16344a543c0b611d5d2328ca31a14037e909b8431daac5d3d744085774",
@@ -138,7 +138,7 @@
     "currentFramesInspected": 38
   },
   "limitations": [
-    "The placement waits for a site grade of 563 m under the box and the lake.",
+    "The lake level and the ground follow a 5 m terrain model in whole meters and are good to about half a meter.",
     "The lake and the entrance bridge are not part of the model.",
     "The roofs stand in one fixed position, that of February 2018.",
     "Stands, rows and the level of the courts are estimates."
@@ -147,15 +147,15 @@
     "inputHash": "sha256:d8514f16344a543c0b611d5d2328ca31a14037e909b8431daac5d3d744085774",
     "sourceHash": "sha256:c9e6f3a8d5c1ea6886b59cbdd91a7e09d647a4cb59d203c1d56629d2366905f5",
     "runtimeHash": "sha256:1e97f37202a83ef6d6696cce6bef93427756c4f705c691fb0a924390d1a5f0a4",
-    "placementHash": "sha256:98f2a95f7edee3ec121a6fd34e6206b4098c8b90d892ca5bdf715f4080cbd073",
+    "placementHash": "sha256:c5b07a445b55797f3a3a43e24869726c30046e46a35d221405af94d09b58f1df",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "madrid.caja.magica",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:cd6f70a3c818cb4f25decdae9e58b5ddbb181d1c450a3f30a2e86c7ba626f971",
-    "notes": "Place and heading are right: the box covers the three mapped stadiums completely, with an overlap of 0.915; the centre offset of 6 m comes from the roofs that stand out in the north. The cutout removes only these three. But the open terrain is wrong: it slopes from 562 to 569 m where the national terrain model MDT05 (CC BY 4.0 scne.es) reads a flat 563 m under the box and the lake. At the northwest corner up to 6 m of the 7 m open storey are under ground. The site needs a grade of 563 m."
+    "reportHash": "sha256:af9cbc2c927282e284977356edd975a96043528fdabce88d996b9e76ec618997",
+    "notes": "Place and heading are right: the box covers the three mapped stadiums completely, with an overlap of 0.915; the centre offset of 6 m comes from the roofs that stand out in the north. The cutout removes only these three. The ground now follows the national terrain model MDT05: a site grade lays the ground under the building and the bed of the lake at 562.0 m, the lake is drawn at 563.0 m, which is level 0 of the model, and the shores stand at about 563.4 m. The open storey is free on every side; only at the northwest corner does the bank of the street rise to 2.5 m above level 0 against the wall. The foundation ends 4 m below the bed, on the published terrain and on Terrarium z14 alike. The red dots on the plan are the two roof plates that stand out 45 m above the ground in the north."
   }
 }

@@ -18,3 +18,10 @@ All read on 24 December 2026. The other pages in `sources.json` are not openly l
 - **Size of the tower.** The visible width of the podium (112 m across the line of sight) gives the scale at the tower: 33 by 30 m at the podium roof, a fifth less under the crown.
 - **Sides.** Two sides are seen well enough to count: corner pier, recess, rib, window strip, double rib, two strips round a middle rib, and the same mirrored. All four sides repeat it.
 - **Porch, windows of the podium, second level of the roof.** Generic: three pointed openings toward the forecourt, two tall windows in each bay, one set-back storey where the photograph shows one.
+
+## Ground under the placement
+
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-24: 324 to 326 m on the north side of the podium, 320.5 m by the river road.
+- The published planet terrain and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (zoom 14), read 2026-12-24: 324 to 326 m on the streets to the north and west, 322.5 to 324.5 m on the street to the east, 321 to 323 m on the river road; a false hill of up to 338 m over the tower.
+
+The site grade "BCEAO Tower, false hill under the tower, Bamako" lays the podium at 324.5 m, the level read from those streets, and runs evenly into the open ground round it.

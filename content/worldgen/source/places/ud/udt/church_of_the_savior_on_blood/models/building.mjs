@@ -811,10 +811,23 @@ function apses(out, detail) {
   }
 }
 
+/** The passage that joins a porch to the side wall of the tower. */
+function porchLink(out, s, detail) {
+  const z = [s * 8.3, s * 12.3].sort((a, b) => a - b);
+  const span = (slot, reach, y0, y1, color, options) =>
+    abox(out, slot, [-20.2 - reach, y0, z[0]], [-20.2 + reach, y1, z[1]], color, options);
+  span('stone', 3.7, -1.6, 8.25, STONE_B, { bottom: false });
+  span('copper', 4, 8.25, 9.1, COPPER);
+  if (detail === 0) return;
+  span('granite', 3.85, -1.6, 2.4, GRANITE, { bottom: false });
+  if (detail > 1) span('brick', 3.8, 5.2, 7.6, BRICK);
+}
+
 /** A tent-roofed porch beside the tower: square block, two gabled arcades with glazed tile roofs. */
 function porch(out, s, detail) {
   const [cx, cz] = [-20.2, s * 16.2];
   const h = 4.1;
+  porchLink(out, s, detail);
   abox(out, 'stone', [cx - h, -1.6, cz - h], [cx + h, 8.2, cz + h], STONE_B, { bottom: false });
   abox(out, 'granite', [cx - h - 0.15, -1.6, cz - h - 0.15], [cx + h + 0.15, 2.4, cz + h + 0.15], GRANITE, { bottom: false });
     abox(out, 'stone', [cx - h - 0.35, 8.2, cz - h - 0.35], [cx + h + 0.35, 8.8, cz + h + 0.35], STONE);
@@ -873,8 +886,21 @@ function porch(out, s, detail) {
             const t = k / cr;
             return F.P(q * lerp(w + 0.45, 0, t), lerp(eave - 0.35, ridge, t), lerp(-0.4, reach + 0.5, m / cu));
           };
-          quad4(out, 'enamel', p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1), [YELLOW, GREEN, WHITE, NAVY][(i + j * 2) % 4]);
+          const tile = [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)];
+          // Both slopes look up: the one on the other side of the ridge runs the other way round.
+          const [e, g] = [1, 2].map((k) => tile[k].map((v, axis) => v - tile[0][axis]));
+          if (e[2] * g[0] - e[0] * g[2] < 0) tile.reverse();
+          quad4(out, 'enamel', ...tile, [YELLOW, GREEN, WHITE, NAVY][(i + j * 2) % 4]);
         }
+    // The underside of the eaves, from the tiles back to the wall.
+    if (detail > 1)
+      for (const q of [-1, 1]) {
+        const y = eave - 0.35;
+        const under = [F.P(q * w, y, 0), F.P(q * (w + 0.45), y, 0), F.P(q * (w + 0.45), y, reach + 0.5), F.P(q * w, y, reach + 0.5)];
+        const [e, g] = [1, 2].map((k) => under[k].map((v, axis) => v - under[0][axis]));
+        if (e[2] * g[0] - e[0] * g[2] > 0) under.reverse();
+        quad4(out, 'stone', ...under, STONE_B);
+      }
     if (detail < 2) continue;
     // Gilt fretwork on the verge and the ridge.
     for (const q of [-1, 1]) {
@@ -909,6 +935,7 @@ function skyline(out) {
     for (const u of [-12.4, -6, 6, 12.4]) fbox(out, 'brick', F, u - 1.4, u + 1.4, 5, TOP - 1.7, -0.5, 1.1, BRICK_B);
     pane(out, 'glass', F, -3.3, 3.3, 7, 18, 0.2, PANEL);
     gable(out, F, 0);
+    porchLink(out, s, 0);
     const [cx, cz] = [-20.2, s * 16.2];
     abox(out, 'stone', [cx - 4.1, -1.6, cz - 4.1], [cx + 4.1, 8.4, cz + 4.1], STONE_B, { bottom: false });
     turned('copper', [cx, cz], [[8.4, 4.1], [12.4, 0]], 4, COPPER);

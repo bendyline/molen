@@ -23,7 +23,7 @@ Published facts, read as text only, from the [Revista de Obras Públicas of Sept
 
 The heading of 0.4035 radians is the direction of the long edges.
 
-Ground: the terrain model [MDT05](https://servicios.idee.es/wcs-inspire/mdt) of the Spanish National Geographic Institute, 5 m cells in full meters, CC BY 4.0 scne.es, read on 2026-12-24. It gives a flat 563 m under the box and over the whole lake and 570 to 571 m on the side of Camino de Perales, where the entrance bridge starts level with the entrance floor, 8 m above the lake. Model level 0 is the lake at 563 m. The open terrain of the viewer (Terrarium zoom 14 from the [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and the published planet terrain) slopes from 562 to 569 m over the same ground and buries the open storey at the northwest corner. The place waits for a grade.
+Ground: the terrain model [MDT05](https://servicios.idee.es/wcs-inspire/mdt) of the Spanish National Geographic Institute, 5 m cells in full meters, CC BY 4.0 scne.es, read on 2026-12-24. It gives a flat 563 m under the box and over the whole lake and 570 to 571 m on the side of Camino de Perales, where the entrance bridge starts level with the entrance floor, 8 m above the lake. Model level 0 is the lake at 563 m. The elevation data of the viewer (Terrarium zoom 14 from the [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and the published planet terrain) slope from 562 to 569 m over the same ground. On 2026-12-24 a site grade after MDT05 was added for the building, the lake and the grounds, and the lake was given the level 563.0 m; the model gives whole meters, so both are good to about half a meter.
 
 ## Estimates
 

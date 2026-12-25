@@ -6,38 +6,46 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.06693,
-    "latitude": 21.1282
+    "longitude": 79.0669652,
+    "latitude": 21.1281725
   },
-  "visualBrief": "A pale circular memorial with a 120-foot pale dome, tiered drum and carved four-sided entrances. A small balustraded crown rises above the dome.",
+  "visualBrief": "A large cream concrete dome with a band of purple lotus leaves near its top and a round latticed crown. It rises from an open gallery with white columns and two pierced parapets on a square white terrace with green banks. In the middle of each side stand a stair, a small white arched porch and a brown stone gateway with three curved beams, animals and a wheel; two-tier green basins stand on the corners.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the modeled primary torana. Four approximately radial entrances are retained.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the long southern approach, about 13 degrees east of south",
+    "origin": "Middle of the mapped square at lawn level in front of the southern stair"
   },
   "sourceFacts": {
-    "nominalOverallHeightMeters": 36.576,
-    "domeDiameterMeters": 36.576,
-    "ceremonialGateCount": 4
+    "domeDiameterMeters": 36.58,
+    "heightMetersEstimated": 32.9,
+    "galleryColumns": 24,
+    "gateways": 4,
+    "architects": "Sheo Dan Mal, Shashi Sharma",
+    "opened": "18 December 2001"
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://maharashtratourism.gov.in/heritage/deekshabhoomi/",
-    "https://censusindia.gov.in/nada/index.php/catalog/808/download/2882/DH_2011_2709_PART_A_DCHB_NAGPUR.pdf#page=7",
-    "https://twocircles.net/2015oct22/1445530232.html",
-    "https://mapcarta.com/N297521871"
+    "https://commons.wikimedia.org/wiki/File:Dheekshabhoomi_in_Nagpur.jpg",
+    "https://commons.wikimedia.org/wiki/File:Deekshabhoomi,_Nagpur_in_India.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dikshabhumi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Diksha_Bhumi.jpg",
+    "https://commons.wikimedia.org/wiki/File:Deekshabhoomi_Nagpur.jpg",
+    "https://www.openstreetmap.org/way/314142199",
+    "https://www.openstreetmap.org/way/314142198",
+    "https://en.wikipedia.org/wiki/Deekshabhoomi",
+    "https://twocircles.net/2015oct22/1445530232.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.06693,
-      21.1282
+      79.0669652,
+      21.1281725
     ],
-    "heading": 0,
+    "heading": 0.2338,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/297521871",
+    "source": "https://www.openstreetmap.org/way/314142199",
     "sourceDocument": "site-reference.json",
-    "note": "The OSM monument node is the published stupa search point. Native quadrants, the occupied drum outline and the actual entrance headings still need a terrain-context tie."
+    "note": "Center, size and direction from the square outline of OpenStreetMap way 314142199, Deeksha Bhoomi. The front faces the mapped southern approach, way 314142198."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -49,119 +57,202 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cream": {
-            "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.83
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_sandstone",
+          "dome": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "metallic": 0,
             "roughness": 0.86
           },
-          "trim": {
-            "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.79
-          },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.46,
-            "metallic": 0.12
-          },
-          "concrete": {
+          "white": {
             "slot": "wall",
-            "graph": "concrete_plain",
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.82
+          },
+          "frieze": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "metallic": 0,
             "roughness": 0.84
           },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.72
+          "stone": {
+            "slot": "trim",
+            "graph": "stone_sandstone_raw",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "step": {
+            "slot": "foundation",
+            "graph": "stone_marble",
+            "metallic": 0,
+            "roughness": 0.62
+          },
+          "bowl": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.08,
+            "roughness": 0.55
+          },
+          "bank": {
+            "slot": "foundation",
+            "localRef": "palette:#ffffff",
+            "metallic": 0,
+            "roughness": 0.95
+          },
+          "dark": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.05,
+            "roughness": 0.55
           }
         }
+      }
+    },
+    "surfaces": {
+      "dome": {
+        "slot": "roof",
+        "graph": "concrete_plain",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "white": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "frieze": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.84
+      },
+      "stone": {
+        "slot": "trim",
+        "graph": "stone_sandstone_raw",
+        "metallic": 0,
+        "roughness": 0.88
+      },
+      "step": {
+        "slot": "foundation",
+        "graph": "stone_marble",
+        "metallic": 0,
+        "roughness": 0.62
+      },
+      "bowl": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.08,
+        "roughness": 0.55
+      },
+      "bank": {
+        "slot": "foundation",
+        "localRef": "palette:#ffffff",
+        "metallic": 0,
+        "roughness": 0.95
+      },
+      "dark": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.05,
+        "roughness": 0.55
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Balcony, torana and drum dimensions follow visible proportions. The 120-foot span and nominal overall height come from published visitor accounts. The landscaped grounds and interior are outside the model."
+    "Heights were solved from three photographs with the published dome width of 120 ft as scale; expect about 0.5 m of error at the crown.",
+    "The four sides are alike in the model. Photographs show two sides and the gateways of the other two.",
+    "The basement hall, the statues on the lawn, fences and lamps are left out."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "southern-approach",
       "position": [
-        67,
-        32,
-        88
+        -9,
+        2,
+        72
       ],
       "lookAt": [
         0,
-        15,
+        11,
         0
       ],
-      "fov": 42
+      "fov": 46
     },
     {
-      "name": "Opposite elevation",
+      "name": "gateway-and-dome",
       "position": [
-        -64,
-        52,
-        79
-      ],
-      "lookAt": [
-        0,
-        15,
-        0
-      ],
-      "fov": 40
-    },
-    {
-      "name": "Entrance and foundation",
-      "position": [
-        13,
+        21,
         8,
-        57
+        55
       ],
       "lookAt": [
-        0,
-        6,
+        1,
+        8,
         18
       ],
-      "fov": 42
+      "fov": 46
+    },
+    {
+      "name": "terrace-corner-with-basin",
+      "position": [
+        56,
+        3,
+        56
+      ],
+      "lookAt": [
+        0,
+        13,
+        0
+      ],
+      "fov": 44
+    },
+    {
+      "name": "dome-from-above",
+      "position": [
+        -46,
+        42,
+        58
+      ],
+      "lookAt": [
+        0,
+        10,
+        0
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    61.720001220703125,
-    36.756000220775604,
-    61.720001220703125
+    66.80000305175781,
+    35.500001430511475,
+    65.5999984741211
   ],
   "actualBounds": {
     "min": [
-      -30.860000610351562,
-      -0.18000000715255737,
-      -30.860000610351562
+      -33.400001525878906,
+      -2.5999999046325684,
+      -32.79999923706055
     ],
     "max": [
-      30.860000610351562,
-      36.57600021362305,
-      30.860000610351562
+      33.400001525878906,
+      32.900001525878906,
+      32.79999923706055
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
-      "slot": "wall",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -170,16 +261,26 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_marble",
+      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 7876,
-    "vertices": 14784,
-    "materials": 4,
-    "bytes": 629672,
-    "sha256": "sha256:5ae1e95eba90f27094228757e3f89570bf19696ae896a26de3e152641a1b42c0"
+    "triangles": 16000,
+    "vertices": 32984,
+    "materials": 8,
+    "bytes": 1384008,
+    "sha256": "sha256:7e27686c06a54791feec3c6269f7db1714cd96ccbb03ba47d96c3578b94ac909"
   }
 }

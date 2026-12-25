@@ -138,9 +138,9 @@ await json('spec.json', {
     origin: 'Ground datum at the geographic anchor',
   },
   geometrySource:
-    'Original deterministic exterior based on the architect dimensions and credited views.',
+    'Original deterministic exterior fitted to open photographs and the mapped outline.',
   materialMethod:
-    'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
+    'Metric UVs for shared graph surfaces and vertex tints for cladding, dome panels and glass.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
@@ -249,6 +249,7 @@ await json('source.json', {
       ...new Set([
         'README.md',
         'reference-rights/sources.json',
+        'reference-rights/open-review.md',
         'preview.png',
         'review.md',
         'map-frame.json',

@@ -1,0 +1,76 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.national_theatre_somalia",
+  "inputHash": "sha256:a9b32b1dd424a53373056ea67ced31fdea47b0d534d3fc14e1d3201701c86e52",
+  "sourceHash": "sha256:f994505b1c0e08c065122bd0689ec031bb07527ee83e59773047d58e353b83e2",
+  "runtimeHash": "sha256:d011e0ada7e0d076ead6e4d3980a26bd92f36cd224f7b4770c2bd6e67ef97f05",
+  "placementHash": "sha256:6deb6f01d35c866056e39fa39647e5163f874d84406066a3a3c92e82de68bcec",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "national.theatre.somalia",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "national.theatre.somalia",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 27.4,
+    "baseElevation": 17.91,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 17.91,
+    "siteGrades": [],
+    "planM2": 1607,
+    "footprint": {
+      "mappedIdentity": "relation/18919635",
+      "overlapIoU": 0.907,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 1,
+      "buildings": [
+        {
+          "osm": "relation/18919635",
+          "id": 52776577052883,
+          "areaM2": 1245,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1015399548",
+          "id": 35185387488380,
+          "areaM2": 366,
+          "covered": 0.8
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.69,
+      "gapP95": -2.13,
+      "gapMax": 2.55,
+      "zeroMin": -2.46,
+      "zeroP50": -0.33,
+      "zeroMax": 1,
+      "floatingRimShare": 0.01
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 18.82,
+      "groundAtAnchor": 18.82,
+      "gapP50": -3.39,
+      "gapMax": 3.07,
+      "zeroMin": -1.95,
+      "zeroP50": -0.32,
+      "zeroMax": 1.44,
+      "floatingRimShare": 0.01
+    }
+  },
+  "notes": "The overlay shows the auditorium, the stage tower and the canopied walk on their three mapped outlines, with an overlap of 0.91 and a center offset of 1 m. No other building is touched and no road runs through the model."
+}

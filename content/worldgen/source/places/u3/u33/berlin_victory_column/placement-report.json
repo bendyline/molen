@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.berlin_victory_column",
-  "inputHash": "sha256:0d242c3b9f4ec1a903addb8fa243cfa6ecd6e5fbd59b5f77abfc6a08ef80341c",
+  "inputHash": "sha256:1725b115f36290e910d9a0c361eded117fa3f931f003b1053553909e75934216",
+  "sourceHash": "sha256:5d44cec9953f23f048b0d1ce3c797fffb1453d6fbe718d44309ebbbacfb0bde1",
+  "runtimeHash": "sha256:0acc1f5bba4b16a53e63843208b1be4be069835cfa169ddb74a39cf330deee68",
   "placementHash": "sha256:18fc3d6bfedc1a096b06f186d1279fd72a9fd25c82c2bf99856bda7da8889dee",
   "entry": {
     "id": "berlin.victory.column",
@@ -101,5 +103,148 @@
     "source": "https://www.openstreetmap.org/way/718035022",
     "note": "The shaft's axis stands at the anchor; +Z looks west down the Strasse des 17. Juni, +X is the entrance side (south). The outline is the terrace; the roads of the Grosser Stern begin 58 m from the axis and are not touched. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "berlin.victory.column",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "berlin.victory.column",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -83.2,
+    "baseElevation": 34.5,
+    "groundAtAnchor": 34.5,
+    "siteGrades": [
+      "Berlin Victory Column terrace"
+    ],
+    "planM2": 1724,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.625,
+      "modelOutsideMapped": 0,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/131446869",
+          "id": 35184503535701,
+          "areaM2": 2758,
+          "covered": 0.62
+        },
+        {
+          "osm": "way/718035022",
+          "id": 35185090123854,
+          "areaM2": 2758,
+          "covered": 0.62
+        },
+        {
+          "osm": "way/131446868",
+          "id": 35184503535700,
+          "areaM2": 1738,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/131446864",
+          "id": 35184503535696,
+          "areaM2": 1662,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/131446870",
+          "id": 35184503535702,
+          "areaM2": 1589,
+          "covered": 1
+        },
+        {
+          "osm": "way/131446862",
+          "id": 35184503535694,
+          "areaM2": 1523,
+          "covered": 1
+        },
+        {
+          "osm": "way/56226088",
+          "id": 35184428314920,
+          "areaM2": 614,
+          "covered": 1
+        },
+        {
+          "osm": "way/103812721",
+          "id": 35184475901553,
+          "areaM2": 234,
+          "covered": 1
+        },
+        {
+          "osm": "way/103889403",
+          "id": 35184475978235,
+          "areaM2": 234,
+          "covered": 1
+        },
+        {
+          "osm": "way/131553982",
+          "id": 35184503642814,
+          "areaM2": 48,
+          "covered": 1
+        },
+        {
+          "osm": "way/131553979",
+          "id": 35184503642811,
+          "areaM2": 38,
+          "covered": 1
+        },
+        {
+          "osm": "way/131632049",
+          "id": 35184503720881,
+          "areaM2": 32,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184376498033,
+        "osm": "way/4409201",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 140
+      },
+      {
+        "id": 35184400674403,
+        "osm": "way/28585571",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 3
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.6,
+      "gapP95": -1.39,
+      "gapMax": -1.36,
+      "zeroMin": -0.16,
+      "zeroP50": 0,
+      "zeroMax": 0.24,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 34.5,
+      "groundAtAnchor": 34.5,
+      "gapP50": -1.6,
+      "gapMax": -1.41,
+      "zeroMin": -0.2,
+      "zeroP50": 0,
+      "zeroMax": 0.19,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The axis stands 1.1 m west of the mapped shaft in the middle of the Grosser Stern; plinth, hall and the sixty metre terrace lie on their mapped outlines with that small shift. The measured overlap of 0.63 leaves out the low outer ring of the terrace. No rim point stands above the ground at 34.5 m, the foot runs at least 1.3 m into it, and the roundabout's lanes begin 58 m from the axis."
 }

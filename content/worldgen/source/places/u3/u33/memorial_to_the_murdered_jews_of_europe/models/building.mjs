@@ -336,10 +336,24 @@ function ground(out, around, shares) {
 function stairwells(out, detail) {
   for (const [x0, z0, x1, z1] of STAIRS) {
     const alongZ = z1 - z0 > x1 - x0;
-    // The dark plate of the opening lies over every point of the floor round it.
-    let y = -9;
-    for (let i = -1; i <= 9; i++) for (let k = -1; k <= 9; k++) y = Math.max(y, floorAt(x0 + ((x1 - x0) * i) / 8, z0 + ((z1 - z0) * k) / 8) + 0.14);
-    abox(out, 'floor', [x0, y - 1.6, z0], [x1, y, z1], PIT, { bottom: false });
+    const at = (t, u) => (alongZ ? [x0 + (x1 - x0) * u, z0 + (z1 - z0) * t] : [x0 + (x1 - x0) * t, z0 + (z1 - z0) * u]);
+    // The dark plate of the opening follows the floor from the head of the steps to the lower end and lies over every point of it.
+    const over = (t) => Math.max(...[-0.05, 0.25, 0.5, 0.75, 1.05].map((u) => floorAt(...at(t, u))));
+    const [head, end] = [over(0), over(1)];
+    let up = 0.14;
+    for (let i = -1; i <= 17; i++) up = Math.max(up, over(i / 16) + 0.14 - head - ((end - head) * i) / 16);
+    const level = (t) => head + up + (end - head) * t;
+    const y = Math.max(level(0), level(1));
+    const P = (t, u, h) => {
+      const [x, z] = at(t, u);
+      return [x, h ?? level(t), z];
+    };
+    const low = y - 1.6;
+    quad4(out, 'floor', P(0, 0), P(0, 1), P(1, 1), P(1, 0), PIT);
+    quad4(out, 'floor', P(0, 0, low), P(0, 1, low), P(0, 1), P(0, 0), KERB);
+    quad4(out, 'floor', P(1, 1, low), P(1, 0, low), P(1, 0), P(1, 1), PIT);
+    quad4(out, 'floor', P(0, 1, low), P(1, 1, low), P(1, 1), P(0, 1), PIT);
+    quad4(out, 'floor', P(1, 0, low), P(0, 0, low), P(0, 0), P(1, 0), PIT);
     const w = 0.3,
       H = y + 0.95;
     // A wall along both long sides and across the lower end.
@@ -352,7 +366,9 @@ function stairwells(out, detail) {
     for (let i = 0; i < n; i++) {
       const t = i / n,
         c = rgb(['8a867f', '7c7872', '6e6a65', '605d58'][Math.min(3, Math.floor(t * 4.6))]);
-      const p = alongZ ? z0 + t * 9 : x0 + t * 7;
+      const p = alongZ ? z0 + t * 9 : x0 + t * 7,
+        s = (p - (alongZ ? z0 : x0)) / (alongZ ? z1 - z0 : x1 - x0),
+        y = Math.max(level(s), level(s + 0.36 / (alongZ ? z1 - z0 : x1 - x0)));
       if (alongZ) abox(out, 'floor', [x0 + 0.1, y - 0.1, p], [x1 - 0.1, y + 0.02 + (1 - t) * 0.05, p + 0.36], c, { bottom: false });
       else abox(out, 'floor', [p, y - 0.1, z0 + 0.1], [p + 0.33, y + 0.02 + (1 - t) * 0.05, z1 - 0.1], c, { bottom: false });
     }

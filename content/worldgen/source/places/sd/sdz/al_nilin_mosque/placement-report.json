@@ -1,0 +1,77 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.al_nilin_mosque",
+  "inputHash": "sha256:834f523e6b20bf36281675f0990a91bc9329c0738e3e629614567e3d6a3a3afe",
+  "sourceHash": "sha256:4371ee0fe60f91da87a473b72d4f01d5bc92321363a3e52095def4b58f7d1dee",
+  "runtimeHash": "sha256:55554f09711678da4ea75cdaf0efee3a3928e6e5493e9a5fce6ebc2a19c293d2",
+  "placementHash": "sha256:a5109450259b72bd4b5f7a2815130d6183d77da92434d6667b756e201d9172e8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "al.nilin.mosque",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "al.nilin.mosque",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 386.25,
+    "groundAtAnchor": 386.3,
+    "siteGrades": [
+      "Al-Nilin Mosque, Omdurman, terrace and lawns"
+    ],
+    "planM2": 771,
+    "footprint": {
+      "mappedIdentity": "node/49326464",
+      "overlapIoU": 0.775,
+      "modelOutsideMapped": 0.07,
+      "centroidOffsetM": 2.9,
+      "buildings": [
+        {
+          "osm": "way/233791563",
+          "id": 35184605880395,
+          "areaM2": 864,
+          "covered": 0.82
+        },
+        {
+          "osm": "way/1220630930",
+          "id": 35185592719762,
+          "areaM2": 17,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.65,
+      "gapP95": -3.59,
+      "gapMax": -3.47,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 386.25,
+      "groundAtAnchor": 386.3,
+      "gapP50": -3.65,
+      "gapMax": -3.47,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The dome covers 82 percent of its mapped outline, way 233791563, and the minaret all of way 1220630930; both are replaced, and the centers differ by less than 3 m. No road runs through the model, and no generic building is left inside. The false hill under the dome is gone: the ground is level under the terrace and the same on both terrains, and with the streets graded model zero stands 0.0 to 0.4 m over it, so the edge of the terrace shows 0.4 to 0.8 m high all round. Before, up to 0.7 m of soil covered the landward edge while the river side stood up to 2.8 m free. The terrace wall reaches 3.6 m down and nothing floats."
+}

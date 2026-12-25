@@ -899,9 +899,11 @@ function scala(out, F, detail) {
     WARM = rgb('d9b98f');
   for (const i of range(5)) {
     const [a, b] = [plan[i], plan[i + 1]];
-    const G = wallFace(b, a);
+    const G = wallFace(a, b);
+    // The middle of the arch into the gallery; band and cornice stop at its frame.
+    const c = G.length / 2 + (0.65 - (plan[2][0] + plan[3][0]) / 2) * G.along[0];
+    const beside = (half) => (i === 2 ? [[0, c - half], [c + half, G.length]] : [[0, G.length]]);
     if (i === 2) {
-      const c = G.length / 2 + (0.65 - (plan[2][0] + plan[3][0]) / 2) * G.along[0];
       const gate = mouth(4.7, 0, 12.2, 4.7, 8).map(([u, y]) => [u + c, y]);
       pierced(out, 'stucco', G, 0, G.length, 0, spring, gate, 0, WARM);
       reveal(out, 'trim', G, mouth(5.2, 0, 12.2, 5.2, 8).map(([u, y]) => [u + c, y]), gate, 0.12, 0.12, PALE);
@@ -910,8 +912,8 @@ function scala(out, F, detail) {
       const u = G.length / 2;
       if (i === 1 || i === 3) pane(out, 'glass', G, arch(u, Math.min(2.6, G.length * 0.36), Y.floor, 8, Math.min(2.6, G.length * 0.36), 4), 0.08, rgb('6b5846'));
     }
-    flat(out, 'lining', G, 0, G.length, 14.2, 15.6, 0.1, PORPHYRY);
-    stud(out, 'lining', G, 0, G.length, 16, spring, 0, 0.6, PALE, { bottom: true });
+    for (const [u, v] of beside(4.85)) flat(out, 'lining', G, u, v, 14.2, 15.6, 0.1, PORPHYRY);
+    for (const [u, v] of beside(3.55)) stud(out, 'lining', G, u, v, 16, spring, 0, 0.6, PALE, { bottom: true });
   }
   const top = [mid[0], 24.2, mid[1]];
   const rim = [...plan.map(([x, z]) => [x, spring, z]), ...hole.slice(1, -1).reverse().map(([u, y]) => F.P(u, y, 0)).slice(0)];
@@ -1082,6 +1084,12 @@ function link(out, x0, x1, front, inner, detail) {
   const [a, b] = inner > 0 ? [Math.min(C[0] + h, x0), x1] : [x0, Math.max(C[0] - h, x1)];
   flat(out, 'stone', U, 0, L, 9.4, 24.6, 0, CREAM);
   cap(out, 'trim', rect(a, 81.9, b, 87), 24, DECK);
+  // The outer side of the gallery's wall where it rises over this terrace, up to the foot of the glass.
+  const side = inner > 0 ? 1 : -1,
+    e = C[0] + side * h,
+    foot = e - side * 0.95;
+  face(out, 'stone', [[e, 23.9, 81.9], [e, 23.9, 87], [e, Y.deck, 87], [e, Y.deck, 81.9]], [side, 0, 0], CREAM);
+  face(out, 'trim', [[e, Y.deck, 81.9], [foot, Y.deck, 81.9], [foot, Y.deck, 87], [e, Y.deck, 87]], UP, DECK);
   stud(out, 'trim', U, 0, L, 23, 24.8, -0.5, 0.35, PALE, { bottom: true });
   face(out, 'trim', [[x0, 24, 86.5], [x1, 24, 86.5], [x1, 24.8, 86.5], [x0, 24.8, 86.5]], [0, 0, -1], PALE);
   cap(out, 'trim', rect(x0, 86.9, x1, front), 9.6, DECK);

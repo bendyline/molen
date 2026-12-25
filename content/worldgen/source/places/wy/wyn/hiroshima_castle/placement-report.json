@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hiroshima_castle",
-  "inputHash": "sha256:52142cba18052339237c2dd3baf9b3820bbbf2feb77be20b3e43e67246a0bde7",
-  "sourceHash": "sha256:a9710d9dcde4377c92d91af4be0056395299f051eabb2243a6f1d66f1e894ecd",
-  "runtimeHash": "sha256:950a98e70a46f0e291bcdf7b6166b4c52b7d24cf1d91be7a4bbb1f33b46954c8",
-  "placementHash": "sha256:66906f98c034e3f443f37192da9f2e79395c80f48c57282fbcd25cdde753160a",
+  "inputHash": "sha256:56b98d67c0338c1b035d02f14839cbfa41596e5a2563d79ab5129b51672f8e6d",
+  "sourceHash": "sha256:5db467243b04c7a5021c252a7a9267a403f3cf6f06186b817c13768329d951a2",
+  "runtimeHash": "sha256:dcdcd489d3fc5b1d79f9f058bca13062213d44000c1d17d68ab4a7280bb8265d",
+  "placementHash": "sha256:5bad186756fcd58348abef5568e426639df14074db072da70ae293e3acb85ec9",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "hiroshima-castle",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,14 +18,16 @@
     "datum": "sea-level",
     "heading": 0,
     "baseElevation": 7.63,
-    "groundAtAnchor": 8.65,
-    "siteGrades": [],
-    "planM2": 2332,
+    "groundAtAnchor": 3.9,
+    "siteGrades": [
+      "Hiroshima Castle island, moat and banks"
+    ],
+    "planM2": 2593,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.526,
-      "modelOutsideMapped": 0.47,
-      "centroidOffsetM": 11.3,
+      "overlapIoU": 0.473,
+      "modelOutsideMapped": 0.52,
+      "centroidOffsetM": 4.4,
       "buildings": [
         {
           "osm": "way/105823448",
@@ -62,6 +64,12 @@
           "id": 35184477912296,
           "areaM2": 42,
           "covered": 0.73
+        },
+        {
+          "osm": "way/364721982",
+          "id": 35184736810814,
+          "areaM2": 48,
+          "covered": 0.47
         }
       ]
     },
@@ -76,7 +84,7 @@
         "osm": "way/30431440",
         "kind": "footway",
         "level": "ground",
-        "insideM": 18
+        "insideM": 24
       },
       {
         "id": 35184405822677,
@@ -88,28 +96,28 @@
     ],
     "roadsReplaced": 0,
     "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.04,
+    "waterShare": 0.03,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.03,
-      "gapP95": -0.2,
-      "gapMax": 0.54,
-      "zeroMin": -2.36,
-      "zeroP50": 1.6,
-      "zeroMax": 4.82,
+      "gapP50": -2.75,
+      "gapP95": -0.28,
+      "gapMax": 2.52,
+      "zeroMin": -4.25,
+      "zeroP50": 4.59,
+      "zeroMax": 7.43,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 7.63,
-      "groundAtAnchor": 7.41,
-      "gapP50": -1.35,
-      "gapMax": 0.89,
-      "zeroMin": -1.93,
-      "zeroP50": 1.72,
-      "zeroMax": 5.36,
-      "floatingRimShare": 0.01
+      "groundAtAnchor": 3.9,
+      "gapP50": -2.75,
+      "gapMax": 2.52,
+      "zeroMin": -4.25,
+      "zeroP50": 4.59,
+      "zeroMax": 7.43,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The keep, its entrance house and the four Ninomaru buildings (Main Gate, Hira, Tamon and Taiko turrets) stand on their mapped outlines. The entrance house, the long gallery and the corner turret were still drawn a second time inside the model, because the cutout followed the model roofs; their mapped outlines are now in the cutout and nothing is left inside. The mapped bridge to the gate (way 69707340) is left out and its path joins the deck at the west end. The base of 7.63 m is right: the airborne laser survey of the Geospatial Information Authority of Japan (DEM5A) gives 7.4 to 7.7 m in the main court beside the keep. The drawn ground is the fault. The viewer levels the land inside the moat to 4.96 m on the planet terrain, 2.6 m too low, so the low ruined walls south and east of the keep hang 1.5 to 3.9 m in the air (1.7 to 4.0 m on the regional terrain); the Ninomaru buildings hang 0.6 to 1.5 m along the side to the moat. The keep itself stands on its deep stone base. The moat is drawn at 3.63 m, 0.27 m below the bridge deck, so the beams under the deck lie in the water. The site needs its own ground: about 7.5 m in the main court around the keep. The same survey gives 3.1 to 3.5 m in the Ninomaru and 3.0 to 3.4 m at the west end of the bridge, but the model has its Ninomaru floors at 5.6 m and the bridge deck at 3.9 m; so either the ground there is set to the model, or the Ninomaru is lowered by about 2 m in the recipe, and the moat with it."
+  "notes": "The keep, its entrance house and the four Ninomaru buildings stand on their mapped outlines, and nothing generic is left inside the model. The mapped bridge to the gate (way 69707340) is left out and its path joins the deck at the west end. The base of 7.63 m agrees with the airborne laser survey DEM5A, 7.4 to 7.7 m beside the keep. The ground was wrong: the viewer leveled the island to about 5 m, so the ruined walls hung 1.5 to 4.0 m in the air and the Ninomaru buildings 0.6 to 1.5 m. Two site grades now set the island, the banks and the streets round the moat from the survey, and the moat (water feature 15062833) has its own level of 1.3 m, an estimate from the lowest dry survey cells. The Ninomaru court lies at 2.9 to 3.4 m, the gate and the bridge deck at 3.1 m, 1.8 m above the water, and the floors of the three halls at 4.8 m. After the rebuild no wall hangs on either elevation source; the only open place on the rim, 2.5 m, is the span under the bridge deck. Both sources give the same ground within 170 m."
 }

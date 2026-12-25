@@ -8,6 +8,8 @@ import {
   loft,
 } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
+import { quad4, tri } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 import { box } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 import plan from './geometry-controls.mjs';
 
@@ -41,6 +43,7 @@ const color = {
 
 const deck = 17.15;
 const upperRim = 118.4;
+const roofTop = 119.16;
 const storey = 3.95;
 const faceDepth = ([a, b], t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const point = ([x, z], y) => [x, y, z];
@@ -110,11 +113,11 @@ function tower(out, detail) {
       } else fascia(out, a, b, y - 0.3, y + 0.9 * every, color.band, 0.05, 'glass');
     }
   }
-  shell(out, 'trim', ring, upperRim, 119.1, color.steel);
-  // Close the roof behind the perimeter with the two broad volumes defined by the notches.
-  box(out, 'roof', [-32.2, 118.9, -25.38], [32.1, 119.16, -0.43], color.rooftop);
-  box(out, 'roof', [-19.6, 118.9, -0.46], [29.5, 119.16, 9.62], color.rooftop);
-  box(out, 'roof', [-32.1, 118.9, -0.46], [-19.58, 119.16, 8.13], color.rooftop);
+  // The roof follows the plan and meets the rim all round.
+  shell(out, 'trim', ring, upperRim, roofTop, color.steel);
+  const corners = earcut(ring.flat());
+  for (let i = 0; i < corners.length; i += 3)
+    tri(out, 'roof', ...[2, 1, 0].map((k) => point(ring[corners[i + k]], roofTop)), color.rooftop);
   box(out, 'roof', [-10, 119.13, -17.8], [17, 120, 2.6], color.rooftop);
   if (detail > 0) {
     box(out, 'trim', [-26, 119.05, -22], [-17, 119.38, -7], color.fin);
@@ -208,6 +211,8 @@ function podium(out, detail) {
       box(out, 'trim', [x - 0.12, 1.03, z - 0.12], [x + 0.12, deck, z + 0.12], color.steel);
     }
     fascia(out, a, b, 16.1, deck, color.coping, 0.15);
+    const [ux, uz] = [((b[0] - a[0]) * 0.15) / length, ((b[1] - a[1]) * 0.15) / length];
+    quad4(out, 'trim', point(a, deck), point([a[0] - uz, a[1] + ux], deck), point([b[0] - uz, b[1] + ux], deck), point(b, deck), color.coping);
     if (detail > 0) fascia(out, a, b, 5.75, 6.05, color.darkTrim, 0.05);
   }
   // A generic street entrance. The ground is about 0.7 m above the datum on this side.

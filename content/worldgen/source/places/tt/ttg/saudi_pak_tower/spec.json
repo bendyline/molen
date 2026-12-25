@@ -6,41 +6,42 @@
   "collectionName": "Top 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 73.06345,
-    "latitude": 33.71485
+    "longitude": 73.0634557,
+    "latitude": 33.7148517
   },
-  "visualBrief": "Slender pale office tower with recessed windows and deep blue-green patterned strips between broadly stepped shaft sections.",
+  "visualBrief": "Four pale corner towers with dark slits around recessed middle bays with blue-framed pointed arches, a taller core between them, and a low chamfered block with a great entrance arch toward Jinnah Avenue.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately northwest toward the Nazim-ud-Din Road frontage."
+    "front": "+Z looks south-southeast over the entrance block to Jinnah Avenue.",
+    "origin": "Middle of the mapped outline, ground at the entrance at zero"
   },
   "sourceFacts": {
-    "ownerReportedStories": 20,
-    "completed": 1991
+    "reportedHeightMeters": 72,
+    "reportedStoreys": 20,
+    "opened": 1991
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://www.nayyaralidada.net/project-details/corporate-offices/saudi-pak-tower",
-    "https://www.saudipak.com/wp-content/uploads/2020/06/SaudiPakannualReport2012.pdf#page=36",
-    "https://ittehad.com.pk/project/pak-saudi-tower/",
-    "https://skyscraperpage.com/b85544/islamabad/saudi-pak-tower",
+    "https://www.openstreetmap.org/way/23520214",
+    "https://www.saudipak.com/wp-content/uploads/2020/06/SaudiPakannualReport2012.pdf",
     "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Islamabad",
-    "https://mapcarta.com/W23520214",
-    "https://whc.unesco.org/en/list/139/maps/"
+    "https://commons.wikimedia.org/wiki/File:A_bird_eye_view_of_Saudi-Pak-Tower_by_Usman_Ghani.jpg",
+    "https://commons.wikimedia.org/wiki/File:A_wide_angle_view_of_SPT_by_Usman_Ghani.jpg",
+    "https://commons.wikimedia.org/wiki/File:An_early_morning_shot_of_SPT_by_Usman_Ghani.jpg",
+    "https://commons.wikimedia.org/wiki/File:Saudi_Park_Tower.JPG",
+    "https://commons.wikimedia.org/wiki/File:Saudi-Pak_Tower_02.jpg"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      73.06345,
-      33.71485
+      73.0634557,
+      33.7148517
     ],
-    "heading": -2.58,
+    "heading": 0.561593,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/23520214",
     "sourceDocument": "site-reference.json",
-    "note": "The named building way and architect's project distinguish the tower from adjacent Blue Area high-rises. The published Nazim-ud-Din Road address and parallel Blue Area street grid support an approximate northwest-facing exterior. Exact doorway axis and facade widths remain open."
+    "note": "Position, turn and size come from OpenStreetMap way 23520214, an outline of 30 m by 73 m. The entrance block faces Jinnah Avenue."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -52,145 +53,130 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
+          "wall": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "glass": {
+            "localRef": "palette:#fefefe",
+            "name": "Dark glazed slits",
+            "slot": "window",
+            "roughness": 0.35,
+            "metallic": 0.05
+          },
+          "trim": {
+            "localRef": "palette:#ffffff",
+            "name": "Blue tile bands, arched panels and canopy",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0
+          },
           "base": {
             "graph": "concrete_plain",
             "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.9
-          },
-          "wall": {
-            "graph": "stone_limestone",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.85
-          },
-          "roof": {
-            "graph": "concrete_plain",
-            "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.8
-          },
-          "trim": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.3,
-            "roughness": 0.58
-          },
-          "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "deep narrow office glazing",
-            "slot": "window",
-            "metallic": 0.25,
-            "roughness": 0.37
-          },
-          "mosaic": {
-            "localRef": "palette:#ffffff",
-            "name": "blue and gold glazed geometric tiles",
-            "slot": "trim",
-            "metallic": 0.12,
-            "roughness": 0.47
+            "roughness": 0.9,
+            "metallic": 0
           }
         }
       }
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "No open photograph shows the side toward Sir Khwaja Nazimuddin Road or the northeast side; they repeat the opposite sides.",
+    "The lettering of the name on the roof block is left out.",
+    "Heights are solved from five photographs and may be off by about 5 percent."
   ],
   "qaCameras": [
     {
-      "name": "beige-shaft-and-blue-mosaics",
-      "position": [
-        46,
-        42,
-        71
-      ],
-      "lookAt": [
-        0,
-        35,
-        0
-      ],
-      "fov": 47
-    },
-    {
-      "name": "entrance-and-vertical-tile-band",
-      "position": [
-        -15,
-        8,
-        43
-      ],
-      "lookAt": [
-        0,
-        26,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "stepped-crown-and-rear-shaft",
+      "name": "entrance-block-and-tower",
       "position": [
         -48,
-        79,
-        -67
+        5,
+        92
       ],
       "lookAt": [
         0,
-        36,
+        31,
+        -2
+      ],
+      "fov": 58
+    },
+    {
+      "name": "from-the-air",
+      "position": [
+        -120,
+        125,
+        165
+      ],
+      "lookAt": [
+        0,
+        22,
         0
       ],
-      "fov": 49
+      "fov": 32
+    },
+    {
+      "name": "blue-arches-and-slits",
+      "position": [
+        -34,
+        14,
+        66
+      ],
+      "lookAt": [
+        -1,
+        20,
+        6
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    35.400001525878906,
-    72,
-    32.52000045776367
+    30.84000015258789,
+    77.19999694824219,
+    87.31999969482422
   ],
   "actualBounds": {
     "min": [
-      -17.700000762939453,
-      0,
-      -15.319999694824219
+      -15.420000076293945,
+      -4,
+      -37.02000045776367
     ],
     "max": [
-      17.700000762939453,
-      72,
-      17.200000762939453
+      15.420000076293945,
+      73.19999694824219,
+      50.29999923706055
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2128,
-    "vertices": 4256,
-    "materials": 6,
-    "bytes": 182360,
-    "sha256": "sha256:7cc650782e04c41d6c35d2333080c2cd349bb4601139415bc4b468e866c3c9ce"
+    "triangles": 6170,
+    "vertices": 18510,
+    "materials": 4,
+    "bytes": 743084,
+    "sha256": "sha256:68e632338b33a6aa6c93be8f88eebb71e0490a86b6c4347f2926c28366b443ee"
   }
 }

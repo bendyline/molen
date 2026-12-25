@@ -103,12 +103,16 @@ function make(raw, detail) {
   const fold = (slot, pts, back, color, side = shade) => {
     const q = pts.map(([x, y, d]) => P(x, y, d));
     for (let i = 1; i + 1 < q.length; i++) tri(out, slot, q[0], q[i], q[i + 1], color);
-    if (detail === 0) return;
+    if (detail === 0 && back !== -1) return;
     pts.forEach(([x, y], i) => {
       const j = (i + 1) % pts.length;
       const [a, b] = [P(x, y, back), P(pts[j][0], pts[j][1], back)];
       quad(slot, a, b, q[j], q[i], pts[j][0] > x && Math.abs(pts[j][1] - y) < 1.4 ? soffit : side);
     });
+    // The pieces that rise above the wall show their back over the roof.
+    if (back !== -1) return;
+    const r = pts.map(([x, y]) => P(x, y, back)).reverse();
+    for (let i = 1; i + 1 < r.length; i++) tri(out, slot, r[0], r[i], r[i + 1], color);
   };
   const flatOn = (slot, x0, x1, y0, y1, d, color) =>
     quad4(out, slot, P(x0, y0, d), P(x1, y0, d), P(x1, y1, d), P(x0, y1, d), color);
@@ -211,19 +215,22 @@ function make(raw, detail) {
         yb = 8.8;
       quad4(out, 'wall', [a[0], ya, a[1]], [b[0], ya, b[1]], [b[0], yb, b[1]], [a[0], yb, a[1]], white);
     }
-    // Soffit and top of the corner.
+    // Soffit and top of the corner. The far edges follow the wall in front.
     const inner = [s * 33, 34];
+    const level = (slot, up, points, color) => {
+      const [a, b, c] = points;
+      const turn = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+      tri(out, slot, ...(turn * up > 0 ? points : points.reverse()), color);
+    };
+    const at = ([x, z], y) => [x, y, z];
     for (let i = 0; i + 1 < line.length; i++) {
-      const [a, b] = [line[i], line[i + 1]];
-      const [c, d] = s < 0 ? [a, b] : [b, a];
-      tri(out, 'roof', [inner[0], 8.8, inner[1]], [c[0], 8.8, c[1]], [d[0], 8.8, d[1]], roofWhite);
-      tri(out, 'wall', [inner[0], 1.9, inner[1]], [d[0], 1.9, d[1]], [c[0], 1.9, c[1]], soffit);
+      level('roof', 1, [inner, line[i], line[i + 1]].map((p) => at(p, 8.8)), roofWhite);
+      level('wall', -1, [inner, line[i], line[i + 1]].map((p) => at(p, 1.9)), soffit);
     }
     const e = P(s * 34, 0, 0);
-    const o = P(s * 41.5, 0, 0);
-    const [f, g] = s < 0 ? [o, e] : [e, o];
-    tri(out, 'roof', [inner[0], 8.8, inner[1]], [f[0], 8.8, f[2]], [g[0], 8.8, g[2]], roofWhite);
-    tri(out, 'wall', [inner[0], 1.9, inner[1]], [g[0], 1.9, g[2]], [f[0], 1.9, f[2]], soffit);
+    const front = (table, y) => [at(inner, y), [e[0], along(table, s * 34), e[2]], at(line[0], y)];
+    level('roof', 1, front(TOP, 8.8), roofWhite);
+    level('wall', -1, front(LOW, 1.9), soffit);
   };
   corner(EAST, -1);
   corner(WEST, 1);
@@ -460,6 +467,7 @@ function make(raw, detail) {
         quad('wall', S(a, 1, -0.6), S(a, 0, -0.6), S(a, 0, h), S(a, 1, h), white);
         quad('wall', S(b, 0, -0.6), S(b, 1, -0.6), S(b, 1, h), S(b, 0, h), white);
         quad('wall', S(b, 1, -0.6), S(a, 1, -0.6), S(a, 1, h), S(b, 1, h), white);
+        quad('wall', S(a, 0, -0.6), S(b, 0, -0.6), S(b, 0, h), S(a, 0, h), white);
         // Outside stairs beside the stage house, from the rear terrace up to the deck.
         const steps = fine ? 12 : 6;
         const [x0, x1] = s < 0 ? [-24.6, -21.8] : [21.8, 24.6];

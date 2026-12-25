@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.scitech_al_khobar",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:a90442129951c3cc5c9b5fb270932814d22bfc9c0abff5b1aef1ffc9365032c5",
+  "sourceHash": "sha256:d3cda1a5ad9bec7e2a92d1d61f02796d65665bf962df61cdab6e8b3c07621ca8",
+  "runtimeHash": "sha256:2021d5b108c1bf6f9a5f0adee41de8d0b7a54f007729007f6a0e7c7ff7624043",
+  "visualReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:0a8aa50d644d8b97e5ee6513dc9d1566f336bbcfb756119ac46420d1691cbaa4",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/dome-side.png",
+      "shots/observatory-side.png",
+      "shots/north-side.png",
+      "shots/roof.png"
+    ],
+    "notes": "There is no openly licensed photograph of the outside to compare with, so this review cannot confirm the look. The frames show what the map and the published text support: a wide low building with a parapet, a paneled dome on its square block at the south end and a small round tower with a dome at the northeast. No torn, missing or reversed faces in the turntable. Windows, doors and the entrance are missing, and the blank walls read as unfinished from the street."
+  },
+  "sharedSurfaceReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:419cb1d782869ce1683fd627cae34f43a5cbd2a01488587278406fad892f8945",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/dome-side.png",
+      "shots/shared/observatory-side.png",
+      "shots/shared/north-side.png",
+      "shots/shared/roof.png"
+    ],
+    "notes": "With the shared materials the plaster walls, the paved roof and the panel joints of the large dome read clearly. The parapet stands free of the roof. The observatory dome shows plain panels without joints."
+  },
+  "mediumFiReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:13f3162eb29fb70facbf2bfb7cd802eae8c119b2663410ec5c2d2e55636b51d5",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/dome-side.png",
+      "medium-fi/observatory-side.png",
+      "medium-fi/north-side.png",
+      "medium-fi/roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At noon and late, in both modes, the dome and the wide roof keep their shape. The panel joints of the dome end with the near level; street, block and skyline levels keep outline, colors and the small tower."
+  },
+  "captureReportHash": "sha256:0a8aa50d644d8b97e5ee6513dc9d1566f336bbcfb756119ac46420d1691cbaa4",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "pending",
+    "scope": "Plain mass of the Sultan Bin Abdulaziz Science and Technology Center on its mapped outline, with dome theater and observatory",
+    "notes": "Outline, dome place and observatory place come from the map. All heights (walls 11 m, dome top 19.4 m, tower 19 m), all colors and the panel pattern are assumptions from the floor area and the 24 m screen. An open photograph of the Corniche side is needed to finish the model."
+  },
+  "imageryReview": {
+    "status": "pending",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap for the outline and the places of dome and observatory, facts from the operator's published text for floor area and screen. No picture was used."
+  },
+  "runtimeLodReview": {
+    "status": "pending",
+    "recipeHash": "sha256:ca1663810e7886926a4e53cfee9b2a0eb1dba8143068ca0cdd4fe28147cd9d21",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:11d27c1a6eb74c3900e551a8b17572129f3024edcb42b5679d3a5ef7d5932fab",
+        "bytes": 23540,
+        "gzipBytes": 6123,
+        "triangles": 236,
+        "cpuBytes": 19776,
+        "gpuBytes": 19776,
+        "errorMeters": 5,
+        "drawCalls": 3
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:be2f0a95b263b0436ed4bceba051466927ad6e411a504d7f91508274c941e7d4",
+        "bytes": 46228,
+        "gzipBytes": 12331,
+        "triangles": 516,
+        "cpuBytes": 42444,
+        "gpuBytes": 42444,
+        "errorMeters": 2.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:862f6e486d3cc508e698c783f5bbfcfccacda05ca58051a6ddd0e3e768881e6a",
+        "bytes": 83200,
+        "gzipBytes": 23206,
+        "triangles": 976,
+        "cpuBytes": 79404,
+        "gpuBytes": 79404,
+        "errorMeters": 1.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:80f07fc095e4e494567f10716177fead64f0bf415e9c6debe48b7eaa50d7daf7",
+        "bytes": 227576,
+        "gzipBytes": 71777,
+        "triangles": 4068,
+        "cpuBytes": 222708,
+        "gpuBytes": 222708,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/dome-side.png, medium-fi/observatory-side.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "No open photograph of the outside: heights, colors, windows and the entrance are not confirmed.",
+    "Garden, sea front, entrance canopy and roof equipment are left out.",
+    "The ground under the building needs a site grade at about 3.7 m."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:a90442129951c3cc5c9b5fb270932814d22bfc9c0abff5b1aef1ffc9365032c5",
+    "sourceHash": "sha256:d3cda1a5ad9bec7e2a92d1d61f02796d65665bf962df61cdab6e8b3c07621ca8",
+    "runtimeHash": "sha256:2021d5b108c1bf6f9a5f0adee41de8d0b7a54f007729007f6a0e7c7ff7624043",
+    "placementHash": "sha256:98faa827f1b7a6dfc92fe06d59aa210d267edbbe9d08fa33518cdad5e088ba29",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "scitech.al.khobar",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:36c9cfea2878213771e0ea4d1eac088ce0a1016a1a0b4bef5b4ce92254a508c4",
+    "notes": "Needs a site grade. Outline, dome and observatory lie on OpenStreetMap way 1544665782 and its nodes 14049914060 and 14049914059, heading 0. The planet terrain runs from 2.5 to 4.3 m in the east to 5 to 12 m in the west under one level building, so the ground covers part of the west walls; GEDTM30 gives 3 to 5 m around the building. A level ground of about 3.7 m fits the evidence. The cutout takes away the four older pieces that the planet release still draws (ways 1238669806, 1238669975, 1238670030 and 1238670096); the low overlap in the fit figure comes from those pieces. No street crosses the model."
+  }
+}

@@ -7,76 +7,96 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 4.4869,
-    "latitude": 51.92
+    "longitude": 4.4869568672,
+    "latitude": 51.9201079184
   },
   "sourceFacts": {
     "opened": 2014,
     "architecturalHeightMeters": 40,
-    "buildingLengthMeters": 120,
-    "buildingWidthMeters": 70
+    "mappedLengthMeters": 118.3,
+    "mappedWidthMeters": 70.3,
+    "mappedHallWidthMeters": 37.4,
+    "longSideBays": 15,
+    "architect": "MVRDV"
   },
-  "visualBrief": "Apartment horseshoe around a vaulted covered market. Tensioned glazed end elevations under the arch. Grey regularly banded cladding and repeated pale window slots.",
+  "visualBrief": "A forty-metre grey stone horseshoe with small square windows wraps a dark cable-net glass front at both ends. Fifteen bays of recessed balconies with glass rails climb the long sides and curve into a broad pale roof. Behind the glass a brightly painted vault spans the market stalls.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The public arch faces the Binnenrotte approach, approximately northeast. The proposed angle is provisional.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z, the glass end toward Binnenrotte and Blaak station, east",
+    "origin": "Centre of the mapped outline at street level"
   },
   "referencePages": [
-    "https://markthal.nl/en/bezoek-markthal/gebouw/",
-    "https://www.architectuur.org/bouwwerk/688/De_Markthal.html",
-    "https://www.mvrdv.com/projects/115/markthal",
-    "https://commons.wikimedia.org/wiki/File:Markthal_Rotterdam_2024-12-02.jpg",
-    "https://whc.unesco.org/en/list/1441/maps/",
-    "https://www.canonreferences.com/arch/markthal",
-    "https://whc.unesco.org/en/list/1441/maps/"
+    "https://commons.wikimedia.org/wiki/File:Market_Hall,_Rotterdam_(32418960597).jpg",
+    "https://commons.wikimedia.org/wiki/File:Markthal_(46456917345).jpg",
+    "https://commons.wikimedia.org/wiki/File:Markthal_(46648668774).jpg",
+    "https://commons.wikimedia.org/wiki/File:Markthal_Rotterdam_seen_from_the_Grote_of_Sint-Laurenskerk.jpg",
+    "https://commons.wikimedia.org/wiki/File:Andalus_Fish.jpg",
+    "https://www.openstreetmap.org/way/437982193",
+    "https://nl.wikipedia.org/wiki/Markthal_(Rotterdam)",
+    "https://www.architectuur.org/bouwwerk/688/De_Markthal.html"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "limitations": [
-    "Published overall dimensions and two exposed arch profiles set the envelope. The shortened interior uses simple abstract roof colors without reproducing the commissioned artwork. The exact building outline and thresholds remain pending."
+    "The section is read from one end elevation and the published height; floor heights between the mapped levels are spaced evenly.",
+    "The vault shows an invented field of fruit, leaf and sky tones. The commissioned picture is not reproduced.",
+    "Single loggias that reach the front plane, shop signs and terrace planting are left out."
   ],
   "qaCameras": [
     {
-      "name": "north market arch",
+      "name": "binnenrotte-front-and-north-side",
       "position": [
-        92,
-        56,
-        131
+        78,
+        34,
+        118
       ],
       "lookAt": [
-        0,
-        18,
-        0
+        2,
+        17,
+        20
       ],
-      "fov": 43
+      "fov": 46
     },
     {
-      "name": "south facade and housing windows",
+      "name": "grotemarkt-long-side",
       "position": [
-        -92,
-        55,
-        -124
+        118,
+        22,
+        -44
       ],
       "lookAt": [
-        0,
-        19,
-        0
+        6,
+        17,
+        -2
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "cable glass and vault",
+      "name": "glass-front-at-eye-level",
       "position": [
-        15,
-        12,
-        91
+        -8,
+        3,
+        112
       ],
       "lookAt": [
         0,
-        19,
-        32
+        17,
+        40
       ],
-      "fov": 51
+      "fov": 52
+    },
+    {
+      "name": "roof-from-the-church-tower",
+      "position": [
+        120,
+        72,
+        -92
+      ],
+      "lookAt": [
+        0,
+        14,
+        0
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -90,16 +110,22 @@
         "errorMeters": 3,
         "surfaces": {
           "stone": {
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.78,
+            "roughness": 0.82,
             "metallic": 0
+          },
+          "roof": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "roughness": 0.72,
+            "metallic": 0.05
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.66,
-            "metallic": 0.09
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "pavement": {
             "graph": "concrete_plain",
@@ -108,59 +134,119 @@
             "metallic": 0
           },
           "pane": {
-            "localRef": "palette:#b5d5d9",
-            "name": "tensioned transparent end glazing",
+            "localRef": "palette:#7f8d93",
+            "name": "cable-net end glazing",
             "slot": "window",
-            "roughness": 0.17,
-            "metallic": 0.04,
+            "roughness": 0.14,
+            "metallic": 0.05,
             "alphaMode": "BLEND",
             "doubleSided": true,
             "baseColorFactor": [
-              0.72,
-              0.87,
-              0.91,
-              0.28
+              0.2,
+              0.25,
+              0.28,
+              0.46
             ]
           },
           "apartment": {
             "localRef": "palette:#ffffff",
-            "name": "apartment windows",
+            "name": "apartment glazing",
             "slot": "window",
-            "roughness": 0.42,
-            "metallic": 0.05
+            "roughness": 0.32,
+            "metallic": 0.06
           },
           "vault": {
             "localRef": "palette:#ffffff",
-            "name": "abstract interior vault tones",
+            "name": "abstract painted vault",
             "slot": "roof",
             "roughness": 0.86,
             "metallic": 0
           }
         }
       }
+    },
+    "surfaces": {
+      "stone": {
+        "graph": "stone_ashlar",
+        "slot": "wall",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "roughness": 0.72,
+        "metallic": 0.05
+      },
+      "trim": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.08
+      },
+      "pavement": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "roughness": 0.91,
+        "metallic": 0
+      },
+      "pane": {
+        "localRef": "palette:#7f8d93",
+        "name": "cable-net end glazing",
+        "slot": "window",
+        "roughness": 0.14,
+        "metallic": 0.05,
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "baseColorFactor": [
+          0.2,
+          0.25,
+          0.28,
+          0.46
+        ]
+      },
+      "apartment": {
+        "localRef": "palette:#ffffff",
+        "name": "apartment glazing",
+        "slot": "window",
+        "roughness": 0.32,
+        "metallic": 0.06
+      },
+      "vault": {
+        "localRef": "palette:#ffffff",
+        "name": "abstract painted vault",
+        "slot": "roof",
+        "roughness": 0.86,
+        "metallic": 0
+      }
     }
   },
   "size": [
-    70.02660369873047,
-    40,
-    120
+    70.4800033569336,
+    41.39999997615814,
+    119.80000305175781
   ],
   "actualBounds": {
     "min": [
-      -35.013301849365234,
-      0,
-      -60
+      -35.2400016784668,
+      -1.399999976158142,
+      -59.900001525878906
     ],
     "max": [
-      35.013301849365234,
+      35.2400016784668,
       40,
-      60
+      59.900001525878906
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "roof",
       "uv": "repeats"
     },
     {
@@ -175,10 +261,21 @@
     }
   ],
   "mesh": {
-    "triangles": 2460,
-    "vertices": 4976,
-    "materials": 6,
-    "bytes": 212128,
-    "sha256": "sha256:b8c08545d5aa0d709cf2986abc68f4f9cf8e7192cf90ade50418409dd486c513"
+    "triangles": 7480,
+    "vertices": 15020,
+    "materials": 7,
+    "bytes": 634444,
+    "sha256": "sha256:4629c8377bebc7a13370f303a41778054a9c40614ef5a370646297024761d68d"
+  },
+  "geographicProposal": {
+    "status": "preview",
+    "anchor": [
+      4.4869568672,
+      51.9201079184
+    ],
+    "heading": 1.8658152823717462,
+    "groundModelY": 0,
+    "source": "https://www.openstreetmap.org/way/437982193",
+    "note": "The mapped outline is a rectangle of 118.3 by 70.3 m. Its long axis gives the heading, with +Z to the east end facing Binnenrotte; its centre gives the anchor."
   }
 }

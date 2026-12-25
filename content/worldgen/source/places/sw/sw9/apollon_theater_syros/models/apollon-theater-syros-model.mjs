@@ -1,4 +1,4 @@
-/** Whole Apollon Municipal Theater, Syros, with native projecting three-bay marble frontage. */
+/** Apollon Municipal Theater, Syros: the mapped outline with the three-bay marble front on the square to the south. */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
 import {
@@ -12,7 +12,7 @@ const p = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.met
   f = JSON.parse(fs.readFileSync(new URL('../map-frame.json', import.meta.url))),
   F = p.parameters.floorY,
   A = p.parameters.architecturalSections,
-  R = f.geometry.outline.slice(0, -1),
+  R0 = f.geometry.outline.slice(0, -1),
   TAU = 2 * Math.PI;
 const C = {
   wall: rgb('dbb9a6'),
@@ -374,7 +374,30 @@ function localBox(o, k, lo, hi, M, col) {
   ])
     Q(o, k, q.map(M), n(N), col);
 }
-export const frontFrame = facade(R[2], R[3], 'projecting-three-bay-front');
+/**
+ * The front is the straight south side on the square, where the main entrance is mapped. Its marble centre stands a
+ * little before the two plaster wings; the ring takes that step, so walls, parapet and foundation follow it.
+ */
+const SOUTH = facade(R0[10], R0[12], 'south-side'),
+  WING = (SOUTH.L - A.centreWidth) / 2,
+  at = (x, z) => {
+    const q = SOUTH.M([x, 0, z]);
+    return [q[0], q[2]];
+  },
+  R = [
+    ...R0.slice(0, 11),
+    at(WING, 0),
+    at(WING, A.centreProjection),
+    at(SOUTH.L - WING, A.centreProjection),
+    at(SOUTH.L - WING, 0),
+    ...R0.slice(12),
+  ],
+  CENTRE = 12,
+  WINGS = new Set([10, 14]),
+  RETURNS = new Set([11, 13]),
+  /** The hill covers the lower storey all round but for this side, on the corner of the square. */
+  LOW_WINDOWS = new Set([9]);
+export const frontFrame = facade(R[CENTRE], R[CENTRE + 1], 'three-bay-front');
 function coat(o, col) {
   return {
     addTriangle: (slot, ref, p, n, uv, color) =>
@@ -606,49 +629,21 @@ function panel(
     }
   }
 }
-function flutedPilasters(o, lod) {
+function pilasters(o, lod) {
   const fa = frontFrame,
-    N = [1, 8, 24, 48][lod],
-    count = [0, 4, 6, 8][lod],
     L = fa.L,
-    xs = [0.38, L / 3, (L * 2) / 3, L - 0.38];
-  for (const x of xs) {
-    const ring = [];
-    for (let i = 0; i <= N; i++) {
-      const t = i / N,
-        z = lod === 0 ? 0.19 : 0.19 - (0.065 * (1 - Math.cos(t * TAU * count))) / 2,
-        q = fa.M([x - A.pilasterWidth / 2 + A.pilasterWidth * t, 0, z]);
-      ring.push([q[0], q[2]]);
-    }
-    for (const xx of [x + A.pilasterWidth / 2, x - A.pilasterWidth / 2]) {
-      const q = fa.M([xx, 0, -0.025]);
-      ring.push([q[0], q[2]]);
-    }
-    poly(o, 'marble', ring, A.landingY + 0.45, A.pilasterTop - 0.16);
-    localBox(o, 'marble', [x - 0.61, A.landingY, -0.03], [x + 0.61, A.landingY + 0.18, 0.36], fa.M);
-    localBox(
-      o,
-      'marble',
-      [x - 0.49, A.landingY + 0.18, -0.03],
-      [x + 0.49, A.landingY + 0.45, 0.28],
-      fa.M,
-    );
-    localBox(
-      o,
-      'marble',
-      [x - 0.53, A.pilasterTop - 0.16, -0.03],
-      [x + 0.53, A.pilasterTop, 0.28],
-      fa.M,
-    );
-    if (lod >= 2)
-      localBox(
-        o,
-        'marble',
-        [x - 0.62, A.pilasterTop, -0.03],
-        [x + 0.62, A.pilasterTop + 0.13, 0.33],
-        fa.M,
-      );
-    pilasterEvidence.push({ x, profileControls: ring.length, flutes: count });
+    w = A.pilasterWidth / 2,
+    y = A.landingY,
+    top = A.pilasterTop,
+    box = (x, half, y0, y1, z) =>
+      localBox(o, 'marble', [x - half, y0, -A.centreProjection], [x + half, y1, z], fa.M);
+  for (const x of [w, L / 3, (L * 2) / 3, L - w]) {
+    box(x, w, y + A.pedestalHeight, top - 0.16, 0.19);
+    box(x, w + 0.09, y, y + A.pedestalHeight - 0.2, 0.26);
+    box(x, w + 0.17, y + A.pedestalHeight - 0.2, y + A.pedestalHeight, 0.34);
+    box(x, w + 0.09, top - 0.16, top, 0.28);
+    if (lod >= 2) box(x, w + 0.18, top, top + 0.13, 0.33);
+    pilasterEvidence.push({ x });
   }
 }
 function wall(o, fa, y0, y1, k = 'wall', col) {
@@ -673,7 +668,8 @@ function roofAndParapet(o, lod) {
       d = inner[j],
       n = [b[1] - a[1], 0, a[0] - b[0]],
       fa = facade(a, b, 'parapet'),
-      isMarble = Math.hypot(...sub(a, R[2])) < 0.001 && Math.hypot(...sub(b, R[3])) < 0.001;
+      isMarble =
+        Math.hypot(...sub(a, R[CENTRE])) < 0.001 && Math.hypot(...sub(b, R[CENTRE + 1])) < 0.001;
     wall(o, fa, A.upperTop, A.parapetTop, isMarble ? 'marble' : 'wall');
     Q(
       o,
@@ -726,11 +722,11 @@ export function buildApollonTheater(o, _frame, lod = 3) {
   nativeEvidence.length = 0;
   entryEvidence.length = 0;
   pilasterEvidence.length = 0;
-  poly(o, 'marble', R, 0, A.landingY);
+  poly(o, 'marble', R, A.foundationY, A.landingY);
   nativeEvidence.push(...R.map((q) => q.slice()));
   for (let i = 0; i < R.length; i++) {
     const fa = facade(R[i], R[(i + 1) % R.length], `native-${i}`);
-    if (i === 2) {
+    if (i === CENTRE) {
       for (let j = 0; j < 3; j++) {
         const x0 = (fa.L * j) / 3,
           x1 = (fa.L * (j + 1)) / 3;
@@ -750,11 +746,11 @@ export function buildApollonTheater(o, _frame, lod = 3) {
       }
       continue;
     }
-    if (i === 0 || i === 4) {
+    if (WINGS.has(i)) {
       panel(o, fa, lod, {
-        bottom: 1.05,
-        height: 3.15,
-        width: 1.45,
+        bottom: 1.55,
+        height: 2.7,
+        width: 1.4,
         depth: 0.24,
         k: 'wall',
         color: C.cream,
@@ -763,9 +759,9 @@ export function buildApollonTheater(o, _frame, lod = 3) {
       panel(o, fa, lod, {
         y0: A.lowerTop,
         y1: A.upperTop,
-        bottom: 6.45,
-        height: 2.9,
-        width: 1.45,
+        bottom: A.upperWindowBottom,
+        height: A.upperWindowHeight,
+        width: A.upperWindowWidth,
         depth: 0.24,
         rect: true,
         k: 'wall',
@@ -775,7 +771,7 @@ export function buildApollonTheater(o, _frame, lod = 3) {
         localBox(o, 'marble', [0, A.lowerTop - 0.08, -0.02], [fa.L, A.lowerTop + 0.06, 0.13], fa.M);
       continue;
     }
-    if ([1, 3].includes(i)) {
+    if (RETURNS.has(i)) {
       wall(o, fa, A.landingY, A.upperTop, 'marble');
       continue;
     }
@@ -784,30 +780,32 @@ export function buildApollonTheater(o, _frame, lod = 3) {
       wall(o, fa, A.lowerTop, A.upperTop);
       continue;
     }
+    if (!LOW_WINDOWS.has(i)) wall(o, fa, A.landingY, A.lowerTop, 'wall', C.cream);
     const N = Math.max(1, Math.floor(fa.L / (lod === 1 ? 10 : 5.8)));
     for (let j = 0; j < N; j++) {
       const x0 = (fa.L * j) / N,
         x1 = (fa.L * (j + 1)) / N;
-      panel(o, fa, lod, {
-        x0,
-        x1,
-        bottom: 1.4,
-        height: 2.8,
-        width: 1.15,
-        depth: 0.2,
-        rect: true,
-        k: 'wall',
-        color: C.cream,
-        label: 'bounded-side-lower-window',
-      });
+      if (LOW_WINDOWS.has(i))
+        panel(o, fa, lod, {
+          x0,
+          x1,
+          bottom: 1.4,
+          height: 2.8,
+          width: 1.15,
+          depth: 0.2,
+          rect: true,
+          k: 'wall',
+          color: C.cream,
+          label: 'bounded-side-lower-window',
+        });
       panel(o, fa, lod, {
         x0,
         x1,
         y0: A.lowerTop,
         y1: A.upperTop,
-        bottom: 6.45,
-        height: 2.9,
-        width: 1.15,
+        bottom: A.upperWindowBottom,
+        height: A.upperWindowHeight,
+        width: A.upperWindowWidth,
         depth: 0.2,
         rect: true,
         k: 'wall',
@@ -815,15 +813,18 @@ export function buildApollonTheater(o, _frame, lod = 3) {
       });
     }
   }
-  flutedPilasters(o, lod);
+  pilasters(o, lod);
   roofAndParapet(o, lod);
+  // The landing before the doors and its steps, which also turn the corner. The square falls to the east, so the upper
+  // steps end in the paving at the west and the lowest ones show only at the east.
   for (let j = 0; j < A.frontSteps; j++) {
-    const z = (A.frontSteps - j) * 0.34;
+    const side = A.landingSide + j * A.stepTread,
+      top = A.landingY - j * A.stepRise;
     localBox(
       o,
       'marble',
-      [-0.35, 0, z - 0.34],
-      [frontFrame.L + 0.35, A.stepRise * (j + 1), z],
+      [-side, j === A.frontSteps - 1 ? A.foundationY : top - A.stepRise, -A.centreProjection],
+      [frontFrame.L + side, top, A.landingDepth + j * A.stepTread],
       frontFrame.M,
     );
   }
@@ -849,12 +850,12 @@ export const apollonTheaterModel = {
   orientationPolicy: 'native-map-frame',
   groundContactBasis: p.sectionBasis,
   brief:
-    'Whole actual fifteen-control Apollon Municipal Theater/auditorium envelope with projecting marblethree-bayfront/three realroundarched shutredwood doors/opaqueglazed griddedfanlights/three tall upperwindows, four fullheightflutedmarblepilasters/capitals, peachupper-creamground sidewings/lowerarchedwindowrecesses, intrinsic three shallow frontsteps/dentilcornice/visible lowflatgreyroof/parapet and whole irregularrearbody/opennative side service recess. Two exactpublished2015creatorCC0 front originals; hiddenrear/roof/profiles/census/sections/currentfinefinish bounded estimates. No interior/ceilingpaintings/inscriptions/banner/bust/streetlamps/neighborhotel/publicpaving/trees/people/sourcepixels copied.',
+    'The Apollon Municipal Theater of Ermoupolis over its mapped outline. The marble front stands on the south side, on the square: three round-arched doors with panelled red-brown leaves and gridded fanlights, three upper windows, four smooth pilasters on pedestals, a dentil cornice and a parapet. On either side is a plaster wing, cream below and pink above, with an arched window and a rectangular one. A landing with steps lies before the doors. The other walls are plain, with upper windows; the hill covers their lower storey.',
   camera: frontFrame.M([32, 25, 42]),
   lookAt: [0, 6, 0],
-  portableGroundY: F - 0.18,
+  portableGroundY: F - 0.45,
   sunDirection: sub(frontFrame.M([8, 16, 14]), frontFrame.M([0, 0, 0])),
-  mediumFiContext: { scale: '1.1', groundY: F - 0.1 },
+  mediumFiContext: { scale: '1.1', groundY: F - 0.3 },
   embeddedCanonicalGraphs: ['plaster_lime', 'stone_marble', 'metal_painted'],
   qaCameras: [
     {
@@ -864,21 +865,21 @@ export const apollonTheaterModel = {
     },
     {
       name: 'three-roundarched-shut-doors-and-gridded-fanlights',
-      position: frontFrame.M([8, 4.2, 18]),
-      lookAt: frontFrame.M([8, 3.4, 0]),
+      position: frontFrame.M([7, 4.2, 18]),
+      lookAt: frontFrame.M([7, 3.4, 0]),
     },
     {
-      name: 'four-fluted-pilasters-upper-windows-and-dentil-cornice',
-      position: frontFrame.M([9, 10.1, 20]),
-      lookAt: frontFrame.M([8, 8.7, 0]),
+      name: 'four-pilasters-upper-windows-and-dentil-cornice',
+      position: frontFrame.M([8, 10.1, 20]),
+      lookAt: frontFrame.M([7, 8.7, 0]),
     },
     {
-      name: 'cream-peach-wing-closed-arched-window-and-intrinsic-steps',
+      name: 'plaster-wing-with-arched-window-and-steps',
       position: frontFrame.M([-5, 4.9, 13]),
       lookAt: frontFrame.M([-2, 3.8, -1]),
     },
     {
-      name: 'whole-native-fifteen-control-envelope-flat-roof-and-parapet',
+      name: 'whole-outline-flat-roof-and-parapet',
       position: [0, 78, 3],
       lookAt: [0, 5, 0],
     },
@@ -898,7 +899,8 @@ export const apollonTheaterModel = {
   limitations: [
     p.geometryBasis,
     p.sectionBasis,
-    'Two exactpublished2015ZachariasMitzelos/Zmitzieown-selfCC0 near/widefront originals individuallyinspected/nativeSHA1matched/passed unchanged publishedinventory. No supplemental/questionable imagery. Fourflutedpilasters/three mainarchedcloseddoors/fanlightwoodgrids/upperwindows/completewings/steps/roofparapet retained; hiddenrear/stage/roof/profiles/windowcensus/currentfinefinish/sections are bounded original estimates. Actualdoorbacks terminate exteriorrecesses; no auditoriuminterior reconstruction or traversalclaim. Sourceinscription/bust/ceilingpaintings/banner/lamps/publicpaving/trees/neighborhotels/houses/people/photo pixels notcopied.',
-    'Original400m129x12916641sample field/one rawtile/fixedSW21.5244m providerrelative datum frozen before all floors/sections/geometry. No terrainfit/flatten/reacquire/modelraising. Preview/replacementfalse/exact foundation/threshold contact unresolved. Isolatedflatground and syntheticneighbors are fixtures only.',
+    'Rear, side and roof are not in any open photograph that was read. Their windows are estimates. OpenStreetMap maps a raised hipped tile roof over the auditorium; the model has one flat roof behind the parapet.',
+    'The inscription, the bust, lamps, notice board, trees, square and neighbouring houses are left out. The doors are shut and there is no interior.',
+    'The model stands on the terrain at the foot of the front steps and takes the place of the mapped building. Its height comes from open terrain tiles, not from a survey. The flat ground and the neighbours in the review pictures are fixtures.',
   ],
 };

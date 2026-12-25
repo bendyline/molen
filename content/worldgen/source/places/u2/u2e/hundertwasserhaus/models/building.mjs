@@ -322,7 +322,7 @@ function kegelgasse(out, detail) {
     if (c < 2 && detail > 1) {
       // Rusticated courses and shop windows of the house front that stood here before.
       for (let j = 0; j < (detail === 3 ? 9 : 5); j++)
-        flat(out, 'trim', F, u0 + 0.15, u1 - 0.15, 0.8 + (j * 6) / (detail === 3 ? 9 : 5), 0.88 + (j * 6) / (detail === 3 ? 9 : 5), 0.13, rgb('85735f'));
+        flat(out, 'trim', F, u0 + 0.15, u1 - 0.15, 0.8 + (j * 6) / (detail === 3 ? 9 : 5), 0.88 + (j * 6) / (detail === 3 ? 9 : 5), detail === 3 ? 0.085 : 0.13, rgb('85735f'));
       for (const t of c ? [0.18, 0.5, 0.82] : [0.8]) win(out, F, u0 + (u1 - u0) * t, 0.9, 1.4, 2.1, detail, t, { key: false, d: 0.18 });
     }
     if (c === 0) {
@@ -384,7 +384,7 @@ function kegelgasse(out, detail) {
     tri(out, 'paint', [-7.5, y, 9.3], [-7.5, y + 1.5, 9.3], [-7.5, y, 13.4], BLUE);
     quad4(out, 'paint', [-7.5, y, 9.3], [-12.9, y, 9.3], [-12.9, y + 1.5, 9.3], [-7.5, y + 1.5, 9.3], BLUE);
     windowsOf(out, D, 9.5, 13.2, 2, detail, 61, 2);
-    windowsOf(out, D, 9.5, 13.2, 1, detail, 63, 1);
+    windowsOf(out, D, 11, 13.3, 1, detail, 63, 1);
     const Q = facade([0, 13.4], [1, 0]);
     windowsOf(out, Q, -12.7, -10, 2, detail, 65, 1);
     if (detail > 0) {
@@ -575,7 +575,8 @@ function lowengasse(out, detail) {
   for (const [c, [u0, u1, colors, n]] of cols.entries())
     colors.forEach((color, k) => {
       cell(out, L, u0, u1, lvl(k), k === 5 ? top - 0.5 : lvl(k + 1), color, detail, { k0: k, k1: k + 1, lo: k > 0, hi: k < 5, off: 30 });
-      windowsOf(out, L, u0 + 0.2, u1 - 0.2, k, detail, 70 + c * 4, n);
+      // The loggia takes the place of the top windows in the bay beside the arches.
+      if (c !== 1 || k !== 5) windowsOf(out, L, u0 + 0.2, u1 - 0.2, k, detail, 70 + c * 4, n);
     });
   // Balcony trays.
   for (const [y, a, b, d, color] of [[lvl(4), 0.3, 4.4, 1.7, BLUE], [lvl(2), 1.6, 5, 1.2, WHITE]]) {

@@ -12,6 +12,6 @@ The exterior represents the Naeba resort base in late December 2025. The long ho
 
 Five mapped footprints and the operator’s floor ranges constrain the massing. Roof plant, covered links, individual windows and heights without surveyed controls are approximate. Only the base buildings are modeled.
 
-The 1,024 m original Terrarium field is preserved. The sampled site grade and lower service foundations are approximate.
+Floors and foundations follow the open Japanese laser survey of the ground (GSI DEM5A), as the site grade holds it. They are approximate: no plan of the hotel was used.
 
 Build: `node content/worldgen/source/places/xn/xnd/naeba_ski_resort/models/generate-naeba-ski-resort.mjs`. Add `--check` to verify exact regeneration. 8835 triangles; 5 materials; no embedded photographs.

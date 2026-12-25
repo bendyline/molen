@@ -1,5 +1,5 @@
 # Bangkok Art and Culture Centre
 
-The Pathum Wan art centre wraps a white rounded gallery around a circular skylight. Its exterior combines bands of exposed balconies, narrow openings, a gold roof edge and an elevated side entrance from the National Stadium approach.
+The art centre faces the Pathum Wan crossing with a broad curved white wall. An open gallery with round columns cuts deep into it halfway up, and a glass parapet runs along the top. Left of it an angular wing on Rama I Road carries a louvred steel canopy that reaches over both of its street walls. A round drum with a slanting gold rim rises behind. A curved gold canopy covers the entrance between wing and curve, and three free-standing white blades with gold tops stand in the forecourt.
 
-The model represents the exterior and immediate public entry. The source includes four detail levels, credited references, review cameras and a geographic draft.
+The wall on Rama I Road has carried a large portrait since 2017. The model shows its blue-grey field without the picture. The English name stands on the curved wall, the Thai one is left out. The bundle includes four detail levels, credited references, review cameras and the placement draft.

@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.san_pedro_de_la_roca_castle_santiago_de_cuba",
-  "inputHash": "sha256:050ea7250fde6ac34416fd41ffe3935c8bcdb3112911297aa10c4297391622a6",
-  "sourceHash": "sha256:9e29fe93490c8dd050b7b06a6bafba6e1790bd85db0376e67d25de165fc32678",
-  "runtimeHash": "sha256:18f6327405da02ec57374d5b63454674414e1cf97f2f96a61ec26f94dcb51a89",
-  "placementHash": "sha256:c7b31b9df617bcf8255d32ff276acde8e59713fe6dae48f541c85cf3c00ec2b7",
+  "inputHash": "sha256:c855d74ac4009826d42a1a0c9a94dd2e1cd1752f79ddd6ab0768c4ac3033a511",
+  "sourceHash": "sha256:a3d09c42496615e3d05423d0255e561c33168464587b73049b43728753db8343",
+  "runtimeHash": "sha256:761e8246f86916e9700b06355d5afd4898841c8846ced04b467f9ee8b490b8cc",
+  "placementHash": "sha256:67a940eb4e975b547f7ea94737a1205db9a4d6e7dcf77ed388aeaa54df8d82e9",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "san-pedro-de-la-roca-castle-santiago-de-cuba",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,20 +18,22 @@
     "datum": "sea-level",
     "heading": 0,
     "baseElevation": 20.11,
-    "groundAtAnchor": 37.45,
-    "siteGrades": [],
-    "planM2": 4513,
+    "groundAtAnchor": 21,
+    "siteGrades": [
+      "San Pedro de la Roca Castle, headland and batteries, Santiago de Cuba"
+    ],
+    "planM2": 4534,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.538,
-      "modelOutsideMapped": 0.45,
+      "overlapIoU": 0.536,
+      "modelOutsideMapped": 0.46,
       "centroidOffsetM": 11.3,
       "buildings": [
         {
           "osm": "relation/13612614",
           "id": 52776571745862,
           "areaM2": 2526,
-          "covered": 0.98
+          "covered": 0.97
         }
       ]
     },
@@ -54,25 +56,25 @@
     "waterShare": 0.23,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.04,
-      "gapP95": 0.07,
-      "gapMax": 2.09,
-      "zeroMin": -48.64,
-      "zeroP50": -7.68,
-      "zeroMax": 12.75,
-      "floatingRimShare": 0.02
+      "gapP50": -1.16,
+      "gapP95": -0.76,
+      "gapMax": 0.07,
+      "zeroMin": -46.78,
+      "zeroP50": 0.25,
+      "zeroMax": 13.38,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 20.11,
-      "groundAtAnchor": 23.47,
-      "gapP50": -1.36,
-      "gapMax": 8.41,
-      "zeroMin": -47.97,
-      "zeroP50": 3.31,
-      "zeroMax": 13.29,
-      "floatingRimShare": 0.1
+      "groundAtAnchor": 21,
+      "gapP50": -1.16,
+      "gapMax": 0.07,
+      "zeroMin": -46.78,
+      "zeroP50": 0.25,
+      "zeroMax": 13.38,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The main castle lies on relation/13612614 and replaces it, and the mapped entrance bridge way/380585953 is replaced; the outworks and the terraces to the west are not on the map as buildings, hence the IoU of 0.538. The ground is wrong. On the planet terrain the bank along the north edge stands 27 to 41 m above the model base, while the regional terrain is level with it there, so the low western platforms stand in a pit. On the regional terrain the south-west battery walls stand up to 8.41 m off the ground; on the planet terrain the largest gap is 2.09 m, also at the lower battery. A deeper foundation cannot settle this, because the two terrains disagree by tens of metres. The site needs a grade for the terraces first."
+  "notes": "The main castle lies on relation/13612614 and replaces it, and the mapped entrance bridge way/380585953 is replaced; the outworks and the western terraces are not mapped as buildings, hence the IoU of 0.536. The two terrains disagreed by tens of metres here. The site grade of 2026-12-25 gives both the same slope and plateau, and the mapped ditch, dry in open photos, is no longer drawn as a pond that cut the plateau down to 20 to 29 m. The rim is in the ground on both terrains: largest gap 0.12 m on the ground as drawn, at the outwork wall (62, 7), and no floating share. The base is fixed at 20.108 m above the sea. The cut for the ditch had been open along its whole outer side, about 121 m from the north end to the south end, between its floor at 55 m and the ground outside, which lies up to 12 m higher. A wall now closes it from the floor to above the ground outside, and the edge of the cut runs inside the thickness of that wall. The bridge had ended in the middle of the ditch; it now lands on the ravelin, and the mapped footpath reaches it through openings in the two outwork parapets. All of this was looked at in four explorer pictures from the entrance, the bridge, the north end and the air."
 }

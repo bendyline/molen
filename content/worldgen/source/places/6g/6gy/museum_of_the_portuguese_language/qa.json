@@ -1,82 +1,107 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.museum_of_the_portuguese_language",
-  "status": "pending",
-  "reviewedOn": "2026-12-20",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:79dc5526983736bdcdc0f632ce859c1153ea025f569d193f3c9091fae5d0e75e",
-  "sourceHash": "sha256:ecde8bf9d7d0f2e3e17ea6a44efaefb566978b835b4f3d261de55708038fc9d1",
-  "runtimeHash": "sha256:47b8a3046d47c8bea25bf43d697fd0f9783992c413b68dfd6fd202e9a9890ffb",
+  "inputHash": "sha256:4ef918f84d32b826b68b1164d84f809cc57f32576975c49492815960aa520f60",
+  "sourceHash": "sha256:1bd4025d2e44f93007c172dd56914264831a235a6e11d023b5e598292527e049",
+  "runtimeHash": "sha256:e3d4e2042b64c64a508c90942c5371018ebfe5a775bff7ec94ece568e7e6d1f3",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e187e4a038ce3f0c91c1ae28b2b31fd0b056e26a3e7111db2ad99e7dbc3194f0",
+    "captureReportHash": "sha256:d12f2c161d89cf7f09778dbc987abc92c25e862751c6b10e5fbe92be3f2e6a75",
     "inspectedFrames": [
-      "preview.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/station-museum-and-train-shed.png",
+      "shots/victorian-clock-and-museum-canopy.png",
+      "shots/east-platform-vault-and-pavilions.png"
     ],
-    "notes": "2026-12-20: Where a surface that layered() lifts leaves the corner it met its neighbor in, a copy now stays in its old place, so that no slit opens there; nothing flickers at any level. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0% of one changed). The earlier findings still hold. 2026-12-19: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the roof on top). In the worst view 0.22% of the picture changed look from one depth setting to the next before; nothing does now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 5.52% of the closeup was seen through in its worst view before, 1.48% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. Inspected the twin mansard groups, stepped brick clock tower, cream dressings and arched windows, blue street canopy, and the open vault between the eastern platform pavilions."
+    "notes": "The street wing, the clock tower, the four pavilions and the long shed keep their two colours, brick red and cream. The walls go down to the level of the tracks, the vault of the shed is lined on its inner side with the ribs in front of it, and no view of the turntable shows the inside of a wall."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:31e226c6371def2b46db83f6e4d5ef19cadcb9e1bd7691771d61b2c15d9ded48",
+    "captureReportHash": "sha256:2a4757a260d4008be59f55030c60c88c911af355f4f0341ffde8c95346ac5be6",
     "inspectedFrames": [
-      "shots/shared/angle-0.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/station-museum-and-train-shed.png",
+      "shots/shared/victorian-clock-and-museum-canopy.png",
+      "shots/shared/east-platform-vault-and-pavilions.png"
     ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. Inspected brick, pale masonry trim, painted window frames, blue-gray roofs and the light steel canopy supports. Geographic preview and unload passed."
+    "notes": "With the viewer's materials the brick courses, the cream bands and the arched windows are even and do not flicker. The canopy stands on thin posts with brackets along the street. From the platforms the vault closes overhead between the pavilions, and the clock faces read on both visible sides of the tower."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:6a9f8b95dfa08fcab66c782e6adb5c1d0562aa78a0cb2f2e73d8b951d3b6d994",
+    "captureReportHash": "sha256:6f982ca266df9bb2e0dfd3f056dd4c18f845cf16d8191c4b2d3b460ea9a97314",
     "inspectedFrames": [
-      "medium-fi/street-noon-economy.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/station-museum-and-train-shed.png",
+      "medium-fi/victorian-clock-and-museum-canopy.png",
+      "medium-fi/east-platform-vault-and-pavilions.png",
+      "medium-fi/museum-of-the-portuguese-language-skyline.png",
+      "medium-fi/museum-of-the-portuguese-language-district.png",
+      "medium-fi/museum-of-the-portuguese-language-street.png",
+      "medium-fi/museum-of-the-portuguese-language-closeup.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All four levels retain the length and silhouette of the shared station, clock tower, pavilion roofs and shed arch. Near views refine the clock faces, arched glazing, ribs and canopy."
+    "notes": "At noon and late, in both modes, all four levels keep the tower, the pointed pavilion roofs and the dark curve of the shed. The block level drops the posts of the canopy and the window bars, the far level keeps the colours of the wings. The transitions change the outline only at the canopy."
   },
-  "captureReportHash": "sha256:e187e4a038ce3f0c91c1ae28b2b31fd0b056e26a3e7111db2ad99e7dbc3194f0",
+  "captureReportHash": "sha256:d12f2c161d89cf7f09778dbc987abc92c25e862751c6b10e5fbe92be3f2e6a75",
   "geographicReview": {
-    "inputHash": "sha256:79dc5526983736bdcdc0f632ce859c1153ea025f569d193f3c9091fae5d0e75e",
-    "sourceHash": "sha256:ecde8bf9d7d0f2e3e17ea6a44efaefb566978b835b4f3d261de55708038fc9d1",
-    "runtimeHash": "sha256:47b8a3046d47c8bea25bf43d697fd0f9783992c413b68dfd6fd202e9a9890ffb",
-    "placementHash": "sha256:26fe9b91f8b77783445f8c17aa65985d04aaf5d0ffd877f46eaa95a1ec415bce",
+    "inputHash": "sha256:4ef918f84d32b826b68b1164d84f809cc57f32576975c49492815960aa520f60",
+    "sourceHash": "sha256:1bd4025d2e44f93007c172dd56914264831a235a6e11d023b5e598292527e049",
+    "runtimeHash": "sha256:e3d4e2042b64c64a508c90942c5371018ebfe5a775bff7ec94ece568e7e6d1f3",
+    "placementHash": "sha256:9dd7558296312b1c3466c1e9d12e0193f5a35927288a581742b1b698291371bb",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "museum-of-the-portuguese-language",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:d11c3d6c0867e53bda483b6b35716444b4c912755756583ab043c070857001fd",
-    "notes": "The mapped Luz station (way 8105832, 9070 m²) and its museum wing (way 453409290) go together; the model shows both, wing, clock tower and train shed, overlap 0.879, centres 3 m apart, and only 170 m² of small projections are outside it. The rails and platforms run through the shed, as they do in reality. The floor is the street level at the north front, 747.7 m, taken outside its east half. The open terrain bulges over the station: it lies 3.3 to 4.7 m above the floor at the western half of the north front with the clock tower, and 4.4 to 5.2 m along the south wall, so the ground floor is buried there. The street canopy at the northeast hangs free by design. The streets north and south lie at 747 to 750 m; a level grade at about 748 m is needed, with the track bed left open."
+    "reportHash": "sha256:eef7f7617507861d8e58d0051bf967905ccb6a152e50467106f804ed3daff257",
+    "notes": "The model takes the place of the mapped station (way 8105832) and of its mapped museum part (way 453409290); the outlines overlap by 0.88 and the middles lie 3 m apart. The elevation data had covered the station with a hill, up to 6 m over its floor. Two site grades now draw the ground after the city's height map: the wider one shapes the cutting of the railway between both street bridges before the streets are laid, the finer one draws the same heights closer at the station. The base is fixed at 747 m. The street stands at the floor of the north front, about 1 m higher along the south wall at Rua Mauá, and the tracks run 5.1 m lower through the shed, the same on both terrains. The only parts of the plan above open ground are the ends of the canopy and the roof of the shed over the cutting, 1 % of the rim, which hang free in reality too. In the explorer the whole north front and the south front rise from the street without a gap, and rails and platforms pass under the vault. Still wrong, as before this work: the viewer draws Viaduto General Couto de Magalhães, 80 m west of the station, 16 m above the tracks instead of about 6 m, so the streets beside the west half climb toward it on ramps. Praça da Luz rises 1 to 2 m near the clock tower and 4 m at the west end. Rua Mauá stands on a ramp from the middle of the south front to the west, 4 m high where it begins with a wall across the street and 7 m at the west end; it hides the lower windows there. The ramps touch no part of the station, and the new ground made them a little lower, not higher."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "One shared exterior for Luz Station and the Museum of the Portuguese Language, with the restored station wings, clock tower, street canopy and attached platform shed.",
-    "notes": "The exact 2025 photograph supports the restored two-tone street facade and tower profiles. The early exact photograph and architect’s survey support the open shed and paired pavilions. Rear elevations, metalwork detail and parts of the roof are approximate."
+    "scope": "Luz Station and the Museum of the Portuguese Language as one exterior: the long street wing with its canopy, the clock tower, the paired pavilions and the train shed over the platforms. Trains, rooms and the detached metro structures are left out.",
+    "notes": "The street front and the tower follow the open photograph of the restored station and the shed the old public-domain railway view; two more Commons photographs confirm the steel arch between the pavilions, the deep tracks and the canopy on brackets. The rear, the ribs, the posts and the height of the wall below the street are approximate."
   },
   "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
     "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-11-15",
-    "inputHash": "sha256:91fb0b6dce645713632060243d359e029793573d1b8d8f2f03366ee015cbe8d7",
-    "referenceInputHash": "da33dd5af3b0d2c8fa55eed29cf34485092f586d46050e439bfda6aa6d61b9aa",
-    "acceptedReferencePaths": [
-      "_m/6/g/y/f/luz-station-wp/estacao-da-luz-em-sao.jpg",
-      "_m/6/g/y/f/sao-paulo-wp/guilherme-gaensly-estacao-da-l.jpg"
-    ],
-    "auxiliaryReferencePaths": [],
-    "imageryEvidenceHash": "sha256:8dd07452dd795be2d42b816a9f0ef0ac70985bde372b72477ebe4fc057687b19",
-    "excludedHistoricalImagery": [],
-    "notes": "Used the exact CC0 Marcos Elias de Oliveira Júnior street photo and the exact circa 1900 public-domain Guilherme Gaensly railway photograph, both published on Qualla’s Luz Station article and matched to the native releases."
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "A CC0 street photograph, a public-domain railway photograph of about 1900, two Commons photographs under CC BY-SA, the city's open height map for the ground, and OpenStreetMap for the outline."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:bb7e7b7fd9c898dbfd99b35181eed82de83a59f7af9fe2dacb004e9201f3f1a3",
+    "recipeHash": "sha256:143adf0ed31159ae02be964456f519e2db24c1ca7c52c0db3bc360474a50ba70",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:5ad066de505d9cc3517589e1b63607f19356c8c5859b0cfe90677e84652d9031",
+        "hash": "sha256:0e067ad8af7e6c2fdb11d4800f4f0379a2199e39e18c0e8ec247b670c181b167",
         "bytes": 84012,
         "gzipBytes": 17392,
         "triangles": 1000,
@@ -88,36 +113,36 @@
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:cdb9a5e35b3d987599817dc3e0f260ff4b5b90fe4f32f6a9b6b380104a791cdf",
-        "bytes": 282388,
-        "gzipBytes": 58590,
-        "triangles": 3963,
-        "cpuBytes": 275096,
-        "gpuBytes": 275096,
+        "hash": "sha256:c8a95a2e359d85c8796bce529bbd6fd7acaf649f866d2eb129fd81b3f25c95a6",
+        "bytes": 278328,
+        "gzipBytes": 58318,
+        "triangles": 3911,
+        "cpuBytes": 271040,
+        "gpuBytes": 271040,
         "errorMeters": 1.1,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:0fce4cd414f6785b6b487d2a6ecb9badd20fe5cf16faddc9b34a238c6950a1d1",
-        "bytes": 936540,
-        "gzipBytes": 212700,
-        "triangles": 14986,
-        "cpuBytes": 929220,
-        "gpuBytes": 929220,
+        "hash": "sha256:c6478e269cab988fb91c8ad3f2c21c3156465a37277535ace63d969ed783e35a",
+        "bytes": 923592,
+        "gzipBytes": 210851,
+        "triangles": 14820,
+        "cpuBytes": 916272,
+        "gpuBytes": 916272,
         "errorMeters": 0.38,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:1034cd5111e2262c360aecf1110ae70e44391fa19d7b375b0b148d7967ce4aed",
-        "bytes": 1183692,
-        "gzipBytes": 279617,
-        "triangles": 19312,
-        "cpuBytes": 1176360,
-        "gpuBytes": 1176360,
+        "hash": "sha256:eb57f61fe5a84409f8820a0f1c487538891b6b8217513070a28856f141267792",
+        "bytes": 1144688,
+        "gzipBytes": 272543,
+        "triangles": 18812,
+        "cpuBytes": 1137360,
+        "gpuBytes": 1137360,
         "errorMeters": 0.12,
         "drawCalls": 6
       }
@@ -125,19 +150,13 @@
   },
   "validation": {
     "completed": true,
-    "exactSourceRegeneration": true,
-    "assetInspectVerified": true,
-    "mediumFiAudit": "passed without findings",
-    "currentFramesInspected": 3,
-    "activePlacement": "museum-of-the-portuguese-language",
-    "storyAnnotation": "bounded-sync-follows",
-    "sceneValidation": true,
-    "simulationTicks": 30,
-    "stateHash": "sha256:892491e932e7a382b23a3b4c923642336f276ba830b6893ef5ac042f9634d6a9",
-    "sharedCaptureScope": "The standing shared Luz Station and Museum of the Portuguese Language exterior with its brick wings, clock tower, street canopy and attached train shed."
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/east-platform-vault-and-pavilions.png, shots/shared/victorian-clock-and-museum-canopy.png",
+    "currentFramesInspected": 39
   },
   "limitations": [
-    "Train shed span and length follow the architectural survey. Relative vertical datums and yaw are placed from the mapped envelope and original terrain. Clock tower footprint, precise pavilion heights, pattern of window and metal details and current rear details are approximate.",
-    "Only the standing shared building and its attached shed and street canopy are represented. Train service equipment, office interiors and nearby detached transit structures are outside scope."
+    "Tower plan, pavilion heights, window bars, metalwork and the present rear are approximate.",
+    "The wall below the street and the posts of the canopy are plain reconstructions.",
+    "The streets beside the west half of the station climb toward the viaduct on ramps that do not exist; this comes from the way the viewer raises bridges, not from the model or its ground.",
+    "Trains, rooms and the detached metro structures are not modelled."
   ]
 }

@@ -542,6 +542,7 @@ function pediment(out, F, u, side, detail) {
   quad4(out, 'metal', g(-w - 0.25, 16, -deep), g(-w - 0.25, 16, 0.12), g(0, 17.25, 0.12), g(0, 17.25, -deep), GREEN);
   const block = [[-w, y - 0.4], [w, y - 0.4], [w, 16.05], [0, 17.1], [-w, 16.05]];
   fan(out, 'plaster', block.map(([s, h]) => g(s, h, -0.1)), WHITE);
+  fan(out, 'plaster', block.toReversed().map(([s, h]) => g(s, h, -deep)), WALL);
   quad4(out, 'plaster', g(-w, y - 0.4, -deep), g(-w, y - 0.4, -0.1), g(-w, 16.05, -0.1), g(-w, 16.05, -deep), WALL);
   quad4(out, 'plaster', g(w, y - 0.4, -0.1), g(w, y - 0.4, -deep), g(w, 16.05, -deep), g(w, 16.05, -0.1), WALL);
   if (detail < 2) return;

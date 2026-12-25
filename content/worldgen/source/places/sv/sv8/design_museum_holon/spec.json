@@ -9,31 +9,41 @@
     "longitude": 34.77761,
     "latitude": 32.01092
   },
-  "visualBrief": "Six rust-colored ribbons sweep around two offset gallery buildings, widening and dipping above an open courtyard. The pale plinth and entrance slot leave room to read the curves from ground level.",
+  "visualBrief": "Two plain concrete gallery boxes bound together by five ribbons of weathering steel, orange above and dark brown below. The ribbons start on the east wall of the large gallery, round its north end as a raised drum over the dark entrance hall, swing along the courtyard and rise into four free loops. They come down beside the courtyard entrance and run out as a long front wall with a round end in the north-west.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the plaza approach. Draft north heading awaits alignment to the Mediatheque access ramp.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "-Z is the plaza side with the raised drum and the entrance (north); +X is east.",
+    "origin": "Level of the plaza and the entrance hall at the coordinate inside the mapped outline"
   },
   "sourceFacts": {
     "openedYear": 2010,
-    "exteriorRibbonCount": 6,
-    "architectReportedNetAreaSquareMeters": 3200
+    "architect": "Ron Arad",
+    "ribbons": 5,
+    "freeLoops": 4,
+    "modeledTopHeightMeters": 13.6,
+    "mappedLengthMeters": 57,
+    "mappedWidthMeters": 55
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://ronarad.com/projects/design-museum-holon/",
-    "https://www.dmh.org.il/en/about-us/",
-    "https://www.dmh.org.il/en/visitor-information/",
-    "https://www.ssab.com/en/brands-and-products/ssab-cor-ten/in-architecture/design-museum-holon",
-    "https://divisare.com/projects/126581-ron-arad-yael-pincus-takumi-ota-design-museum-holon",
-    "https://whc.unesco.org/en/list/1096/maps/",
-    "https://whc.unesco.org/en/tentativelists/action%3Dlisttentative%26order%3Dstates%26state%3Dil",
-    "https://mapcarta.com/W861124596",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78665_the_design_museum_in_holon.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_36110_Red_lines.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9394_Design_Museum_Holon.JPG",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_8157_design_museum_in_holon.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78664_the_design_museum_in_holon.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9392_Design_Museum_Holon.JPG",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_78666_the_design_museum_in_holon.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_10494_Design_Museum-_Holon.jpg",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9398_Design_Museum_Holon.JPG",
+    "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9395_Design_Museum_Holon.JPG",
+    "https://commons.wikimedia.org/wiki/File:Design_Museum_Holon,_April_2024_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Design_Museum_Holon,_April_2024_19.jpg",
+    "https://commons.wikimedia.org/wiki/File:Design_Museum_in_Holon_P1050147.JPG",
+    "https://commons.wikimedia.org/wiki/File:Design_Museum_in_Holon_P1050152.JPG",
     "https://www.openstreetmap.org/way/861124596"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       34.77761,
       32.01092
@@ -42,7 +52,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/861124596",
     "sourceDocument": "site-reference.json",
-    "note": "OSM W861124596 maps the museum building. The museum documents approach from the Mediatheque parking lot. Its exact frontage and courtyard-to-map alignment remain provisional."
+    "note": "The model frame is the map frame: the walls of the mapped large gallery run north and south. In the plaza photograph the apartment block of way 861124597 stands behind the drum and the front wall ends on the right, so this side faces north. In the photograph along the front wall the blocks of ways 861124363 and 861124362 stand behind, so the wall runs down the west side to the small gallery."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,109 +64,182 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "wall": {
+          "steel": {
+            "slot": "wall",
+            "graph": "metal_painted",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "concrete": {
+            "slot": "wall",
+            "graph": "concrete_panel",
+            "roughness": 0.88,
+            "metallic": 0
+          },
+          "soffit": {
             "slot": "wall",
             "graph": "concrete_plain",
-            "roughness": 0.82
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "trim": {
+          "wood": {
             "slot": "trim",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.85
+            "graph": "wood_plain",
+            "roughness": 0.74,
+            "metallic": 0
           },
-          "ribbon": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.75,
-            "metallic": 0.26
-          },
-          "glazing": {
+          "glass": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.48
+            "roughness": 0.36,
+            "metallic": 0.12
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.86
+            "roughness": 0.86,
+            "metallic": 0
           }
         }
+      }
+    },
+    "surfaces": {
+      "steel": {
+        "slot": "wall",
+        "graph": "metal_painted",
+        "roughness": 0.82,
+        "metallic": 0
+      },
+      "concrete": {
+        "slot": "wall",
+        "graph": "concrete_panel",
+        "roughness": 0.88,
+        "metallic": 0
+      },
+      "soffit": {
+        "slot": "wall",
+        "graph": "concrete_plain",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "wood": {
+        "slot": "trim",
+        "graph": "wood_plain",
+        "roughness": 0.74,
+        "metallic": 0
+      },
+      "glass": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.36,
+        "metallic": 0.12
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "roughness": 0.86,
+        "metallic": 0
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The gallery spans, ribbon paths, and local grades are medium-fi estimates.",
-    "Native orientation, ground contact and neighboring overlaps await World Explorer review."
+    "Heights are read from two photographs whose viewpoints were solved with the mapped outline and the apartment blocks behind; the drum top of 13.6 m and the loops are good to about 1 m.",
+    "The course of the ribbons above the courtyard is put together from views out of the courtyard and from the west; no open view from above was found. The south ends of both galleries are plain walls.",
+    "The steps, planting and white garden walls round the museum are left out."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "plaza-front-with-raised-drum",
       "position": [
-        85,
-        42,
-        98
+        -9,
+        2.4,
+        -60
       ],
       "lookAt": [
-        0,
-        6,
-        0
-      ],
-      "fov": 42
-    },
-    {
-      "name": "Opposite view",
-      "position": [
-        -83,
-        45,
-        -98
-      ],
-      "lookAt": [
-        0,
-        6,
-        0
-      ],
-      "fov": 42
-    },
-    {
-      "name": "Entrance and footing",
-      "position": [
+        1,
         5,
-        8,
-        48
+        -18
+      ],
+      "fov": 50
+    },
+    {
+      "name": "front-wall-and-loops-from-north-west",
+      "position": [
+        -52,
+        2.6,
+        -37
       ],
       "lookAt": [
-        0,
-        6,
-        6
+        -9,
+        5.6,
+        -8
       ],
-      "fov": 45
+      "fov": 40
+    },
+    {
+      "name": "east-side-with-ribbon-ends",
+      "position": [
+        66,
+        5,
+        22
+      ],
+      "lookAt": [
+        22,
+        5.6,
+        -6
+      ],
+      "fov": 40
+    },
+    {
+      "name": "whole-museum-from-above",
+      "position": [
+        -46,
+        48,
+        58
+      ],
+      "lookAt": [
+        1,
+        2,
+        -1
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    79.52322387695312,
-    18.344208672642708,
-    51.290000915527344
+    56.047407150268555,
+    15.160000443458557,
+    57.299795150756836
   ],
   "actualBounds": {
     "min": [
-      -39.749969482421875,
-      -0.20999999344348907,
-      -23.5
+      -27.389999389648438,
+      -1.600000023841858,
+      -28.179540634155273
     ],
     "max": [
-      39.77325439453125,
-      18.13420867919922,
-      27.790000915527344
+      28.657407760620117,
+      13.5600004196167,
+      29.120254516601562
     ]
   },
   "sharedSurfaces": [
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -171,16 +254,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_raw",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 3304,
-    "vertices": 6600,
-    "materials": 4,
-    "bytes": 280132,
-    "sha256": "sha256:1846b50da311984dc654c8faa81687060fdc0df58eecd3985de6a3d303c82a40"
+    "triangles": 9120,
+    "vertices": 17904,
+    "materials": 6,
+    "bytes": 757796,
+    "sha256": "sha256:d52102a4e0a2bbcf13fe060bde10d8717a3b327c2cbccfda557b9831949bf8c6"
   }
 }

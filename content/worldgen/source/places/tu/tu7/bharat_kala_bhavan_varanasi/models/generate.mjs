@@ -9,7 +9,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { biomeJson } from '../../../../../../../../packages/worldgen/scripts/format-json.mjs';
 import {
   hashBytes,
@@ -30,6 +33,7 @@ const meshFor = (build, maxTriangles) => {
   const builder = new MeshBufferBuilder();
   build(authoring.wrap(builder));
   const mesh = builder.finalize();
+  if (build === buildMaster) smoothMeshNormals(mesh, ['red'], 40);
   validateAuthoredMesh(mesh, spec.id);
   assert(
     mesh.triangleCount > 0 && mesh.triangleCount <= maxTriangles,

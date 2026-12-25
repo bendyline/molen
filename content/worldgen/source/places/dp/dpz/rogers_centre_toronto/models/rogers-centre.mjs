@@ -756,7 +756,19 @@ function canopy(out, L) {
     for (let i = 1; i < 4; i++) tri(out, 'metal', ...(s > 0 ? [v[0], v[i], v[i + 1]] : [v[0], v[i + 1], v[i]]), C.strip);
   }
   run(pts);
-  run(pts.map(([a, b]) => [[-a[0], a[1]], [-b[0], b[1]]]).reverse());
+  const mirrored = pts.map(([a, b]) => [[-a[0], a[1]], [-b[0], b[1]]]).reverse();
+  run(mirrored);
+  // closed ends on both sides of the corner blocks
+  const cap = ([a, A], start) => {
+    const v = [[0, 2.9], [1, 2.9], [1, 3.1], [0.62, 4.5], [0, 5.7]].map(([t, y]) => [lerp(a[0], A[0], t), y, lerp(a[1], A[1], t)]);
+    for (let i = 1; i < 4; i++) tri(out, 'metal', ...(start ? [v[0], v[i], v[i + 1]] : [v[0], v[i + 1], v[i]]), C.strip);
+  };
+  if (L.relief) {
+    cap(pts[pts.length - 1], false);
+    cap(mirrored[0], true);
+    cap(drumPts[0], true);
+    cap(drumPts[drumPts.length - 1], false);
+  }
   // along the drum the canopy starts at the wall or at the blocks
   for (let i = 0; i + 1 < drumPts.length; i++) {
     const k = drumPts[i][3];
@@ -841,7 +853,17 @@ function hotel(out, L) {
     } else if (p.clip) {
       if (p.a0 < 0) end(-32, 97.5, 118, p.h, 38, true);
       else end(34, 97.5, 118, p.h, 38, false);
+      // beside the end of the second arch, above the low roof there
+      if (p.a0 < 0) end(p.a0, 97.5, outer(p.a0), 31, p.h, true);
+      else end(p.a1, 97.5, outer(p.a1), 31, p.h, false);
     }
+  }
+  // the low block runs on to the sloping fin, 23 m high in the open surface model
+  if (L.relief) {
+    const [y, x0, x1] = [22.55, -81.8, -88.9];
+    const [a, b] = [north(-41.4, 112, y), north(-41.4, 123.5, y)];
+    quad4(out, 'plain', [x1, y, a[2]], [x1, y, b[2]], [b[0], y, b[2]], a, C.gravel);
+    tri(out, 'concrete', [x0, 13.4, b[2]], [x0, y, b[2]], [x1, y, b[2]], C.panel);
   }
   // gutter ring and the flat strip beside the side walls
   const m = L.hotel > 1 ? 24 : 12;
@@ -852,6 +874,8 @@ function hotel(out, L) {
   for (const s of [-1, 1]) {
     const v = [[91.05, 32, 76], [99.6, 32, 76], [99.6, 32, 41.5], [91.05, 32, 41.5]].map(([x, y, z]) => [s * x, y, z]);
     quad4(out, 'plain', ...(s > 0 ? v : v.reverse()), C.deck);
+    const u = [[82, 31.95, 60], [91.05, 31.95, 60], [91.05, 31.95, 40.5], [82, 31.95, 40.5]].map(([x, y, z]) => [s * x, y, z]);
+    quad4(out, 'plain', ...(s > 0 ? u : u.reverse()), C.deck);
     const w = [[80, 30.4, 76], [91.05, 30.4, 76], [91.05, 30.4, 58], [80, 30.4, 58]].map(([x, y, z]) => [s * x, y, z]);
     quad4(out, 'plain', ...(s > 0 ? w : w.reverse()), C.deck);
     const e = [[91.05, 30.4, 58], [91.05, 30.4, 76], [91.05, 32, 76], [91.05, 32, 58]].map(([x, y, z]) => [s * x, y, z]);

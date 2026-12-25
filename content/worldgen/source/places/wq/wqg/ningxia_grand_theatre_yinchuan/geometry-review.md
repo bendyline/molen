@@ -4,13 +4,6 @@ The independent Ningxia Grand Theatre uses a square stage platform, double-curve
 
 The retained mapped rectangle controls the lower platform. Dome height, petal profiles, window divisions and immediate approach dimensions are representative exterior estimates.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 794 |
-| district | 2502 |
-| street | 10198 |
-| closeup | 23662 |
+2026-12-25: the petals got an inner side and an edge, because one could see through them over the roof. The roof changed from steel, which turned nearly black at noon, to painted metal.
 
-Source sha256:aea7963edd14a90806246e68aaebcbdfc70131b87be1ad6a834efe8411de64eb. Runtime sha256:b79cc86a040c40d2d69d459c08496b065dd5e7b2f5d825b0b1cd20226a96dfbc.
-
-[Native geographic placement review](native-placement-review.json)
+[Sources and estimates](reference-rights/open-review.md) · [Native geographic placement review of 2 December](native-placement-review.json)

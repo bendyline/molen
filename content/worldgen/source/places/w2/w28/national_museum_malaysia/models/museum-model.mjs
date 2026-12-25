@@ -15,8 +15,7 @@ import { quad } from '../../../../../../../../packages/worldgen/scripts/structur
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
 const plan = read('plan-controls');
 const outline = read('map-frame').geometry.polygons[0];
-const terrain = read('terrain-grid');
-const { foundationBottom, threshold, wings, pavilion } = plan.section;
+const { foundationBottom, threshold, forecourt, stairFoot, wings, pavilion } = plan.section;
 
 const surfaces = {
   wall: { slot: 'wall', graph: 'plaster_lime', roughness: 0.89, metallic: 0 },
@@ -78,19 +77,6 @@ function foundation(out) {
     face(out, 'stone', points, normal);
   }
 }
-function groundAt(x, z) {
-  const u = (x - terrain.origin[0]) / terrain.stepMeters,
-    v = (z - terrain.origin[1]) / terrain.stepMeters;
-  const i = Math.floor(u),
-    j = Math.floor(v),
-    a = terrain.heightsMeters[j],
-    b = terrain.heightsMeters[j + 1];
-  return (
-    (a[i] + (a[i + 1] - a[i]) * (u - i)) * (1 - v + j) +
-    (b[i] + (b[i + 1] - b[i]) * (u - i)) * (v - j) -
-    terrain.modelDatumElevationMeters
-  );
-}
 function rect(out, slot, x0, x1, y0, y1, z, sign, color = colors[slot]) {
   face(
     out,
@@ -121,22 +107,64 @@ function wing(out, { bounds: [x0, x1, z0, z1], eaves, ridge, frontLine }, lod) {
       ],
       [0, 1, 0],
     );
+  // The roof is a slab: the gable wall reaches its underside, and the overhang has an underside and an edge.
+  const slab = 0.2,
+    roofAt = (z) => eaves + ((ridge - eaves) * (zMid - z0 + lip - Math.abs(z - zMid))) / (zMid - z0 + lip);
   for (const [x, sign] of [
     [x0, -1],
     [x1, 1],
-  ])
+  ]) {
     face(
       out,
       'wall',
       [
         [x, eaves - 0.2, z0],
         [x, eaves - 0.2, z1],
-        [x, ridge, zMid],
+        [x, roofAt(z1) - slab, z1],
+        [x, roofAt(z0) - slab, z0],
       ],
       [sign, 0, 0],
     );
-  block(out, 'metal', [x0 - lip, x1 + lip, z1 + 0.29, z1 + lip], eaves - 0.21, eaves, colors.eaves);
-  block(out, 'metal', [x0 - lip, x1 + lip, z0 - lip, z0 - 0.29], eaves - 0.21, eaves, colors.eaves);
+    face(
+      out,
+      'wall',
+      [
+        [x, roofAt(z0) - slab, z0],
+        [x, roofAt(z1) - slab, z1],
+        [x, ridge - slab, zMid],
+      ],
+      [sign, 0, 0],
+    );
+    const far = x + sign * lip;
+    for (const z of [z0 - lip, z1 + lip]) {
+      face(
+        out,
+        'metal',
+        [
+          [x, eaves - slab, z],
+          [far, eaves - slab, z],
+          [far, ridge - slab, zMid],
+          [x, ridge - slab, zMid],
+        ],
+        [0, -1, 0],
+        colors.ceiling,
+      );
+      face(
+        out,
+        'metal',
+        [
+          [far, eaves - slab, z],
+          [far, eaves, z],
+          [far, ridge, zMid],
+          [far, ridge - slab, zMid],
+        ],
+        [sign, 0, 0],
+        colors.edge,
+      );
+    }
+  }
+  block(out, 'metal', [x0 - lip + 0.03, x1 + lip - 0.03, z1 - 0.05, z1 + lip], eaves - 0.23, eaves, colors.eaves);
+  block(out, 'metal', [x0 - lip + 0.03, x1 + lip - 0.03, z0 - lip, z0 + 0.05], eaves - 0.23, eaves, colors.eaves);
   const inset = 0.7,
     edge = frontLine + 0.035;
   rect(out, 'mosaic', x0 + inset, x1 - inset, threshold + 3.78, eaves - 1.13, edge, 1);
@@ -254,6 +282,61 @@ function roofPavilion(out, lod) {
       }
     }
   block(out, 'wall', [x0, x1, z0, z1], threshold, eaves - 0.23);
+  // Long eaves: an edge, an underside and a closed end between the side wall and the roof.
+  const rise = ((ridge - eaves) * 0.37) / (eaveHalf * 0.41),
+    drop = 0.49;
+  for (const [wallX, sign] of [
+    [x0, -1],
+    [x1, 1],
+  ]) {
+    const edgeX = x + sign * eaveHalf,
+      wide = Math.abs(edgeX - wallX);
+    const strip = (points, normal, color) => face(out, 'wall', points, normal, color);
+    strip(
+      [
+        [edgeX, eaves - drop, z0 - lip],
+        [edgeX, eaves - drop, z1 + lip],
+        [edgeX, eaves, z1 + lip],
+        [edgeX, eaves, z0 - lip],
+      ],
+      [sign, 0, 0],
+      colors.edge,
+    );
+    strip(
+      [
+        [wallX, eaves - drop, z0],
+        [edgeX, eaves - drop, z0],
+        [edgeX, eaves - drop, z1],
+        [wallX, eaves - drop, z1],
+      ],
+      [0, -1, 0],
+      colors.ceiling,
+    );
+    for (const [z, direction] of [
+      [z0, -1],
+      [z1, 1],
+    ]) {
+      strip(
+        [
+          [wallX, eaves - drop, z],
+          [edgeX, eaves - drop, z],
+          [edgeX, eaves - 0.02, z],
+          [wallX, eaves + rise * wide - 0.02, z],
+        ],
+        [0, 0, direction],
+        colors.wall,
+      );
+      strip(
+        [
+          [wallX, eaves - 0.24, z],
+          [wallX, eaves + rise * wide - 0.02, z],
+          [x + sign * eaveHalf * 0.59, eaves + (ridge - eaves) * 0.37 - 0.27, z],
+        ],
+        [0, 0, direction],
+        colors.wall,
+      );
+    }
+  }
   for (const [z, direction] of [
     [z0, -1],
     [z1, 1],
@@ -325,7 +408,7 @@ function entry(out, lod) {
   block(
     out,
     'wall',
-    [x - 3.15, x + 3.15, front, front + 0.31],
+    [x - 2.4, x + 2.4, front, front + 0.31],
     ventBase - 0.23,
     ventBase + 0.04,
     colors.edge,
@@ -392,9 +475,7 @@ function entry(out, lod) {
   const stairHalf = 6.95,
     start = front + 0.28,
     run = 10.6;
-  const low = groundAt(x, start + run) + 0.075;
-  const stairFoundation =
-    Math.min(low, ...[-stairHalf, stairHalf].map((dx) => groundAt(x + dx, start + run))) - 0.38;
+  const low = forecourt + 0.075;
   const count = lod ? 15 : 5,
     step = run / count;
   if (low < threshold - 0.13)
@@ -404,7 +485,7 @@ function entry(out, lod) {
         out,
         'stone',
         [x - stairHalf, x + stairHalf, start + i * step, start + (i + 1) * step],
-        stairFoundation,
+        stairFoot,
         y,
         colors.threshold,
       );
@@ -416,8 +497,7 @@ function entry(out, lod) {
       const xBounds = [Math.min(x0, x1), Math.max(x0, x1)];
       const [a, b] = xBounds;
       const end = start + 3.7;
-      const underside = Math.min(groundAt(a, end), groundAt(b, end), threshold - 0.48) - 0.22;
-      block(out, 'stone', [a, b, start, end], underside, threshold, colors.stone);
+      block(out, 'stone', [a, b, start, end], stairFoot, threshold, colors.stone);
       const wallTop = threshold + 0.68;
       block(out, 'wall', [a, b, end - 0.46, end], threshold, wallTop);
       if (lod)
@@ -487,11 +567,9 @@ export const museumModel = {
     minimumCoverage: 0.95,
     basis: 'Suppress the matching native main building only in the dated historical preview.',
   },
-  mediumFiContext: {
-    scale: 0.85,
-    groundY: 0,
-    terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
-  },
+  // The review ground is level, like the forecourt: the elevation data holds a false hill here.
+  portableGroundY: -0.18,
+  mediumFiContext: { scale: 0.85, groundY: 0 },
   embeddedCanonicalGraphs: [
     'plaster_lime',
     'tile_ceramic',

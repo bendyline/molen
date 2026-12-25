@@ -74,22 +74,29 @@ function roof(out, w, d, y, h, level) {
       for (let i = 0; i < n; i++) {
         const x = w * ((i + 0.5) / n - 0.5) * 0.96,
           z = side * (d / 2 + 0.04);
-        block(out, 'tile', x, y - 0.025, z, 0.082, 0.11, 0.14, tile);
+        // The rafter ends follow the eave, which rises by 0.34 m towards the corners.
+        const rise = (0.68 * Math.abs(x)) / (w + 0.5);
+        block(out, 'tile', x, y - 0.07 + rise, z, 0.082, 0.11, 0.14, tile);
       }
   }
 }
 function pavilion(out, w, d, h, bays, level, { upper = false, open = true } = {}) {
   const x = w * 0.4,
     z = d * 0.34;
+  // Near by, the eave rises by up to 0.26 m over the wall corners; wall and beam reach up into the roof.
+  const head = level >= 2 ? 0.28 : 0;
   if (!open) {
-    if (level > 0) block(out, 'plaster', 0, 0, 0, x * 2, h, z * 2, warm);
+    if (level > 0) block(out, 'plaster', 0, 0, 0, x * 2, h + head, z * 2, warm);
     else for (const side of [-1, 1]) panel(out, 'plaster', 0, 0, side * z, x * 2, h, warm, side);
   }
   for (const side of [-1, 1]) {
-    if (level >= 2) block(out, 'paint', 0, h - 0.19, side * z, x * 2 + 0.3, 0.21, 0.22, green);
+    if (level >= 2)
+      block(out, 'paint', 0, h - 0.19, side * z, x * 2 + 0.3, 0.19 + head, 0.22, green);
     for (let i = 0; i <= bays; i++) {
       const px = 2 * x * (i / bays - 0.5);
-      if (level <= 1) panel(out, 'timber', px, 0, side * z, 0.34, h, red, side);
+      // The far levels paint the posts as panels; on a closed wall they stand clear of its face.
+      if (level <= 1)
+        panel(out, 'timber', px, 0, side * (z + (open ? 0 : 0.08)), 0.34, h, red, side);
       else block(out, 'timber', px, 0, side * z, 0.32, h, 0.32, red);
       if (level >= 2) {
         block(out, 'paint', px, h - 0.44, side * z, 0.51, 0.18, 0.46, green);
@@ -126,14 +133,21 @@ function pavilion(out, w, d, h, bays, level, { upper = false, open = true } = {}
     pavilion(frame(out, 0, y, 0, 0), w * 0.77, d * 0.72, h * 0.61, bays, level, { open: false });
   }
 }
-function parapet(out, a, b, width, level, material = 'ashlar') {
+function parapet(out, a, b, width, level, material = 'ashlar', joints = undefined) {
   const l = Math.hypot(b[0] - a[0], b[2] - a[2]);
   if (l < 0.13) return;
   const dx = b[0] - a[0],
     dz = b[2] - a[2],
     nx = -dz / l,
     nz = dx / l;
-  const at = (p, v, y) => [p[0] + nx * v, p[1] + y, p[2] + nz * v];
+  const [na, nb] = joints ?? [
+    [nx, nz],
+    [nx, nz],
+  ];
+  const at = (p, v, y) => {
+    const n = p === a ? na : nb;
+    return [p[0] + n[0] * v, p[1] + y, p[2] + n[1] * v];
+  };
   for (const s of [-1, 1]) {
     face(
       out,
@@ -238,13 +252,32 @@ function vault(out, x, y, z, w, h, d, level, top, slot = 'ashlar') {
     );
   }
 }
-function wallStrip(out, a, b, width, level, material = 'ashlar') {
+/** One reach between two bends. `joints` are the mitre vectors at `a` and `b`, so that neighbouring
+ * reaches share their corner edges; `ends` closes the wall where the modeled stretch stops. */
+function wallStrip(out, a, b, width, level, joints, ends, material = 'ashlar') {
   const dx = b[0] - a[0],
     dz = b[2] - a[2],
     l = Math.hypot(dx, dz),
     nx = -dz / l,
     nz = dx / l;
-  const at = (p, d, y) => [p[0] + nx * d, p[1] + y, p[2] + nz * d];
+  const at = (p, d, y) => {
+    const n = joints[p === a ? 0 : 1];
+    return [p[0] + n[0] * d, p[1] + y, p[2] + n[1] * d];
+  };
+  for (const [i, p] of [a, b].entries())
+    if (ends[i])
+      face(
+        out,
+        material,
+        [
+          at(p, -width / 2, -3.5),
+          at(p, width / 2, -3.5),
+          at(p, width / 2, 2.3),
+          at(p, -width / 2, 2.3),
+        ],
+        [((i ? 1 : -1) * dx) / l, 0, ((i ? 1 : -1) * dz) / l],
+        stone,
+      );
   for (const sign of [-1, 1]) {
     face(
       out,
@@ -273,17 +306,33 @@ function wallStrip(out, a, b, width, level, material = 'ashlar') {
       [0, 1, 0],
       [0.53, 0.47, 0.38],
     );
-  if (level > 0) parapet(out, h(a), h(b), 0.44, level);
+  if (level > 0) parapet(out, h(a), h(b), 0.44, level, material, joints);
 }
 function ramparts(out, level) {
   for (const row of layout.ramparts) {
     const step = level === 0 ? 4 : 1;
     const pts = row.points.filter((_, i) => i % step === 0 || i === row.points.length - 1);
+    const normals = pts.slice(1).map(([x, z], i) => {
+      const l = Math.hypot(x - pts[i][0], z - pts[i][1]);
+      return [-(z - pts[i][1]) / l, (x - pts[i][0]) / l];
+    });
+    const joints = pts.map((_, i) => {
+      const n = normals[i - 1] ?? normals[i],
+        m = normals[i] ?? n,
+        s = 1 + n[0] * m[0] + n[1] * m[1];
+      return s > 0.6 ? [(n[0] + m[0]) / s, (n[1] + m[1]) / s] : n;
+    });
     for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1],
-        b = pts[i],
-        p = ([x, z, y]) => [x, y, z];
-      wallStrip(out, p(a), p(b), 1.84, level);
+      const p = ([x, z, y]) => [x, y, z];
+      wallStrip(
+        out,
+        p(pts[i - 1]),
+        p(pts[i]),
+        1.84,
+        level,
+        [joints[i - 1], joints[i]],
+        [i === 1, i === pts.length - 1],
+      );
     }
   }
 }
@@ -296,11 +345,29 @@ function barbican(out, b, level) {
     [-0.22, 0.43],
     [0.64, 1.36],
   ]) {
+    const pt = (t) => {
+      const u = a + Math.PI * mix(start, end, t);
+      return [cx + r * Math.cos(u), b.floor, cz + r * Math.sin(u)];
+    };
+    for (const [t, side] of [
+      [0, -1],
+      [1, 1],
+    ]) {
+      const p = pt(t),
+        out3 = (s, e) => [
+          p[0] + ((p[0] - cx) * s * w) / (2 * r),
+          p[1] + e,
+          p[2] + ((p[2] - cz) * s * w) / (2 * r),
+        ];
+      face(
+        out,
+        'granite',
+        [out3(-1, -2.1), out3(1, -2.1), out3(1, h), out3(-1, h)],
+        [-(p[2] - cz) * side, 0, (p[0] - cx) * side],
+        stone,
+      );
+    }
     for (let i = 0; i < n; i++) {
-      const pt = (t) => {
-        const u = a + Math.PI * mix(start, end, t);
-        return [cx + r * Math.cos(u), b.floor, cz + r * Math.sin(u)];
-      };
       const p = pt(i / n),
         q = pt((i + 1) / n);
       for (const sign of [-1, 1]) {
@@ -452,17 +519,67 @@ function watergate(out, level) {
     draft = deck(length / 2) - 0.35;
   const span = length / 7,
     opening = span * 0.725;
+  // The deck is drawn in straight pieces; the walls below it end on the same line, without a slit.
+  const n = level === 0 ? 4 : 10;
+  const edge = (x) => {
+    const i = Math.min(n - 1, Math.max(0, Math.floor((x / length) * n)));
+    return mix(deck((i * length) / n), deck(((i + 1) * length) / n), (x / length) * n - i) + 0.004;
+  };
+  const pier = (from, to) => {
+    const low = y((from + to) / 2) - 1.22;
+    for (const side of [-1, 1])
+      face(
+        p,
+        'granite',
+        [
+          [from, low, (side * w) / 2],
+          [to, low, (side * w) / 2],
+          [to, edge(to), (side * w) / 2],
+          [from, edge(from), (side * w) / 2],
+        ],
+        [0, 0, side],
+        stone,
+      );
+    for (const [x, s] of [
+      [from, -1],
+      [to, 1],
+    ])
+      face(
+        p,
+        'granite',
+        [
+          [x, low, -w / 2],
+          [x, low, w / 2],
+          [x, edge(x), w / 2],
+          [x, edge(x), -w / 2],
+        ],
+        [s, 0, 0],
+        stone,
+      );
+    face(
+      p,
+      'granite',
+      [
+        [from, low, -w / 2],
+        [to, low, -w / 2],
+        [to, low, w / 2],
+        [from, low, w / 2],
+      ],
+      [0, -1, 0],
+      stone,
+    );
+  };
   for (let i = 0; i < 7; i++) {
     const x = span * (i + 0.5);
-    vault(p, x, y(x), 0, opening, 1.77, w, level, (v) => deck(v) - 0.11, 'granite');
+    vault(p, x, y(x), 0, opening, 1.77, w, level, edge, 'granite');
     if (i < 6) {
       const u = span * (i + 1);
-      block(p, 'granite', u, y(u) - 1.18, 0, span - opening, 4.05, w, stone);
+      // A few millimetres wider than the gap between two arches, so that no pinholes show at the joints.
+      pier(u - (span - opening) / 2 - 0.006, u + (span - opening) / 2 + 0.006);
     }
   }
-  for (const x of [(span - opening) / 4, length - (span - opening) / 4])
-    block(p, 'granite', x, y(x) - 1.26, 0, (span - opening) / 2, 4.12, w, stone);
-  const n = level === 0 ? 4 : 10;
+  pier(0, (span - opening) / 2 + 0.006);
+  pier(length - (span - opening) / 2 - 0.006, length);
   for (let i = 0; i < n; i++) {
     const a = (i * length) / n,
       b = ((i + 1) * length) / n;
@@ -497,6 +614,8 @@ function watergate(out, level) {
         block(p, 'granite', a, deck(a) + 0.59, side * w * 0.49, 0.28, 0.39, 0.32, stone);
   }
   const [rx, rz] = g.roofFrame;
+  // A stone base carries the level floor of the pavilion over the sloping deck.
+  block(out, 'granite', rx, draft - 0.6, rz, 12.2, 0.76, 6.56, stone);
   pavilion(frame(out, rx, draft + 0.16, rz, 0), 14.66, 8.92, 3.2, 5, level, { open: false });
 }
 function build(out, level) {

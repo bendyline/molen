@@ -102,19 +102,29 @@ const sections = {
 const footing = 2.6;
 const majorColor = { masonry: stone, coping: stoneBand, grass: turf, earth: fadedTurf };
 const outerColor = { masonry: dryStone, coping: stoneBand, grass: turf, earth: fadedTurf };
-function renderingRanges(wall, i, len, clearance) {
-  let left = 0;
-  const intervals = [];
-  const forbidden = wall.pathCrossings
-    .filter((c) => c[0] === i)
-    .map((c) => [Math.max(0, c[1] - clearance / len), Math.min(1, c[1] + clearance / len)])
-    .sort((a, b) => a[0] - b[0]);
-  for (const [a, b] of forbidden) {
-    if (a > left) intervals.push([left, a]);
-    left = Math.max(left, b);
-  }
-  if (left < 1) intervals.push([left, 1]);
-  return intervals;
+// The gate standing in a wall and half its width. The wall runs up to both sides of the gate.
+const gateIn = { bastions: [site.junctions.inner, 3.96], outerCurtain: [site.junctions.outer, 3.65] };
+/** The stretches of one wall side to draw, each as the start and end share of every profile line. */
+function stretches(name, from, to) {
+  const all = (value) => from.map(() => value);
+  const [gate, halfSpan] = gateIn[name] ?? [];
+  if (!gate) return [[all(0), all(1)]];
+  const { along, normal } = facade(gate.center, [gate.axis[1], -gate.axis[0]]);
+  const offset = ([x, , z], [ax, az]) =>
+    (x - gate.center[0]) * ax + (z - gate.center[1]) * az;
+  const cuts = from.map((p, m) => {
+    const [a, b] = [offset(p, along), offset(to[m], along)];
+    const shares = [-1, 1].map((s) => (s * (halfSpan - 0.06) - a) / (b - a));
+    return shares.sort((s, t) => s - t).map((t) => Math.max(0, Math.min(1, t)));
+  });
+  const [enter, leave] = [0, 1].map((k) => cuts.map((cut) => cut[k]));
+  const middle = step(from[1], to[1], (enter[1] + leave[1]) / 2);
+  if (enter[1] === leave[1] || Math.abs(offset(middle, normal)) > gate.depth / 2)
+    return [[all(0), all(1)]];
+  const kept = [];
+  if (enter[1] > 0) kept.push([all(0), enter]);
+  if (leave[1] < 1) kept.push([leave, all(1)]);
+  return kept;
 }
 function wall(out, name, detail) {
   const source = site.walls[name],
@@ -145,31 +155,34 @@ function wall(out, name, detail) {
   for (let i = 0; i < points.length - (closed ? 0 : 1); i++) {
     const j = (i + 1) % points.length;
     const len = Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]);
-    const intervals = renderingRanges(source, i, len, name === 'bastions' ? 4.75 : 4.5);
-    for (const [from, to] of intervals) {
-      const pieces = detail >= 2 ? Math.ceil(((to - from) * len) / (detail === 3 ? 5.6 : 10.2)) : 1;
+    for (const [from, to] of stretches(name, faces[i], faces[j])) {
+      const run = (to[1] - from[1]) * len;
+      const pieces = detail >= 2 ? Math.ceil(run / (detail === 3 ? 5.6 : 10.2)) : 1;
       for (let k = 0; k < pieces; k++) {
-        const a = mix(from, to, k / pieces),
-          b = mix(from, to, (k + 1) / pieces);
+        const a = step(from, to, k / pieces),
+          b = step(from, to, (k + 1) / pieces);
         for (let m = 0; m < profile.length - 1; m++) {
           const slot = profile[m][2],
-            c0 = step(faces[i][m], faces[j][m], a),
-            c1 = step(faces[i][m], faces[j][m], b),
-            c2 = step(faces[i][m + 1], faces[j][m + 1], b),
-            c3 = step(faces[i][m + 1], faces[j][m + 1], a);
+            c0 = step(faces[i][m], faces[j][m], a[m]),
+            c1 = step(faces[i][m], faces[j][m], b[m]),
+            c2 = step(faces[i][m + 1], faces[j][m + 1], b[m + 1]),
+            c3 = step(faces[i][m + 1], faces[j][m + 1], a[m + 1]);
           const spread = slot === 'grass' || slot === 'earth' ? 0.085 : 0.045;
           const color = tint(colors[slot], 0.96 + spread * Math.sin(i * 8.73 + k * 16.39 + m));
           if (side > 0) quad(out, slot, c1, c0, c3, c2, color);
           else quad(out, slot, c0, c1, c2, c3, color);
         }
       }
-      for (const [t, start] of [
+      for (const [ends, start] of [
         [from, true],
         [to, false],
       ]) {
+        const t = ends[1];
         const atOuterEnd = !closed && ((i === 0 && start) || (j === points.length - 1 && !start));
         if (!atOuterEnd && (t === 0 || t === 1)) continue;
-        const edge = faces[i].slice(0, detail === 0 ? undefined : -1).map((p, m) => step(p, faces[j][m], t));
+        const edge = faces[i]
+          .slice(0, detail === 0 ? undefined : -1)
+          .map((p, m) => step(p, faces[j][m], ends[m]));
         const bottom = [edge.at(-1)[0], edge[0][1] - 0.17, edge.at(-1)[2]];
         for (let m = 0; m < edge.length - 1; m++) {
           const a = edge[m],
@@ -239,10 +252,10 @@ function gate(out, settings, detail, ceremonial) {
   quad(
     out,
     'coping',
-    p(-halfWidth, crest, -approach),
-    p(halfWidth, crest, -approach),
-    p(halfWidth, crest, approach),
     p(-halfWidth, crest, approach),
+    p(halfWidth, crest, approach),
+    p(halfWidth, crest, -approach),
+    p(-halfWidth, crest, -approach),
     ashlar,
   );
   if (ceremonial) {
@@ -263,6 +276,14 @@ function gate(out, settings, detail, ceremonial) {
     const y = crest + 0.92,
       f = approach + 0.075;
     tri(out, 'lime', p(-tymp, crest, f), p(tymp, crest, f), p(0, y, f), buffRender);
+    tri(
+      out,
+      'lime',
+      p(tymp, crest, f - 1.5),
+      p(-tymp, crest, f - 1.5),
+      p(0, y, f - 1.5),
+      buffRender,
+    );
     quad(
       out,
       'coping',

@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.reunification_monument_yaounde",
+  "inputHash": "sha256:d0b8780ec5aac37169630a4843a9c3f43edc9ac8ae31015569be317a2a7e9495",
+  "sourceHash": "sha256:1891ecb2b830d07d24a5953bf43feb07b09805e50857f926a6b40eaca274bd5d",
+  "runtimeHash": "sha256:23c2c65515345aba801a5036b6fca460dde726f0ab45d25a5a3c2749f7aab773",
+  "placementHash": "sha256:3f122bfe614c02feddbd506f986f32c60a5840edc0609c3294c3d24bd9a27f5c",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "reunification.monument.yaounde",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "reunification.monument.yaounde",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -133,
+    "baseElevation": 755.53,
+    "groundAtAnchor": 755.18,
+    "siteGrades": [],
+    "planM2": 225,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184560223644,
+        "osm": "way/188134812",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 10
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.63,
+      "gapP95": -0.71,
+      "gapMax": -0.39,
+      "zeroMin": -1.08,
+      "zeroP50": 0.15,
+      "zeroMax": 1.61,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 756.3,
+      "groundAtAnchor": 755.95,
+      "gapP50": -1.53,
+      "gapMax": -0.38,
+      "zeroMin": -0.8,
+      "zeroP50": 0.5,
+      "zeroMax": 1.4,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The podium lies on the mapped round outline (way 188121375); its four stairs meet the four mapped ones, and the statue stands on its mapped point 33.6 m to the northwest. No road crosses the model. The foundation ends at least 0.39 m below the ground along the rim, although the open terrain falls 2.3 m across the podium."
+}

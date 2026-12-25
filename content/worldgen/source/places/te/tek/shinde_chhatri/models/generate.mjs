@@ -37,6 +37,9 @@ const {
   limits,
   cameras,
   mapSource,
+  placementStatus,
+  front,
+  origin,
 } = JSON.parse(await readFile(resolve(dir, 'design-and-placement.json')));
 const references = JSON.parse(await readFile(resolve(dir, 'reference-rights/sources.json')));
 const levels = [
@@ -74,7 +77,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[i % 3] = Math.min(min[i % 3], mesh.positions[i]);
   max[i % 3] = Math.max(max[i % 3], mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] <= 0);
 assert(Math.abs(max[1] - facts.heightMeters) <= 0.25);
 
 const master = 'models/source.glb';
@@ -114,17 +117,17 @@ await json('spec.json', {
   size: max.map((value, i) => value - min[i]),
   nativeAxes: {
     up: '+Y',
-    front: '+Z faces the public approach',
-    origin: 'Ground datum at the geographic anchor',
+    front,
+    origin,
   },
   geometrySource:
-    'Original deterministic exterior based on the published dimensions and credited views.',
+    'Original deterministic exterior from openly licensed photographs, published facts and OpenStreetMap outlines.',
   materialMethod:
     'Metric UVs for shared graph surfaces and vertex tints for glass and metal courses.',
   sharedSurfaces: shared,
   referencePages: references.references.map(({ url }) => url),
   geographicProposal: {
-    status: 'draft',
+    status: placementStatus,
     anchor,
     heading,
     groundModelY: 0,

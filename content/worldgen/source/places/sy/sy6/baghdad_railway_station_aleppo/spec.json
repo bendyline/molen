@@ -7,73 +7,88 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.14776,
-    "latitude": 36.21391
+    "longitude": 37.1477548,
+    "latitude": 36.2139065
   },
   "sourceFacts": {
-    "opened": 1912,
-    "osmWay": 450876394
+    "osmWay": 450876394,
+    "wikidata": "Q15179152",
+    "photographedState": "2007 and 2008"
   },
-  "visualBrief": "Long pale-stone station with an offset central clock pavilion. Dark hipped roof contrasting with warm masonry. Rhythmic recessed tall arched windows and the projecting entrance.",
+  "visualBrief": "Low, long station of rough pale limestone. In the middle a two-storey entrance pavilion under a wide red-tiled hipped roof with deep dark eaves on timber brackets, groups of three round-headed windows and a small hipped porch. Flat-roofed wings with orange pointed windows below small square ones, and a hipped pavilion at each end.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The draft public-facing axis points southeast away from the platform side. Survey the street and tracks to set the signed angle.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces the station square to the south-east; +X runs along the building to the north-east.",
+    "origin": "Middle of the entrance pavilion on the long axis of the building, at ground level"
   },
   "referencePages": [
-    "https://syrian-treasures.com/en/baghdad-railway-station-aleppo-central-station/",
+    "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AD%D8%B7%D8%A9_%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1-Train_Main_station_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Aleppo_Bagdad-Railway-Station.jpg",
     "https://commons.wikimedia.org/wiki/File:Aleppo_Bagdad_Railway_Station,_cropped.jpg",
-    "https://mapcarta.com/W450876394",
-    "https://whc.unesco.org/document/119296",
-    "https://mapcarta.com/W450876394",
-    "https://whc.unesco.org/document/119296"
+    "https://www.openstreetmap.org/way/450876394"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "limitations": [
-    "Station envelope and height are photograph-derived. This source depicts the main station building. The rail alignment, adjoining platform canopy and ground require a bounded local extract."
+    "The state shown is that of the photographs of 2007 and 2008. No open photograph after 2012 was found, so later damage or repair is not shown.",
+    "The platform side, the south-west pavilion and the walls behind the palms are not in the photographs; they repeat the visible parts. Heights are read from photographs, not surveyed.",
+    "The platform canopy, tracks, flagpoles, planters and paving of the station square are left to the map and the surroundings."
   ],
   "qaCameras": [
     {
-      "name": "street frontage",
+      "name": "square-front",
       "position": [
-        80,
-        46,
-        83
+        34,
+        20,
+        66
       ],
       "lookAt": [
-        0,
-        11,
-        1
-      ],
-      "fov": 44
-    },
-    {
-      "name": "platform side",
-      "position": [
-        -82,
-        43,
-        -80
-      ],
-      "lookAt": [
-        0,
-        11,
-        0
-      ],
-      "fov": 44
-    },
-    {
-      "name": "clock pavilion and arrivals",
-      "position": [
-        24,
-        13,
-        45
-      ],
-      "lookAt": [
-        0,
-        9,
-        9
+        -2,
+        5,
+        2
       ],
       "fov": 50
+    },
+    {
+      "name": "entrance-pavilion",
+      "position": [
+        14,
+        4,
+        42
+      ],
+      "lookAt": [
+        -1,
+        7,
+        8
+      ],
+      "fov": 50
+    },
+    {
+      "name": "platform-side",
+      "position": [
+        -46,
+        18,
+        -58
+      ],
+      "lookAt": [
+        0,
+        5,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "end-pavilion",
+      "position": [
+        78,
+        7,
+        34
+      ],
+      "lookAt": [
+        40,
+        6,
+        0
+      ],
+      "fov": 46
     }
   ],
   "runtimeLodOverlay": {
@@ -87,71 +102,71 @@
         "errorMeters": 3,
         "surfaces": {
           "ashlar": {
-            "graph": "stone_limestone",
+            "graph": "stone_ashlar",
             "slot": "wall",
-            "roughness": 0.84,
+            "roughness": 0.9,
             "metallic": 0
           },
           "dressed": {
             "graph": "stone_limestone",
             "slot": "trim",
-            "roughness": 0.74,
+            "roughness": 0.82,
             "metallic": 0
           },
           "foundation": {
-            "graph": "stone_ashlar",
+            "graph": "stone_basalt",
             "slot": "foundation",
-            "roughness": 0.9,
+            "roughness": 0.92,
             "metallic": 0
           },
-          "slate": {
-            "graph": "tile_ceramic",
+          "tiles": {
+            "graph": "tile_flat",
             "slot": "roof",
-            "roughness": 0.89,
+            "roughness": 0.88,
             "metallic": 0
           },
-          "frame": {
-            "graph": "wood_vertical",
+          "timber": {
+            "graph": "wood_plain",
             "slot": "trim",
-            "roughness": 0.83,
+            "roughness": 0.85,
             "metallic": 0
           },
           "glass": {
             "localRef": "palette:#ffffff",
-            "name": "inset station glazing",
+            "name": "dark station glazing",
             "slot": "window",
             "roughness": 0.42,
-            "metallic": 0.08
+            "metallic": 0.05
           }
         }
       }
     }
   },
   "size": [
-    89.5,
-    19.8700008392334,
-    28.170000076293945
+    107.93999862670898,
+    19.40000009536743,
+    29.979999542236328
   ],
   "actualBounds": {
     "min": [
-      -44.29999923706055,
-      0,
-      -12.399999618530273
+      -54.13999938964844,
+      -2.4000000953674316,
+      -12.430000305175781
     ],
     "max": [
-      45.20000076293945,
-      19.8700008392334,
-      15.770000457763672
+      53.79999923706055,
+      17,
+      17.549999237060547
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "ref": "matgraph:molen.worldgen.material.tile_flat",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -161,21 +176,21 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.wood_vertical",
+      "ref": "matgraph:molen.worldgen.material.wood_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_ashlar",
+      "ref": "matgraph:molen.worldgen.material.stone_basalt",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2425,
-    "vertices": 5219,
+    "triangles": 14398,
+    "vertices": 27774,
     "materials": 6,
-    "bytes": 220688,
-    "sha256": "sha256:7da07d8cd53a5a0410e39c088eacb6d8834fbe064b05e2798bc4eb21f6cfb81e"
+    "bytes": 1176344,
+    "sha256": "sha256:42e0d06b216a2848b64f93591ea8409b1c095b9f4006155964ee614cafc79a84"
   }
 }

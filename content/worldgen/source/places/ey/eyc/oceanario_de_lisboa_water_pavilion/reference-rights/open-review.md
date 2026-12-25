@@ -30,3 +30,14 @@ A camera was fitted to the aerial photograph with 13 corners of the mapped roof 
 - The bridge falls slightly toward the shore in the photograph; the model keeps it level. Its columns on the shore are representative.
 - The service pier has a mapped outline; its height of 3.9 m is an estimate.
 - Banners of 2021 on the stairs are left out.
+
+## Ground under the placement
+
+Read on 2026-12-25 for the site grade "Oceanário de Lisboa, shore under the bridge, Lisbon".
+
+- [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/), © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA, free use with attribution: 3.9 to 5.2 m on the open lawn just west of the bridge, 3 to 4 m on the quay in the east, 6 to 7 m about 60 m west of the bridge.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0: 3.9 to 5.5 m along the shore part of the bridge.
+- [Parque das Nações (53449723467)](https://commons.wikimedia.org/wiki/File:Parque_das_Na%C3%A7%C3%B5es_-_Lisboa_-_Portugal_(53449723467).jpg), Vitor Oliveira, November 2015, CC BY-SA 2.0: the bridge passes about 3 m above a level plaza.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain: 5.8 to 8.8 m on the same strip, with roofs in it.
+
+The grade carries 4.5 m under the bridge and the shore building and runs evenly into the present ground around. It is good to about 1 m.

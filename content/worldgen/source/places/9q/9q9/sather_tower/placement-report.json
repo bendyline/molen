@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sather_tower",
-  "inputHash": "sha256:4f6eb7688cabefd2a732772fa0bdfa7d2a9d9ef3abc73f4639b71a7f1e33bced",
-  "sourceHash": "sha256:ea756d9c22c1b2e4589875f9ae0c70064993ab19fcfd50809ae6dd0f6f29ecdf",
-  "runtimeHash": "sha256:f37388083e777e0d2dde3a5d569fc93550daec145c9d2ca5c9d83b00bc4068a8",
+  "inputHash": "sha256:522e2cdec810ada998fa6375f1831431fd5a4cb8f680726330c3821e6001c8db",
+  "sourceHash": "sha256:f1a81ccd4bfb577b0c01af1b107ac27dab6f91bac212bc56c63cf82c4b740651",
+  "runtimeHash": "sha256:8efca0f46e9d08ebd95502df6dc7f10e8ba8ae6224d1b72a50490ccfc6d13091",
   "placementHash": "sha256:16fec49ef9c259c34ff7b3897afacdf3748c146d84a9498e8f6ebddeb83ed5ad",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "sather-tower",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,6 +18,7 @@
     "datum": "terrain",
     "heading": 0,
     "baseElevation": 96.88,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 98.17,
     "siteGrades": [],
     "planM2": 112,
@@ -51,25 +52,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.41,
-      "gapP95": 0.66,
-      "gapMax": 0.7,
+      "gapP50": -1.79,
+      "gapP95": -1.54,
+      "gapMax": -1.5,
       "zeroMin": -1.52,
       "zeroP50": -1.29,
       "zeroMax": -1,
-      "floatingRimShare": 0.51
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 96.79,
       "groundAtAnchor": 98.44,
-      "gapP50": 0.07,
-      "gapMax": 0.35,
+      "gapP50": -2.13,
+      "gapMax": -1.85,
       "zeroMin": -1.74,
       "zeroP50": -1.63,
       "zeroMax": -1.35,
       "floatingRimShare": 0
     }
   },
-  "notes": "The mapped tower (way 24024507, 114 m²) and its inner part (way 1013163515, 44 m²) go, and the model stands in their place with the same slight turn. The published tiles hold the outline 1.4 m farther east than the present OpenStreetMap outline, whose center is exactly the anchor; the model is right. The lowest course has no foundation: it ends 1.7 m above the datum, and the published ground lies 1.0 to 1.5 m above the datum, so the whole tower hangs, 0.2 m on the north side and 0.7 m on the south-west. On the regional terrain the gap is 0 to 0.35 m. The base needs to go about 1.2 m deeper."
+  "notes": "The base course of the tower ended up to 0.7 m above the ground along half of its rim on the planet terrain, because the drawn ground smooths the edge of the terrace and drops toward the south-west corner. The plain base now reaches 2.2 m deeper; it stands at least 1.5 m in the ground on both terrains, and still about 0.8 m where the path beside it is cut in. A first, shorter footing left a thin dark slit at the south-west corner in the explorer; with the deeper one the west and south sides close on the path and the lawn. The mapped tower (way 24024507) and the small mapped part inside it go, nothing else. Model and outline overlap to 71 %, since the published tiles hold the outline 1.4 m off. The USGS survey puts the terrace at 98.5 m, about a meter above the drawn ground at that corner, so the door sill looks high; the steps in front of it are not modelled."
 }

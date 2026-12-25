@@ -270,15 +270,16 @@ function floor(out, detail) {
         [s1, deck(s1) + h, z1],
         [s0, deck(s0) + h, z1],
       ];
-      block(
-        out,
-        slot,
-        ring(low),
-        ring(high),
-        color,
-        topColor,
-        detail > 2 || i === 0 || i === pieces - 1,
-      );
+      const [l, h] = [ring(low), ring(high)];
+      const c = mid([...l, ...h]);
+      // the joints between two pieces stay open; only the two ends of the bridge are closed
+      for (const k of [0, ...(i === pieces - 1 ? [1] : []), 2, ...(i === 0 ? [3] : [])]) {
+        const j = (k + 1) % 4;
+        const side = [l[k], l[j], h[j], h[k]];
+        face(out, slot, side, color, sub(mid(side), c));
+      }
+      face(out, slot, l, color, [0, -1, 0]);
+      face(out, slot, h, topColor, [0, 1, 0]);
     };
     if (detail === 0) {
       slab('road', -EDGE, EDGE, -0.5, 0, deep, asphalt);

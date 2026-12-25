@@ -1,7 +1,7 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.arganzuela_footbridge",
-  "status": "pending",
+  "status": "completed",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "inputHash": "sha256:b97897806d2c2f655877845f6b0ee2da0522f6c7b73f5dd6300ca7c8e66020f8",
@@ -141,7 +141,7 @@
     "currentFramesInspected": 41
   },
   "limitations": [
-    "The placement waits for a site grade after the national terrain model MDT05.",
+    "The ground follows a 5 m terrain model in whole meters and is good to about half a meter; the river is lowered only between two map tile edges.",
     "The metal mesh is opaque.",
     "Heights are good to about half a meter; two of the four pairs of legs follow published spans only.",
     "The hill is a simple shape without planting."
@@ -150,15 +150,15 @@
     "inputHash": "sha256:b97897806d2c2f655877845f6b0ee2da0522f6c7b73f5dd6300ca7c8e66020f8",
     "sourceHash": "sha256:3ecbb09c23175338745309497ebafeaded80473aa40a498f589fb3347c82f5c3",
     "runtimeHash": "sha256:08cc0c6430067681b58dee91dfc8073690ec6ebb9c15322c8f6e6a83000ca18a",
-    "placementHash": "sha256:32ff07c214e0debe234e05a342569b498a2324bbb99a24f36b9df3f77b57589e",
+    "placementHash": "sha256:daca03c639af6d0b63b1ebf1517bfad7b7832298cc56d8a958a576479d66ab00",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "madrid.arganzuela.footbridge",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:90df6674a23da5ca38cd65e8db6d7bd7c1318c3425335b95acf857cb10619793",
-    "notes": "Position and heading follow the OpenStreetMap outlines of both tubes and are right. The open terrain is wrong: it reads 579 to 580 m over the river and the park and 588 m at the north end, and it has no hill. The national terrain model MDT05 reads 570 m at the river, 578 m at the south portal, 575 to 577 m in the park, 583 m on the hill between the tubes and 578 m at the north end. The site needs a grade after these values; then the decks and legs of the model meet the ground."
+    "reportHash": "sha256:45403c1ee3b13fa521420e861d60e48013b58a1a781b9562fd9a5e11d627110c",
+    "notes": "Position and heading follow the OpenStreetMap outlines of both tubes. The ground now follows the national terrain model MDT05: a site grade digs the walled river to 569.5 m, holds the park at 574 to 577 m round the hill of the model and brings both street ends to the decks, 578.3 m under a deck of 578.4 m at the south portal and 578.2 to 578.3 m under a deck of 578.3 m at the north one. The leg blocks beside the river and at the north end reach 1.0 to 2.4 m into the ground, and the foot of the hill lies in the ground all round. The red dots on the plan are the two tubes where they pass free over the river, the banks and the lawn: up to 10.8 m between the lowest chord and the river bed, 46 % of the rim. Both terrains, the published one and Terrarium z14, give the same numbers, because the grade covers the whole bridge. The river is drawn at 570.6 m between the map tile edges 190 m upstream and about 160 m downstream; beyond them it is still drawn at 578 to 579 m, so the canal ends in a slope there."
   }
 }

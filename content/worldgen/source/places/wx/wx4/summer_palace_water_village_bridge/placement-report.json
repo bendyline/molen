@@ -4,7 +4,7 @@
   "inputHash": "sha256:c558d1ebc18f81086db375fa16d5c22a41ab6a9f76aeeff936ce9d74a9a94f27",
   "sourceHash": "sha256:a3ff322d8904a955bd45e8fdb68dbde7ea242dfb2536f3bbf9fdeefe846bb642",
   "runtimeHash": "sha256:1c30392e16d8a280e5024eb37cc97dc54eec3ce58e8086b97bab0d4a9bb8e781",
-  "placementHash": "sha256:f2ae2953d574f630fd2205124de4c11ab8a870b685fe25b3e1e8d6c1db3f9bec",
+  "placementHash": "sha256:509bfdbefdbbf3228fb4968daa04bca595c944f496f417977347ab38826f9e5c",
   "entry": {
     "id": "summer.palace.water.village.bridge",
     "title": "Summer Palace · Water Village Stone Bridge",
@@ -15,7 +15,7 @@
     ],
     "heading": 1.314279714259091,
     "datum": "sea-level",
-    "elevation": 56,
+    "elevation": 51.1,
     "bounds": [
       116.25993762456672,
       39.99539050496516,
@@ -111,11 +111,11 @@
     "minLevel": 15,
     "status": "preview",
     "source": "https://build.protomaps.com/20261118.pmtiles",
-    "note": "The 14.4 m PMTiles footpath crossing fixes the north-northeast deck axis. The bridge replaces the matched crossing within its footprint. Its deck meets the sampled approach surfaces, with the mapped pond preserved below. Stone course dimensions, rail heights and the deck width are estimates."
+    "note": "The 14.4 m PMTiles footpath crossing fixes the north-northeast deck axis. The bridge replaces the matched crossing within its footprint. Its deck meets the sampled approach surfaces, with the mapped pond preserved below. Stone course dimensions, rail heights and the deck width are estimates. The base puts the water line of the model on the pond, drawn at the common level of the palace lakes, 49.57 m; the site grade leads both paths to the deck at 51.5 m."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "summer.palace.water.village.bridge",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -125,9 +125,11 @@
     "status": "preview",
     "datum": "sea-level",
     "heading": 75.3,
-    "baseElevation": 56,
-    "groundAtAnchor": 56.41,
-    "siteGrades": [],
+    "baseElevation": 51.1,
+    "groundAtAnchor": 49.49,
+    "siteGrades": [
+      "Pond of the Water Village and Garden of Farming and Weaving, Summer Palace"
+    ],
     "planM2": 7,
     "footprint": {
       "mappedIdentity": null,
@@ -147,25 +149,25 @@
     "waterShare": 0.89,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.53,
-      "gapP95": -2.31,
-      "gapMax": -2.28,
-      "zeroMin": -0.65,
-      "zeroP50": -0.41,
-      "zeroMax": -0.16,
+      "gapP50": -1.45,
+      "gapP95": -0.16,
+      "gapMax": -0.02,
+      "zeroMin": -0.4,
+      "zeroP50": 0.67,
+      "zeroMax": 2.1,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 56,
-      "groundAtAnchor": 56.11,
-      "gapP50": -2.21,
-      "gapMax": -2.12,
-      "zeroMin": -0.18,
-      "zeroP50": -0.09,
-      "zeroMax": 0,
+      "baseElevation": 51.1,
+      "groundAtAnchor": 49.49,
+      "gapP50": -1.45,
+      "gapMax": -0.02,
+      "zeroMin": -0.4,
+      "zeroP50": 0.67,
+      "zeroMax": 2.1,
       "floatingRimShare": 0
     }
   },
-  "notes": "The small beam bridge lies on the mapped crossing south of the Water Village, a 14.4 m piece of way 24487629 that is left out for it, and the path (way 24804789) joins at both ends at 56.5 m. In the plan it spans the pond arm from bank to bank. The base stays at 56 m: the model's water line, 54.47 m, agrees with the pond as it is drawn on the planet terrain (54.59 m; 53.67 m on the regional one), and the piers end at least 0.18 m under the ground there, while on the regional terrain the south pier ends up to 0.43 m above it. An opening in the ground was added under the three spans, because the coarse terrain covered the pond there with ground of 55.1 to 56.0 m. Pending because the pond itself is false: it is drawn 5 m above the lake that begins 100 m away, and 2.3 m above the ground of 52.3 m that is drawn around its southern part, so the path climbs 4 m within 20 m to reach the south end. Pond and bank need one level near that of the lake, and the bridge must then go down with them, together with the other Water Village models."
+  "notes": "The deck lies on the mapped footbridge way 43976656, from path to path over the narrow inlet, and no other path or building touches it. The pond was drawn at 54.6 m, above the deck, on the planet terrain and at 53.7 m on the older one; it now has the common level of the palace lakes, 49.57 m, and the water line of the model lies on it. The site grade leads both paths to the deck at 51.5 m. Along the whole rim the piers and end blocks go into the drawn ground or the pond bed, by 1.5 m in the middle of the range and by 0.02 m to 0.1 m at the tightest point, on both terrain sets. Laser heights of ICESat-2 give 48.5 to 49.0 m for the real pond, so bridge and water stand about 0.6 to 1 m too high together."
 }

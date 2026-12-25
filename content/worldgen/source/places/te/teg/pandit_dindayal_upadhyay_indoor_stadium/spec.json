@@ -9,32 +9,32 @@
     "longitude": 72.8011,
     "latitude": 21.17662
   },
-  "visualBrief": "Freestanding circular arena with shallow radially seamed bronze roof, angular bronze cladding, dark entrance bays and several broad exterior stairs.",
+  "visualBrief": "A round arena about 98 m across. Its cream metal wall is folded into 32 bays that turn light and dark in the sun, leans slightly inward and stands on pillars above a dark, set-back ground floor. Inside the zigzag parapet a shallow tan roof with 32 pale ribs rises to a flat cap. A broad ramp leads up in the southwest, a stair in the northeast, and a small round gate pavilion with a low cone stands in the southeast.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces approximately south toward the Ghod Dod Road approach. The sequence of named entrance gates remains open."
+    "front": "Southwest, toward the broad ramp",
+    "origin": "Center of the mapped ring at street level",
+    "note": "+X is east and +Z south."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 25.3,
-    "outerDiameterMeters": 104,
-    "innerDiameterMeters": 63,
+    "publishedRoofHeightMeters": 25.3,
+    "publishedOuterDiameterMeters": 104,
+    "publishedInnerDiameterMeters": 63,
+    "mappedDiameterMeters": 95,
     "opened": 1998,
-    "municipalCapacity": 6832
+    "municipalCapacity": 6832,
+    "roofBays": 32
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.suratmunicipal.gov.in/Services/IndoorStadiumVenueInformation",
-    "https://www.suratmunicipal.gov.in/Services/IndoorStadiumHome",
-    "https://www.suratmunicipal.gov.in/Content/Documents/Services/AuditoriaAndStadium/IndoorStadiumLayouts.pdf#page=2",
-    "https://alucobond.in/public/pandit-dindayal-upadyay-indoor-stadium/pid%3D65",
-    "https://mindtrip.ai/attraction/surat-gujarat/indoor-stadium/at-6vRnL8V3",
-    "https://mapcarta.com/W35377030",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://commons.wikimedia.org/wiki/File:Pandit_DinDayal_Upadhyay_Indoor_Stadium,Surat.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surat_City_2018.jpg",
+    "https://www.openstreetmap.org/way/35377030",
+    "https://overturemaps.org/",
+    "https://www.suratmunicipal.gov.in/Services/IndoorStadiumVenueInformation"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       72.8011,
       21.17662
@@ -43,7 +43,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/35377030",
     "sourceDocument": "site-reference.json",
-    "note": "The named stadium way fixes the Athwalines arena. Municipal architectural plans and renovation photographs distinguish this building from other sports grounds. Nearby south-side road references inform approximate signed orientation. A precise radial gate match awaits native polygon and imagery checks."
+    "note": "Position from OpenStreetMap way 35377030; ramp, stair and pavilion from open building outlines of the Overture release. The model is drawn in east and south axes, so its heading is zero."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -55,36 +55,29 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "footing": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.87
-          },
-          "walls": {
-            "graph": "concrete_plain",
+          "wall": {
+            "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.84
+            "roughness": 0.6,
+            "metallic": 0.08
           },
           "roof": {
-            "graph": "metal_painted",
+            "graph": "metal_standing_seam",
             "slot": "roof",
-            "metallic": 0.52,
-            "roughness": 0.55
+            "roughness": 0.62,
+            "metallic": 0.1
           },
-          "seams": {
-            "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.56,
-            "roughness": 0.54
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
-          "recess": {
+          "glass": {
             "localRef": "palette:#ffffff",
-            "name": "arena shaded entrance glazing",
             "slot": "window",
-            "metallic": 0.14,
-            "roughness": 0.36
+            "roughness": 0.25,
+            "metallic": 0.1
           }
         }
       }
@@ -93,87 +86,98 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "One open aerial photograph from 2015 shows the outside, from the southwest. The other half of the wall repeats it.",
+    "Gate doors, the ground floor behind the pillars and the northeastern stair are plain guesses inside their mapped outlines.",
+    "The published outer diameter of 104 m is larger than the mapped ring of 95 m; the wall is built 98 m across, as photograph and map suggest.",
+    "The four-storey annex beside the ramp is a separate building and is left out."
   ],
   "qaCameras": [
     {
-      "name": "radial-bronze-roof",
+      "name": "folded-wall-and-southwest-ramp",
       "position": [
-        94,
-        72,
-        116
+        -118,
+        46,
+        122
       ],
       "lookAt": [
         0,
-        11,
+        9,
         0
       ],
-      "fov": 48
+      "fov": 44
     },
     {
-      "name": "stair-and-entrance-bays",
+      "name": "south-side-from-the-road",
       "position": [
-        6,
-        8,
-        80
+        58,
+        4,
+        92
+      ],
+      "lookAt": [
+        4,
+        10,
+        0
+      ],
+      "fov": 52
+    },
+    {
+      "name": "northeast-stair",
+      "position": [
+        62,
+        9,
+        -88
       ],
       "lookAt": [
         0,
         10,
-        13
+        0
       ],
-      "fov": 57
+      "fov": 50
     },
     {
-      "name": "radial-cladding-from-above",
+      "name": "ribbed-roof-from-above",
       "position": [
-        -80,
-        106,
-        -79
+        -70,
+        92,
+        84
       ],
       "lookAt": [
         0,
         10,
         0
       ],
-      "fov": 49
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    114.80000305175781,
-    25.299999237060547,
-    114.80000305175781
+    102,
+    26.62000012397766,
+    115.30039596557617
   ],
   "actualBounds": {
     "min": [
-      -57.400001525878906,
-      0,
-      -57.400001525878906
+      -49.099998474121094,
+      -1.2000000476837158,
+      -56.801998138427734
     ],
     "max": [
-      57.400001525878906,
-      25.299999237060547,
-      57.400001525878906
+      52.900001525878906,
+      25.420000076293945,
+      58.49839782714844
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
-      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -183,10 +187,10 @@
     }
   ],
   "mesh": {
-    "triangles": 7685,
-    "vertices": 15753,
-    "materials": 5,
-    "bytes": 662620,
-    "sha256": "sha256:23dd5f1ca7d492bf202e29119728d19fe0ff94e56d50cbec7db3a75fc88247db"
+    "triangles": 3778,
+    "vertices": 7560,
+    "materials": 4,
+    "bytes": 320340,
+    "sha256": "sha256:7e55375e27f429f173792b4efa7493ee76ec9eb557f5ff8ee5cad3323b03c8df"
   }
 }

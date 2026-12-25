@@ -162,6 +162,7 @@ const NORTH = {
 };
 const MIDDLE = {
   y: 11.2,
+  upper: true,
   ring: [[50.7, 50.1], [50.7, -52.9], [-30.7, -52.9], [-30.7, 49.3], [-17.4, 49.3], [-17.4, 45.4], [-0.9, 52.7], [22.3, 52.4], [37.5, 47], [37.5, 50.1]],
 };
 const SOUTH = {
@@ -170,7 +171,7 @@ const SOUTH = {
 };
 /** Edges that look at the parking side carry shop fronts; the others carry service doors. */
 const shops = (p) => p.n[1] > 0.55 && p.length > 6;
-function hall(out, { ring, y }, detail, hidden) {
+function hall(out, { ring, y, upper }, detail, hidden) {
   for (const p of edges(ring)) {
     const L = p.length;
     const inner = hidden(p);
@@ -193,10 +194,11 @@ function hall(out, { ring, y }, detail, hidden) {
         if (shops(p)) {
           pane(out, p, a, b, 0.45, 3.7, 3, 1, detail);
           slab(out, 'trim', p, a - 0.3, b + 0.3, 3.95, 4.2, 0, 1.4, C.band, detail > 1 ? '' : 'lr');
-          pane(out, p, a + 1.2, b - 1.2, 6.4, 8.4, 3, 1, detail);
+          if (upper) pane(out, p, a + 1.2, b - 1.2, 6.4, 8.4, 3, 1, detail);
+          else slab(out, 'wall', p, a + 0.5, b - 0.5, 6.1, y - 1.7, 0, 0.12, C.pale, detail > 1 ? '' : 'tblr');
         } else {
           if (k % 3 === 1) rect(out, 'trim', p, a + 1, b - 1, 0.4, 4, 0.05, C.shutter);
-          rect(out, 'glass', p, a + 1, b - 1, 7, 8.2, 0.05, C.dark);
+          if (upper) rect(out, 'glass', p, a + 1, b - 1, 7, 8.2, 0.05, C.dark);
         }
       }
       if (k) slab(out, 'wall', p, k * w - 0.35, k * w + 0.35, 0.4, y - 0.9, 0, 0.3, C.pier, 'tb');
@@ -254,7 +256,8 @@ function build(out, detail) {
     return Math.abs(m[0] - x) < 0.2 && m[2] > z0 && m[2] < z1;
   };
   hall(out, NORTH, detail, on(50.7, -35, 22));
-  hall(out, MIDDLE, detail, () => false);
+  // The entrance block stands in front of the straight middle piece of the parking side.
+  hall(out, MIDDLE, detail, (p) => p.n[1] > 0.99 && Math.abs(p.at(p.length / 2, 0, 0)[0] - 10.7) < 1);
   hall(out, SOUTH, detail, on(-30.7, -27, 13));
   entrance(out, detail);
   solar(out, detail);

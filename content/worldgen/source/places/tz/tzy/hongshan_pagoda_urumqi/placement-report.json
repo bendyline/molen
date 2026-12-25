@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.hongshan_pagoda_urumqi",
+  "inputHash": "sha256:408e66f4cbddc4c199ad372f15a6bb517d772b9fe12682dad55c6e95e6160303",
+  "sourceHash": "sha256:733e3034387d0f0161487ba5cd0c067282e2f0db63a9a15cab9cc4b5aeb035e7",
+  "runtimeHash": "sha256:30382884100be95c406f9967a0b30d10eee773a8c3bf18f4633be970238a6088",
+  "placementHash": "sha256:ae29bd593e6e122d848e02df8deb87b60cc42ffb9663b02385df92086fd5bee8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "hongshan.pagoda.urumqi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "hongshan.pagoda.urumqi",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 22,
+    "baseElevation": 874.5,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 873.1,
+    "siteGrades": [],
+    "planM2": 16,
+    "footprint": {
+      "mappedIdentity": "node/14386869696",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.33,
+      "gapP95": -2.49,
+      "gapMax": -2.37,
+      "zeroMin": -2.24,
+      "zeroP50": 0.67,
+      "zeroMax": 3.63,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 872.66,
+      "groundAtAnchor": 871.26,
+      "gapP50": -4.98,
+      "gapMax": -2.46,
+      "zeroMin": -1.86,
+      "zeroP50": 1.02,
+      "zeroMax": 3.54,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The tower stands on the mapped point node 14386869696, 8 m from the recorded position of an open photograph taken beside it. The open terrain climbs toward the east there, so the foot stands 1.4 m above the ground at the point; the modeled rock ends at least 2.4 m below the ground along its whole rim. No mapped building or road is touched."
+}

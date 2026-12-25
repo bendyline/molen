@@ -20,4 +20,13 @@ Photographs on Wikimedia Commons, read 2026-12-24:
 - A storey is 3.73 m high, read from the ratio of the window fields to the total height of 115 m.
 - The shopping center is 17.5 m high, read from the near photograph.
 - The south fronts and the east front of the East Tower repeat the photographed ones.
-- Ground: the streets within 300 m lie between about 30 m and 35 m in the open terrain. Below the West Tower the same terrain rises to 50 m, which no photograph shows; the towers stand level with the boulevard. Model zero is 33.5 m, the level of these streets.
+- Ground: model zero is 24.3 m, the level of the boulevard in front of the towers. The laser line that gives it passes 70 m west of the middle of the towers; the paving at the doors is not measured. See the last section.
+
+## Ground under the placement
+
+- [ICESat-2 ATL03, geolocated photon heights](https://nsidc.org/data/atl03), NASA, free to use without restriction, read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) and turned into heights above the EGM2008 geoid: the pass of 16 October 2019 on track 306, two beams, 70 m and 160 m west of the middle of the towers. Lowest dense photon layer per 5 m on open streets: 23.3 to 23.7 m on Boulevard Mohamed Zerktouni, 24.3 to 24.8 m on Boulevard Al Massira Al Khadra, 24.2 to 24.6 m on the streets just behind it, 25.2 to 26.1 m farther south.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: roofs held as ground, up to 51 m under the West Tower and 28 to 40 m on the streets around.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-24: 23 to 26 m just north of the towers, which agrees with the laser, and 28 to 37 m on the site itself, where it still holds the buildings. Not used for the grid.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, from the published map tiles, read 2026-12-24: streets and building outlines, used to tell open ground from roofs.
+
+The site grade "Casablanca Twin Center, Boulevard Al Massira Al Khadra and the blocks beside it" is one smooth surface through the street levels of all passes over the city center. The levels near the site lie within 0.3 m of it.

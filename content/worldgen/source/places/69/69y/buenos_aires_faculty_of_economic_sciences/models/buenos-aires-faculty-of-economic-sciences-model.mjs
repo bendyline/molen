@@ -48,7 +48,7 @@ const surfaces = {
 };
 const up = [0, 1, 0];
 const north = [-1, 0, 0];
-const floor = -2.4;
+const floor = -3.2;
 const cornice = d.heightHistoricCornice;
 const westPortalEdge = 40;
 const westPortalCenter = d.westMuseumContact[0] - outline[westPortalEdge][0];
@@ -446,7 +446,9 @@ function avenuePortico(out, detail) {
   const base = 2.22;
   const plate = 15.73;
   const apex = d.heightHistoricallyRepresentativeRoof;
-  box(out, 'plinth', x - 1.13, -1.8, z, 3.71, 3.92, 2 * clearHalf + 1.27, c.base);
+  box(out, 'plinth', x - 1.13, floor, z, 3.71, 2.12 - floor, 2 * clearHalf + 1.27, c.base);
+  // Solid base under the entrance steps, down to the foundation: the avenue falls away here.
+  box(out, 'plinth', x - 3.77, floor, z, 2.34, 0.45 - floor, 2 * clearHalf + 0.95, c.base);
   const steps = detail === 0 ? 1 : 6;
   for (let i = 0; i < steps; i++) {
     const run = 2.4 - i * (1.75 / steps);

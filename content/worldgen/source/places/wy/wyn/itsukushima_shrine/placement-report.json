@@ -4,12 +4,12 @@
   "inputHash": "sha256:7cdd5813921c02a2039f448d3f78374fb83bb766428be6b9f2040a630ba1d39c",
   "sourceHash": "sha256:8c2cbf498c9e29121c6842b6147a48f6d1e1e0d14afdc0fa4d799d44ac8fb76e",
   "runtimeHash": "sha256:5649a71d1ec9663b6e7e16c83a76f1829c30c034b96e8fe3180b8af64af41cc4",
-  "placementHash": "sha256:fd3e3cf3ea393afcacf248b3c163ceb15cf94298eeaa8e7e2fcd7f82aeae68bc",
+  "placementHash": "sha256:4b9726679049f5c69781ecc1cc9124b7e42ea65e86e49b1883f4cf2161635869",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "itsukushima-shrine",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,8 +18,11 @@
     "datum": "sea-level",
     "heading": 0,
     "baseElevation": 0.9,
-    "groundAtAnchor": 6.53,
-    "siteGrades": [],
+    "groundAtAnchor": 1.3,
+    "siteGrades": [
+      "Itsukushima Shrine, the bay and the town of Miyajima",
+      "Itsukushima Shrine inlet and shore"
+    ],
     "planM2": 7333,
     "footprint": {
       "mappedIdentity": null,
@@ -108,32 +111,11 @@
     "genericBuildingsLeftInsideModel": [],
     "roadsThroughModel": [
       {
-        "id": 35184514757672,
-        "osm": "way/142668840",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 35
-      },
-      {
         "id": 35185678257248,
         "osm": "way/1306168416",
         "kind": "footway",
         "level": "tunnel",
         "insideM": 85
-      },
-      {
-        "id": 35184488641303,
-        "osm": "way/116552471",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 9
-      },
-      {
-        "id": 35184546664181,
-        "osm": "way/174575349",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 80
       },
       {
         "id": 35185553874048,
@@ -143,30 +125,30 @@
         "insideM": 301
       }
     ],
-    "roadsReplaced": 2,
+    "roadsReplaced": 5,
     "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
     "waterShare": 0.98,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -6.08,
-      "gapP95": -1.6,
-      "gapMax": 8.96,
-      "zeroMin": -8.32,
-      "zeroP50": -5.05,
-      "zeroMax": -0.21,
-      "floatingRimShare": 0.02
+      "gapP50": -1.45,
+      "gapP95": 1.77,
+      "gapMax": 10.32,
+      "zeroMin": -2.79,
+      "zeroP50": 0.03,
+      "zeroMax": 0.9,
+      "floatingRimShare": 0.15
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 0.9,
-      "groundAtAnchor": 5.65,
-      "gapP50": -6.1,
-      "gapMax": 9.2,
-      "zeroMin": -9.71,
-      "zeroP50": -4.81,
-      "zeroMax": 0.7,
-      "floatingRimShare": 0.03
+      "groundAtAnchor": 1.3,
+      "gapP50": -1.45,
+      "gapMax": 10.32,
+      "zeroMin": -2.79,
+      "zeroP50": 0.03,
+      "zeroMax": 0.9,
+      "floatingRimShare": 0.15
     }
   },
-  "notes": "All 25 mapped halls, corridors, the Noh stage and the Great Torii lie under their modelled twins. Eight covered ways and small roofs were on the edge of being drawn twice, two of them (ways 421832238 and 837473356) really were; their mapped outlines are now in the cutout and nothing is left inside. The arched bridge (way 142668842) is left out over its 30 m. The base was at 0 m, so the walks lay at 1.92 m, 0.2 m under the sea, which the viewer draws at 2.15 m. The base is now 0.9 m and the walks lie at 2.8 m. That agrees with the airborne laser survey of the Geospatial Information Authority of Japan (DEM5A), which gives 2.6 to 3.5 m where the walks meet the shore in the west, at the entrance in the north and behind the main hall. The gate stands 170 m out in the water, its feet in the bed; the red dots there are its overhead beams. What is wrong is the terrain. It has no inlet: the ground is drawn at 2.2 to 8.9 m between the halls (2.7 to 8.3 m on the regional terrain), above the sea, so no water is seen there and nearly all walks and the lower part of the halls are buried. The survey gives 0.3 to 1.5 m in the inlet and -0.6 m at the gate. The site needs its own ground: the inlet at about 1 m, the shore around it at 2.6 to 3.5 m rising to 5 m behind the shrine."
+  "notes": "The mapped halls, corridors, the Noh stage and the Great Torii lie under their modelled twins (checked on the plan; the twelve largest are covered to 95 % or more), and no mapped building is left inside. The arched bridge (way 142668842) is left out over its 30 m, and three mapped footpaths are left out where the model has the walks itself. The ground is new. Both terrains filled the inlet to 2 to 9 m, so no water was seen and most walks were buried. Three site grades now follow the airborne laser survey of the Geospatial Information Authority of Japan (DEM5A): floor of the inlet 0.3 to 1.2 m, shore 2.5 to 3.5 m, 5 to 6 m behind the main hall. Simulated with the viewer's own water, street and grade code, both terrains give the same ground there. The sea stays at 2.15 m and now fills the inlet 1 to 1.8 m deep; the walks lie at 2.8 m, 0.65 m above it. Every foot of the posts reads at least 0.9 m below the drawn ground, and the feet of the Great Torii end 0.2 m below its bed. The red dots on the plan are floors between their posts and the beams of the gate, as they should be. Known limits: the bed of the sea is held at 0 m by hand; the ground at the two ends of the walks and at the closed rear gate is held just under the floors; the mapped foot bridge behind the main hall (way 419824500) is not part of the model, and the viewer draws it 1.5 m above the walk that it should meet."
 }

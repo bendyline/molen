@@ -1,0 +1,86 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.kotor_gurdic_gate",
+  "inputHash": "sha256:3ace324eadcf8c9f710cd211fcd49c2c3c50aa14cf410fc4974efe5338aaedcb",
+  "sourceHash": "sha256:ad49cca743f36bdd3dd5f6077927f9bdfa4f0a191928ee012b6d3c9ebe5fa5cc",
+  "runtimeHash": "sha256:7248164af485a03a105c42ed9fa1fcb0338346308a9f0fc93964d532c243fc4f",
+  "placementHash": "sha256:acda59b89851ac9b92253a71cb82ed5b8c30b278210d5c6ba9cf62dc53350bc9",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "kotor-gurdic-gate",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "kotor-gurdic-gate",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 4.4,
+    "groundAtAnchor": 4.39,
+    "siteGrades": [
+      "Kotor, shore of the Gurdić spring at the south gate"
+    ],
+    "planM2": 352,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.78,
+      "modelOutsideMapped": 0.16,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/305641943",
+          "id": 35184677730775,
+          "areaM2": 323,
+          "covered": 0.92
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185101475547,
+        "osm": "way/729386715",
+        "kind": "pedestrian",
+        "level": "tunnel",
+        "insideM": 16
+      },
+      {
+        "id": 35184598081329,
+        "osm": "way/225992497",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0.04,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.34,
+      "gapP95": -1.06,
+      "gapMax": -0.87,
+      "zeroMin": -0.73,
+      "zeroP50": -0.15,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 4.4,
+      "groundAtAnchor": 4.39,
+      "gapP50": -3.34,
+      "gapMax": -0.87,
+      "zeroMin": -0.73,
+      "zeroP50": -0.15,
+      "zeroMax": 0.1,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The threshold of the gate stands at 4.4 m, 2.25 m above the water as the viewer draws it (2.15 m), which is the height that two open photographs show. Two new site grades take away the false hill that the open terrain drew over the spring, the gate and the coast road (9 to 20 m above the sea): footway and threshold now lie at 4.35 m, the coast road at 4.35 to 4.95 m and the town end at 5.05 m. The wall foot goes at least 0.87 m into the ground on both terrains, nothing floats, and the foot of the bastion reaches 1.1 m under the water. Position and plan are good: overlap 0.78 with way 305641943, centre offset 0.6 m, the cutout covers 92 percent of that building, and the passage way 729386715 runs through the vault. Seen in the explorer from across the spring, the bridge head, the coast road, the town end and the air on two sides: the bastion rises out of the water, the bridge meets the gate, the coast road crosses the outlet on its bridge, and the mountain begins behind the east wall. Levels of footway, coast road and town end are estimates. The old town farther north still stands on false ground of 8 to 20 m."
+}

@@ -320,6 +320,7 @@ function make(out, level) {
     plain(N, n0, n1, 14.55, EAVE + 0.3, 0, brick);
     to(out, 'trim', [N.P(n0, 14.55, 0), N.P(n1, 14.55, 0), N.P(n1, 14.55, D), N.P(n0, 14.55, D)], [0, -1, 0], course);
     const [c0, c1] = span(N, 0, BACK);
+    if (level) box('wall', s * (W - 0.6), 1.6, BACK + 0.7, s * W, EAVE, BACK, brick);
     belt(N, c0, c1, 12.0, -0.15, 0.28, 0.27);
     if (level) {
       fbox(out, 'trim', N, c0, c1, 14.95, EAVE, 0, 0.26, soffit, { bottom: true });
@@ -578,6 +579,11 @@ function make(out, level) {
   box('wall', W, 1.6, -1.9, bx - r + 1, 5.05, -7, brick);
   to(out, 'roof', [[W, 5.05, O - 1.65], [bx - r + 1, 5.05, O - 1.65], [bx - r + 1, 6.3, O - 5.5], [W, 6.3, O - 5.5]], [0, 2, 1], tile);
   if (level) {
+    // Rear slope and ends of the link roof, and the terrace in front of the link.
+    const xl = bx - r + 1;
+    to(out, 'roof', [[W, 6.3, O - 5.5], [xl, 6.3, O - 5.5], [xl, 5.03, O - 7.1], [W, 5.03, O - 7.1]], [0, 1, -1], tile);
+    to(out, 'trim', [[xl, 5.03, O - 1.7], [xl, 6.3, O - 5.5], [xl, 5.03, O - 7.1]], [1, 0, 0], course);
+    box('steps', W - 0.1, FOOT, 0.3, xl - 0.1, 0.9, -1.85, tread);
     const L = front(-1.9);
     for (const k of [-0.42, 0.42]) {
       const w = { u: 9.15 + k, w: 0.62, b: 1.8, t: 3.45 };

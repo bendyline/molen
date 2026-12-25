@@ -9,16 +9,16 @@
     "longitude": 27.537901997566223,
     "latitude": 53.91632686936267
   },
-  "visualBrief": "Four low stone-clad blocks under sloping green roofs, a semicircle of leaning steel rays with golden glass before a dark curved glass front, two leaning slab walls at its ends and a blue and sand-coloured glass dome with a red flag behind.",
+  "visualBrief": "Four low stone-clad blocks under sloping green roofs, a semicircle of leaning steel rays with golden glass before a dark curved glass front, two leaning slab walls at its ends and a grey-blue glass dome with pale panes and white crossing ribs, topped by a red flag, behind.",
   "size": [
     109.44009780883789,
-    28.299999237060547,
+    30.299999237060547,
     87.75489807128906
   ],
   "actualBounds": {
     "min": [
       -55.24039840698242,
-      -4.5,
+      -6.5,
       -44.78139877319336
     ],
     "max": [
@@ -60,6 +60,10 @@
   ],
   "referencePages": [
     "https://commons.wikimedia.org/wiki/File:Minsk_Kriegsmuseum.JPG",
+    "https://commons.wikimedia.org/wiki/File:Museum_of_the_Great_Patriotic_War_-_Minsk_-_Belarus_(27248715740).jpg",
+    "https://commons.wikimedia.org/wiki/File:Minsk_Kriegsmuseum_2.JPG",
+    "https://commons.wikimedia.org/wiki/File:2020_Belarusian_protests_%E2%80%94_Minsk,_16_August_p0067.jpg",
+    "https://commons.wikimedia.org/wiki/File:Minsk_Kriegsmuseum_Siegeshalle.JPG",
     "https://commons.wikimedia.org/wiki/File:Vertical_Panorama_of_Victory_Hall_-_Museum_of_the_Great_Patriotic_War_-_Minsk_-_Belarus_(27426423492).jpg",
     "https://ru.wikipedia.org/wiki/Белорусский_государственный_музей_истории_Великой_Отечественной_войны",
     "https://ais.by/story/3062",
@@ -81,7 +85,8 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Only one open photograph of the outside was found, taken from Heroes Square. The park side, the west side and the roof follow the published description, the mapped outline and that picture's edges.",
+    "The open photographs of the outside are all taken from Heroes Square and the avenue. They show both ends of the building and the corner to the park, but not the park entrance itself: its place, doors and canopy follow the published description, the open terrain data and the mapped outline. The west side and the roof are drawn in the same way.",
+    "The cascade beside the park wall and the terrace wall are not part of the model.",
     "A press text counts eleven rays. Ten can be seen in the photograph, where the obelisk hides the middle, and ten are modelled.",
     "The relief at the foot of the rays is a plain band, and the panel joints of the cladding are left out.",
     "The Hero City obelisk, the statue, the grass mound and the public stairs are not part of the model."
@@ -130,6 +135,20 @@
       "fov": 42
     },
     {
+      "name": "park-entrance",
+      "position": [
+        84,
+        0.5,
+        8
+      ],
+      "lookAt": [
+        44,
+        1.5,
+        -10
+      ],
+      "fov": 48
+    },
+    {
       "name": "west-side",
       "position": [
         -98,
@@ -144,6 +163,9 @@
       "fov": 42
     }
   ],
+  "mediumFiContext": {
+    "groundY": -2.55
+  },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/u9/u9e/great_patriotic_war_museum_minsk/models/geometry.mjs",
@@ -257,10 +279,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7568,
-    "vertices": 15280,
+    "triangles": 7351,
+    "vertices": 14797,
     "materials": 5,
-    "bytes": 644068,
-    "sha256": "sha256:a6d0c612a697c6ef13e2f380bc9d192c4661e7079a914087332c8bda4076bdfe"
+    "bytes": 624076,
+    "sha256": "sha256:6d99ab1dba0deb638a0474a1a7e2ba242c25c6cc41129b14f0f2ebfb5921de68"
   }
 }

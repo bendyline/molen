@@ -10,34 +10,34 @@
     "latitude": 53.343109,
     "longitude": -6.267394
   },
-  "visualBrief": "Dublin Castle current exterior campus: open Georgian Upper and Lower Courts, Bedford clock pavilion and flanking gates, round Record and Bermingham towers, pinnacled Gothic Chapel Royal, circular Dubh Linn garden, Coach House and Chester Beatty clock range.",
+  "visualBrief": "Dublin Castle as it stands today: the brick ranges round the open Upper Yard, the Bedford Tower with its green dome between two stone gates, the Treasury on the Lower Yard, the round Record Tower beside the Chapel Royal, the painted garden fronts, the round garden with brick paths, the Coach House, the clock tower building with the Chester Beatty library, and the Ship Street Barracks.",
   "mediumFiContext": {
-    "groundY": -3,
+    "groundY": -4.8,
     "scale": 1.2,
     "neighborStyle": "molen.worldgen.catalog.english_terrace"
   },
   "size": [
-    246.29766845703125,
-    40.30258131027222,
-    224.62276458740234
+    183.12445831298828,
+    40.30000019073486,
+    208.00489044189453
   ],
   "actualBounds": {
     "min": [
-      -128.60684204101562,
-      -1.8025813102722168,
-      -118.21648406982422
+      -124.52445983886719,
+      -7.300000190734863,
+      -122.80982971191406
     ],
     "max": [
-      117.69082641601562,
-      38.5,
-      106.40628051757812
+      58.599998474121094,
+      33,
+      85.19506072998047
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "longitudinal": "+X east-northeast,12.49 degrees north of east",
-    "front": "+Z gardens; -Z Dame/Castle Street; Lower Court toward +X",
-    "origin": "Site anchor; Y0 standard PMTiles working datum."
+    "longitudinal": "+X east-northeast, 12.49 degrees north of east",
+    "front": "+Z garden; -Z Castle Street; Lower Yard toward +X",
+    "origin": "Centre of the mapped campus; y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head."
   },
   "sourceFacts": {
     "mapIdentity": "way/350242806 exact Q742767",
@@ -45,58 +45,87 @@
       262.431,
       245.981
     ],
-    "publishedRecordWallThicknessUpToMeters": 4.8,
-    "bedfordFacadeBays": 5,
-    "bedfordFacadeStoreys": 2,
-    "originalMasterHash": "sha256:2c0581c7d1f82f7fc14473f121f65eee2157d6cf38b4826ce35b2bb53641efab",
-    "originalMasterRecipe": "packages/worldgen/scripts/dublin-castle-model.mjs#buildDublinRuntime"
+    "surveyedLevels": {
+      "datum": "metres above Ordnance Datum Malin Head, laser survey 2015",
+      "upperYard": 11.3,
+      "lowerYard": [
+        9.3,
+        5.5
+      ],
+      "garden": 6.5,
+      "eavesUpperYard": 24.5,
+      "bedfordFinial": 44.3,
+      "recordTowerParapet": 31.4,
+      "berminghamTowerEaves": 27.3,
+      "chapelRidge": 25.4
+    }
   },
   "appearance": {
     "standard": "docs-src/guide/medium-fi.md",
     "paletteSrgb": {
-      "stone": "#bdb7a6",
-      "trim": "#ded8c7",
-      "brick": "#ba8269",
+      "stone": "#b4ac9b",
+      "trim": "#d2cab8",
+      "rubble": "#a29a8a",
+      "granite": "#d9d7cd",
+      "brick": "#b07860",
+      "redbrick": "#a5614c",
+      "panel": "#8a5140",
+      "stock": "#a8977c",
       "roof": "#68717a",
+      "lead": "#8f979c",
       "copper": "#82b8a0",
-      "glass": "#4d6178",
-      "paving": "#b5afa1",
+      "glass": "#46586c",
+      "bars": "#e4e0d4",
+      "door": "#35506e",
+      "dark": "#3d4247",
+      "red": "#c2563c",
+      "yellow": "#ecd06a",
+      "green": "#83a392",
+      "blue": "#a3bfd6",
+      "pink": "#d8aca0",
+      "cream": "#e6d9ba",
       "grass": "#8aa065",
-      "red": "#b86f62",
-      "ochre": "#dbc480",
-      "blue": "#8cabc1",
-      "cream": "#e6decc",
-      "dark": "#4f5559"
+      "paving": "#a59d90"
     },
     "colorEncoding": "sRGB decoded to linear COLOR_0",
     "materialBudget": 7,
-    "materialBudgetReason": "Seven merged groups distinguish stone/brick/render, slate/copper roofing, glazing and lawn across the mixed historic campus; five shared graphs, no private textures.",
+    "materialBudgetReason": "Seven merged groups: pale stone, brick, painted render, slate and lead, green copper, glass, lawn. Five of them use shared graphs; no private textures.",
     "identityFeatures": [
-      "Round medieval Record Tower beside pinnacled Gothic Chapel Royal",
-      "Bedford octagonal clock tower and green ogee dome above an open court with flanking gates",
-      "Circular serpent-pattern garden south of painted State Apartments and blue Bermingham Tower"
+      "Round grey Record Tower with its battlements beside the pinnacled Chapel Royal",
+      "Bedford Tower with clock stage and green dome on the open Upper Yard, between two stone gates with lead figures",
+      "Garden side in red, yellow, green and blue: painted blocks, blue octagonal tower and round Bermingham Tower above the garden wall",
+      "Round lawn with winding brick paths in front of the battlemented Coach House"
     ],
     "kind": "current",
     "currentWorldEligible": true
   },
   "reconstruction": {
-    "basis": "Inspected reference pictures and standard viewer PMTiles.",
-    "scope": "Bounded approximate current exterior."
+    "basis": "OpenStreetMap outlines of the buildings, levels of the 2015 laser survey, openly licensed photographs.",
+    "scope": "Exterior of the historic buildings of the castle and the round garden, as they stand today."
   },
   "referencePages": [
-    "https://dublincastle.ie/wp-content/uploads/2017/01/DublinCastle_Maps_website.pdf",
-    "https://dublincastle.ie/strategicframeworkplan/",
-    "https://dublincastle.ie/the-medieval-tower/",
-    "https://dublincastle.ie/the-chapel-royal/",
-    "https://dublincastle.ie/the-bedford-tower-castle-gates-guard-house/",
-    "https://dublincastle.ie/the-clock-tower-building-the-state-stables/",
-    "https://dublincastle.ie/the-castle-gardens/",
-    "https://www.buildingsofireland.ie/buildings-search/building/50910292/dublin-castle-bermingham-tower-dublin-castle-dublin-2-co-dublin",
-    "https://www.openstreetmap.org/way/350242806"
+    "https://www.openstreetmap.org/way/350242806",
+    "https://doi.org/10.17609/n8mq0n",
+    "https://commons.wikimedia.org/wiki/File:After_you_pass_the_visitor_reception_center,_Dublin_Castle._The_Chapel_Royal_and_the_Record_Tower_appear._At_the_center,_the_gateway_to_the_upper_yard_can_be_seen.jpg",
+    "https://commons.wikimedia.org/wiki/File:20130807_dublin070.JPG",
+    "https://commons.wikimedia.org/wiki/File:Dublin_-_Dublin_Castle_-_20180925052322.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castel_-_Ch%C3%A2teau_de_Dublin.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_-_Dame_Street_-_Dublin_Castle_-_Cork_Hill_Entrance_-_geograph.org.uk_-_3966068.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle%27s_Upper_Castle_Yard.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle,_Bedford_Tower_-_geograph.org.uk_-_4327803.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle,_sand_sculptures_-_geograph.org.uk_-_4327831.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle,_west_gate_-_geograph.org.uk_-_4327808.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle_-_Entrance_to_State_Apartments_-_geograph.org.uk_-_3689976.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin-Castle-Green-Park-2012.JPG",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle%3F_(8288467778).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle%3F_(8288468068).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dublin_Castle_(2563653527).jpg",
+    "https://commons.wikimedia.org/wiki/File:Alig_Chester_Beatty_Library_en008.jpg",
+    "https://commons.wikimedia.org/wiki/File:20130809_dublin176.JPG"
   ],
   "geographicProposal": {
     "status": "preview-proposal",
-    "reviewStatus": "Picture and PMTiles visual fit",
+    "reviewStatus": "Outlines on the map, levels of the laser survey",
     "anchor": [
       -6.266610512,
       53.342658821
@@ -111,28 +140,37 @@
     ],
     "wikidataId": "Q742767",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:9365d26ce640e9dea8fff3e34e50e70155e4ef291340c2691e3912fdcd909e83",
+    "mapGeometryHash": "sha256:c68a4dbdeb9b775676b0bd1d5c03c5ac793ce0c0ee66173b38731af78bd497d7",
     "mapGeometryLicense": "ODbL-1.0",
     "attribution": "© OpenStreetMap contributors",
     "replaceFootprint": false,
     "groundContactReviewed": true,
-    "groundContactBasis": "The inspected aerial picture confirms the Georgian brick quadrangle, green Bedford clock dome, medieval Record tower/chapel pairing and southern round garden. Standard viewer PMTiles and the retained campus outline determine approximate scale, location and signed orientation. Structures use a reconstructed4.5m working rise to clear the coarse northern ground; foundations extend below terrain and low court/garden surfaces follow the sampled ground. Anchor -6.266610512,53.342658821; heading 0.217908808734; standard PMTiles datum 13.959391147912555m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
-    "notes": "The inspected aerial picture confirms the Georgian brick quadrangle, green Bedford clock dome, medieval Record tower/chapel pairing and southern round garden. Standard viewer PMTiles and the retained campus outline determine approximate scale, location and signed orientation. Structures use a reconstructed4.5m working rise to clear the coarse northern ground; foundations extend below terrain and low court/garden surfaces follow the sampled ground. Anchor -6.266610512,53.342658821; heading 0.217908808734; standard PMTiles datum 13.959391147912555m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
+    "groundContactBasis": "The outlines of the single buildings are the mapped ones and agree with the laser survey of 2015 within about half a metre, so the model lies on the map without any shift. y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head. The Lower Yard falls from 9.3 to 5.5 m, the garden lies at 6.5 m, the lane between palace and garden at 5.6 to 6.1 m; walls go down to about 4.5 m. The ground of the viewer is 5 to 10 m too high in the whole district; the placement keeps the true relief of the castle and lifts it as a whole.",
+    "notes": "The outlines of the single buildings are the mapped ones and agree with the laser survey of 2015 within about half a metre, so the model lies on the map without any shift. y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head. The Lower Yard falls from 9.3 to 5.5 m, the garden lies at 6.5 m, the lane between palace and garden at 5.6 to 6.1 m; walls go down to about 4.5 m. The ground of the viewer is 5 to 10 m too high in the whole district; the placement keeps the true relief of the castle and lifts it as a whole.",
     "terrainReference": {
       "anchor": [
         -6.266610512,
         53.342658821
       ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
+      "modelHeight": -4.8,
+      "basis": "The anchor lies in the garden, 4.8 m below the paving of the Upper Yard."
     }
   },
-  "scaleBasis": "Mapped262.431×245.981m entire campus fixes registration. All component dimensions and elevations interpreted, including Bedford34m finial and Record24.8m crown. No published overall height or surveyed component footprint is claimed.",
+  "scaleBasis": "Plan: OpenStreetMap outlines of the single buildings, which agree with the laser survey within about half a metre. Heights: airborne laser survey of 2015 (New York University, CC BY 4.0), read in metres above Ordnance Datum Malin Head; y = 0 is the paving of the Upper Yard at 11.3 m. Sizes of windows, doors, mouldings and figures are estimated from photographs.",
   "geometrySource": "Original deterministic exterior geometry; no downloaded meshes or copied photographic textures. Footprint-derived registration includes separately attributed OpenStreetMap evidence.",
-  "sourceLicense": "Original geometry under repository license. OSM geometry © OpenStreetMap contributors, ODbL-1.0. Operator/NIAH drawings and photos linked as research only, not redistributed.",
-  "dataAttribution": "© OpenStreetMap contributors, ODbL-1.0. OPW, Grafton and NIAH primary references used as research only.",
+  "sourceLicense": "Original geometry under repository license. OSM geometry © OpenStreetMap contributors, ODbL-1.0. Heights from the 2015 laser survey of Dublin, New York University, CC BY 4.0. Photographs under Creative Commons licences were looked at and are linked, not redistributed.",
+  "dataAttribution": "© OpenStreetMap contributors, ODbL-1.0. Aerial Laser and Photogrammetry Survey of Dublin City 2015, D. Laefer and others, New York University, CC BY 4.0.",
   "materialMethod": "Canonical shared material graphs bound through molenSurface extras with metric coordinates divided by central repeat meters. Vertex colors provide component tint. Glass retains opaque metallic-roughness PBR; no bitmap texture copies per model.",
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.brick",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.92,
+        0.9
+      ]
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "wall",
@@ -149,15 +187,6 @@
       "repeatMeters": [
         1.5,
         1.6
-      ]
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.brick",
-      "slot": "wall",
-      "uv": "repeats",
-      "repeatMeters": [
-        1.92,
-        0.9
       ]
     },
     {
@@ -183,90 +212,143 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Approximate current exterior from picture and standard viewer PMTiles; no bespoke research, survey or exact thresholds.",
-    "Original detailed architectural recipe and master remain preserved. Independent derivative fits foundations and coarse court/garden ground surfaces.",
-    "Open courts, Georgian ranges, Bedford dome/gates, round medieval towers, Gothic chapel and circular garden define identity; fine carving and openings reconstructed.",
-    "Existing exterior campus only; neighboring offices, future proposals, temporary events and navigable interiors excluded. Garden serpent paths are stylized; exact paint colors and paving remain approximate.",
-    "Five shared material graphs and two local slots; seven merged groups justified by the mixed campus. No embedded images. Physical-device timing pending.",
-    "The broad campus paving sheet is omitted from the runtime derivative to avoid hiding the garden; discrete courts, lawn, ring and stylized paths follow coarse PMTiles ground."
+    "Outlines are the mapped ones, heights come from a laser survey flown in March 2015; what was built or changed since then is not in the model.",
+    "Sizes of windows, doors, cornices, columns and figures are estimated from photographs. Fine carving, glazing patterns and stone joints are simplified.",
+    "No openly licensed photograph was found of the west side of the conference range, of the north front of the clock tower building and of the backs of the Ship Street Barracks: their windows repeat the neighbouring fronts and their number is a guess.",
+    "Railings, lamps, flagpoles, roof lights, lifts and other plant on the roofs are left out, and so are interiors, temporary stages and sculptures.",
+    "The paving of the yards, the streets and the gardens outside the lawn belong to the ground of the viewer, not to the model. The Revenue offices, the Assay Office and other neighbours are not part of the model.",
+    "Colours are chosen by eye from photographs taken between 2007 and 2023; the painted garden fronts have been repainted several times.",
+    "Five shared material graphs, no images of its own; frame times on real phones and laptops were not measured."
   ],
   "qaCameras": [
     {
       "name": "record-tower-and-gothic-chapel",
       "position": [
         62,
-        34,
+        24,
         13
       ],
       "lookAt": [
-        17,
-        11,
-        -40
+        22,
+        5,
+        -42
       ]
     },
     {
       "name": "bedford-tower-and-gates",
       "position": [
-        -57,
-        27,
-        -43
+        -48,
+        9,
+        -53
       ],
       "lookAt": [
-        -57,
-        15,
-        -102
-      ]
-    },
-    {
-      "name": "upper-court-brick-quadrangle",
-      "position": [
-        -90,
-        37,
-        -64
-      ],
-      "lookAt": [
-        -38,
-        8,
-        -74
-      ]
-    },
-    {
-      "name": "garden-and-painted-state-wings",
-      "position": [
-        -12,
-        40,
-        70
-      ],
-      "lookAt": [
-        -49,
+        -52,
         11,
-        -33
+        -92
       ]
     },
     {
-      "name": "chester-beatty-and-coach-house",
+      "name": "upper-yard-brick-ranges",
       "position": [
-        -17,
-        37,
-        3
+        -82,
+        26,
+        -56
+      ],
+      "lookAt": [
+        -22,
+        4,
+        -76
+      ]
+    },
+    {
+      "name": "lower-yard-and-treasury",
+      "position": [
+        52,
+        10,
+        -62
+      ],
+      "lookAt": [
+        6,
+        5,
+        -88
+      ]
+    },
+    {
+      "name": "garden-and-painted-fronts",
+      "position": [
+        -24,
+        18,
+        44
+      ],
+      "lookAt": [
+        -42,
+        3,
+        -28
+      ]
+    },
+    {
+      "name": "clock-tower-building-and-library",
+      "position": [
+        4,
+        20,
+        10
       ],
       "lookAt": [
         -62,
-        9,
-        40
+        0,
+        36
       ]
     },
     {
-      "name": "current-campus-plan",
+      "name": "coach-house",
       "position": [
-        0,
-        360,
-        1
+        -16,
+        6,
+        14
       ],
       "lookAt": [
+        -7,
         0,
+        57
+      ]
+    },
+    {
+      "name": "ship-street-barracks",
+      "position": [
+        -76,
+        14,
+        -6
+      ],
+      "lookAt": [
+        -104,
+        2,
+        34
+      ]
+    },
+    {
+      "name": "north-side-from-castle-street",
+      "position": [
+        -70,
+        22,
+        -165
+      ],
+      "lookAt": [
+        -30,
+        6,
+        -95
+      ]
+    },
+    {
+      "name": "campus-plan",
+      "position": [
+        -30,
+        300,
+        -16
+      ],
+      "lookAt": [
+        -30,
         0,
-        0
+        -17
       ]
     }
   ],
@@ -436,56 +518,56 @@
     {
       "name": "whole-dublin-skyline",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "whole-dublin-district",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "district"
     },
     {
       "name": "whole-dublin-street",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "street"
     },
     {
       "name": "whole-dublin-closeup",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "closeup"
     }
@@ -493,12 +575,12 @@
   "importOptions": {
     "optimize": false
   },
-  "importReason": "Preserve open quadrangle, Record/chapel pairing, Bedford green clock dome, round southern garden and mixed brick/painted/stone ranges in all levels.",
+  "importReason": "Keep the open yards, the Record Tower beside the chapel, the dome of the Bedford Tower, the round garden and the brick, painted and stone ranges in all levels.",
   "mesh": {
-    "triangles": 10239,
-    "vertices": 30717,
+    "triangles": 53361,
+    "vertices": 160083,
     "materials": 7,
-    "bytes": 1232732,
-    "sha256": "sha256:8ede701f4a7ed4a1c541d3a5566585c1fccb521c7c56fed4c85bb18eff042682"
+    "bytes": 6407392,
+    "sha256": "sha256:64d2dbc2cb4fc2cbb3fecfcf9223159274197ad2ce18e04fd9e24d054c6511cc"
   }
 }

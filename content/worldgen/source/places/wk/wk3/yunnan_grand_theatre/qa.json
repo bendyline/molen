@@ -1,0 +1,163 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.yunnan_grand_theatre",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:c3f97f9b668a97a0c0a0809ea0b062cb93c267742cf4310a480771ca1383980a",
+  "sourceHash": "sha256:b4db761464625a87cc1a7e0f6e6c8bff3c309f2c83e8befe645833572adc6173",
+  "runtimeHash": "sha256:45f3ab24e93aeb98762576ecf35439bb6c9df252eee775d85b22352921da4d26",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d15cd8ebf0c8ebe374606cf5a3e22a6d96639b115208a514daf562fb43ad331a",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/arch-front.png",
+      "shots/civic-overview.png",
+      "shots/court-colonnade.png",
+      "shots/skirt-and-drum.png",
+      "shots/theatre-roof.png"
+    ],
+    "notes": "The old model was a different building: an oval bronze brim on leaning poles over a glass ring. The rebuilt one shows what the photographs show: a wide front arch that runs down into a round skirt of staggered white blocks with dark gaps, a beige rim that dips and rises again, a dark glass drum with two tiers of upright fins, a concave colonnade with square openings above it, a pale louvred roof and tan faceted crowns. The turntable shows no holes or torn faces."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:ad5a09367695677a451ba96d5873561426d750fed84303148e5c45531a674a00",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/arch-front.png",
+      "shots/shared/civic-overview.png",
+      "shots/shared/court-colonnade.png",
+      "shots/shared/skirt-and-drum.png",
+      "shots/shared/theatre-roof.png"
+    ],
+    "notes": "With the shared materials the blocks stay white and separate from their dark gaps, the drum reads as dark finned glass and the crown stays tan. Columns, their pedestals, glass bars and the red-brown entrance glass read clearly in the near frames."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:275e7e688b16a9ac83d597d64ee846221ca30091a3507488bb11e8c8e7f60888",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/arch-front.png",
+      "medium-fi/civic-overview.png",
+      "medium-fi/court-colonnade.png",
+      "medium-fi/skirt-and-drum.png",
+      "medium-fi/theatre-roof.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The arch, the dipping rim, the dark drum and the tan crown stay visible at street, block and skyline distance, at noon and late, in both modes. The four transitions keep the outline; the far level drops the single blocks and fins first. The neighbour houses in these frames are only made-up context."
+  },
+  "captureReportHash": "sha256:d15cd8ebf0c8ebe374606cf5a3e22a6d96639b115208a514daf562fb43ad331a",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the Yunnan Grand Theatre: front arch and round skirt of staggered white blocks, glass drum, concave colonnade, louvred roof and faceted crowns",
+    "notes": "The arch, skirt, drum, colonnade and main crown were measured in three open photographs whose cameras were solved together, with the mapped round outline of 143 m as scale; heights within about five percent. The carved ornament on the underside of the arch is not modeled."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs from Wikimedia Commons for shape and color, OpenStreetMap for the round outline and the outlines of the three halls."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:e35bc576f075efb524e23e8ab945f0d33cba3c57e6f365a5ee11f97aa55ca84d",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:88c6eb55278f2de9c8e48b0f75e953365ac47a23bdb09a6c46d0936b7f49b762",
+        "bytes": 60160,
+        "gzipBytes": 11746,
+        "triangles": 584,
+        "cpuBytes": 58728,
+        "gpuBytes": 58728,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:d80a1cb71dcceb00e97bf266db14ab9cbef0f973873598b41df5891cedacc970",
+        "bytes": 279340,
+        "gzipBytes": 74738,
+        "triangles": 3290,
+        "cpuBytes": 271960,
+        "gpuBytes": 271960,
+        "errorMeters": 2,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:db86e598baaeb7a1e1130c0e84b92c2b60f4005b33f970d7e9a1b60114377415",
+        "bytes": 1608280,
+        "gzipBytes": 361735,
+        "triangles": 14588,
+        "cpuBytes": 1604832,
+        "gpuBytes": 1604832,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:db86e598baaeb7a1e1130c0e84b92c2b60f4005b33f970d7e9a1b60114377415",
+        "bytes": 1608280,
+        "gzipBytes": 361735,
+        "triangles": 14588,
+        "cpuBytes": 1604832,
+        "gpuBytes": 1604832,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/arch-front.png, medium-fi/skirt-and-drum.png",
+    "currentFramesInspected": 41
+  },
+  "limitations": [
+    "No open photograph shows the rear; there the skirt keeps the height it has at the flanks.",
+    "The side crowns are estimated from their mapped outlines and one peak visible over the drum.",
+    "Counts of glass bars and roof louvres are estimated; the carved ornament under the arch, flagpoles and planters are not modeled."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:c3f97f9b668a97a0c0a0809ea0b062cb93c267742cf4310a480771ca1383980a",
+    "sourceHash": "sha256:b4db761464625a87cc1a7e0f6e6c8bff3c309f2c83e8befe645833572adc6173",
+    "runtimeHash": "sha256:45f3ab24e93aeb98762576ecf35439bb6c9df252eee775d85b22352921da4d26",
+    "placementHash": "sha256:6d6fa12748074d1d507e6c3b53c04a4597d775854d298bf54ab7dce7458eb3c6",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "yunnan.grand.theatre",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:174ff25316ee2534e438255bf79930fad41bf69bf1bc9f5d8057c7807b321e51",
+    "notes": "The model lies on way 631619837 with an overlap of 0.92 and covers all four mapped parts (0.94 to 1.0). No road runs through it. Nothing floats on either terrain: the foundation reaches at least 0.7 m below the ground everywhere. Model zero lies between 1.0 m below and 3.1 m above the terrain, with a median of 0.8 m above it, so a strip of the foundation shows on the lower side and the feet of the skirt are slightly covered on the higher side."
+  }
+}

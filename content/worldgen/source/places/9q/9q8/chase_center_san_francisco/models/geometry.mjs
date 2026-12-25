@@ -232,12 +232,12 @@ function make(out, detail) {
   ]) {
     const q = [v(MAIN[index], FOOT, -3.4), v(MAIN[index], FOOT, face), v(MAIN[index], eaves, face), v(MAIN[index], eaves, -3.4)];
     // Below the eaves the wall is seen from the plaza, inside the doorway from the lobby side.
-    if (flip) q.reverse();
+    if (!flip) q.reverse();
     tri(out, 'panel', q[0], q[1], q[2], silver[2]);
     tri(out, 'panel', q[0], q[2], q[3], silver[2]);
     const [a, b, c, d] = [v(MAIN[index], FOOT, -3.2), v(MAIN[index], door, -3.2), v(MAIN[index], door, face), v(MAIN[index], FOOT, face)];
-    if (flip) quad4(out, 'trim', d, c, b, a, silver[3]);
-    else quad4(out, 'trim', a, b, c, d, silver[3]);
+    if (flip) quad4(out, 'trim', a, b, c, d, silver[3]);
+    else quad4(out, 'trim', d, c, b, a, silver[3]);
   }
   {
     const F = wallFace(at([-77, -8.2]), at([-77.6, 7.4]));
@@ -255,6 +255,7 @@ function make(out, detail) {
   band('base', east, () => [FOOT, -4.3], () => [0.3, -4.3], concrete);
   flat('trim', east, () => 5.8, () => -4.5, () => lean(6), black, false);
   band('trim', east, () => [5.8, lean(6) + 0.12], () => [6.6, lean(6) + 0.12], black);
+  flat('trim', east, () => 6.6, () => lean(6), () => lean(6) + 0.12, black, true);
   const rows = detail === 2 ? 6 : detail === 1 ? 2 : 1;
   for (let j = 0; j < rows; j++) {
     const h = (t, k) => lerp(6.6, crest(t), k / rows);
@@ -306,7 +307,13 @@ function make(out, detail) {
     }
 
   // Prow walls where each shell ends: they follow the two surfaces they join at every height.
-  const eastOffset = (y, t) => (y < 5.81 ? -4.5 : y <= crest(t) + 0.01 ? lean(y) : y < mid(t) ? lean(y) + 1.6 : shellOut(y));
+  const eastOffset = (y, t) => {
+    if (y < 5.81) return -4.5;
+    if (y <= crest(t) + 0.01) return lean(y);
+    if (y >= mid(t)) return shellOut(y);
+    const up = Math.max(0, (y - under(t)) / (mid(t) - under(t)));
+    return lerp(lean(under(t)) + 1.6, shellOut(mid(t)), up);
+  };
   const mainOffset = (y) => (y < 2.6 ? -3.4 : bulge(y));
   const prow = (heights, near, far, slot, tone, flip) => {
     for (let i = 0; i + 1 < heights.length; i++) {
@@ -373,10 +380,19 @@ function make(out, detail) {
   );
 
   // Roof: flat edge ring and the raised white disc over the bowl.
-  const rim = [
-    ...main.map(({ p }) => at(p, bulge(TOP))),
-    ...east.map(({ p }) => at(p, shellOut(TOP))),
+  const rimAt = (inset) => [
+    ...main.map(({ p }) => at(p, bulge(TOP) - inset)),
+    ...east.map(({ p }) => at(p, shellOut(TOP) - inset)),
   ];
+  const rim = rimAt(0);
+  // The edge of the shells stands over the roof: its top and its inner side.
+  const inside = rimAt(0.3);
+  for (let i = 0; i < rim.length; i++) {
+    const j = (i + 1) % rim.length;
+    const p = ([x, z], y) => [x, y, z];
+    quad4(out, 'panel', p(inside[j], TOP), p(rim[j], TOP), p(rim[i], TOP), p(inside[i], TOP), silver[1]);
+    quad4(out, 'panel', p(inside[j], TOP - 0.6), p(inside[j], TOP), p(inside[i], TOP), p(inside[i], TOP - 0.6), silver[1]);
+  }
   extrude(out, 'panel', rim, TOP - 0.6, TOP - 0.55, silver[1], { topSlot: 'roof', topColor: roofEdge });
   const n = detail === 2 ? 48 : detail === 1 ? 24 : 16;
   const disc = (r) => Array.from({ length: n }, (_, k) => [r * Math.sin((k * TAU) / n), r * Math.cos((k * TAU) / n)]);

@@ -497,6 +497,8 @@ function roofs(out, L) {
       strip(STEP_IN, STEP, 0, RIDGE, 'slate', SLATE);
       continue;
     }
+    // Gutter between the foot of the roof and the wall, then the lower slope.
+    strip(HALF + 0.65, EAVE + 0.2, HALF + 0.1, EAVE + 0.15, 'slate', SLATE);
     strip(HALF + 0.1, EAVE + 0.15, STEP_IN, STEP, 'slate', SLATE);
     strip(STEP_IN, STEP, STEP_IN, STEP + 0.75, 'copper', GREEN_DARK);
     strip(STEP_IN + 0.35, STEP + 0.55, 0, RIDGE, 'slate', SLATE_PALE);
@@ -658,6 +660,14 @@ function apse(out, L) {
   const inset = (k) => ring.map(([x, z]) => [c[0] + (x - c[0]) * k, c[1] + (z - c[1]) * k]);
   const upper = inset(0.92);
   const crown = inset(0.38);
+  // The roof of the apse runs on into the slope of the hall on both sides, over a short side wall.
+  for (const [i, s] of [[0, 1], [ring.length - 1, -1]]) {
+    const [[ux, uz], [vx, vz]] = [upper[i], crown[i]],
+      roof = [[ux, 26.8, uz], [ux, 26.8, -14], [vx, 31.4, -10.8], [vx, 31.4, vz]],
+      side = [[ux, EAVE, uz], [ux, 26.8, uz], [ux, 26.8, -14]];
+    quad4(out, 'slate', ...(s > 0 ? roof.toReversed() : roof), SLATE);
+    tri(out, 'stone', ...(s > 0 ? side : side.toReversed()), STONE);
+  }
   for (let i = 0; i + 1 < ring.length; i++) {
     const F = wallFace(ring[i], ring[i + 1]),
       G = wallFace(upper[i], upper[i + 1]),

@@ -1,25 +1,27 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.kwai_tsing_theatre",
-  "inputHash": "sha256:261ddabaca92b05a99eda11ea79f962b469ac4dd8890eb702b07be16f4b7ec12",
-  "sourceHash": "sha256:ef3c658443298c4883b2ca01dffa9a0e9a10a1c7614ae18b5f253a16d4100fe3",
-  "runtimeHash": "sha256:136af363b5cfa422b9776475672415af472725cdea1d95152358707c7738b075",
-  "placementHash": "sha256:e46ceb19f24619ab162b54689be3efa79bd263fc5af2e22ee9dc0f1c53cf6021",
+  "inputHash": "sha256:ebbf48771ebf0545093ee9d5dc6a2a4d804031cfa691e917532e072cae053013",
+  "sourceHash": "sha256:27ddded8b3df4bc8db542023fe39fb96277467a9b65f9dd743e15af2cf25c609",
+  "runtimeHash": "sha256:9c29710561e0ecdcd99fb349ecf4eca79a3fca247244c53ae40fc8cbc4b8a352",
+  "placementHash": "sha256:4246761bfbab0c1dbb7ab090bde56e6341e5c9f9e665f00b91e6855d5f20e2ce",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "kwai-tsing-theatre",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "kwai-tsing-theatre",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 1.68,
-    "groundAtAnchor": 29.57,
-    "siteGrades": [],
+    "baseElevation": 6.5,
+    "groundAtAnchor": 6.5,
+    "siteGrades": [
+      "Kwai Tsing Theatre, Hing Fong Road and the Kwai Fong valley floor"
+    ],
     "planM2": 7579,
     "footprint": {
       "mappedIdentity": null,
@@ -74,25 +76,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -19.87,
-      "gapP95": -7.64,
-      "gapMax": -6.21,
-      "zeroMin": -40.22,
-      "zeroP50": -19.87,
-      "zeroMax": -6.21,
-      "floatingRimShare": 0
+      "gapP50": 0,
+      "gapP95": 0,
+      "gapMax": 3.06,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.03
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 0.03,
-      "groundAtAnchor": 32.29,
-      "gapP50": -21.09,
-      "gapMax": -9.04,
-      "zeroMin": -39.54,
-      "zeroP50": -21.37,
-      "zeroMax": -9.04,
-      "floatingRimShare": 0
+      "baseElevation": 6.5,
+      "groundAtAnchor": 6.5,
+      "gapP50": 0,
+      "gapMax": 3.06,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.03
     }
   },
-  "notes": "The setting takes away way 142662156 (7,312 m2), the mapped theatre, which the model covers completely with an overlap of 0.965; only the curved canopy at the south reaches past the line. The mall to the northeast and the towers across the railway stay. Pending because the building disappears in the ground: the record takes its height from a hollow of 1.7 m southwest of the theatre, and the drawn terrain, which contains the surrounding towers, stands 6 to 13 m over the base at the foyer and up to 40 m at the northwest corner. The curved restaurant is under ground up to its roof, and only parts of the stage tower come out. The official Hong Kong ground model shows the theatre and its plaza at 7 to 8 m above datum."
+  "notes": "Only the mapped theatre goes, way 142662156 with 7312 m2; the plan covers all of it, with an overlap of 0.97 and the centre 0.9 m off. Three mapped service roads end 13 to 16 m inside the walls, and the mapped footway 148803318 runs 111 m under the plan; its line is drawn on the ground there and hidden by the walls. Before, the elevation data drew the towers of Kwai Fong as a hill: the model stood at 1.7 m on the planet terrain and 0 m on the regional one, and 6 to 40 m of ground lay over its floor. Now one site grade draws the reclaimed valley floor with the theatre and Hing Fong Road at 6.5 m, and the record has the same fixed height. On both terrains the ground meets the walls; 3 percent of the rim is open, by up to 3.06 m, and that is the hung canopy at the entrance, 24 to 30 m east of the middle. In the explorer the brown walls of the west, north and south sides and the glass entrance front stand on level paving with all windows free, and the footpath leads flat to the entrance; bushes hide the canopy itself."
 }

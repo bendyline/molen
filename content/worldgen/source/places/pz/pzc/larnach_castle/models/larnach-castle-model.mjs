@@ -298,6 +298,7 @@ function wall(o, k, a, b, depth, y, Y, holes, lod, col = C[k] ?? C.wall, courses
       if (lod === 3) {
         Q(o, k, [P(l, YY, 0), P(l, YY, dd), P(r, YY, dd), P(r, YY, 0)], [0, 1, 0], col2);
         Q(o, k, [P(r, yy, 0), P(r, yy, dd), P(r, YY, dd), P(r, YY, 0)], [u[0], 0, u[1]], col2);
+        Q(o, k, [P(l, yy, 0), P(l, yy, dd), P(l, YY, dd), P(l, YY, 0)], [-u[0], 0, -u[1]], col2);
       }
     }
   }
@@ -444,7 +445,8 @@ function shell(o, r, bottom, top, lod, makeHoles, courses = false) {
       L = Math.hypot(...sub(b, a)),
       hs = makeHoles?.(a, b, L, i) ?? [];
     wall(o, 'wall', a, b, 0.3, bottom, top, hs, lod, C.wall, courses);
-    backing(o, a, b, 0.32, hs, lod);
+    // Glass and doors close the openings inside the 0.3 m wall, not behind it, where a flat view slips past.
+    backing(o, a, b, 0.28, hs, lod);
   }
   cap(o, 'wall', r, top, true, C.wall);
 }
@@ -491,24 +493,57 @@ function battlements(o, r, y, Y, lod) {
     }
   }
 }
-function veranda(o, a, b, inner, lod, label) {
+/** `ends` tells which ends need a closing wall; at the front corners two glazed walls meet. */
+function veranda(o, a, b, inner, lod, label, ends) {
   const d = sub(b, a),
     L = Math.hypot(...d),
     u = d.map((v) => v / L),
     n = [u[1], -u[0]],
     P = (s, y, depth = 0) => [a[0] + u[0] * s - n[0] * depth, y, a[1] + u[1] * s - n[1] * depth],
     q = [a, b, b.map((v, k) => v - n[k] * inner), a.map((v, k) => v - n[k] * inner)];
-  for (const y of [A.podiumTop, A.verandaIntermediate, A.verandaEave]) {
-    cap(o, 'trim', q, y, true, C.trim);
-    if (y > 1) cap(o, 'trim', q, y - 0.14, false, C.trim);
-  }
+  // The lowest floor lies just above the podium, so that the two never share a plane.
+  cap(o, 'trim', q, A.podiumTop + 0.03, true, C.trim);
+  // The upper floor and the roof are slabs with edges.
+  for (const y of [A.verandaIntermediate, A.verandaEave])
+    solid(o, 'trim', q, y - 0.14, y, C.trim, true);
+  // Low masonry base under the glazing.
+  Q(
+    o,
+    'wall',
+    [P(0, A.podiumTop, 0.05), P(L, A.podiumTop, 0.05), P(L, 0.4, 0.05), P(0, 0.4, 0.05)],
+    [n[0], 0, n[1]],
+    C.wall,
+  );
+  Q(
+    o,
+    'wall',
+    [P(0, 0.4, 0.05), P(L, 0.4, 0.05), P(L, 0.4, 0.075), P(0, 0.4, 0.075)],
+    [0, 1, 0],
+    C.wall,
+  );
+  for (const [s, side] of [
+    [0, -1],
+    [L, 1],
+  ].filter((_, i) => ends[i]))
+    Q(
+      o,
+      'dark',
+      [
+        P(s, A.podiumTop),
+        P(s, A.podiumTop, inner),
+        P(s, A.verandaEave, inner),
+        P(s, A.verandaEave),
+      ],
+      [side * u[0], 0, side * u[1]],
+      C.dark,
+    );
   const N = Math.max(1, Math.round(L / (lod === 0 ? 5 : 2.65)));
   for (let i = 0; i < N; i++) {
     const s = (i * L) / N,
       t = ((i + 1) * L) / N;
     for (const [y, Y] of [
-      [0.35, A.verandaIntermediate - 0.15],
-      [A.verandaIntermediate + 0.16, A.verandaEave - 0.2],
+      [0.35, A.verandaIntermediate - 0.14],
+      [A.verandaIntermediate, A.verandaEave - 0.14],
     ]) {
       Q(
         o,
@@ -571,6 +606,8 @@ function veranda(o, a, b, inner, lod, label) {
     floorLevels: [A.podiumTop, A.verandaIntermediate, A.verandaEave],
   });
 }
+// Four equal lights take up about three fifths of the tower's front, read from the 2013 photographs.
+const UPPER_LIGHT_SPACING = 1.02;
 function tower(o, lod) {
   const r = ring(288613442),
     vs = r.slice(5, 9).map((q) => q[1]),
@@ -600,13 +637,13 @@ function tower(o, lod) {
           arch: true,
           role: 'paired-middle-arched-tower-window',
         })),
-        ...[-1.27, 0, 1.27].map((d) => ({
-          center: L / 2 + d,
-          radius: 0.49,
+        ...[-1.5, -0.5, 0.5, 1.5].map((d) => ({
+          center: L / 2 + d * UPPER_LIGHT_SPACING,
+          radius: 0.34,
           bottom: 15.3,
           top: 18.5,
           arch: false,
-          role: 'triple-upper-tower-window',
+          role: 'upper-tower-window-of-four-lights',
         })),
       ];
     if (L > 4.5)
@@ -624,6 +661,10 @@ function tower(o, lod) {
   };
   shell(o, poly, A.podiumTop, A.towerCornice, lod, holes, lod >= 2);
   if (lod >= 1) {
+    for (const d of [-1, 0, 1]) {
+      const v = (z + Z) / 2 + d * UPPER_LIGHT_SPACING;
+      box(o, 'trim', x - 0.05, x, 15.3, 18.5, v - 0.17, v + 0.17);
+    }
     band(o, poly, 8.55, 0.2, 0);
     band(o, poly, 14.3, 0.2, 0);
     band(o, poly, A.towerCornice, 0.36, lod);
@@ -644,11 +685,55 @@ function tower(o, lod) {
     const end = mix(front, x, i / steps),
       end2 = mix(front, x, (i + 1) / steps),
       y = (A.verandaIntermediate * (i + 1)) / steps;
-    box(o, 'trim', end, end2 + 0.025, A.podiumTop, y, z + 0.45, Z - 0.45, C.trim);
+    box(o, 'trim', end, end2 + 0.025, A.foundationBottom, y, z + 0.45, Z - 0.45, C.trim);
   }
-  if (lod >= 1) {
-    for (const v of [z + 0.13, Z - 0.13])
-      B(o, 'trim', [front, 0.65, v], [x, A.verandaIntermediate + 0.65, v], 0.34, 0.34, C.trim);
+  // The stair climbs between two solid stone walls that stand on the ground.
+  for (const [v, V] of [
+    [z, z + 0.45],
+    [Z - 0.45, Z],
+  ]) {
+    const low = 0.65,
+      high = A.verandaIntermediate + 0.65,
+      foot = A.foundationBottom;
+    for (const [side, w] of [
+      [-1, v],
+      [1, V],
+    ])
+      Q(
+        o,
+        'wall',
+        [
+          [front, foot, w],
+          [x, foot, w],
+          [x, high, w],
+          [front, low, w],
+        ],
+        [0, 0, side],
+      );
+    Q(
+      o,
+      'wall',
+      [
+        [front, foot, v],
+        [front, foot, V],
+        [front, low, V],
+        [front, low, v],
+      ],
+      [-1, 0, 0],
+    );
+    Q(
+      o,
+      'wall',
+      [
+        [front, low, v],
+        [front, low, V],
+        [x, high, V],
+        [x, high, v],
+      ],
+      [0, 1, 0],
+    );
+    if (lod >= 1)
+      B(o, 'trim', [front, low, (v + V) / 2], [x, high, (v + V) / 2], 0.55, 0.2, C.trim);
   }
   towerEvidence.push({
     x,
@@ -658,7 +743,7 @@ function tower(o, lod) {
     centralTower: true,
     entryArched: true,
     crenellated: true,
-    upperWindows: 3,
+    upperWindows: 4,
     stairTurret: lod > 0,
     originalSections: true,
   });
@@ -719,6 +804,7 @@ function house(o, lod) {
     A.verandaDepth,
     lod,
     'north-front-two-storey-glazed-veranda',
+    [true, false],
   );
   veranda(
     o,
@@ -727,6 +813,7 @@ function house(o, lod) {
     A.verandaDepth,
     lod,
     'south-front-two-storey-glazed-veranda',
+    [false, true],
   );
   veranda(
     o,
@@ -735,6 +822,7 @@ function house(o, lod) {
     2.8,
     lod,
     'north-return-two-storey-glazed-veranda',
+    [false, true],
   );
   veranda(
     o,
@@ -743,6 +831,7 @@ function house(o, lod) {
     2.6,
     lod,
     'south-return-two-storey-glazed-veranda',
+    [true, false],
   );
   if (lod >= 1) {
     for (const v of [A.coreNorthV + 1.8, A.coreSouthV - 1.8]) {
@@ -778,7 +867,11 @@ function wholeLowWings(o, lod) {
       A.podiumTop,
       eave,
       lod,
-      (_a, _b, L) => {
+      (a, b, L) => {
+        // Where the plan is cut into parts, the wall is a party wall without windows.
+        const cut = (axis, at) =>
+          Math.abs(a[axis] - at) < 0.02 && Math.abs(b[axis] - at) < 0.02;
+        if (cut(0, A.coreBackU) || cut(1, A.ballroomBreakV)) return [];
         if (lod === 0 || L < 5 || (lod === 1 && name !== 'native-attached-ballroom')) return [];
         const N = Math.max(
             1,
@@ -863,7 +956,7 @@ export const larnachCastleModel = {
   orientationPolicy: 'approximate-visualization',
   groundContactBasis: p.sectionBasis,
   brief:
-    'Whole current Larnach Castle: native46-control mainhouse/attached long ballroom/connector/rearwings plus shared-node six-control north extension. Warm rubble masonry/lighttrim, projecting crenellated Gothic tower/stairturret/arched entrance/steps/triplewindows, enclosed two-storey white-ironwork verandas on three sides, chimney groups/slate roofs. Exact published creator-own PD-self Qualla original first/only. Full native scope retained; uppersections/profiles/fineornament/window-chimneycensus/hiddenjoins/north-extensionuse/currentfinish/groundcontact original bounded estimates. Geographic preview/replacementfalse; no copied sourcepixels, garden/fountain/lodge/stables.',
+    'Whole current Larnach Castle: native46-control mainhouse/attached long ballroom/connector/rearwings plus shared-node six-control north extension. Warm rubble masonry/lighttrim, projecting crenellated Gothic tower/stairturret/arched entrance/steps/four-light top window, enclosed two-storey white-ironwork verandas on three sides, chimney groups/slate roofs. Exact published creator-own PD-self Qualla original first/only. Full native scope retained; uppersections/profiles/fineornament/window-chimneycensus/hiddenjoins/north-extensionuse/currentfinish/groundcontact original bounded estimates. The mapped building is replaced; no copied sourcepixels, garden/fountain/lodge/stables.',
   camera: [-120, F + 58, 95],
   lookAt: [0, F + 9, 0],
   portableGroundY: F - 0.23,
@@ -913,6 +1006,6 @@ export const larnachCastleModel = {
     p.nativePlanInterpretation,
     p.sectionBasis,
     'One exact published2013 Pseudopanax own/PD-self original, individually viewed/nativeSHA1matched and unchanged published guard passed. Other entrance/unrelated Dunedin sources unselected; no supplemental or rights repair/reclassification/bypass. Primary heritage/government architectural facts only; no protected additional imagery/plans or source pixels. Fine sculpture/lion artwork deliberately simplified/omitted, no interiors.',
-    'Original independent256m129x12916641sample/two raw tile field/fixed union-bbox anchor/heading0/SW288.0381m providerdatum frozen before floor11.8058m/sections/geometry. No fitting/flattening/reacquisition/reframing/late floor or modelraise. Precise hillside threshold/foundation/basement contact unverified; preview/replacementfalse. Portableflatground/contexthouses are fixtures.',
+    'Original independent256m129x12916641sample/two raw tile field/fixed union-bbox anchor/heading0/SW288.0381m providerdatum frozen before floor11.8058m/sections/geometry. The floor and the frame of the model stay as they were. The ground round the castle now follows open 1 m lidar through a site grade: a level terrace at 299 to 299.5 m, falling to 297 m at the rear wings. The ground floor stands 0.1 m above the terrace and the foundation reaches 3.2 m below the floor. Exact thresholds and basements are unverified. Portableflatground/contexthouses are fixtures.',
   ],
 };

@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.second_river_niger_bridge",
+  "inputHash": "sha256:e324c1eb7debc6a689e3cb2e9422affec8f222ee81914b3efd339e3fe851d188",
+  "sourceHash": "sha256:c4cb330b97e59f63204ad45cda26402457d40246b69abc0d519ef1d5a18303a7",
+  "runtimeHash": "sha256:0a30258227adc1afe20c62a489a87e192fd5219b4029cc77e38d636f86972a6a",
+  "placementHash": "sha256:98dc28d8a744bcfa94a0a42fcd4a73cacb3c9374d99ec44ec62dc9866b84ae13",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "onitsha.second.river.niger.bridge",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "onitsha.second.river.niger.bridge",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -23.6,
+    "baseElevation": 17.6,
+    "groundAtAnchor": 17.01,
+    "siteGrades": [],
+    "planM2": 98962,
+    "footprint": {
+      "mappedIdentity": "way/704157392",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185353945953,
+        "osm": "way/981857121",
+        "kind": "ferry",
+        "level": "ground",
+        "insideM": 37
+      },
+      {
+        "id": 35185281294941,
+        "osm": "way/909206109",
+        "kind": "track",
+        "level": "ground",
+        "insideM": 32
+      },
+      {
+        "id": 35184922902243,
+        "osm": "way/550813411",
+        "kind": "unclassified",
+        "level": "ground",
+        "insideM": 30
+      }
+    ],
+    "roadsReplaced": 5,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0.43,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 5.14,
+      "gapP95": 15.33,
+      "gapMax": 16.19,
+      "zeroMin": -8.94,
+      "zeroP50": 0.59,
+      "zeroMax": 0.97,
+      "floatingRimShare": 0.52
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 17.6,
+      "groundAtAnchor": 16.99,
+      "gapP50": 4.94,
+      "gapMax": 16.19,
+      "zeroMin": -9.31,
+      "zeroP50": 0.56,
+      "zeroMax": 1.01,
+      "floatingRimShare": 0.52
+    }
+  },
+  "notes": "Both decks lie on their mapped roads (ways 704157392 and 1072800957) and replace five mapped pieces. The west end meets the mapped road at 26.5 m on the old bank, the east end at 29.8 m at the mapped bridge over the Atani road. The river keeps its level; the ferry line, a track and a street pass below. The red marks of the plan are the open spans; the embankments reach into the ground."
+}

@@ -990,7 +990,8 @@ function field(out, detail) {
   const ring = (a, b, p) =>
     Array.from({ length: n }, (_, i) => oval({ a, b, p }, (-2 * Math.PI * (i + 0.5)) / n));
   const at = ([x, z], y) => [x, y, z];
-  const inside = ring(FRONT_ROW.a, FRONT_ROW.b, FRONT_ROW.p);
+  // reaches one meter under the stands, so no slit stays along their front wall
+  const inside = ring(FRONT_ROW.a + 1, FRONT_ROW.b + 1, FRONT_ROW.p);
   const plate = (points, y, tint, slot = 'field') => {
     const ids = earcut(points.flat());
     for (let i = 0; i < ids.length; i += 3)

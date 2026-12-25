@@ -19,6 +19,23 @@ const read = (name) => JSON.parse(readFileSync(new URL(name, root))),
   means = read('surface-means.json'),
   k = structuredClone(frame.controls);
 
+/**
+ * How far walls go into the ground under their corners. Between the corners the hillside dips, and the
+ * footpath along the west wall is cut into the slope by up to 2 m.
+ */
+const FOOTING = 3.8;
+
+/**
+ * The east gate. Laser points put the ground outside it about 8 m below the court, and the map has a
+ * footway to it, then metal steps up through the wall: the door stands low in the outer wall.
+ * `outside` is the ground where the footway begins, `sill` the floor of the door.
+ */
+const EAST_GATE = { outside: 18.2, sill: 21, height: 3.3, spring: 2.1, steps: 20 };
+Object.assign(
+  k.passages.find((h) => h.id === 'barbican-east'),
+  { bottom: EAST_GATE.sill, height: EAST_GATE.height, spring: EAST_GATE.spring },
+);
+
 export const saoJorgePalette = {
   stone: '#dbc9a9',
   tile: '#ae7656',
@@ -387,6 +404,15 @@ function stair(o, a, b, low, high, width, count, d) {
     y = (q) => low + ((high - low) * ((q[0] - a[0]) * u[0] + (q[1] - a[1]) * u[1])) / len;
   const p = strip(a, b, width);
   prism(o, p, (q) => y(q) - 0.7, y, 'stone', d);
+  // The flight is steep: from the far side of the court one sees its underside.
+  const rise = (high - low) / len;
+  face(
+    o,
+    p.map((q) => [q[0], y(q) - 0.7, q[1]]),
+    'stone',
+    d,
+    [u[0] * rise, -1, u[1] * rise],
+  );
   if (d >= 2) {
     const side = [(-u[1] * width) / 2, (u[0] * width) / 2];
     for (let i = 0; i < count; i++) {
@@ -446,6 +472,30 @@ function bridges(o, d) {
       u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len],
       n = [-u[1] * 1.45, u[0] * 1.45],
       c = a.map((v, i) => (v + b[i]) / 2);
+    // The soffit of the arch, between its two side walls.
+    for (let i = 0; i < 8; i++) {
+      const [s, t] = [i / 8, (i + 1) / 8].map((v) => [
+          len * (v - 0.5),
+          21.5 + 3.0 * Math.sin(v * Math.PI),
+        ]),
+        at = ([x, y], side) => [c[0] + u[0] * x + n[0] * side, y, c[1] + u[1] * x + n[1] * side],
+        slope = (t[1] - s[1]) / (t[0] - s[0]);
+      face(o, [at(s, -1), at(t, -1), at(t, 1), at(s, 1)], 'stone', d, [
+        u[0] * slope,
+        -1,
+        u[1] * slope,
+      ]);
+    }
+    // The two ends of the arch.
+    for (const s of [-1, 1]) {
+      const at = (y, side) => [
+          c[0] + (u[0] * s * len) / 2 + n[0] * side,
+          y,
+          c[1] + (u[1] * s * len) / 2 + n[1] * side,
+        ],
+        end = [at(21.5, -1), at(21.5, 1), at(25, 1), at(25, -1)];
+      face(o, end, 'stone', d, [u[0] * s, 0, u[1] * s]);
+    }
     for (const side of [-1, 1]) {
       const q = (x, y) => [c[0] + u[0] * x + n[0] * side, y, c[1] + u[1] * x + n[1] * side];
       const arch = [];
@@ -470,26 +520,49 @@ function bridges(o, d) {
         );
     }
   }
-  for (const id of [1157208066, 1148351760]) {
-    const q = saoJorgeRing(id);
-    beam(o, q[0], q.at(-1), 24.8, 25, 2.4, 'metal', d);
-    if (d > 0) {
-      const a = q[0],
-        b = q.at(-1),
-        l = Math.hypot(b[0] - a[0], b[1] - a[1]),
-        n = [(-(b[1] - a[1]) / l) * 1.05, ((b[0] - a[0]) / l) * 1.05];
-      for (const s of [-1, 1])
-        beam(
-          o,
-          a.map((v, i) => v + n[i] * s),
-          b.map((v, i) => v + n[i] * s),
-          25.8,
-          26.2,
-          0.08,
-          'metal',
-          d,
-        );
-    }
+  // The footway climbs from the ground to the low east gate.
+  const [start, end] = [saoJorgeRing(1157208066)[0], saoJorgeRing(1382432566).at(-1)],
+    door = saoJorgeRing(1382432566)[0],
+    along = Math.hypot(door[0] - start[0], door[1] - start[1]),
+    deck = (q) =>
+      EAST_GATE.outside +
+      (EAST_GATE.sill - EAST_GATE.outside) *
+        Math.min(1, Math.hypot(q[0] - start[0], q[1] - start[1]) / along);
+  beam(o, start, door, (q) => deck(q) - 0.2, deck, 2.4, 'metal', d);
+  if (d > 0) {
+    const n = [(-(door[1] - start[1]) / along) * 1.05, ((door[0] - start[0]) / along) * 1.05];
+    for (const s of [-1, 1])
+      beam(
+        o,
+        start.map((v, i) => v + n[i] * s),
+        door.map((v, i) => v + n[i] * s),
+        (q) => deck(q) + 0.8,
+        (q) => deck(q) + 1.2,
+        0.08,
+        'metal',
+        d,
+      );
+  }
+  if (d > 0) {
+    // Behind the gate, steps between the two walls lead up to the court. They stand on solid masonry.
+    const top = saoJorgeRing(1148351760).at(-1),
+      foot = top.map((v, i) => end[i] + (v - end[i]) * 0.04),
+      head = top.map((v, i) => end[i] + (v - end[i]) * 0.7),
+      run = Math.hypot(head[0] - foot[0], head[1] - foot[1]),
+      slope = (q) =>
+        ((q[0] - foot[0]) * (head[0] - foot[0]) + (q[1] - foot[1]) * (head[1] - foot[1])) /
+        run ** 2;
+    beam(o, end, foot, 17.5, EAST_GATE.sill, 2.4, 'stone', d);
+    prism(
+      o,
+      strip(foot, head, 2.4),
+      17.5,
+      (q) => EAST_GATE.sill + (k.courtY - EAST_GATE.sill) * slope(q) - 0.02,
+      'stone',
+      d,
+    );
+    stair(o, foot, head, EAST_GATE.sill, k.courtY, 2.4, EAST_GATE.steps, d);
+    beam(o, head, top, 24.8, k.courtY, 2.4, 'metal', d);
   }
   if (d >= 2) {
     const h = saoJorgePassages(d).find((h) => h.id === 'main');
@@ -540,7 +613,7 @@ function hills(o, d) {
   for (let i = 0; i < 3; i++) {
     const a = path[i],
       b = path[i + 1];
-    beam(o, a, b, (q) => fitGround(...q) + 17 - 0.4, y, 2.5, 'stone', d);
+    beam(o, a, b, (q) => fitGround(...q) + 17 - FOOTING, y, 2.5, 'stone', d);
     if (d > 0) parapet(o, a, b, y, 0.9, 0.4, d, false);
   }
 }
@@ -747,7 +820,7 @@ function reviewed(o, level) {
           ((mode === 'fortress' && Math.abs(y - 19) < 0.001) ||
             (mode === 'museum' && Math.abs(y - 25) < 0.001) ||
             (mode === 'hills' && Math.abs(y - k.hillsideBaseY) < 0.001))
-            ? saoJorgeGround(x, z) - 0.4
+            ? saoJorgeGround(x, z) - FOOTING
             : y + -17,
           z,
         ].map(Math.fround),

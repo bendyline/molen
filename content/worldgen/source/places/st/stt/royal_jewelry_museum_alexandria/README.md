@@ -1,3 +1,7 @@
-# Royal Jewelry Museum
+# Royal Jewelry Museum, Alexandria
 
-Original deterministic medium-fi exterior for the Molen Earth city landmark collection. A two-wing pale plaster palace with an enclosed link, classical entrance portico, arched balconies and formal garden path. Rebuild the source master by running `node models/generate.mjs` from this bundle. Geometry uses metres with +Y up. +Z faces the palace forecourt, with the documented eastern wing on +X.
+The palace of Fatma Haidar in Zizinia: a villa with a round portico, a gallery over an open passage and a pavilion with a carriage porch.
+
+The appearance follows openly licensed photographs, the plan and position the mapped outline in OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/st/stt/royal_jewelry_museum_alexandria/models/generate.mjs`.

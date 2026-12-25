@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.liberation_tower_kuwait",
+  "inputHash": "sha256:0ccc3ba9f313a0319537fdebfe94a5c8ba382c122ab6fbc38681ef1112af27c2",
+  "sourceHash": "sha256:97a5f6e7115942bf332dc195ba6bf55fe6ff0edb4b8b7efeafd02c1acf0eba55",
+  "runtimeHash": "sha256:f707a54a737981cfdc242875d266e902cda14c2cdca7ccf6da3786db444eb9cb",
+  "placementHash": "sha256:385a5a611e5e3862735ec5382182a6634b1c1cc8a500138fdddd4dd36bc6c2d3",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "liberation.tower.kuwait",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "liberation.tower.kuwait",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 25,
+    "baseElevation": 21.69,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 21.69,
+    "siteGrades": [],
+    "planM2": 1519,
+    "footprint": {
+      "mappedIdentity": "way/1456434409",
+      "overlapIoU": 0.303,
+      "modelOutsideMapped": 0.7,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/1456434409",
+          "id": 35185828523241,
+          "areaM2": 460,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 144.57,
+      "gapP95": 148.02,
+      "gapMax": 148.27,
+      "zeroMin": -3.01,
+      "zeroP50": 0.32,
+      "zeroMax": 3.51,
+      "floatingRimShare": 1
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 20.3,
+      "groundAtAnchor": 20.3,
+      "gapP50": 144.41,
+      "gapMax": 148.4,
+      "zeroMin": -2.96,
+      "zeroP50": -0.03,
+      "zeroMax": 3.56,
+      "floatingRimShare": 1
+    }
+  },
+  "notes": "Needs a site grade. The axis lies in the middle of OpenStreetMap way 1456434409, the one building that the viewer takes away; the buildings beside it stay and no street crosses the model. The open terrain carries the roofs around: planet 21.7 m and Terrarium 20.3 m at the tower, 7 to 27 m within 120 m. GEDTM30 gives 16.5 m at the tower and 12 to 14 m on the streets around, so a ground of about 13 to 14 m fits the evidence and the tower stands several meters too high now. The red rim in the fit figure is the overhanging disc at 148 m, not the foot."
+}

@@ -21,3 +21,13 @@
 
 - Rim of the bowl 21.5 m, back of the main stand 16 to 30 m, pyramids 3.6 m, points of the folds 4.8 m above the pitch, masts 57 m.
 - Depth and height of the tiers, about 1.5 m either way. The colors in the aerial view are strongly saturated and were toned down.
+
+## Ground heights
+
+| Source | Author and licence | Read | Facts taken |
+| --- | --- | --- | --- |
+| [GEDTM30](https://doi.org/10.5281/zenodo.15645631) | OpenGeoHub and others, CC BY 4.0 | 2026-12-25 | 1254.6 to 1256.5 m under stadium and square, no hill at the stands. |
+| [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), pass of 2018-10-31, through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) | T. A. Neumann and others, NASA; free to use without restriction, citation asked | 2026-12-25 | 1253.4 to 1254.3 m on the level streets 345 to 355 m west of the pitch; Lake Anosy 1251.0 m. |
+| [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) | NGA, public domain | 2026-12-25 | Turns the laser heights into heights above the sea. |
+
+The site grade "Kianja Barea Mahamasina, stadium, square and streets around" lays stadium and square level at 1255.3 m; the pitch, the model zero, stands at 1255.4 m. An estimate, not surveyed ground.

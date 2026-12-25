@@ -31,6 +31,8 @@ const copper = rgb('78a398'),
   timber = rgb('796f5d'),
   white = rgb('d7dfd5'),
   gold = rgb('c8b273');
+/** The river in the slips lies 2 m below the plaza, which is zero: walls and quay go down to its bed. */
+const quay = -2.4;
 const facade = {
   center: [-92.42214, 30.543085],
   angle: -1.9875938146224437,
@@ -1287,6 +1289,12 @@ function smallCupola(o, d, x, y, z, h = 4.9) {
  */
 const overNorthWall = (ring) =>
   ring.map(([x, z]) => (z < -55 && x > 60 ? [70, -60.3] : z < -20 && x > 60 ? [70, z] : [x, z]));
+/** The plan of the ferry shed, with its roof carried on to the west wall of the waiting room. */
+const shedRoofPlan = (frame) => [
+  ...frame.authoredComponents.ferryRootEnvelope,
+  [-17.41, -16.2],
+  [-14.6, -16.2],
+];
 function ferry(o, d, frame) {
   const q = facing(o, facade.angle, ...facade.center),
     c = Math.cos(facade.angle),
@@ -1296,7 +1304,7 @@ function ferry(o, d, frame) {
         z = p[1] - facade.center[1];
       return [c * x - s * z, s * x + c * z];
     },
-    ring = frame.authoredComponents.ferryRootEnvelope.map(inverse),
+    ring = shedRoofPlan(frame).map(inverse),
     bay = facade.length / 6;
   // One thin roof spans the open slips; it must never become a solid down-to-ground block.
   poly(q, 'roof', overNorthWall(ring), 17.0, 17.5, roof);
@@ -1331,8 +1339,8 @@ function ferry(o, d, frame) {
           0.12,
           copper,
         );
-        disc(v, 'trim', xx, 14.8, 0.5, 0.67, light, 20);
-        disc(v, 'brown', xx, 14.8, 0.53, 0.49, brown, 20);
+        disc(v, 'trim', xx, 14.8, 0.5, 0.67, light, 18);
+        disc(v, 'brown', xx, 14.8, 0.53, 0.49, brown, 18);
       }
       for (const zz of [-33, -18, -2]) {
         round(v, 'timber', xx, zz, -6, 5.2, 0.28, timber, d < 2 ? 4 : 8);
@@ -1420,7 +1428,8 @@ function ferry(o, d, frame) {
     }
     gable(back, 0, -3.3, 20.0, 6.5, 14.0, 19.7, copper, 0);
   }
-  // Own lower/upper concourse decks stop behind open water slips.
+  // Own lower/upper concourse decks stop behind open water slips. The lower one is the solid quay
+  // between the plaza and the slips.
   poly(
     q,
     'concrete',
@@ -1430,7 +1439,7 @@ function ferry(o, d, frame) {
       [67, -36],
       [-34, -36],
     ],
-    0.3,
+    quay,
     0.8,
     concrete,
   );
@@ -1468,7 +1477,7 @@ function ferry(o, d, frame) {
     north,
     d,
     60,
-    0.1,
+    quay,
     17.1,
     [-22, -15, -8, -1, 6, 13, 20].flatMap((x) => [
       { x, y: 1.8, w: 2.5, h: 3.4 },
@@ -1527,7 +1536,7 @@ function ferry(o, d, frame) {
       v,
       d,
       18,
-      0.8,
+      quay,
       15.7,
       [-6, -3, 0, 3, 6].map((x) => ({ x, y: 7.4, w: 1.7, h: 5.6 })),
     );
@@ -1536,7 +1545,7 @@ function ferry(o, d, frame) {
     facing(dining, 0, 0, 9),
     d,
     28,
-    0.8,
+    quay,
     15.7,
     [-10, -5, 0, 5, 10].map((x) => ({ x, y: 7.2, w: 2.4, h: 5.7 })),
   );
@@ -1544,7 +1553,7 @@ function ferry(o, d, frame) {
     facing(dining, Math.PI, 0, -9),
     d,
     28,
-    0.8,
+    quay,
     15.7,
     [-11, -7.3, -3.6, 0, 3.6, 7.3, 11].map((x) => ({ x, y: 7.2, w: 2.0, h: 5.7 })),
   );
@@ -1678,7 +1687,7 @@ function coarseFerry(o, d) {
   const q = facing(o, facade.angle, ...facade.center),
     c = Math.cos(facade.angle),
     s = Math.sin(facade.angle),
-    r = modelFrame.authoredComponents.ferryRootEnvelope.map((p) => {
+    r = shedRoofPlan(modelFrame).map((p) => {
       const x = p[0] - facade.center[0],
         z = p[1] - facade.center[1];
       return [c * x - s * z, s * x + c * z];
@@ -1794,7 +1803,8 @@ export const hobokenTerminalSkyline = outward(function hobokenTerminalSkyline(o)
   B(o, 'copper', 14.5, -0.8, 6, 0.4, 19.2, 45.4, copper);
   B(o, 'copper', 0, -0.8, -16, 29.4, 19.2, 0.4, copper);
   gable(o, 0, 0, 30.2, 33, 18.5, 23.5, copper, 0);
-  B(o, 'roof', 0, 18.05, 22.35, 29.4, 0.35, 12.7, roof);
+  // Only between the side walls and behind the front wall, whose tops lie at the same height.
+  B(o, 'roof', 0, 18.05, 22.2, 28.6, 0.35, 12.4, roof);
   B(o, 'copper', 1.5, -0.8, -35, 43, 10.8, 38, copper);
   B(o, 'brown', 24, 5.7, -10.5, 13.4, 0.32, 89, brown);
   B(o, 'brown', 0, 23, 0, 6.2, 31, 6.2, brown);
@@ -1866,7 +1876,7 @@ export const hobokenTerminalModel = {
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'preview-proposal',
   groundContactBasis:
-    'Independent USGS1m NJ_NE6County_B23 raster48017, NAVD88 datum1.3136m at dry plaza[0,36] outside resolved vestibule/canopy. Unchanged own envelope-1.954..+.467m at review-grid vertices; marine returns near-1.95m remain below decks, with authored pile supports extending to-6m. North entry/approach+.004..+.099m below threshold.2m. Bounded land/water contact preview; hydroflattened water is not measured tide/seabed and pile embedment/host compatibility remain uncertain. Footprint replacement disabled.',
+    'Independent USGS1m NJ_NE6County_B23 raster48017, NAVD88 datum1.3136m at dry plaza[0,36] outside resolved vestibule/canopy. Unchanged own envelope-1.954..+.467m at review-grid vertices; marine returns near-1.95m remain below decks, with authored pile supports extending to-6m. North entry/approach+.004..+.099m below threshold.2m. Bounded land/water contact preview; hydroflattened water is not measured tide/seabed and pile embedment/host compatibility remain uncertain. The placement clears the mapped station under the model with a cutout; the mapped train sheds and buildings to the west stay.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-hoboken-terminal.mjs',
     level: 'skyline',
@@ -1883,6 +1893,6 @@ export const hobokenTerminalModel = {
     'Selected2010/2015 surviving exterior and focused2011/2012 originals, primary site/floor plans and mapped parts. Flat ferry-concourse roof uses a generic grey roofing tone. Own joined terminal differentiated from western platform sheds/baggage/Pullman buildings. Exact ornamental profiles, window layouts/roof heights and buried/marine pile depths remain estimates, not survey/scans.',
     'Replica clock tower225ft/68.58m follows reconstruction designer STV, consistent with historic nomination; operator203/230ft historical statements conflict. Four12ft dials follow operator reconstruction description. Tower is above main waiting room per primary description; plain north end, five plaza pavilions and six open slips remain distinct.',
     'Gangways fixed representative poses without boats, detached pontoons/dock equipment or tide animation. Interiors, western train-shed/platform roofs, neighboring baggage/YMCA/Pullman buildings, plaza/streets, flags/temporary signs/construction excluded. No reference pixels redistributed.',
-    'Independent USGS1m bare-earth terrain retained unchanged; hydroflattened water is not seabed/tide survey. Marine pile embedment and other host terrain compatibility unverified. Footprint replacement disabled.',
+    'Independent USGS1m bare-earth terrain retained unchanged; hydroflattened water is not seabed/tide survey. Marine pile embedment and other host terrain compatibility unverified. The quay between plaza and slips and the outer walls of the low rooms go 2.4m below the plaza, into the ground or the river. The placement clears the mapped station under the model with a cutout; the mapped train sheds and buildings to the west stay.',
   ],
 };

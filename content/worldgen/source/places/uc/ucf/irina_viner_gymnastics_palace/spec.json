@@ -10,29 +10,29 @@
     "longitude": 37.562551275,
     "latitude": 55.7173906
   },
-  "visualBrief": "Five increasing waves in a folded silver roof with gold soffits above the glazed Luzhniki palace, ending in a silver curl and low arched opening.",
+  "visualBrief": "A glazed box under one silver roof that runs in five growing waves and falls to the ground at the southeast end. A wide soffit of gold triangular tiles folds out from the glass to the roof edge all round, and the staggered panes of the long walls mirror the sky.",
   "size": [
-    138.60000610351562,
-    37,
-    97.69999694824219
+    138.26766967773438,
+    38.16430592536926,
+    91.80000305175781
   ],
   "actualBounds": {
     "min": [
-      -69.30000305175781,
-      0,
-      -48.849998474121094
+      -69.25011444091797,
+      -1.2000000476837158,
+      -45.900001525878906
     ],
     "max": [
-      69.30000305175781,
-      37,
-      48.849998474121094
+      69.0175552368164,
+      36.96430587768555,
+      45.900001525878906
     ]
   },
   "nativeAxes": {
     "up": "+Y up",
     "longitudinal": "+X southeast toward the tallest end of the roof",
-    "front": "+Z southwest toward the patterned public forecourt",
-    "origin": "Mapped center at the foot of the building plinth"
+    "front": "+Z southwest toward the paved public forecourt",
+    "origin": "Mapped center at the level of the paving"
   },
   "sourceFacts": {
     "openedYear": 2019,
@@ -42,7 +42,7 @@
       36
     ],
     "operatorCapacityApprox": 4000,
-    "roof": "silver standing-seam crown and gold ribbon soffit",
+    "roof": "silver metal roof with a soffit of gold tiles",
     "architecturalHeightMeters": 37,
     "mappedRoofFootprintMeters": [
       138.523,
@@ -50,21 +50,18 @@
     ],
     "builtUpAreaSquareMeters": 11450,
     "roofCrests": 5,
-    "publishedTotalBuildingAreaSquareMeters": 25730
+    "publishedTotalBuildingAreaSquareMeters": 25730,
+    "measuredGlazingStripMeters": 1.36,
+    "measuredPaneHeightMeters": 2.73
   },
   "sharedSurfaces": [
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_panel",
-      "slot": "wall",
-      "uv": "repeats"
-    },
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -75,16 +72,15 @@
     }
   ],
   "referencePages": [
-    "https://www.luzhniki.ru/objects/dvorec-hudozhestvennoj-gimnastiki/",
-    "https://www.graphisoft.com/content/uploads/case-studies/GRAPHISOFT_CaseStudy_TPO-PRIDE.pdf#page=3",
-    "https://rgc.ru/en/node/595",
+    "https://commons.wikimedia.org/wiki/File:Viner_Palace_(2019-01-06)_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Viner_Palace_(2019-01-06)_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Viner_Palace_(2019-01-06)_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Viner_Palace_(2019-01-06)_08.jpg",
+    "https://commons.wikimedia.org/wiki/File:2020-11-21_-_Gymnastics_stadium_in_Luzhniki.jpg",
+    "https://www.openstreetmap.org/way/584904933",
     "https://ardexpert.ru/article/11503",
-    "https://mosinzhproekt.ru/img/storage/CXG_2020_ANGL_print.pdf#page=14",
-    "https://mapcarta.com/W584904933",
-    "https://whc.unesco.org/en/list/1097/maps/",
-    "https://mosinzhproekt.ru/img/storage/CXG_2020_ANGL_print.pdf",
-    "https://www.graphisoft.com/content/uploads/case-studies/GRAPHISOFT_CaseStudy_TPO-PRIDE.pdf",
-    "https://www.openstreetmap.org/way/584904933"
+    "https://www.luzhniki.ru/objects/dvorec-hudozhestvennoj-gimnastiki/",
+    "https://mosinzhproekt.ru/img/storage/CXG_2020_ANGL_print.pdf"
   ],
   "geographicProposal": {
     "status": "preview",
@@ -94,60 +90,77 @@
     ],
     "heading": -0.7945257015164003,
     "groundModelY": 0,
-    "source": "https://vinerpalace.ru/en/",
+    "source": "https://www.openstreetmap.org/way/584904933",
     "featureId": "way/584904933",
-    "note": "The mapped rectangle fixes the southeast length axis. The main glazed public elevation overlooks the southwest patterned forecourt. The roof rises in five crests and curls down over the southeast end.",
+    "note": "The mapped rectangle fixes the place and the long axis, and the roof edge follows it. The public front looks southwest over the paved forecourt. The roof grows in five waves toward the southeast and comes down to the ground there.",
     "datum": "sea-level",
-    "elevation": 121.75
+    "elevation": 121.95
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "The roof and glazed façade follow the published exterior elevations, section and photographs. The exact corner radius, curtain-wall grid and individual sheet pattern are simplified at district scale.",
-    "Competition interiors, façade signage and neighboring sport buildings remain outside the authored asset."
+    "The waves of the glass top and of the roof edge were read from two photographs on the grid of the glazing and stretched to the mapped length and the published height of 37 m. Single points can be off by about one metre.",
+    "The northeast long side repeats the southwest one in mirror image, because no open photograph shows it.",
+    "The middle of the roof follows an architects' section model that stands in the background of one photograph. The roof itself is not shown from above by any open photograph.",
+    "The glass behind the arch of the southeast end is an estimate. The photographs show that end only as a building site.",
+    "Canopies and doors are simplified. Signs, lighting and the interior are left out."
   ],
   "qaCameras": [
     {
-      "name": "public-entrance",
+      "name": "west-corner",
       "position": [
-        36,
-        8,
-        75
+        -90,
+        1.9,
+        74
       ],
       "lookAt": [
-        23,
-        13,
-        43
+        -30,
+        15,
+        20
       ],
-      "fov": 62
+      "fov": 56
     },
     {
-      "name": "southwest-ribbon",
+      "name": "south-corner",
       "position": [
-        116,
-        65,
-        146
-      ],
-      "lookAt": [
-        9,
-        16,
-        2
-      ],
-      "fov": 45
-    },
-    {
-      "name": "southeast-silver-curl",
-      "position": [
-        141,
-        45,
-        63
+        74,
+        1.9,
+        72
       ],
       "lookAt": [
         42,
-        14,
+        17,
+        24
+      ],
+      "fov": 66
+    },
+    {
+      "name": "southeast-fall",
+      "position": [
+        150,
+        38,
+        60
+      ],
+      "lookAt": [
+        42,
+        13,
         0
       ],
-      "fov": 46
+      "fov": 42
+    },
+    {
+      "name": "roof-from-the-north",
+      "position": [
+        -110,
+        86,
+        -118
+      ],
+      "lookAt": [
+        4,
+        12,
+        0
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -162,52 +175,44 @@
         "roughness": 0.92,
         "metallic": 0
       },
-      "panel": {
-        "slot": "wall",
-        "graph": "concrete_panel",
-        "roughness": 0.78,
-        "metallic": 0
-      },
-      "trim": {
-        "slot": "trim",
-        "graph": "metal_stainless_beadblasted",
-        "roughness": 0.48,
-        "metallic": 0.17
-      },
       "silver": {
         "slot": "roof",
         "graph": "metal_standing_seam",
         "roughness": 0.55,
-        "metallic": 0.28
+        "metallic": 0.2
+      },
+      "lip": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.2
       },
       "gold": {
-        "slot": "roof",
-        "localRef": "palette:#cfaa59",
-        "name": "warm standing-seam ribbon",
-        "roughness": 0.43,
-        "metallic": 0.4
+        "slot": "trim",
+        "localRef": "palette:#ffffff",
+        "name": "gold aluminium tiles",
+        "roughness": 0.42,
+        "metallic": 0.3
       },
-      "mirrored": {
-        "slot": "window",
-        "localRef": "palette:#688492",
-        "name": "mirrored upper curtain wall",
-        "roughness": 0.29,
-        "metallic": 0.23
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.15
+      },
+      "joint": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "name": "dark glazing joints",
+        "roughness": 0.8,
+        "metallic": 0.05
       },
       "glazing": {
         "slot": "window",
-        "localRef": "palette:#809da8",
-        "name": "glazed arena exterior",
+        "localRef": "palette:#ffffff",
+        "name": "mirrored glazing strips",
         "roughness": 0.24,
-        "metallic": 0.21,
-        "alphaMode": "BLEND",
-        "baseColorFactor": [
-          1,
-          1,
-          1,
-          0.62
-        ],
-        "doubleSided": true
+        "metallic": 0.18
       }
     },
     "authoredLevels": {
@@ -221,52 +226,44 @@
             "roughness": 0.92,
             "metallic": 0
           },
-          "panel": {
-            "slot": "wall",
-            "graph": "concrete_panel",
-            "roughness": 0.78,
-            "metallic": 0
-          },
-          "trim": {
-            "slot": "trim",
-            "graph": "metal_stainless_beadblasted",
-            "roughness": 0.48,
-            "metallic": 0.17
-          },
           "silver": {
             "slot": "roof",
             "graph": "metal_standing_seam",
             "roughness": 0.55,
-            "metallic": 0.28
+            "metallic": 0.2
+          },
+          "lip": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.2
           },
           "gold": {
-            "slot": "roof",
-            "localRef": "palette:#cfaa59",
-            "name": "warm standing-seam ribbon",
-            "roughness": 0.43,
-            "metallic": 0.4
+            "slot": "trim",
+            "localRef": "palette:#ffffff",
+            "name": "gold aluminium tiles",
+            "roughness": 0.42,
+            "metallic": 0.3
           },
-          "mirrored": {
-            "slot": "window",
-            "localRef": "palette:#688492",
-            "name": "mirrored upper curtain wall",
-            "roughness": 0.29,
-            "metallic": 0.23
+          "steel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.15
+          },
+          "joint": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "name": "dark glazing joints",
+            "roughness": 0.8,
+            "metallic": 0.05
           },
           "glazing": {
             "slot": "window",
-            "localRef": "palette:#809da8",
-            "name": "glazed arena exterior",
+            "localRef": "palette:#ffffff",
+            "name": "mirrored glazing strips",
             "roughness": 0.24,
-            "metallic": 0.21,
-            "alphaMode": "BLEND",
-            "baseColorFactor": [
-              1,
-              1,
-              1,
-              0.62
-            ],
-            "doubleSided": true
+            "metallic": 0.18
           }
         }
       }
@@ -276,10 +273,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 5184,
-    "vertices": 10368,
-    "materials": 7,
-    "bytes": 439488,
-    "sha256": "sha256:07f1b226b40a94cbc33c8f2df8f4aa1aa767ba81d370934d90ecb6d951190332"
+    "triangles": 11003,
+    "vertices": 32417,
+    "materials": 6,
+    "bytes": 1302612,
+    "sha256": "sha256:4e6893da794e03262dd9124bfda272e8b15b75560c10a5a8911b05922bc86612"
   }
 }

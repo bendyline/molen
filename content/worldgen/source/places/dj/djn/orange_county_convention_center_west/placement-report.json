@@ -4,7 +4,7 @@
   "inputHash": "sha256:c5c8a9b757b7b9e1998c6fdbf2594399b09c0adb3ba804b3e1e90a4cdcfbcee2",
   "sourceHash": "sha256:2d05a5b1ad145a8568b84838984dda0bbd29126ea0dc23b47a27acb7feb9bc2a",
   "runtimeHash": "sha256:14d1da5d7824ba6018d0faa311b4d8bdfdcf07be1739ecb004db80ec7a949963",
-  "placementHash": "sha256:21f0f789d9058963c366e56eeef76f9811c88b97a8a11502c9ff58155d592261",
+  "placementHash": "sha256:f05f3fcd46a806b79ca8333fd27bca0d8384b32a61c338d170a2230149087326",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "status": "passed",
@@ -15,12 +15,13 @@
   "checks": {
     "placement": "orange.county.convention.center.west",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 138.9,
-    "baseElevation": 34.19,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 34.79,
-    "siteGrades": [],
+    "baseElevation": 36.5,
+    "groundAtAnchor": 36.1,
+    "siteGrades": [
+      "Orange County Convention Center West Concourse and its drives"
+    ],
     "planM2": 207645,
     "footprint": {
       "mappedIdentity": "way/549089333",
@@ -119,25 +120,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.69,
-      "gapP95": 12.11,
-      "gapMax": 21.82,
-      "zeroMin": -2.51,
-      "zeroP50": -0.75,
-      "zeroMax": 5.73,
+      "gapP50": -3.54,
+      "gapP95": 14.64,
+      "gapMax": 22.52,
+      "zeroMin": -0.33,
+      "zeroP50": 1.01,
+      "zeroMax": 7.99,
       "floatingRimShare": 0.38
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 34.32,
-      "groundAtAnchor": 34.92,
-      "gapP50": -3.74,
-      "gapMax": 21.89,
-      "zeroMin": -2.41,
-      "zeroP50": -0.69,
-      "zeroMax": 5.86,
+      "baseElevation": 36.5,
+      "groundAtAnchor": 36.1,
+      "gapP50": -3.54,
+      "gapMax": 22.52,
+      "zeroMin": -0.33,
+      "zeroP50": 1.01,
+      "zeroMax": 7.98,
       "floatingRimShare": 0.38
     }
   },
-  "notes": "The model covers its six mapped parts with an overlap of 0.98 and a center offset of 0.5 m; no generic building is left inside, and the viewer removes just these six. The truck road way/400293484 passes under the two bridges at the rear. The red dots are roofs in the air: the entrance canopy, both drop-off roofs and the bridges. The open terrain at the main entrance lies 2.3 m below the survey, so the whole model stands that much lower than in reality; along the northwest dock row the doors stand partly in the ground."
+  "notes": "The model covers its six mapped parts with an overlap of 0.98 and a center offset of 0.5 m; no generic building is left inside, and the viewer removes just these six. The ground now follows the USGS lidar survey of 2018 and is the same on both terrains: 36.5 m at the main entrance, 31 to 31.5 m on the southeast front road, 35.2 to 35.4 m in the truck court. Height 0 of the model stands at the surveyed 36.5 m; it stood 2.2 m lower before. The dock doors begin at that height, about 1.2 m above the court, as a loading dock should, and are no longer in the ground at the northwest. The walls reach into the ground along the whole rim, 7.8 m deep at the median. The red dots are roofs in the air: the entrance canopy, both drop-off roofs and the two bridges to the southwest lobby, below which the truck road passes."
 }

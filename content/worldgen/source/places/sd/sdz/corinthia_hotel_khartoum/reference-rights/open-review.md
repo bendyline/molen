@@ -23,3 +23,11 @@
 - Height: the shadow in December gives 75 to 85 m. With 80 m over the drive one floor is 3.4 m high. The published 85 m of steel then reach into the ground floor or below it.
 - Length: the three views from the south alone give 66 to 74 m, the satellite scenes 55 m, the mapped outline about 70 m at the ground. The model uses 64 m.
 - Lobby block and terrace wing follow the mapped outline. Their heights, 12 m and 5 m, are estimates: no open photograph shows the wing. The north wall and the east end of the entrance hall are simplified.
+
+## Ground under the placement
+
+- [ATLAS/ICESat-2 L2A Global Geolocated Photon Data (ATL03), Version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA National Snow and Ice Data Center, read 2026-12-25 through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service. Licence, from NASA's catalogue record: "These data are freely, openly, and fully available to use without restrictions, provided that you cite the data". Passes of 2019-09-03 (track 1028), 2019-11-04 and 2023-01-27 (track 586), heights turned to the EGM2008 geoid with the [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif) of the public-domain NGA grid. Facts taken: 33 ground heights within 150 m of the hotel, all but one between 380.1 and 381.5 m, so the ground is flat. No line crosses the hotel or the ground west of it.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: 382.5 m southwest of the hotel, 383.5 to 384 m before the entrance, up to 389 m in the northeast, where buildings are held as ground, and the heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-25: outline of the hotel, drive and streets.
+
+The site grade "Corinthia Hotel Khartoum, hotel and drive" is level at 384.0 m under the hotel. It takes the flat shape from the laser and the height from the elevation data before the entrance, because a site at its true height of about 381 m would lie in a pit. Model zero, the drive, stands at 384.0 m.

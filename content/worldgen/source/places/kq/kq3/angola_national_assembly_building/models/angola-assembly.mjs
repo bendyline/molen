@@ -263,7 +263,8 @@ function wings(out, detail) {
       if (detail) {
         // Balustrade round the roofs: outer face, top and the side seen from the courts and above.
         panel(roofY, parapet, 'edge', cream, 0.075);
-        const back = -0.28;
+        // One thin sheet with two sides from afar, where the top would cost too much.
+        const back = detail > 1 ? -0.28 : 0.07;
         sheet(out, 'edge', [surface(roofY, b, back), surface(roofY, a, back), surface(parapet, a, back), surface(parapet, b, back)], cream);
         if (detail > 1) sheet(out, 'edge', [surface(parapet, a, 0.075), surface(parapet, b, 0.075), surface(parapet, b, back), surface(parapet, a, back)], pale);
       }
@@ -303,12 +304,32 @@ function wings(out, detail) {
       }
     }
   }
+  // The two ends of the wings beside the rotunda, and the soffit from there to the gallery wall.
+  const near = ([x, z], r) => [(x * r) / Math.hypot(x, z), (z * r) / Math.hypot(x, z)];
+  const at = ([x, z], y) => [x, y, z];
+  for (const [a, b] of [
+    [outline[18], courts[0][1]],
+    [courts[1][1], outline[27]],
+  ]) {
+    sheet(out, 'outer', [at(a, deckY - 0.03), at(b, deckY - 0.03), at(b, detail ? roofY : parapet - 0.02), at(a, detail ? roofY : parapet - 0.02)], clay);
+    if (!detail) continue;
+    const y = roofY - 0.02;
+    sheet(out, 'edge', [at(a, y), at(b, y), at(near(b, 25.9), y), at(near(a, 25.9), y)], cream);
+    sheet(out, 'base', [at(b, deckY - 0.02), at(a, deckY - 0.02), at(near(a, 27), deckY - 0.02), at(near(b, 27), deckY - 0.02)], step);
+  }
+  // The floor of the arcade, from the wall of the rotunda to the foot of the front arc.
+  for (let i = 18; i <= 26 && detail; i++) {
+    const [a, b] = [outline[i], outline[i + 1]];
+    sheet(out, 'base', [at(a, deckY - 0.02), at(b, deckY - 0.02), at(near(b, 27), deckY - 0.02), at(near(a, 27), deckY - 0.02)], step);
+  }
   // The mapped front arc is the foot of the rotunda; the roof ends at the gallery wall behind it.
-  const roofLine = outline.map(([x, z], i) => {
-    const pull = i >= 18 && i <= 27 ? 25.9 / Math.hypot(x, z) : 1;
-    return [x * pull, z * pull];
+  const roofLine = outline.flatMap((p, i) => {
+    if (i < 18 || i > 27) return [p];
+    const back = near(p, 25.9);
+    return i === 18 ? [p, back] : i === 27 ? [back, p] : [back];
   });
-  cap(out, 'cap', roofLine, courts, roofY, roof);
+  // From afar the parapet is one sheet, so the roof lies level with its top.
+  cap(out, 'cap', roofLine, courts, detail ? roofY : parapet - 0.02, roof);
 }
 
 // Heights of the rotunda above the same datum as the wings, measured in the 2013 photograph.
@@ -348,7 +369,8 @@ function rotunda(out, detail) {
   const sides = [10, 20, 36, 54][detail];
   const drum = (slot, levels, tint) => mass(out, slot, levels, sides, tint);
   if (!detail) {
-    drum('outer', [[deckY, 27.4], [ARCADE, 27.4]], clay);
+    // Down to the foot of the base, which stands in front of it without a floor between.
+    drum('outer', [[lowFoot, 27.4], [ARCADE, 27.4]], clay);
     drum('edge', [[ARCADE, 29.9], [13.8, 29.2]], cream);
     drum('outer', [[13.7, 26.4], [CORNICE, 26]], clay);
     drum('edge', [[CORNICE, 28.6], [ATTIC, 28.6]], cream);

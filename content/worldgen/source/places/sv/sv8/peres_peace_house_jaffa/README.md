@@ -1,9 +1,7 @@
-# Peres Peace House
+# Peres Center for Peace and Innovation
 
-Thin translucent seams alternate with pale green concrete strata across the low building. A tapered podium and two opposing ramps define its seafront terrace.
+A long box of pale concrete courses and glass strips in the slope above the sea at Jaffa, with a blue glass bay over the entrance.
 
-The angular shell and platform dimensions are medium-fi estimates. The adjacent cemetery, street and park are excluded.
+The plan follows the building outline in OpenStreetMap. Appearance and heights come from openly licensed photographs. Sources and estimates: [open review](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/sv/sv8/peres_peace_house_jaffa/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/sv/sv8/peres_peace_house_jaffa/models/generate.mjs`.

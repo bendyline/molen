@@ -14,6 +14,10 @@ Read on 2026-12-24. No commercial imagery was opened.
 | Collins Street | [Collins Street Melb](https://commons.wikimedia.org/wiki/File:Collins_Street_Melb.jpg), Bidgee, 8 March 2008 | CC BY 3.0 | Glass front along Collins Street, color of the roof edge |
 | Published facts | https://en.wikipedia.org/wiki/Southern_Cross_railway_station | facts only | Opening in 2006, the wave roof that lets hot diesel smoke leave at the tops of the dunes, columns about 40 m apart |
 
+## Ground
+
+The two site grades of the station take their shape from the Geoscience Australia elevation model (tracks 7 to 8 m, Spencer Street 9 to 10.6 m) and, for the ramp of Collins Street beside the glass front, from the City of Melbourne point cloud of 2018 (14.4 m at the bridge end, 9.2 m at Spencer Street). The open terrain tiles hold the towers of the city center here and stand some meters too high all round, so ground and model are raised by 5 m together. Read on 2026-12-24.
+
 ## Estimated
 
 - The angle and thickness of the column arms, the ribs and the bars under the light strips. The places of the columns are mapped, and they agree with the dips of the roof in the point cloud.

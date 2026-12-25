@@ -15,6 +15,8 @@ const p = JSON.parse(
     ),
   ),
   ref = 'palette:#ffffff',
+  /** The entrance ground is zero; toward the pool the real ground lies a little lower. */
+  FOOTING = -1,
   C = {
     wall: rgb('b9c1b7'),
     frame: rgb('74867e'),
@@ -153,7 +155,7 @@ function screen(o, f, x0, x1, y0, y1, d) {
 function facade(o, f, d, isFront) {
   const n = Math.max(1, Math.round(f.len / (d === 0 ? 11 : 6))),
     step = f.len / n;
-  panel(o, 'wall', f, 0, f.len, 0, 6.3);
+  panel(o, 'wall', f, 0, f.len, FOOTING, 6.3);
   panel(o, 'glass', f, 0, f.len, 6.3, 28, -0.55);
   if (!isFront) {
     for (let k = 0; k < n; k++) {
@@ -214,7 +216,7 @@ function facade(o, f, d, isFront) {
   }
 }
 function body(o, d) {
-  cap(o, 'wall', p.core, 0.03, false);
+  cap(o, 'wall', p.core, FOOTING, false);
   prism(o, 'trim', p.core, 27.95, 28.45);
   for (let i = 0; i < p.core.length; i++) {
     const a = p.core[i],
@@ -237,6 +239,8 @@ function canopy(o, d) {
       d === 0 ? 0.9 : 1.05,
       C.frame,
     );
+  // The ground falls toward the pool: each post stands on a pier.
+  for (const [x, z] of corners) box(o, 'trim', x, FOOTING, z, 1.3, 0.15 - FOOTING, 1.3);
   const rear = [p.portico[0], p.portico[4]],
     back = rear.map((q) => [q[0], q[1]]),
     landing = [back[0], back[1], [back[1][0], 6.8], [back[0][0], 6.8]];
@@ -384,6 +388,6 @@ export const mansionModel = {
     'Exact2048x1536publishedQuallaPD-selforiginal individually inspected/nativeSHA1matched. First native revision20747356/singleoriginalupload by Nimba-travellor at2009-04-28T15:29:17Z explicitly declaresSourceCamera/Author=my-self/PD-self. Literalcreatorcredit retained with originalaccount evidence, no inventedrealname or siblingmetadata edits. Old1850/1922presidentialresidenceimages are different structures and excluded. No other agency/restricted imagery, photo/generatedbitmap texture, downloadedmesh or fine presidentialseal artwork used.',
     'Detailedscreenbands are genuine open original geometricdiamond lattice with recessedglassbehind; exactoriginalbreezeblock motif/cellcensus/finish is approximated, not claimed reproduced. District uses coarseopenlattice and skyline solidcoloredscreen cues. Lower obscuredstoreys/wingrear/finebalcony/rooftopservices and post2022renovationpaint/glazing repairs remain bounded from a singlewholefront original. Stable principalstructure represented; exact2026cosmeticfitout unverified.',
     'Native projectedcanopy controlpoints locate its upperroof envelope, not surveyedgroundfootings; wholeoriginal maincore and structuralfrontprojection retained. Fourcanopyposts and boundedmidlanding/approachstair are intrinsic, separatefence/gates/yardplatform/nearbyCapitol/officebuildings/landscape/trees/roads/people/vehicles/flags and undergroundshelter/pool/rooms excluded. No whole-site floor.',
-    'Independent400m129x129field/16641samples and originalrawsource tilebytes frozen beforegeometry; no fitting/flattening/reacquisition. CompositeDEMmay containstructure/vegetation/outliers, not surveyed thresholddatum. Portable/shared/context use separateflatinspectionground. Nativeplacement preview/replaceFootprint=false; exactestategrade/threshold/footing/compatiblehostattachment unverified.',
+    'Independent400m129x129field/16641samples and originalrawsource tilebytes frozen beforegeometry; no fitting/flattening/reacquisition. CompositeDEMmay containstructure/vegetation/outliers, not surveyed thresholddatum. Portable/shared/context use separateflatinspectionground. The walls and the piers under the canopy posts go 1m below the entrance ground. The placement replaces the mapped mansion; exactestategrade/threshold/footing/compatiblehostattachment unverified.',
   ],
 };

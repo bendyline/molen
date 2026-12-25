@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.great_pyramid_of_cholula",
-  "inputHash": "sha256:569a25ff7c01eca3e26f1957e042639ee284a503a7772e721e0db85d432fd4d2",
-  "sourceHash": "sha256:90df5f88057b6a7084f4811ff65bb0f7de2c89156e2fbf0ad0714e51650ff62d",
-  "runtimeHash": "sha256:564128affd01d81bfb7bbad1c9036f1e929c82122adb320fddd4a003d333c17d",
-  "placementHash": "sha256:de16892cd25704ce10262bd5f712543287cc0ea5fab49ca3fc315e6ba9a2adea",
+  "inputHash": "sha256:b697d6e69169e34f4f1765212eba1e07552863ac11855690cdcad8bfd2b792d4",
+  "sourceHash": "sha256:e823172ada5bea3e4c5e24598bf1a8bf26d4a35ab3e47f351b5f9fafc5b9870f",
+  "runtimeHash": "sha256:9ca159986f6676efd476d116acca43baea17d84d88f94b1e28fbdd18fb724971",
+  "placementHash": "sha256:6a2a4652f6be292db4b260242f7d94af7118eb894a5c4c9d716e77721e8886b2",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "great-pyramid-of-cholula",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -18,8 +18,11 @@
     "datum": "terrain",
     "heading": 0,
     "baseElevation": 2141.01,
-    "groundAtAnchor": 2191.61,
-    "siteGrades": [],
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 2192.2,
+    "siteGrades": [
+      "Great Pyramid of Cholula"
+    ],
     "planM2": 89225,
     "footprint": {
       "mappedIdentity": null,
@@ -271,25 +274,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -10.47,
-      "gapP95": -5.09,
-      "gapMax": 0.08,
-      "zeroMin": -13.33,
-      "zeroP50": -6.16,
-      "zeroMax": -0.07,
+      "gapP50": -10.25,
+      "gapP95": -5.08,
+      "gapMax": 0.02,
+      "zeroMin": -11.67,
+      "zeroP50": -5.94,
+      "zeroMax": 0.46,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 2140.92,
-      "groundAtAnchor": 2191.31,
-      "gapP50": -10.19,
-      "gapMax": -0.01,
-      "zeroMin": -12.8,
-      "zeroP50": -5.88,
-      "zeroMax": 0.52,
+      "groundAtAnchor": 2192.2,
+      "gapP50": -10.34,
+      "gapMax": -0.07,
+      "zeroMin": -11.76,
+      "zeroP50": -6.03,
+      "zeroMax": 0.37,
       "floatingRimShare": 0
     }
   },
-  "notes": "A cutout removes only the three mapped ruins that the model rebuilds: the Patio de los Altares with the southern excavation (way 466134806, 9453 m²), the western exposed ruin (way 466093655) and the altar platform (way 466134805). The church Nuestra Señora de los Remedios on the summit, the side buildings and the chapel at the southeast foot are not in the model and keep their mapped blocks. The base reaches 4 m and more into the ground, and the rim shows no open gap above 0.08 m. What is wrong is the northwest edge of the ground opening: the published terrain stands up to 3.4 m higher than the model's slope there (over a third of the edge, 0.6 m on the regional terrain), which leaves an earth step in front of the mound. The terrain needs to be lowered to the regional heights along that edge."
+  "notes": "The cutout takes away the mapped southern excavation (way 466134806), the western ruin (way 466093655) and the altar platform (way 466134805). The altar's outline lay only 89.8 percent inside the cutout and stood as a small house on the modeled altar; the limit is now 0.85. The church way 466164933 and its side buildings stay mapped and stand on the crown, which had been 9 m too low under them. The ground carries the INEGI survey of the mound: along the edge of the ground opening it rises over the model at 38 of 3202 points by at most 0.30 m on the published terrain (before 1114 points, 3.41 m) and by at most 0.39 m on the regional one. No part of the rim floats; the largest gap is 0.03 m. Seen in the explorer from the west, the northwest and the altar court, slopes, courts and paths meet the lawn. The mapped street of the town stays outside."
 }

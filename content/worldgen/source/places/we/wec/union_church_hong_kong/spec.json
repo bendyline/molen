@@ -11,20 +11,20 @@
     "latitude": 22.276139
   },
   "size": [
-    41.510000228881836,
-    17.911017179489136,
-    32.52549934387207
+    33.91499900817871,
+    18.565900087356567,
+    31.121889114379883
   ],
   "actualBounds": {
     "min": [
-      -19.639999389648438,
-      -0.5451171398162842,
-      -16.945499420166016
+      -18.219999313354492,
+      -1.2000000476837158,
+      -8.861888885498047
     ],
     "max": [
-      21.8700008392334,
+      15.694999694824219,
       17.36590003967285,
-      15.579999923706055
+      22.260000228881836
     ]
   },
   "visualBrief": "The 1955 granite Union Church sanctuary, detached bell tower and Kennedy Road entrance as photographed in 2007.",
@@ -246,10 +246,7 @@
   "fidelityTarget": "medium-fi",
   "mediumFiContext": {
     "scale": 1.43,
-    "terrain": {
-      "descriptor": "terrain-review.terrain.json",
-      "heightmap": "terrain-review.height.png"
-    }
+    "groundY": 1
   },
   "fidelityStatus": "review-in-qa.json",
   "reviewStatus": "review-in-qa.json",
@@ -257,7 +254,7 @@
     "orientationPolicy": "mapped-footprint",
     "status": "historical-proposal",
     "groundContactReviewed": true,
-    "groundContactBasis": "Lands Department original 5 m datum on Kennedy Road immediately along the old granite retaining terrace.",
+    "groundContactBasis": "South pavement of Kennedy Road (OpenStreetMap way 580271977) in front of the street wall. The street climbs from about 0.6 m over the model's zero at the east end of the wall to about 2 m at the foot of the stair; the terrace lies at 4.2 m.",
     "anchor": [
       114.158177,
       22.276139
@@ -268,20 +265,21 @@
     "groundModelY": 0,
     "terrainReference": {
       "anchor": [
-        114.1582325043707,
-        22.276288527371996
+        114.15820191389366,
+        22.27620611739993
       ],
-      "modelHeight": 0,
-      "basis": "Lands Department original 5 m datum on Kennedy Road immediately along the old granite retaining terrace."
+      "modelHeight": 0.9,
+      "basis": "South pavement of Kennedy Road (OpenStreetMap way 580271977) in front of the street wall. The street climbs from about 0.6 m over the model's zero at the east end of the wall to about 2 m at the foot of the stair; the terrace lies at 4.2 m."
     },
     "replaceFootprint": false,
     "featureIds": [
-      "way/533552158@2"
+      "way/533552158@2",
+      "way/533552158@3 with the nodes of 2021-01-14"
     ],
     "source": "https://api.openstreetmap.org/api/0.6/way/533552158/2",
     "mapGeometrySource": "map-frame.json",
-    "mapGeometryHash": "sha256:747a501905fc24319d4faed0f914d9695bff732b13708c1598d6a03c345f08b6",
-    "notes": "The original Hong Kong 5 m elevation grid determines the Kennedy Road retaining grade. The old sanctuary and freestanding tower are proportioned from the 2007 reference and the official architectural description."
+    "mapGeometryHash": "sha256:823fa831362ee6ddeb3e41916ff4fe78770bf1cd9576ae44e2c34ab5b82116ee",
+    "notes": "The lot as drawn in 2017 lies over Kennedy Road; the model stands 6.5 m farther uphill and 2.2 m farther east, behind the mapped pavement. The sanctuary and the freestanding tower are proportioned from open photographs of 2007 and 2017 and the official architectural description."
   },
   "sharedSurfaces": [
     {
@@ -322,64 +320,64 @@
     }
   ],
   "limitations": [
-    "The old lot is recorded by the native 2017 map. The exact sanctuary, tower dimensions, step details and rear elevations are estimated from the original 2007 photography and the official building description.",
+    "The old lot is recorded by the native 2017 map. The exact sanctuary, tower dimensions, step details and rear elevations are estimated from open photographs of 2007 and 2017 and the official building description.",
     "The modeled church is the demolished sanctuary. The 2023 replacement remains separate from the dated model."
   ],
-  "sourceLicense": "Original reconstruction from the author-dedicated public-domain 2007 photographs, native ODbL site records and the Lands Department open ground survey.",
+  "sourceLicense": "Original reconstruction from open photographs of 2007 (public domain) and 2017 (CC BY-SA 4.0) and ODbL site records; see reference-rights/open-review.md.",
   "qaLodCameras": [
     {
       "name": "union-church-hong-kong-skyline",
       "position": [
-        35,
+        37.2,
         23,
-        -44
+        -37.5
       ],
       "lookAt": [
-        -1,
+        1.2,
         8.9,
-        0.4
+        6.9
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "union-church-hong-kong-district",
       "position": [
-        35,
+        37.2,
         23,
-        -44
+        -37.5
       ],
       "lookAt": [
-        -1,
+        1.2,
         8.9,
-        0.4
+        6.9
       ],
       "reviewLod": "district"
     },
     {
       "name": "union-church-hong-kong-street",
       "position": [
-        35,
+        37.2,
         23,
-        -44
+        -37.5
       ],
       "lookAt": [
-        -1,
+        1.2,
         8.9,
-        0.4
+        6.9
       ],
       "reviewLod": "street"
     },
     {
       "name": "union-church-hong-kong-closeup",
       "position": [
-        35,
+        37.2,
         23,
-        -44
+        -37.5
       ],
       "lookAt": [
-        -1,
+        1.2,
         8.9,
-        0.4
+        6.9
       ],
       "reviewLod": "closeup"
     }
@@ -388,40 +386,53 @@
     {
       "name": "former-granite-sanctuary-and-detached-tower",
       "position": [
-        35,
+        37.2,
         23,
-        -44
+        -37.5
       ],
       "lookAt": [
-        -1,
+        1.2,
         8.9,
-        0.4
+        6.9
       ]
     },
     {
       "name": "kennedy-road-granite-front-and-service-stair",
       "position": [
-        16,
+        18.2,
         7,
-        -31
+        -24.5
       ],
       "lookAt": [
-        -1,
+        1.2,
         8.6,
-        -8.2
+        -1.7
+      ]
+    },
+    {
+      "name": "entrance-stair-along-the-street-wall",
+      "position": [
+        -26,
+        5,
+        -22
+      ],
+      "lookAt": [
+        -4.5,
+        7.2,
+        -1
       ]
     },
     {
       "name": "gable-and-side-window-wall",
       "position": [
-        26,
-        13,
-        22
+        36,
+        15,
+        34
       ],
       "lookAt": [
-        6,
-        9.4,
-        2
+        8.2,
+        9,
+        9
       ]
     }
   ],
@@ -429,10 +440,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 3437,
-    "vertices": 10311,
+    "triangles": 3173,
+    "vertices": 9519,
     "materials": 7,
-    "bytes": 546940,
-    "sha256": "sha256:4526b6977621ecf87a09b2198e70fbe9a96445b46267363cf21a9e6c2bd99290"
+    "bytes": 515224,
+    "sha256": "sha256:06e73beeffd60e1bd2a7da56290515cf3987e2c991d220ecdb159f7f8338eac6"
   }
 }

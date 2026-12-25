@@ -345,9 +345,9 @@ function body(o, P, top, d, { bottom = F, glass = true, inset = 0, bands = 0 } =
       }
   }
 }
-function disc(o, id, top, d, crown = false) {
+function disc(o, id, top, d, { crown = false, glass = true } = {}) {
   const P = small(plan(id), d);
-  body(o, P, top - 0.22, d, { bottom: F + 0.2, glass: true });
+  body(o, P, top - 0.22, d, { bottom: F + 0.2, glass });
   flat(o, 'roof', P, top);
   if (d > 0) {
     prism(o, 'trim', P, top - 0.2, top + 0.1);
@@ -585,7 +585,8 @@ function pavilionAndOffices(o, d) {
       const t = (k + 0.5) / n,
         x = f.a[0] + (f.b[0] - f.a[0]) * t,
         z = f.a[1] + (f.b[1] - f.a[1]) * t;
-      box(o, 'wall', x, F, z, 0.42, h - F, 0.42);
+      // The column heads end 4 cm under the roof top, so that the two do not flicker on one plane.
+      box(o, 'wall', x, F, z, 0.42, h - F - 0.04, 0.42);
     }
   }
   const adm = A.administration,
@@ -611,7 +612,7 @@ function pavilionAndOffices(o, d) {
           const t = (k + 0.5) / n,
             x = f.a[0] + (f.b[0] - f.a[0]) * t,
             z = f.a[1] + (f.b[1] - f.a[1]) * t;
-          box(o, 'wall', x, F, z, 0.16, s.bodyTop - F, 0.16);
+          box(o, 'wall', x, F, z, 0.16, s.bodyTop - F - 0.04, 0.16);
         }
       }
   }
@@ -949,8 +950,9 @@ function artworks(o, d) {
 }
 function build(o, _frame, d = 3) {
   disc(o, A.gallery.id, A.gallery.bodyTop, d);
-  disc(o, A.parlatino.id, A.parlatino.bodyTop, d, true);
-  disc(o, A.reception.id, A.reception.bodyTop, d);
+  disc(o, A.parlatino.id, A.parlatino.bodyTop, d, { crown: true });
+  // The reception is the one round building with white walls instead of dark glass.
+  disc(o, A.reception.id, A.reception.bodyTop, d, { glass: false });
   libraryAndHall(o, d);
   auditorium(o, d);
   pavilionAndOffices(o, d);

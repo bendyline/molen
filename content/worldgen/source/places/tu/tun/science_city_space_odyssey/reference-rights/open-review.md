@@ -37,3 +37,11 @@ The [operator's page](https://sciencecitykolkata.org.in/attractions/space-odysse
 - The east side repeats the west side; the photographs show only its northern wing. The feet of the eastern struts mirror the western ones.
 - Doors behind the porch and the depth of the porch are generic.
 - Dome and pavilion are shown as in 2015; the later photographs show only the arch.
+
+## Ground under the placement
+
+- [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4), Maarten Pronk, 4TU.ResearchData, CC BY 4.0, read 2026-12-24 (tile N22E088): bare ground without trees and roofs, 3.4 to 4.1 m under the theatre, the Dynamotion Hall and the ways beside them, so the land is flat.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: both follow the roof of the Dynamotion Hall; they also give the heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: the outlines of dome, pavilion and hall and the service road in the east.
+
+Two site grades join the earlier grade of the pavilion at its southern edge: "Kolkata Science City Space Theatre porch toward the Dynamotion Hall" (7.15 falling to 7.0 m) and "Science City, Kolkata, Dynamotion Hall and the porch of the Space Theatre" (7.0 m under the hall). The theatre stands at 7.1 m, so the floor of its porch lies at 7.2 m. These heights fit the terrain as the map draws it; they are not surveyed heights and lie some 3 m above the true ground.

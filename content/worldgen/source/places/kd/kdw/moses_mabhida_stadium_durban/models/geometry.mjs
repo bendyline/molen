@@ -1,8 +1,9 @@
 /**
- * Moses Mabhida Stadium, in meters: +Y up from street level, +X along the arch toward its single
- * northern foot, +Z the seaward (east) side. Bowl, roof opening and arch follow OpenStreetMap
- * relation 318673 and ways 44108242 and 172893308; heights are published or read from open
- * photographs (reference-rights/open-review.md).
+ * Moses Mabhida Stadium, in meters: +Y up from the northern plaza (7.3 m above the sea), +X along
+ * the arch toward its single northern foot, +Z the seaward (east) side. Bowl, roof opening, arch
+ * and platform follow OpenStreetMap relations 318673 and 1136344 and ways 44108242, 172893308 and
+ * 708211459; the levels of platform, pitch, southern steps, rim and roof come from laser passes of
+ * ICESat-2, the height of the arch is published (reference-rights/open-review.md).
  */
 import {
   abox,
@@ -43,12 +44,20 @@ const TURF_LIGHT = rgb('5d8a47');
 const MARK = rgb('eef1ea');
 const SEATS = ['cfc7ad', 'b9bda0', '8fa98f', '6b93a0'].map((c) => rgb(c));
 
-const FOOT = -4; // the foundation reaches below the uneven open terrain
+const LAWN = rgb('6b8a55');
+const POOL = rgb('6f8f97');
+
+const FOOT = -4.6; // the streets beside the platform lie 2.4 to 3.2 m under the northern plaza
 const DECK = 5;
+const SOUTH = 4; // the southern part of the platform lies a meter lower
+const STREET = -1.6; // the plaza at the end of the southern steps
+const PITCH = -2.5;
 const APEX = 106;
+/** The platform falls from the stands to its southern part. */
+const deckAt = (x) => DECK + (SOUTH - DECK) * Math.min(1, Math.max(0, (-158 - x) / 28));
 
 /** Outer edge of the roof: higher on the long sides than over the two ends. */
-const rimHeight = (a) => 26.5 + 20.5 * Math.sin(a) ** 2;
+const rimHeight = (a) => 28 + 17 * Math.sin(a) ** 2;
 const rimAt = (a, grow = 0) => [
   0.25 + (147 + grow) * Math.cos(a),
   rimHeight(a),
@@ -90,12 +99,20 @@ function openingHalf(x) {
   }
   return 0;
 }
-/** Inner edge of the roof for the same angle; alternate cables carry it higher. */
-function innerAt(a, high) {
+/** Inner edge of the roof for the same angle. */
+function innerAt(a) {
   const x = 3.7 + 119.3 * Math.cos(a);
   const s = Math.sin(a);
   const z = Math.abs(s) < 1e-6 ? 0 : Math.sign(s) * openingHalf(x);
-  return [x, 34.5 + 0.47 * Math.abs(z) + (high ? 2.5 : 0), z];
+  return [x, 35 + 13.5 * Math.pow(Math.abs(z) / 57, 0.8), z];
+}
+/** Where the folds are highest: the cables pull every other one up short of the inner edge. */
+const CREST = 0.78;
+function crestAt(a, high) {
+  const p = mix(rimAt(a, -0.9), innerAt(a), CREST);
+  const k = Math.abs(innerAt(a)[2]) / 57;
+  p[1] = innerAt(a)[1] + (high ? 1.5 + 6.5 * Math.pow(k, 1.5) : k);
+  return p;
 }
 /** The bowl stands open between the two southern legs, and by two bays behind the northern foot. */
 const open = (a) => Math.cos(a) < 0 && Math.abs(Math.sin(a)) < 0.17;
@@ -112,99 +129,112 @@ function facing(out, slot, points, toward, color) {
 const UP = [0, 1, 0];
 const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
 
-/** Mapped edge of the raised platform, without the far part of its north-western promenade. */
+/**
+ * Mapped edge of the raised platform (relation 1136344) with its north-western arm up to the road
+ * bridge and the southern part over Battery Beach Road (way 708211459).
+ */
 const PLATFORM = [
   // skyline, district, street
   [
-    [-193.1, -23.2],
-    [-183, 61.5],
-    [-63, 140.3],
-    [-10.5, 151.8],
+    [-253, -27],
+    [-253, 23],
+    [-237.4, 23],
+    [-192, 70],
+    [-182.6, 61.3],
+    [-62.8, 140.2],
+    [-10.3, 151.7],
     [42.4, 146.8],
-    [108.9, 119.6],
-    [149.1, 81.3],
+    [108.8, 119.6],
+    [148.9, 81.4],
     [189.6, -16.9],
-    [234.3, -40.1],
-    [223.5, -53.3],
-    [228, -112],
-    [177, -95],
-    [159, -122],
-    [109.3, -115.2],
-    [39.2, -147.5],
+    [234.3, -42],
+    [227.9, -68.8],
+    [228.2, -224],
+    [265.5, -243.6],
+    [266.2, -275.8],
+    [160.8, -246.1],
+    [157, -152],
+    [134, -120],
+    [108.9, -115.1],
+    [39, -147.4],
     [-41.9, -146.8],
-    [-87.8, -128.5],
-    [-182.4, -63.8],
+    [-105, -116.7],
+    [-236.7, -26.8],
   ],
   [
-    [-193.1, -23.2],
-    [-193.3, 19.7],
-    [-183, 61.5],
-    [-85.5, 129.7],
-    [-63, 140.3],
-    [-41.7, 147.2],
-    [-10.5, 151.8],
-    [8, 152.1],
+    [-253, -27],
+    [-253, 23],
+    [-237.4, 23],
+    [-214, 36.7],
+    [-192, 70],
+    [-182.6, 61.3],
+    [-104.1, 116.7],
+    [-62.8, 140.2],
+    [-41.5, 147.1],
+    [-10.3, 151.7],
+    [8.1, 152.1],
     [42.4, 146.8],
-    [77.9, 135.7],
-    [108.9, 119.6],
-    [129.5, 103.6],
-    [149.1, 81.3],
-    [165.5, 50.5],
+    [77.8, 135.7],
+    [108.8, 119.6],
+    [129.3, 103.7],
+    [148.9, 81.4],
+    [165.2, 50.6],
     [176, 10],
-    [181.5, 8],
     [183, -3],
     [189.6, -16.9],
     [203, -28.5],
     [226.9, -33.5],
-    [234.3, -40.1],
-    [234.6, -46.9],
+    [234.8, -43],
     [223.5, -53.3],
     [227.9, -68.8],
-    [228, -112],
-    [206, -111],
-    [194, -100],
-    [177, -95],
-    [166, -101],
-    [165, -108],
-    [169, -116],
-    [159, -122],
-    [146.5, -115.3],
-    [140.9, -124.6],
-    [127.4, -116.6],
-    [109.3, -115.2],
-    [94, -120.7],
-    [67.3, -137.8],
-    [39.2, -147.5],
-    [-6.3, -151.9],
+    [228.2, -224],
+    [240, -236.9],
+    [265.5, -243.6],
+    [266.2, -275.8],
+    [160.8, -246.1],
+    [159.2, -163],
+    [153, -140.4],
+    [140.5, -124.4],
+    [127.1, -116.5],
+    [108.9, -115.1],
+    [93.7, -120.6],
+    [67.1, -137.7],
+    [39, -147.4],
+    [-6.4, -151.9],
     [-41.9, -146.8],
-    [-59.6, -141.7],
-    [-87.8, -128.5],
-    [-182.4, -63.8],
+    [-74.7, -135.1],
+    [-105, -116.7],
+    [-236.7, -26.8],
   ],
   [
-    [-193.1, -23.2],
-    [-193.3, 19.7],
-    [-190.5, 36],
-    [-183, 61.5],
-    [-146.4, 86.3],
-    [-104.4, 116.8],
-    [-85.5, 129.7],
-    [-63, 140.3],
-    [-41.7, 147.2],
-    [-22.3, 150.8],
-    [-10.5, 151.8],
-    [8, 152.1],
+    [-253, -27],
+    [-253, 23],
+    [-237.4, 23],
+    [-214, 36.7],
+    [-195.4, 68.2],
+    [-190.4, 70.8],
+    [-182.6, 61.3],
+    [-167.5, 71.8],
+    [-146.1, 86.2],
+    [-104.1, 116.7],
+    [-85.2, 129.6],
+    [-62.8, 140.2],
+    [-41.5, 147.1],
+    [-22.2, 150.7],
+    [-10.3, 151.7],
+    [8.1, 152.1],
+    [26.2, 149.7],
     [42.4, 146.8],
     [64.6, 141],
-    [77.9, 135.7],
-    [89.4, 130.3],
-    [108.9, 119.6],
-    [118.6, 112.6],
-    [129.5, 103.6],
-    [137.5, 95.7],
-    [149.1, 81.3],
-    [155.4, 72],
-    [165.5, 50.5],
+    [77.8, 135.7],
+    [89.3, 130.4],
+    [108.8, 119.6],
+    [118.4, 112.6],
+    [129.3, 103.7],
+    [137.3, 95.8],
+    [148.9, 81.4],
+    [155.2, 72.1],
+    [165.2, 50.6],
     [176, 10],
     [181.5, 8],
     [183, -3],
@@ -219,73 +249,144 @@ const PLATFORM = [
     [223.5, -53.3],
     [226.6, -58.7],
     [227.9, -68.8],
-    [228, -112],
-    [206, -111],
-    [201, -105],
-    [194, -100],
-    [186, -96],
-    [177, -95],
-    [171, -97],
-    [166, -101],
-    [165, -108],
-    [169, -116],
-    [159, -122],
-    [146.5, -115.3],
-    [140.9, -124.6],
-    [135.1, -120],
-    [127.4, -116.6],
-    [119.6, -114.9],
-    [109.3, -115.2],
-    [101.4, -117],
-    [94, -120.7],
-    [80.2, -130.3],
-    [67.3, -137.8],
-    [54.9, -143],
-    [39.2, -147.5],
-    [25.2, -150],
-    [9.7, -151.7],
-    [-6.3, -151.9],
-    [-24.2, -150.2],
+    [227.5, -115.8],
+    [228.2, -224],
+    [231.4, -231.8],
+    [240, -236.9],
+    [265.5, -243.6],
+    [266.2, -275.8],
+    [160.8, -246.1],
+    [159.2, -163],
+    [157.4, -154],
+    [153, -140.4],
+    [146.5, -130.1],
+    [140.5, -124.4],
+    [134.7, -119.9],
+    [127.1, -116.5],
+    [119.2, -114.8],
+    [108.9, -115.1],
+    [101.2, -116.9],
+    [93.7, -120.6],
+    [80, -130.2],
+    [67.1, -137.7],
+    [54.7, -142.9],
+    [39, -147.4],
+    [25.1, -150],
+    [9.6, -151.6],
+    [-6.4, -151.9],
+    [-24.3, -150.2],
     [-41.9, -146.8],
-    [-59.6, -141.7],
+    [-59.5, -141.7],
     [-74.7, -135.1],
-    [-87.8, -128.5],
-    [-182.4, -63.8],
-    [-188.5, -44.2],
+    [-87.7, -128.5],
+    [-105, -116.7],
+    [-182, -63.9],
+    [-236.7, -26.8],
   ],
 ];
-/** The mapped opening in its north-western corner. */
-const COURT = [
-  [],
+/** Lawns on the platform, level with its paving (ways 1434356996, 44107915 and 1100450846). */
+const LAWNS = [
   [
-    [210.3, -103],
-    [185.9, -81.4],
-    [185.7, -66.9],
-    [195.8, -57.9],
-    [208.4, -57.8],
-    [217.3, -63.9],
-    [218.8, -104.3],
-    [214.4, -107.5],
+    [
+      [161.6, -202.3],
+      [160.6, -163],
+      [143.5, -125.4],
+      [152, -117],
+      [170.5, -131.6],
+      [192.6, -201.3],
+    ],
+    [
+      [204.5, -201.2],
+      [219.1, -201.6],
+      [219.4, -145.3],
+      [197.3, -102.3],
+      [166.9, -99.5],
+    ],
   ],
   [
-    [210.3, -103],
-    [200.7, -93.5],
-    [188.9, -86.1],
-    [185.9, -81.4],
-    [184.2, -72.5],
-    [185.7, -66.9],
-    [191.1, -60.5],
-    [195.8, -57.9],
-    [204.4, -56.8],
-    [208.4, -57.8],
-    [213.3, -59.8],
-    [217.3, -63.9],
-    [218.3, -67.6],
-    [219, -78.3],
-    [218.8, -104.3],
-    [218.3, -106],
-    [216.3, -107.4],
-    [214.4, -107.5],
+    [
+      [161.6, -202.3],
+      [160.6, -163],
+      [154.3, -139.8],
+      [143.5, -125.4],
+      [146.6, -117],
+      [158.6, -121.9],
+      [170.5, -131.6],
+      [187.5, -165.9],
+      [192.6, -201.3],
+    ],
+    [
+      [204.5, -201.2],
+      [219.1, -201.6],
+      [219.4, -145.3],
+      [212.5, -121.6],
+      [197.3, -102.3],
+      [179.7, -94.6],
+      [166.9, -99.5],
+      [168.7, -116.2],
+      [190.9, -145.9],
+    ],
+    [
+      [209.8, -102.8],
+      [188.5, -85.9],
+      [184.3, -69.3],
+      [200.1, -56.8],
+      [216.8, -63.7],
+      [218.3, -104.2],
+    ],
+  ],
+  [
+    [
+      [161.6, -202.3],
+      [160.6, -163],
+      [158.7, -153.6],
+      [154.3, -139.8],
+      [147.4, -129],
+      [143.5, -125.4],
+      [146.6, -117],
+      [151.8, -118.1],
+      [158.6, -121.9],
+      [164.4, -126.2],
+      [170.5, -131.6],
+      [177.7, -143],
+      [182.7, -151.9],
+      [187.5, -165.9],
+      [191.9, -182.4],
+      [192.6, -201.3],
+    ],
+    [
+      [204.5, -201.2],
+      [219.1, -201.6],
+      [219.4, -145.3],
+      [217.6, -133.2],
+      [212.5, -121.6],
+      [205.7, -111],
+      [197.3, -102.3],
+      [188.2, -97.3],
+      [179.7, -94.6],
+      [171.8, -95.9],
+      [166.9, -99.5],
+      [164.5, -107.7],
+      [168.7, -116.2],
+      [181.3, -129.8],
+      [190.9, -145.9],
+      [196.7, -163.6],
+      [200.2, -178.8],
+    ],
+    [
+      [209.8, -102.8],
+      [200.3, -93.3],
+      [188.5, -85.9],
+      [184.4, -77.7],
+      [184.3, -69.3],
+      [190.7, -60.4],
+      [200.1, -56.8],
+      [207.9, -57.7],
+      [216.8, -63.7],
+      [218.5, -78.1],
+      [218.3, -104.2],
+      [214.7, -107.5],
+    ],
   ],
 ];
 /** Move a line of points sideways by d (inward for an outward ring). */
@@ -306,49 +407,82 @@ function shift(points, d, closed) {
   });
 }
 
+/** Add the points where a closed line crosses x. */
+const splitAt = (ring, x) =>
+  ring.flatMap((p, i) => {
+    const q = ring[(i + 1) % ring.length];
+    return (p[0] - x) * (q[0] - x) < 0
+      ? [p, [x, p[1] + ((q[1] - p[1]) * (x - p[0])) / (q[0] - p[0])]]
+      : [p];
+  });
+
 function platform(out, sides, detail) {
-  const edge = outwardRing(PLATFORM[detail]);
+  const edge = splitAt(splitAt(outwardRing(PLATFORM[detail]), -158), -186);
   const bowlRing = Array.from({ length: sides }, (_, i) => {
     const p = mix(footAt((2 * Math.PI * i) / sides), [0, DECK, 0], 0.06);
     return [p[0], p[2]];
   });
-  const holes = COURT[detail].length ? [bowlRing, COURT[detail]] : [bowlRing];
-  const beam = detail ? DECK - 1.3 : FOOT;
+  const top = (p, d = 0) => [p[0], deckAt(p[0]) - d, p[1]];
   const at = (p, y) => [p[0], y, p[1]];
-  // The opening keeps full walls; the hole under the bowl is hidden by its columns and stands.
-  const inside = holes.slice(1).map((hole) => outwardRing(hole).reverse());
-  for (const ring of [edge, ...inside])
-    for (let i = 0; i < ring.length; i++) {
-      const [a, b] = [ring[i], ring[(i + 1) % ring.length]];
-      const y = ring === edge ? beam : FOOT;
-      quad4(out, 'base', at(a, y), at(b, y), at(b, DECK), at(a, DECK), CONCRETE);
-    }
-  const corners = [edge, ...holes].flat();
-  const starts = holes.map((_, i) => edge.length + holes.slice(0, i).flat().length);
-  const flat = earcut(corners.flat(), starts);
-  for (let i = 0; i < flat.length; i += 3)
-    facing(
-      out,
-      'base',
-      [0, 1, 2].map((k) => at(corners[flat[i + k]], DECK)),
-      UP,
-      PAVING,
-    );
+  const paved = (ring, holes, slot, color) => {
+    const corners = [ring, ...holes].flat();
+    const starts = holes.map((_, i) => ring.length + holes.slice(0, i).flat().length);
+    const flat = earcut(corners.flat(), starts);
+    for (let i = 0; i < flat.length; i += 3)
+      facing(
+        out,
+        slot,
+        [0, 1, 2].map((k) => top(corners[flat[i + k]])),
+        UP,
+        color,
+      );
+  };
+  // The level part round the bowl, the slope behind the southern legs and the lower southern part.
+  const lawns = LAWNS[detail];
+  paved(
+    edge.filter((p) => p[0] >= -158.01),
+    [bowlRing, ...lawns],
+    'base',
+    PAVING,
+  );
+  paved(
+    edge.filter((p) => p[0] <= -157.99 && p[0] >= -186.01),
+    [],
+    'base',
+    PAVING,
+  );
+  paved(
+    edge.filter((p) => p[0] <= -185.99),
+    [],
+    'base',
+    PAVING,
+  );
+  for (const lawn of lawns) paved(lawn, [], 'lawn', LAWN);
+  // The hole under the bowl is hidden by its columns and stands.
+  const beam = 1.3;
+  for (let i = 0; i < edge.length; i++) {
+    const [a, b] = [edge[i], edge[(i + 1) % edge.length]];
+    if (detail) quad4(out, 'base', top(a, beam), top(b, beam), top(b), top(a), CONCRETE);
+    else quad4(out, 'base', at(a, FOOT), at(b, FOOT), top(b), top(a), CONCRETE);
+  }
   if (!detail) return;
-  // Dark shop fronts set back under the edge beam, and the columns along it.
+  // Dark rooms and driveways set back under the edge beam, and the columns along it.
   const inner = shift(edge, 2, true);
   for (let i = 0; i < edge.length; i++) {
     const k = (i + 1) % edge.length;
     const [a, b, c, d] = [edge[i], edge[k], inner[k], inner[i]];
-    facing(out, 'base', [at(a, beam), at(b, beam), at(c, beam), at(d, beam)], [0, -1, 0], CONCRETE);
-    quad4(out, 'base', at(d, FOOT), at(c, FOOT), at(c, beam), at(d, beam), SHADOW);
+    const under = (p, q) => [p[0], deckAt(q[0]) - beam, p[1]];
+    facing(out, 'base', [under(a, a), under(b, b), under(c, b), under(d, a)], [0, -1, 0], CONCRETE);
+    quad4(out, 'base', at(d, FOOT), at(c, FOOT), under(c, b), under(d, a), SHADOW);
+    if (a[0] < -252 && b[0] < -252) continue; // behind the southern steps
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const count = Math.round(len / (detail > 1 ? 9 : 34));
+    const count = Math.round(len / (detail > 1 ? 9 : 40));
     for (let j = 0; j < count; j++) {
       const p = [d[0] + (a[0] - d[0]) * 0.7, d[1] + (a[1] - d[1]) * 0.7];
       const q = [c[0] + (b[0] - c[0]) * 0.7, c[1] + (b[1] - c[1]) * 0.7];
       const m = [p[0] + ((q[0] - p[0]) * j) / count, p[1] + ((q[1] - p[1]) * j) / count];
-      tube(out, 'base', at(m, FOOT), at(m, beam), 0.45, CONCRETE, detail > 1 ? 4 : 3);
+      const high = deckAt(a[0] + ((b[0] - a[0]) * j) / count) - beam;
+      tube(out, 'base', at(m, FOOT), at(m, high), 0.45, CONCRETE, detail > 1 ? 4 : 3);
     }
   }
 }
@@ -390,7 +524,7 @@ function steps(out, count) {
   }
   // Sloping side walls.
   for (const k of [0, STEPS.length - 1]) {
-    const [p, q] = [line(0)[k], line(count)[k]];
+    const [p, q] = [line(-0.3 / run)[k], line(count)[k]];
     const n = k ? 1 : -1;
     const along = [STEPS[1][0] - STEPS[0][0], STEPS[1][1] - STEPS[0][1]];
     const last = [STEPS.at(-1)[0] - STEPS.at(-2)[0], STEPS.at(-1)[1] - STEPS.at(-2)[1]];
@@ -420,66 +554,91 @@ function steps(out, count) {
   }
 }
 
-/** The southern way in slopes down from the platform between the feet of the arch. */
-function ramp(out) {
-  const rows = [
-    [-193.1, -23.2, 20, DECK - 0.05],
-    [-238, -26, 23, 1.2],
-    [-255, -27, 23, 0.05],
-  ];
-  for (let i = 0; i + 1 < rows.length; i++) {
-    const [[x0, a0, b0, y0], [x1, a1, b1, y1]] = [rows[i], rows[i + 1]];
-    facing(
-      out,
-      'base',
-      [
-        [x0, y0, a0],
-        [x1, y1, a1],
-        [x1, y1, b1],
-      ],
-      UP,
-      PAVING,
-    );
-    facing(
-      out,
-      'base',
-      [
-        [x0, y0, a0],
-        [x1, y1, b1],
-        [x0, y0, b0],
-      ],
-      UP,
-      PAVING,
-    );
-    for (const [z0, z1, d] of [
-      [a0, a1, -1],
-      [b0, b1, 1],
+/**
+ * The mapped steps in the south (ways 1434356993 and 1434356995) with the cascade between them
+ * (way 1434356994): six flights with landings, their levels as the laser reads them.
+ */
+const FLIGHTS = [-254, -267.4, -280.6, -292.8, -306, -319.8];
+function southernSteps(out, detail) {
+  const [z0, z1] = [-24.2, 18.8];
+  const drop = (SOUTH - STREET) / FLIGHTS.length;
+  // Edges of the treads as [x, height], from the platform down.
+  const line = [[-253, SOUTH]];
+  if (!detail) line.push([-322.3, STREET]);
+  else if (detail < 2)
+    for (let i = 0; i < 6; i += 2) {
+      line.push([FLIGHTS[i], SOUTH - i * drop]);
+      line.push([FLIGHTS[i] - 13.8, SOUTH - (i + 2) * drop]);
+    }
+  else
+    FLIGHTS.forEach((x, i) => {
+      for (let k = 0; k < 3; k++) {
+        const y = SOUTH - (i + k / 3) * drop;
+        line.push([x - k * 0.85, y], [x - k * 0.85, y - drop / 3]);
+      }
+    });
+  if (detail) line.push([-322.3, STREET + 0.03]);
+  const strips = detail
+    ? [
+        [z0, -4.2, PAVING],
+        [-4.2, -0.6, POOL],
+        [-0.6, z1, PAVING],
+      ]
+    : [[z0, z1, PAVING]];
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [[xa, ya], [xb, yb]] = [line[i], line[i + 1]];
+    const riser = xa === xb;
+    for (const [za, zb, color] of strips)
+      facing(
+        out,
+        'base',
+        [
+          [xa, ya, za],
+          [xb, yb, za],
+          [xb, yb, zb],
+          [xa, ya, zb],
+        ],
+        riser ? [-1, 0, 0] : UP,
+        riser && color === PAVING ? CONCRETE : color,
+      );
+    if (riser) continue;
+    for (const [z, d] of [
+      [z0, -1],
+      [z1, 1],
     ])
       facing(
         out,
         'base',
         [
-          [x0, FOOT, z0],
-          [x1, FOOT, z1],
-          [x1, y1, z1],
-          [x0, y0, z0],
+          [xa, FOOT, z],
+          [xb, FOOT, z],
+          [xb, yb, z],
+          [xa, ya, z],
         ],
         [0, 0, d],
         CONCRETE,
       );
   }
-  facing(
-    out,
-    'base',
-    [
-      [-255, FOOT, -27],
-      [-255, FOOT, 23],
-      [-255, 0.05, 23],
-      [-255, 0.05, -27],
-    ],
-    [-1, 0, 0],
-    CONCRETE,
-  );
+  const [x, y] = line.at(-1);
+  // The end on the plaza, and the back that the recess under the platform edge leaves open.
+  for (const [xe, ye, d] of detail > 1
+    ? [
+        [x, y, -1],
+        [-253, SOUTH, 1],
+      ]
+    : [[x, y, -1]])
+    facing(
+      out,
+      'base',
+      [
+        [xe, FOOT, z0],
+        [xe, FOOT, z1],
+        [xe, ye, z1],
+        [xe, ye, z0],
+      ],
+      [d, 0, 0],
+      CONCRETE,
+    );
 }
 
 function bowl(out, sides, detail) {
@@ -487,11 +646,11 @@ function bowl(out, sides, detail) {
   // Rows of seats: radius along, radius across and height of each edge.
   const top = (a) => 19 + 13 * Math.sin(a) ** 2;
   const edges = [
-    () => [80, 53, 1.6],
-    () => [97, 70, 5.4],
-    () => [113, 87, 12],
-    () => [116, 90, 14.6],
-    (a) => [127, 105, 14.6 + (top(a) - 14.6) * 0.48],
+    () => [80, 53, PITCH],
+    () => [97, 70, 1.4],
+    () => [113, 87, DECK],
+    () => [116, 90, 9],
+    (a) => [127, 105, 9 + (top(a) - 9) * 0.45],
     (a) => [138, 119, top(a)],
   ];
   const bands = detail
@@ -518,14 +677,14 @@ function bowl(out, sides, detail) {
     const section = (t) => {
       const [x, y, z] = [Math.cos(t), 0, Math.sin(t)];
       return [
-        [135 * x, DECK, 120 * z],
-        ...[1, 2, 3, 4, 5].map((k) => point(k, t)),
+        mix(footAt(t), [0, DECK, 0], 0.06),
+        ...[2, 3, 4, 5].map((k) => point(k, t)),
         [140 * x, y + top(t), 123 * z],
       ];
     };
     const clear = open(mid);
     for (const [j, k, color] of bands) {
-      if (clear && k > 1) continue;
+      if (clear && k > 2) continue;
       const aisle = detail > 1 && j !== 2 && i % 8 === 0;
       facing(
         out,
@@ -536,9 +695,9 @@ function bowl(out, sides, detail) {
       );
     }
     if (clear) {
-      // The southern entrance: a flat way in between the ends of the stands.
+      // The southern entrance: the platform runs in between the ends of the upper stands.
       const foot = (t) => mix(footAt(t), [0, DECK, 0], 0.06);
-      facing(out, 'base', [point(1, a), point(1, b), foot(b), foot(a)], UP, PAVING);
+      facing(out, 'base', [point(2, a), point(2, b), foot(b), foot(a)], UP, PAVING);
       for (const [t, other, d] of [
         [a, at(i - 1), 1],
         [b, at(i + 2), -1],
@@ -577,19 +736,26 @@ function bowl(out, sides, detail) {
           UP,
           CONCRETE,
         );
-        facing(
-          out,
-          'base',
-          [edge(a, y - 0.6, 146), edge(b, y - 0.6, 146), edge(b, y + 1, 146), edge(a, y + 1, 146)],
-          away,
-          PALE,
-        );
+        const rail = [
+          edge(a, y - 0.6, 146),
+          edge(b, y - 0.6, 146),
+          edge(b, y + 1, 146),
+          edge(a, y + 1, 146),
+        ];
+        for (const d of [1, -1])
+          facing(
+            out,
+            'base',
+            rail,
+            away.map((v) => v * d),
+            PALE,
+          );
       }
   }
   // The field.
   const ring = Array.from({ length: Math.min(sides, 48) }, (_, i) => {
     const a = (-2 * Math.PI * i) / Math.min(sides, 48);
-    return [81 * Math.cos(a), 0.4, 54 * Math.sin(a)];
+    return [81 * Math.cos(a), PITCH, 54 * Math.sin(a)];
   });
   facing(out, 'lawn', ring, UP, TURF);
   if (!detail) return;
@@ -601,10 +767,10 @@ function bowl(out, sides, detail) {
       out,
       'lawn',
       [
-        [x0, 0.5, -34],
-        [x1, 0.5, -34],
-        [x1, 0.5, 34],
-        [x0, 0.5, 34],
+        [x0, PITCH + 0.1, -34],
+        [x1, PITCH + 0.1, -34],
+        [x1, PITCH + 0.1, 34],
+        [x0, PITCH + 0.1, 34],
       ],
       UP,
       i % 2 ? TURF : TURF_LIGHT,
@@ -616,10 +782,10 @@ function bowl(out, sides, detail) {
       out,
       'lawn',
       [
-        [x0, 0.56, z0],
-        [x1, 0.56, z0],
-        [x1, 0.56, z1],
-        [x0, 0.56, z1],
+        [x0, PITCH + 0.16, z0],
+        [x1, PITCH + 0.16, z0],
+        [x1, PITCH + 0.16, z1],
+        [x0, PITCH + 0.16, z1],
       ],
       UP,
       MARK,
@@ -666,13 +832,14 @@ function shell(out, sides, detail) {
           facing(out, 'steel', blade(t - 0.035, t + 0.035), away, WHITE);
         }
         const low = [mix(fa, ra, 0.05), mix(fb, rb, 0.05), mix(fb, rb, 0.075), mix(fa, ra, 0.075)];
-        facing(
-          out,
-          'steel',
-          low.map((v) => back(v, 0.1)),
-          away,
-          WHITE,
-        );
+        for (const side of [away, inward])
+          facing(
+            out,
+            'steel',
+            low.map((v) => back(v, 0.1)),
+            side,
+            WHITE,
+          );
       }
     }
     if (detail && !open(a)) tube(out, 'steel', fa, ra, detail > 1 ? 0.5 : 0.7, WHITE, 4);
@@ -699,19 +866,20 @@ function shell(out, sides, detail) {
     }
     // The folded membrane: every other radial cable is held up by the arch.
     if (open(mid)) continue;
-    const parts = detail > 1 ? 3 : detail ? 2 : 1;
-    const roofAt = (t, high, s) => {
-      const p = mix(rimAt(t, -0.9), innerAt(t, detail ? high : true), s);
-      p[1] -= 1.5 * Math.sin(Math.PI * s) * (high && detail ? 0.3 : 1);
-      return p;
-    };
-    for (let j = 0; j < parts; j++) {
-      const [s0, s1] = [j / parts, (j + 1) / parts];
+    const roofAt = (t, high, j) =>
+      j === 1
+        ? detail
+          ? crestAt(t, high)
+          : mix(crestAt(t, true), crestAt(t, false), 0.5)
+        : j
+          ? innerAt(t)
+          : rimAt(t, -0.9);
+    for (let j = 0; j < 2; j++) {
       const quad = [
-        roofAt(a, i % 2 === 0, s0),
-        roofAt(b, i % 2 === 1, s0),
-        roofAt(b, i % 2 === 1, s1),
-        roofAt(a, i % 2 === 0, s1),
+        roofAt(a, i % 2 === 0, j),
+        roofAt(b, i % 2 === 1, j),
+        roofAt(b, i % 2 === 1, j + 1),
+        roofAt(a, i % 2 === 0, j + 1),
       ];
       for (const [side, color] of [
         [UP, i % 2 ? FABRIC : FOLD],
@@ -727,7 +895,7 @@ function shell(out, sides, detail) {
 /** Height of the arch's middle line and the offset of its two southern legs. */
 const archAt = (x) => {
   const t = x > 0 ? x / 190 : -x / 182;
-  return (APEX - 2.5) * (1 - Math.abs(t) ** 1.62) - 0.5;
+  return (APEX - 2.5) * (1 - Math.pow(Math.abs(t), 1.62)) - 0.5;
 };
 const legOffset = (x, side) => {
   // Middle lines of the mapped legs, from the apex to the feet.
@@ -842,7 +1010,7 @@ function arch(out, counts, detail) {
       () => 2.05,
       detail,
     );
-  // The northern foot is concrete up to 9 m above the plaza; the southern legs end in low blocks.
+  // The northern foot is concrete up to 9 m above the plaza; the southern legs go into the platform.
   girder(
     out,
     178.5,
@@ -878,8 +1046,6 @@ function arch(out, counts, detail) {
       facing(out, 'steel', [top(x0, -1), top(x1, -1), top(x1, 1), top(x0, 1)], UP, TRACK);
     }
   }
-  for (const z of [34.4, -30.1])
-    abox(out, 'base', [-189, FOOT, z - 3.4], [-176, 3.2, z + 3.4], CONCRETE);
   if (!detail) return;
   // The viewing platform on the apex.
   const y = archAt(0) + 2.5;
@@ -893,7 +1059,7 @@ function cables(out, sides, every) {
   for (let i = 0; i < sides; i += every) {
     const a = (2 * Math.PI * i) / sides;
     if (open(a)) continue;
-    const p = innerAt(a, true);
+    const p = crestAt(a, true);
     const x = Math.max(-150, Math.min(150, p[0] * 1.06));
     const z = x > -4 ? single(x) : legOffset(x, p[2] < 2 ? -1 : 1);
     const y = archAt(x) - 1.6;
@@ -904,24 +1070,24 @@ function cables(out, sides, every) {
 
 export function buildSkyline(out) {
   platform(out, 24, 0);
-  ramp(out);
+  southernSteps(out, 0);
   bowl(out, 24, 0);
   shell(out, 24, 0);
-  arch(out, [12, 10], 0);
+  arch(out, [12, 8], 0);
 }
 export function buildDistrict(out) {
   platform(out, 40, 1);
   steps(out, 4);
-  ramp(out);
+  southernSteps(out, 1);
   bowl(out, 40, 1);
   shell(out, 60, 1);
-  arch(out, [22, 18], 1);
+  arch(out, [20, 15], 1);
   cables(out, 60, 4);
 }
 export function buildMaster(out) {
   platform(out, 90, 2);
   steps(out, 12);
-  ramp(out);
+  southernSteps(out, 2);
   bowl(out, 96, 2);
   shell(out, 104, 2);
   arch(out, [48, 40], 2);

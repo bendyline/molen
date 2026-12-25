@@ -95455,7 +95455,11 @@ function bridge(o, c) {
     const E = j === ps.length - 2 ? (L * (4.5 - a[1])) / (b[1] - a[1]) : L;
     for (const d of [-width / 2, width / 2]) {
       const n = [N[0] * Math.sign(d), 0, N[1] * Math.sign(d)];
-      Q(o, c, [P(0, lo, d), P(E, lo, d), P(E, hi, d), P(0, hi, d)], 'glass', C.glass, n);
+      // Far away the pane also covers the edge of the deck.
+      const foot = c.detail ? lo : lo - 0.5;
+      Q(o, c, [P(0, foot, d), P(E, foot, d), P(E, hi, d), P(0, hi, d)], 'glass', C.glass, n);
+      // The same pane from the walkway and from the far side of the bridge.
+      Q(o, c, [P(0, lo, d), P(E, lo, d), P(E, hi, d), P(0, hi, d)], 'glass', C.glass, n.map((v) => -v));
       if (c.detail) {
         beam(adapter(o, c), 'rust', P(0, lo - 0.25, d), P(E, lo - 0.25, d), 0.45, 0.55, C.rust);
         beam(adapter(o, c), 'rust', P(0, hi, d), P(E, hi, d), 0.4, 0.38, C.rust);
@@ -95590,7 +95594,7 @@ function meridianSteps(o, c) {
     panel(o, c, [outline], y, 'stone');
     if (!c.detail) continue;
     panel(o, c, [outline], y - depth, 'stone', [0, -1, 0]);
-    const wall = (i, lo, hi, s, col) => {
+    const wall = (i, lo, hi, s, col, side = 1) => {
       const [a, b] = [outline[i], outline[i + 1]];
       Q(
         o,
@@ -95603,13 +95607,14 @@ function meridianSteps(o, c) {
         ],
         s,
         col,
-        [b[1] - a[1], 0, a[0] - b[0]],
+        [(b[1] - a[1]) * side, 0, (a[0] - b[0]) * side],
       );
       return [a, b];
     };
     for (const i of sides) wall(i, y - depth, y, 'stone', C.stone);
     for (const i of parapet) {
       const [a, b] = wall(i, y, y + 1.2, 'glass', C.glass);
+      wall(i, y, y + 1.2, 'glass', C.glass, -1);
       beam(adapter(o, c), 'rust', [a[0], y + 1.2, a[1]], [b[0], y + 1.2, b[1]], 0.12, 0.16, C.rust);
     }
   }

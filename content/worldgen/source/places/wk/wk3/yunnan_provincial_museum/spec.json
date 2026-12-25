@@ -9,24 +9,24 @@
     "longitude": 102.7522,
     "latitude": 24.95224
   },
-  "visualBrief": "Pale terracotta and ochre blocks face deep angled canyon entrances in the bold square plan of Kunming's modern provincial museum.",
+  "visualBrief": "Square block with leaning walls in a folded skin of copper-brown perforated panels, parted by one thin pale ledge at two thirds of its height and cut by dark vertical slots with glass at their backs. The screens stand above a flat roof, with a wide notch left of the middle.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z faces an approximate public approach along the illuminated recess. Confirm walls, quarter axes and grade around the site."
+    "origin": "Ground level below the center of the mapped building",
+    "note": "Local +Z faces southeast over the plaza with the main entrance; the exit side faces northwest."
   },
   "sourceFacts": {
     "architecturalHeightMeters": 34.2,
     "publicStoreys": 5
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale model: plan from the mapped outline, facades read from open photographs of the front and the exit side.",
   "referencePages": [
-    "https://www.archdaily.com/769671/yunnan-museum-rocco-design-architects",
-    "https://www.building.com.hk/forum/2014hkia.pdf#page=3",
-    "https://www.tbkmetal.com/wp-content/uploads/2025/06/Facade-Cladding-System-Ver.-20250602.pdf#page=63",
-    "https://mapcarta.com/W631619836",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/way/631619836",
+    "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86_2025-09-17_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86_2025-09-17_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86_2025-09-17_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%8D%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86-%E4%B8%80%E5%B1%82_2025-09-17.jpg"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -44,31 +44,26 @@
     "level": "skyline",
     "module": "content/worldgen/source/places/wk/wk3/yunnan_provincial_museum/models/yunnan-museum.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.5,
         "surfaces": {
           "skin": {
             "slot": "wall",
-            "graph": "metal_perforated_square",
-            "roughness": 0.78
-          },
-          "panel": {
-            "slot": "wall",
             "graph": "metal_painted",
-            "roughness": 0.86
+            "roughness": 0.78
           },
           "roof": {
             "slot": "roof",
-            "graph": "metal_standing_seam",
-            "roughness": 0.86
+            "graph": "membrane",
+            "roughness": 0.9
           },
           "edge": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.81
+            "roughness": 0.75
           },
           "floor": {
             "slot": "foundation",
@@ -87,48 +82,48 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The southwest and northeast sides repeat the pattern of the photographed front and exit side.",
+    "Roof level, rooflight and the depth of the slots are estimates. The planted slopes and ramps round the building are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "terracotta-canyons",
+      "name": "front-from-the-plaza",
       "position": [
-        119,
-        49,
-        154
+        6,
+        7,
+        132
       ],
       "lookAt": [
         0,
-        13,
+        16,
         0
       ],
-      "fov": 46
+      "fov": 50
     },
     {
-      "name": "recessed-entry",
+      "name": "entrance-slot",
       "position": [
-        40,
+        30,
+        8,
+        84
+      ],
+      "lookAt": [
         12,
-        81
+        14,
+        40
       ],
-      "lookAt": [
-        0,
-        17,
-        25
-      ],
-      "fov": 54
+      "fov": 52
     },
     {
-      "name": "roof-massings",
+      "name": "exit-side-and-roof",
       "position": [
-        -106,
-        101,
-        -117
+        -96,
+        70,
+        -118
       ],
       "lookAt": [
         0,
-        14,
+        12,
         0
       ],
       "fov": 46
@@ -161,12 +156,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_perforated_square",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -182,10 +172,10 @@
     }
   ],
   "mesh": {
-    "triangles": 6414,
-    "vertices": 17688,
-    "materials": 6,
-    "bytes": 717500,
-    "sha256": "sha256:1a67d075b5262ca2bb64acd52bdadebf7cf40ac2dc5b265ef0cf554e8636f19a"
+    "triangles": 9172,
+    "vertices": 23618,
+    "materials": 5,
+    "bytes": 963576,
+    "sha256": "sha256:822e94a753ef3e558a4d2214d41df0fef61f4c41c28b4d9bc257192e9f11cecd"
   }
 }

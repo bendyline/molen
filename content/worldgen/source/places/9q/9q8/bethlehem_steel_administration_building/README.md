@@ -18,6 +18,6 @@ One exact cleared published2007creator-ownPDself nativeoriginal first/only. Prim
 
 Currentwhole20nativefootprint and enduring1917shell. New/hiddenatrium/conservatory/penthouseroofprofiles/supportcensus/cornice/flutes/rearwindows/fineornament/currentfinish are originalboundedestimates, not measuredsections or precise currentconditions. Actual7+7baystreetfacades photo-bounded, not nativewindowplan. Opaque representative glazing intentionallysimplifiestransmission/interiors.
 
-Originalindependent256m129field/fourrawtiles/floor/sections fixed beforegeometry, nofitting/flattening/reacquire/reframe/lateraise. Exactentry/basement/foundation/streetcontact unverified, preview/replacementfalse. Flatgroundandcontextneighborhouses are fixtures.
+Originalindependent256m129field/fourrawtiles/floor/sections fixed beforegeometry, nofitting/flattening/reacquire/reframe/lateraise. Exactentry/basement/foundation/streetcontact unverified, a preview that replaces the mapped building. Flatgroundandcontextneighborhouses are fixtures.
 
-Build: `node content/worldgen/source/places/9q/9q8/bethlehem_steel_administration_building/models/generate-bethlehem-steel-administration-building.mjs`. Add `--check` to verify exact regeneration. 28284 triangles; 5 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/9q/9q8/bethlehem_steel_administration_building/models/generate-bethlehem-steel-administration-building.mjs`. Add `--check` to verify exact regeneration. 28434 triangles; 5 materials; no embedded photographs.

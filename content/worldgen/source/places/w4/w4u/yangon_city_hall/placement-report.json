@@ -1,0 +1,69 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.yangon_city_hall",
+  "inputHash": "sha256:9ac16e52d82c64c839b6a115bb0f2c0a468004f26316ed132a19ef818fa7d6b3",
+  "sourceHash": "sha256:9ea35c23900c5623499bef5ebfde4686e9ad1d498ea0f54bc6a34b42c8b47424",
+  "runtimeHash": "sha256:6cc64db7e9b4029ab07501907cf20d1566cdf9bd90d0df829cc462f5e6a94ac2",
+  "placementHash": "sha256:dae1b9c5d114fafe2000314d84f2818f5dc1c53e0b3820f475e76cac14edc033",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "pending",
+  "placementId": "yangon.city.hall",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "yangon.city.hall",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -1.7,
+    "baseElevation": 14.54,
+    "groundAtAnchor": 13.64,
+    "siteGrades": [],
+    "planM2": 6838,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.908,
+      "modelOutsideMapped": 0.09,
+      "centroidOffsetM": 0.4,
+      "buildings": [
+        {
+          "osm": "relation/5677100",
+          "id": 52776563810348,
+          "areaM2": 6211,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.73,
+      "gapP95": -3.06,
+      "gapMax": -2.45,
+      "zeroMin": -4.25,
+      "zeroP50": -0.73,
+      "zeroMax": 2.55,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 14.54,
+      "groundAtAnchor": 14.74,
+      "gapP50": -5.39,
+      "gapMax": -2.29,
+      "zeroMin": -5.08,
+      "zeroP50": -0.39,
+      "zeroMax": 2.71,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading follow relation 5677100 and the pavilion faces Maha Bandula Road. The terrain slopes across the block from about 12 m in the southwest to 19 m in the north, while the streets beside it read 12.1 to 12.7 m. With the base at 14.54 m, 61% of the outline lies more than 0.3 m under the ground, up to 4.5 m in the north, and the foundation shows up to 2.5 m high in the southwest. It needs a site grade of about 12.3 m under the block, with the record set to the same level."
+}

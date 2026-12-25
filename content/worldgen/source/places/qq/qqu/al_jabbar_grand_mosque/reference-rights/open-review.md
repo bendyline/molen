@@ -21,3 +21,12 @@
 
 - The paving lies 2.3 m above the lake, the prayer floor's terrace 5 m above the paving.
 - The gates are 17 m, their side vaults and the arcade 9 and 6 m high; the large canopy is 27 m wide and 17 m high.
+
+## Ground under the placement
+
+Read on 2026-12-25 for the site grade "Al-Jabbar Grand Mosque, pond between the bridges" and the pond's own water surface:
+
+- Pond [636598791](https://www.openstreetmap.org/way/636598791), version 2, © OpenStreetMap contributors, ODbL 1.0. Outline of the water surface.
+- [Masjid Raya Al-Jabbar](https://commons.wikimedia.org/wiki/File:Masjid_Raya_Al-Jabbar.jpg), ANTARA TV, 2023-02-25, CC BY 3.0. Facts taken: pond and lake stand at one level on both sides of the low bridge; the paved eastern shore lies just above the water.
+- [ATLAS/ICESat-2 ATL03 photon heights, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA, free to use without restriction with citation, through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service, less the EGM2008 geoid (NGA, public domain). Pass of 2020-11-18: the western lake at 663.5 to 664 m. The viewer draws it at 665.18 m from the open elevation data, which lie some 1.5 m higher here; model, pond and shore follow the drawn level. No track crosses the pond.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain: 662 m in the pond, 666 to 669 m on the shore behind it.

@@ -12,7 +12,7 @@
     "longitude": 10.879194661974907,
     "latitude": 43.758634228421755
   },
-  "visualBrief": "The compact Medici villa at Cerreto Guidi, with ivory lime plaster, gray sandstone window surrounds, a broad warm hipped roof, a raised court and the two characteristic stepped brick switchbacks known as the Ponti Medicei.",
+  "visualBrief": "The plain cream Medici villa at Cerreto Guidi: two rows of windows in grey stone frames, an arched stone doorcase under a carved coat of arms, deep dark eaves and a hipped tile roof, two tiers of loggias on the garden front, and before it the lawn terrace with the four huge brick flights (the ponti medicei) that climb from the street.",
   "sourceGeometry": {
     "module": "content/worldgen/source/places/sp/spz/villa_medicea_cerreto_guidi/models/villa-exterior.mjs",
     "export": "buildMaster"
@@ -38,17 +38,18 @@
     "heading": 0,
     "orientation": "fixed",
     "datum": "sea-level",
-    "elevation": 116.67200609925135,
+    "elevation": 117.8,
     "bounds": [
-      10.878786421998125,
-      43.75839414171817,
-      10.879374809652719,
-      43.758870318724846
+      10.8788077,
+      43.75840022,
+      10.87935793,
+      43.7588476
     ],
     "minLevel": 15,
-    "status": "source-map-preview",
-    "replaceFootprint": true,
+    "status": "preview",
+    "replaceFootprint": false,
     "mapIdentity": {
+      "osmFeature": "way/157564765",
       "wikidata": "Q1585931",
       "names": [
         "Villa Medicea di Cerreto Guidi",
@@ -56,33 +57,32 @@
         "Medici Villa of Cerreto Guidi",
         "Villa Medici at Cerreto Guidi",
         "Museo storico della caccia e del territorio"
-      ],
-      "maxDistance": 38
+      ]
     },
     "buildingCutout": {
       "outline": [
         [
-          -11.375741209634999,
-          -19.247137228894857
+          11.102,
+          -21.292
         ],
         [
-          10.40529883156187,
-          -20.75671425640808
+          11.723,
+          20.126
         ],
         [
-          11.052260416943955,
-          19.570557896108582
+          -10.593,
+          20.924
         ],
         [
-          -10.081818038870829,
-          20.433173345297096
+          -12.075,
+          -19.768
         ]
       ],
-      "minimumCoverage": 0.985,
-      "basis": "The strict polygon matches only the archived named Villa Medicea shell. The mapped routes, adjacent church and public court keep their original ownership."
+      "minimumCoverage": 0.9,
+      "basis": "Outline of OpenStreetMap way 157564765 (the villa), grown by 0.6 m; the rectory, the church and the houses beside it keep their own shapes."
     },
     "source": "https://www.openstreetmap.org/way/157564765",
-    "note": "Draft vertical fit. Model only the villa and its own switchback ramps. Public roads, Pieve di San Leonardo, the upper court, garden and museum map records are separate. The stock terrain smooths the actual historical terrace break.",
+    "note": "OpenStreetMap way 157564765 fixes position and heading; the front wall and the outer walls of the four brick flights follow ways 182821049, 182821043 and 182821035. The lawn stands at the height of the highest open ground round the house (117.8 m), on one level with the parish church. The site needs a site grade: in reality the lawn lies about 11.5 m above the street at the foot of the flights, the open terrain shows 2 to 3 m, so the flights are for the most part in the ground.",
     "mapGeometrySource": "map-frame.json",
     "mapGeometryHash": "sha256:df4e0c1f29d03034aa295518de7c92091a7536bccb124bfbf281c2ff5028df03"
   },
@@ -129,6 +129,12 @@
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.86,
+        "metallic": 0
+      },
+      "lawn": {
+        "slot": "wall",
+        "localRef": "palette:#ffffff",
+        "roughness": 1,
         "metallic": 0
       }
     },
@@ -180,6 +186,12 @@
             "graph": "metal_painted",
             "roughness": 0.86,
             "metallic": 0
+          },
+          "lawn": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
           }
         },
         "errorMeters": 0.43
@@ -227,6 +239,12 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.86,
+            "metallic": 0
+          },
+          "lawn": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
             "metallic": 0
           }
         },
@@ -276,6 +294,12 @@
             "graph": "metal_painted",
             "roughness": 0.86,
             "metallic": 0
+          },
+          "lawn": {
+            "slot": "wall",
+            "localRef": "palette:#ffffff",
+            "roughness": 1,
+            "metallic": 0
           }
         },
         "errorMeters": 0.055
@@ -299,93 +323,107 @@
   },
   "qaCameras": [
     {
-      "name": "west-front-ivory-and-warm-brick",
+      "name": "brick-flights-from-the-street",
       "position": [
-        -83.29085967349798,
-        8.9,
-        -10.983291621807505
+        -58,
+        -10.2,
+        -24
       ],
       "lookAt": [
-        -7.397823557024702,
-        7.1,
-        0.17946202698729616
+        -22,
+        -2.2,
+        -1
       ],
-      "fov": 45
+      "fov": 56
     },
     {
-      "name": "double-stepped-ramps-and-landings",
+      "name": "stairs-and-front-wall-from-the-landing",
       "position": [
-        -55.90538549484809,
-        15,
-        -36.65498428143748
+        -26.2,
+        -2.4,
+        -21.5
       ],
       "lookAt": [
-        -15.031965729169118,
-        3.4,
-        -1.1357844500983256
+        -24.6,
+        -3.6,
+        6
       ],
-      "fov": 49
+      "fov": 62
     },
     {
-      "name": "court-door-surround-and-chimneys",
+      "name": "stone-doorcase-and-arms",
       "position": [
-        -48.40354941169125,
-        15,
-        25.18127090418518
+        -26.5,
+        1.9,
+        -3.4
       ],
       "lookAt": [
-        -8.997352974759773,
-        10,
-        0.2182646274169818
+        -11,
+        5.6,
+        -0.4
       ],
-      "fov": 43
+      "fov": 60
     },
     {
-      "name": "terrace-and-switchback-outline",
+      "name": "garden-loggias",
       "position": [
-        -61.80661431028039,
-        80,
-        -32.51065098548848
+        27,
+        1.7,
+        25
       ],
       "lookAt": [
-        -7.046444453128041,
-        4,
-        -1.8296503952889636
+        9,
+        6.2,
+        1
       ],
-      "fov": 50
+      "fov": 62
+    },
+    {
+      "name": "terrace-and-four-flights-from-above",
+      "position": [
+        -66,
+        34,
+        34
+      ],
+      "lookAt": [
+        -14,
+        0,
+        -1
+      ],
+      "fov": 46
     }
   ],
   "limitations": [
-    "The visible scope includes the standing villa, its own raised forecourt, and its two stepped brick ramps. The adjacent Pieve di San Leonardo, public courtyard, gardens and roads retain independent map scope.",
-    "Stair plan follows mapped OpenStreetMap stairways. Exterior dimensions, paving texture, heraldic relief and minor openings are approximate from daylight photos.",
-    "The stock terrain smooths the historical retaining wall and court break. The modeled villa terrace rises above the stock neighboring church court, so the church-side vertical seam requires reconciliation for a geographically verified walkthrough."
+    "The model covers the villa, the lawn terrace and the four brick flights. The parish church, the rectory, the garden and the streets are separate.",
+    "Heights are measured in photographs and may be off by about 0.7 m. The south side of the house is drawn plainly.",
+    "The open terrain shows 2 to 3 m between lawn and street where the real difference is about 11.5 m; until the site is graded most of the flights stand in the ground."
   ],
   "importOptions": {
     "optimize": false
   },
   "actualBounds": {
     "min": [
-      -29.868045806884766,
-      -4.25,
-      -21.50263023376465
+      -30.512115478515625,
+      -14,
+      -23.10718536376953
     ],
     "max": [
-      12.056398391723633,
-      23.405269622802734,
-      23.66231918334961
+      12.527329444885254,
+      19.575000762939453,
+      25.399999618530273
     ]
   },
   "size": [
-    41.9244441986084,
-    27.655269622802734,
-    45.16494941711426
+    43.03944492340088,
+    33.57500076293945,
+    48.507184982299805
   ],
   "mesh": {
-    "triangles": 5989,
-    "vertices": 12083,
-    "materials": 7,
-    "bytes": 511136,
-    "sha256": "sha256:a60ed508bf648dceeb30571d339c63edc5e1df272df722ac07115e9a97951876"
+    "triangles": 12671,
+    "vertices": 27943,
+    "materials": 8,
+    "bytes": 1162656,
+    "sha256": "sha256:d7ed3366e99b1619e635ae54b040f6d07edf1b2dc604255fe7dc219ef08b3342"
   },
   "sharedSurfaces": [
     {

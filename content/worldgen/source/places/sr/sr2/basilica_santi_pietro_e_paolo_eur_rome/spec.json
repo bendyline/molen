@@ -7,76 +7,87 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 12.4592,
-    "latitude": 41.8336
+    "longitude": 12.4593039,
+    "latitude": 41.8337022
   },
   "sourceFacts": {
     "opened": 1955,
     "domeDiameterMeters": 32,
     "publishedTotalHeightMeters": 72
   },
-  "visualBrief": "Greek-cross travertine mass. Wide dark hemispherical dome above a square central body. Symmetric portico wings and paired entry statues.",
+  "visualBrief": "A Greek cross of tan stone courses with narrow pale travertine bands under a pale inscribed frieze. Each arm has one tall, deep portal between pale pilasters. A square block rises over the crossing and carries a round drum with eight round windows, a raised hemispherical dome of tan-grey stone scales, and a pillared lantern with a bronze figure. Sixteen steps surround the church, and statues of Peter and Paul stand at the head of the long stair in front.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The front faces the square and the descent toward Viale Europa, approximately southeast.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces the long stair and Viale Europa, east-southeast.",
+    "origin": "Centre of the mapped church outline, at the foot of the surrounding steps"
   },
   "referencePages": [
     "https://turismoroma.it/en/places/basilica-st-peter-and-stpaul-eur-district",
     "https://www.italia.it/en/lazio/rome/basilica-of-saints-peter-and-paul",
-    "https://www.santipietroepaoloroma.it/wp-content/uploads/2021/11/vademecum-Santi-Pietro-e-Paolo.pdf#page=1",
-    "https://whc.unesco.org/en/list/091/maps/",
-    "https://whc.unesco.org/en/list/1708/maps/",
-    "https://www.blia.it/in/68336-64592",
-    "https://whc.unesco.org/en/list/091/maps/"
+    "https://www.openstreetmap.org/way/23432370"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model from the mapped outline, open photographs and published dimensions. Sources: reference-rights/open-review.md.",
   "limitations": [
-    "The municipal map point is on the approach and the building-center control is approximate. The 72 m reported height includes an unclear grade datum.",
-    "The exterior depicts the upper plaza, entry ensemble and church. The separate long descent to Viale Europa needs surveyed terrain."
+    "Heights between the ground and the top come from photographs fitted to the mapped plan; they carry about one meter of uncertainty.",
+    "The two separate arcaded buildings of the square and the long stair to Viale Europa are not part of the model.",
+    "The steps on the rear side repeat the photographed front and flank steps."
   ],
   "qaCameras": [
     {
-      "name": "piazzale and dome",
+      "name": "corner-and-dome",
       "position": [
-        89,
-        61,
-        103
+        -68,
+        14,
+        72
       ],
       "lookAt": [
         0,
-        24,
+        33,
         0
       ],
-      "fov": 41
+      "fov": 54
     },
     {
-      "name": "Greek cross and rear portico",
+      "name": "front-portal-and-statues",
       "position": [
-        -85,
-        70,
-        -96
+        4,
+        6,
+        132
       ],
       "lookAt": [
         0,
-        26,
+        31,
         0
       ],
-      "fov": 41
+      "fov": 36
     },
     {
-      "name": "upper plaza and main portal",
+      "name": "rear-and-flank",
       "position": [
-        20,
-        13,
-        74
+        92,
+        74,
+        -104
       ],
       "lookAt": [
         0,
-        22,
-        15
+        28,
+        0
       ],
-      "fov": 47
+      "fov": 38
+    },
+    {
+      "name": "portal-relief",
+      "position": [
+        8,
+        7,
+        58
+      ],
+      "lookAt": [
+        0,
+        14,
+        24
+      ],
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -113,9 +124,60 @@
             "roughness": 0.7,
             "metallic": 0.05
           },
+          "marble": {
+            "localRef": "palette:#ffffff",
+            "name": "carved statue stone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
           "shadow": {
             "localRef": "palette:#ffffff",
-            "name": "recessed portal and oculi",
+            "name": "bronze doors, barred windows and dark openings",
+            "slot": "window",
+            "roughness": 0.7,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "stone": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.87,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.91,
+            "metallic": 0
+          },
+          "slate": {
+            "graph": "tile_ceramic",
+            "slot": "roof",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.05
+          },
+          "marble": {
+            "localRef": "palette:#ffffff",
+            "name": "carved statue stone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "shadow": {
+            "localRef": "palette:#ffffff",
+            "name": "bronze doors, barred windows and dark openings",
             "slot": "window",
             "roughness": 0.7,
             "metallic": 0
@@ -125,20 +187,20 @@
     }
   },
   "size": [
-    72,
-    55.150001525878906,
-    72.39000129699707
+    74.4000015258789,
+    79.80000019073486,
+    126.25000381469727
   ],
   "actualBounds": {
     "min": [
-      -36,
-      0,
-      -26.399999618530273
+      -37.20000076293945,
+      -7.800000190734863,
+      -37.20000076293945
     ],
     "max": [
-      36,
-      55.150001525878906,
-      45.9900016784668
+      37.20000076293945,
+      72,
+      89.05000305175781
     ]
   },
   "sharedSurfaces": [
@@ -164,10 +226,10 @@
     }
   ],
   "mesh": {
-    "triangles": 2786,
-    "vertices": 5332,
-    "materials": 5,
-    "bytes": 228612,
-    "sha256": "sha256:0a24268316d08b5221f18846013ba16f00eb6a6f3523ee268e6add58d964dad4"
+    "triangles": 16086,
+    "vertices": 31914,
+    "materials": 6,
+    "bytes": 1345596,
+    "sha256": "sha256:b11196de6aa6291b2f1c0c4b3b3a65e81ad5bf5008707db123b719b044a445a2"
   }
 }

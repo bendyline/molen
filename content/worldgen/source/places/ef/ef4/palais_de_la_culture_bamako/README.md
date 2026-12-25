@@ -1,8 +1,8 @@
 # Palais de la Culture Amadou Hampâté Bâ
 
-A broad venue of salmon-pink cast panels stands on the mapped outline. Dark joints divide the walls into bays with paired louvred windows, an aged ledge runs over the ground storey, and pale pilasters divide the upper wall. A plain hall rises over the middle.
+A broad venue of salmon-pink cast panels stands on the mapped outline. At the south-east corner a tall windowless block with thin pale strips rises over a porch on broad piers, with a yellow sign, dark red doors and three round windows. The lower wing beside it has pale pilasters and tall windows. Paired louvred windows and an aged ledge run round the other sides.
 
-The outline is mapped and the wall bay comes from one open photograph. The front, the entrance and the height are assumed, so the review stays pending.
+The outline is mapped. The front corner follows one small open photograph and the wall bay another. The west and north sides repeat that bay, and the raised roof over the hall is assumed.
 
 Position and heading: [site-reference.json](site-reference.json). Sources and estimates: [reference-rights/open-review.md](reference-rights/open-review.md).
 

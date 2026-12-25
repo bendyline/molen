@@ -7,18 +7,10 @@
     -36.85928809
   ],
   "heading": 0.924112180865449,
-  "datum": "terrain",
-  "elevation": 0,
+  "datum": "sea-level",
+  "elevation": 26.6,
   "orientation": "fixed",
   "replaceFootprint": true,
-  "terrainReference": {
-    "anchor": [
-      174.76568166904906,
-      -36.859431577934664
-    ],
-    "modelHeight": 0,
-    "basis": "Fixed externalvalleyground beside mainarchcentre before independent512mfield/geometry, not bridge-deckelevation or surveyedfooting."
-  },
   "minLevel": 12,
   "status": "preview",
   "mapIdentity": {
@@ -27,5 +19,68 @@
     "scope": "Actualwholebridgepolygon/roadways plus explicit~6.5mendextensions toprimary296m; mainarch97.6m/6west3eastspans reconcile primarywholelayout"
   },
   "source": "https://www.openstreetmap.org/way/291093994",
-  "note": "Whole surviving GraftonBridge in Auckland: mapped bridge/road/sidewalk outline plus intrinsic endabutments, asymmetric six-west/three-east approaches with chamfered portalpiers, twin97.6mconcrete mainarchribs/open spandrelposts/transversebraces/soffitgirders, roaddeck/kerbedwalkways/concretebalusters/talltransparentinwardcurvedsafetycanopy/replicalamps and bounded endsignalframe. Exclude independentmotorway/gantries/cemetery/trees/citybuildings/vehicles/people. Independent512m129square4m field/16641values/two originalTerrariumtiles frozen before any geometry; fixed external valleyreference[20,53] datum46.5598m. Original external approach samples retained unchanged: western18.27955/eastern15.0843m relative, with sourcegradefall3.19525m over300m. Native coarseterrain cannot establish elevated deck level: applying these returns directly would bury the published25.6m mainarch rise. Before geometry, use independently published43.3m valley clearance as intrinsic deckheight at mainarchcentre z53, with sourcegradefall only controlling longitudinal slope; resulting west/east control deck45.462119/42.266869m relative. This is explicit source-dimension placement, not surveyed absolute roadgrade or a fitted terrain field. Actualapproach/footing contacts remain unverified; footingtoes sample unchanged originalfield. Ground never flattened/fitted/reacquired, all originalbytes/values preserved; coarse~3.82m outputpixel mayoversample coarserDEM. Approximatepreview requires compatible valleyhost; the two mapped canopy roofs are replaced by this model."
+  "note": "The whole bridge of 1910 over Grafton Gully in Auckland: roadway with both footways, twin concrete arches, towers beside the arch, approach piers and abutments. Direction and length follow the mapped bridge (way 291093994). Model zero is the old valley floor, 43.3 m below the roadway at the crown of the arch, as published. The lidar survey of 2024 (Toitū Te Whenua Land Information New Zealand, CC BY 4.0) shows the roadway there at 69.9 m, so the model stands at 26.6 m; its deck then lies at 72.4 m at the Symonds Street end and at 68.2 m at the Park Road end, the surveyed heights of both streets. The ground of the gully and of both bridge heads follows the same survey through the grades \"Grafton Bridge, Grafton Gully and both bridge heads\" and \"Grafton Bridge, foot of the eastern tower\". Until 2026-12-25 the model stood on the filled-in gully of the open elevation data, about 20 m too high. The two mapped canopy roofs over the footways (ways 429541500 and 429541501) are replaced by the model's own canopies. The model carries its own roadway and footways, so the mapped road and footways end at both deck ends (ways 163899694, 1023963535, 4279302, 31755794 and 32839935).",
+  "bounds": [
+    174.7636835,
+    -36.8601501,
+    174.7664595,
+    -36.8584261
+  ],
+  "replaceRoads": {
+    "length": 296.4,
+    "width": 12.4,
+    "outline": [
+      [
+        -6.2,
+        -148.2
+      ],
+      [
+        6.2,
+        -148.2
+      ],
+      [
+        6.2,
+        148.2
+      ],
+      [
+        -6.2,
+        148.2
+      ]
+    ],
+    "bridgeFeatureIds": [
+      35184535988526,
+      35185396052367
+    ],
+    "approachFeatureIds": [
+      35184376368134,
+      35184403844626,
+      35184404928767
+    ],
+    "deckHeights": [
+      45.8,
+      41.54
+    ],
+    "deckEndpoints": [
+      [
+        -0.01,
+        -148.2
+      ],
+      [
+        0.01,
+        148.2
+      ]
+    ],
+    "deckProfile": [
+      [
+        -0.01,
+        45.8,
+        -148.2
+      ],
+      [
+        0.01,
+        41.54,
+        148.2
+      ]
+    ]
+  }
 }

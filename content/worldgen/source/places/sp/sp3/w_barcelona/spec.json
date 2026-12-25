@@ -9,11 +9,11 @@
     "longitude": 2.19005,
     "latitude": 41.36872
   },
-  "visualBrief": "A slim blue-green glass sail rises sharply from pale waterfront terraces, with a curved trailing edge, tightly stacked guestroom rows and a low glazed podium.",
+  "visualBrief": "A 98.8 m glass sail on the breakwater: two curved mirror-glass shells with an open slot between them, a straight land end, a sea end that bulges out and carries three projecting fins, terraces climbing under the arched crown, a white-framed seven-storey glass block at its foot and a low podium with pools toward the beach.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the southwestern harbor side of the broad glass sail. The opposing face opens toward the beach.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "Local +Z faces the entrance plaza on the south side; +X runs along the sail to its bulging sea end and -Z faces the beach.",
+    "origin": "Plaza level beneath the placement anchor, inside the mapped hotel outline"
   },
   "sourceFacts": {
     "architect": "Ricardo Bofill Taller de Arquitectura",
@@ -23,25 +23,28 @@
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
-    "https://www.archdaily.com/297165/w-barcelona-hotel-ricardo-bofill",
-    "https://www.reiter.es/en/projects/hotels/w-hotel",
+    "https://www.openstreetmap.org/way/908035012",
     "https://www.skyscrapercenter.com/building/w-barcelona-hotel/8991",
-    "https://www.arquitecturacatalana.cat/es/obras/hotel-w",
-    "https://commons.wikimedia.org/wiki/File:Hotel_W_Barcelona.jpg",
-    "https://mapcarta.com/W908035012",
-    "https://whc.unesco.org/en/statesparties/es/"
+    "https://www.flickr.com/photos/larrywkoester/32298469970/",
+    "https://www.flickr.com/photos/ricardgabarrus/54935489082/",
+    "https://www.flickr.com/photos/access/5042223891/",
+    "https://www.flickr.com/photos/joanet/16026929179/",
+    "https://www.flickr.com/photos/mpeinadopa/9331282832/",
+    "https://www.flickr.com/photos/mpeinadopa/9078023849/",
+    "https://www.flickr.com/photos/elmsn/42471387264/",
+    "https://www.flickr.com/photos/ziol/33744877201/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       2.19005,
       41.36872
     ],
-    "heading": -0.929,
+    "heading": -0.1318,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W908035012",
+    "source": "https://www.openstreetmap.org/way/908035012",
     "sourceDocument": "site-reference.json",
-    "note": "OpenStreetMap W908035012 identifies the contemporary hotel building at the Rosa dels Vents pier. The architect sets the sail perpendicular to the local dock, dividing sea and city views. The draft southwest normal is estimated opposite the bearing to Victoriano Javier Tornel García’s geotagged beach-side photograph. The photograph provides an oblique control and no surveyed normal. Native vector and aerial review should establish the signed roof profile, slab edge and grade."
+    "note": "The outline of the hotel and the building parts of its sail in OpenStreetMap fix position and heading: the long axis of the sail runs 7.6 degrees south of east."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -69,24 +72,24 @@
             "graph": "membrane",
             "slot": "roof",
             "roughness": 0.74,
-            "metallic": 0.08
+            "metallic": 0.05
           },
           "trim": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.43,
-            "metallic": 0.21
+            "roughness": 0.46,
+            "metallic": 0.15
           },
           "glass": {
             "localRef": "palette:#ffffff",
             "slot": "window",
-            "roughness": 0.23,
-            "metallic": 0.19
+            "roughness": 0.22,
+            "metallic": 0.18
           },
           "water": {
             "localRef": "palette:#baf8f3",
             "slot": "window",
-            "roughness": 0.26,
+            "roughness": 0.2,
             "metallic": 0
           }
         }
@@ -96,85 +99,85 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The exterior includes the sail, pale terraces, dark glazed lower venues and a schematic pool. Venue fit-out, signage, marina infrastructure and adjacent shore works are outside this model.",
-    "Podium contours and bay proportions interpret published photographs. Native footprint and grading remain pending."
+    "The drawn shore is flat at sea level, so the entrance plaza and the beach promenade, which lies about one storey lower in reality, share one ground in the model.",
+    "Terraces, fins, pool deck furniture, balconies and the pattern of darker panes are schematic. The slot between the shells is shown without its interior."
   ],
   "qaCameras": [
     {
-      "name": "harbor-sail",
+      "name": "beach-side",
       "position": [
-        75,
-        54,
-        143
+        70,
+        24,
+        -185
       ],
       "lookAt": [
-        0,
-        47,
-        0
+        2,
+        43,
+        14
       ],
-      "fov": 53
+      "fov": 42
     },
     {
-      "name": "sea-facing-reverse",
+      "name": "entrance-plaza",
       "position": [
-        -54,
-        76,
-        -138
+        -72,
+        9,
+        142
       ],
       "lookAt": [
-        1,
-        44,
-        0
-      ],
-      "fov": 53
-    },
-    {
-      "name": "waterfront-terraces",
-      "position": [
-        42,
         6,
-        74
+        45,
+        26
       ],
-      "lookAt": [
-        0,
-        17,
-        4
-      ],
-      "fov": 63
+      "fov": 54
     },
     {
-      "name": "slim-crown-and-podium",
+      "name": "sea-end-slot",
       "position": [
-        -75,
-        137,
-        45
+        172,
+        34,
+        -42
       ],
       "lookAt": [
-        0,
-        45,
-        0
+        4,
+        46,
+        24
       ],
-      "fov": 57
+      "fov": 42
+    },
+    {
+      "name": "land-end-and-block",
+      "position": [
+        -150,
+        66,
+        -88
+      ],
+      "lookAt": [
+        2,
+        42,
+        18
+      ],
+      "fov": 44
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    108,
-    98.80000305175781,
-    59
+    128.6599998474121,
+    100.40000307559967,
+    90.17000198364258
   ],
   "actualBounds": {
     "min": [
-      -57,
-      0,
-      -19
+      -69.86000061035156,
+      -1.600000023841858,
+      -44.27000045776367
     ],
     "max": [
-      51,
+      58.79999923706055,
       98.80000305175781,
-      40
+      45.900001525878906
     ]
   },
   "sharedSurfaces": [
@@ -200,10 +203,10 @@
     }
   ],
   "mesh": {
-    "triangles": 9860,
-    "vertices": 19776,
+    "triangles": 8549,
+    "vertices": 17387,
     "materials": 6,
-    "bytes": 833800,
-    "sha256": "sha256:80efce77e280813c703b45b88acec1844bc33c4d5e42019d37d73d1ce883561c"
+    "bytes": 732136,
+    "sha256": "sha256:90c2677ff98e8962f648da5074a7a23a1c7195bcab91ceaa9488eb2fa662f23e"
   }
 }

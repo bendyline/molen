@@ -25,6 +25,7 @@ import {
   pointedArch,
   quad4,
   rgb,
+  roundArch,
   tri,
   wallFace,
 } from '../../../../../../../../packages/worldgen/scripts/place-recipe-kit.mjs';
@@ -316,10 +317,47 @@ function mainTowers(out, detail) {
 
 // ------------------------------------------------------------------------------------- gate wing, chapel terrace, court walls
 
+/** Gate opening [middle, half width, springing height, rise] in a wall face, as arch points [u, y]. */
+const gateArch = ([m, half, spring, rise], detail) =>
+  roundArch(1, pick(detail, 2, 4, 6, 10)).map(([a, y]) => [m + a * half, spring + y * rise]);
+
+/** Wall of a face from y0 to y1 with a gate opening down to its foot, and a stone border round the opening. */
+function gateWall(out, F, gate, y0, y1, foot, detail) {
+  const arch = gateArch(gate, detail),
+    [m, half, spring] = gate;
+  flat(out, 'wall', F, 0, arch[0][0], y0, y1, 0, OCHRE);
+  flat(out, 'wall', F, arch.at(-1)[0], F.length, y0, y1, 0, OCHRE);
+  const line = [[m - half, foot], ...arch, [m + half, foot]],
+    wide = line.map(([u, y]) => [m + (u - m) * 1.17, y <= spring ? y : y + 0.22]);
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [a, b, c, d] = [line[i], line[i + 1], wide[i + 1], wide[i]];
+    if (b[0] > a[0]) quad4(out, 'wall', F.P(a[0], a[1], 0), F.P(b[0], b[1], 0), F.P(b[0], y1, 0), F.P(a[0], y1, 0), OCHRE);
+    quad4(out, 'trim', F.P(a[0], a[1], 0.06), F.P(b[0], b[1], 0.06), F.P(c[0], c[1], 0.06), F.P(d[0], d[1], 0.06), STONE);
+  }
+}
+
 function gateWing(out, detail) {
   const ring = outwardRing([[0.1, -22.9], [8.9, -21], [7.8, -15.5], [6.4, -9.5], [-1.4, -13.2], [-1.2, -16.2]]);
   const top = 11.5;
-  extrude(out, 'wall', ring, -12, top, OCHRE, { topSlot: 'slate', topColor: ZINC });
+  // The castle road runs through the wing: from the west gate up into the forecourt.
+  const west = [2.1, 1.4, -1.75, 0.95],
+    east = [3.45, 1.4, -1.15, 0.95];
+  if (detail < 2) extrude(out, 'wall', ring, -12, top, OCHRE, { topSlot: 'slate', topColor: ZINC });
+  else {
+    fan(out, 'slate', ring.map(([x, z]) => [x, top, z]), ZINC);
+    const sides = ring.map((p, i) => wallFace(p, ring[(i + 1) % ring.length]));
+    const near = (F, [x, z]) => Math.hypot(F.P(0, 0, 0)[0] - x, F.P(0, 0, 0)[2] - z) < 0.01;
+    const Fw = sides.find((F) => near(F, [0.1, -22.9])),
+      Fe = sides.find((F) => near(F, [7.8, -15.5]));
+    for (const F of sides) {
+      if (F === Fw) gateWall(out, F, west, -12, top, -6.5, detail);
+      else if (F === Fe) gateWall(out, F, east, -12, top, -6.5, detail);
+      else flat(out, 'wall', F, 0, F.length, -12, top, 0, OCHRE);
+    }
+    const a = [[west[0] - west[1], -12], ...gateArch(west, detail), [west[0] + west[1], -12]].map(([u, y]) => Fw.P(u, y, 0)),
+      b = [[east[0] - east[1], -12], ...gateArch(east, detail), [east[0] + east[1], -12]].map(([u, y]) => Fe.P(u, y, 0)).reverse();
+    for (let i = 0; i + 1 < a.length; i++) quad4(out, 'wall', b[i], b[i + 1], a[i + 1], a[i], OCHRE);
+  }
   extrude(out, 'wall', [[1.8, -13], [2.2, -16.1], [7.6, -15.2], [6.6, -10.6]], top - 0.5, 14.7, OCHRE, { topSlot: 'slate', topColor: LEAD });
   const W = wallFace([0.1, -22.9], [-1.2, -16.2]),
     E = wallFace([7.8, -15.5], [8.9, -21]),
@@ -335,20 +373,19 @@ function gateWing(out, detail) {
     }
     for (const u of [1.2, 3.6]) for (const y of [7.6, 4.2, 1.2]) win(out, E, u, y, 1, 1.8, detail);
     for (const u of [2.5, 6.4]) for (const y of [7.6, 4.2]) win(out, N, u, y, 1, 1.8, detail);
-    // Gateway through the wing.
-    for (const [F, u] of [[W, 3.1], [E, 4]]) {
-      const o = [[u - 1.5, -5], [u + 1.5, -5], ...pointedArch(1.5, 1.2, pick(detail, 1, 2, 3, 6)).reverse().map(([a, y]) => [u + a, 0.4 + y])];
-      if (detail > 1) fan(out, 'trim', o.map(([a, y]) => F.P(u + (a - u) * 1.18, y < 0 ? y : y + 0.25, 0.06)), STONE);
-      fan(out, 'glass', o.map(([a, y]) => F.P(a, y, 0.13)), DARK);
-    }
+    if (detail === 1)
+      for (const [F, gate] of [[W, west], [E, east]])
+        fan(out, 'glass', [[gate[0] - gate[1], -6.5], [gate[0] + gate[1], -6.5], ...gateArch(gate, detail).reverse()].map(([u, y]) => F.P(u, y, 0.13)), DARK);
     if (detail > 1) {
-      // Arms of Hohenschwangau between two stone knights over the gate.
-      flat(out, 'trim', W, 2.1, 4.1, 2.2, 4, 0.06, HOOD);
-      flat(out, 'trim', W, 2.6, 3.6, 2.4, 3.7, 0.12, BLUE);
-      for (const u of [1.2, 5]) {
-        const [x, , z] = W.P(u, 0, 0.45);
-        abox(out, 'trim', [x - 0.4, 1.5, z - 0.4], [x + 0.4, 1.9, z + 0.4], STONE);
-        lathe(out, 'trim', [x, z], [[1.9, 0.22, 0.22], [3, 0.36, 0.3], [3.5, 0.16, 0.16], [3.9, 0.18, 0.18], [4.1, 0, 0]], 6, STONE);
+      // Over the gate a mullioned window between two stone knights, the arms of Hohenschwangau above it.
+      const m = west[0];
+      win(out, W, m, -0.35, 1.6, 2.15, detail, { hood: false, frame: STONE });
+      flat(out, 'trim', W, m - 0.95, m + 0.95, 2.05, 3.75, 0.06, HOOD);
+      flat(out, 'trim', W, m - 0.55, m + 0.55, 2.3, 3.5, 0.12, BLUE);
+      for (const u of [m - 1.2, m + 1.2]) {
+        const [x, , z] = W.P(u, 0, 0.3);
+        abox(out, 'trim', [x - 0.34, -0.35, z - 0.34], [x + 0.34, 0.05, z + 0.34], STONE);
+        lathe(out, 'trim', [x, z], [[0.05, 0.22, 0.22], [1.5, 0.34, 0.3], [2.1, 0.16, 0.16], [2.6, 0.18, 0.18], [2.85, 0, 0]], 6, STONE);
       }
     }
   }
@@ -394,7 +431,17 @@ function curtain(out, path, base, top, detail, t = 0.7) {
 function terraces(out, detail) {
   const south = [[23.3, 26], [3.2, 30.6], [-23.6, 0.8], [-36.5, 3.8], [-38.8, 6.8], [-42, 4.9], [-46, 0.3], [-49, -7.3], [-47.2, -17], [-43.9, -20.2], [-24.8, -19.3], [-13.3, -19.3], [-1, -18.6]];
   curtain(out, detail === 0 ? south.filter((_, i) => i % 3 === 0 || i === 2) : south, -10, 1.2, detail);
-  curtain(out, [[20.3, -12.1], [25.3, -20.3], [18.3, -23.6], [16.5, -19.6], [8.9, -21]], -11, 2.2, detail);
+  const yard = [[25.3, -20.3], [18.3, -23.6], [16.5, -19.6], [8.9, -21]];
+  if (detail === 0) curtain(out, [[20.3, -12.1], ...yard], -11, 2.2, detail);
+  else {
+    // The mapped road passes this wall between forecourt and garden court through an opening.
+    const F = wallFace([20.3, -12.1], yard[0]);
+    const at = (u) => [F.P(u, 0, 0)[0], F.P(u, 0, 0)[2]];
+    curtain(out, [[20.3, -12.1], at(1.85)], -11, 2.2, detail);
+    fbox(out, 'wall', F, 2.1, 5, 0.9, 2.2, -0.7, 0, OCHRE, { bottom: true });
+    battle(out, F, 2.1, 5, 2.2, detail, { h: 0.7, w: 1.1, pitch: 2.1, t: 0.6, d: 0.05, frieze: false });
+    curtain(out, [at(5.25), ...yard], -11, 2.2, detail);
+  }
   // Buttress with its arch against the northwest tower.
   if (detail > 0) {
     const F = facade([-13.6, -10.4], [-0.35, -0.94]);

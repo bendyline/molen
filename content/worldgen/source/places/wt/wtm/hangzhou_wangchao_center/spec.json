@@ -9,7 +9,7 @@
     "longitude": 120.24878328374061,
     "latitude": 30.239688945154917
   },
-  "visualBrief": "Blue-gray glazed office tower with two rounded outward sweeps, eight champagne aluminum ribbons, and a four-sided glazed public lobby.",
+  "visualBrief": "Office tower of 280 m in gray-blue glass with a thin dark line on every floor. Its plan turns from a square at the roof into a near-diamond, back into a square at half height, and opens again toward the ground. Eight pale metal ribbons follow the eight corners: they meet at the roof, spread to the middles of the faces and meet again at half height. The lobby is glazed on all sides, with a rounded entrance on each street axis.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -19,10 +19,10 @@
   "sourceFacts": {
     "architecturalHeightMeters": 280,
     "completed": 2023,
-    "architectStoreys": 57,
+    "architectStoreys": 54,
     "principalColumns": 8
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original geometry. The upper 160 m are solved level by level from an openly licensed skyline photograph with a fitted camera; the foot is the mapped octagon; height, columns and lobby follow published text.",
   "referencePages": [
     "https://www.som.com/projects/one-century/",
     "https://www.som.com/news/som-debuts-hangzhou-wangchao-center-design/",
@@ -43,7 +43,7 @@
     "groundModelY": 0,
     "source": "https://www.som.com/projects/one-century/",
     "sourceDocument": "site-reference.json",
-    "note": "The finished 280 m tower follows the 46.96 × 48.79 m native footprint. The plaza, metro entrances and separate 10-story companion building remain in their mapped relationships."
+    "note": "The 280 m tower stands on the mapped octagon of 46.96 by 48.79 m. Above about 120 m its plan is measured in an openly licensed skyline photograph; below that it repeats the upper sweep. The plaza, metro entrances and the separate 10-storey companion building keep their mapped places."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -58,13 +58,13 @@
           "columns": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.23,
-            "roughness": 0.55
+            "metallic": 0.12,
+            "roughness": 0.5
           },
           "divisions": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.25,
+            "metallic": 0.12,
             "roughness": 0.57
           },
           "plinth": {
@@ -83,7 +83,58 @@
             "localRef": "palette:#ffffff",
             "name": "Wangchao planar glazing",
             "slot": "window",
-            "metallic": 0.22,
+            "metallic": 0.18,
+            "roughness": 0.28
+          },
+          "lobby": {
+            "localRef": "palette:#edf5ff",
+            "name": "Wangchao clear lobby glazing",
+            "slot": "window",
+            "metallic": 0.15,
+            "roughness": 0.23,
+            "alphaMode": "BLEND",
+            "baseColorFactor": [
+              0.94,
+              0.98,
+              1,
+              0.39
+            ]
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "columns": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.12,
+            "roughness": 0.5
+          },
+          "divisions": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.12,
+            "roughness": 0.57
+          },
+          "plinth": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.81
+          },
+          "roof": {
+            "graph": "membrane",
+            "slot": "roof",
+            "metallic": 0,
+            "roughness": 0.88
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "Wangchao planar glazing",
+            "slot": "window",
+            "metallic": 0.18,
             "roughness": 0.28
           },
           "lobby": {
@@ -107,13 +158,13 @@
       "columns": {
         "graph": "metal_painted",
         "slot": "wall",
-        "metallic": 0.23,
-        "roughness": 0.55
+        "metallic": 0.12,
+        "roughness": 0.5
       },
       "divisions": {
         "graph": "metal_painted",
         "slot": "trim",
-        "metallic": 0.25,
+        "metallic": 0.12,
         "roughness": 0.57
       },
       "plinth": {
@@ -132,7 +183,7 @@
         "localRef": "palette:#ffffff",
         "name": "Wangchao planar glazing",
         "slot": "window",
-        "metallic": 0.22,
+        "metallic": 0.18,
         "roughness": 0.28
       },
       "lobby": {
@@ -152,36 +203,36 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "approved-preview",
+  "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Medium-fi exterior. The lobby shell and visible travertine treatment approximate the completed photographs.",
-    "The local site datum sets the entrances flush with the adjacent plaza."
+    "Below about 120 m other buildings hide the tower in the only open photograph of its whole height. That part repeats the upper sweep down to the mapped foot.",
+    "Lobby glazing, entrances, travertine core and the spacing of the glass joints are plain estimates. The sign and the cleaning crane on the roof are left out."
   ],
   "qaCameras": [
     {
-      "name": "rounded-tower",
+      "name": "skyline-corner",
       "position": [
-        177,
-        139,
-        319
+        430,
+        40,
+        430
       ],
       "lookAt": [
         0,
-        142,
+        138,
         0
       ],
-      "fov": 43
+      "fov": 32
     },
     {
-      "name": "continuous-columns",
+      "name": "turning-plan",
       "position": [
-        65,
-        163,
-        91
+        120,
+        190,
+        60
       ],
       "lookAt": [
         0,
-        140,
+        175,
         0
       ],
       "fov": 58
@@ -189,36 +240,50 @@
     {
       "name": "tower-base",
       "position": [
-        29,
+        34,
         6,
-        55
+        58
       ],
       "lookAt": [
         0,
-        26,
+        24,
         0
       ],
       "fov": 61
+    },
+    {
+      "name": "roof-edge",
+      "position": [
+        70,
+        330,
+        70
+      ],
+      "lookAt": [
+        0,
+        262,
+        0
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    55.439998626708984,
-    280,
-    57.06999969482422
+    56.442848205566406,
+    281.3199951648712,
+    57.50822448730469
   ],
   "actualBounds": {
     "min": [
-      -27.719999313354492,
-      0,
-      -28.53499984741211
+      -28.221424102783203,
+      -1.2000000476837158,
+      -28.754112243652344
     ],
     "max": [
-      27.719999313354492,
-      280,
-      28.53499984741211
+      28.221424102783203,
+      280.1199951171875,
+      28.754112243652344
     ]
   },
   "sharedSurfaces": [
@@ -244,10 +309,10 @@
     }
   ],
   "mesh": {
-    "triangles": 15756,
-    "vertices": 31616,
+    "triangles": 11004,
+    "vertices": 22068,
     "materials": 6,
-    "bytes": 1330888,
-    "sha256": "sha256:88b2a2a635faefa16e5f3b8afd630e32e56e7dbb378e48074189a767f12baf9a"
+    "bytes": 930160,
+    "sha256": "sha256:3e10010cd15df0c47de2286ac830f04111bdb2e6ce2f2953e1b426c049925c24"
   }
 }

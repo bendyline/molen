@@ -1,21 +1,21 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.elmina_castle",
-  "inputHash": "sha256:6b473f5ae47da6c118f14653a2194587b1bab6e77ee49fb296db643c651373e1",
-  "sourceHash": "sha256:dc8126dba70741bab8e2c7ad6b4df0412b9d44f9fb3c8412f12a05bccd40fe37",
-  "runtimeHash": "sha256:bba64e996d9460f9d988e3970362dd2fed1ae07cc54e2e622e38f95f21eeff8e",
-  "placementHash": "sha256:1f6fa838b6698e01cb1d60ae1cf470d7c5991a4c1ccdbbb9b6d050db444ece4a",
+  "inputHash": "sha256:23da932d2e153514bad47ae4c8f2b2bd191bf91332b5a64c076578b240ba0d17",
+  "sourceHash": "sha256:66df0fcd21e6424ba3e6e074c00c862aa599f5b415101ba7588cd9bc8173dd54",
+  "runtimeHash": "sha256:740dfe082613072f4128d08407c353d7efca71c5cfe0316e777b458008dd16ab",
+  "placementHash": "sha256:3aba7e54ceaabf52aa02f4912616b9594074b00adeea786ad8fc65967cc402f9",
   "entry": {
     "id": "elmina.castle",
     "title": "Elmina Castle",
     "asset": "molen.worldgen.structure.elmina_castle",
     "anchor": [
-      -1.348211,
-      5.08274
+      -1.3480748,
+      5.0827219
     ],
-    "heading": -0.95,
-    "datum": "terrain",
-    "elevation": 0,
+    "heading": -0.7,
+    "datum": "sea-level",
+    "elevation": 0.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q55264655",
@@ -23,100 +23,92 @@
     },
     "replaceFootprint": false,
     "bounds": [
-      -1.3488919055015869,
-      5.081999775754626,
-      -1.347422430628336,
-      5.08331550473727
+      -1.3488428,
+      5.0819907,
+      -1.3474134,
+      5.0833245
     ],
     "buildingCutout": {
       "outline": [
         [
-          -52.412,
-          46.181
+          -75.048,
+          39.977
         ],
         [
-          -54.411,
-          34.732
+          -74.152,
+          28.389
         ],
         [
-          -61.316,
-          -4.726
+          -71.081,
+          -11.551
         ],
         [
-          -63.904,
-          -5.006
+          -73.519,
+          -12.462
         ],
         [
-          -62.079,
-          -20.878
+          -67.824,
+          -27.389
         ],
         [
-          -50.142,
-          -25.483
+          -55.119,
+          -28.898
         ],
         [
-          -40.864,
-          -22.054
+          -46.978,
+          -23.28
         ],
         [
-          -18.398,
-          -26.765
+          -24.044,
+          -22.286
         ],
         [
-          52.202,
-          -43.221
+          48.432,
+          -20.764
         ],
         [
-          51.347,
-          -47.986
+          48.783,
+          -25.593
         ],
         [
-          72.297,
-          -54.565
+          70.709,
+          -26.784
         ],
         [
-          70.432,
-          -38.687
+          64.974,
+          -11.861
         ],
         [
-          72.058,
-          -39.383
+          66.721,
+          -12.133
         ],
         [
-          76.788,
-          -15.125
+          65.303,
+          12.541
         ],
         [
-          74.999,
-          -14.259
+          63.355,
+          12.938
         ],
         [
-          83.889,
-          -2.77
+          69.126,
+          26.269
         ],
         [
-          88.484,
-          15.268
+          69.116,
+          44.883
         ]
       ],
-      "basis": "Outline of the castle in OpenStreetMap (way/136939031, historic=castle), grown by 1 m: every mapped building inside it is a block of the castle, which the model shows as a whole. The model lies a little off this outline, so its own plan would leave slices of the south-east bastion standing beside it."
-    },
-    "terrainReference": {
-      "anchor": [
-        -1.348211,
-        5.08274
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
+      "basis": "Outline of the castle in OpenStreetMap (way/136939031, historic=castle), grown by 1 m: every mapped building inside it is a block of the castle, which the model shows as a whole."
     },
     "minLevel": 13,
     "status": "preview",
-    "source": "https://build.protomaps.com/20261008.pmtiles",
-    "note": "Inspected aerial picture confirms battered white bastions, terraced sea battery, open courts and stepped white governor blocks. Standard viewer PMTiles shows the coastal fort buildings and western castle parking. An approximate-.95rad heading and0.9horizontal plan scale fit the entrance toward that parking and sea-end batteries toward the coast. A reconstructed0.8m working rise keeps the court above coarse ground; wall/pier bottoms extend below sampled terrain and bridge deck approaches coarse ground at its outer end. Anchor -1.348211,5.08274; heading -0.95; standard PMTiles datum 10.98536388100999m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "source": "https://www.openstreetmap.org/way/557404221",
+    "note": "The long walls of the model lie on the mapped curtain wall (OpenStreetMap way 557404221): heading -0.70 rad, zero point in the middle of the castle. Zero stands at 0.4 m, so that the paving of the court lies 5.2 m above the sea and the highest ridge 22.4 m, as laser points of the satellite ICESat-2 have them (NASA ATL03, 2020-12-28, above EGM2008). The height is fixed because the viewer reads a terrain height before site grades, and the grade \"Elmina Castle, court, moat and shore\" lowers the ground here from about 11 m, the level of the roofs, to 2 to 7 m. Walls, gate and bridge piers reach 0.8 m below the sea's zero, under the ground on every side. The bridge ends at the mapped path southwest of the castle."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "elmina.castle",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -124,40 +116,54 @@
   "checks": {
     "placement": "elmina.castle",
     "status": "preview",
-    "datum": "terrain",
-    "heading": -54.4,
-    "baseElevation": 11.06,
-    "groundAtAnchor": 11.06,
-    "siteGrades": [],
-    "planM2": 7151,
+    "datum": "sea-level",
+    "heading": -40.1,
+    "baseElevation": 0.4,
+    "groundAtAnchor": 3.81,
+    "siteGrades": [
+      "Elmina Castle, court, moat and shore"
+    ],
+    "planM2": 6409,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.168,
-      "modelOutsideMapped": 0.83,
-      "centroidOffsetM": 17.5,
+      "overlapIoU": 0.489,
+      "modelOutsideMapped": 0.5,
+      "centroidOffsetM": 14.5,
       "buildings": [
         {
           "osm": "way/541676273",
           "id": 35184913765105,
-          "areaM2": 1486,
-          "covered": 0.44
+          "areaM2": 1488,
+          "covered": 0.94
         },
         {
           "osm": "way/541676279",
           "id": 35184913765111,
-          "areaM2": 539,
-          "covered": 1
+          "areaM2": 538,
+          "covered": 0.97
         },
         {
           "osm": "way/541676277",
           "id": 35184913765109,
-          "areaM2": 443,
-          "covered": 0.65
+          "areaM2": 442,
+          "covered": 1
+        },
+        {
+          "osm": "way/541676275",
+          "id": 35184913765107,
+          "areaM2": 260,
+          "covered": 1
         },
         {
           "osm": "way/541676280",
           "id": 35184913765112,
-          "areaM2": 165,
+          "areaM2": 166,
+          "covered": 1
+        },
+        {
+          "osm": "way/541676278",
+          "id": 35184913765110,
+          "areaM2": 160,
           "covered": 1
         },
         {
@@ -167,22 +173,10 @@
           "covered": 1
         },
         {
-          "osm": "way/541676275",
-          "id": 35184913765107,
-          "areaM2": 259,
-          "covered": 0.46
-        },
-        {
           "osm": "way/541676276",
           "id": 35184913765108,
           "areaM2": 107,
           "covered": 1
-        },
-        {
-          "osm": "way/541676278",
-          "id": 35184913765110,
-          "areaM2": 159,
-          "covered": 0.32
         }
       ]
     },
@@ -191,38 +185,30 @@
       "buildingCutout": true
     },
     "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184746440219,
-        "osm": "way/374351387",
-        "kind": "footway",
-        "level": "ground",
-        "insideM": 2
-      }
-    ],
+    "roadsThroughModel": [],
     "roadsReplaced": 0,
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.8,
-      "gapP95": -0.96,
-      "gapMax": 14.86,
-      "zeroMin": -1.01,
-      "zeroP50": 1.47,
-      "zeroMax": 6.26,
-      "floatingRimShare": 0.04
+      "gapP50": -4.37,
+      "gapP95": -2.95,
+      "gapMax": -2.72,
+      "zeroMin": -4.33,
+      "zeroP50": -3.17,
+      "zeroMax": -1.52,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 11,
-      "groundAtAnchor": 11,
-      "gapP50": -1.48,
-      "gapMax": 13.85,
-      "zeroMin": -0.98,
-      "zeroP50": 2.06,
-      "zeroMax": 5.27,
-      "floatingRimShare": 0.04
+      "baseElevation": 0.4,
+      "groundAtAnchor": 3.81,
+      "gapP50": -4.37,
+      "gapMax": -2.72,
+      "zeroMin": -4.33,
+      "zeroP50": -3.17,
+      "zeroMax": -1.52,
+      "floatingRimShare": 0
     }
   },
-  "notes": "A cutout along the castle's outline in OpenStreetMap (way/136939031, grown by 1 m) now takes away all eight mapped castle blocks, ways 541676273 and 541676275 to 541676281. The setting replaceFootprint alone would have left three of them, half covered, cutting through the courts. Nothing that is not the castle lies inside the outline. The position is wrong: the mapped castle's long sides run 42 to 45 degrees south of east, the model's 54, so the model is turned about 11 degrees too far; and the mapped south-east bastion lies 25 to 30 m beyond the model's end, while the model's south bastion stands on open ground outside the castle. The walls reach into the ground nearly all round (1.0 to 2.3 m). Red dots mark 13 m of parapet on the south-west side that hangs over a curtain wall standing further back, and a few cells in the north-east wall: a matter of the model, not of the ground."
+  "notes": "The cutout along the castle in OpenStreetMap, way/136939031 grown by 1 m, still takes away all eight mapped blocks of the castle, and nothing else lies inside it. The earlier finding was the position: the model was turned about 11 degrees too far and its south bastion stood outside the castle. Mended on 25 December: the long walls now lie on the mapped curtain wall, way/557404221, with a heading of -0.70 rad; the outline of the model covers the mapped castle with an overlap of about 0.89, before 0.57. The 0.49 of the measuring tool compares the whole castle with its mapped roofs only and leaves out the courts. The ground was wrong too: both terrains held the roofs, about 11 m, as ground. The site grade \"Elmina Castle, court, moat and shore\" now follows laser points of ICESat-2 (open ground 1.7 to 2.1 m north of the castle, 6.5 to 7.1 m before the southwest wall, 2.4 to 2.8 m at the shore) and stays just above the lagoon and the sea as the explorer draws them. The model stands at a fixed height of 0.4 m above the sea. Before, up to 14.9 m stood open under 4 percent of the rim; now the foot of the walls lies at least 2.7 m in the ground on both terrains, and nothing floats. Six views in the explorer were looked at, one of them blocked by a tree: the bridge lies on the ground before the gate, and walls and bastions come out of the grass closed on the west, south and east side and, where the trees leave it free, on the north side."
 }

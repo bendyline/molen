@@ -1,16 +1,13 @@
 # Iraq Museum geometry review
 
-Reviewed December 1, 2026. Inspected all seven offline views. The two-part limestone frontage, stepped entry, recessed blue-green bank of glass and piers, distinct side-wing ribbon and darker rear are legible. The skyline preserves the low roof tiers and recessed entry. Side and rear surfaces are simplified. The main-complex center and entrance photo heading are a draft. Native footprint, terrain and browser captures are pending.
+Reviewed December 25, 2026. The model was rebuilt from the mapped outlines and open photographs. The earlier version was a symmetrical block that did not show the gate, the wings or the diagonal pavilion.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 592 |
-| District | 1,440 |
-| Street | 1,856 |
-| Closeup | 2,320 |
+What people know the museum by, and where it is in the model:
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
+- The gate: two towers and lower side parts with stepped battlements over a blue tile band, nested frames and three small arched windows on each tower, a chariot relief, a blue arch with white flowers and two winged bulls with human heads.
+- The brick wings: plain walls, a dark band of louvred windows between pale green posts, a thin dark eave, and brick again above it.
+- The white block at the end of the south wing, taller than the rest, with a row of slits under its edge.
+- The pavilion: a pale limestone upper floor that reaches out over a porch, four square green marble pillars, windows in red-brown frames, the name panel at the upper edge, a tall carved door, green steps.
+- The statue of Nabu on a stone plinth beside the front.
 
-The named Iraq Museum relation anchors the draft address and coverage cluster. A geotagged entrance photograph signs the front. Front building survey, exterior work changes and elevation remain pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:8b4833a69414247f45a4c9b7c05bca7faaed7558608c171d851d0c41d9837e9b`.
+`spec.json` lists the triangle counts of the detail levels.

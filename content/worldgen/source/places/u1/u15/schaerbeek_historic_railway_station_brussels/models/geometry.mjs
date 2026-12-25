@@ -8,7 +8,7 @@ import { normalFor } from '../../../../../../../../packages/worldgen/scripts/aut
 import { quad } from '../../../../../../../../packages/worldgen/scripts/structure-mesh.mjs';
 
 export const surfaces = {
-  wall: { graph: 'brick_flemish', slot: 'wall', roughness: 0.93 },
+  wall: { graph: 'brick', slot: 'wall', roughness: 0.93 },
   stone: { graph: 'stone_limestone', slot: 'trim', roughness: 0.88 },
   base: { graph: 'stone_ashlar', slot: 'foundation', roughness: 0.95 },
   roof: { graph: 'slate', slot: 'roof', roughness: 0.82 },
@@ -16,14 +16,17 @@ export const surfaces = {
   glass: { localRef: 'palette:#414951', name: 'recessed historic glazing', slot: 'window', roughness: 0.4, baseColorFactor: [0.28, 0.34, 0.37, 1] },
   door: { localRef: 'palette:#7f8a76', name: 'sage green station joinery', slot: 'door', roughness: 0.77, baseColorFactor: [0.8, 0.8, 0.8, 1] },
 };
+// Linear light, set beside the open photographs: multiplied with the mean of the shared texture.
 const c = {
-  brick: [0.74, 0.37, 0.27], white: [0.9, 0.86, 0.76], blue: [0.5, 0.51, 0.5], blueDark: [0.4, 0.41, 0.41],
-  plinth: [0.56, 0.56, 0.54], slate: [0.3, 0.32, 0.34], slateSide: [0.27, 0.29, 0.31], lead: [0.42, 0.44, 0.45],
-  sage: [0.52, 0.57, 0.48], sageDark: [0.4, 0.45, 0.38], cream: [0.88, 0.87, 0.82], glass: [0.5, 0.57, 0.6],
-  iron: [0.24, 0.26, 0.27], dial: [0.93, 0.93, 0.9],
+  brick: [0.52, 0.19, 0.1], white: [0.8, 0.77, 0.69], blue: [0.27, 0.28, 0.3], blueDark: [0.2, 0.21, 0.225],
+  plinth: [0.36, 0.37, 0.38], slate: [0.15, 0.147, 0.145], slateSide: [0.13, 0.127, 0.125], lead: [0.22, 0.23, 0.235],
+  sage: [0.34, 0.36, 0.31], sageDark: [0.24, 0.26, 0.22], cream: [0.75, 0.74, 0.69], glass: [0.25, 0.29, 0.31],
+  iron: [0.09, 0.1, 0.1], dial: [0.82, 0.82, 0.78],
 };
+/** Brick up close; the skyline level leaves out bands and windows and takes the mean color of the wall seen from afar. */
+const BRICK = c.brick, BRICK_FAR = [0.47, 0.24, 0.18];
 const R = plan.whole.ring;
-const GROUND = -0.3, PLINTH = 1.05, SILL = 1.78, EAVE_LOW = 6.62;
+const GROUND = -0.3, PLINTH = 1.05, SILL = 1.78, EAVE_LOW = 6.72;
 /** Undersides of the white stone bands; each is 0.26 m high. */
 const BANDS = [2.72, 3.66, 4.67, 6.72, 7.72, 8.69, 9.65, 10.68, 11.61, 12.55, 13.5, 14.45, 15.4, 16.35, 17.3, 18.25];
 const BAND = 0.26;
@@ -117,7 +120,8 @@ function opening(out, p, h, detail) {
   const jamb = kind === 'blind' ? c.brick : c.blue, jr = kind === 'blind' ? 'wall' : 'stone';
   face(out, jr, [p(u0, y0, -D), p(u0, y0, 0), p(u0, spring, 0), p(u0, spring, -D)], p.t, jamb);
   face(out, jr, [p(u1, y0, -D), p(u1, y0, 0), p(u1, spring, 0), p(u1, spring, -D)], p.left, jamb);
-  face(out, 'stone', [p(u0, y0, -D), p(u1, y0, -D), p(u1, y0, 0), p(u0, y0, 0)], p.up, c.blue);
+  const lip = y0 < PLINTH ? 0.1 : 0; // a threshold runs on to the face of the plinth
+  face(out, 'stone', [p(u0, y0, -D), p(u1, y0, -D), p(u1, y0, lip), p(u0, y0, lip)], p.up, c.blue);
   panel(out, role, p, u0, u1, y0, spring, -D, fill);
   if (!rise) face(out, jr, [p(u0, y1, -D), p(u1, y1, -D), p(u1, y1, 0), p(u0, y1, 0)], p.down, jamb);
   else {
@@ -184,7 +188,7 @@ function checker(out, p, u0, u1, y0, y1, detail) {
   for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) if ((i + j) % 2 === 0) panel(out, 'stone', p, u0 + i * s, u0 + (i + 0.92) * s, y0 + j * h, y0 + (j + 0.9) * h, 0.025, j === 1 ? c.blue : c.white);
 }
 /** White gutter that carries the roof edge. */
-const gutter = (out, p, u0, u1, y, detail) => bar(out, 'metal', p, u0, u1, y - (detail ? 0.22 : 0.3), y, 0, 0.36, c.cream);
+const gutter = (out, p, u0, u1, y, detail) => bar(out, 'metal', p, u0, u1, y - (detail ? 0.24 : 0.3), y, 0, 0.36, c.cream);
 const quoins = (out, p, u, y0, y1, detail, side = 1) => { if (detail > 1) for (let y = y0; y < y1; y += 0.955) bar(out, 'stone', p, side > 0 ? u : u - 0.62, side > 0 ? u + 0.62 : u, y, y + 0.36, 0, 0.09, c.blue); };
 const roof = (out, points, color = c.slate) => face(out, 'roof', points, [0, 1, 0], color);
 
@@ -201,8 +205,8 @@ function turned(out, role, x, z, profile, sides, color, turn = 0.5) {
   for (let i = 1; i < sides - 1; i++) face(out, role, [end[0], end[i], end[i + 1]], [0, 1, 0], color);
 }
 const rod = (out, x, z, y0, y1, r, detail) => turned(out, 'metal', x, z, [[r, y0], [r * 0.6, y1]], detail > 1 ? 6 : 3, c.iron);
-/** Small roof window with a pyramid cap; dir is the way it looks. */
-function lucarne(out, x, z, y, dir, detail, w = 0.9, h = 0.75, deep = 1.5) {
+/** Small roof window with a pyramid cap; dir is the way it looks. Its front stands where the sill leaves the slope. */
+function lucarne(out, x, z, y, dir, detail, w = 0.9, h = 0.75, deep = 1.8) {
   if (detail < 2) return;
   const t = [dir[1], -dir[0]], A = [x - (t[0] * w) / 2, z - (t[1] * w) / 2], B = [x + (t[0] * w) / 2, z + (t[1] * w) / 2], p = frame(A, B);
   const q = dot(p.n, [dir[0], 0, dir[1]]) > 0 ? p : frame(B, A);
@@ -371,7 +375,7 @@ function lowWing(out, side, detail) {
   roof(out, [[xo, 6.95, zf], [xi, 6.95, zf], [xi, 11.95, 12.15], [xo, 11.95, 12.15]]); roof(out, [[xo, 6.95, 7.6], [xi, 6.95, 7.6], [xi, 11.95, 12.15], [xo, 11.95, 12.15]], c.slateSide);
   roof(out, [[xe, 6.95, 3.6], [xe, 6.95, 8.4], [xi, 12.1, 8.4], [xi, 12.1, 3.6]], c.slateSide);
   const e0 = v(west ? 3.96 : 8.0), e1 = v(west ? 8.0 : 6.8); gutter(out, s, Math.min(e0, e1), Math.max(e0, e1), 6.95, detail);
-  lucarne(out, west ? 0.4 : 35.7, 15.55, 7.7, [0, 1], detail); lucarne(out, west ? -1.5 : 37.7, 6.4, 7.9, [side, 0], detail, 1.9, 0.75, 2);
+  lucarne(out, west ? 0.4 : 35.7, 16.17, 7.7, [0, 1], detail); lucarne(out, west ? -2.18 : 38.4, 6.4, 7.9, [side, 0], detail, 1.9, 0.75, 2);
 }
 function lantern(out, detail) {
   const x = 17.95, z = 6.45, n = [6, 8, 8, 16][detail];
@@ -383,7 +387,7 @@ function lantern(out, detail) {
   for (const [dx, dz] of [[0, 1], [1, 0], [0, -1], [-1, 0]]) {
     const o = [x + dx * 2.02, z + dz * 2.02], t = [dz, -dx], p = frame([o[0] - t[0], o[1] - t[1]], [o[0] + t[0], o[1] + t[1]]), k = [0, 6, 12, 24][detail];
     if (!k) continue;
-    disc(out, 'glass', p, 1, 28.42, 0.64, -0.06, k, [0.75, 0.82, 0.85]); ringBand(out, 'metal', p, 1, 28.42, 0.62, 0.95, -0.75, 0.04, k, 0, Math.PI * 2, c.lead);
+    disc(out, 'glass', p, 1, 28.42, 0.64, -0.06, k, [0.4, 0.45, 0.47]); ringBand(out, 'metal', p, 1, 28.42, 0.62, 0.95, -0.75, 0.04, k, 0, Math.PI * 2, c.lead);
     if (detail > 1) turned(out, 'metal', o[0] - dx * 0.1, o[1] - dz * 0.1, [[0.1, 29.33], [0.14, 29.5], [0.05, 29.72]], 6, c.lead);
   }
 }
@@ -424,7 +428,7 @@ function concourse(out, detail) {
     face(out, 'roof', [[X(e), 16.3, 2.55], [X(e), 16.3, 9.35], [X(0), 16.3, 9.35], [X(0), 16.3, 2.55]], [0, -1, 0], c.slateSide);
     rod(out, X(h), 5.95, 20.0, 22.1, 0.06, detail); if (detail > 1) turned(out, 'metal', X(h), 5.95, [[0.08, 20.3], [0.19, 20.5], [0.06, 20.7]], 6, c.iron);
     const b = s < 0 ? 8.0 : 27.9; roof(out, [[b - 3.75, eave, -5.8], [b - 3.75, eave, 6], [b, 16.9, 6], [b, 16.9, -5.8]], c.slateSide); roof(out, [[b + 3.75, eave, -5.8], [b + 3.75, eave, 6], [b, 16.9, 6], [b, 16.9, -5.8]], c.slateSide);
-    lucarne(out, X(5.55), 15.3, 14.35, [0, 1], detail, 1.15, 0.95, 1.6);
+    lucarne(out, X(5.8), 16.95, 13.3, [0, 1], detail, 0.94, 0.8, 1.6);
   }
   // flat valleys behind the door bays, between the great roof and the side roofs
   for (const [xa, za, xb, zb] of [[8.0, 17.399, 12.014, 17.313], [23.888, 17.236, 27.9, 17.259]]) roof(out, [[xa, 12.5, za], [xb, 12.5, zb], [xb, 12.5, 5], [xa, 12.5, 5]], c.slateSide);
@@ -433,7 +437,7 @@ function concourse(out, detail) {
   lo.forEach((a, i) => { const k = (i + 1) % 8, m = out8(a, lo[k]); m[1] = 6; fan(out, 'roof', [a, lo[k], hi[k], hi[i]], m, i % 4 === 0 ? c.slateSide : c.slate); });
   const cap0 = ringAt(2.75, 9.6, 3.4, 8.95, 3.75, 3.1, 23.1), cap1 = cap0.map(([x, , z]) => [x, 23.42, z]);
   cap0.forEach((a, i) => { const k = (i + 1) % 8; face(out, 'metal', [a, cap0[k], cap1[k], cap1[i]], out8(a, cap0[k]), c.lead); }); fan(out, 'metal', cap1, [0, 1, 0], c.lead); fan(out, 'metal', cap0, [0, -1, 0], c.lead);
-  const cz = 17.98; for (const s of [-1, 1]) roof(out, [[17.96 + s * 5.75, 12.6, cz], [17.96 + s * 5.75, 12.6, 9], [17.96, 19.0, 9], [17.96, 19.0, cz]], c.slateSide);
+  const cz = 17.98; for (const s of [-1, 1]) roof(out, [[17.96 + s * 5.9, 12.6, cz], [17.96 + s * 5.9, 12.6, 9], [17.96, 19.0, 9], [17.96, 19.0, cz]], c.slateSide);
   lantern(out, detail);
 }
 
@@ -472,7 +476,7 @@ function clockTower(out, detail) {
     clock(out, p, L / 2, 18.95, detail);
     bar(out, 'stone', p, -0.14, L + 0.14, 20.44, 20.86, 0, 0.14, c.blue); if (detail > 1) for (let j = 0; j < 6; j++) bar(out, 'stone', p, 0.2 + (j * (L - 0.62)) / 5, 0.42 + (j * (L - 0.62)) / 5, 20.5, 20.92, 0.14, 0.42, c.blue);
     bar(out, 'metal', p, -0.52, L + 0.52, 20.9, 21.12, 0, 0.52, c.cream);
-    if (detail > 1) { const d = p(L / 2, 0, -0.42), n = p.n; lucarne(out, d[0], d[2], 22.35, [n[0], n[2]], detail, 0.62, 0.6, 0.8); }
+    if (detail > 1) { const d = p(L / 2, 0, -0.26), n = p.n; lucarne(out, d[0], d[2], 22.35, [n[0], n[2]], detail, 0.62, 0.6, 0.8); }
   });
   turned(out, 'roof', x, z, detail > 0 ? [[2.46, 21.12], [2.0, 21.42], [1.72, 21.9], [1.62, 22.5], [1.52, 23.2], [1.3, 23.9], [0.98, 24.5], [0.6, 25.0]] : [[2.46, 21.12], [1.72, 21.9], [1.45, 23.5], [0.6, 25.0]], 4, c.slate);
   if (detail > 0) turned(out, 'metal', x, z, [[0.5, 24.95], [0.84, 25.1], [0.78, 25.4], [0.64, 25.5]], 8, c.lead);
@@ -515,7 +519,7 @@ function oldStation(out, detail) {
     bar(out, 'stone', p, m - 1.1, m + 1.1, 9.5, 9.75, 0, 0.2, c.blueDark);
   }
   // east wall, platform wall and stepped west gable
-  const E = frame([-20.023, 6.64], [-19.97, -6.185]), N = frame([-20, -6.185], [-36.5, -6.185]), W = frame([-36.5, -6.185], [-36.5, 2.93]);
+  const E = frame([-20.023, 6.64], [-19.97, -6.185]), N = frame([-19.97, -6.185], [-36.5, -6.185]), W = frame([-36.5, -6.185], [-36.5, 2.93]);
   wall(out, E, PLINTH, 13.0, { bands: detail > 0 }); wall(out, E, GROUND, PLINTH, { left: -0.1, right: 2.68, bands: false, role: 'base', color: c.plinth, d: 0.1 }); face(out, 'base', [E(-0.1, PLINTH, 0), E(2.68, PLINTH, 0), E(2.68, PLINTH, 0.1), E(-0.1, PLINTH, 0.1)], E.up, c.plinth);
   if (detail > 0) { bar(out, 'stone', E, -0.12, 2.7, 5.56, 5.86, 0, 0.12, c.blue); bar(out, 'stone', E, -0.1, 2.7, 6.74, 6.88, 0, 0.1, c.blue); bar(out, 'stone', E, 0.3, E.L, 11.1, 11.75, 0, 0.1, c.blue); bar(out, 'metal', E, 0.3, E.L, 11.75, 12.05, 0, 0.4, c.cream); }
   checker(out, E, 0.4, E.L - 0.1, 12.15, 12.75, detail); checker(out, E, 0.3, 2.6, 5.95, 6.5, detail); gutter(out, E, 0, E.L, 13.05, detail);
@@ -529,7 +533,7 @@ function oldStation(out, detail) {
   lo.forEach((q, i) => { const k = (i + 1) % 4; roof(out, [[q[0], 12.42, q[1]], [lo[k][0], 12.42, lo[k][1]], [hi[k][0], 19.6, hi[k][1]], [hi[i][0], 19.6, hi[i][1]]], i % 2 ? c.slateSide : c.slate); }); roof(out, hi.map(([x, z]) => [x, 19.6, z]));
   roof(out, [[-19.65, 13.05, 6.2], [-19.65, 13.05, 0], [m, 16.7, 0], [m, 16.7, 6.2]], c.slateSide); roof(out, [[-26.05, 13.05, 6.2], [-26.05, 13.05, 0], [m, 16.7, 0], [m, 16.7, 6.2]], c.slateSide);
   face(out, 'wall', [[-26.0, 12.3, 6.3], [-26.0, 12.3, 1], [-26.0, 13.05, 1], [-26.0, 13.05, 6.3]], [-1, 0, 0], c.brick);
-  chimney(out, -22.4, -21.6, 1.9, 4.3, 14.2, 17.1, detail); lucarne(out, -20.65, 0.9, 13.9, [1, 0], detail); lucarne(out, -27.5, 5.4, 13.5, [0, 1], detail); lucarne(out, -34.6, 0.4, 15.0, [-1, 0], detail);
+  chimney(out, -22.4, -21.6, 1.9, 4.3, 14.2, 17.1, detail); lucarne(out, -20.4, 0.9, 13.9, [1, 0], detail); lucarne(out, -27.5, 6.05, 13.5, [0, 1], detail); lucarne(out, -34.75, 0.4, 15.0, [-1, 0], detail);
   clockTower(out, detail);
 }
 
@@ -543,7 +547,7 @@ function endGable(out, p, mid, half, detail) {
 }
 function wings(out, detail) {
   const low = (i, bays, ends = [0, 0]) => { const p = edgeX(i); facade(out, p, EAVE_LOW, bays.map((x) => win(x, 1.55, SILL + 0.06, 4.7, 0.34)), detail, { sills: [[5.58, 0.2, 0.1]], ends }); checker(out, p, p.x0 + 0.15, p.x1 - 0.15, 5.86, 6.32, detail); gutter(out, p, p.x0, p.x1, 6.95, detail); return p; };
-  low(21, [-47.2, -43.2, -39.2]); low(15, [-17.2, -13.4, -9.6, -5.6]); low(3, [41.2, 43.9, 46.6], [0, 1]);
+  low(21, [-47.2, -43.2, -39.2], [1, 0]); low(15, [-17.2, -13.4, -9.6, -5.6]); low(3, [41.2, 43.9, 46.6], [0, 1]);
   const N = edge(1), rear = [];
   // evenly spaced between the cross walls, so that no wall stands in a window
   for (const [a, b, n] of [[48.315, 33.636, 3], [33.636, 2.283, 8], [2.283, -20, 5], [-20, -36.5, 4], [-36.5, -49.658, 3]]) for (let i = 0; i < n; i++) { const u = 48.315 - (a + ((b - a) * (i + 0.5)) / n); rear.push(rear.length % 4 === 2 ? win(u, 1.5, 0, 3.9, 0.36, { kind: 'door' }) : win(u, 1.4, SILL + 0.06, 4.6, 0.34)); }
@@ -551,7 +555,7 @@ function wings(out, detail) {
   endGable(out, edge(0), 5.08, 5.07, detail); endGable(out, edge(2), 6.54, 6.53, detail);
   const ridge = (x0, x1, z0, z1, y) => { const z = (z0 + z1) / 2; roof(out, [[x0, 6.95, z1], [x1, 6.95, z1], [x1, y, z], [x0, y, z]]); roof(out, [[x0, 6.95, z0], [x1, 6.95, z0], [x1, y, z], [x0, y, z]], c.slateSide); };
   ridge(-49.3, -36.5, -6.54, 4.32, 12.2); ridge(-20.0, 2.28, -6.54, 4.32, 12.2); ridge(33.6, 47.9, -6.54, 7.2, 13.0);
-  for (const x of [-45.4, -40.4, -16.4, -9.4, 42.0, 45.4]) lucarne(out, x, x > 0 ? 5.7 : 2.95, 7.85, [0, 1], detail); for (const x of [-44, -13, -6, 41]) lucarne(out, x, -5.1, 7.85, [0, -1], detail);
+  for (const x of [-45.4, -40.4, -16.4, -9.4, 42.0, 45.4]) lucarne(out, x, x > 0 ? 6.2 : 3.41, 7.85, [0, 1], detail); for (const x of [-44, -13, -6, 41]) lucarne(out, x, x > 0 ? -5.55 : -5.64, 7.85, [0, -1], detail);
   if (detail > 0) chimney(out, -8.3, -7.3, 1.2, 2.2, 8.6, 11.3, detail);
 }
 function foundation(out) {
@@ -560,7 +564,7 @@ function foundation(out) {
   off.forEach((q, i) => { const r = off[(i + 1) % off.length]; face(out, 'base', [[q[0], plan.base, q[1]], [r[0], plan.base, r[1]], [r[0], GROUND, r[1]], [q[0], GROUND, q[1]]], [r[1] - q[1], 0, q[0] - r[0]], c.plinth); });
 }
 function station(out, detail) {
-  lod = detail;
+  lod = detail; c.brick = detail === 0 ? BRICK_FAR : BRICK;
   foundation(out); wings(out, detail); oldStation(out, detail); lowWing(out, -1, detail); lowWing(out, 1, detail); concourse(out, detail);
 }
 export const buildSkyline = (out) => station(out, 0);

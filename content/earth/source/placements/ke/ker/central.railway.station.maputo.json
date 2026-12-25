@@ -2,22 +2,25 @@
   "id": "central.railway.station.maputo",
   "title": "Maputo Central Railway Station",
   "asset": "molen.worldgen.structure.central_railway_station_maputo",
-  "anchor": [
-    32.5644764,
-    -25.9710029
-  ],
+  "anchor": [32.5644764, -25.9710029],
   "heading": 0.98,
   "orientation": "fixed",
-  "datum": "terrain",
+  "datum": "sea-level",
+  "elevation": 4.2,
   "status": "preview",
   "replaceFootprint": true,
   "source": "https://www.openstreetmap.org/way/248970809",
   "mapIdentity": {
     "osmFeature": "way/248970809",
-    "names": [
-      "Maputo Central Railway Station"
-    ],
+    "names": ["Maputo Central Railway Station"],
     "wikidata": "Q2672929"
   },
-  "note": "OpenStreetMap way 248970809 fixes position and heading. Local +Z is the front on the Praça dos Trabalhadores, which faces east-south-east. The two mapped tracks end behind the front and stay free beside the platform."
+  "note": "OpenStreetMap way 248970809 fixes position and heading. Local +Z is the front on the Praça dos Trabalhadores, which faces east-south-east. The two mapped tracks end behind the front and stay free beside the platform. Height fixed at 4.2 m in the terrain's own vertical reference, the level ground that \"Maputo Central Railway Station, platforms and square\" makes of the roofs in the elevation data. It follows laser readings of ICESat-2 over the platforms (3.2 to 4.2 m) and the open ground south of the station (3.8 to 4.0 m). The mapped service lane is cut only where it would run through the inside of the north pavilion.",
+  "bounds": [32.5632686, -25.9714276, 32.5648909, -25.9702857],
+  "replaceRoads": {
+    "length": 36,
+    "width": 12,
+    "outline": [[30, -17.5], [42, -17.5], [42, 18.5], [30, 18.5]],
+    "approachFeatureIds": [35184396858259]
+  }
 }

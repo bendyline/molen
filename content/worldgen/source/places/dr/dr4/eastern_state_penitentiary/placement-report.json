@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.eastern_state_penitentiary",
-  "inputHash": "sha256:a8928e24d0f3a106d22549f44f8101942d5ca36727b71175fd466adaee617199",
-  "sourceHash": "sha256:1c1c3b88f3a324bef99dc82181c032bc85ab7dab748de7f6f72c7a1b125055a4",
-  "runtimeHash": "sha256:7de2ff5d84180a1d63786db77820d7b6d5bd1ade6313d0dbb5a22b252f96deb4",
+  "inputHash": "sha256:64c454eddd135d9babe1d79ed1c6be0e08ec909c697b44adbca2f31c0bdfbabe",
+  "sourceHash": "sha256:0f21d3dcb1ce1f754737f92316e356157a9f36176cc16c3f65d30e2c9d163598",
+  "runtimeHash": "sha256:1861090a90276250d1d0919d83b7466d0b0912f79f1f2762bd96f29db3447d32",
   "placementHash": "sha256:db0c833316963780d975855f2de6504dea0e9cbb1e9f479f779b019ef5598b75",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "eastern-state-penitentiary",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -20,12 +20,12 @@
     "baseElevation": 27.2,
     "groundAtAnchor": 29.83,
     "siteGrades": [],
-    "planM2": 29435,
+    "planM2": 28582,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.846,
-      "modelOutsideMapped": 0.15,
-      "centroidOffsetM": 2.8,
+      "overlapIoU": 0.871,
+      "modelOutsideMapped": 0.13,
+      "centroidOffsetM": 1,
       "buildings": [
         {
           "osm": "relation/19277077",
@@ -114,25 +114,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -5.23,
-      "gapP95": -2.9,
-      "gapMax": 2.53,
+      "gapP50": -5.33,
+      "gapP95": -3.15,
+      "gapMax": -1.97,
       "zeroMin": -3.19,
-      "zeroP50": -2.25,
+      "zeroP50": -2.29,
       "zeroMax": 1.03,
-      "floatingRimShare": 0.01
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 27.47,
       "groundAtAnchor": 29.92,
-      "gapP50": -5,
-      "gapMax": 3.12,
+      "gapP50": -5.09,
+      "gapMax": -1.87,
       "zeroMin": -3.55,
-      "zeroP50": -2.01,
+      "zeroP50": -2.04,
       "zeroMax": 1.13,
-      "floatingRimShare": 0.01
+      "floatingRimShare": 0
     }
   },
-  "notes": "The gatehouse, the hub, all cellblocks and the four corner towers lie on their mapped outlines (relation 19277077 and nine small buildings, centers 2.8 m apart); all of these now go, and the row houses across the four streets stay. The overlap is 0.85 because the perimeter wall, which the model has, is not mapped as a building. The gatehouse faces Fairmount Avenue on the south, where the ground is within 0.4 m of the model's zero. Inside the wall the ground is higher: 2.6 m above zero at the hub and 2.0 to 3.1 m along the northern cellblocks, the same within 0.3 m on the regional terrain and in the bundle's own grid. The cellblock walls are 4.2 m high to the eaves, so only 1 to 2 m of them show. The gatehouse should stay where it is, and the hub and cellblocks should stand about 2.4 m higher. Two flat roofs in the north-west yard reach out over their L-shaped walls and hang 1.5 to 2.5 m above the ground, 24 m of rim; that is the model, not the ground."
+  "notes": "The plan covers relation 19277077 (23,074 m2) and the gatehouse, way 50193080, with an overlap of 0.87 and centers 1.0 m apart (before 0.85 and 2.8 m). Ten mapped buildings go and none is left inside. A view in the explorer had shown two of them, in the north-west and east of the yard, still standing, because the far level of the model lacked the yard buildings; it has them now, and the removal rule applied to that level takes all ten. In a new view from above the west yard no generic building stands inside the wall any more, and a view from the street behind shows the north wall closed on its sidewalk. Two sidewalks of Fairmount Avenue touch the plan for 5 and 10 m. The finding was the level of hub and cellblocks: they stood 2 to 3 m deep in the yard. The survey puts the pavement at the gate at 27.4 m and the yard at 29.3 to 30.1 m, and both terrains agree with it. On 24 December all roofs, the hub, the outer wall and the towers were set to their surveyed heights, and all walls now go 3 m below the level of the gate. Before, small roofs hung up to 2.5 m above the planet terrain and 3.1 m above the regional one, over 1 percent of the rim. Now nothing floats: the foot is at least 1.97 m and 1.87 m below the ground, and 1.85 m and 1.65 m on the ground as the viewer draws it. The gate opens at the pavement. Uncertain: the small building in the north-west corner of the yard was not standing in the survey of 2015."
 }

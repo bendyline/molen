@@ -8,8 +8,9 @@ import { outward } from './outward-faces.mjs';
 const root = '../../../content/worldgen/source/places/eb/ebz/elmina_castle/';
 const read = (n) => JSON.parse(readFileSync(new URL(root + n, import.meta.url)));
 const frame = read('map-frame.json'),
-  refs = read('reference-metadata.json'),
-  c = frame.controls;
+  refs = read('reference-metadata.json');
+/** The plan being built: the first interpreted controls, or the mapped plan of the current model. */
+let c = frame.controls;
 export const elminaPalette = {
   wall: '#e8e3d4',
   trim: '#eee6d6',
@@ -329,8 +330,11 @@ function perimeter(o, d) {
   terrace(o, top, inside, c.batteryDeckY);
   // Solid far parapets retain the defensive silhouette; selected embrasures arrive near.
   for (let i = 0; i < top.length; i++) {
+    // Where a building stands on the wall itself, the plan leaves out the parapet.
     const j = (i + 1) % top.length,
-      { q, length } = lineFrame(o, top[i], top[j]);
+      bare = c.bareParapet?.edge === i ? c.bareParapet.from : undefined,
+      end = bare ?? top[j],
+      { q, length } = lineFrame(o, top[i], end);
     if (d >= 2 && length > 20)
       arcade(
         q,
@@ -349,7 +353,7 @@ function perimeter(o, d) {
     else box(q, 0, c.batteryDeckY, 0, length, 1.35, 0.8, 'wall', 'plaster');
   }
   for (const t of c.watchTowers) {
-    const q = local(o, t.center, c.batteryDeckY);
+    const q = local(o, t.center, t.baseY ?? c.batteryDeckY);
     box(q, 0, 0, 0, t.width, t.height, t.depth, 'wall', 'plaster');
     box(q, 0, t.height, 0, t.width + 0.3, 0.55, t.depth + 0.3, 'trim', 'limestone');
     if (d >= 1)
@@ -419,13 +423,14 @@ function roofParapet(o, w, depth, y, d) {
   }
   for (const s of [-1, 1]) box(o, (s * w) / 2, y, 0, 0.6, 1.25, depth, 'wall', 'plaster');
 }
-function facade(o, w, depth, h, d, rows = [2.3, 7.1]) {
+function facade(o, w, depth, h, d, rows = [2.3, 7.1], front = rows) {
   if (d < 1) return;
   for (const s of [-1, 1])
     for (let i = 0; i < Math.max(2, Math.floor(w / 4.8)); i++) {
       const count = Math.max(2, Math.floor(w / 4.8)),
         x = ((i + 0.5) * w) / count - w / 2;
-      for (const y of d === 1 ? rows.slice(-1) : rows) {
+      const side = s > 0 ? front : rows;
+      for (const y of d === 1 ? side.slice(-1) : side) {
         if (y + 2.8 > h) continue;
         pane(o, x, y, s * (depth / 2 + 0.05), 1.25, 2.2, 0);
         if (d >= 3)
@@ -474,7 +479,9 @@ function innerBuildings(o, d) {
 }
 function chapel(o, d) {
   const t = c.church,
-    q = local(o, t.center, c.courtY);
+    q = local(o, t.center, c.courtY, t.angle ?? 0),
+    side = t.windowSide ?? 3.25,
+    sill = t.upperSill ?? 6.2;
   box(q, 0, 0, 0, t.width, t.height, t.depth, 'wall', 'plaster');
   box(q, 0, t.height, 0, t.width, 0.65, t.depth, 'trim', 'limestone');
   // Broad brick pilasters and stepped flat parapet identify the former Portuguese church.
@@ -483,21 +490,23 @@ function chapel(o, d) {
     box(q, x, 0, t.depth / 2 + 0.06, 0.7, t.height, 0.22, 'brick', 'brick');
   if (d >= 1) {
     pane(q, 0, 0, t.depth / 2 + 0.18, 1.7, 3.6, 0);
-    for (const x of [-3.25, 3.25]) {
+    for (const x of [-side, side]) {
       pane(q, x, 1.5, t.depth / 2 + 0.18, 1.5, 1.8, 0);
-      pane(q, x, 6.2, t.depth / 2 + 0.18, 1.5, 2.2, 0);
+      pane(q, x, sill, t.depth / 2 + 0.18, 1.5, 2.2, 0);
     }
-    for (const x of [-0.55, 0.55]) pane(q, x, 6.2, t.depth / 2 + 0.18, 0.85, 2.2, 0);
+    for (const x of [-0.55, 0.55]) pane(q, x, sill, t.depth / 2 + 0.18, 0.85, 2.2, 0);
   }
   if (d >= 3) box(q, 0, 3.8, t.depth / 2 + 0.2, 2.4, 0.4, 0.3, 'trim', 'limestone');
 }
 function entrance(o, d) {
   const t = c.gate,
+    top = t.top ?? 16,
+    floor = t.floor ?? 4,
     q = local(o, t.center, 0, t.angle);
-  box(q, 0, 0, 0, t.width, 4, t.depth, 'wall', 'plaster');
-  arcade(q, t.width, t.depth, 4, 16, 1, 5.5, 8.2, 2.3, d, 'wall', 'plaster');
-  box(q, 0, 16, 0, t.width + 1, 0.6, t.depth + 1, 'trim', 'limestone');
-  if (d >= 2) box(q, 0, 13.1, t.depth / 2 + 0.1, 3.4, 1.6, 0.25, 'trim', 'limestone');
+  box(q, 0, 0, 0, t.width, floor, t.depth, 'wall', 'plaster');
+  arcade(q, t.width, t.depth, floor, top, 1, 5.5, 8.2, 2.3, d, 'wall', 'plaster');
+  box(q, 0, top, 0, t.width + 1, 0.6, t.depth + 1, 'trim', 'limestone');
+  if (d >= 2) box(q, 0, top - 2.9, t.depth / 2 + 0.1, 3.4, 1.6, 0.25, 'trim', 'limestone');
   const b = c.bridge,
     { q: v, length } = lineFrame(o, b.a, b.b);
   box(v, 0, b.deckY - 0.45, 0, length, 0.45, b.width, 'wood', 'wood');
@@ -549,7 +558,7 @@ function barrel(o, length, r, center, n, col = 'metal') {
 }
 function cannonDetails(o, d) {
   if (d < 3) return;
-  for (const p of [
+  for (const p of c.cannons ?? [
     [50, 38],
     [52, -34],
     [-53, -33],
@@ -566,15 +575,438 @@ function cannonDetails(o, d) {
     for (const s of [-1, 1]) barrel(v, 0.24, 0.48, [s * 0.72, 0.48, 0.6], 8);
   }
 }
-function build(o, d) {
+/** Inner blocks on their mapped plans, with heights from laser points and open photographs. */
+function mappedBuildings(o, d) {
+  for (const b of c.blocks) {
+    // Windows run along both faces; a hip roof follows the longer side, a flat one has a parapet.
+    const v = local(o, b.center, c.courtY),
+      turned = local(v, [0, 0], 0, Math.PI / 2),
+      along = b.width >= b.depth;
+    box(v, 0, 0, 0, b.width, b.height, b.depth, 'wall', 'plaster');
+    if (b.roofRise)
+      hip(
+        along ? v : turned,
+        0,
+        b.height,
+        0,
+        Math.max(b.width, b.depth) + 1,
+        Math.min(b.width, b.depth) + 1,
+        b.roofRise,
+        'roof',
+        'tile',
+      );
+    else if (!b.roofedByGallery) roofParapet(v, b.width, b.depth, b.height, d);
+    // Behind the sloping outer wall only the windows above it show.
+    facade(v, b.width, b.depth, b.height, d, b.sills, b.outerSills);
+    if (b.ends) facade(turned, b.depth, b.width, b.height, d, b.sills);
+  }
+  const s = c.screen,
+    q = local(o, s.center, c.courtY, -Math.PI / 2);
+  arcade(q, s.length, 1.4, 0, s.height, 2, 3.6, 3.3, 1.9, d, 'wall', 'plaster');
+  // The loggia stands on the outer wall: closed wall below, open arches above.
+  const g = c.gallery,
+    v = local(o, g.center, c.courtY),
+    sill = g.floor + 0.65;
+  box(v, 0, 0, 0, g.length, sill, g.depth, 'wall', 'plaster');
+  const bays = d === 0 ? Math.min(6, g.bays ?? 6) : (g.bays ?? 6),
+    span = (g.length / bays) * 0.78,
+    rooms = g.rooms ?? 0;
+  arcade(
+    v,
+    g.length,
+    g.depth,
+    g.floor,
+    g.top,
+    bays,
+    g.bays ? span : 2.6,
+    g.floor + 2.4,
+    1.3,
+    d,
+    'wall',
+    'plaster',
+  );
+  // One roof covers the loggia and the rooms behind it.
+  hip(v, 0, g.top, -rooms / 2, g.length + 1, g.depth + rooms + 1, 1.4, 'roof', 'tile');
+  if (d >= 2)
+    for (const a of [-1, 1])
+      box(v, 0, sill, a * (g.depth / 2 - 0.2), g.length, 0.65, 0.4, 'wall', 'plaster');
+}
+function build(o, d, plan = frame.controls) {
+  c = plan;
   perimeter(o, d);
-  innerBuildings(o, d);
+  if (c.blocks) mappedBuildings(o, d);
+  else innerBuildings(o, d);
   chapel(o, d);
-  entrance(o, d);
+  if (c.entry) {
+    cornerTower(o, d);
+    outworks(o, d);
+    courtStair(o, d);
+  } else entrance(o, d);
   cannonDetails(o, d);
 }
-export const buildElminaRuntime = (o, level = 'closeup') =>
-  build(o, { skyline: 0, district: 1, street: 2, closeup: 3 }[level] ?? 3);
+/** The eight-sided tower on the bulge of the long outer wall. */
+function cornerTower(o, d) {
+  const t = c.tower,
+    sides = 8,
+    ring = (r, y) =>
+      Array.from({ length: sides }, (_, i) => {
+        const a = ((i + 0.5) * Math.PI) / 4;
+        return [t.center[0] + r * Math.sin(a), y, t.center[1] + r * Math.cos(a)];
+      }),
+    skin = (low, high, col = 'wall', slot = 'plaster', sign = 1) => {
+      for (let i = 0; i < sides; i++) {
+        const j = (i + 1) % sides,
+          a = ((i + 1) * Math.PI) / 4;
+        face(o, [low[i], low[j], high[j], high[i]], col, slot, [
+          sign * Math.sin(a),
+          0,
+          sign * Math.cos(a),
+        ]);
+      }
+    };
+  if (d < 2) {
+    skin(ring(t.foot, 0), ring(t.radius, t.top));
+    face(o, ring(t.radius, t.top), 'wall', 'plaster', [0, 1, 0]);
+  } else {
+    const r = t.radius,
+      band = t.top - 2.9;
+    skin(ring(t.foot, 0), ring(r, band));
+    skin(ring(r, band), ring(r + 0.16, band + 0.12), 'trim', 'limestone');
+    skin(ring(r + 0.16, band + 0.12), ring(r, band + 0.3), 'trim', 'limestone');
+    skin(ring(r, band + 0.3), ring(r, t.top));
+    // The roof lies behind a parapet.
+    skin(ring(r - 0.45, t.top - 1), ring(r - 0.45, t.top), 'wall', 'plaster', -1);
+    const outer = ring(r, t.top),
+      inner = ring(r - 0.45, t.top);
+    for (let i = 0; i < sides; i++) {
+      const j = (i + 1) % sides;
+      face(o, [outer[i], outer[j], inner[j], inner[i]], 'wall', 'plaster', [0, 1, 0]);
+    }
+    face(o, ring(r - 0.45, t.top - 1), 'paving', 'limestone', [0, 1, 0]);
+  }
+  if (d < 1) return;
+  for (const a of [-Math.PI / 4, 0, Math.PI / 4])
+    for (const y of t.sills) {
+      const r = t.foot + ((t.radius - t.foot) * y) / (t.top - 2.9),
+        q = local(o, t.center, 0, a);
+      pane(q, 0, y, r * Math.cos(Math.PI / 8) + 0.05, 1.25, 1.9, d >= 3 ? 2 : 0);
+    }
+}
+/** A straight wall between two points, whose top may fall with the ground. */
+function slopedWall(o, [ax, az, ay], [bx, bz, by], thick, low = 0) {
+  const { q, length } = lineFrame(o, [ax, az], [bx, bz]),
+    x = length / 2,
+    z = thick / 2;
+  for (const s of [-1, 1])
+    face(
+      q,
+      [
+        [-x, low, s * z],
+        [x, low, s * z],
+        [x, by, s * z],
+        [-x, ay, s * z],
+      ],
+      'wall',
+      'plaster',
+      [0, 0, s],
+    );
+  face(
+    q,
+    [
+      [-x, ay, -z],
+      [x, by, -z],
+      [x, by, z],
+      [-x, ay, z],
+    ],
+    'wall',
+    'plaster',
+    [0, 1, 0],
+  );
+  for (const [s, y] of [
+    [-1, ay],
+    [1, by],
+  ])
+    face(
+      q,
+      [
+        [s * x, low, -z],
+        [s * x, low, z],
+        [s * x, y, z],
+        [s * x, y, -z],
+      ],
+      'wall',
+      'plaster',
+      [s, 0, 0],
+    );
+}
+/** Door in the forework, bridge, walled path with the small gate, drawbridge and outer wall. */
+function outworks(o, d) {
+  const e = c.entry,
+    { x, deck } = e,
+    f = e.forework,
+    m = e.path,
+    half = m.gap / 2,
+    wide = f.width / 2;
+  // The forework is an open walled box before the main wall; its door stands open.
+  const back = 19.7,
+    middle = (back + f.front) / 2,
+    length = f.front - back;
+  box(o, x, 0, middle, f.width, deck, length, 'wall', 'plaster');
+  if (d === 0) box(o, x, deck, middle, f.width, f.top - deck, length, 'wall', 'plaster');
+  else {
+    const q = local(o, [x, f.front - 0.25]);
+    arcade(q, f.width, 0.5, deck, f.top, 1, 1.6, deck + 1.6, 0.7, d, 'wall', 'plaster');
+    for (const s of [-1, 1])
+      box(
+        o,
+        x + s * (wide - 0.25),
+        deck,
+        middle - 0.25,
+        0.5,
+        f.top - deck,
+        length - 0.5,
+        'wall',
+        'plaster',
+      );
+    // The timber door of the main wall, seen through the open arch.
+    box(o, x, deck, back + 0.4, 1.6, 2.4, 0.2, 'wood', 'wood');
+    if (d >= 2) {
+      box(o, x, deck + 2.4, back + 0.35, 2, 0.25, 0.4, 'trim', 'limestone');
+      box(q, 0, f.top - 0.62, 0.3, 0.8, 0.5, 0.12, 'stone', 'limestone');
+    }
+  }
+  // Inner bridge on one pier, with brick balustrades under white rails.
+  const span = m.inner - f.front,
+    mid = (m.inner + f.front) / 2,
+    parapets = (z, n) => {
+      for (const s of [-1, 1]) {
+        box(o, x + s * (half - 0.12), deck, z, 0.2, 0.7, n, 'brick', 'brick');
+        box(o, x + s * (half - 0.12), deck + 0.7, z, 0.34, 0.16, n, 'trim', 'limestone');
+      }
+    };
+  box(o, x, deck - 0.45, mid, m.gap, 0.45, span, 'paving', 'limestone');
+  // The walled path between the two moats, closed at its sea end.
+  const across = (m.inner + m.outer) / 2,
+    deep = m.outer - m.inner;
+  box(
+    o,
+    (m.from + m.to) / 2,
+    0,
+    across,
+    m.to - m.from,
+    deck - 0.02,
+    deep,
+    d === 0 ? 'wall' : 'paving',
+    d === 0 ? 'plaster' : 'limestone',
+  );
+  // Drawbridge deck to the path outside.
+  const far = e.outside,
+    reach = far + 0.35 - m.outer;
+  box(o, x, deck - 0.4, m.outer + reach / 2, m.gap - 0.3, 0.4, reach, 'wood', 'wood');
+  for (const line of e.outerWall)
+    for (let i = 0; i + 1 < line.length; i++) slopedWall(o, line[i], line[i + 1], 0.7);
+  if (d === 0) {
+    box(o, x, deck, m.outer - 0.35, 5.8, 2.9, 0.7, 'wall', 'plaster');
+    return;
+  }
+  for (const [z, h, gap] of [
+    [m.inner + 0.18, 0.95, half],
+    [m.outer - 0.18, 1.55, 2.9],
+  ])
+    for (const [a, b] of [
+      [m.from, x - gap],
+      [x + gap, m.to],
+    ]) {
+      box(o, (a + b) / 2, deck - 0.02, z, b - a, h, 0.36, 'wall', 'plaster');
+      // The masonry under the parapet is plastered like it, down into the moat.
+      const s = z < across ? -1 : 1,
+        q = [
+          [a, 0, across + s * (deep / 2 + 0.03)],
+          [b, 0, across + s * (deep / 2 + 0.03)],
+          [b, deck - 0.02 + h, across + s * (deep / 2 + 0.03)],
+          [a, deck - 0.02 + h, across + s * (deep / 2 + 0.03)],
+        ];
+      face(o, q, 'wall', 'plaster', [0, 0, s]);
+    }
+  slopedWall(o, [m.to, m.wallAtEnd, deck + 0.9], [m.to, m.outer, deck + 1.5], 0.45);
+  box(o, x, 0, mid, m.gap + 0.5, deck - 0.45, 0.7, 'wall', 'plaster');
+  parapets(mid, span);
+  // Small gate: arch under a low rounded gable, with shoulders and a round opening on each side.
+  const g = local(o, [x, m.outer - 0.35]),
+    crown = deck + 3.4,
+    n = d >= 2 ? 8 : 4;
+  arcade(g, 3, 0.7, deck, crown, 1, 1.8, deck + 1.75, 0.9, d, 'wall', 'plaster');
+  const arc = Array.from({ length: n + 1 }, (_, i) => {
+    const a = (Math.PI * i) / n;
+    return [-1.65 * Math.cos(a), crown + 0.85 * Math.sin(a)];
+  });
+  for (const s of [-1, 1])
+    face(
+      g,
+      arc.map(([u, y]) => [u, y, s * 0.45]),
+      'wall',
+      'plaster',
+      [0, 0, s],
+    );
+  for (let i = 0; i < n; i++)
+    face(
+      g,
+      [
+        [...arc[i], -0.45],
+        [...arc[i + 1], -0.45],
+        [...arc[i + 1], 0.45],
+        [...arc[i], 0.45],
+      ],
+      'stone',
+      'limestone',
+      [arc[i][0] + arc[i + 1][0], 2, 0],
+    );
+  for (const s of [-1, 1]) {
+    const shoulder = [
+      [s * 1.5, deck],
+      [s * 2.9, deck],
+      [s * 2.9, deck + 2.1],
+      [s * 2.1, deck + 2.25],
+      [s * 1.5, deck + 3],
+    ];
+    for (const r of [-1, 1])
+      face(
+        g,
+        shoulder.map(([u, y]) => [u, y, r * 0.2]),
+        'wall',
+        'plaster',
+        [0, 0, r],
+      );
+    for (let i = 1; i + 1 < shoulder.length; i++)
+      face(
+        g,
+        [
+          [...shoulder[i], -0.2],
+          [...shoulder[i + 1], -0.2],
+          [...shoulder[i + 1], 0.2],
+          [...shoulder[i], 0.2],
+        ],
+        'wall',
+        'plaster',
+        i === 1 ? [s, 0, 0] : [s, 1, 0],
+      );
+    if (d < 2) continue;
+    box(g, s * 2.7, deck + 2.1, 0, 0.45, 0.5, 0.45, 'trim', 'limestone');
+    for (const r of [-1, 1])
+      face(
+        g,
+        Array.from({ length: 10 }, (_, i) => {
+          const a = (i * Math.PI) / 5;
+          return [s * 2.2 + 0.36 * Math.cos(a), deck + 1.25 + 0.36 * Math.sin(a), r * 0.235];
+        }),
+        'recess',
+        'glass',
+        [0, 0, r],
+      );
+  }
+  if (d < 2) return;
+  // Undersides of both decks, seen from the moats.
+  for (const [low, a, b] of [
+    [deck - 0.45, f.front, m.inner],
+    [deck - 0.4, m.outer, far + 0.35],
+  ])
+    face(
+      o,
+      [
+        [x - half, low, a],
+        [x + half, low, a],
+        [x + half, low, b],
+        [x - half, low, b],
+      ],
+      'stone',
+      'limestone',
+      [0, -1, 0],
+    );
+  box(g, 0, crown + 0.85, 0, 0.4, 0.35, 0.4, 'trim', 'limestone');
+  // Pier and lifting frame of the drawbridge.
+  const hinge = m.outer + reach * 0.45,
+    bar = (u, y, z, w, h, l) => box(o, u, y, z, w, h, l, 'metal', 'foliage');
+  box(o, x, 0, hinge, m.gap + 0.4, deck - 0.4, 0.8, 'wall', 'plaster');
+  parapets((m.outer + hinge) / 2, hinge - m.outer);
+  for (const s of [-1, 1]) {
+    const u = x + s * (half - 0.15);
+    bar(u, deck, hinge + 0.15, 0.2, 2.7, 0.2);
+    bar(u, deck + 2.7, hinge + 0.2, 0.18, 0.2, reach * 0.95);
+    bar(u, deck + 0.95, (hinge + far) / 2, 0.06, 0.06, far - hinge);
+    bar(u, deck, far - 0.1, 0.07, 2.7, 0.07);
+  }
+  for (const z of [hinge + 0.2 - reach * 0.45, hinge + 0.2 + reach * 0.45])
+    bar(x, deck + 2.7, z, m.gap - 0.3, 0.2, 0.18);
+}
+/** Terrace and double stair before the front block on the main court. */
+function courtStair(o, d) {
+  if (d < 1) return;
+  const t = c.stair,
+    q = local(o, t.center, c.courtY, Math.PI / 2),
+    up = t.terrace,
+    top = up + t.rise,
+    side = t.half - t.wall,
+    run = 0.27,
+    low = d >= 2 ? 8 : 3,
+    high = d >= 2 ? 12 : 4,
+    tread = 2.16 / low;
+  // Terrace: a plain wall in the middle, broad steps on both sides.
+  box(q, 0, 0, t.depth / 2, 2 * t.wall, up, t.depth, 'wall', 'plaster');
+  for (const s of [-1, 1]) {
+    const u = s * (t.wall + side / 2),
+      flat = t.depth - 2.16;
+    box(q, u, 0, flat / 2, side, up, flat, 'wall', 'plaster');
+    for (let i = 0; i + 1 < low; i++)
+      box(q, u, 0, flat + (i + 0.5) * tread, side, up * (1 - (i + 1) / low), tread, 'trim');
+  }
+  // Double stair up to the landing before the main door.
+  box(q, 0, up, 1.2, 3.4, t.rise, 2.4, 'wall', 'plaster');
+  const step = (high * 0.36 + run) / high;
+  for (const s of [-1, 1])
+    for (let i = 0; i + 1 < high; i++)
+      box(
+        q,
+        s * (1.7 + (i + 0.5) * step),
+        up,
+        1.1,
+        step,
+        t.rise * (1 - (i + 1) / high),
+        2.2,
+        'trim',
+      );
+  pane(q, 0, up, 2.45, 1, 1.9, 0, true);
+  pane(q, 0, top, 0.08, 1.4, 2.6, 0, true);
+  pane(q, 0, top + 3.45, 0.08, 1.3, 2, 0);
+  // Arched porch with a balcony on top.
+  arcade(local(q, [0, 2.1]), 3.2, 0.4, top, top + 3.2, 1, 1.9, top + 2, 0.8, d, 'wall', 'plaster');
+  for (const s of [-1, 1])
+    arcade(
+      local(q, [s * 1.4, 0.95], 0, Math.PI / 2),
+      1.9,
+      0.4,
+      top,
+      top + 3.2,
+      1,
+      1.1,
+      top + 2.1,
+      0.5,
+      d,
+      'wall',
+      'plaster',
+    );
+  box(q, 0, top + 3.2, 1.2, 3.6, 0.25, 2.4, 'trim');
+  if (d < 3) return;
+  const rail = (x, y, z, w, l) => box(q, x, y, z, w, 0.06, l, 'metal', 'foliage'),
+    post = (x, y, z, h) => box(q, x, y, z, 0.05, h, 0.05, 'metal', 'foliage');
+  rail(0, top + 4.4, 2.3, 3.5, 0.06);
+  for (const s of [-1, 1]) rail(s * 1.72, top + 4.4, 1.2, 0.06, 2.2);
+  for (let i = 0; i <= 14; i++) post(-1.72 + (i * 3.44) / 14, top + 3.45, 2.3, 0.95);
+  for (const s of [-1, 1])
+    for (let i = 0; i < 9; i++) post(s * 1.72, top + 3.45, 0.2 + i * 0.25, 0.95);
+}
+/** `plan` replaces the first interpreted controls; the current model passes the mapped plan. */
+export const buildElminaRuntime = (o, level = 'closeup', plan = undefined) =>
+  build(o, { skyline: 0, district: 1, street: 2, closeup: 3 }[level] ?? 3, plan);
 export const buildElminaSkyline = (o) =>
   build(
     Object.fromEntries(

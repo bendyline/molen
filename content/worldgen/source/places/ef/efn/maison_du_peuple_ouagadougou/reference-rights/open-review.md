@@ -18,8 +18,16 @@ Published facts from the [UNESCO tentative list entry](https://whc.unesco.org/en
 
 ## Estimates
 
-- Ground: both open terrain sets show a slope of about 3 m under the hall, which the level forecourt in the photographs contradicts. Model zero is set at 304.2 m, the mean of both at the entrance, and the walls go 3.6 m deeper, so that no side floats.
+- Ground: model zero is 295.2 m, the laser level of the open ground around the hall. The walls go 3.6 m deeper; they were made for the open terrain, which showed a slope of about 3 m under the hall. See the last section.
 - Heights: brick wall from 3.6 m to 11.5 m, attic to 14.2 m, hoods to about 19 m. Read from the photographs with the parked car and the mapped width; the error may be a meter.
 - The attic is an octagon inside the oval; its corners follow the second photograph.
 - Sixteen hooded ventilators stand along the parapet, the same on every side; twenty-four domed ones stand in staggered rows. The published number is "at least forty".
 - The rear repeats the relief wall without an entrance. The stairs at both ends are drawn alike.
+
+## Ground under the placement
+
+- [ICESat-2 ATL03, geolocated photon heights](https://nsidc.org/data/atl03), NASA, free to use without restriction, read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) and turned into heights above the EGM2008 geoid: the passes of 16 January 2024 (one beam across the hall, one 70 m east of it) and 17 November 2024 (140 m and 230 m east). Lowest dense photon layer per 5 m on open ground: 294.8 to 295.4 m just north and south of the hall, 294.0 to 295.0 m along the drive east of it, 293.7 to 294.6 m on the streets in the north, 297.0 m on Avenue de la Nation in the south.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: 302 to 305 m under the hall and west of it, a false hill, and 2 to 10 m above the laser in the whole quarter.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, from the published map tiles, read 2026-12-25: streets and building outlines, used to tell open ground from roofs.
+
+The site grade "Maison du Peuple, Ouagadougou, its grounds and the streets beside them" is one smooth surface through the laser levels, 0.15 m off them in the mean and 0.5 m at most.

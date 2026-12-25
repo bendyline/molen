@@ -18,7 +18,7 @@ No third-party geometry, photograph or bitmap texture is embedded. Shared surfac
 
 ## Model and axes
 
-122,851 triangles; 286,299 vertices; 7 material groups; 11,785,112 bytes. Native bounds: -29.441, 0.000, -22.413 to 29.803, 241.402, 22.820. Source hash: `sha256:77bf8822184dc51134b52d99db03a748be8fd06e79ffc2efaa42caedd508cae9`.
+122,945 triangles; 286,561 vertices; 7 material groups; 11,795,672 bytes. Native bounds: -29.441, -2.000, -22.413 to 29.803, 241.402, 22.820. Source hash: `sha256:50671106df1d3aa7121e1c88ef8e735dacbf95d3659aee05c1ef800751809e9b`.
 
 {"up":"+Y","longitudinal":"+X toward Broadway southeast","front":"+X Broadway portal","origin":"Ground contact in exact-Q217652 mapped parcel frame"}
 

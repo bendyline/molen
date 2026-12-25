@@ -1,7 +1,7 @@
-# Bolshoi Theatre of Belarus
+# National Academic Grand Opera and Ballet Theatre of Belarus, Minsk
 
-The exterior models Iosif Langbard’s pale, tiered theatre on Trinity Hill in Minsk. The joined retained footprint gives the building perimeter. Twelve retained theatre parts provide the podium, rounded tiers, stage wings and roof heights. The southwest colonnade and granite stair meet the public entry axis beside the independently mapped fountain, plaza and Trajeckaja Hara Garden Square.
+The theatre of 1933 to 1939 by Iosif Langbard, rebuilt between 2006 and 2009: a half-round house in rising tiers above Trinity Hill with a crossbar and rectangular stage wings behind it. A deep portico on square piers carries the name of the theatre and a bronze group; four small porches carry one statue each.
 
-The generator reads the measured fit and authored architectural geometry. It writes the deterministic source GLB and design metadata. Rendered previews use the project's shared architectural materials. The stairs and the decorative sculptural accents use representative exterior geometry.
+The plan follows the mapped outline and its building parts. The storeys, windows, pilasters, porches and the drum come from an open photograph whose camera was solved against that outline. The square, the fountain and the paths of the park are separate features on the map and stay outside the model.
 
-[Geometry review](geometry-review.md) · [Map frame](map-frame.json) · [Source references](reference-rights/sources.json)
+Run `node models/generate.mjs` from this bundle to regenerate the master geometry and the source indexes. The sources and what was read from each are listed in [reference-rights/open-review.md](reference-rights/open-review.md).

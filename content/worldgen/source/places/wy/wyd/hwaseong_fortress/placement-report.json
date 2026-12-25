@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hwaseong_fortress",
-  "inputHash": "sha256:bf144083bc2d719a6d3dc55b4bcc241733a432c048c9fb46176440d845cfdf69",
-  "sourceHash": "sha256:d838704a87e6b5c7824ca9618051c182fe38bea3037a75b7ae68efba54ecdfb1",
-  "runtimeHash": "sha256:a1b0109d1c3a77c8e218becef120e1871d19d7e79f1a4de7f59689cbda0f92a3",
-  "placementHash": "sha256:6c1dd77d1b5dc72298f22dd377d6766ba5ccdc11b9e2fcb266767fcd996ca9ed",
+  "inputHash": "sha256:1522eacc680d878f279b006b7a7b340cec7d9f9016b6dc665fe12a018e700ee8",
+  "sourceHash": "sha256:8b086b09db24aaa7ae092fd2e7867a1de4af577c75fae170ec854f150aa2954b",
+  "runtimeHash": "sha256:c372a8ceb3c49bf2dd7422a3b4de66eda5dcd980fd6d8f3ee514ec7326586a23",
+  "placementHash": "sha256:76ef84e9522b7cb1660a2f01e405f9ea064d9371a8affe13bba0005df494da5a",
   "entry": {
     "id": "hwaseong.fortress",
     "title": "Hwaseong Fortress",
@@ -1406,25 +1406,32 @@
       127.02580548256466,
       37.28975187804604
     ],
+    "surfacePassageIds": [
+      35185524511187,
+      35185525522632,
+      35185526979441,
+      35185527530224,
+      35185527530228
+    ],
     "replaceRoads": {
       "width": 8.6,
       "length": 24.47470735269372,
       "outline": [
         [
-          -12.416,
-          -4.137
+          -12.419,
+          -6.807
         ],
         [
-          12.244,
-          -4.621
+          12.251,
+          -7.291
         ],
         [
-          12.416,
-          4.137
+          12.419,
+          1.307
         ],
         [
-          -12.244,
-          4.621
+          -12.251,
+          1.791
         ]
       ],
       "bridgeFeatureIds": [
@@ -1515,12 +1522,12 @@
     "baseElevation": 65,
     "groundAtAnchor": 59.99,
     "siteGrades": [],
-    "planM2": 11629,
+    "planM2": 11651,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0.162,
       "modelOutsideMapped": 0.84,
-      "centroidOffsetM": 247.6,
+      "centroidOffsetM": 245.6,
       "buildings": [
         {
           "osm": "way/1024560873",
@@ -1663,7 +1670,7 @@
         "osm": "way/44886549",
         "kind": "footway",
         "level": "ground",
-        "insideM": 215
+        "insideM": 222
       },
       {
         "id": 35185205199398,
@@ -1721,10 +1728,10 @@
       "gapP50": -3.63,
       "gapMax": -0.71,
       "zeroMin": -75.57,
-      "zeroP50": 1.91,
+      "zeroP50": 1.92,
       "zeroMax": 16,
       "floatingRimShare": 0
     }
   },
-  "notes": "The four gates, the towers, the command posts and the five rampart reaches lie on the mapped wall and platforms, spread over about 1.5 km. The cutout follows 49 outlines and nothing mapped is left standing inside the model. The base is a sea-level height (65 m) and every part has its own foot height, so the check was made part by part on the ground as the viewer shapes it, with the streets cut in. The walls were too shallow for that ground: on the planet terrain 60 of 827 rim points hung by 0.3 to 1.25 m, most of them under the southeast rampart (270 to 430 m east, 510 to 750 m south of the anchor) and the outer wall of Paldalmun, and one each at Hwaseomun and the northeast watchtower. The ramparts now go 1.5 m deeper, the outer walls of the gates 1.6 m and the round tower 0.9 m; no rim point hangs any more on either terrain. On the sheets the walls only look taller at the foot. The northern watergate stands across the stream bed: its piers end between 58.2 and 59.3 m and the bed is calculated at 58.7 to 59.9 m. The stream is calculated at 57.6 m, below that bed, so the water may be hidden under the seven arches; that comes from the map terrain, not from the model. The mapped footbridge over the watergate (way 1026084088) is left out along the model, and the path 44886549 joins the deck at both ends, at 62.3 and 63.0 m. The other mapped footways run on the ground beside the wall."
+  "notes": "The four gates, the towers, the command posts and the five rampart reaches lie on the mapped wall and platforms, spread over about 1.5 km. The cutout follows 49 outlines. The viewer's own code takes 46 mapped buildings away by them, the same ones from near and from far, and cuts none in part. Twelve of them (ways 1024560877 to 1024560888) are pieces of the stone flanks and the outer wall of Paldalmun, which the model shows only in part; they are left out on purpose, because plain mapped blocks would stand against the gate. One mapped shed (way 1026075996) stays and touches the model over a quarter of its plan. The base is a sea-level height (65 m) and every part has its own foot height, so the check was made part by part on the ground as the viewer shapes it, with the streets cut in. The walls were too shallow for that ground: on the planet terrain 60 of 827 rim points hung by 0.3 to 1.25 m, most of them under the southeast rampart (270 to 430 m east, 510 to 750 m south of the anchor) and the outer wall of Paldalmun, and one each at Hwaseomun and the northeast watchtower. The ramparts now go 1.5 m deeper, the outer walls of the gates 1.6 m and the round tower 0.9 m. After the last rebuild no rim point hangs on either terrain; the smallest cover is 0.15 m on the planet terrain and 0.71 m on the regional one. The arcade of the northern watergate had stood on the line of the mapped footway, 2.75 m too far south, so that its pavilion hung 2.3 m over the stream; the footway is the promenade south of the pavilion. The arcade now stands under the pavilion, which keeps its place on the mapped outline. Its piers end between 58.2 and 59.0 m and the viewer draws the ground there at 59.0 to 61.2 m, rising to the east, where only the heads of the arches look out. In the World Explorer the stream runs under the middle arches and the riverside path through the westernmost one. The mapped footbridge over the watergate (way 1026084088) is left out along the model, and the path 44886549 joins the deck at both ends, at 62.3 and 63.0 m. The other mapped footways run on the ground beside the wall. The map tags five paths through the gates and under the arcade as tunnels; the record names them as passages on the ground, so that no tunnel is drawn inside the model."
 }

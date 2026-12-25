@@ -10,15 +10,15 @@
     "latitude": 52.954385
   },
   "size": [
-    31.244999885559082,
-    37.64999997615814,
-    44.36800026893616
+    31.260000228881836,
+    41.09999990463257,
+    46.53799843788147
   ],
   "actualBounds": {
     "min": [
-      -15.524999618530273,
-      -0.6499999761581421,
-      -43.05500030517578
+      -15.539999961853027,
+      -4.099999904632568,
+      -45.224998474121094
     ],
     "max": [
       15.720000267028809,
@@ -26,7 +26,7 @@
       1.312999963760376
     ]
   },
-  "visualBrief": "Complete native Nottingham Albert Hall: deep brick hall/hipped slate roof, warmbuffterracotta5bayBaroque front with rusticatedpiers, closedcasement/roundwindows, heavycornices/atticdormers/piercedbalustrade, centralIonicaedicule/brokensegmentalpediment/cartouche/festoons; attachedsquare3stagetower/claspingbuttresses/domespinnacles, genuine4openIonicportalrotunda/curvedpediments, closedogeedome/finial;5Diocletianwindows onbrickreturn. Original representative carving; no neighboringPlayhouse/missionhouse outsideparent/interior/streetscape.",
+  "visualBrief": "The complete Albert Hall in Nottingham: the five-bay Baroque front in buff terracotta with rusticated piers, central columns, broken pediment, cartouche, end dormers and pierced balustrade; the square tower with corner pinnacles, open turret, stone dome and finial; behind them the lower brick hall under its hipped slate roof with roof box and rooflight, five semicircular windows on the south side, round-headed windows on the north side, and the cream-tiled rear with glazed bays, round windows, balcony and steps.",
   "nativeAxes": {
     "x": "south-southwest",
     "y": "up",
@@ -197,7 +197,7 @@
   "geographicProposal": {
     "status": "preview-proposal",
     "groundContactReviewed": true,
-    "groundContactBasis": "Fixed pavement point[0,4]outside original westernfront before rawterrain acquisition. Complete native outline retained; frontage slope/threshold and concealed foundation levels approximate, no street terrain flattening/fitting.",
+    "groundContactBasis": "Zero is the pavement 4 m before the west front, chosen before the model was built. The height of the door sill was not surveyed.",
     "anchor": [
       -1.156528,
       52.954385
@@ -225,15 +225,6 @@
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
-      "slot": "wall",
-      "uv": "repeats",
-      "repeatMeters": [
-        1.2,
-        1.2
-      ]
-    },
-    {
       "ref": "matgraph:molen.worldgen.material.brick",
       "slot": "wall",
       "uv": "repeats",
@@ -252,6 +243,15 @@
       ]
     },
     {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone_raw",
+      "slot": "wall",
+      "uv": "repeats",
+      "repeatMeters": [
+        1.2,
+        1.2
+      ]
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.slate",
       "slot": "roof",
       "uv": "repeats",
@@ -262,11 +262,12 @@
     }
   ],
   "limitations": [
-    "Exact nativeway40324301/Q4710403/NHLE1270608has17distinctparentvertices: original perimeters retained at every master level, no map quantization. Origin is midpoint of original west facade vertices4and12; signed +Xsouth-southwest along facade toward righttower, +Zwest-northwestoutfront. The native polygon is the complete Hall, not an interior parcel or neighboringPlayhouse36977572. Native has no mapped heights/roof partitions: brick/hippedslate/terracottafront/tower details come from inspectedPDoriginals and official listing text, while section heights/roof/tower subdivision and concealed elevations are explicitly inferred.",
-    "Three exact already-published Qualla own-workPD/CC0architectural originals inspected, nativeSHA1matched and primary creator releases bound. Fourth2025near-duplicate unused; interiors/organ/unrelatedlandmarks/other-licensed imagery not used. No photographic textures or generated bitmaps; nativegeometry/originalrepresentative carving and sharedPBRsurfaces.",
-    "Whole17vertexparent retained with deep brick hall/attached footprint projections and hippedslateroof. Roof ridge/hip partition, front/tower heights, side/rear window subdivisions, concealed return/threshold levels and fine carvings are photographic/primarytext estimates. Main37mfinial height is not surveyed. Original cartouche/festoons/capitals/pediments are medium-fi motifs rather than exact sculptural census or copied lettering.",
-    "Four turret portals genuinely open beneath closedconnectedrotundacornice/ogeedome, glazing and gated entries closed with3Dframing. Upperfrontstonebalustrade pierced at nearlevels, simplified distant silhouette. Separate neighboringNottinghamPlayhouse/missionhouse/cathedral and all interiors/streetfixtures/people/landscape excluded.",
-    "Independent original source terrain retained, fixed westfront pavement chosen before geometry. No terrain flattening/fitting or replacement footprint, street/threshold slope/host attachment remains approximate preview. Flat review stageY-.7shows architecture, not a surveyed certified sidewalk/contact surface."
+    "The outline is OpenStreetMap way 40324301 with its 17 corners, kept at full size at every detail level. The origin is the middle of the west front; +X runs along the front towards the tower, +Z points out into North Circus Street. The map gives no heights: those are estimated from open photographs and the official list entry.",
+    "Heights are estimates from photographs, not a survey. The front was compared with a person at its foot; the eaves and ridge of the hall follow from two photographs of the rear and the mapped width of 27 m, to about half a metre. The tower height of 37 m with its finial is an estimate.",
+    "The rear follows a photograph of 28 September 2026. The lettering, the ramp beside the steps, lamps, vents and cooling units are left out. Of the round-headed windows on the north side only the four nearest the rear can be seen in the photograph; the others repeat their spacing.",
+    "The south side is described in the official list entry but appears in none of the open photographs found: the five semicircular windows are recorded, their exact places and the small windows below them are assumed. The roof of the low wing behind the tower is also assumed.",
+    "Carving, capitals and festoons are simplified. The turret is open; glazing and doors are closed. The neighbouring Playhouse, the former mission house, interiors and street furniture are not part of the model.",
+    "The placement record replaces the mapped building. The brick walls continue 4.1 m below the pavement before the front, because the ground falls by about 2.5 m towards the rear; the real depth of the foundation is not known."
   ],
   "sourceLicense": "Original authored geometry under repository license; map controls © OpenStreetMap contributors, ODbL-1.0. Reference photographs are not redistributed.",
   "qaCameras": [
@@ -298,6 +299,19 @@
       ]
     },
     {
+      "name": "cream-tiled-rear-with-round-windows-balcony-and-roof-box",
+      "position": [
+        -17,
+        7,
+        -76
+      ],
+      "lookAt": [
+        -1,
+        5.5,
+        -41
+      ]
+    },
+    {
       "name": "deep-brick-return-five-diocletian-windows-and-slate-roof",
       "position": [
         50,
@@ -315,10 +329,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 37502,
-    "vertices": 112506,
+    "triangles": 46636,
+    "vertices": 139908,
     "materials": 6,
-    "bytes": 4503812,
-    "sha256": "sha256:330f80ed9d34cfbad57189627a13a9ff0f15c30fa86a48c821e3f9ebcd434ce1"
+    "bytes": 5599896,
+    "sha256": "sha256:6a66b9f7cc7a278abe71b2a45b21c34cc0cbeed25bf85ab1ff33bbc616b43b70"
   }
 }

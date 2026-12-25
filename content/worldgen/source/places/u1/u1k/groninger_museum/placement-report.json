@@ -4,10 +4,10 @@
   "inputHash": "sha256:b1baa6c79631e55fb73fdfa5ffd3d7330152968664077b4da47c86e61cef20f8",
   "sourceHash": "sha256:1b0f9bcd37117136d91a50753d7ff2b51e8f0a0b7485c164b9b1344ae3ee8b13",
   "runtimeHash": "sha256:0c2c2bce60abda03f53d799a332b6169a4362dd4a9f7039f47165e82674d2a5d",
-  "placementHash": "sha256:882d6664cd01342bf63d64a5868136ca7ca99471002d1114a53cfd1d78943317",
+  "placementHash": "sha256:ea541811a18c1f33c7890e8a851e6bfb9782c7d261079f36e9cfd1e10e63aff6",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "groninger-museum",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -15,12 +15,13 @@
   "checks": {
     "placement": "groninger-museum",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 2.31,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 2.31,
-    "siteGrades": [],
+    "baseElevation": 2.2,
+    "groundAtAnchor": 1.3,
+    "siteGrades": [
+      "Groninger Museum, quay edges and south end of the bridge"
+    ],
     "planM2": 4907,
     "footprint": {
       "mappedIdentity": null,
@@ -116,25 +117,25 @@
     "waterShare": 0.19,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.24,
-      "gapP95": 8.54,
-      "gapMax": 13.64,
-      "zeroMin": -1.23,
-      "zeroP50": -0.2,
-      "zeroMax": 0.71,
+      "gapP50": 0.07,
+      "gapP95": 10.5,
+      "gapMax": 14.79,
+      "zeroMin": -2.07,
+      "zeroP50": 1.33,
+      "zeroMax": 2.2,
       "floatingRimShare": 0.31
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 2.48,
-      "groundAtAnchor": 2.48,
-      "gapP50": -1.21,
-      "gapMax": 13.73,
-      "zeroMin": -1.23,
-      "zeroP50": -0.16,
-      "zeroMax": 0.82,
+      "baseElevation": 2.2,
+      "groundAtAnchor": 1.3,
+      "gapP50": 0.07,
+      "gapMax": 14.79,
+      "zeroMin": -2.07,
+      "zeroP50": 1.33,
+      "zeroMax": 2.2,
       "floatingRimShare": 0.31
     }
   },
-  "notes": "Needs a site grade on both quays. The museum lies on its mapped outline (overlap 0.89) and all 10 mapped parts now go; part 896133987 stayed inside before, so the cutout was replaced by replaceFootprint. The mapped cycle bridge 37418818 was drawn a second time under the modeled one and is now replaced; the short north bridge 384554621 joins the plaza at 4.6 m. But near the canal the drawn ground lies at 0.7 m, under the water at 2.15 m, so the south bridge ends 4 m over the quay. The Dutch height model gives the quays 3.1 m in the south and 3.8 to 4.0 m in the north. The red dots are the overhanging pavilions and the bridge over the water."
+  "notes": "The museum lies on its mapped outline (overlap 0.89), all 10 mapped parts go and the mapped cycle bridge 37418818 is replaced by the modeled one. The quays now come from the open Dutch height model AHN (CC0): 3.4 to 4.2 m in the north, 2.45 to 2.8 m in the south, all above the canal at 2.15 m; before, they lay at 0.7 m under the water. The height is fixed at 2.2 m, so that plaza and bridge stand at 4.5 m as in the Dutch surface model. The south bridge now meets the quay at 4.1 to 4.4 m, on a ramp that falls by about 11%; the short north bridge 384554621 runs from the plaza at 4.5 m to the quay at 3.4 m. The red dots are the overhanging pavilions and the bridge over the water; the orange ones are wall feet that end up to 0.1 m over ground which lies under water."
 }

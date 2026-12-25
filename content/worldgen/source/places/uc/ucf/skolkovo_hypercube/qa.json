@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.skolkovo_hypercube",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:628746670477766b6af8ca4eb616e54b398e1c1132ef58febcf9f4991a28d314",
+  "sourceHash": "sha256:2250a272461927e214618435a8943b1630869337dacd632f215bf052bfe27dbb",
+  "runtimeHash": "sha256:a75194e182332fbad2b23f138cc164d27e3a253a87999917df46e46ea1a2cf09",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:0af59e8c96a0773de76f5105a1e4ea36469b6ceea740baf5060b2c4b94f34616",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/south-from-the-lawn.png",
+      "shots/west-entrance.png",
+      "shots/east-side-tracks.png",
+      "shots/roof-from-the-northwest.png"
+    ],
+    "notes": "The mesh is a real translucent layer in front of walkways, white panels and staggered windows. The south side has its four rows of solar panels and the opening with two floodlights, the east side its dark tracks and glass porch, the west side its entrance and the blue terrace storey without mesh. The four turntable views and the check from 17 directions show no open face."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d4e72c077fa4e6a1dd3ef1402b743536ccf89ff642a07e5c2023dcf3c59bb7f3",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/south-from-the-lawn.png",
+      "shots/shared/west-entrance.png",
+      "shots/shared/east-side-tracks.png",
+      "shots/shared/roof-from-the-northwest.png"
+    ],
+    "notes": "With the shared materials the wall behind the mesh stays readable, and the red, yellow, blue and teal panes of the ground floor stay distinct."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:99020cd86ee67b02793c0333b8e9a613cc8ad4fb43e779157a0aaa0e04b4e7b9",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/south-from-the-lawn.png",
+      "medium-fi/west-entrance.png",
+      "medium-fi/east-side-tracks.png",
+      "medium-fi/roof-from-the-northwest.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "At street and block distance mesh, storeys, solar panels and the colored ground floor stay readable at noon and late, in both modes. The district level keeps them in simpler form, the skyline level keeps the cube, the dark panel band and the storey lines. The transitions keep the outline."
+  },
+  "captureReportHash": "sha256:0af59e8c96a0773de76f5105a1e4ea36469b6ceea740baf5060b2c4b94f34616",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Skolkovo Hypercube exterior: seven storeys behind a steel mesh with walkways, dichroic glass on the ground floor, solar panels on the south side and the roof",
+    "notes": "Storeys, order of panels and windows, walkways, solar panels, tracks, porch and glass colors match the open photographs of the south, east and west sides. Storey heights were measured on one photograph and stretched by 3.6 percent to the published 31.57 m."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Nine open photographs from Wikimedia Commons under CC BY 4.0 and CC BY-SA 4.0, published facts, and OpenStreetMap for the plan."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:ae8d038df951cc9cabc586540ee2995174027bcf11e00cdcb97113c162be1317",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:79ec83cd74d05c0e92a09c588e71dd0baadac2777b880883d5eb04e34d605cbc",
+        "bytes": 77760,
+        "gzipBytes": 11823,
+        "triangles": 888,
+        "cpuBytes": 69264,
+        "gpuBytes": 69264,
+        "errorMeters": 5,
+        "drawCalls": 7
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:6176491f57bb04fddc25bb116ee0de78dbaac29930d8410379084cc949047f4f",
+        "bytes": 199068,
+        "gzipBytes": 26628,
+        "triangles": 2504,
+        "cpuBytes": 190524,
+        "gpuBytes": 190524,
+        "errorMeters": 2,
+        "drawCalls": 7
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:2a9e3bd0ff196c3c267eb58499662f89657f99f6798e3c17951426b7e258fcd2",
+        "bytes": 532172,
+        "gzipBytes": 85059,
+        "triangles": 6290,
+        "cpuBytes": 528360,
+        "gpuBytes": 528360,
+        "errorMeters": 0,
+        "drawCalls": 7
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:2a9e3bd0ff196c3c267eb58499662f89657f99f6798e3c17951426b7e258fcd2",
+        "bytes": 532172,
+        "gzipBytes": 85059,
+        "triangles": 6290,
+        "cpuBytes": 528360,
+        "gpuBytes": 528360,
+        "errorMeters": 0,
+        "drawCalls": 7
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/south-from-the-lawn.png, shots/shared/east-side-tracks.png, shots/shared/roof-from-the-northwest.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The north wall of the upper storeys follows the pattern of the south wall, because the open photographs show it only in shade.",
+    "No open photograph shows the roof; its units are placed after the parts seen from the ground.",
+    "The dichroic glass keeps fixed colors.",
+    "The print on the mesh is drawn in kind."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:628746670477766b6af8ca4eb616e54b398e1c1132ef58febcf9f4991a28d314",
+    "sourceHash": "sha256:2250a272461927e214618435a8943b1630869337dacd632f215bf052bfe27dbb",
+    "runtimeHash": "sha256:a75194e182332fbad2b23f138cc164d27e3a253a87999917df46e46ea1a2cf09",
+    "placementHash": "sha256:bcbd550ecfc5b60ce2e713b4ebd4234ca65c3d060a51afb00007eb5432fd9bbc",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "skolkovo.hypercube",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:80342d0ef0e4a80766de7c7550e2c9fc64d8c3a99d4a39e771dff09b38120e93",
+    "notes": "The cube lies on its mapped outline with an overlap of 0.991 and no centre offset, and the side with the solar panels faces south. The mapped building is replaced, no generic building stays inside and no road runs through. The base ends 0.68 m or more below the ground along the whole rim in both terrain sets, and the ground floor lies within 0.3 m of the terrain."
+  }
+}

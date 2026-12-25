@@ -12,5 +12,5 @@ Five photographs of the front and the southeast flank were solved together on th
 
 - The northwest flank repeats the southeast one in mirror image.
 - No open photograph shows the rear, the roof from above or the foot of the pylon. The rear facade, the pylon legs, the number of cables and the curve of the roof are estimates.
-- The terrain data smooths the sunken car park: the lower storey is partly under ground at the front, and the footbridges slope where the real ones are level.
+- The level of the sunken car park, 126 m, is worked out from open height models of the ground around the hall and is sure to about 1 m. The footbridges fall by 0.9 to 1.8 m toward the forecourt where the real ones are level.
 - Advertising, lettering, flags, lamps, fences and the detached service buildings are left out.

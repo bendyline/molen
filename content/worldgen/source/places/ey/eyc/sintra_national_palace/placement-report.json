@@ -1,25 +1,27 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sintra_national_palace",
-  "inputHash": "sha256:aa03c4d42dbe27f9e17280ebb4b61fefab683445c6a9a757a4582d8da8b2c58f",
-  "sourceHash": "sha256:98d026e77c293f82f2f2a579644d026e0eee30997dd0d00660e445aefa70e3ea",
-  "runtimeHash": "sha256:bb34a3f87c3d58d2df279c6edb3b405d9274d3be9a1b42fd7cee21da15d84b4f",
-  "placementHash": "sha256:fd8521e06cf9c25c4d2ff424b705086626b9528691ad30ab9adbbe7dd304b30e",
+  "inputHash": "sha256:7db9fcf0dc4bd83c5cd00b33865ab2c887f0900c86a097b027c5ee8143db0110",
+  "sourceHash": "sha256:6d2e16fdf618cf4678fbc3653b39f5e8e23e6d2d580629c8ee0362630f0c3f94",
+  "runtimeHash": "sha256:e7e1df69fe1e67dfb35db9d49bec4b6349acdd21f51b5cd6bb70b1456a76a72c",
+  "placementHash": "sha256:8f881ae8cdc955138362d66a804effc2baae2a6d45a7209019143c59c26467d5",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "sintra-national-palace",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "sintra-national-palace",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 25.5,
-    "baseElevation": 219.33,
-    "groundAtAnchor": 218.16,
-    "siteGrades": [],
+    "baseElevation": 210.55,
+    "groundAtAnchor": 223,
+    "siteGrades": [
+      "Sintra National Palace, terraces and forecourt"
+    ],
     "planM2": 4547,
     "footprint": {
       "mappedIdentity": null,
@@ -85,25 +87,25 @@
     "waterShare": 0.01,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 9.64,
-      "gapP95": 16.33,
-      "gapMax": 18.08,
-      "zeroMin": -0.01,
-      "zeroP50": 2.93,
-      "zeroMax": 9.03,
-      "floatingRimShare": 0.74
+      "gapP50": -1.06,
+      "gapP95": -0.48,
+      "gapMax": 0.85,
+      "zeroMin": -14.75,
+      "zeroP50": -8.2,
+      "zeroMax": 8.36,
+      "floatingRimShare": 0.01
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 219.02,
-      "groundAtAnchor": 217.76,
-      "gapP50": 10.03,
-      "gapMax": 19.23,
-      "zeroMin": -0.12,
-      "zeroP50": 3.38,
-      "zeroMax": 10.75,
-      "floatingRimShare": 0.74
+      "baseElevation": 210.55,
+      "groundAtAnchor": 223,
+      "gapP50": -1.06,
+      "gapMax": 0.85,
+      "zeroMin": -14.75,
+      "zeroP50": -8.2,
+      "zeroMax": 8.36,
+      "floatingRimShare": 0.01
     }
   },
-  "notes": "The mapped palace, relation/1633002 with its courts, the two kitchen chimneys (way/172718755 and way/172718756) and the western entry range (way/172718762) now go; the model covers all of them and lies exactly on their outlines. No other building is touched. The ground is plainly wrong for this model: it was built on the Portuguese laser survey kept in its bundle, in which the forecourt lies at 210.6 m and the rock under the north-western ranges at 217 to 225 m, so their walls start 5 to 13 m above the forecourt. The planet terrain has 219.3 m at the forecourt, about 9 m too high, and falls to 210 m toward the north-west. So the whole northern and western side hangs in the air, in most places 5 to 18 m (74% of the rim). The regional terrain shows the same, up to 19.2 m. The site needs a site grade from that survey."
+  "notes": "The palace stands at a fixed 210.55 m above the sea, the surveyed height of the landing before the arcade, on two new site grades after the July 2024 laser survey. Before, both terrains made a smooth slope of the castle rock and 74 % of the foot hung in the air, by up to 18 m; now the foot stands about 1 m in the ground on both, 1 % of it shows a gap, and those are arches, a light well and the foot of a stair. The mapped palace (relation/1633002) and three small mapped parts beside it (way/172718762, 172718756, 172718755) go near and far; model and outline overlap by 0.77, because the model leaves out courts and small rear buildings. Streets within 115 m moved with the ground, one of them by 18 m, and from there to 190 m the ground runs evenly out to the old one, so the edge of the town there is a transition and no survey."
 }

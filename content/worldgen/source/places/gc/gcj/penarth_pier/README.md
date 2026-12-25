@@ -14,7 +14,7 @@ Selected post2013 restored exterior. Closed close-level white cast-metal fan pan
 
 Main body about35x17m/shore wings46m; full envelope193m agrees broadly with primary about200m. Current mapped broad head28m differs legacy15m landing-stage description. Native outline retained; exact original chainages/alteration history not inferred.
 
-Independent1m Welsh DTM is unchanged; source interpolation under roof/deck is not survey certainty or seabed/tide measurement. Fixed supports/landing poses and host terrain compatibility remain approximate. Bounded geographic preview requires current review; footprint replacement disabled.
+Independent1m Welsh DTM is unchanged; source interpolation under roof/deck is not survey certainty or seabed/tide measurement. Fixed supports/landing poses and host terrain compatibility remain approximate. In the world view the mapped pavilion, shelters, hut and deck kiosks are replaced by the model (since 24 December 2026). The Esplanade, the beach and the sea floor there follow the same Welsh Government lidar through the site grade "Penarth Esplanade, beach and pier" (25 December 2026), because the open elevation data fills the sea off Penarth up to 14 m high; zero stands at 8.43 m.
 
 No lost seaward wooden theatre, neighboring apartments/baths/promende buildings, separate K6 kiosk, beach/sea/boats, people/temporary signs/flags/string lights, loose furniture or interiors. Clock marks are original simplified glyphs without copied brand text. No source pixels embedded.
 

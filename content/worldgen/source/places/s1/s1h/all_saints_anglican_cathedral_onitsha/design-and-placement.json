@@ -4,29 +4,72 @@
   "wikidataId": "Q125374505",
   "module": "all-saints-cathedral.mjs",
   "placementId": "onitsha.all.saints.anglican.cathedral",
-  "mapIdentity": { "wikidata": "Q125374505", "names": ["All Saints Cathedral Onitsha", "All Saints Anglican Cathedral"] },
-  "axis": "+Z faces the freestanding bell tower and main entrance plaza",
-  "anchor": [6.78954111, 6.15470194],
-  "heading": null,
-  "headingBasis": "Wikidata Q125374505 and an independent venue map agree within approximately 2.3 m on the Ozalla Road venue. Reference photographs establish the entry and detached tower in model space. Signed ground yaw remains unresolved pending a verified building polygon or other geographic witness.",
-  "brief": "A modernist ironstone and white-concrete church with a deep geometric entrance screen, dark eight-point window and separate brick bell tower with open arches.",
-  "facts": { "heightMeters": 38, "approximateNaveLengthMeters": 69, "constructionStartYear": 1949, "dedicationYear": 1992 },
+  "mapIdentity": {
+    "wikidata": "Q125374505",
+    "osmFeature": "way/1374089754",
+    "names": ["All Saints Cathedral Onitsha", "All Saints Anglican Cathedral"]
+  },
+  "axis": "+Z faces the drive in front of the red-screened transept, -X the plaza and the bell tower",
+  "anchor": [6.78973989, 6.15471957],
+  "heading": 0.293739,
+  "headingBasis": "The axis runs through the middle of three mapped buildings (ways 1374089754, 1374089759 and 1374089758), which show the fan-shaped nave, the transept and the hall. Three photographs were matched to them: the camera positions, the drive in front of the red screen and the afternoon sun agree.",
+  "brief": "A cathedral of dark brown ironstone and white concrete screens. The fan-shaped nave narrows to a prow above a low white entrance hall; a tall transept carries a red concrete grid between two stone cheeks, with a white angel on the side of each; a gabled hall follows behind. The free bell tower is a white shaft held by four curved stone wings, with a pointed spire and a cross.",
+  "facts": {
+    "heightMeters": 36.8,
+    "foundationStoneLaid": "1949-11-09"
+  },
   "limits": [
-    "Nave span, tower height, roof curvature and contemporary grade are photographic estimates. The detached tower and main body are separately represented.",
-    "The historic exterior, entrance terrace and bell tower are modeled. Independent sculptures, graves, public grounds and interior worship fittings are outside the recipe.",
-    "The draft has a geographic identity and an anchor. Native footprint, signed azimuth and tower orientation need Earth review."
+    "The plan and all heights are measured from three photographs and the mapped outlines; they may be wrong by about one metre. The tower stands about six metres from its measured place, beside the mapped drive.",
+    "The side of the hall facing away from the drive and the far end are not visible in open photographs. They repeat the visible side or stay plain. The plaza side of the nave is half hidden by a palm in its only photograph.",
+    "The two-storey annex in front of the far end of the hall, the terraces, hedges and the flag stand are not modeled."
   ],
   "cameras": [
-    { "name": "parabolic-front-with-detached-tower", "position": [-62, 32, 100], "lookAt": [-9, 16, 13], "fov": 49 },
-    { "name": "nave-and-bell-tower", "position": [-62, 95, 49], "lookAt": [-9, 12, 4], "fov": 56 },
-    { "name": "long-side-arcades", "position": [77, 32, -63], "lookAt": [-8, 12, 1], "fov": 56 },
-    { "name": "star-window-and-entrance", "position": [7, 4.9, 65], "lookAt": [0, 13, 34], "fov": 66 }
+    {
+      "name": "red-screen-and-nave",
+      "position": [2.6, 5.5, 82],
+      "lookAt": [-14, 10.5, 0],
+      "fov": 50
+    },
+    {
+      "name": "plaza-side-with-tower",
+      "position": [-90, 7, -62],
+      "lookAt": [-38, 11.5, -1],
+      "fov": 52
+    },
+    {
+      "name": "bell-tower-and-entrance",
+      "position": [-90, 17, 40],
+      "lookAt": [-46, 15, 8],
+      "fov": 52
+    },
+    {
+      "name": "name-portal",
+      "position": [3, 3.2, 34],
+      "lookAt": [-0.5, 9.5, 14],
+      "fov": 56
+    },
+    {
+      "name": "plaza-transept-with-angel",
+      "position": [-19, 4.2, -44],
+      "lookAt": [-10, 11.5, -12],
+      "fov": 60
+    },
+    {
+      "name": "roofs-from-the-air",
+      "position": [-88, 62, 72],
+      "lookAt": [-10, 5, 0],
+      "fov": 44
+    }
   ],
   "reviewGround": 150,
   "terrain": {
-    "source": "Standard Terrarium z15/17001/15822",
-    "limit": "No exact terrain tile or building polygon was retained locally. The draft leaves yaw to mapped orientation until a signed map alignment can be verified."
+    "source": "Open terrain of the planet release and Terrarium zoom 14, read on 24 December 2026",
+    "limit": "The open terrain rises about 4 m too high on the north side of the church, where a photograph shows level ground."
   },
-  "mapSource": "https://www.wikidata.org/wiki/Q125374505",
-  "state": "draft"
+  "mapSource": "https://www.openstreetmap.org/way/1374089754",
+  "state": "preview",
+  "mediumFiContext": {
+    "groundY": -1,
+    "neighborStyle": "molen.worldgen.regional.tropical_masonry.attached"
+  }
 }

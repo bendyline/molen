@@ -31,7 +31,15 @@ export const outline = [
 ];
 
 export const dome = { center: [15.9, -25.8], radius: 11.4, spring: 9.7, apex: 19 };
-export const foundation = -4.5;
+export const foundation = -6.5;
+/**
+ * Ground at each corner of the outline: the terrace before the rays lies 1 m over the model's zero, the
+ * park entrance a storey lower, 3.5 m under the terrace. From two open photographs of the main front (corners
+ * 22 to 19 and 1 to 2) and the open bare-earth model GEDTM30 (the rest).
+ */
+export const land = [1, 1, -1, -0.7, -0.5, -0.6, -1, -1.6, -2.2, -2.3, -2.5, -2.6, -2.6, -2.6, -2.6, -2.6, -2.7, -2.7, -2.55, -2.7, -1.3, -1.1, 1, 1, 1, 1, 1, 1];
+/** Sill of the park entrance. */
+export const parkDoor = -2.5;
 
 /**
  * The rays from left to right as seen from the obelisk. `base` is the foot on the ground, `along` the

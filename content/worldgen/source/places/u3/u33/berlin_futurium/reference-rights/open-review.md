@@ -25,7 +25,17 @@ The cameras of four of the photographs were solved together against the mapped c
 
 ## Estimates
 
-- The ground of the World falls 3 m toward the Spree here and lies 1 to 4 m under the real one. The model stands 2.8 m lower than the real house, with its entrances on that ground.
+- The house has one floor level at 35.0 m. The real ground rises from 34 to 35 m on its north side to 36 m on its south side; the ground of the World is level beside the house, see the last section.
 - Depth of the north recess 13 m, of the south one 17 m; the foyer glass follows the photographs of the south side.
 - Cassettes are drawn 1.3 m wide and 1.85 m high. The cloud pattern in the glass is a smooth rule, not the printed picture.
 - The southeast and northeast walls carry the same grid as the west wall, without its brighter panes.
+
+## Ground under the placement
+
+The elevation data hold the plot at 30 to 34 m, 1 to 5 m under the real ground, and the house stood 2.8 m too low with them. Two site grades now carry the plot and the streets up to the quays: "Futurium, Berlin, Kapelle-Ufer and Alexanderufer" and the finer "Futurium, Berlin, Kapelle-Ufer and Alexanderufer, surface". The height of the house is fixed at 35.0 m, which puts the edges of its roof at the heights solved from the photographs.
+
+- [Terrain model DGM1](https://gdi.berlin.de/data/dgm1/atom/), 2025, tile 388_5820, Geoportal Berlin, Datenlizenz Deutschland Zero 2.0, read 2026-12-25. Changed: averaged to the grid. Facts taken: 34 to 35 m on the north side of the house, 36 m on the south side, Kapelle-Ufer 36 to 37 m, quay of the harbor 33 m, harbor surface 30.8 m.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL: the shorelines of the Spree and the harbor, and the line of the Stadtbahn.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: river and harbor beds and the ground beyond the Stadtbahn.
+
+Not from the survey: the level ground of 34.9 m under and beside the house, which passes into the survey over 25 m (the south forecourt really lies at 36 m), and the transitions toward the Stadtbahn and the Kronprinzenbrücke.

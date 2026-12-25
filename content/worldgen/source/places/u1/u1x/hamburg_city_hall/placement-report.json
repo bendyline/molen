@@ -1,13 +1,13 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.hamburg_city_hall",
-  "inputHash": "sha256:d3fd8e51fd7de96490d2e53b319742ab6ff68dad152c0e2eb3a37cb89beadfd6",
-  "sourceHash": "sha256:f8d6f45992b3b78e0c60e425954832cab2864b5c232fa88edbc6f130a57eceb6",
-  "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-  "placementHash": "sha256:4e59bc2c0e656eafbd629b36146a93c911f4d1919afdb89e48ac64509a137aa0",
+  "inputHash": "sha256:0e11fed2de3256432f3a921c2887063adba1684b5e784d5aa4c03177e522e4b0",
+  "sourceHash": "sha256:3ddd95a00d585185df49c25ada7edf8dde6c08dad9217e7c7390cc9be710d7cb",
+  "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+  "placementHash": "sha256:398342cf72f176275149994972841ee57c7ef67ac71b8de6120d9945abd48b9a",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "hamburg-city-hall",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -15,18 +15,19 @@
   "checks": {
     "placement": "hamburg-city-hall",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": -48.9,
-    "baseElevation": 12.39,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 12.9,
-    "siteGrades": [],
-    "planM2": 4887,
+    "baseElevation": 12.4,
+    "groundAtAnchor": 12.4,
+    "siteGrades": [
+      "Hamburg City Hall, building and court"
+    ],
+    "planM2": 4838,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.945,
-      "modelOutsideMapped": 0.06,
-      "centroidOffsetM": 0.3,
+      "overlapIoU": 0.954,
+      "modelOutsideMapped": 0.05,
+      "centroidOffsetM": 0.1,
       "buildings": [
         {
           "osm": "way/142944431",
@@ -109,28 +110,28 @@
     "genericBuildingsLeftInsideModel": [],
     "roadsThroughModel": [],
     "roadsReplaced": 0,
-    "waterShare": 0.01,
+    "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.82,
-      "gapP95": -0.14,
-      "gapMax": 0.13,
-      "zeroMin": -3.92,
-      "zeroP50": -2.25,
-      "zeroMax": 0.06,
+      "gapP50": -0.83,
+      "gapP95": -0.4,
+      "gapMax": -0.2,
+      "zeroMin": 0,
+      "zeroP50": 0.37,
+      "zeroMax": 1,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 12.53,
-      "groundAtAnchor": 13.02,
-      "gapP50": -2.6,
-      "gapMax": -0.01,
-      "zeroMin": -3.79,
-      "zeroP50": -2.09,
-      "zeroMax": 0.06,
+      "baseElevation": 12.4,
+      "groundAtAnchor": 12.4,
+      "gapP50": -0.83,
+      "gapMax": -0.2,
+      "zeroMin": 0,
+      "zeroP50": 0.37,
+      "zeroMax": 1,
       "floatingRimShare": 0
     }
   },
-  "notes": "Needs a site grade. The building lies on its mapped outline (overlap 0.95, 0.3 m offset) with the tower toward the Rathausmarkt, and all 22 mapped parts go. The front stands right on the square at 12.4 m. But the drawn terrain climbs behind it: 1.1 to 2.5 m over the base in the court and at the south wing and 2.5 to 3.9 m at the west wing, so the basement windows at the back are partly covered. The ground under the building and in its court should be level at about 12.4 m. No wall stands off the ground: the largest open edge is 0.13 m."
+  "notes": "The building lies on its mapped outline (overlap 0.95) with the tower toward the Rathausmarkt, and all mapped parts below it go. The floor stands at 12.4 m on the square and the court at 11.6 to 11.7 m, both from the open Hamburg ground model raised by 6.1 m to fit the terrain around. The mound under the fountain is gone from the two site grades: in the real viewer the fountain stands on the flat floor of the court, and front, wings and tower meet the ground without a gap (rim 0.2 m or more in the ground on both terrains). A mapped way that runs through the court between two building passages is drawn there as a dark strip a few decimetres high and touches the edge of the basin; the two grades have the same height there, so it does not come from them."
 }

@@ -33,6 +33,6 @@ Read and recorded when the model was made (`reference-observations.json`); not o
 ## Estimates
 
 - Wall colours are judged by eye from one sunny photograph.
-- Windows on the land side and in the courts are placed by photograph or are typical ones.
+- Windows on the land side are placed by photograph; the windows and doors of the halls' court fronts are typical ones, not checked against a photograph.
 - The painted arch and the clock's field are plain shapes, not the paintings.
 - The lake in the elevation data lies a metre under the real one; the castle stands on that level.

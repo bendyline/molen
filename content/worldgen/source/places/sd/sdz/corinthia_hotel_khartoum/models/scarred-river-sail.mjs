@@ -51,7 +51,7 @@ const cream = rgb('e6dfd0'),
   dark = rgb('1c2a35');
 
 const SLIT = -8,
-  FOOT = -3,
+  FOOT = -4,
   P = 12.2,
   FLOOR = 3.4,
   FLOORS = 11,
@@ -496,6 +496,13 @@ function annexes(out, tier) {
     [33, 6],
   ];
   block(south, [0, 1, 3, 4], 11.9, stone, 6, 3.2, 1.2, 9.4);
+  const passage = [
+    [-5.4, 36],
+    [-5, 46.6],
+    [48, 36],
+    [44, 32],
+  ];
+  block(passage, [], 5.4, stone, 6, 1, 0, 1);
   const north = [
     [28.6, -15],
     [31.8, -33.5],

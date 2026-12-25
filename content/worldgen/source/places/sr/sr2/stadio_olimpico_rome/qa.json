@@ -1,0 +1,161 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.stadio_olimpico_rome",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d62e3e8263de0a707bbf24b7fcddb8a435ec5b912da03807d06f81e9fa13d7d5",
+  "sourceHash": "sha256:7923b252dab9de1d713128e1d86d4901979a8aeddd1690edcfe4339390601f5d",
+  "runtimeHash": "sha256:7b52227b269bf439ed9141902eff984b79c1c5a0421dda54480447ed6b319acd",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:4bfeaf619035bbffab5ac993ad71293dc9c06c7f47f8c837d8ae023c58eeadcf",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/fountain-corner.png",
+      "shots/roof-and-bowl.png",
+      "shots/upper-stand.png",
+      "shots/truss-and-peaks.png"
+    ],
+    "notes": "The roof ring stands on 16 columns, with a three-chord truss of 78 bays, white fabric peaks between the bays and a flat fabric roof toward the pitch. Below it lie the glass band, the raking concrete ribs, the dark glazed base and the four spiral stair towers. Inside are blue seats in two tiers with aisles, the light blue track, the striped pitch with goals, two boards and the lamps on the inner roof edge. No holes or torn faces in the turntable. The ground plate of the preview no longer covers the pitch."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:d6607a4cd664dd9aca90521dc0c1514c1b02841d35762df18a1d1ae6d6e81a0f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/fountain-corner.png",
+      "shots/shared/roof-and-bowl.png",
+      "shots/shared/upper-stand.png",
+      "shots/shared/truss-and-peaks.png"
+    ],
+    "notes": "With the shared materials the white steel, the fabric, the raw concrete and the blue seats stay well apart. The underside of the roof reads as warm shaded fabric."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1a0aabc035fcb14711b5b8a059d0957769a85385772239d5c1a70e761d825947",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/fountain-corner.png",
+      "medium-fi/roof-and-bowl.png",
+      "medium-fi/upper-stand.png",
+      "medium-fi/truss-and-peaks.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The white ring over the dark base and the blue bowl are recognizable at street, block and skyline distance, at noon and late, in both modes. Street, district and skyline are drawn by the recipe with fewer truss bays. The small houses on the pitch in these frames are the synthetic context of the tool and not part of the model."
+  },
+  "captureReportHash": "sha256:4bfeaf619035bbffab5ac993ad71293dc9c06c7f47f8c837d8ae023c58eeadcf",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the stadium with roof ring, columns and stair towers, and the bowl with stands, track and pitch",
+    "notes": "Outline, roof opening, columns, stair towers, track and pitch follow the map. Heights come from three open photographs fitted to that plan, within about one meter. Only the south-east quarter is seen from outside in open photographs; the long sides repeat it."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs on Wikimedia Commons for the appearance, listed in reference-rights/open-review.md; OpenStreetMap for plan and position; the open Italian TINITALY terrain only as a check of the ground heights."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:714e56d36946d0c2134b79fb23e1224755938de03cd68691d1d34ac902a4c1eb",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:044d052a1617df19d4e7c4bf2d2dde40749f4fd5f49caf11c2b4997a95c5a854",
+        "bytes": 76156,
+        "gzipBytes": 16800,
+        "triangles": 958,
+        "cpuBytes": 74724,
+        "gpuBytes": 74724,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:e04adc0111fd2609bde4ea1c1642b864fcfa23d713703008cb758d1e42d2053c",
+        "bytes": 298168,
+        "gzipBytes": 82592,
+        "triangles": 3918,
+        "cpuBytes": 291132,
+        "gpuBytes": 291132,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:fe5afde41247eadd481f214cbda4662ff67a77187ba51d0bfc2f9d7bdbadabf9",
+        "bytes": 1161396,
+        "gzipBytes": 290417,
+        "triangles": 15936,
+        "cpuBytes": 1154304,
+        "gpuBytes": 1154304,
+        "errorMeters": 0.6,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:abddf09b7c6992e39d5dafacecdb25281b14d7f66b7fbe3de11070fc8721695b",
+        "bytes": 3219636,
+        "gzipBytes": 940506,
+        "triangles": 62938,
+        "cpuBytes": 3213252,
+        "gpuBytes": 3213252,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/truss-and-peaks.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights are estimates from fitted photographs, within about one meter.",
+    "The published ring of 307.94 by 237.28 m is about 2 percent larger than the mapped outline, which the model follows.",
+    "The outside of the long sides is assumed to continue the south-east quarter.",
+    "Pitch and running track lie at the level of the forecourts; laser heights put the track about 4.3 m and the pitch about 6.7 m lower."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d62e3e8263de0a707bbf24b7fcddb8a435ec5b912da03807d06f81e9fa13d7d5",
+    "sourceHash": "sha256:7923b252dab9de1d713128e1d86d4901979a8aeddd1690edcfe4339390601f5d",
+    "runtimeHash": "sha256:7b52227b269bf439ed9141902eff984b79c1c5a0421dda54480447ed6b319acd",
+    "placementHash": "sha256:8169ed7a43ab10617336b48d5b34d35dd409e69e7becd305a6673f7c2a81bfb2",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "rome.stadio.olimpico",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d192892dcbe48ee983a395b64b34f8fb61faa68cb54a8fab334afdda043091f1",
+    "notes": "The stadium now stands at 21.1 m on level forecourts, and two new site grades take away the false hill that the open terrain drew over it (30 to 45 m, so that it stood up to 22 m deep in soil). Laser heights of ICESat-2 put the north forecourt at 20.9 to 21.4 m, the south one at 20.6 to 21.2 m and Via della Pallacanestro behind the west stand at 32.5 to 32.7 m; the draft value of 22.6 m came from a coarser model. The outer wall and the columns now go 0.5 m or more into the ground on both terrains and no part of the foot hangs free. The large gap that the fit tool prints (24 m) is the roof ring, which stands out over the wall; the check of the wall foot leaves it out. Position and plan are good: overlap 0.94 with the mapped outline, no road runs through the model. Seen in the explorer from both forecourts, the west foot, the upper road and the air: doors and windows meet the paving, the bank behind the west stand climbs to the upper road, and Monte Mario stays as it is. Still wrong: the explorer scatters a few trees over the edge of the running track, and pitch and track lie at forecourt level, while the laser reads them 6.7 and 4.3 m lower."
+  }
+}

@@ -1,350 +1,161 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.getty_villa",
-  "reviewedOn": "2026-12-20",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:da0411cc967d17148f2181ca7a0ff062c61414569930d3647872a13706a738e2",
-  "sourceHash": "sha256:a80fdc9e9422d9b2a14aee4039598dbfac3c03069c718a04b5b4354a338a5a97",
-  "runtimeHash": "sha256:9575eeafdd46b927075b23850921a06ad4b4226da66269646cfc1f84210146d5",
-  "captureReportHash": "sha256:1174e95663a1ccaab34e7ceb0e20fc63df41ba6b9ef2b0b1d86eb1657a7bf967",
+  "inputHash": "sha256:ffa50fa8456ec1feafc9a6b8c17f56aeda4e86acc5637f31d7601d1f991d6e63",
+  "sourceHash": "sha256:f424b000a505e26a388d2a846921d6bbc7a844103d2bd7d76da0970ae61656c3",
+  "runtimeHash": "sha256:7c3f59e9a9007ca92570b7520b4d4c30b8b2201585d5196c6ba7d381c201fa9c",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:1174e95663a1ccaab34e7ceb0e20fc63df41ba6b9ef2b0b1d86eb1657a7bf967",
+    "captureReportHash": "sha256:7cfe14e2b3a9b3800b4e505034e545af93c63364e757e1a1af65235c41624146",
     "inspectedFrames": [
-      "shots/turntable/angle_1.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front.png",
+      "shots/back.png",
+      "shots/pool-coping.png",
+      "shots/pool-profile.png"
     ],
-    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 5.98% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 2.12% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (the smaller on the larger). In the worst of the views tried 5.98% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 2.12% of one changed). The earlier findings still hold. 2026-12-19: Faces the runtime does not draw, turned the wrong way or without a back, were mended with outward(): 1.41% of the closeup was seen through in its worst view before, 0.11% now. The design is unchanged. The 4 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. Before-and-after pictures from the three angles where the model changed most were looked at too. The earlier findings still hold. All9final portable views inspected, including native coping/profile details. Broad closed slab has actual top/underside/bevel,24curved-end panels have physical open joints/returns and recessed backing. Original water/inner walls/straight sides and every other original structure retained. Wider whole-exterior review pending."
+    "notes": "The museum with its open inner court, the two-storey west porch, the long garden court with pool and planting beds, and the terrace on seven brick arches are complete from all sides. The platform now goes down to the foot of the arcade, and a brick wall closes it behind the arches. The pool rim is clean at close range. The turntable shows the deep plain foundations, which are in the slope at the real place."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:9ed4c4430b52098855a594c6930fb28025110d955ab5138e4254f640e6602499",
+    "captureReportHash": "sha256:6c779eb6f09ce0799419870b3d8f6215c0a0f164e128a4f88141ea2201efbcd4",
     "inspectedFrames": [
-      "shots/shared/angle-0.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front.png",
+      "shots/shared/back.png",
+      "shots/shared/pool-coping.png",
+      "shots/shared/pool-profile.png"
     ],
-    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All9final shared/geographic views inspected, including native pool detail/placement overlay. Initial shared limestone graph introduced unsupported coarse masonry courses; new poolStone now uses continuous smooth concrete_plain with original marble tint/.87roughness and metric UVs. Real panel joints remain geometry. Other shared materials retained; unload disposes geometry. Flat fixture establishes materials, source ground separate.",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.brick": {
-        "path": "materials/brick.matgraph.json",
-        "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
-      },
-      "matgraph:molen.worldgen.material.stucco": {
-        "path": "materials/stucco.matgraph.json",
-        "hash": "sha256:d96343590b745615051aa42e86e1117bce5a4b4f7607fa129a99d6b1bece8119"
-      },
-      "matgraph:molen.worldgen.material.tile_flat": {
-        "path": "materials/tile_flat.matgraph.json",
-        "hash": "sha256:8af796755a889556872b1c1679cd0210e9668c5d145f2be9f65fcb3bb90e0448"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "matgraph:molen.worldgen.material.stone_limestone": {
-        "path": "materials/stone_limestone.matgraph.json",
-        "hash": "sha256:3f87e7efbab669638d9bf0c0b57b84d15ec8a32c25da2ec9ac8e08a12473ddb7"
-      }
-    }
+    "notes": "Red tile roofs, cream walls, white columns, the painted yellow and red panels and the pale paving stay well apart with the shared materials. Pool water is plain light blue. Seen over flat test ground, terrace and side blocks look low, because their brick parts are below that ground."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:c5efdcda629437fdfa268cc38df64b4b255026a88ec3c91166dd5cd5e03398fd",
+    "captureReportHash": "sha256:1d26e12873a7a79a85b6a71536ad4b192499f809cb9abab497d5b1d2d29b3736",
     "inspectedFrames": [
-      "medium-fi/transition-skyline.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front.png",
+      "medium-fi/back.png",
+      "medium-fi/pool-coping.png",
+      "medium-fi/pool-profile.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. 2026-12-19: The 2 current frames listed were looked at; where the last rebuild of the day changed nothing visible in one, it was compared by pixel with the frame looked at before it. The earlier findings still hold. All21final version2frames inspected: noon/late light/economy/high/front/back/pool details and all four forced levels over original source ground. Coping bevel and true panel gaps read at close with smooth surfaces. Three original lower levels exact. Main museum/both courts/roofs/westgallery/terrace remain included; synthetic neighbors are style fixtures. Wider exterior fidelity pending."
+    "notes": "At street, block and skyline distance, noon and late, the long tiled frame around the pool and the arcade remain clear on the hillside. At the far level the two brick blocks beside the end pavilions now reach the ground like at the nearer levels; before, a thin slab hung in the air there. The far level has five wider arches in place of seven, without a jump in the outline."
   },
+  "captureReportHash": "sha256:7cfe14e2b3a9b3800b4e505034e545af93c63364e757e1a1af65235c41624146",
   "geographicReview": {
-    "inputHash": "sha256:1b6a5be6e9e8ad4388367693390722349ef5d8f3b40484109788ccbda9cec97c",
-    "sourceHash": "sha256:a80fdc9e9422d9b2a14aee4039598dbfac3c03069c718a04b5b4354a338a5a97",
-    "runtimeHash": "sha256:9575eeafdd46b927075b23850921a06ad4b4226da66269646cfc1f84210146d5",
-    "placementHash": "sha256:7890b74ee9b9ae9edcbbd76a4e6ae801f3a88b5070cbeca66686b7e255d33dde",
+    "inputHash": "sha256:ffa50fa8456ec1feafc9a6b8c17f56aeda4e86acc5637f31d7601d1f991d6e63",
+    "sourceHash": "sha256:f424b000a505e26a388d2a846921d6bbc7a844103d2bd7d76da0970ae61656c3",
+    "runtimeHash": "sha256:7c3f59e9a9007ca92570b7520b4d4c30b8b2201585d5196c6ba7d381c201fa9c",
+    "placementHash": "sha256:db89a5b2836e32881996a621aa92151e3dc6b01194e231bd38e41a2a8a1e01fa",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "getty-villa",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:f0e093d26982f558e367707ea5ab6ee7aa8512f0d503d30112af201bb6901f32",
-    "notes": "The mapped museum (relation 6180870), the outer peristyle (relation 17667725), its balconies and the long terrace roof at the south end (way 414614915) with its end pavilions go; the model has all of them, overlap 0.756, with garden and pool open between the colonnades. Two mapped garden arbors of 15 m² in the court go as well and are not in the model. The theater, café and neighbors stay. The ground does not fit: floor datum 54.05 m, while both open terrains fall to 46 m along the west colonnade and to 39 to 44 m at the south terrace, where the walls hang up to 4.5 m and 5.8 m free. The finer survey ground used for the model had only 2.5 m below the floor at the west colonnade and 7 m at the south terrace, so the terrain should be raised to about 51.5 m and 47 m there."
+    "reportHash": "sha256:4cb64264a911c9ba2a14b1d455a6b5c5faa7a9fa1c8e6facac353c82d79f48e8",
+    "notes": "A cutout in five outlines takes the mapped museum (relation 6180870), the outer peristyle (relation 17667725), the west porch, the terrace with its end pavilions and two small arbors in the court, 11 mapped shapes on the near and the far level; the model has all of them but the arbors. The small roof west of the terrace (way 1288908419) now stays; before, it went as well. Overlap 0.76. Before, 30 percent of the rim hung up to 5.8 m above the published terrain and 6.8 m above the regional one. The ground now follows the USGS survey, and porch, platform and arcade reach down to it: nothing floats on either terrain, the largest gap is 0.08 m, and no earth covers the model. In the explorer the brick arcade stands on the lawn beside the turning circle of the drive, the west porch rises from level paths, and the brick wall meets the drive in the east. One mapped footpath (way 606599681) leads through the platform, and the mapped garden pool lies hidden below the court floor."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Main museum, both peristyles/pools, west entrance gallery, tiled roofs and attached south terrace; separate modern campus excluded.",
-    "notes": "The cleared aerial establishes the long peristyle axis and main building location; two cleared ground exteriors show the narrow long pool, surrounding colonnades and red tiled roof line. Current geometry preserves these primary relationships. Hidden museum service roofs and individual columns/sculptures remain simplified estimates. Accepted against the existing mapped controls and current inspected render set at the agreed approximate medium-fi exterior scope. All source imagery in the current inventory is independently verified public domain. Fine hidden-detail coverage and exact thresholds are limitations rather than an additional survey requirement."
+    "scope": "Exterior of the Getty Villa museum with its inner court, the west entrance porch in two storeys, the outer peristyle with the long pool, and the south viewing terrace on its brick arcade with two end pavilions",
+    "notes": "The photograph of 2021 shows the west porch only a few low steps above level paving; in the model its floor lies about 0.9 m above the ground, as one plain step. The photograph of the terrace side shows the colonnade on a low base above lower planted ground, as here. Painted panels, capitals, tiles and balusters are simplified, and the windows of the west front are fewer in reality than in the model."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "USGS 3DEP survey for the heights, two public-domain photographs of the pool by Carol M. Highsmith, one CC0 aerial photograph, three Creative Commons photographs (CC BY-SA 3.0 and 4.0) from Wikimedia Commons for the foot of porch and terrace, OpenStreetMap for the outlines."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:aa77b3c66af5d4ba500484369a986f53aefa42157ed2bda7f8c3b0f7235d1cf1",
+    "recipeHash": "sha256:075b88fc3d5c58df27fd8d17bf5216cfcc05ef8b09158b327831ebbd0e3e1e53",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:35d95b3b606d8e3f40e9114b963a4c6ca812c2d399332a255f556353a4018d70",
-        "bytes": 80720,
-        "gzipBytes": 19633,
+        "hash": "sha256:e7705a89cd442df77e26370d033f6ed0bb619c4c4bf93f54fe1d796f7f1d6241",
+        "bytes": 81140,
+        "gzipBytes": 19942,
         "triangles": 1000,
-        "cpuBytes": 74760,
-        "gpuBytes": 74760,
+        "cpuBytes": 75192,
+        "gpuBytes": 75192,
         "errorMeters": 0.4,
         "drawCalls": 5
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:058d1409c0e29ebc33724691c00dc5968967a97a79c3a0d75526c7f3bc8b6247",
-        "bytes": 311864,
-        "gzipBytes": 65923,
+        "hash": "sha256:16caf4f0b7b3c95e1de573c48f6e4fe4b72e46d974cf9bfc10b9b2be76520d31",
+        "bytes": 311832,
+        "gzipBytes": 66238,
         "triangles": 4000,
-        "cpuBytes": 304764,
-        "gpuBytes": 304764,
+        "cpuBytes": 304728,
+        "gpuBytes": 304728,
         "errorMeters": 0.16,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:2053f75992e5f0ce6f6e6e4ecacc46effda3e788a01d072f6f1396ad8b944765",
-        "bytes": 1164488,
-        "gzipBytes": 241599,
-        "triangles": 15128,
-        "cpuBytes": 1157340,
-        "gpuBytes": 1157340,
+        "hash": "sha256:c4f2f652ca21404b617f5090f1442ea3aa3185b3924eeb7aaa059b2fae8ee7a3",
+        "bytes": 1165544,
+        "gzipBytes": 241946,
+        "triangles": 15142,
+        "cpuBytes": 1158396,
+        "gpuBytes": 1158396,
         "errorMeters": 0.065,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:ec703630522cb65779421627c66224bf2c76382deb6494b22e6308f10350728d",
-        "bytes": 7683648,
-        "gzipBytes": 1530955,
+        "hash": "sha256:4f42cb95989dd8028555e21f16d01e9adcea49aef0bd833b1b322ebff1a8b962",
+        "bytes": 7683664,
+        "gzipBytes": 1531068,
         "triangles": 64000,
         "cpuBytes": 7680000,
         "gpuBytes": 7680000,
         "errorMeters": 0,
         "drawCalls": 7
       }
-    ],
-    "notes": "904/3929/14065/63705triangles,1/6/6/6draws pass strict budgets. Three lower levels exact. Close removes468old coping/rail/curved-wall triangles and adds696physical stone triangles;63009other original attributes exact against immutable pre-edit fingerprints. Original basin water/inner walls/straight sides retained. Error measures remain estimates."
+    ]
   },
-  "geometryValidation": {
-    "status": "passed",
-    "sourceRegeneration": "exact",
-    "sourceRuntimeVerified": true,
-    "sourceTriangles": 63705,
-    "sourceMaterials": 7,
-    "runtimeLodsVerified": 4,
-    "actualImportedChecks": [
-      {
-        "level": "skyline",
-        "triangles": 904,
-        "drawCalls": 1,
-        "retainedTriangles": 904,
-        "added": {
-          "poolStone": 0
-        },
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "district",
-        "triangles": 3929,
-        "drawCalls": 6,
-        "retainedTriangles": 3929,
-        "added": {
-          "poolStone": 0
-        },
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "street",
-        "triangles": 14065,
-        "drawCalls": 6,
-        "retainedTriangles": 14065,
-        "added": {
-          "poolStone": 0
-        },
-        "controls": 1,
-        "failed": 0
-      },
-      {
-        "level": "closeup",
-        "triangles": 63705,
-        "drawCalls": 7,
-        "retainedTriangles": 63009,
-        "added": {
-          "poolStone": 696
-        },
-        "controls": 184,
-        "failed": 0
-      }
-    ],
-    "retainedMapAndTerrainFiles": [
-      "map-frame.json",
-      "terrain-grid.json",
-      "terrain-review.terrain.json",
-      "terrain-review.height.png"
-    ],
-    "embeddedImages": 0,
-    "khronosValidated": false,
-    "verification": [
-      "node content/worldgen/source/places/9q/9q5/getty_villa/verify-pool-coping.mjs"
-    ],
-    "notes": "Imported1/1/1/184controls pass: all30cap sections have actual top/underside,24end panels have closed fronts/backs,24joints have open recesses/physical backing/side returns, and retained water remains clear. Every new source UVtriangle nondegenerate and metric; source/runtime hashes/counts, normals/winding, exact regeneration and retained original streams pass. Map/ground hashes exact. No Khronos validator run."
-  },
-  "limitations": [
-    "New outer-pool broad beveled coping and24jointed curved-end panels from native cleared Qualla CC0aerial and two exact native Highsmith photographer-public-domain pool views/detail. Original basin footprint/water/inner walls/straight sides and all other original geometry retained; three lower levels exact. Full fixed museum/both peristyles/roofs/pools/attached terrace retained pending broader cleared exterior review. Earlier attribution/private visitor-plan/satellite controls excluded; hidden joins, gallery depths, heights, stone profiles/panel dimensions and fine ornament remain medium-fi estimates, not surveyed geometry.",
-    "Main villa, peristyles, pools and attached viewing terrace only. Modern theater, entry pavilion, cafe, auditorium, parking and separate campus buildings excluded. No artworks, vegetation, people, interiors or photographic pixels copied.",
-    "Independent unmodified USGS CA_LosAngeles_B23 raster 114605 retained. Bare-earth ground under structures is interpolated by the source; host terrain may differ. Footprint replacement remains disabled.",
-    "Column capitals/fluting, painted wall panels, roof tiles, balusters and brick arcade details are simplified progressively with distance. No physical-device frame-rate measurement claimed."
-  ],
-  "identityMigration": {
-    "record": "content/worldgen/source/qualla-structures/batches/naming-migration.json",
-    "previousInputHash": "sha256:36f4645f838de61afde8aa6bff5b736516b6877079acf24e931c302fe5dbd4e9",
-    "basis": "Identity-only rename; exact source/runtime/LOD/heightfield/capture bytes verified unchanged. Existing visual inspection findings retained. No new capture or changed geometry is claimed.",
-    "historical": true
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:440d9f85fb9406e1d8f376217f1b809c10669c18f196353ac88cfad1ffbe5309",
-    "referenceInputHash": "sha256:395a6fd3b4ab9b523972523ff3497cd51d1b1ea6a089e11266d03ad9a493fc3b",
-    "acceptedReferencePaths": [
-      "_m/9/q/5/9/getty-villa-wp/hero.jpg"
-    ],
-    "auxiliaryReferencePaths": [
-      ".artifacts/reference-photos/pool-25524.jp2",
-      ".artifacts/reference-photos/pool-25543.jp2"
-    ],
-    "imageryEvidenceHash": "sha256:183330f75b7f2d27c6e4760778d050b076d70d0c372a9802057e1132c5d4dced",
-    "excludedHistoricalImagery": [
-      {
-        "path": "_m/9/q/5/9/getty-villa-wp/getty-villa-pacific-pa.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:060807-002-GettyVilla001.jpg",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "path": "_m/9/q/5/9/getty-villa-wp/getty-villa-museum-entrance.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Getty_Villa_Museum_Entrance.jpg",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "path": "_m/9/q/5/9/getty-villa-wp/central-courtyard-gard.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:060807-006-GettyVilla005courtyard.jpg",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "path": "_m/9/q/5/9/getty-villa-wp/gardens-getty-villa-ma.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:060807-002-GettyVilla002.jpg",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "path": "_m/9/q/5/9/getty-villa-wp/outer-peristyle-archit.jpg",
-        "url": "https://commons.wikimedia.org/wiki/File:Getty_Villa_SW12.jpg",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "url": "https://www.getty.edu/visit/downloads/GettyVilla_Map_2023.pdf",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "url": "https://www.getty.edu/visit/villa/top-things-to-do/gardens/",
-        "reason": "Earlier attribution/private visitor-plan/uncleared satellite imagery excluded as current construction controls; full fixed museum/courts/terrace and original map/ground retained."
-      },
-      {
-        "path": "Qualla WhiteHouse2022photos",
-        "reason": "Native published corridor/innercourt/tabletop files checked, but local metadata lacks recorded PD basis. No exact primary release/native binding adopted; not current controls."
-      }
-    ],
-    "inventoryStatus": "passed",
-    "notes": "Started with58Qualla reference/candidate records. Native3264x1840published Alfred Twu CC0aerial and600x600native villa crop inspected; exact primary own-work CC0dedication/revision/native SHA1bound. Native WhiteHouse images checked but incomplete recorded PD basis not adopted; statues/scooters irrelevant. Two exact native Highsmith pool originals7360x4912/6474x4540and native coping crop inspected under explicit photographer public-domain dedication; primary author/item/native file/grant pinned.129primary building-category records have no eligible PD/CC0architecture. Attribution/private visitor-plan/satellite controls excluded; no landscape/sculpture/furniture/pixels copied. Broader fixed exterior still pending. Commercial imagery references were removed on 2026-12-15."
-  },
-  "constructionReview": {
-    "status": "pool-coping-and-joints-completed-full-exterior-awaiting-reference",
-    "model": "getty_villa",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:440d9f85fb9406e1d8f376217f1b809c10669c18f196353ac88cfad1ffbe5309",
-    "sourceHash": "sha256:fb2f7233b8c3034ddd48608668fd37c29e896861166b53946657ab2d6516e91e",
-    "runtimeHash": "sha256:03350c8c1ebce1d7fcd59de611590f3f93a0e15125303927123564aebd77eaf9",
-    "built": [
-      "Continuous closed broad flat coping slab with real bevel and underside",
-      "Twenty-four closed curved-end stone panels",
-      "Twenty-four physically recessed joints with backing and side returns",
-      "Smooth shared stone binding without unsupported masonry courses",
-      "Removed narrow rectangular top rails; retained original basin water/inner walls/straight sides"
-    ],
-    "framesInspected": 39,
-    "portableFrames": 9,
-    "sharedFrames": 9,
-    "mediumFiV2Frames": 21,
-    "terrainFilesChanged": 0,
-    "mapFrameChanged": false,
-    "placementChanged": false,
-    "storyWrites": 1,
-    "triangles": [
-      904,
-      3929,
-      14065,
-      63705
-    ],
-    "drawCalls": [
-      1,
-      6,
-      6,
-      7
-    ],
-    "limits": "Full fixed main museum, inner/outer peristyles, pools, west entrance gallery, tiled roofs and attached south terrace retained. Built broad flat beveled outer-pool coping and24closed jointed curved-end panels with real recessed backing, replacing narrow rectangular rails. Native cleared Qualla CC0aerial and two exact native Highsmith photographer-public-domain pool originals support this work. Wider main museum/inner court/west gallery/terrace fidelity remains needs-review after attribution/private-plan/satellite controls excluded.129primary building-category files checked; no eligible PD/CC0architecture. Scope is not narrowed to claim completion. Basin dimensions/stone profiles/panel pitch/joint widths, hidden joins, gallery depths and current condition remain medium-fi estimates. Separate modern campus, sculpture, plants, furniture and pixels excluded.",
-    "publicDomainPrimaryOriginals": 3,
-    "reusedNativeQuallaOriginals": 1,
-    "copingSegments": 30,
-    "closedEndPanels": 24,
-    "recessedJointChecks": 24,
-    "removedOldTriangles": 468,
-    "addedTriangles": 696,
-    "exactThreeOriginalLowerLevels": true,
-    "fullExteriorCompleted": false,
-    "retainedFixedWholeMuseumScope": true,
-    "storyState": "needs-review",
-    "completedStorySync": {
-      "writtenArticles": 1,
-      "repeatChanges": 0,
-      "fullExteriorCompleted": false
-    }
-  },
-  "coreFinalizationReview": {
-    "status": "passed",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:440d9f85fb9406e1d8f376217f1b809c10669c18f196353ac88cfad1ffbe5309",
-    "sourceHash": "sha256:fb2f7233b8c3034ddd48608668fd37c29e896861166b53946657ab2d6516e91e",
-    "runtimeHash": "sha256:03350c8c1ebce1d7fcd59de611590f3f93a0e15125303927123564aebd77eaf9",
-    "decision": "Existing geometry accepted at medium-fi exterior scope; no new construction or rendering claimed.",
-    "comparisonViews": [
-      "shots/shared/front.png",
-      "shots/shared/back.png",
-      "shots/shared/angle-0.png"
-    ],
-    "comparisonReferencePaths": [
-      "_m/9/q/5/9/getty-villa-wp/hero.jpg",
-      ".artifacts/reference-photos/pool-25524.jp2",
-      ".artifacts/reference-photos/pool-25543.jp2"
-    ],
-    "comparisonSheetHash": "sha256:611ea077029bb16f3eef6a9456f5fd77e21e4e090c6662a0a04b6fc0ff700b8e",
-    "previousFidelityReview": {
-      "target": "medium-fi",
-      "status": "needs-review",
-      "scope": "Main museum, both peristyles/pools, west entrance gallery, tiled roofs and attached south terrace; separate modern campus excluded.",
-      "notes": "Full fixed main museum, inner/outer peristyles, pools, west entrance gallery, tiled roofs and attached south terrace retained. Built broad flat beveled outer-pool coping and24closed jointed curved-end panels with real recessed backing, replacing narrow rectangular rails. Native cleared Qualla CC0aerial and two exact native Highsmith photographer-public-domain pool originals support this work. Wider main museum/inner court/west gallery/terrace fidelity remains needs-review after attribution/private-plan/satellite controls excluded.129primary building-category files checked; no eligible PD/CC0architecture. Scope is not narrowed to claim completion. Basin dimensions/stone profiles/panel pitch/joint widths, hidden joins, gallery depths and current condition remain medium-fi estimates. Separate modern campus, sculpture, plants, furniture and pixels excluded."
-    },
-    "notes": "The cleared aerial establishes the long peristyle axis and main building location; two cleared ground exteriors show the narrow long pool, surrounding colonnades and red tiled roof line. Current geometry preserves these primary relationships. Hidden museum service roofs and individual columns/sculptures remain simplified estimates."
-  },
-  "status": "pending",
   "validation": {
     "completed": true,
-    "storyAnnotation": true
-  }
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/front.png, medium-fi/transition-skyline.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Under the viewing terrace the survey only bridges between garden and drive; the ground there is held at the level of the drive.",
+    "The low steps of the west porch are drawn as one step of about 0.9 m.",
+    "The theater, the brick walk with parapet west of the garden court, the two arbors in the court and the modern buildings of the campus are not modeled.",
+    "Capitals, painted wall panels, roof tiles and balusters are simplified and fade with distance."
+  ]
 }

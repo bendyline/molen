@@ -191,32 +191,60 @@ const poly = (f, d) => simplify(f.outline, d === 0 ? 3.5 : d === 1 ? 0.65 : 0, f
   bounds = (p) =>
     [0, 1].map((i) => [Math.min(...p.map((a) => a[i])), Math.max(...p.map((a) => a[i]))]),
   centroid = (p) => [0, 1].map((i) => p.reduce((s, a) => s + a[i], 0) / p.length);
-function rail(o, p, y, d, col = C.trim) {
+function rail(o, p, base, d, col = C.trim) {
   if (d < 2) return;
+  const y = typeof base === 'function' ? base : () => base;
   if (d === 2) p = simplify(p, 0.6);
   for (let i = 1; i < p.length; i++) {
     const a = p[i - 1],
       b = p[i];
     for (const h of d === 2 ? [1.05] : [0.55, 1.05])
-      B(o, 'trim', [a[0], y + h, a[1]], [b[0], y + h, b[1]], 0.06, 0.06, col);
+      B(o, 'trim', [a[0], y(...a) + h, a[1]], [b[0], y(...b) + h, b[1]], 0.06, 0.06, col);
     const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / (d === 2 ? 8 : 2.8));
     for (let j = 0; j < n; j++) {
       const t = j / n,
         x = a[0] + (b[0] - a[0]) * t,
         z = a[1] + (b[1] - a[1]) * t;
-      B(o, 'trim', [x, y, z], [x, y + 1.1, z], 0.07, 0.07, col);
+      B(o, 'trim', [x, y(x, z), z], [x, y(x, z) + 1.1, z], 0.07, 0.07, col);
     }
   }
 }
 function strip(o, s, p, y, w, depth, col = C[s]) {
-  for (let i = 1; i < p.length; i++)
-    B(o, s, [p[i - 1][0], y, p[i - 1][1]], [p[i][0], y, p[i][1]], w, depth, col);
+  const at = typeof y === 'function' ? y : () => y;
+  for (let i = 1; i < p.length; i++) {
+    const [a, b] = [p[i - 1], p[i]];
+    B(o, s, [a[0], at(...a), a[1]], [b[0], at(...b), b[1]], w, depth, col);
+  }
 }
+/** Top of each guide breakwater: 9.0 m in the bay, 9.75 m in the sea (laser surface model). */
+const breakwaterTop = (f) => (bounds(f.outline)[1][1] < 0 ? 0.35 : 1.1);
 const crestSegments = G.crestRoad.flatMap((f) =>
     f.outline.slice(1).map((p, i) => [f.outline[i], p]),
   ),
+  // Height of the crest road along the barrage: the Welsh Government laser model (2020-2023, Open
+  // Government Licence) shows 9.6 m at the locks and sluices, 8.0 m in the middle, 9.4 m at the
+  // Cardiff end. The level 1 of the model stands for 9.65 m.
+  crestProfile = [
+    [227, 1],
+    [264, 0.7],
+    [297, -0.1],
+    [345, -0.6],
+    [634, -0.6],
+    [727, -0.3],
+    [757, 0.4],
+    [790, 0.8],
+  ],
+  crestLevel = (x) => {
+    if (x <= crestProfile[0][0]) return crestProfile[0][1];
+    for (let i = 1; i < crestProfile.length; i++) {
+      const [x0, y0] = crestProfile[i - 1],
+        [x1, y1] = crestProfile[i];
+      if (x <= x1) return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+    }
+    return crestProfile.at(-1)[1];
+  },
   crestHeight = (x, z) =>
-    1 -
+    crestLevel(x) -
     Math.min(
       1,
       Math.max(0, (Math.min(...crestSegments.map(([a, b]) => distance([x, z], a, b))) - 4) / 14),
@@ -259,13 +287,16 @@ function rockRelief(o, p, count, seed) {
 function embankment(o, d) {
   for (let i = 0; i < G.laidRockRevetments.length; i++) {
     const p = poly(G.laidRockRevetments[i], d);
-    prism(o, 'rock', p, -7, crestHeight);
+    prism(o, 'rock', p, -9, crestHeight);
     if (d >= 2) rockRelief(o, p, d === 3 ? 250 : 60, 8123 + i * 97);
   }
   for (const f of G.crestRoad) {
     if (f.tags.bridge) continue;
     const p = poly(f, d);
-    strip(o, 'asphalt', p, 0.85, 6, 0.3);
+    strip(o, 'asphalt', p, (x) => crestLevel(x) - 0.15, 6, 0.3);
+    // The narrow approach west of the locks has no revetment beside it: a solid body carries the road.
+    const approach = p.filter(([x]) => x < -52);
+    if (d >= 1) strip(o, 'concrete', approach, (x) => crestLevel(x) - 1.5, 5.8, 2.4);
     if (d >= 2) {
       for (const s of [-1, 1]) {
         const q = p.map((a, i) => {
@@ -275,43 +306,142 @@ function embankment(o, d) {
             n = Math.hypot(...v) || 1;
           return [a[0] + ((s * v[1]) / n) * 3.05, a[1] - ((s * v[0]) / n) * 3.05];
         });
-        strip(o, 'concrete', q, 0.98, 0.22, 0.28);
-        if (d === 3) strip(o, 'trim', q, 1.007, 0.09, 0.012);
+        strip(o, 'concrete', q, (x) => crestLevel(x) - 0.02, 0.22, 0.28);
+        if (d === 3) strip(o, 'trim', q, (x) => crestLevel(x) + 0.007, 0.09, 0.012);
       }
     }
   }
   for (const f of G.guideBreakwaters) {
-    prism(o, 'rock', poly(f, d), -8, 0.65);
-    if (d === 3) rail(o, simplify(f.outline, 0.8, true), 0.7, d);
+    const top = breakwaterTop(f);
+    prism(o, 'rock', poly(f, d), -14.2, top);
+    if (d === 3) rail(o, simplify(f.outline, 0.8, true), top + 0.05, d);
   }
 }
+// The paving between the locks falls from 9.5 m above the sea at the bridges to 8.5 m at the sea end
+// (laser survey of the Welsh Government), and the lock walls end flush with it.
+const lockFoot = -14.2,
+  lockPaving = (_x, z) => 1 - 0.0145 * (z - 8),
+  pavers = rgb('99918a');
+/** The four solid bodies the three chambers lie between, along the mapped railings on their edges. */
+function lockPiers(d) {
+  const r = G.lockEdgeRails.map((f) => poly(f, d));
+  return [
+    [...r[0], [-48, 7.3]],
+    [...r[1], ...r[2].slice(1)],
+    [...r[5], ...r[4].slice(1)],
+    [...r[3], [50, 6.3], [50, 28], [58.5, 56], [57.5, 72]],
+  ];
+}
+function lockPier(o, ring) {
+  const turn = area(ring) > 0 ? 1 : -1;
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    Q(
+      o,
+      'concrete',
+      [
+        [a[0], lockFoot, a[1]],
+        [b[0], lockFoot, b[1]],
+        [b[0], lockPaving(...b), b[1]],
+        [a[0], lockPaving(...a), a[1]],
+      ],
+      [turn * (b[1] - a[1]), 0, turn * (a[0] - b[0])],
+    );
+  });
+  cap(o, 'concrete', ring, lockFoot, [], false);
+  cap(o, 'concrete', ring, lockPaving, [], true, pavers);
+}
+// Walls under the bridges and along the bay, on the edges of the mapped water.
+const throatWalls = [
+    [
+      [-31.5, -9.6],
+      [-31.4, 6.5],
+      [-38.5, 6.6],
+    ],
+    [
+      [-21.8, -7.9],
+      [-19.1, 7.4],
+    ],
+    [
+      [-2.7, -10.6],
+      [-2.4, -7.3],
+      [-3.4, 7],
+      [-9.8, 6.8],
+    ],
+    [
+      [5.2, -7.5],
+      [5.2, 5.5],
+      [10, 7.9],
+    ],
+    [
+      [27.4, -9.5],
+      [27.7, -6.2],
+      [27.4, 7.8],
+      [19.3, 7.6],
+    ],
+    [
+      [44.4, -5.9],
+      [38, -6.3],
+      [37.6, 6.1],
+      [44.8, 6.3],
+    ],
+  ],
+  bayWalls = [
+    [
+      [-48, -8.4],
+      [-38.4, -11],
+      [-31.4, -9.7],
+    ],
+    [
+      [-21.9, -8],
+      [-2.6, -10.6],
+    ],
+    [
+      [5.1, -7.6],
+      [27.5, -9.6],
+    ],
+  ];
+/** A mapped gate, run on at both ends to the corner of the lock wall it closes against. */
+function lockGate(f, d) {
+  const corners = G.lockEdgeRails.flatMap((r) => r.outline),
+    corner = (p) =>
+      corners.reduce((best, q) =>
+        Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(best[0] - p[0], best[1] - p[1])
+          ? q
+          : best,
+      );
+  return [corner(f.outline[0]), ...poly(f, d), corner(f.outline.at(-1))];
+}
 function locks(o, d) {
-  const wallPaths = G.lockEdgeRails.map((f) => poly(f, d));
-  for (const p of wallPaths) {
-    strip(o, 'concrete', p, -5.8, 1.4, 13.6);
-    if (d === 3) strip(o, 'concrete', p, 1.05, 1.8, 0.32);
-    rail(o, p, 1.22, d);
+  for (const ring of lockPiers(d)) lockPier(o, ring);
+  for (const f of G.lockEdgeRails) {
+    const p = poly(f, d);
+    if (d === 3) strip(o, 'concrete', p, (x, z) => lockPaving(x, z) + 0.02, 0.6, 0.3);
+    rail(o, p, (x, z) => lockPaving(x, z) + 0.12, d);
+  }
+  for (const p of throatWalls) strip(o, 'concrete', p, -6.9, 1.2, 14.6);
+  for (const p of bayWalls) {
+    strip(o, 'concrete', p, -6.57, 1, 15.26);
+    rail(o, p, 1.04, d);
   }
   for (const f of G.lockGates) {
-    const p = poly(f, d);
+    const p = lockGate(f, d);
     strip(o, 'steel', p, -6.4, 0.35, 11.8, dark);
     if (d >= 1) {
       strip(o, 'steel', p, -0.3, 0.6, 0.4);
       for (const y of [-10, -6, -2]) strip(o, 'steel', p, y, 0.44, 0.26, dark);
     }
-    if (d === 3) {
-      const c = centroid(p);
-      for (let i = 0; i < 6; i++)
-        B(
-          o,
-          'steel',
-          [c[0] - 3 + i * 1.2, -12, c[1]],
-          [c[0] - 3 + i * 1.2, -0.5, c[1]],
-          0.11,
-          0.12,
-          dark,
-        );
-    }
+    // Upright ribs stand on both faces of the leaves.
+    if (d === 3)
+      for (let i = 1; i < p.length; i++) {
+        const [a, b] = [p[i - 1], p[i]],
+          n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 1.3));
+        for (let j = 0; j < n; j++) {
+          const x = a[0] + ((b[0] - a[0]) * (j + 0.5)) / n,
+            z = a[1] + ((b[1] - a[1]) * (j + 0.5)) / n;
+          B(o, 'steel', [x, -12.3, z], [x, -0.6, z], 0.5, 0.5, dark);
+        }
+      }
   }
   // Fixed decks stop at the three actual leaf outlines, leaving each lock throat open below.
   for (const f of G.bridgeFrameOuters) {
@@ -433,6 +563,53 @@ function bridge(o, f, frame, d, angle) {
   }
   if (d >= 1) B(o, 'steel', [sx, 7.4, z0 - 0.35], [sx, 7.4, z1 + 0.35], 0.4, 0.4);
 }
+// Curved sheet-metal hoods over the gate machinery, each with a pair of tall black cylinders on its
+// road side. Places, width and height from the open surface model of the Welsh Government.
+const gateHoods = [88.4, 101.7, 115, 128.6, 142.3],
+  hoodMetal = rgb('b4babc'),
+  hoodProfile = [
+    [-13.7, 1],
+    [-13.3, 2.6],
+    [-12.4, 4],
+    [-11.3, 5],
+    [-10, 5.45],
+    [-9.3, 5.4],
+    [-9.3, 1],
+  ];
+function gateHood(o, x, d) {
+  const p = d === 0 ? hoodProfile.filter((_, i) => i % 2 === 0) : hoodProfile,
+    [x0, x1] = [x - 2.5, x + 2.5];
+  for (let i = 0; i < p.length; i++) {
+    const [a, b] = [p[i], p[(i + 1) % p.length]];
+    Q(
+      o,
+      'steel',
+      [
+        [x0, a[1], a[0]],
+        [x1, a[1], a[0]],
+        [x1, b[1], b[0]],
+        [x0, b[1], b[0]],
+      ],
+      [0, b[0] - a[0], a[1] - b[1]],
+      a[0] === b[0] ? dark : hoodMetal,
+    );
+  }
+  for (const [xx, side] of [
+    [x0, -1],
+    [x1, 1],
+  ])
+    for (let i = 1; i + 1 < p.length; i++)
+      tri(
+        o,
+        'steel',
+        [p[0], p[i], p[i + 1]].map(([z, y]) => [xx, y, z]),
+        [side, 0, 0],
+        hoodMetal,
+      );
+  if (d >= 1)
+    for (const s of [-1.3, 1.3])
+      cylinder(o, 'steel', [x + s, 1, -8.8], [x + s, 8, -8.8], 0.2, d < 3 ? 8 : 12, rgb('34393c'));
+}
 function sluices(o, d) {
   const outer = poly(G.sluiceDam[0], d);
   prism(o, 'concrete', outer, 0.55, 1.05);
@@ -445,29 +622,22 @@ function sluices(o, d) {
       [126.04, 131.05],
       [139.4, 140.08],
     ];
-  for (const [a, b] of piers) box(o, 'concrete', [a, -8, -15.4], [b, 0.6, 8.5]);
+  for (const [a, b] of piers) {
+    box(o, 'concrete', [a, -14.2, -15.4], [b, 0.6, 8.5]);
+    // The rounded noses toward the bay stand on the bed like the piers behind them.
+    const nose = outer.filter(([x, z]) => z < -15.5 && x > a && x < b + 0.1);
+    if (nose.length > 1)
+      prism(o, 'concrete', [[nose[0][0], -15.35], ...nose, [nose.at(-1)[0], -15.35]], -14.2, 0.58);
+  }
   for (let i = 0; i < gaps.length; i++) {
-    const [a, b] = gaps[i],
-      x = (a + b) / 2;
+    const [a, b] = gaps[i];
     box(o, 'steel', [a + 0.1, -4.8, -3], [b - 0.1, -0.2, -2.65], dark);
+    // The gates stand on a sill that parts the bay from the sea.
+    box(o, 'concrete', [a - 0.05, -14.2, -4.3], [b + 0.05, -4.75, -1.4]);
     if (d >= 1) {
       box(o, 'steel', [a + 0.1, -0.2, -3.2], [b - 0.1, 0.05, -2.45]);
-      for (const xx of [a + 0.6, b - 0.6]) {
-        cylinder(o, 'steel', [xx, 1, -2.8], [xx, 5.1, -2.8], 0.15, d === 1 ? 6 : 12, dark);
-        cylinder(o, 'steel', [xx, 1.2, -2.8], [xx, 3.4, -2.8], 0.28, d === 1 ? 6 : 12);
-      }
-      B(o, 'steel', [a + 0.3, 5.1, -2.8], [b - 0.3, 5.1, -2.8], 0.25, 0.25);
     }
     if (d >= 2) {
-      rail(
-        o,
-        [
-          [a, 0.9],
-          [b, 1.1],
-        ],
-        1.1,
-        d,
-      );
       for (let j = 0; j < 5; j++)
         B(
           o,
@@ -480,11 +650,25 @@ function sluices(o, d) {
         );
     }
     if (d === 3) for (const z of [-12, -8, 4]) B(o, 'concrete', [a, -7, z], [b, -7, z], 0.25, 0.4);
-    if (d === 0) box(o, 'steel', [x - 0.15, 1, -3], [x + 0.15, 4.5, -2.7]);
   }
+  for (const x of gateHoods) gateHood(o, x, d);
+  // Railings on both sides of the road over the dam.
+  for (const [z0, z1] of [
+    [-2.4, -2.2],
+    [6.7, 7.9],
+  ])
+    rail(
+      o,
+      [
+        [76.9, z0],
+        [139.6, z1],
+      ],
+      1.05,
+      d,
+    );
   // The salmon pass is a separate narrow open pool/weir channel beside the five gate bays.
-  for (const xx of [143.3, 152]) box(o, 'concrete', [xx, -5, -49.8], [xx + 0.55, 0.9, 13]);
-  box(o, 'concrete', [143.3, -5, 12.5], [152.55, 1, 13.1]);
+  for (const xx of [143.3, 152]) box(o, 'concrete', [xx, -11, -49.8], [xx + 0.55, 0.9, 13]);
+  box(o, 'concrete', [143.3, -11, 12.5], [152.55, 1, 13.1]);
   for (let z = -46; z < 10; z += d === 0 ? 18 : 6.5)
     box(o, 'concrete', [143.8, -4.8, z], [151.9, -1.8, z + 0.45]);
   if (d >= 2)
@@ -502,7 +686,7 @@ function sluices(o, d) {
 }
 function control(o, d) {
   const p = poly(G.controlBuilding[0], d);
-  prism(o, 'concrete', p, 0, 3.8);
+  prism(o, 'concrete', p, -1, 3.8);
   const c = centroid(p),
     native = G.controlBuilding[0].outline,
     angle = Math.atan2(native[12][0] - native[11][0], native[12][1] - native[11][1]),
@@ -574,8 +758,8 @@ function control(o, d) {
     [49, 2.5],
     [60.7, 2.5],
   ])
-    box(o, 'concrete', [x - 0.7, 0, z - 0.7], [x + 0.7, 12.8, z + 0.7]);
-  for (const f of G.bridgeShelters) prism(o, 'concrete', poly(f, d), 0, 2.7);
+    box(o, 'concrete', [x - 0.7, -6, z - 0.7], [x + 0.7, 12.8, z + 0.7]);
+  for (const f of G.bridgeShelters) prism(o, 'concrete', poly(f, d), -0.5, 3.4);
 }
 function build(o, _f, d = 3) {
   if (d === 0) return skyline(o);
@@ -651,13 +835,15 @@ export const cardiffBarrageModel = {
     'Original native component plans and individual near perimeter vertices retained. Nominal40musable chambers/8/8/10.5mclear widths and5gates9x7.5mcome from official harbour text, while sector-gate centre separations, wall thicknesses, waterline/footing levels, bridge-leaf angle/hinge subdivision and hidden section heights are photographic medium-fi estimates. Three gateways genuinely open, native support/gantry inner rings retained; middle leaf shown35degreesraised as a representative operating state.',
     'Control room upper cantilever/continuous glazing and grey service podium follow inspected photograph, but exact hidden upper-floor partition/height and all fine machinery fittings are estimates. Original angular rock relief approximates engineered revetment stone scale/census. Wide park parcels, natural sea/cliff/mudflats, sailing/recreation buildings and separate AlexandraDock/PenarthMarina locks are excluded.',
     plan.terrainLimitations,
-    'Dry approachY0/crestY1and lockfloorY-13are independent approximate architectural levels; flat inspection stageY-14shows the waterworks, without claiming certified tide/water/host terrain contact. FartherLODs simplify bounded native fine vertices within declared errors.',
+    'The crest road follows the open laser model of the Welsh Government: 9.6 m above sea level at the locks and sluices, 8.0 m in the middle of the embankment, 9.4 m at the Cardiff end. Dry approach, lock floor and gate levels are approximate; the flat inspection stageY-14shows the waterworks, without claiming certified tide/water/host terrain contact. FartherLODs simplify bounded native fine vertices within declared errors.',
+    'The four bodies between and beside the locks are solid and follow the mapped railings; their paving falls from 9.5 m above the sea at the bridges to 8.5 m at the sea end, after the same survey. Five sheet-metal hoods with pairs of black cylinders and the railings on the sluice dam are placed after it too. Paving, hoods and piers were compared with openly licensed photographs, listed in reference-rights/open-review.md. The feet of the walls, the sills under the sluice gates, the ends of the lock gates and the height of the cylinders are estimates; the pile clusters before the lock mouths are left out.',
   ],
 };
 function skyline(o) {
   for (const f of G.laidRockRevetments)
-    prism(o, 'rock', simplify(f.outline, 6, true), -7, crestHeight);
-  for (const f of G.guideBreakwaters) prism(o, 'rock', simplify(f.outline, 6, true), -8, 0.65);
+    prism(o, 'rock', simplify(f.outline, 6, true), -9, crestHeight);
+  for (const f of G.guideBreakwaters)
+    prism(o, 'rock', simplify(f.outline, 6, true), -14.2, breakwaterTop(f));
   for (const f of G.crestRoad) {
     if (f.tags.bridge) continue;
     const p = simplify(f.outline, 6);
@@ -668,15 +854,16 @@ function skyline(o) {
         l = Math.hypot(...v),
         n = [(v[1] / l) * 3, (-v[0] / l) * 3],
         q = [
-          [a[0] + n[0], 1, a[1] + n[1]],
-          [b[0] + n[0], 1, b[1] + n[1]],
-          [b[0] - n[0], 1, b[1] - n[1]],
-          [a[0] - n[0], 1, a[1] - n[1]],
+          [a[0] + n[0], crestLevel(a[0]), a[1] + n[1]],
+          [b[0] + n[0], crestLevel(b[0]), b[1] + n[1]],
+          [b[0] - n[0], crestLevel(b[0]), b[1] - n[1]],
+          [a[0] - n[0], crestLevel(a[0]), a[1] - n[1]],
         ];
       Q(o, 'asphalt', q, [0, 1, 0]);
       Q(o, 'asphalt', q, [0, -1, 0]);
     }
   }
+  for (const ring of lockPiers(0)) lockPier(o, simplify(ring, 7, true));
   const pairs = [
     [G.lockGates[3], G.lockGates[4]],
     [G.lockGates[2], G.lockGates[1]],
@@ -686,13 +873,6 @@ function skyline(o) {
     const [a, b] = pairs[i].map((f) => centroid(f.outline)),
       x = (a[0] + b[0]) / 2,
       w = i === 0 ? 10.5 : 8;
-    for (const xx of [x - w / 2 - 1, x + w / 2 + 1])
-      box(
-        o,
-        'concrete',
-        [xx - 0.6, -13, Math.min(a[1], b[1]) - 1],
-        [xx + 0.6, 1, Math.max(a[1], b[1]) + 1],
-      );
     for (const z of [a[1], b[1]])
       box(o, 'steel', [x - w / 2, -12, z - 0.2], [x + w / 2, -0.5, z + 0.2], dark);
     const f = G.bridges[i],
@@ -725,14 +905,14 @@ function skyline(o) {
     [126.04, 131.05],
     [139.4, 140.08],
   ])
-    box(o, 'concrete', [a, -8, -15], [b, 1, 8]);
+    box(o, 'concrete', [a, -14.2, -15], [b, 1, 8]);
   box(o, 'concrete', [76.7, 0.55, -15], [140, 1.05, 8]);
-  for (const [a, b] of gaps) box(o, 'steel', [a, -4.8, -3], [b, -0.2, -2.6], dark);
-  for (const x of [143.3, 152]) box(o, 'concrete', [x, -5, -49.8], [x + 0.55, 0.9, 13]);
+  for (const [a, b] of gaps) box(o, 'steel', [a, -14.2, -3], [b, -0.2, -2.6], dark);
+  for (const x of [143.3, 152]) box(o, 'concrete', [x, -11, -49.8], [x + 0.55, 0.9, 13]);
   const p = G.controlBuilding[0].outline;
-  prism(o, 'concrete', simplify(p, 1.5, true), 0, 3.8);
+  prism(o, 'concrete', simplify(p, 1.5, true), -1, 3.8);
   box(o, 'concrete', [41, 5.8, 29], [54, 9.8, 66]);
   box(o, 'glass', [40.9, 8.1, 30], [41.05, 9.1, 65]);
-  for (const x of [49, 60.7]) box(o, 'concrete', [x - 0.8, 0, -24], [x + 0.8, 14, -22]);
+  for (const x of [49, 60.7]) box(o, 'concrete', [x - 0.8, -6, -24], [x + 0.8, 14, -22]);
   box(o, 'concrete', [48.2, 12.8, -24.2], [61.7, 14, -22]);
 }

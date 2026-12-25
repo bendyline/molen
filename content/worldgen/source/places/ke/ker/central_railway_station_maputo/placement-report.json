@@ -1,37 +1,39 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.central_railway_station_maputo",
-  "inputHash": "sha256:c6e830fa9fc6f0258e6f7f60904d3d5c8f4c75b5112ffb9d6b54fbb5e5142fd4",
-  "sourceHash": "sha256:ad60d8ad8b3145d5341fc1fad96ae2ba8be077aacac847f972e23388a452d80b",
-  "runtimeHash": "sha256:c3dbfc30a2825a46ff87a18f92ed0544c0e1ad5fe949b376986622b50472fabc",
-  "placementHash": "sha256:0edd60018bafbaf0b2def299e744fb3b342d48718942f1c0b04f213a40d044c1",
+  "inputHash": "sha256:ce8cb27cfff746dd32c832b0ff62e9f230a552e6c02ef82b75fcc78423e46ce3",
+  "sourceHash": "sha256:f620be520c47a693c0af846672cc3183222d73fd213b1fec4affd3b7349e1f54",
+  "runtimeHash": "sha256:69bc0315553e37dc37cbaf82d92241991c61676db8224c5a17b5c6b23d3475e9",
+  "placementHash": "sha256:5c83595aa658acd022a4cf678727ab9115328be1253fdb5afa3a3bd31b17bff9",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "central.railway.station.maputo",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "central.railway.station.maputo",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 56.1,
-    "baseElevation": 14.65,
-    "groundAtAnchor": 14.65,
-    "siteGrades": [],
-    "planM2": 4401,
+    "baseElevation": 4.2,
+    "groundAtAnchor": 4.2,
+    "siteGrades": [
+      "Maputo Central Railway Station, platforms and square"
+    ],
+    "planM2": 4144,
     "footprint": {
       "mappedIdentity": "way/248970809",
-      "overlapIoU": 0.766,
+      "overlapIoU": 0.731,
       "modelOutsideMapped": 0.13,
-      "centroidOffsetM": 4.1,
+      "centroidOffsetM": 8.3,
       "buildings": [
         {
           "osm": "way/248970809",
           "id": 35184621059641,
-          "areaM2": 4383,
-          "covered": 0.87
+          "areaM2": 4381,
+          "covered": 0.82
         }
       ]
     },
@@ -40,38 +42,31 @@
       "buildingCutout": false
     },
     "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
-      {
-        "id": 35184396858259,
-        "osm": "way/24769427",
-        "kind": "service",
-        "level": "ground",
-        "insideM": 36
-      }
-    ],
-    "roadsReplaced": 0,
+    "roadsThroughModel": [],
+    "roadsReplaced": 1,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -0.06,
-      "gapP95": 5.44,
-      "gapMax": 5.79,
-      "zeroMin": -0.38,
-      "zeroP50": 2.94,
-      "zeroMax": 8.79,
-      "floatingRimShare": 0.47
+      "gapP50": -3,
+      "gapP95": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 13.57,
-      "groundAtAnchor": 13.57,
-      "gapP50": 0.48,
-      "gapMax": 4.92,
-      "zeroMin": -1.28,
-      "zeroP50": 3.48,
-      "zeroMax": 7.92,
-      "floatingRimShare": 0.5
+      "baseElevation": 4.2,
+      "groundAtAnchor": 4.2,
+      "gapP50": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
     }
   },
-  "notes": "Position and heading rest on OpenStreetMap way 248970809: overlap 0.77 and centre offset 4.1 m, because the mapped tail also covers the first track, which the model leaves free. The ground holds it back. The published terrain has the roofs in it: 14.65 m at the anchor with gaps up to 5.8 m along the walls, while GEDTM30 reads 5 to 5.5 m on the square and 4 to 5 m along the tracks. Needs a site grade at about 5.5 m. A mapped service lane (tile feature 35184396858259) also crosses the inside of the north pavilion and needs a road cut once the ground is set."
+  "notes": "The plan was looked at on the corrected ground. Head building and platform hall cover the mapped station (overlap 0.73, centre offset 8.3 m; the difference is the strip of open track that the map counts as building and the model leaves free), the front looks east-south-east to the Praça dos Trabalhadores, and no mapped building is left inside. The mapped service lane is cut for 36 m, only inside the north pavilion; the lane in front stays. The site grade lays station and platforms level at 4.2 m, and the record stands at that fixed height: nothing floats, the foundation reaches 3 m down, and with the streets shaped as the explorer does it the ground lies at most 0.25 m over the zero line, under the platform floor at 0.3 m. The square rises to the unchanged elevation data in the north and east, which are probably too high there. The height follows laser readings of ICESat-2 over the platforms and south of the station; DeltaDTM and GEDTM30 read about 1 m more."
 }

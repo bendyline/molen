@@ -24,11 +24,11 @@ Mapped curtain/domestic/court rings reproduce attributed OpenStreetMap data unde
 
 ## Model and axes
 
-8,649 triangles; 25,947 vertices; 5 material groups; 1,041,000 bytes. Native bounds: -84.653, -17.772, -54.876 to 103.000, 34.000, 54.876. Source hash: `sha256:cb18d533e9cbbbfb3c31c5b16db382fbaefae5eb45fd2ed09d3fe94660a33c72`.
+8,644 triangles; 25,932 vertices; 5 material groups; 1,040,404 bytes. Native bounds: -84.653, -17.772, -54.876 to 103.000, 34.000, 52.473. Source hash: `sha256:bfa251e9d66df8f04f6fc96907487bc8f9a986e6514958b135b1ab373948e9d2`.
 
 {"up":"+Y","lateral":"+X approximately north-east along cached axis;main gate faces +X","longitudinal":"+Z approximately south-east on river/domestic-range side","origin":"Site anchor; Y0 standard PMTiles working datum."}
 
-Two inspected pictures confirm polygonal Guy tower, lobed Caesar tower, clocked twin-turret gatehouse, castellated domestic ranges and stepped motte/ramparts. Retained mapped outline/court and standard viewer PMTiles set approximate location, scale and northeast gate/river-side orientation. A6m downward derivative offset puts the reconstructed court at Y5 above the PMTiles working datum. Bounded lower footing vertices extend below coarse terrain; court, bank and stepped motte remain an explicit approximate reconstruction. Anchor -1.585265184,52.279577946; heading 0.789464883642; standard PMTiles datum 63.38437334827418m. Floors are reconstructed and foundations extend below the coarse sampled ground.
+Two inspected pictures confirm polygonal Guy tower, lobed Caesar tower, clocked twin-turret gatehouse, castellated domestic ranges and stepped motte/ramparts. Retained mapped outline/court and standard viewer PMTiles set approximate location, scale and northeast gate/river-side orientation. The model's own zero lies 5 m below the lawn of the court. The placement record puts that lawn at 63.8 m, the level in the open laser survey of the Environment Agency; until 25 December 2026 the castle stood 4.6 m higher. The bridge falls 4.4 m from the barbican to the drive. Bounded lower footing vertices extend below coarse terrain; court, bank and stepped motte remain an explicit approximate reconstruction. Anchor -1.585265184,52.279577946; heading 0.789464883642; standard PMTiles datum 63.38437334827418m. Floors are reconstructed and foundations extend below the coarse sampled ground.
 
 ## Reproduce
 
@@ -39,7 +39,7 @@ Run `node packages/worldgen/scripts/generate-signature-towers.mjs --ids=warwick_
 - Approximate current exterior and fit from two inspected pictures and standard viewer PMTiles; no bespoke survey or exact thresholds.
 - Detailed original master/hash/recipe preserved. Relative tower-local heights retained; reconstructed court, bank, motte and approach levels are not surveyed ground.
 - Three common graphs plus local grass/paving/clock-color and dark recess slots, zero embedded images. No trees, water levels, interiors or terrain cutouts.
-- Footprint replacement remains off; physical-device timing unmeasured.
+- The placement record replaces the mapped buildings that the model shows; physical-device timing unmeasured.
 
 This bundle follows the medium-fi standard. Medium-fi appearance and geographic fit are reviewed separately. Hash-bound visual acceptance is recorded separately after capture inspection.
 

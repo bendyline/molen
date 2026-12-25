@@ -16,15 +16,15 @@ Source facts and measured references are recorded in spec.json. References: [1](
 
 Geometry is authored in `packages/worldgen/scripts/kings-cross-station-model.mjs`. Shared material graphs with metric repeat UV0 and original vertex tints; GLB PBR fallback remains self-contained. No per-model texture duplication. No third-party mesh or photograph is embedded.
 
-540,926 triangles; 1,021,198 vertices; 7 material groups; 10,838,624 source bytes. Source hash: `sha256:243fb45927fe51ccf98c6d1dc18ad7acd1bab563e0010b03cb187f115ccddac5`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
+540,964 triangles; 1,021,274 vertices; 7 material groups; 10,841,944 source bytes. Source hash: `sha256:147b50ad1b8233800e3a5dd94d76b0d43fd63a482a62376d6d5010a529056a78`. Geometry validation checks finite Float32 coordinates, indices, triangle area and winding before export.
 
 Regenerate with `node packages/worldgen/scripts/generate-heritage-towers.mjs london_kings_cross_railway_station`; add `--check` for reproducibility. The generator refuses to overwrite a master whose hash differs from source.json. Import uses `--no-optimize` to preserve facade recesses.
 
 ## Remaining detail and review
 
 - Approximate picture/standard PMTiles placement and exterior fit. Bespoke surveys and prior precise member-elevation research holds are superseded by the approved medium-fi scope.
-- Detailed original source assembly/hash/recipe preserved; skyline is separately authored and closer levels use bounded reductions.
+- Detailed original source assembly/hash/recipe preserved; skyline and district levels are separately authored and closer levels use bounded reductions.
 - The twin roof/clock facade, western concourse/funnel and distinct range/shed volumes carry identity. Clock ticks stand for numerals; facade modules, diagrid pattern, glazing and platforms are interpretations rather than exact restoration inventories.
-- Shared procedural textures; no duplicated embedded images. Underground spaces, adjacent hotel/trains and exact station furniture/sign lettering are excluded. Reversible inset floor cutout leaves raw surrounding terrain; footprint replacement off; physical-device timing unmeasured.
+- Shared procedural textures; no duplicated embedded images. Underground spaces, adjacent hotel/trains and exact station furniture/sign lettering are excluded. A reversible inset floor cutout leaves the surrounding terrain as it is; the mapped parts of the station give way to the model; physical-device timing unmeasured.
 
 Named near/far cameras are included for lit visual review. A valid export is not maximum-fidelity certification.

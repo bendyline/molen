@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.ho_guom_opera_house",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:c886c271d44d8d25044bcfa2ebea08da08a030e50145f7a214143c86f8a4503a",
+  "sourceHash": "sha256:3a820e1ce4e8b4b82400f2510757610b9c0de50c28b08ff7ba09caab222a9a93",
+  "runtimeHash": "sha256:41f10d594b0172d9fe9d4443bd489f0b48dd4b80619082cc9969b4b9501d30a7",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:6c1edb661a47a27c2b73003022ebd6a30ce8235c6c1de83e9cb3ab4c95c5c7df",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/hang-bai-frontage.png",
+      "shots/column-and-glazed-entry.png",
+      "shots/roof-and-hall.png",
+      "shots/rear-side.png"
+    ],
+    "notes": "The old model had evenly spaced columns round the whole house under a high copper barrel roof. The rebuilt one shows what the photographs show: twelve slender fluted columns on Hang Bai with a wide middle bay, a second row behind them, a curved ceiling with drum reliefs, a thin flat roof edge in steps and a dark glass hall set back behind. The turntable shows no holes or torn faces; the hall behind is plain."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:8d943a85a8d217f821c957a5536eb3a8963e5dbc27150c39a44fa12995c00cca",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/hang-bai-frontage.png",
+      "shots/shared/column-and-glazed-entry.png",
+      "shots/shared/roof-and-hall.png",
+      "shots/shared/rear-side.png"
+    ],
+    "notes": "With the shared materials the columns and the ceiling are smooth pale stone and plaster; the flutes, collars and flared tops read clearly against the dark glass. The brick pattern of the first capture is gone."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:3b6f29b71980ab25dde3fce4061a4ae210d2f4b15ab668c6d681b66dcaf72194",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/hang-bai-frontage.png",
+      "medium-fi/column-and-glazed-entry.png",
+      "medium-fi/roof-and-hall.png",
+      "medium-fi/rear-side.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The rhythm of the columns with the wide middle bay, the flat roof edge and the dark glass stay visible at street, block and skyline distance, at noon and late, in both modes. The four transitions keep the outline and the porch."
+  },
+  "captureReportHash": "sha256:6c1edb661a47a27c2b73003022ebd6a30ce8235c6c1de83e9cb3ab4c95c5c7df",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Exterior of the Ho Guom Opera in Hanoi: column porch, glass hall, steps and the hall behind",
+    "notes": "The porch was fitted to three open photographs with the mapped frontage of 48.9 m as scale, mean error 1.6 pixels at 1280 pixels width, and agrees with the published column height of 18 m. The hall behind follows the mapped outline with an estimated height of six floors."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Open photographs from Wikimedia Commons for shape and color, published text for columns and floors, OpenStreetMap for the outline."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:2ff9ecaef6596f0a21ebf12958cefd77a26971982a522b74b51a838b7023a851",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:1c3eb39c4b9ac2348087382f0e3f9efcd59c0ce0a541e263d2d784ba36cac86b",
+        "bytes": 24016,
+        "gzipBytes": 4160,
+        "triangles": 286,
+        "cpuBytes": 22596,
+        "gpuBytes": 22596,
+        "errorMeters": 6,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2e768931c799063c8948b24b12507cab66f21c7fe2633a6ceb963df66a3b4c6b",
+        "bytes": 200196,
+        "gzipBytes": 47604,
+        "triangles": 2678,
+        "cpuBytes": 192900,
+        "gpuBytes": 192900,
+        "errorMeters": 3,
+        "drawCalls": 6
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:ad7d378c55b7680bbc25e812d70fe08801a126d2bc8ba503a09edcd38d913756",
+        "bytes": 613424,
+        "gzipBytes": 151661,
+        "triangles": 7622,
+        "cpuBytes": 610008,
+        "gpuBytes": 610008,
+        "errorMeters": 0,
+        "drawCalls": 6
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:ad7d378c55b7680bbc25e812d70fe08801a126d2bc8ba503a09edcd38d913756",
+        "bytes": 613424,
+        "gzipBytes": 151661,
+        "triangles": 7622,
+        "cpuBytes": 610008,
+        "gpuBytes": 610008,
+        "errorMeters": 0,
+        "drawCalls": 6
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/hang-bai-frontage.png, shots/shared/column-and-glazed-entry.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "The hall behind the porch is plain and its height, six floors of 4 m, is an estimate; no open photograph shows it.",
+    "26 of the published 52 columns are modeled; the others stand inside the house or are not visible in the photographs.",
+    "The forecourt sign wall, the flagpole and the lobby are left out."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:c886c271d44d8d25044bcfa2ebea08da08a030e50145f7a214143c86f8a4503a",
+    "sourceHash": "sha256:3a820e1ce4e8b4b82400f2510757610b9c0de50c28b08ff7ba09caab222a9a93",
+    "runtimeHash": "sha256:41f10d594b0172d9fe9d4443bd489f0b48dd4b80619082cc9969b4b9501d30a7",
+    "placementHash": "sha256:bbf3c97ec30aa3281fe87bf04f087f48929ea7c55f2138728892aa574f1f05a7",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "ho.guom.opera.house",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:d62452c1cb1af928679fc44ce04a64788cd53f42c2d18118dd9dc4e0fbe3176c",
+    "notes": "The model covers way 1189686007 completely with an overlap of 0.986 and no offset, faces the mapped street Hang Bai, and no road, path or generic building is left inside it. Nothing floats on either terrain. At the front the terrain meets the steps within 0.5 m. Along the rear walls the terrain rises 2 to 5 m above model zero, because the radar surface contains the roofs of the dense old blocks; it hides only the foot of the plain rear walls."
+  }
+}

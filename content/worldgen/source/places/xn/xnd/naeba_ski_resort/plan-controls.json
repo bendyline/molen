@@ -20,42 +20,30 @@
       },
       {
         "name": "building-3",
-        "ground": 0.5,
+        "ground": 0,
         "height": 32.1,
         "levels": 9
       },
       {
         "name": "building-4",
-        "ground": -1.18,
+        "ground": -1.8,
         "height": 39.8,
         "levels": 12
       },
       {
         "name": "building-6",
-        "ground": -5.5,
+        "ground": -4.5,
         "height": 30.4,
         "levels": 9,
-        "fall": 0.035
+        "fall": 0.03
       },
       {
         "name": "day-trip-centre",
-        "ground": -17.6,
+        "ground": -10.5,
         "height": 8.6,
         "levels": 2
       }
     ]
-  },
-  "terrainFrozenBeforeGeometry": {
-    "map-frame.json": "sha256:2298a95b750e573221aeadaee758e5ed9a173e1fdb19541d58dacd7ac619ab19",
-    "terrain-grid.json": "sha256:83cb52a0f5e0bfe73a4dd6e8801b9e966c84dcb2437efff57853eeb39ed82575",
-    "terrain-review.terrain.json": "sha256:401b0ab241dc44e1198bf145f339b788df370120d755e517e5ff409a4a91462a",
-    "terrain-review.height.png": "sha256:e9f66992098291e0791cbcb51e46f6e92ce75b5059bb2e35f0f19e4bcb61e0d7",
-    "terrain-sources/terrarium-15-29015-12777.png": "sha256:80b30f3e8327da5c6c7d6ee1e6b51eb8d79230411475666889f1a8ec4db374a2",
-    "terrain-sources/terrarium-15-29015-12778.png": "sha256:bf9acc1be9b3515cdacb4730263f15d30d4f1fe75ba18f848eddded90603d8d8",
-    "terrain-sources/terrarium-15-29016-12777.png": "sha256:8a72a38e1405613ae8ded25f922a3d131be14ab658fad04ed380f841d3157531",
-    "terrain-sources/terrarium-15-29016-12778.png": "sha256:7dde22e9742a6c2bc65ea6e2484df87645f0ebe6c37188a1209399c42e2210d1",
-    "terrain-sources/terrarium-15-29017-12777.png": "sha256:c7b930c4dacda9df836c18686f3916ae05718e8aeaae8333787fbaf95efc2007",
-    "terrain-sources/terrarium-15-29017-12778.png": "sha256:e37694c7a14fe58e4d90535c14e50d5a58aa8ce7c5e5944fc4f2be2dcc6e1498"
   },
   "requiredSourceDocuments": [
     "plan-controls.json",
@@ -70,6 +58,7 @@
   "limitations": [
     "The exterior represents the Naeba resort base in late December 2025. The long hotel wings and tower use the three cleared same-day images. A cleared 2018 image informs the low day-trip arrival hall.",
     "Five mapped footprints and the operator’s floor ranges constrain the massing. Roof plant, covered links, individual windows and heights without surveyed controls are approximate. Only the base buildings are modeled.",
-    "The 1,024 m original Terrarium field is preserved. The sampled site grade and lower service foundations are approximate."
-  ]
+    "Floors and foundations follow the open Japanese laser survey of the ground (GSI DEM5A), as the site grade holds it. They are approximate: no plan of the hotel was used."
+  ],
+  "terrainBasis": "Model zero = 907.0 m above sea level. Floors were set on 24 December 2026 to the middle value of the open Japanese laser survey (GSI DEM5A, Public Data License 1.0) round each wing: tower and building 3 at 907.0 m, building 4 at 905.2 m, the long wing on a line from 905.2 m in the south to 896.8 m in the north, the day-trip centre at 896.5 m. Heights above the floors are unchanged."
 }

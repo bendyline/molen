@@ -1,5 +1,7 @@
 # Mashhad railway station
 
-Original exterior model of the main historic station building, locally known as Mashhad Shahid Raeisi railway station. An elongated lifted roof and two rows of oval concrete columns preserve the deep public portico. It is oriented provisionally to the Rah Ahan Square approach.
+Main building of the station on Rah Ahan Square, Mashhad, 1966, by Fernand Pouillon, Heydar Ghiai and Mohsen Foroughi: a glazed hall under three concrete wave shells with a stone arcade toward the square.
 
-Run `node models/generate.mjs` to reproduce the source. See [architectural and geographic records](reference-rights/sources.json) and [model review](geometry-review.md).
+- `models/geometry.mjs` holds the plan and heights measured in fitted photographs and builds all levels of detail.
+- `models/generate.mjs` writes the master and all generated JSON from `authoring.json`. Run it with `node content/worldgen/source/places/tq/tq6/mashhad_railway_station/models/generate.mjs`; add `--check` to verify.
+- Sources and estimates: [open review](reference-rights/open-review.md).

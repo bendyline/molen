@@ -25,3 +25,14 @@ Two cameras were fitted to views 2 and 3 with the mapped corners; the corners fa
 - Both courts have the same size and lie symmetrically. The mapped south court lies about 5 m nearer the centre.
 - The foundation below the plaza is hidden depth for uneven terrain, not a drawn part of the building.
 - Court walls, door panels and small lattice patterns are simplified.
+
+## Ground under the placement
+
+- [ATLAS/ICESat-2 L2A Global Geolocated Photon Data (ATL03), Version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA National Snow and Ice Data Center, read 2026-12-24 through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service. Licence, from NASA's catalogue record: "These data are freely, openly, and fully available to use without restrictions, provided that you cite the data". Six passes of track 908 (25 February and 27 May 2019, 23 August and 22 November 2020, 19 February 2022, 15 August 2024), heights turned from the ellipsoid to the EGM2008 geoid with the [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif) of the public-domain NGA grid. Ground heights: 10.0 to 10.5 m in the forest 80 to 130 m west of the mosque, 8 to 10.6 m farther west, 9 to 11 m along the Autoroute and east of it.
+- [DeltaDTM](https://doi.org/10.4121/21997565.v4), M. Pronk and others, CC BY 4.0, read 2026-12-24: ground away from the laser profiles. It reads 0.8 m lower than the laser here and was raised by that.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: the false hill (15 to 19 m round the mosque, up to 29 m in the forest) and the ground outside the grade.
+- The aerial photographs named above: one flat paved plaza at the height of the ground beside it.
+
+The site grade "Faycal Mosque Conakry and Camayenne forest" gives the ground. The plaza is level at 10.4 m.
+
+Estimate: no laser profile crosses the plaza itself. Its height follows from the ground on both sides and is good to about 1 m.

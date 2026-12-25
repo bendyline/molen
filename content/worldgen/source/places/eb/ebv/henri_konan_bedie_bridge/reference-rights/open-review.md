@@ -19,3 +19,12 @@ All read on 24 December 2026.
 - **Lamps.** One in every span: the sizes of three lamps in one photograph give a spacing of about four times their height.
 - **Box section and crossheads.** Two boxes 2.75 m deep under thin cantilevers, crosshead 23 m by 3 m: proportions for the published span, not measured.
 - **Fence and railing.** A post every 3 m and two bars stand for the mesh.
+
+## Ground under the placement
+
+- [Copernicus DEM GLO-30](https://doi.org/10.5270/ESA-c5d3d65), © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, free licence with attribution, read 2026-12-24: 0 m over the lagoon beside the south end of the bridge.
+- [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4), M. Pronk, 4TU.ResearchData, CC BY 4.0, read 2026-12-24: masks the same patch as water; the banks beside it lie at 2 to 3.6 m.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-24: 1 to 3 m over the patch.
+- The published planet terrain and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (zoom 14), read 2026-12-24: both show a hill of up to 43 m there, which does not exist.
+
+The site grade "Henri Konan Bédié Bridge, false hill in the lagoon at the Marcory shore" sets the patch to 0 m, the height at which the viewer lays the bed of the lagoon. The published map tiles join both carriageways (OpenStreetMap ways 262976657 and 329914083) under the number of the first one, so the placement record names that number for both decks.

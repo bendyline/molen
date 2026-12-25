@@ -148,7 +148,14 @@ function distance(p, a, b) {
 function roof(o, d) {
   const holes = plan.courts.map((c) => c.outline),
     rings = [plan.outline, ...holes],
-    { p, ix } = triangulate(plan.outline, holes),
+    // The two gardens end on one line. Two centimetres off it keep both corners in the triangles, so the roof between
+    // the gardens and the roof north of them meet without a crack.
+    { p, ix } = triangulate(
+      plan.outline,
+      holes.map((r) =>
+        r.map(([x, z]) => [x, z === -11 && Math.abs(x + 14.75) < 2.5 ? z - 0.02 : z]),
+      ),
+    ),
     level = [0, 1, 2, 3][d];
   const height = (q) => {
     let dist = Infinity;
@@ -186,21 +193,43 @@ function body(o, d) {
     plan.sharedGardenGalleryCavity,
     rect(plan.courts[2].center, plan.courts[2].size, plan.courts[2].galleryWidth),
   ];
-  walls(o, 'wall', plan.outline, -0.4, 11.4);
+  walls(o, 'wall', plan.outline, plan.estimatedLevels.foundationBottom, 11.4);
   for (const h of holes) walls(o, 'wall', h, 3.6, 11.4, true);
-  cap(o, 'wall', plan.outline, holes, -0.4, false);
+  cap(o, 'wall', plan.outline, holes, plan.estimatedLevels.foundationBottom, false);
   for (const c of plan.courts) {
     ringFloor(o, c, 3.8, d);
     ringFloor(o, c, 7.6, d);
     // Opaque gallery ceiling and cornice join the real open arcade to its roof.
     cap(o, 'wall', rect(c.center, c.size, c.galleryWidth), [c.outline], 11.32, false);
     if (d > 0) {
-      walls(o, 'wall', c.outline, 7.3, 7.6, true);
+      // The stone edge of the upper gallery floor takes the last 0.2 m.
+      walls(o, 'wall', c.outline, 7.3, 7.4, true);
       walls(o, 'wall', c.outline, 11.1, 11.4, true);
     }
     // Intrinsic enclosed court decks/cistern covers; no surrounding natural ground or plaza slab.
     const floor = c.id === 'paved-court' ? 3.56 : 2.65;
     prism(o, 'stone', c.outline, 2.45, floor, c.id === 'paved-court' ? C.stone : cream);
+    // The podium under the gallery edge closes the step from the court up to the gallery floor.
+    walls(o, 'stone', c.outline, floor, d > 0 ? 3.6 : 3.8, true);
+  }
+  // Between the two gardens the galleries leave half a metre: floors and ceiling run through beside the kiosque.
+  for (const [z0, z1] of d >= 2
+    ? [
+        [-13, -9],
+        [7, 9],
+      ]
+    : [[-13, 9]]) {
+    const p = [
+      [-15, z0],
+      [-14.5, z0],
+      [-14.5, z1],
+      [-15, z1],
+    ];
+    for (const y of [3.8, 7.6]) {
+      cap(o, 'stone', p, [], y);
+      cap(o, 'stone', p, [], y - 0.2, false);
+    }
+    cap(o, 'wall', p, [], 11.32, false);
   }
   for (let i = 0; i < plan.outline.length; i++) {
     const a = plan.outline[i],
@@ -600,7 +629,7 @@ export const ahmedBeyPalaceModel = {
   geographicStatus: 'preview-proposal',
   groundContactBasis:
     plan.geometryBasis +
-    ' Southwest approach[-24,19.5]fixed before independent rawterrain; interiorplateau/gardenfloor/storeys/footings and exact hostattachment remain approximate.',
+    ' Zero is the street before the entrance at [-24, 19.5], 637.0 m. The levels of the courts, galleries and foundations above and below it are estimates.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-ahmed-bey-palace.mjs',
     level: 'skyline',
@@ -617,7 +646,7 @@ export const ahmedBeyPalaceModel = {
     'Two native published Qualla originals only: ND217gallery photograph verified to pinned Commons nativeSHA1and primary RijksmuseumRP-F-F01088-AF/200344370namedcreatorÉtienneNeurdein/publisherJ.Kühn/1880-90date/explicitPublicdomain; Waran18creatorCC0native2023photo used only for blue/cream/ochrearchitectural tile color. Costumes/mannequins/exhibits/people/furnishings not modeled. Unknown engravedcourtyard/blogCC0/otherlicensedphotos not used. No external image, generatedbitmap or copiedphotographictexture.',
     'Original1867Feraud text-only measurements checked on native PDF/title and printedpp65/74/87:20x18m/8by7orangegallery,20x25m/10longfacearcades and12mpavedcourt; twolevels,2.5mmaxshafts,varied15-25cmdiameters,raisedsurface,centralKiosque/triplecolonnade/plainhighwalls/graycurvedtile. Courtyard centres/shortface repeats/roofplanes/pavilion footprint and room census inside the unchanged native boundary are inferred, not an archaeological or present-day measured survey. Historical5609m²site description includes a broader scope than native3771m²boundary; no unrelated parcels added.',
     'Complete exposed intrinsic forms include realcourt/arcadeopenings, variedstraight/octagonal/spiralmarblecolumns,balustrades/woodties/beams,cedar/grillebays,tilewainscot/originalunletteredmuralinterpretations and two gardenbasins/smallcourtvasque. Representative exterior repeats; 260historic/266storytotalcolumncensus includes rooms/dependencies and is not claimed exact. Hidden interiors/ceilings in rooms/exhibits, natural vegetation/soil/plaza/mosque/neighbors excluded.',
-    'Estimated interiorgalleryplateau3.8m/upper7.6m,roofeave11.4m/hiprises13.2m and lowfoundation-.4mare not surveyed elevations. Intrinsic enclosedcisterncover/courtdecks remain1.15mbelowgallery; they are construction inside the palace, not a surrounding terrain slab. Bookrecords raisedgalleries/cisterns and roughly15mfrontprofile; exact concealedsections,currentconservation/groundcontact remain unverified.',
-    'Independent180mcurrentTerrariumfield frozenbeforegeometry, not flattened/fitted. Nativeanchor is actualpalaceenvelopecentre; originalstorypoint lies on the externalapproach. Fixedsouthwestentrancedatum remainsapproximate; flatstageY-.58showsstructure ratherthan certifying hillsidefit. Arches/columns/balustrades/roofdetail simplifywithdistance while allthreecourtvoids persist.',
+    'Estimated interiorgalleryplateau3.8m/upper7.6m,roofeave11.4m/hiprises13.2m are not surveyed elevations. The foundation reaches 1.8 m below the entrance; its depth is an estimate. Intrinsic enclosedcisterncover/courtdecks remain1.15mbelowgallery; they are construction inside the palace, not a surrounding terrain slab. Bookrecords raisedgalleries/cisterns and roughly15mfrontprofile; exact concealedsections,currentconservation/groundcontact remain unverified.',
+    'The palace stands at 637.0 m on ground of its own: open elevation data hold the roofs of the old town and lie 1 to 9 m too high, so the height comes from satellite laser ground on the street west of the palace. The rise of the ground to the north and its fall to the east are estimates. The flat ground in the review pictures is a fixture. Arches, columns, balustrades and roof detail simplify with distance; all three courts stay open.',
   ],
 };

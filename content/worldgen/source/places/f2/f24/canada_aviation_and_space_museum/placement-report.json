@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.canada_aviation_and_space_museum",
-  "inputHash": "sha256:9823078cb33b8f2ca62c994edc92a2ccb454717d56682d2f49506dbd4f676f79",
-  "sourceHash": "sha256:c87c784e8be75435c4dc37b1ed2f57357b2e59c40eb7e5ada7a4dc8cac322f46",
-  "runtimeHash": "sha256:738ebce31daae75e1bf35475e026f2282655f2bbdad3c7a5edc75f60265eac2a",
-  "placementHash": "sha256:53c95cb1e709e7d214c712effa627a202329fc3cca3b33a594eef9330ba127c3",
+  "inputHash": "sha256:611020df3bb1e3399a50196cc0a85d566ce74f0dd5aac0f27736a50d8859647e",
+  "sourceHash": "sha256:c3cf0242af6618d091a7d4dcc7009611487d5440248153ef21fe6e0e34e5605c",
+  "runtimeHash": "sha256:0300b723f697bdb603c56fbb51a7190afaaa1380f2e383bf9d0ce037bf71ed14",
+  "placementHash": "sha256:123c2ce385b7402d5fab2654e06595dd8c65e92500390b4e90d7d3f6bf904b47",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "status": "passed",
@@ -21,17 +21,17 @@
     "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 57.39,
     "siteGrades": [],
-    "planM2": 27354,
+    "planM2": 27441,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.963,
+      "overlapIoU": 0.96,
       "modelOutsideMapped": 0.04,
       "centroidOffsetM": 1.1,
       "buildings": [
         {
           "osm": "way/68586489",
           "id": 35184440675321,
-          "areaM2": 16506,
+          "areaM2": 16514,
           "covered": 1
         },
         {
@@ -43,13 +43,13 @@
         {
           "osm": "way/482706853",
           "id": 35184854795685,
-          "areaM2": 2076,
+          "areaM2": 2070,
           "covered": 1
         },
         {
           "osm": "way/1284933642",
           "id": 35185657022474,
-          "areaM2": 473,
+          "areaM2": 472,
           "covered": 1
         }
       ]
@@ -72,25 +72,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.03,
-      "gapP95": -0.36,
-      "gapMax": 0.08,
-      "zeroMin": -2.99,
-      "zeroP50": 0.08,
+      "gapP50": -1.17,
+      "gapP95": -0.31,
+      "gapMax": 15.71,
+      "zeroMin": -3,
+      "zeroP50": 0.02,
       "zeroMax": 2.96,
-      "floatingRimShare": 0
+      "floatingRimShare": 0.05
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 57.5,
       "groundAtAnchor": 57,
-      "gapP50": -1.47,
-      "gapMax": -0.09,
+      "gapP50": -1.51,
+      "gapMax": 15.22,
       "zeroMin": -2.99,
-      "zeroP50": -0.03,
-      "zeroMax": 2.63,
-      "floatingRimShare": 0
+      "zeroP50": -0.12,
+      "zeroMax": 2.64,
+      "floatingRimShare": 0.04
     }
   },
-  "notes": "Checked again after the rebuild, the place itself is unchanged. All four parts lie on their mapped outlines: the triangular hall with the visitor wing (OSM way 68586489), the curved reserve hangar (15519914), the long service hangar (482706853) and the auditorium on the visitor wing (1284933642), with an overlap of 0.963 and the centre 1.1 m off. The window front of the hall faces south-east to the reserve hangar and the airfield, and the entrance terrace meets the mapped footway on the west side. The record replaces the four mapped blocks. The largest gap under a wall is 0.08 m on the planet terrain and none on the regional one. The ground rises by nearly 3 m from the north end of the reserve hangar to its south corner; the hangar floor is level, so that corner sits in the slope. A service road mapped as a tunnel (way 681300244) passes under the southern tip of the hall and is not drawn on the surface."
+  "notes": "Position unchanged; scope and note of the record were updated. Outline agreement 0.96, centre 1.1 m off, heading 61.2 degrees; ways 68586489, 15519914, 482706853 and 1284933642 are covered and no generic building stands inside. The window row faces the runway, the doors of the reserve hangar face the museum. 95 % of the rim ends at least 0.31 m in the ground; the rest, up to 15.7 m above it, is the open portals, the roof overhang and the leaning hangar corner, open by design. The mapped passage way/681300244 runs 13 m under the open southwest tip and is not drawn on the surface."
 }

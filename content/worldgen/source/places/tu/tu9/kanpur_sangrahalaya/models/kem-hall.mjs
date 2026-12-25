@@ -275,6 +275,7 @@ function endTower(out, xs, zs, faces, tier) {
     for (const y of [1.7, 7.5]) hooded(out, f, (u0 + u1) / 2, y, tier);
     if (tier === 2) for (const u of [u0, u1 - 0.32]) bar(out, 'pale', f, u, u + 0.32, 0, CORNICE - 0.14, 0, 0.07, wall);
   }
+  lid(out, 'pale', xs, zs, CORNICE - 0.02, wall);
   const [half, top] = [(xs[1] - xs[0]) / 2 - 0.25, 13.5];
   const at = [
     [cx - half, cx + half],
@@ -471,13 +472,15 @@ function hall(out, tier) {
   ]) {
     const f = s < 0 ? F.north(x) : F.south(x);
     const at = (z, y, d = 0) => f.P(s < 0 ? z : -z, y, d);
+    // From left to right as seen from outside.
+    const [left, right] = s < 0 ? [z0, z1] : [z1, z0];
     const line = [
-      [z0, low],
+      [left, low],
       [ridge, high],
-      [z1, low],
+      [right, low],
     ];
-    quad4(out, 'pale', at(z0, CORNICE), at(z1, CORNICE), at(z1, low), at(z0, low), wall);
-    tri(out, 'pale', at(z0, low), at(z1, low), at(ridge, high), wall);
+    quad4(out, 'pale', at(left, CORNICE), at(right, CORNICE), at(right, low), at(left, low), wall);
+    tri(out, 'pale', at(left, low), at(right, low), at(ridge, high), wall);
     for (let i = 1; i < 3; i++) {
       const [a, b] = [line[i - 1], line[i]];
       const up = 0.4;
@@ -567,6 +570,8 @@ function build(out, tier) {
     courses(out, side, tier);
     parapet(out, side[0], a, b, CORNICE, PARAPET, tier);
   });
+  // The front runs on for a short way past the south tower to the corner of the hall.
+  panel(out, 'pale', F.west(z1), SOUTH[0][1] - 0.05, x1, FOOT, CORNICE, 0, wall);
   // The other three sides; the wings and the east porch cover parts of the lower storey.
   const north = [F.north(x0), z0, z1];
   const south = [F.south(x1), -z1, -z0];

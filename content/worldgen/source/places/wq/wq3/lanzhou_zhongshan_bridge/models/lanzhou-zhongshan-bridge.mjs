@@ -23,14 +23,14 @@ export const surfaces = {
   deck: { slot: 'foundation', graph: 'concrete_plain', roughness: 0.93 },
   edge: { slot: 'trim', graph: 'metal_corrugated', roughness: 0.89 },
 };
-const iron = rgb('99a1a6'),
-  ironLight = rgb('adb4b8'),
-  ironDark = rgb('828a90'),
+const iron = rgb('767d81'),
+  ironLight = rgb('899094'),
+  ironDark = rgb('62696e'),
   road = rgb('8a8985'),
   walk = rgb('a39c92'),
   rail = rgb('b6bcc0'),
-  pier = rgb('a19a8c'),
-  pierDark = rgb('8b8578');
+  pier = rgb('b5ad9c'),
+  pierDark = rgb('9b9384');
 
 const LENGTH = 233.5,
   SPANS = 5,
@@ -161,12 +161,12 @@ function supports(out, rank) {
       [x - w, l],
     ];
     if (rank === 0) {
-      extrude(out, 'stone', ring(1.6, 5.1), FOOT, DECK - 1.05, pier, { top: false });
+      extrude(out, 'deck', ring(1.6, 5.1), FOOT, DECK - 1.05, pier, { top: false });
       continue;
     }
-    extrude(out, 'stone', ring(1.75, 5.2), FOOT, 1.6, pierDark);
-    extrude(out, 'stone', ring(1.5, 5), 1.6, DECK - 1.75, pier);
-    abox(out, 'stone', [x - 1.75, DECK - 1.75, -5.6], [x + 1.75, DECK - 1.05, 5.6], pier);
+    extrude(out, 'deck', ring(1.75, 5.2), FOOT, 1.6, pierDark);
+    extrude(out, 'deck', ring(1.5, 5), 1.6, DECK - 1.75, pier);
+    abox(out, 'deck', [x - 1.75, DECK - 1.75, -5.6], [x + 1.75, DECK - 1.05, 5.6], pier);
     if (rank === 2)
       for (const side of [-1, 1])
         for (const e of [-0.62, 0.62])

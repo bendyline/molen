@@ -21,7 +21,7 @@ const colors = {
   rock: rgb('999477'),
   crown: rgb('8a8b80'),
   metal: rgb('95a5aa'),
-  gate: rgb('4b6069'),
+  gate: rgb('7b2f35'),
   window: rgb('354f55'),
 };
 export const componentEvidence = [];
@@ -488,7 +488,7 @@ function intake(o, lod) {
       rgb('283d40'),
     );
     const c = at(u, D - 2.4, 0);
-    block(o, 'gate', [c[0], c[2]], I.U, I.V, 6, 2.6, I.top, I.top + 1.6);
+    block(o, 'crown', [c[0], c[2]], I.U, I.V, 6, 2.6, I.top, I.top + 1.6);
     if (lod) {
       const q = (a, y) => at(u + a, D - 2.4, y);
       beam(o, 'metal', q(-4, I.top + 5), q(4, I.top + 5), 0.3, 0.4, colors.metal);

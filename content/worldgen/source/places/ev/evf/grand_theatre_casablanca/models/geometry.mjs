@@ -269,24 +269,38 @@ const WING = [
 ];
 const WING_TOP = [30.6, 34, 33, 31.7, 32, 32.9, 31, 30.4, 30.4];
 const wingTop = (p) => WING_TOP[WING.indexOf(nearest(WING, p))];
-/** Block on the square south of the passage, with its lower southern step. */
+/** Block on the square south of the passage, with its lower southern step and a lower strip along the passage. */
 const SQUARE = [
-  [-1.5, 63.4],
-  [19.4, 71.3],
+  [-2.4, 65.3],
+  [18.2, 73.6],
   [21.4, 67.6],
   [25.1, 59.9],
   [30, 53.5],
-  [39.9, 46.6],
-  [27, 41],
-  [10, 34],
+  [36.3, 49.1],
+  [25.6, 44.4],
+  [8.6, 37.4],
 ];
-const squareTop = (p) =>
-  [31.4, 30.2, 30.1, 29.7, 29.3, 28.9, 30.2, 31.2][SQUARE.indexOf(nearest(SQUARE, p))];
+const SQUARE_TOP = [32, 31.4, 31.2, 30.9, 30.5, 30.2, 30.8, 31.8];
+const squareTop = (p) => SQUARE_TOP[SQUARE.indexOf(nearest(SQUARE, p))];
 const STEP = [
   [-3.7, 67.6],
   [16.8, 76.1],
-  [19.9, 70.4],
-  [-1, 62.4],
+  [18.2, 73.6],
+  [-2.4, 65.3],
+];
+const STRIP = [
+  [36.3, 49.1],
+  [39.9, 46.6],
+  [27, 41],
+  [10, 34],
+  [8.6, 37.4],
+  [25.6, 44.4],
+];
+const stripTop = (p) => [24.7, 22.4, 22.4, 22.4, 24.6, 24.6][STRIP.indexOf(nearest(STRIP, p))];
+/** Lower front before the passage and the northern block, from the left end to the right end. */
+const PORCH = [
+  [39.9, 46.6],
+  [54.1, 26.7],
 ];
 /** Curved volumes along the street and round the park side. */
 const CURVE_C = [
@@ -557,41 +571,74 @@ function screens(out, fine) {
   ];
   // short side above the street
   screen(out, [rear.at(37, 0, 0.5), foot, tip, rear.at(36.6, 33.4, 3.4)], [], [], fine);
-  // long side toward the square
+  // long side toward the square: windows and slits change sides from storey to storey
   screen(
     out,
     [[52.4, 0, 11.5], foot, tip, [53.6, 31.8, 11.5]],
     [
-      [0.12, 0.2, 0.07, 0.05],
-      [0.12, 0.38, 0.07, 0.05],
-      [0.12, 0.56, 0.07, 0.05],
-      [0.12, 0.74, 0.07, 0.05],
+      [0.24, 0.8, 0.075, 0.06],
+      [0.49, 0.555, 0.076, 0.066],
+      [0.25, 0.405, 0.076, 0.067],
+      [0.52, 0.234, 0.08, 0.053],
     ],
     [
-      [0.3, 0.2, 0.42, 0.045, 12],
-      [0.3, 0.38, 0.42, 0.045, 12],
-      [0.3, 0.56, 0.42, 0.045, 12],
-      [0.3, 0.74, 0.42, 0.045, 12],
+      [0.47, 0.81, -0.12, 0.04, 6],
+      [0.53, 0.405, -0.19, 0.04, 9],
+      [0.5, 0.234, -0.21, 0.05, 10],
     ],
     fine,
   );
-  // in front of the block on the square
+  // in front of the block on the square, narrower at the foot
   screen(
     out,
     [
-      [24.6, 0, 63],
-      [30.6, 0, 54.6],
-      [32.4, 26, 54.4],
-      [26.6, 26, 66.6],
+      [29.2, 0, 60.3],
+      [32, 0, 54.8],
+      [33.1, 26, 55.6],
+      [28.9, 26, 64.1],
     ],
-    [[0.16, 0.35, 0.12, 0.09]],
+    [[0.243, 0.504, 0.169, 0.085]],
     [
-      [0.3, 0.66, 0.5, 0.09, 12],
-      [0.36, 0.37, 0.42, 0.07, 10],
-      [0.3, 0.1, 0.5, 0.09, 12],
+      [0.27, 0.75, 0.59, 0.08, 14],
+      [0.475, 0.538, 0.345, 0.05, 9],
+      [0.315, 0.315, 0.65, 0.088, 14],
     ],
     fine,
   );
+}
+
+/** The lower front: storeys that bridge the passage, a white beam and a lattice above dark glazing. */
+function porch(out, level) {
+  const front = wallFrame(PORCH[1], PORCH[0]);
+  const from = (s, y, d) => front.at(front.l - s, y, d);
+  const plan = (s) => [0, 2].map((c) => from(s, 0, 0)[c]);
+  const band = (s0, s1, y0, y1, color) =>
+    panel(out, 'pane', front, front.l - s1, front.l - s0, y0, y1, 0.06, color);
+  const bridge = [PORCH[0], plan(7.4), [44, 40.1], [39.9, 38.3], [35.5, 44.7]];
+  volume(out, [plan(7.4), PORCH[1], [50.5, 23.9], [49.1, 28.3], [44, 40.1]], 21, { fine: false });
+  volume(out, bridge, 21, { fine: false, floor: 11.7 });
+  cap(out, 'plaster', bridge, 11.7, -1, WHITE);
+  band(0.3, front.l - 0.3, 12.2, 17, HOLE);
+  if (level) band(0.3, front.l - 0.3, 17.6, 20, HOLE);
+  if (!level) return;
+  for (const [s0, s1] of [
+    [10.3, 12.8],
+    [21.8, 24.1],
+  ])
+    band(s0, s1, 0.4, 11.2, HOLE);
+  bar(out, 'plaster', from(3, 19.75, 0.6), from(front.l, 19.75, 0.6), 0.7, 0.5, WHITE);
+  for (const y of [11.9, 17.3])
+    bar(out, 'plaster', from(0.1, y, 0.2), from(front.l, y, 0.2), 0.4, 0.45, WHITE);
+  for (const s of [6.3, 21.4])
+    bar(out, 'plaster', from(s, -1, 0.5), from(s, 11.8, 0.5), 0.55, 0.55, WHITE);
+  if (level < 2) return;
+  const [bays, wide] = [8, (front.l - 3.9) / 8];
+  for (let k = 0; k <= bays; k++) {
+    const s = 3.6 + k * wide;
+    bar(out, 'plaster', from(s, 17.4, 0.45), from(s, 19.6, 0.45), 0.3, 0.3, WHITE);
+    if (k < bays)
+      bar(out, 'plaster', from(s, 19.3, 0.45), from(s + wide * 0.8, 17.5, 0.45), 0.24, 0.24, WHITE);
+  }
 }
 
 /** Small scattered windows in the white walls; [metres along, height]. */
@@ -695,8 +742,8 @@ function passage(out, level) {
       [27, 41],
       [39.9, 46.6],
     ],
-    22.4,
-    1.2,
+    21,
+    1,
   );
   slab(
     [
@@ -712,25 +759,8 @@ function passage(out, level) {
     1,
   );
   if (level < 1) return;
-  // the frame of the great door on the square
-  const gate = wallFrame(SOUTH_SIDE[0], NORTH_SIDE[0]);
-  for (const y of [18, 21.4])
-    bar(out, 'plaster', gate.at(0.2, y, -0.6), gate.at(gate.l - 0.2, y, -0.6), 0.5, 0.5, WHITE);
-  if (level > 1)
-    for (let k = 0; k < 5; k++)
-      bar(
-        out,
-        'plaster',
-        gate.at(0.3 + (k * (gate.l - 0.6)) / 5, k % 2 ? 21.2 : 18.2, -0.6),
-        gate.at(0.3 + ((k + 1) * (gate.l - 0.6)) / 5, k % 2 ? 18.2 : 21.2, -0.6),
-        0.22,
-        0.22,
-        WHITE,
-      );
-  for (const s of [0.35, gate.l - 0.35])
-    bar(out, 'plaster', gate.at(s, -1, -0.6), gate.at(s, 21.2, -0.6), 0.6, 0.6, WHITE);
-  piers(out, NORTH_SIDE.slice(0, 4), 1, 20.8, level > 1 ? 6 : 2);
-  piers(out, SOUTH_SIDE.slice(0, 4), -1, 20.8, level > 1 ? 6 : 2);
+  piers(out, NORTH_SIDE.slice(0, 4), 1, 19.8, level > 1 ? 6 : 2);
+  piers(out, SOUTH_SIDE.slice(0, 4), -1, 19.8, level > 1 ? 6 : 2);
   piers(out, NORTH_SIDE.slice(4), 1, 15.2, level > 1 ? 6 : 2);
   piers(out, SOUTH_SIDE.slice(3), -1, 15.2, level > 1 ? 6 : 2);
 }
@@ -740,7 +770,9 @@ function build(out, level) {
   const steps = [2, 3, 8][level];
   volume(out, WING, wingTop, { fine });
   volume(out, SQUARE, squareTop, { fine });
-  volume(out, STEP, 21.4, { fine });
+  volume(out, STEP, 21, { fine });
+  volume(out, STRIP, stripTop, { fine });
+  porch(out, level);
   volume(out, rounded(CURVE_C, { 0: 4, 1: 4 }, steps), 26.4, { fine });
   volume(out, rounded(CURVE_A, { 0: 0.8 }, 2), 19.5, { fine });
   volume(out, rounded(HALL, { 3: 9, 4: 7, 5: 6 }, steps), 25, { fine, floor: 14 });
@@ -762,39 +794,64 @@ function build(out, level) {
   if (!level) return;
   officeGrid(out, fine);
   screens(out, fine);
-  // the band round the top of the block on the square
+  // the block on the square: a band round its southern end, a shadow gap below the roof edge
   const end = wallFrame(SQUARE[1], SQUARE[0]);
-  if (fine) box2(out, end, 0.4, end.l - 0.4, 26.4, 30, 0.9);
-  // two rows on the block on the square, read from the photographs; metres from the southern corner
+  if (fine) box2(out, end, 0.4, end.l - 0.4, 26.6, 30.6, 1.1);
+  const under = (i, drop) => SQUARE_TOP[i] - drop;
+  for (let i = 1; i < 5; i++) {
+    const edge = wallFrame(SQUARE[i + 1], SQUARE[i]);
+    const [s0, s1] = [i === 4 ? 1.2 : 0, edge.l];
+    face(
+      out,
+      'plaster',
+      [
+        edge.at(s0, under(i + 1, 1.8 - (i + 1) * 0.07), 0.05),
+        edge.at(s1, under(i, 1.8 - i * 0.07), 0.05),
+        edge.at(s1, under(i, 0.2), 0.05),
+        edge.at(i === 4 ? 0.2 : 0, under(i + 1, 0.2), 0.05),
+      ],
+      [edge.n[0], 0, edge.n[1]],
+      SHADE,
+    );
+  }
+  // openings beside the leaning screen and the dark joint to the strip along the passage
+  const beside = wallFrame(SQUARE[5], SQUARE[4]);
+  for (const [s, w, y, h] of [
+    [0.3, 1.25, 8.6, 1.5],
+    [6.6, 0.4, 19.5, 1.4],
+  ])
+    panel(out, 'pane', beside, beside.l - s - w, beside.l - s, y, y + h, 0.05, HOLE);
+  const joint = wallFrame(STRIP[1], STRIP[0]);
+  panel(out, 'pane', joint, joint.l - 0.6, joint.l - 0.05, 12.7, 24.2, 0.05, HOLE);
+  // small windows, read from the photographs; metres from the southern corner, height of the middle
   const rows = [
-    [4.9, 15.2],
-    [4.2, 10.7],
-    [7.5, 16.5],
-    [8.7, 14.5],
-    [6.6, 10],
-    [11, 15.1],
-    [12.5, 14.8],
-    [14.7, 15.3],
-    [9.9, 10],
-    [12.9, 10.7],
-    [14.5, 10.2],
-    [15.7, 9.8],
+    [4.5, 16.3],
+    [7, 17.5],
+    [8.2, 15.8],
+    [10.4, 16.4],
+    [12, 16.2],
+    [14.1, 16.8],
+    [4, 11.9],
+    [6.3, 11.3],
+    [6.7, 8.3],
+    [9.2, 11.4],
+    [12.5, 12.3],
+    [14, 11.8],
+    [15.2, 11.5],
   ];
-  for (const [a, b] of [
-    [STEP[1], SQUARE[2]],
-    [SQUARE[2], SQUARE[3]],
+  const first = Math.hypot(SQUARE[2][0] - STEP[1][0], SQUARE[2][1] - STEP[1][1]);
+  for (const [a, b, before] of [
+    [STEP[1], SQUARE[2], 0],
+    [SQUARE[2], SQUARE[3], first],
   ]) {
-    const [l, before] = [
-      Math.hypot(b[0] - a[0], b[1] - a[1]),
-      a === STEP[1] ? 0 : Math.hypot(a[0] - STEP[1][0], a[1] - STEP[1][1]),
-    ];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
     scattered(
       out,
       b,
       a,
       rows
         .filter(([u]) => u >= before && u < before + l)
-        .map(([u, y]) => [l - (u - before) - 0.55, y]),
+        .map(([u, y]) => [l - (u - before) - 0.27, y - 0.4]),
     );
   }
   scattered(out, WEST[3], WEST[2], [

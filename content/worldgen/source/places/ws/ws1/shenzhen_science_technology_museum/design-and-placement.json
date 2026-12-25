@@ -3,13 +3,10 @@
   "wikidataId": "Q134578940",
   "way": 1455699525,
   "module": "science-museum.mjs",
-  "anchor": [
-    113.9390273,
-    22.7748564
-  ],
+  "anchor": [113.9390273, 22.7748564],
   "heading": -2.145,
   "headingBasis": "The long shell axis and park-facing aperture use the aligned base relation and five upper building parts. Local +Z faces west-northwest toward the park and local +X faces southwest.",
-  "brief": "A sweeping silver and blue-gray shell opens into deep stepped terraces, a dark glazed atrium and a recessed roof skylight.",
+  "brief": "A dark steel shell, closed and rounded toward the city, opens in the west into two wings of stepped, planted terraces with a tall recessed glass wall between them. Long lens-shaped window bands with a scatter of blue plates cut the shell.",
   "facts": {
     "heightMeters": 57,
     "widthMeters": 112,
@@ -17,70 +14,39 @@
     "opened": 2025
   },
   "limits": [
-    "Exact mapped upper contours, with reconstructed lower tiers inside the base outline. West deck depths, band spacing and ground entrances are approximate.",
-    "The named grounds, independently mapped park annex, station and viaduct retain their base geometry. Only the occupied museum shell is in the proposed cutout."
+    "The six contours come from OpenStreetMap. The heights of the terraces and window bands are read from perspective in photographs and are good to about 2 m; only the total height of 57 m is published.",
+    "The roof is known only from its mapped contours and skylight; no openly licensed aerial view was found.",
+    "Facade plates, window bands and planters are drawn larger and fewer than in reality. The plaza steps, white ramps and the separately mapped park annex, station and passage are not part of the model."
   ],
   "cameras": [
     {
       "name": "park-terraces",
-      "position": [
-        115,
-        75,
-        180
-      ],
-      "lookAt": [
-        0,
-        20,
-        -3
-      ],
+      "position": [115, 75, 180],
+      "lookAt": [0, 20, -3],
       "fov": 48
     },
     {
       "name": "city-shell",
-      "position": [
-        98,
-        62,
-        -195
-      ],
-      "lookAt": [
-        0,
-        19,
-        -8
-      ],
+      "position": [98, 62, -195],
+      "lookAt": [0, 19, -8],
       "fov": 45
     },
     {
       "name": "terrace-roof",
-      "position": [
-        -131,
-        142,
-        109
-      ],
-      "lookAt": [
-        0,
-        22,
-        -9
-      ],
+      "position": [-131, 142, 109],
+      "lookAt": [0, 22, -9],
       "fov": 48
     },
     {
       "name": "park-walk",
-      "position": [
-        2,
-        8,
-        129
-      ],
-      "lookAt": [
-        0,
-        24,
-        18
-      ],
+      "position": [2, 8, 129],
+      "lookAt": [0, 24, 18],
       "fov": 53
     }
   ],
   "terrain": {
     "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/15/26754/14254.png",
-    "datum": "A shared terrain reference at the mapped building origin seats the below-grade footing."
+    "datum": "Sea level. A site grade makes the plaza level at 15 m; the model zero stands on it."
   },
   "mapSource": "https://www.openstreetmap.org/relation/19390442",
   "state": "draft"

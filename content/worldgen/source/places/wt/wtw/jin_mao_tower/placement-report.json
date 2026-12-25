@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.jin_mao_tower",
-  "inputHash": "sha256:d5232ae027d7be47b743c8b4eb62e33c0b94c7e6ab3d21b0356fd4f7af6282a9",
-  "placementHash": "sha256:7b1a9aad98636e685ab6b580ce74195be14a071ce8b6f3c75fcb9b66b4c240fa",
+  "inputHash": "sha256:c847245100d6487db3ad27fb38af3c71cd92ff2fbab21b3b656baf3c0c833bb6",
+  "sourceHash": "sha256:9a6c49505e9c994b277c93398855bdbd12ee6e3af1f864b08ad6597022547627",
+  "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+  "placementHash": "sha256:21ebcb43287245f628b8f2b45237a881981113a36c174d7ad8b5312a8d98264d",
   "entry": {
     "id": "jin.mao.tower",
     "title": "Jin Mao Tower",
@@ -12,32 +14,143 @@
       31.237249826
     ],
     "heading": 0.803479888551,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 2.95,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q80813",
       "maxDistance": 80
     },
     "replaceFootprint": true,
-    "terrainReference": {
-      "anchor": [
-        121.50200653840415,
-        31.2367509331849
-      ],
-      "modelHeight": 0,
-      "basis": "Approximate off-footprint PMTiles ground contact; coarse urban elevation may include building imprint."
-    },
     "minLevel": 11,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/376075961",
-    "note": "One inspected architect exterior picture confirms the silver pagoda form, repeated setbacks, horizontal courses, corner ribs and stepped crown. Preserve original420.5m height, twelve authored occupied setback zones and eight crown stages. Retain the existing exact-QID star-shaped ground envelope and signed eightfold axes; standard viewer PMTiles confirms the Lujiazui tower/road context. Off-footprint PMTiles[0,80]12.9977m sets approximate terrain contact; center17.5403m is coarse. Raw terrain remains separate from bounded local preview contacts. Exact setback elevations, crown widths, stainless finishes, rib sections, glazing schedule and thresholds remain approximations; separate attached exhibition/retail podium excluded. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "Plan, position and turn follow the mapped outline (way 376075961): the notched street storey, the closed link to the podium in the west, and the three entrance roofs in the north, east and south, which are open underneath, so that the mapped drives (ways 164957799, 961638143, 961638127 and 961638128) run under them. The exhibition and retail podium in the west is not part of the model and stays as mapped. Setback heights, crown widths, rib sections, glazing, the piers and the rise of the entrance roofs are approximations from open photographs. Height 2.95 m: 5 cm below the level of the site grade \"Shanghai Tower, Jin Mao Tower and World Financial Center, Century Avenue to Dongchang Road\" under the tower, taken from laser heights of the streets and open ground around it (ICESat-2: 1.8 to 3.7 m). The elevation data stand about 9 m too high here."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval.",
-  "reviewCameraOnlyRebinding": {
-    "previousInputHash": "sha256:928dd2ea2163d0a61b6244c3ab0b1828ab64e52a2a2fd4a42eec3924ad6562c7",
-    "previousReviewInputHash": "sha256:54e32fb728f6b86989a12b8d80367e1b89ba7fb48da92a2ab7f5981c0eec41d3",
-    "inputHash": "sha256:d5232ae027d7be47b743c8b4eb62e33c0b94c7e6ab3d21b0356fd4f7af6282a9",
-    "reason": "Only review-camera identifiers were normalized to hyphens and the synthetic Earth-context camera scale was increased to frame the whole tower. All six GLBs, shared-material bindings, portable scene/cameras and geographic placement remain unchanged. Previously inspected portable/shared/map evidence is retained, not relabeled as fresh renders."
-  }
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "jin.mao.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "jin.mao.tower",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 46,
+    "baseElevation": 2.95,
+    "groundAtAnchor": 3,
+    "siteGrades": [
+      "Shanghai Tower, Jin Mao Tower and World Financial Center, Century Avenue to Dongchang Road"
+    ],
+    "planM2": 4386,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/376075961",
+          "id": 35184748164793,
+          "areaM2": 4295,
+          "covered": 1
+        },
+        {
+          "osm": "way/188377486",
+          "id": 35184560466318,
+          "areaM2": 3192,
+          "covered": 1
+        },
+        {
+          "osm": "way/376016310",
+          "id": 35184748105142,
+          "areaM2": 1806,
+          "covered": 1
+        },
+        {
+          "osm": "way/167061956",
+          "id": 35184539150788,
+          "areaM2": 303,
+          "covered": 1
+        },
+        {
+          "osm": "way/167061957",
+          "id": 35184539150789,
+          "areaM2": 302,
+          "covered": 1
+        },
+        {
+          "osm": "way/167061961",
+          "id": 35184539150793,
+          "areaM2": 290,
+          "covered": 1
+        },
+        {
+          "osm": "way/524263611",
+          "id": 35184896352443,
+          "areaM2": 210,
+          "covered": 1
+        },
+        {
+          "osm": "way/376016312",
+          "id": 35184748105144,
+          "areaM2": 5,
+          "covered": 1
+        },
+        {
+          "osm": "way/167061959",
+          "id": 35184539150791,
+          "areaM2": 6122,
+          "covered": 0
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184412868410,
+        "osm": "way/40779578",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 4
+      },
+      {
+        "id": 35184537046631,
+        "osm": "way/164957799",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 59
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -0.05,
+      "gapP95": 10.19,
+      "gapMax": 11.17,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0.24
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 2.95,
+      "groundAtAnchor": 3,
+      "gapP50": -0.05,
+      "gapMax": 11.17,
+      "zeroMin": -0.05,
+      "zeroP50": -0.05,
+      "zeroMax": -0.05,
+      "floatingRimShare": 0.24
+    }
+  },
+  "notes": "The plan lies on the mapped outline (way 376075961) with an overlap of 0.98 and the same turn. The drives that kept this placement open (59 m of way 164957799 inside the outline, ways 961638143, 961638127 and 961638128 in the present map) now run in the open under the entrance roofs. Their center lines pass the piers at 3.3 m or more, and in the east and south they stay 9 and 11 m away from the glass. The mapped loop in the north comes closer than it can in reality: its center line touches the north glass wall and lies up to 0.4 m behind it for 5 m, which is within the accuracy of a circle traced in the map, so there the road surface ends at the wall. The site grade shared with Shanghai Tower and the World Financial Center is level at 3.0 m here on both terrains, from laser heights of the streets around it, and the model zero has the fixed height 2.95 m, so the whole ground line and the feet of the piers lie 5 cm in the ground. The 24 % of the edge counted as floating is the open edge of the three vaults, 7.7 to 11.2 m up; before the porches were opened nothing was counted there."
 }

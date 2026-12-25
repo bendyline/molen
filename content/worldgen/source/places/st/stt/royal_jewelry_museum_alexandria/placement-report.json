@@ -1,0 +1,85 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.royal_jewelry_museum_alexandria",
+  "inputHash": "sha256:0a2a9154bfeab095eee7eca60cec21973f124d35d1202db704ef0f873f6e7055",
+  "sourceHash": "sha256:80e2eb89474919fd17a89fc17956af017e9e5a521dd873888625867b81f4d94e",
+  "runtimeHash": "sha256:13f4e45c054bfaba5059e7f43f42126cc21b0af97c2774aa2b17a23fc9676e22",
+  "placementHash": "sha256:7fd7ba0c1c8b83515d88c47ec18974b89f9a96789b7b4b9605552fb313468e2a",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "alexandria.royal.jewelry.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "alexandria.royal.jewelry.museum",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 44,
+    "baseElevation": 5.78,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 5.02,
+    "siteGrades": [],
+    "planM2": 966,
+    "footprint": {
+      "mappedIdentity": "way/1008645834",
+      "overlapIoU": 0.811,
+      "modelOutsideMapped": 0.19,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "way/1008645834",
+          "id": 35185380734666,
+          "areaM2": 783,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185039503363,
+        "osm": "way/667414531",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 7
+      },
+      {
+        "id": 35185114023521,
+        "osm": "way/741934689",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 18
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.96,
+      "gapP95": -0.66,
+      "gapMax": -0.66,
+      "zeroMin": -0.95,
+      "zeroP50": 0.44,
+      "zeroMax": 1.74,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 5.89,
+      "groundAtAnchor": 5.59,
+      "gapP50": -2.25,
+      "gapMax": -0.61,
+      "zeroMin": -1.51,
+      "zeroP50": 0.15,
+      "zeroMax": 1.79,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model lies on the outline of way 1008645834 with an overlap of 0.81, where the wide eaves make up the difference; the cutout follows this outline and removes this building and nothing else. The mapped garden steps lead to the round portico, and the gallery runs off to the right of the front as in the photograph. The mapped covered path passes under the carriage porch; no road is removed. The ground falls by about 2 m toward the pavilion, whose base reaches below it."
+}

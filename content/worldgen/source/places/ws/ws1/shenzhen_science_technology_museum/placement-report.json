@@ -1,0 +1,109 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.shenzhen_science_technology_museum",
+  "inputHash": "sha256:0d105403adbe33f23c8ededf68917168211a3ffce20aef32fea1873b46c52327",
+  "sourceHash": "sha256:416247325f1b069f2b0b2f1b2dffb7f138523c30898213a563bdddb1b73ea383",
+  "runtimeHash": "sha256:8a82315deceebf2725e10e535e7249b2710562d98bd355db5b3ff56d352052dd",
+  "placementHash": "sha256:530c2f4fe1498b56aa8ed2b0a615646e0cf4c0dbbb71955f08a8e778f6d2b3bb",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "shenzhen.science.technology.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "shenzhen.science.technology.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -122.9,
+    "baseElevation": 15,
+    "groundAtAnchor": 15,
+    "siteGrades": [
+      "Shenzhen Science & Technology Museum plaza, Guangming"
+    ],
+    "planM2": 18192,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.98,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/1417137834",
+          "id": 35185789226666,
+          "areaM2": 17044,
+          "covered": 1
+        },
+        {
+          "osm": "relation/19390442",
+          "id": 52776577523690,
+          "areaM2": 17071,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/1417137833",
+          "id": 35185789226665,
+          "areaM2": 15956,
+          "covered": 1
+        },
+        {
+          "osm": "way/1417137832",
+          "id": 35185789226664,
+          "areaM2": 14794,
+          "covered": 1
+        },
+        {
+          "osm": "way/1417137831",
+          "id": 35185789226663,
+          "areaM2": 13039,
+          "covered": 1
+        },
+        {
+          "osm": "way/1417137830",
+          "id": 35185789226662,
+          "areaM2": 10713,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35185827788362,
+        "osm": "way/1455699530",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 68
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": 5.1,
+      "gapP95": 8.27,
+      "gapMax": 36.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.83
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15,
+      "groundAtAnchor": 15,
+      "gapP50": 5.1,
+      "gapMax": 36.6,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.83
+    }
+  },
+  "notes": "The plan covers the mapped outline with an overlap of 0.98 and middles 0.3 m apart. All six nested mapped parts are removed and no other building is touched. The terrain data is older than the building and fell by 6 m inside the outline; the new site grade makes the level plaza of the photographs at 15 m, on which the whole foot stands."
+}

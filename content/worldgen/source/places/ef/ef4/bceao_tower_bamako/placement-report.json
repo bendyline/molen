@@ -4,12 +4,12 @@
   "inputHash": "sha256:df86bd4841e0f8437aa935eb76674b11a2c70b4855204045021fa0bb538b228e",
   "sourceHash": "sha256:099cd543369ba7bfdf3cc7b6ccc99968771fee70bb65fe470fef76c7958c1b47",
   "runtimeHash": "sha256:d4d7497758a99bd5093eb6a62d0044835aa5d1beb2f2d10417ea6303cf81d66e",
-  "placementHash": "sha256:7ae12a4551137c0243b173c93328870e2f524b5c11f0f0634ccb4181860a2207",
+  "placementHash": "sha256:5d05e010d6a24ecf246973dfe2889156d68f4ddbc5f598598f9bbbadf901bf85",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "bceao.tower.bamako",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,8 +18,10 @@
     "datum": "sea-level",
     "heading": 32.5,
     "baseElevation": 324.5,
-    "groundAtAnchor": 332.48,
-    "siteGrades": [],
+    "groundAtAnchor": 324.5,
+    "siteGrades": [
+      "BCEAO Tower, false hill under the tower, Bamako"
+    ],
     "planM2": 7406,
     "footprint": {
       "mappedIdentity": "way/91360356",
@@ -45,25 +47,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -9.39,
-      "gapP95": -5.03,
-      "gapMax": -4.85,
-      "zeroMin": -12.81,
-      "zeroP50": -6.39,
-      "zeroMax": -1.85,
+      "gapP50": -3,
+      "gapP95": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 324.5,
-      "groundAtAnchor": 331.2,
-      "gapP50": -8.52,
-      "gapMax": -3.85,
-      "zeroMin": -12.83,
-      "zeroP50": -5.52,
-      "zeroMax": -0.85,
+      "groundAtAnchor": 324.5,
+      "gapP50": -3,
+      "gapMax": -3,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
       "floatingRimShare": 0
     }
   },
-  "notes": "Needs a site grade. The outline agrees with the mapped building (overlap 0.97, middle 1 m off), no road crosses it and no generic building is left inside. The open terrain has a false hill under the tower: 332 m at the anchor and up to 337 m at its peak, while the streets on the west, north and east sides lie at about 323 to 325.5 m. The base stands at 324.5 m, so the podium is buried by 2 to 13 m until the ground under it, about 87 by 107 m, is graded to 324.5 m."
+  "notes": "The outline agrees with the mapped building (overlap 0.97, middle 1 m off), the front looks to the forecourt and the river road, no road crosses it and no generic building is left inside. The false hill under the tower is gone: a site grade lays the plot at 324.5 m on both terrains, the level of the streets to the north, west and east. The ground now meets the podium at its own zero all round, and the foundation reaches 3 m deeper. Toward the river the lawn falls evenly to the road at about 322 m; the streets round the plot moved by less than 1 m on the planet terrain."
 }

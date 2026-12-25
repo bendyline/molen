@@ -1,9 +1,7 @@
 # Kanakakkunnu Palace
 
-Low red walls and cream stone trim frame a long tiled hall with a rounded end. The white-stone entrance portico and stepped hilltop threshold articulate the opposite approach.
+The palace on its hill in Thiruvananthapuram: two deep red halls with round south ends, steep tiled roofs behind a pierced parapet, a white hall with verandahs and a pedimented porch, and a slim turret with a red cone.
 
-The apsidal footprint is documented. Modeled dimensions, annex angle and slope are exterior estimates.
+Plan and position follow OpenStreetMap, the elevations follow open photographs of 2008 to 2015. Sources and estimates: [open review](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/t9/t9w/kanakakunnu_palace_thiruvananthapuram/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/t9/t9w/kanakakunnu_palace_thiruvananthapuram/models/generate.mjs`.

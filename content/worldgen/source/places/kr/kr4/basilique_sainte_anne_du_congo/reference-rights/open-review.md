@@ -16,3 +16,13 @@
 - Local press reports a height of 80 m. In the photograph the spire is only as high again as the front gable and tower below it, so the model keeps about 51 m.
 - Three CC0 photographs of 2024 show the front with a white pattern, the others of 2022 and 2023 bare stone. The model shows the stone.
 - The apse is not on any open photograph. It repeats the bays of the side lobes on the mapped outline.
+
+## Ground heights
+
+| Source | Author and licence | Read | Facts taken |
+| --- | --- | --- | --- |
+| [GEDTM30](https://doi.org/10.5281/zenodo.15645631) | OpenGeoHub and others, CC BY 4.0 | 2026-12-25 | 283 to 284 m under the church and on the avenue beside it, 277 m at the sports ground in the south-east. |
+| [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), pass of 2023-12-13, through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) | T. A. Neumann and others, NASA; free to use without restriction, citation asked | 2026-12-25 | On the streets 200 to 320 m west of the church about 1.5 m less than GEDTM30. |
+| [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) | NGA, public domain | 2026-12-25 | Turns the laser heights into heights above the sea. |
+
+The site grade "Basilique Sainte-Anne-du-Congo, church terrace and forecourt" lays church and terrace level at 284.0 m in place of 286 to 288.5 m; the model zero stands at 284.1 m. An estimate, not surveyed ground.

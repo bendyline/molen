@@ -94,7 +94,8 @@ it('keeps an open west court, actual recessed entrance and vertical upper lanter
   ]) {
     const { g, triangles: ts } = decode(await readFile(path)),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    // The granite base goes on under zero, because the block falls to the west.
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(-2);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeCloseTo(241.4016, 3);
     expect(nearest(ts, [-15, 300, 0], [0, -1, 0]), `${path} west light court has no roof`).toBe(
       Infinity,

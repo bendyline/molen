@@ -105,7 +105,8 @@ function crystal(points) {
         if (side.some((v) => v > 0.02) && side.some((v) => v < -0.02)) continue;
         if (side.some((v) => v > 0.02)) n = [-n[0], -n[1], -n[2]];
         const on = points.filter((_, q) => Math.abs(side[q]) <= 0.02);
-        if (faces.some((f) => dot(f.n, n) > 0.9999 && Math.abs(dot(n, sub(points[i], f.ring[0]))) < 0.05)) continue;
+        // The same face again. A neighbor that only bends away by a little is a face of its own.
+        if (faces.some((f) => [i, j, k].every((q) => f.on.includes(points[q])))) continue;
         // Walk around the corners by gift wrapping, counter-clockwise as seen from outside.
         const ring = [on[0]];
         for (const p of on) if (p[0] < ring[0][0] || (p[0] === ring[0][0] && (p[1] < ring[0][1] || (p[1] === ring[0][1] && p[2] < ring[0][2])))) ring[0] = p;
@@ -121,7 +122,7 @@ function crystal(points) {
           if (next === ring[0] || ring.length > on.length) break;
           ring.push(next);
         }
-        faces.push({ n, ring });
+        faces.push({ n, ring, on });
       }
   return faces;
 }
@@ -176,6 +177,15 @@ function build(out, d) {
       return [x, y, z].map((v, k) => v + front.n[k] * 0.06);
     };
     face(out, 'glass', [q(-27, 0), q(-15, 0), q(-15, 3.4), q(-27, 3.4)], front.n, entry);
+    // The wall bends back behind the north half of the glazing: close its end and its top against it.
+    const sides = crystal(CRYSTALS[1].points).filter((f) => f.n[0] > 0.1);
+    const w = (z, y) => [Math.min(...sides.map(({ n, ring: [o] }) => o[0] - (n[1] * (y - o[1]) + n[2] * (z - o[2])) / n[0])), y, z];
+    face(out, 'glass', [q(-27, 0), q(-27, 3.4), w(-27, 3.4)], [0, 0, -1], entry);
+    face(out, 'glass', [q(-27, 0), w(-27, 3.4), w(-27, 0)], [0, 0, -1], entry);
+    for (let z = -27; z < -15; z += 3) {
+      face(out, 'glass', [q(z, 3.4), q(z + 3, 3.4), w(z + 3, 3.4)], [0, 1, 0], entry);
+      face(out, 'glass', [q(z, 3.4), w(z + 3, 3.4), w(z, 3.4)], [0, 1, 0], entry);
+    }
   }
   // Glass footbridge to the older building across the avenue, on its mapped outline.
   const left = [[-20.6, -51], [-24.4, -68.2], [-28.4, -83.3]];
@@ -188,6 +198,8 @@ function build(out, d) {
     face(out, 'roof', [P(a, 10), P(b, 10), P(c, 10), P(e, 10)], [0, 1, 0], roof);
     face(out, 'titanium', [P(a, 6), P(b, 6), P(c, 6), P(e, 6)], [0, -1, 0], wallShade);
   }
+  const [s, t] = [left[0], right[0]];
+  face(out, 'glass', [[s[0], 6, s[1]], [t[0], 6, t[1]], [t[0], 10, t[1]], [s[0], 10, s[1]]], [0, 0, 1], bridge);
   face(out, 'glass', [[...left[2]], [...right[2]]].flatMap(([x, z], i) => (i ? [[x, 10, z], [x, 6, z]] : [[x, 6, z], [x, 10, z]])), [0, 0, -1], bridge);
 }
 

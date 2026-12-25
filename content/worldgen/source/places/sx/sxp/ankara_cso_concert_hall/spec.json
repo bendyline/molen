@@ -9,42 +9,47 @@
     "longitude": 32.85062,
     "latitude": 39.93298
   },
-  "visualBrief": "Two ivory concert shells, a larger egg-shaped hall and a smaller spherical Blue Hall, joined by a steeply tapered glass foyer.",
+  "visualBrief": "Tall green glass slope between two triangular concrete walls. An egg-shaped hall in pale metal scales grows out of its north-west wall, a smaller round hall with a dark gallery out of its south-east wall. Both stand in a sunken pool, with a long bridge on splayed legs to the entrance and a leaning white wedge building with round windows on each side.",
   "size": [
-    103.59416580200195,
-    18.26925614476204,
-    87.27499771118164
+    209.0999984741211,
+    44.39999961853027,
+    163.9499969482422
   ],
   "actualBounds": {
     "min": [
-      -38.09707260131836,
-      -0.27000001072883606,
-      -44.17499923706055
+      -124.5999984741211,
+      -9.600000381469727,
+      -77.94999694824219
     ],
     "max": [
-      65.4970932006836,
-      17.999256134033203,
-      43.099998474121094
+      84.5,
+      34.79999923706055,
+      86
     ]
   },
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z along the foyer’s northeast citadel sightline",
-    "origin": "Building center at assumed grade"
+    "front": "+Z over the entrance bridge to the south-west, +X to the round hall",
+    "origin": "Representative point of the glass foyer, at the level of the entrance bridge"
   },
   "sourceFacts": [
-    "The dome fabricator gives 57 by 43 m plan axes and 31 m structural height, including 13 m below grade, for the main hall. It gives 29 m across at floor and 24 m total height for the smaller shell.",
-    "The government operator identifies the 2,023-seat modern main hall, 512-seat Blue Hall and a separate historical hall. The engineer identifies the triangular glass prism as their public link."
+    "The dome supplier gives 57 by 43 m and 31 m total height, 13 m of it below grade, for the large hall, and 29 m across and 24 m total height for the small one.",
+    "The operator names a main hall with 2,023 seats, a Blue Hall with 512 seats and a separate historical hall."
   ],
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.concrete_boardformed",
       "slot": "wall",
       "uv": "repeats"
     },
     {
       "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -52,82 +57,160 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://mapcarta.com/W879793992",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_12.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_13.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_14.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_16.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_45.jpg",
+    "https://commons.wikimedia.org/wiki/File:CSO_Ada_Ankara,_Ankara_(24.03.2023)_50.jpg",
+    "https://www.openstreetmap.org/way/879793992",
     "https://www.openstreetmap.org/way/879793989",
     "https://www.openstreetmap.org/way/879793990",
     "https://www.openstreetmap.org/way/879793991",
     "https://www.openstreetmap.org/way/1272362463",
-    "https://mapcarta.com/N3058034430",
-    "https://mapcarta.com/W880861580",
-    "https://cso.ktb.gov.tr/EN-340039/campus.html",
-    "https://www.uygurarchitects.com/site/en/projects/cso",
+    "https://www.openstreetmap.org/way/1272362459",
+    "https://www.openstreetmap.org/way/1272362460",
+    "https://www.openstreetmap.org/way/419271054",
+    "https://www.openstreetmap.org/way/419271081",
     "https://monolithicdome.com/presidential-symphony-orchestra-concert-hall",
-    "https://www.aa.com.tr/tr/kultur/baskentin-kultur-adasi-fpv-dronla-goruntulendi/2879895",
-    "https://mapcarta.com/W472903884",
-    "https://whc.unesco.org/en/documents/195248"
+    "https://cso.ktb.gov.tr/EN-340039/campus.html"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       32.85062,
       39.93298
     ],
-    "heading": 2.151721,
+    "heading": -0.9346,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W879793992",
+    "source": "https://www.openstreetmap.org/way/879793992",
     "orientationPolicy": "approximate-visualization",
-    "note": "Named foyer way W879793992 anchors the connected contemporary halls. Adjacent shell ways W879793989 and W879793990 give their approximate scale and signed sides. Mapped bridge thresholds establish the foyer’s northeast front. The separately mapped historic hall is outside this draft."
+    "note": "The long axis of the glass foyer in OpenStreetMap way 879793992 and its two bridges give the direction; +Z runs from the foyer over the entrance bridge to the south-west.",
+    "groundCutout": {
+      "outline": [
+        [
+          -98,
+          12.2
+        ],
+        [
+          -98,
+          67
+        ],
+        [
+          60,
+          67
+        ],
+        [
+          60,
+          10.6
+        ],
+        [
+          51.1,
+          10.6
+        ],
+        [
+          51.1,
+          -72.6
+        ],
+        [
+          -91.2,
+          -72.6
+        ],
+        [
+          -91.2,
+          12.2
+        ]
+      ],
+      "basis": "The model draws the sunken basin around the halls: pool, grass banks, walls and rim. The opening follows that rim, which lies on the sampled ground."
+    }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The apparent smaller dome height above grade, glazing rhythms and foyer sections are exterior approximations. Only the current connected arts building is represented. The older hall, landscaping and side pools remain outside the mesh."
+    "The state shown is that of photographs of March 2023. The glass at the back, the round windows of the rear halves, the back bridge and the north-east side of the wedge buildings were not in a photograph; they repeat the visible parts.",
+    "Heights are fitted to six photographs and agree with the published total heights of the two shells; they are not surveyed. The real ground around the basin varies by some metres and is taken from the map.",
+    "The older concert hall, the low white building north-east of the basin, trees, lamps and lettering are left to the map and the surroundings."
   ],
   "qaCameras": [
     {
-      "name": "large-shell-and-glass-prism",
+      "name": "entrance-bridge",
       "position": [
-        103,
-        48,
-        111
+        45,
+        3.4,
+        93.7
       ],
       "lookAt": [
-        0,
-        7,
+        -10,
+        15,
         0
       ],
-      "fov": 47
+      "fov": 52
     },
     {
-      "name": "glazed-foyer-approach",
+      "name": "north-west-hall",
       "position": [
+        -90,
+        18,
+        95
+      ],
+      "lookAt": [
+        -23,
+        8,
+        -4
+      ],
+      "fov": 54
+    },
+    {
+      "name": "whole-site",
+      "position": [
+        -100,
+        95,
+        150
+      ],
+      "lookAt": [
+        -14,
+        0,
+        -8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "round-hall-and-wedge",
+      "position": [
+        52,
         14,
-        5.2,
-        67
+        62
       ],
       "lookAt": [
-        0,
-        7,
-        11
+        24,
+        4,
+        -14
       ],
-      "fov": 47
+      "fov": 56
     },
     {
-      "name": "blue-hall-and-opposite-forecourt",
+      "name": "rear-slope",
       "position": [
-        -111,
-        53,
-        -96
+        70,
+        45,
+        -150
       ],
       "lookAt": [
-        0,
-        7,
-        0
+        -6,
+        2,
+        -25
       ],
-      "fov": 47
+      "fov": 50
     }
   ],
   "runtimeLodOverlay": {
@@ -136,52 +219,108 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "shell": {
+      "concrete": {
+        "graph": "concrete_boardformed",
         "slot": "wall",
-        "graph": "concrete_plain",
-        "roughness": 0.78
+        "roughness": 0.88,
+        "metallic": 0
       },
-      "roof": {
+      "shell": {
+        "graph": "metal_painted",
         "slot": "roof",
+        "roughness": 0.5,
+        "metallic": 0.12
+      },
+      "cladding": {
         "graph": "metal_standing_seam",
-        "roughness": 0.68
+        "slot": "wall",
+        "roughness": 0.62,
+        "metallic": 0.05
+      },
+      "paving": {
+        "graph": "concrete_panel",
+        "slot": "foundation",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "trim": {
-        "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.69
+        "slot": "trim",
+        "roughness": 0.55,
+        "metallic": 0.15
+      },
+      "grass": {
+        "localRef": "palette:#ffffff",
+        "name": "grass bank",
+        "slot": "foundation",
+        "roughness": 0.96
+      },
+      "water": {
+        "localRef": "palette:#ffffff",
+        "name": "still pool",
+        "slot": "window",
+        "roughness": 0.22
       },
       "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "green tinted foyer glass",
         "slot": "window",
-        "localRef": "palette:#687d82",
-        "name": "Angled lobby glass and circular windows",
-        "roughness": 0.45
+        "roughness": 0.28,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
         "surfaces": {
-          "shell": {
+          "concrete": {
+            "graph": "concrete_boardformed",
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.78
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "roof": {
+          "shell": {
+            "graph": "metal_painted",
             "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0.12
+          },
+          "cladding": {
             "graph": "metal_standing_seam",
-            "roughness": 0.68
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.05
+          },
+          "paving": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "grass": {
+            "localRef": "palette:#ffffff",
+            "name": "grass bank",
+            "slot": "foundation",
+            "roughness": 0.96
+          },
+          "water": {
+            "localRef": "palette:#ffffff",
+            "name": "still pool",
+            "slot": "window",
+            "roughness": 0.22
           },
           "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "green tinted foyer glass",
             "slot": "window",
-            "localRef": "palette:#687d82",
-            "name": "Angled lobby glass and circular windows",
-            "roughness": 0.45
+            "roughness": 0.28,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -189,26 +328,54 @@
       "street": {
         "export": "buildStreet",
         "surfaces": {
-          "shell": {
+          "concrete": {
+            "graph": "concrete_boardformed",
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.78
+            "roughness": 0.88,
+            "metallic": 0
           },
-          "roof": {
+          "shell": {
+            "graph": "metal_painted",
             "slot": "roof",
+            "roughness": 0.5,
+            "metallic": 0.12
+          },
+          "cladding": {
             "graph": "metal_standing_seam",
-            "roughness": 0.68
+            "slot": "wall",
+            "roughness": 0.62,
+            "metallic": 0.05
+          },
+          "paving": {
+            "graph": "concrete_panel",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "trim": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.69
+            "slot": "trim",
+            "roughness": 0.55,
+            "metallic": 0.15
+          },
+          "grass": {
+            "localRef": "palette:#ffffff",
+            "name": "grass bank",
+            "slot": "foundation",
+            "roughness": 0.96
+          },
+          "water": {
+            "localRef": "palette:#ffffff",
+            "name": "still pool",
+            "slot": "window",
+            "roughness": 0.22
           },
           "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "green tinted foyer glass",
             "slot": "window",
-            "localRef": "palette:#687d82",
-            "name": "Angled lobby glass and circular windows",
-            "roughness": 0.45
+            "roughness": 0.28,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -219,10 +386,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 7286,
-    "vertices": 14420,
-    "materials": 4,
-    "bytes": 609396,
-    "sha256": "sha256:becfc41d0d00db15cae0be974fbf623aff558e0384d25a45bb8338d5cb7c010c"
+    "triangles": 11505,
+    "vertices": 23643,
+    "materials": 7,
+    "bytes": 993304,
+    "sha256": "sha256:065fa33aa93d298b427cc209aec662a42faa26a71187000e2c2ac3dbe330afbb"
   }
 }

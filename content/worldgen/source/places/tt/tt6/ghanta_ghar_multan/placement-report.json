@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ghanta_ghar_multan",
+  "inputHash": "sha256:5cdfc47c7e93651017afaa462c2c606b52633da48c882b7c94909b87d004c714",
+  "sourceHash": "sha256:d955229f7ed9a53dd06324d6bbd6f9ca8df0cb0e21fc3e96e8cddcc837931458",
+  "runtimeHash": "sha256:4b0487ee909b94bfbb312eab33e8696ef5dd7693fba637c9c9adb14f4dea33f2",
+  "placementHash": "sha256:27a0920456750a7d3a5f71e61a32fb2c018d211cd9ee9486577bf05333a1a705",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ghanta.ghar.multan",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ghanta.ghar.multan",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 1.6,
+    "baseElevation": 125.96,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 125.18,
+    "siteGrades": [],
+    "planM2": 986,
+    "footprint": {
+      "mappedIdentity": "way/1338579325",
+      "overlapIoU": 0.897,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.7,
+      "buildings": [
+        {
+          "osm": "way/1338579325",
+          "id": 35185710668157,
+          "areaM2": 964,
+          "covered": 0.96
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -2.25,
+      "gapP95": -1.69,
+      "gapMax": -1.69,
+      "zeroMin": -0.17,
+      "zeroP50": 0.35,
+      "zeroMax": 0.91,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 125.69,
+      "groundAtAnchor": 125.05,
+      "gapP50": -2.19,
+      "gapMax": -1.64,
+      "zeroMin": -0.36,
+      "zeroP50": 0.41,
+      "zeroMax": 0.96,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers the mapped outline, way 1338579325, which it replaces (overlap 0.897), and points south to the square. No road is removed. The open terrain lies inside the foundation on both releases; the largest gap at the rim is 1.61 meters below the ground. The rear ground is about 0.9 meters lower than the front."
+}

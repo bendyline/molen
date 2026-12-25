@@ -18,6 +18,8 @@ One exact published QuallaNerdoguateCC0portal original and3explicitly self-dedic
 
 Facade saints use statically baked public Molen figure anatomy under original long robes/attributes; detailed individual identities, portraits, gilded lettering, exact floral carving/capitals and fine erosion are bounded medium-fi approximations. Scrolls, doors/fanlights, niches, moldings, urns, compound piers and visible open arches are real geometry; delicate relief, louvres/fence rods and vault fragments retire with distance.
 
+The parish church is drawn closed toward the ruins: the tall arch in its back wall is a plain filled field. The photographed portal of this kind leads from the open air into the nave, so its place in this wall is uncertain. The filling, the side wall above the lower south wing and the thickness of the free-standing upper front are estimated.
+
 The fixed west/front approach[0,53]controls approximate datum, with bounded intrinsic front steps and nave floors near.85m. Footing extends.25m below datum. Exact thresholds, original grade/drainage, demolished foundations and contact with host terrain remain unverified; source relief is preserved without a whole-site platform.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=antigua_guatemala_cathedral`. Add `--check` to verify exact regeneration. 131036 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=antigua_guatemala_cathedral`. Add `--check` to verify exact regeneration. 130603 triangles; 6 materials; no embedded photographs.

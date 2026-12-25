@@ -115,3 +115,23 @@ export const courtOutline = [
   [35.08, -27.87],
   [21.81, -18.66],
 ];
+
+/** Crests and dips of the front eave from east to west: x, z and height above the ground floor. The
+ * plan follows the mapped roof edge, the heights come from fitted photographs of the front. */
+export const eaveWave = [
+  [127, 83.2, 18.3],
+  [108, 79.8, 17.6],
+  [85.5, 82.5, 23.6],
+  [63, 73.8, 17.6],
+  [44.7, 79.2, 23.9],
+  [16.5, 70.3, 17.6],
+  [0, 75.8, 23.5],
+  [-25, 70.2, 17.6],
+  [-41, 73.9, 18.6],
+  [-50, 73, 18.2],
+  [-63, 77.7, 23.6],
+  [-85, 75.2, 17.6],
+  [-104, 84.4, 23.6],
+  [-119, 83, 17.7],
+  [-137, 86.8, 18.3],
+];

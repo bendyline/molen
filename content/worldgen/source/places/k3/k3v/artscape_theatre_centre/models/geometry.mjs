@@ -130,20 +130,22 @@ const rear = [0.5, 0.475, 0.42];
 const shade = [0.27, 0.25, 0.215];
 const cladding = [0.6, 0.575, 0.505];
 const brown = [0.2, 0.148, 0.115];
-const taupe = [0.33, 0.262, 0.21];
+const taupe = [0.285, 0.222, 0.172];
 const panel = [0.46, 0.35, 0.225];
 const door = [0.19, 0.125, 0.065];
 const dark = [0.018, 0.022, 0.026];
 const pane = [0.04, 0.052, 0.06];
 const curtain = [0.42, 0.45, 0.46];
 const gravel = [0.4, 0.39, 0.36];
-const solar = [0.035, 0.045, 0.085];
+const solar = [0.02, 0.026, 0.044];
 const stone = [0.58, 0.56, 0.5];
 const red = [0.62, 0.02, 0.025];
 const steel = [0.3, 0.32, 0.32];
 
 /** Level 0 is the paved square. The streets in the south lie up to six meters lower. */
 const BASE = -7.5;
+/** Foot of the parts that stand on the square itself. */
+const SQUARE = -1.5;
 const LANDING = 3.6;
 /** Heights over the square, measured in open photographs of 2016 and 2017 against the mapped plan. */
 const THEATRE = 17.3;
@@ -554,11 +556,11 @@ function letters(out) {
 /** The west part of the opera front: a fan of fins, then tall windows between fins. */
 function west(out, detail) {
   const z = -10.6;
-  block(out, 'glass', [-64.35, -48.3], [11.5, 17], [z - 0.05, z], detail > 1 ? pane : dark, 'n');
-  block(out, 'fins', [-64.35, -48.3], [10.4, 11.5], [z - 0.2, z], taupe, 'nwetb');
+  block(out, 'glass', [-64.35, -48.5], [11.5, 17], [z - 0.05, z], detail > 1 ? pane : dark, 'n');
+  block(out, 'fins', [-64.35, -48.5], [10.4, 11.5], [z - 0.2, z], taupe, 'nwetb');
   if (!detail) return;
   const step = detail > 1 ? 1.63 : 3.26;
-  for (let x = -48.6; x > -64.6; x -= step) {
+  for (let x = -48.8; x > -64.5; x -= step) {
     block(
       out,
       'fins',
@@ -574,21 +576,22 @@ function west(out, detail) {
   if (detail < 2) return;
   for (const y of [12.3, 15.4])
     block(out, 'fins', [-64.35, -48.3], [y - 0.05, y + 0.05], [z - 0.14, z - 0.05], taupe, 'ntb');
+  // At the end the row turns out of the wall and its fins get shorter one by one.
   const fan = detail > 2 ? 9 : 5;
   for (let k = 0; k < fan; k++) {
-    const t = k / fan;
-    const x = -44.8 - 3.6 * t;
+    const t = k / (fan - 1);
+    const [x, zz] = [-47.9 - 0.4 * t, -14.8 + 2.9 * t];
     block(
       out,
       'fins',
-      [x - 0.06, x + 0.06],
-      [8.9 + 1.7 * t, 17.4 + 3.2 * t],
-      [z - 0.3 - 0.62 * t, z],
-      k % 2 ? taupe : steel,
+      [x - 0.25, x + 0.25],
+      [10.05 + 0.6 * t, 16.1 + 4.4 * t],
+      [zz - 0.06, zz + 0.06],
+      taupe,
       'nwetb',
     );
   }
-  bar(out, 'fins', [-44.6, 13.4, z - 0.36], [-48.5, 16.9, z - 1], 0.05, brown);
+  bar(out, 'fins', [-47.6, 13.2, -14.8], [-48, 17, -11.6], 0.05, brown);
 }
 
 /** Glass cafe with its red awning on the terrace. */
@@ -632,10 +635,10 @@ function stagefront(out, detail) {
     [-27, -26.4],
     [-18.4, -15.9],
   ])
-    block(out, 'concrete', [x0, x1], [BASE, 14.7], [a, b], pale, 'nsw');
+    block(out, 'concrete', [x0, x1], [SQUARE, 14.7], [a, b], pale, 'nsw');
   const face = (y0, y1, z0, z1, color, x = x1) =>
     block(out, 'glass', [x, x1], [y0, y1], [z0, z1], color, 'w');
-  face(BASE, 14.7, -52.5, -27, dark);
+  face(SQUARE, 14.7, -52.5, -27, dark);
   face(LANDING, 14.7, -26.4, -18.4, dark);
   if (!detail) return;
   const foot = (k) => (k < 9 ? 3.3 : [4.1, 4.8, 5.6, 6.4, 7.2, 7.3][k - 9]);
@@ -705,7 +708,7 @@ function stagefront(out, detail) {
       out,
       'concrete',
       [-4.95 + (k % 2) * 0.35, x1],
-      [BASE, 1.75 + k * 0.33],
+      [SQUARE, 1.75 + k * 0.33],
       [-41.8 + k * 2.4, -39.4 + k * 2.4],
       stone,
       'nswt',
@@ -718,8 +721,8 @@ function stairs(out, detail) {
   if (detail < 2) {
     const side = [
       [-41, 0],
-      [-41, BASE],
-      [-27, BASE],
+      [-41, SQUARE],
+      [-27, SQUARE],
       [-27, LANDING],
     ];
     for (const [x, s] of [
@@ -749,8 +752,8 @@ function stairs(out, detail) {
       out,
       'steps',
       [
-        [x0, BASE, -41],
-        [x1, BASE, -41],
+        [x0, SQUARE, -41],
+        [x1, SQUARE, -41],
         [x1, 0, -41],
         [x0, 0, -41],
       ],
@@ -771,7 +774,7 @@ function stairs(out, detail) {
         out,
         'steps',
         [right, left],
-        [k ? k * rise : BASE, (k + 1) * rise],
+        [k ? k * rise : SQUARE, (k + 1) * rise],
         [z, -27],
         n % 2 ? stone : lerp(stone, pale, 0.4),
         'nwet',
@@ -792,8 +795,8 @@ function stairs(out, detail) {
   }
   // Sloping parapet toward the theatre and the block with the plaque.
   const slope = [
-    [-41, BASE],
-    [-27, BASE],
+    [-41, SQUARE],
+    [-27, SQUARE],
     [-27, 5],
     [-28, 5],
     [-41, 0.95],
@@ -829,7 +832,7 @@ function stairs(out, detail) {
       stone,
     );
   }
-  block(out, 'concrete', [-36.1, -32.3], [BASE, 5], [-31, -27.86], pale, 'nswet');
+  block(out, 'concrete', [-36.1, -32.3], [SQUARE, 5], [-31, -27.86], pale, 'nswet');
   if (detail > 1) block(out, 'fins', [-35.2, -33.1], [3.3, 4.5], [-31.06, -31], panel, 'nwetb');
 }
 
@@ -858,20 +861,20 @@ function decks(out, detail) {
   cap(out, 'steps', [platform], LANDING, 1, stone);
   if (detail < 1) {
     wall(out, 'concrete', terrace, 2.9, 5, pale);
-    wall(out, 'concrete', platform.slice(4, 7), BASE, 5, pale, { open: true });
+    wall(out, 'concrete', platform.slice(4, 7), SQUARE, 5, pale, { open: true });
     return;
   }
-  cap(out, 'concrete', [terrace], 2.9, -1, shade);
+  cap(out, 'concrete', [terrace], 2.98, -1, shade);
   for (let i = 0; i < 4; i++) balustrade(out, terrace[i], terrace[i + 1], detail);
   balustrade(out, [-46.2, -27.86], [-36.1, -27.88], detail);
   balustrade(out, [-17.85, -27.8], [-4.72, -27.82], detail);
   balustrade(out, terrace[11], terrace[12], detail);
   balustrade(out, terrace[12], terrace[0], detail);
   // Closed walls under the platform and dark undercroft behind the columns.
-  block(out, 'concrete', [-17.85, -4.72], [BASE, 2.9], [-27.4, -27], shade, 'nw');
-  block(out, 'concrete', [-46.2, -44.3], [BASE, 5.2], [-27.95, -25.4], pale, 'nswet');
-  block(out, 'concrete', [-44.3, -36.1], [BASE, 2.9], [-24.6, -24], door, 'n');
-  block(out, 'glass', [-64.4, -46.2], [BASE, 2.9], [-15, -14.6], dark, 'n');
+  block(out, 'concrete', [-17.85, -4.72], [SQUARE, 2.9], [-27.4, -27], shade, 'nw');
+  block(out, 'concrete', [-46.2, -44.3], [SQUARE, 5.2], [-27.95, -25.4], pale, 'nswet');
+  block(out, 'concrete', [-44.3, -36.1], [SQUARE, 2.9], [-24.6, -24], door, 'n');
+  block(out, 'glass', [-64.4, -46.2], [-3, 2.9], [-15, -14.6], dark, 'n');
   wall(
     out,
     'concrete',
@@ -879,14 +882,14 @@ function decks(out, detail) {
       [-31.3, -12],
       [-31.6, -27.5],
     ],
-    BASE,
+    SQUARE,
     2.9,
     shade,
     { open: true },
   );
   for (const x of [-78.6, -74.2, -67.6, -61, -54.4]) {
-    wall(out, 'concrete', rect(x, -28.8, 0.32, 0.32), BASE, 2.9, rear);
-    if (x < -66) wall(out, 'concrete', rect(x, -24.4, 0.32, 0.32), BASE, 2.9, rear);
+    wall(out, 'concrete', rect(x, -28.8, 0.32, 0.32), x < -66 ? -4 : SQUARE, 2.9, rear);
+    if (x < -66) wall(out, 'concrete', rect(x, -24.4, 0.32, 0.32), -4, 2.9, rear);
   }
   if (detail < 2) return;
   for (let k = 0; k < 9; k++)
@@ -939,9 +942,9 @@ function rows(out, a, b, n, floors, pitch, detail) {
 function build(out, detail) {
   wall(out, 'concrete', [...opera.slice(1), opera[0]], BASE, OPERA, pale, { open: true });
   roof(out, opera, OPERA, pale, detail);
-  wall(out, 'concrete', [...theatre.slice(1), theatre[0]], BASE, THEATRE, pale, { open: true });
+  wall(out, 'concrete', [...theatre.slice(1), theatre[0]], -3.5, THEATRE, pale, { open: true });
   roof(out, theatre, THEATRE, pale, detail);
-  wall(out, 'concrete', wing, BASE, 17, rear);
+  wall(out, 'concrete', wing, -3.5, 17, rear);
   roof(out, wing, 17, rear, detail);
   foyer(out, detail);
   west(out, detail);

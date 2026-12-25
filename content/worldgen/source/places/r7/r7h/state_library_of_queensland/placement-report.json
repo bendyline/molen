@@ -4,22 +4,24 @@
   "inputHash": "sha256:5ce409cb74f06923c6de7799b16cb6f6b1726b198656f8bb1152fea5c4841ae3",
   "sourceHash": "sha256:92906f0adefd7097d88b429260401fffcadfeb80f1e6e67420e48bf1e5e96478",
   "runtimeHash": "sha256:b785a62829adcac9c6a51d8df2c34460702e865b4edb003a9c42f7524eaa6660",
-  "placementHash": "sha256:c73f0e29baa79d9de2262573227c3f003672b843e982e731f1146a6bc8533255",
+  "placementHash": "sha256:72652b77f7f1998b45a455829b963b066c0e9bb8374de120df93131878f27e9e",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "state-library-of-queensland",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "state-library-of-queensland",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 31.4,
-    "baseElevation": 8.51,
-    "groundAtAnchor": 8.93,
-    "siteGrades": [],
+    "baseElevation": 7.4,
+    "groundAtAnchor": 8.78,
+    "siteGrades": [
+      "Kurilpa Bridge, Brisbane River and North Quay to Turbot Street"
+    ],
     "planM2": 7581,
     "footprint": {
       "mappedIdentity": null,
@@ -66,25 +68,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.07,
-      "gapP95": 0.66,
-      "gapMax": 0.97,
-      "zeroMin": -1,
-      "zeroP50": 0.71,
-      "zeroMax": 4.15,
-      "floatingRimShare": 0.09
+      "gapP50": -1.59,
+      "gapP95": -0.48,
+      "gapMax": 0.04,
+      "zeroMin": -1.83,
+      "zeroP50": -0.12,
+      "zeroMax": 6.4,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 8.35,
-      "groundAtAnchor": 8.7,
-      "gapP50": -1.19,
-      "gapMax": 1.2,
-      "zeroMin": -1.04,
-      "zeroP50": 0.8,
-      "zeroMax": 4.27,
-      "floatingRimShare": 0.07
+      "baseElevation": 7.4,
+      "groundAtAnchor": 8.78,
+      "gapP50": -1.59,
+      "gapMax": 0.04,
+      "zeroMin": -1.83,
+      "zeroP50": -0.12,
+      "zeroMax": 6.4,
+      "floatingRimShare": 0
     }
   },
-  "notes": "Library (way 146305691, 6,814 m2) and The Edge (way 34200092, 517 m2) go, and the model shows both on their outlines (IoU 0.96), with the open walk through the building and the two approaches. The gallery in the north-west and the river path stay. The floor of the river side stands above the bank on walls that reach the ground, as it should. The north-west corner has only 0.7 m of foundation and is 0.2 to 1.0 m free over 36 m on the planet terrain, 0.4 to 1.2 m on the regional one; the south corner is 0.4 to 0.9 m free over 16 m on the planet terrain only. The foundation should go about 1 m deeper there."
+  "notes": "Library (way 146305691, 6,814 m2) and The Edge (way 34200092, 517 m2) go, and the model shows both on their outlines (IoU 0.96), with the open walk through the building and the two approaches. The gallery in the north-west and the river path stay. The ground is mended. Before, the north-west and south corners hung free, up to 1.1 m on the planet terrain and 1.0 m on the regional one, and more where the viewer cuts the streets into the ground. The Queensland lidar model of 2014 (CC BY 4.0) shows Stanley Place at 7.4 to 7.5 m and the river terrace falling to 4 and 2.5 m. A site grade draws that ground at its true height, and the model stands at a fixed 7.4 m. No part of the rim is free on either terrain now, street cuts included. Views in the explorer: the ribbed west front and the north-west corner end in the paving without a gap, the river decks stand on closed walls, the river stair comes down to the bank path, and The Edge stands level on its terrace. The foot of the river walls is partly hidden behind the riverside boardwalk. The river lies below the drawn bank; its bed was set by estimate."
 }

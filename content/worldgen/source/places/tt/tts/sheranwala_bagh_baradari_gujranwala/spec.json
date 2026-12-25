@@ -2,42 +2,42 @@
   "id": "sheranwala_bagh_baradari_gujranwala",
   "assetId": "molen.worldgen.structure.sheranwala_bagh_baradari_gujranwala",
   "title": "Sheranwala Bagh Baradari",
-  "category": "Sikh-era garden pavilion",
+  "category": "garden pavilion",
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 74.188568,
-    "latitude": 32.155842
+    "longitude": 74.18859,
+    "latitude": 32.1558647
   },
-  "visualBrief": "A low red-brick garden pavilion with three open central arches, layered rectangular blind niches, decorative cornices and a shallow pale terrace.",
+  "visualBrief": "Square garden pavilion of dark red brick, 13.5 m wide and one storey high, on a low brick terrace. The middle of each of the four like sides is a white portal with three cusped arches on turned columns; three blind arches stand on each side of it, sunk panels run above and a frieze of brick diamonds closes the flat top.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "Use the photo-bearing archaeology record’s mapped point. The October 2026 architectural photograph identifies the principal face as eastern, represented by local positive Z. Exact footprint and garden path relationship remain draft."
+    "front": "+Z looks east-southeast over the terrace steps to the garden.",
+    "origin": "Middle of the mapped square, garden lawn at zero"
   },
   "sourceFacts": {
-    "heritageDesignation": "Pakistani Antiquities Act",
-    "entryArches": 3
+    "widthMeters": 13.5,
+    "wallHeightMeters": 4.45,
+    "portals": 4,
+    "monumentNumber": "PB-25"
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs and OpenStreetMap.",
   "referencePages": [
-    "https://doam.gov.pk/public/sites/6546",
-    "https://urbanunit.gov.pk/Download/publications/Files/27/2025/Gujranwala-CBAP-KA20082025.pdf#page=15",
-    "https://www.jssd.org.pk/index.php/jssd/article/download/345/280#page=9",
-    "https://commons.wikimedia.org/wiki/File:Baradari_-_Sheranwala_Bagh,_Gujranwala.jpg"
+    "https://www.openstreetmap.org/way/1042082744",
+    "https://commons.wikimedia.org/wiki/File:Baradari_in_Sherawala_garden,_Gujranwala_2014-09-18.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bara_Dari,_Sheran_Wala_Bagh,_Grw..JPG",
+    "https://commons.wikimedia.org/wiki/File:Baradari_in_Sherawala_garden_from_outside.jpg",
+    "https://commons.wikimedia.org/wiki/File:Baradari_-_Sheranwala_Bagh,_Gujranwala.jpg",
+    "https://www.jssd.org.pk/index.php/jssd/article/download/345/280#page=9"
   ],
   "geographicProposal": {
-    "status": "draft",
-    "anchor": [
-      74.188568,
-      32.155842
-    ],
-    "heading": 1.5707963267948966,
+    "status": "preview",
+    "anchor": [74.18859, 32.1558647],
+    "heading": 1.0594,
     "groundModelY": 0,
-    "source": "https://doam.gov.pk/public/sites/6546",
+    "source": "https://www.openstreetmap.org/way/1042082744",
     "sourceDocument": "site-reference.json",
-    "note": "Use the photo-bearing archaeology record’s mapped point. The October 2026 architectural photograph identifies the principal face as eastern, represented by local positive Z. Exact footprint and garden path relationship remain draft. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "The pavilion fills the mapped square of way 1042082744 and is turned with it. The terrace with the steps lies on the garden side."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -54,12 +54,18 @@
       "trim": {
         "graph": "plaster_lime",
         "slot": "trim",
-        "roughness": 0.88,
+        "roughness": 0.85,
         "metallic": 0
       },
       "paving": {
-        "graph": "stone_limestone_weathered",
+        "graph": "concrete_plain",
         "slot": "foundation",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "roof": {
+        "graph": "concrete_plain",
+        "slot": "roof",
         "roughness": 0.9,
         "metallic": 0
       }
@@ -78,12 +84,18 @@
           "trim": {
             "graph": "plaster_lime",
             "slot": "trim",
-            "roughness": 0.88,
+            "roughness": 0.85,
             "metallic": 0
           },
           "paving": {
-            "graph": "stone_limestone_weathered",
+            "graph": "concrete_plain",
             "slot": "foundation",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "roof": {
+            "graph": "concrete_plain",
+            "slot": "roof",
             "roughness": 0.9,
             "metallic": 0
           }
@@ -92,71 +104,42 @@
     }
   },
   "fidelityTarget": "medium-fi",
-  "fidelityStatus": "pending",
+  "fidelityStatus": "reviewed",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The painted patterns inside are reduced to plain colors and panels.",
+    "How far the terrace runs on the other three sides is an estimate of two meters.",
+    "The later brick kiosk beside the pavilion is left out; no open map shows it."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
-      "position": [
-        26,
-        17,
-        34
-      ],
-      "lookAt": [
-        0,
-        3.9,
-        0
-      ],
-      "fov": 45
+      "name": "portal-and-terrace",
+      "position": [0, 2.3, 19],
+      "lookAt": [0, 2.5, 0],
+      "fov": 42
     },
     {
-      "name": "reverse-overview",
-      "position": [
-        -26,
-        19,
-        -33
-      ],
-      "lookAt": [
-        0,
-        3.9,
-        0
-      ],
-      "fov": 45
+      "name": "corner-of-two-like-sides",
+      "position": [12.5, 1.9, 13],
+      "lookAt": [0, 2.6, 0],
+      "fov": 48
     },
     {
-      "name": "close-detail",
-      "position": [
-        6,
-        3.6,
-        19
-      ],
-      "lookAt": [
-        0,
-        3.6,
-        3.2
-      ],
-      "fov": 45
+      "name": "through-the-hall",
+      "position": [0.4, 2, 10.2],
+      "lookAt": [0, 2.1, 0],
+      "fov": 40
+    },
+    {
+      "name": "flat-roof-from-above",
+      "position": [-15, 13, 16],
+      "lookAt": [0, 2, 0],
+      "fov": 42
     }
   ],
-  "size": [
-    29.5,
-    8.260000228881836,
-    16.280000686645508
-  ],
+  "size": [17.5, 6.700000047683716, 23.300000190734863],
   "actualBounds": {
-    "min": [
-      -14.75,
-      0,
-      -8.140000343322754
-    ],
-    "max": [
-      14.75,
-      8.260000228881836,
-      8.140000343322754
-    ]
+    "min": [-8.75, -1.7000000476837158, -8.75],
+    "max": [8.75, 5, 14.550000190734863]
   },
   "sharedSurfaces": [
     {
@@ -165,21 +148,26 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2658,
-    "vertices": 4932,
-    "materials": 3,
-    "bytes": 211872,
-    "sha256": "sha256:ec1d16ada1bf44b79e5e15c6978940b9bf192bfdf19b5660037d425e003217a1"
+    "triangles": 14992,
+    "vertices": 44976,
+    "materials": 4,
+    "bytes": 1801908,
+    "sha256": "sha256:60b3490ad59fa5e3749a499c48a40509c3e684a71fb900458ba424788dc96c97"
   }
 }

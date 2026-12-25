@@ -211,13 +211,33 @@ function plateGrid(ribs, rings) {
   }
   return rows;
 }
+const plateRows = [
+  [2, 1],
+  [6, 2],
+  [12, 7],
+].map(([ribs, rings]) => plateGrid(ribs, rings));
+
+/** Height inside the plate over a plan point of the first quarter, where the glass ends. */
+function plateHeight(rows, x, z) {
+  for (let k = 0; k + 1 < rows.length; k++)
+    for (let i = 0; i + 1 < rows[k].length; i++) {
+      const p = [rows[k][i], rows[k][i + 1], rows[k + 1][i + 1], rows[k + 1][i]];
+      for (const [a, b, c] of [
+        [p[0], p[1], p[2]],
+        [p[0], p[2], p[3]],
+      ]) {
+        const d = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2]);
+        const u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / d;
+        const v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / d;
+        if (Math.min(u, v, 1 - u - v) >= -1e-6)
+          return u * a[1] + v * b[1] + (1 - u - v) * c[1] - 0.2;
+      }
+    }
+  throw new Error(`No plate over ${x}, ${z}`);
+}
 function plates(out, detail) {
-  const [ribs, rings] = [
-    [2, 1],
-    [6, 2],
-    [12, 7],
-  ][detail];
-  const rows = plateGrid(ribs, rings);
+  const rows = plateRows[detail];
+  const [ribs, rings] = [rows[0].length - 1, rows.length - 1];
   for (let q = 0; q < 4; q++) {
     const at = rows.map((row) => row.map((p) => turn(p, q)));
     for (let k = 0; k < rings; k++) {
@@ -252,6 +272,16 @@ function plates(out, detail) {
       (m) => [m[0] - middle[0], 0, m[2] - middle[2]],
       white,
     );
+    // The far levels have no bars behind the lip of that edge, so it gets its inner side.
+    if (detail < 2)
+      skin(
+        out,
+        'steel',
+        edge,
+        edge.map(([x, y, z]) => [x, y + 0.12, z]),
+        (m) => [middle[0] - m[0], 0, middle[2] - m[2]],
+        white,
+      );
     if (!detail) continue;
     const strip = (a, b, w) => {
       const d = [b[0] - a[0], b[2] - a[2]];
@@ -313,6 +343,9 @@ function dome(out, detail) {
     (m) => [m[0], 0, m[2]],
     palegray,
   );
+  // The gutter between the round wall and the roof plates; under the arms it runs on inside them.
+  const rim = [0, 1, 2, 3].flatMap((q) => plateRows[detail][0].map((p) => turn(p, q)));
+  cap(out, 'deck', [rim, rows[0]].map((r) => r.map(([x, , z]) => [x, z])), 19.95, 1, gray);
   if (!detail) return;
   const rise = (p) => [p[0], p[1] + 0.12, p[2]];
   for (let i = 0; i < n; i++) {
@@ -370,15 +403,26 @@ function corners(out, detail) {
     for (let i = 0; i < 5; i++) {
       const [a, b] = [glass[i], glass[i + 1]];
       const away = [b[1] - a[1], 0, a[0] - b[0]];
-      sheet('glass', a, b, 7.6, 21.8, dark, away);
-      if (detail < 2) continue;
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const n = Math.round(l / 3);
+      const n = Math.max(1, Math.round(l / [30, 10, 3][detail]));
+      const roof = ([x, z]) => plateHeight(plateRows[detail], x, z);
+      // The glass reaches up into the sloping roof plate.
+      for (let k = 0; k < n; k++) {
+        const [p, r] = [lerp(a, b, k / n), lerp(a, b, (k + 1) / n)];
+        const pane = [
+          at(p[0], 7.6, p[1]),
+          at(r[0], 7.6, r[1]),
+          at(r[0], roof(r), r[1]),
+          at(p[0], roof(p), p[1]),
+        ];
+        poly(out, 'glass', pane, turn(away, q), dark);
+      }
+      if (detail < 2) continue;
       for (let k = 0; k <= n; k++) {
         const [x, z] = lerp(a, b, k / n);
         const [ox, oz] = [away[0] / l, away[2] / l];
         const p = at(x + ox * 0.08, 0, z + oz * 0.08);
-        bar(out, 'steel', [p[0], 12, p[2]], [p[0], 21.8, p[2]], 0.08, mullion, 3);
+        bar(out, 'steel', [p[0], 12, p[2]], [p[0], roof([x, z]), p[2]], 0.08, mullion, 3);
       }
     }
     sheet('deck', [28, 7.8], [28, 28], DECK, 7.6, shade, [1, 0, 0]);
@@ -518,6 +562,13 @@ function stair(out, q, side, detail) {
           [0, -1, 0],
           metal,
         );
+        for (const [p, r, way] of [
+          [flight[0], flight[1], -1],
+          [flight[2], flight[3], 1],
+        ]) {
+          const edge = [p, r, [r[0], r[1] - 0.14, r[2]], [p[0], p[1] - 0.14, p[2]]];
+          poly(out, 'steel', edge, turn([0, 0, way], q), metal);
+        }
         for (const s of [-w, w])
           bar(out, 'steel', at(x0 + 1.4, a + 1, z + s), at(x1 - 1.4, b + 1, z + s), 0.05, white, 3);
       }
@@ -661,6 +712,22 @@ function bridge(out, detail) {
   });
   for (const s of [-1, 1]) {
     const face = x + s * half;
+    // The slats stand clear of the dark tube: close the space between them at the end and below.
+    const [core, rim] = [face - 0.25 * s, face + 0.13 * s];
+    const end = [
+      [core, low, z1],
+      [rim, low, z1],
+      [rim, top, z1],
+      [core, top, z1],
+    ];
+    for (const way of [1, -1]) poly(out, 'steel', end, [0, 0, way], shade);
+    const floor = [
+      [core, low, z0],
+      [rim, low, z0],
+      [rim, low, z1],
+      [core, low, z1],
+    ];
+    for (const way of [1, -1]) poly(out, 'steel', floor, [0, way, 0], shade);
     const run = (y, h, off, color) => {
       const p = [
         [face + off * s, y, z0],

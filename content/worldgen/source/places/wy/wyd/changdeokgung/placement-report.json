@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.changdeokgung",
-  "inputHash": "sha256:49f9c12a141de563a9c3c075d3181d35a2f573af0e724eb9a1aa7adcb80bf67e",
-  "sourceHash": "sha256:e92d19ec8534a216d80daac9c13220c22704a352c617e4464ea13a130ffac987",
-  "runtimeHash": "sha256:05018f14a16f79822f3b05d7b514d7200ed61e996b01ecf2e44818d04fb3bc7f",
-  "placementHash": "sha256:578bfe1d6d3f2469074a4496d133649e018615ef942a71168b7968999f1a986c",
+  "inputHash": "sha256:fc50e5929223abcc99ad1ebab08ae7342a4b61e2e07c46b7ade26957c6385a04",
+  "sourceHash": "sha256:94effd11572bd933f42eb1685a4cd812fb6918913d2884f5b2ada9248b6b2f50",
+  "runtimeHash": "sha256:a259361a2464e5d7032178fcefe72598b8006bb601fc58695efd42c7f6a90351",
+  "placementHash": "sha256:83a8b67eb8d6ea27e40eff8f80b4d2825d5d630628b87d6a5f8cfcf956cec6dd",
   "entry": {
     "id": "changdeokgung",
     "title": "Changdeokgung",
@@ -21,7 +21,7 @@
       "wikidata": "Q477157",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
     "buildingCutout": {
       "outline": [
         [
@@ -1154,78 +1154,6 @@
         ],
         [
           [
-            179.82,
-            -109.06
-          ],
-          [
-            175.11,
-            -110.31
-          ],
-          [
-            177.49,
-            -120.91
-          ],
-          [
-            182.21,
-            -119.97
-          ]
-        ],
-        [
-          [
-            199.95,
-            -104.39
-          ],
-          [
-            202.57,
-            -116.16
-          ],
-          [
-            206.59,
-            -115.49
-          ],
-          [
-            203.96,
-            -103.39
-          ]
-        ],
-        [
-          [
-            168.73,
-            -106.98
-          ],
-          [
-            169.67,
-            -111.7
-          ],
-          [
-            176.32,
-            -110.25
-          ],
-          [
-            175.07,
-            -105.53
-          ]
-        ],
-        [
-          [
-            181.49,
-            -139.36
-          ],
-          [
-            180.07,
-            -132.27
-          ],
-          [
-            170.36,
-            -134.43
-          ],
-          [
-            172.06,
-            -141.51
-          ]
-        ],
-        [
-          [
             185.8,
             -106.95
           ],
@@ -1244,13 +1172,17 @@
         ]
       ],
       "minimumCoverage": 0.975,
-      "basis": "Replace the mapped building footprints of the reconstructed palace and garden. Leave the streams, ponds and paths in place."
+      "basis": "Outlines of the 42 mapped buildings that the model shows, OpenStreetMap ODbL 1.0. Every other mapped building of the palace, the streams, ponds and paths stay."
     },
     "bounds": [
       126.98931961336442,
       37.57735215037389,
       126.99446595662619,
       37.58428730419528
+    ],
+    "surfacePassageIds": [
+      35184752952105,
+      35184752952113
     ],
     "replaceRoads": {
       "bridgeFeatureIds": [
@@ -1289,53 +1221,53 @@
         ]
       ],
       "deckHeights": [
-        -8.027,
-        -5.461
+        -6.45,
+        -6.45
       ],
       "deckProfile": [
         [
           -6.15,
-          -8.027,
+          -6.45,
           0.71
         ],
         [
           -4.613,
-          -7.26,
+          -6.004,
           0.533
         ],
         [
           -3.075,
-          -6.62,
+          -5.685,
           0.355
         ],
         [
           -1.537,
-          -6.108,
+          -5.494,
           0.178
         ],
         [
           0,
-          -5.724,
+          -5.43,
           0
         ],
         [
           1.537,
-          -5.467,
+          -5.494,
           -0.177
         ],
         [
           3.075,
-          -5.337,
+          -5.685,
           -0.355
         ],
         [
           4.613,
-          -5.336,
+          -6.004,
           -0.532
         ],
         [
           6.15,
-          -5.461,
+          -6.45,
           -0.71
         ]
       ]
@@ -1343,13 +1275,13 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261111.pmtiles",
-    "note": "Exterior reconstruction of the mapped palace courts and principal Secret Garden pavilions and Geumcheongyo’s paired stone arches. Building elevations use six-meter standard terrain samples. Individual dancheong motifs, roof figures and carved plaques are interpreted at viewer scale. Interiors, isolated service buildings and the far northern Jade Stream are outside this reconstruction. The bridge follows the mapped footpath. Native terrain stays in place, so channel detail below the arch openings depends on terrain resolution. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "The palace and garden follow 40 mapped buildings; Geumcheongyo takes the place of the mapped foot bridge. The steps between the courts follow ground lines of the satellite laser ICESat-2 (NASA) and, between them, GEDTM30: front court 35.0 m, throne court 37.0 to 37.6 m, terrace of Injeongjeon 40.2 m, court of Daejojeon 42.8 m above sea level. The palace and its ground are raised by 5.5 m as a whole, because the viewer draws the street at the front gate at about 38.2 m where the laser reads 32.2 to 33.2 m. Four site grades (“Changdeokgung, ...”) set the ground on both elevation sources. Individual dancheong motifs, roof figures and carved plaques are interpreted at viewer scale. Interiors, isolated service buildings and the far northern Jade Stream are outside this reconstruction."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "changdeokgung",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -1358,14 +1290,19 @@
     "datum": "sea-level",
     "heading": 0,
     "baseElevation": 47,
-    "groundAtAnchor": 42.42,
-    "siteGrades": [],
-    "planM2": 16643,
+    "groundAtAnchor": 38.5,
+    "siteGrades": [
+      "Changdeokgung, pavilions of the rear garden",
+      "Changdeokgung, front gate, throne court and residences",
+      "Changdeokgung, palace grounds and the hill behind them",
+      "Changdeokgung, Nakseonjae houses"
+    ],
+    "planM2": 12535,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.626,
-      "modelOutsideMapped": 0.36,
-      "centroidOffsetM": 32.5,
+      "overlapIoU": 0.606,
+      "modelOutsideMapped": 0.38,
+      "centroidOffsetM": 36,
       "buildings": [
         {
           "osm": "way/380863259",
@@ -1380,15 +1317,9 @@
           "covered": 1
         },
         {
-          "osm": "way/894477003",
-          "id": 35185266565835,
-          "areaM2": 543,
-          "covered": 1
-        },
-        {
           "osm": "way/612979921",
           "id": 35184985068753,
-          "areaM2": 499,
+          "areaM2": 492,
           "covered": 1
         },
         {
@@ -1398,22 +1329,16 @@
           "covered": 1
         },
         {
-          "osm": "way/894611029",
-          "id": 35185266699861,
-          "areaM2": 396,
-          "covered": 1
-        },
-        {
-          "osm": "way/894611017",
-          "id": 35185266699849,
-          "areaM2": 382,
-          "covered": 1
-        },
-        {
           "osm": "way/787987123",
           "id": 35185160075955,
           "areaM2": 367,
           "covered": 1
+        },
+        {
+          "osm": "way/170199455",
+          "id": 35184542288287,
+          "areaM2": 404,
+          "covered": 0.82
         },
         {
           "osm": "way/895432697",
@@ -1422,44 +1347,123 @@
           "covered": 1
         },
         {
-          "osm": "way/788109480",
-          "id": 35185160198312,
-          "areaM2": 330,
-          "covered": 1
-        },
-        {
-          "osm": "way/894448271",
-          "id": 35185266537103,
-          "areaM2": 323,
-          "covered": 1
-        },
-        {
           "osm": "way/612979920",
           "id": 35184985068752,
           "areaM2": 308,
           "covered": 1
+        },
+        {
+          "osm": "way/895432698",
+          "id": 35185267521530,
+          "areaM2": 308,
+          "covered": 1
+        },
+        {
+          "osm": "way/787987125",
+          "id": 35185160075957,
+          "areaM2": 301,
+          "covered": 1
+        },
+        {
+          "osm": "way/614403299",
+          "id": 35184986492131,
+          "areaM2": 264,
+          "covered": 1
+        },
+        {
+          "osm": "way/788109480",
+          "id": 35185160198312,
+          "areaM2": 330,
+          "covered": 0.8
         }
       ]
     },
     "removesMappedBuilding": {
-      "replaceFootprint": true,
+      "replaceFootprint": false,
       "buildingCutout": true
     },
-    "genericBuildingsLeftInsideModel": [],
-    "roadsThroughModel": [
+    "genericBuildingsLeftInsideModel": [
       {
-        "id": 35184445630222,
-        "osm": "way/73541390",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 3
+        "osm": "way/788178727",
+        "areaM2": 51,
+        "coveredByModel": 1
       },
+      {
+        "osm": "way/894611040",
+        "areaM2": 220,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/895432700",
+        "areaM2": 37,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/895432701",
+        "areaM2": 37,
+        "coveredByModel": 1
+      },
+      {
+        "osm": "way/895432702",
+        "areaM2": 29,
+        "coveredByModel": 0.5
+      },
+      {
+        "osm": "way/895432703",
+        "areaM2": 59,
+        "coveredByModel": 0.5
+      }
+    ],
+    "replaceFootprintWouldRemove": [
+      {
+        "osm": "way/894448260",
+        "areaM2": 250,
+        "outsideModelM2": 125
+      },
+      {
+        "osm": "way/612979929",
+        "areaM2": 161,
+        "outsideModelM2": 81
+      },
+      {
+        "osm": "way/170199455",
+        "areaM2": 404,
+        "outsideModelM2": 73
+      },
+      {
+        "osm": "way/788109480",
+        "areaM2": 330,
+        "outsideModelM2": 66
+      },
+      {
+        "osm": "way/612979930",
+        "areaM2": 198,
+        "outsideModelM2": 44
+      },
+      {
+        "osm": "way/895432703",
+        "areaM2": 59,
+        "outsideModelM2": 29
+      },
+      {
+        "osm": "way/894448269",
+        "areaM2": 286,
+        "outsideModelM2": 22
+      },
+      {
+        "osm": "way/895432702",
+        "areaM2": 29,
+        "outsideModelM2": 15
+      }
+    ],
+    "staysInside": [],
+    "roadsThroughModel": [
       {
         "id": 35184752952113,
         "osm": "way/380863281",
         "kind": "path",
         "level": "tunnel",
-        "insideM": 17
+        "insideM": 31
       },
       {
         "id": 35184985068733,
@@ -1469,18 +1473,11 @@
         "insideM": 23
       },
       {
-        "id": 35184445630223,
-        "osm": "way/73541391",
-        "kind": "path",
-        "level": "ground",
-        "insideM": 5
-      },
-      {
         "id": 35184752952105,
         "osm": "way/380863273",
         "kind": "path",
         "level": "tunnel",
-        "insideM": 28
+        "insideM": 20
       },
       {
         "id": 35184753296970,
@@ -1495,25 +1492,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.11,
-      "gapP95": 0.99,
-      "gapMax": 10.97,
-      "zeroMin": -19.5,
-      "zeroP50": -2.42,
-      "zeroMax": 10.54,
-      "floatingRimShare": 0.1
+      "gapP50": -0.89,
+      "gapP95": -0.49,
+      "gapMax": 3.35,
+      "zeroMin": -7.14,
+      "zeroP50": 2.15,
+      "zeroMax": 7.97,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 47,
-      "groundAtAnchor": 40.35,
-      "gapP50": -1.43,
-      "gapMax": 7.39,
-      "zeroMin": -20.14,
-      "zeroP50": -2.88,
-      "zeroMax": 11,
-      "floatingRimShare": 0.02
+      "groundAtAnchor": 38.5,
+      "gapP50": -0.89,
+      "gapMax": 3.35,
+      "zeroMin": -7.14,
+      "zeroP50": 2.15,
+      "zeroMax": 7.97,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The palace lies on its mapped halls in the west of the walled park, front gate Donhwamun in the south on the street, throne hall Injeongjeon 180 m north of it, the Yeongyeongdang house and the pavilions of the Secret Garden up to 610 m north. The overlap of 0.626 comes from court paving, corridors and eaves. Six mapped houses (way 614403299 at Yeongyeongdang, 272 m2, and five small wings beside Huijeongdang, ways 895432700 to 895432703 and 895432732) stood inside the model; their outlines were added to the cutout, and now nothing generic is left in it, while the unmodelled service houses stay. Geumcheongyo takes the place of the mapped bridge way 301282739 and the path joins at both ends; the bridge is drawn once. Pending because of the ground. Every building was set on the regional terrain with a foundation of only a few decimeters. There the walls nearly all reach the ground (up to 1.1 m short at two gates), but on the planet terrain the garden pavilions and the residences hang: Gwallamjeong 2.6 m, the lower court of Yeongyeongdang 2.2 m, the east residence 1.9 m, Injeongmun gate 1.2 m. On both terrains the ground rises through courts that are level in reality: by 3.6 m over the threshold of Donhwamun, 3.9 m in the southeast corridor of the entrance court, 3.1 m in the west corridor of the throne court. The site needs level terraces, one for each court, at the floor heights of the model (base 47 m): 37.5 m at the front gate, about 44 m in the entrance court, 51.5 to 52 m at the corridors of the throne court."
+  "notes": "The building cutout holds the outlines of the 42 mapped buildings that the model shows. The viewer's own code takes exactly these away, the same ones from near and from far, and cuts none in part. Four small mapped wings beside Huijeongdang (ways 895432700 to 895432703), which the model does not have, stand again beside it; the fit check also lists ways 894611040 and 788178727, which the viewer does remove. The mapped bridge way 301282739 gives way to Geumcheongyo, whose deck the path 73541390 joins at both ends. The viewer's elevation data showed a false hill: the throne court at 55 m, where laser lines of ICESat-2 and GEDTM30 give 37.0 to 37.6 m. The floors follow the laser heights and the steps counted in photographs. The drawn street at the front gate lies at about 38.2 m, the laser reads 32.2 to 33.2 m there, so the palace and its ground are raised by 5.5 m as a whole and the gate meets the street on both elevation sources. Four site grades set the courts, the garden, Nakseonjae and the grounds. No part of the rim floats on either source; the one open value, 3.4 m, is a roof corner. Changgyeonggung next door has grades of its own since 25 December 2026, made to the same heights, and the two grounds meet at the common wall; the fit of this palace did not change by them. The map tags the paths under the gates as tunnels; the record names them as passages on the ground, so that no tunnel is drawn inside the gates."
 }

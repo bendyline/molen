@@ -17,10 +17,11 @@ export const surfaces = {
   gold: { slot: 'trim', localRef: 'palette:#fffdf6', name: 'gilded brass beads', metallic: 0.25, roughness: 0.42 },
   glass: { slot: 'window', localRef: 'palette:#ffffff', metallic: 0.15, roughness: 0.3 },
 };
+// Linear light, set beside the open photographs: multiplied with the mean of the shared texture.
 const c = {
-  granite: [0.7, 0.7, 0.67], coping: [0.64, 0.65, 0.63], rib: [0.66, 0.66, 0.63], plinth: [0.56, 0.59, 0.62], step: [0.62, 0.63, 0.63],
-  deck: [0.5, 0.51, 0.5], paving: [0.74, 0.69, 0.58], gold: [0.86, 0.64, 0.22], dark: [0.17, 0.14, 0.12], canopy: [0.25, 0.18, 0.15],
-  glass: [0.2, 0.25, 0.27], pale: [0.6, 0.66, 0.63], bronze: [0.4, 0.29, 0.16], copper: [0.42, 0.46, 0.43], timber: [0.42, 0.28, 0.2],
+  granite: [0.44, 0.45, 0.44], coping: [0.38, 0.39, 0.385], rib: [0.41, 0.42, 0.405], plinth: [0.33, 0.35, 0.38], step: [0.4, 0.41, 0.41],
+  deck: [0.32, 0.33, 0.32], paving: [0.58, 0.54, 0.46], gold: [0.52, 0.29, 0.04], dark: [0.035, 0.026, 0.02], canopy: [0.06, 0.038, 0.028],
+  glass: [0.1, 0.125, 0.135], pale: [0.2, 0.215, 0.2], bronze: [0.16, 0.11, 0.055], copper: [0.27, 0.3, 0.28], timber: [0.11, 0.065, 0.043],
 };
 const BASE = -1.15, PLINTH = 1.09, SILL = 1.85, HEAD = 4.37, PARAPET = 6.31, DECK = 5.95, SILL2 = 6.33, HEAD2 = 8.48;
 const SOFFIT = 9.8, CORNICE = 10.15, RIM = 11.02, ROOF_DECK = 10.55, ATTIC = 12.92, TOP = 13.18;
@@ -136,7 +137,8 @@ function terrace(out, ring, isHouse) {
 }
 
 // ---- street front -----------------------------------------------------------------------------
-const FX0 = -7.602, FX1 = 12.169, FZ = 15.554;
+// as wide as the straight part of the main body behind it, so that no slit stays open between them
+const FX0 = -7.622, FX1 = 12.182, FZ = 15.554;
 function streetBlock(out) {
   const F = frame([FX0, FZ], [FX1, FZ]), E = frame([FX1, FZ], [FX1, FRONT]), W = frame([FX0, FRONT], [FX0, FZ]), u = (x) => x - FX0;
   const right = { u0: u(7.44), u1: F.L, y0: SILL, y1: HEAD, D: 0.26, cornerR: true, lights: [] }, left = { u0: 0, u1: u(mirror(7.44)), y0: SILL, y1: HEAD, D: 0.26, cornerL: true, lights: [] };
@@ -230,11 +232,11 @@ function body(out) {
   }
   // north side: stair window, small lights and doors to the terrace (from the photographs)
   const E = frame([RIGHT, FRONT - R], [RIGHT, REAR]), z = (v) => FRONT - R - v, w = (z0, z1, y0, y1, more = {}) => ({ u0: z(z0), u1: z(z1), y0, y1, lights: [0.5], ...more });
-  const north = [w(6.95, 5.45, 2.2, 4.28), w(4.2, 3.9, 2.2, 3.28, { lights: [], transom: 0 }), w(2.85, 2.5, 2.2, 3.28, { lights: [], transom: 0 }), w(1.1, -0.45, 2.2, 4.28), w(6.95, 5.75, 6.2, 8.28, { lights: [] }), w(4.08, 2.42, 4.95, 8.2, { transom: 0.7 }), w(0.8, -0.3, 6.2, 8.15, { lights: [] }), w(-5.1, -7.3, DECK + 0.05, 8.2, { sill: false }), w(-8.3, -10.5, DECK + 0.05, 8.2, { sill: false })];
+  const north = [w(6.95, 5.45, 2.2, 4.28), w(4.2, 3.9, 2.2, 3.28, { lights: [], transom: 0 }), w(2.85, 2.5, 2.2, 3.28, { lights: [], transom: 0 }), w(1.1, -0.45, 2.2, 4.28), w(6.95, 5.75, 6.2, 8.28, { lights: [] }), w(4.08, 2.42, 4.95, 8.2, { transom: 0.7 }), w(0.8, -0.3, 6.2, 8.15, { lights: [] }), w(-5.75, -9.95, DECK + 0.05, 8.25, { sill: false, lights: [0.23, 0.5, 0.77], transom: 0.76 })];
   side(out, E, z(-4.1), north, true);
-  // south side: not seen on an open photograph, kept in the same rhythm
+  // south side: only the terrace door is seen (from inside); the rest keeps the rhythm of the north side
   const W = frame([LEFT, REAR], [LEFT, FRONT - R]), v = (n) => n - REAR, s = (z0, z1, y0, y1, more = {}) => ({ u0: v(z0), u1: v(z1), y0, y1, lights: [0.5], ...more });
-  const south = [...[-3.2, 0.1, 3.4].flatMap((a) => [s(a, a + 1.6, 2.2, 4.28), s(a, a + 1.6, 6.2, 8.28)]), s(-10.6, -8.6, DECK + 0.05, 8.2, { sill: false }), s(-7.6, -5.6, DECK + 0.05, 8.2, { sill: false })];
+  const south = [...[-3.2, 0.1, 3.4].flatMap((a) => [s(a, a + 1.6, 2.2, 4.28), s(a, a + 1.6, 6.2, 8.28)]), s(-10.25, -6.05, DECK + 0.05, 8.25, { sill: false, lights: [0.23, 0.5, 0.77], transom: 0.76 })];
   side(out, W, v(-4.71), south, false);
   garden(out);
 }
@@ -298,7 +300,7 @@ function crown(out) {
   for (const [a, b] of [[7.5, 6.55], [mirror(6.55), -2.94]]) if (lod > 1) { bar(out, 'granite', re, Y(a), Y(b), low, top, -0.25, -0.08, c.granite); flutes(out, re, Y(a), Y(b), low, top, -0.08); }
   for (const [x, z] of A) bead(out, x, z, ROOF_DECK, ATTIC - 0.02);
   rim(out, 'granite', P, ATTIC, TOP - 0.06, c.coping); flat(out, 'granite', P, ATTIC, down, c.coping); rim(out, 'copper', P, TOP - 0.06, TOP, c.copper); flat(out, 'copper', P, TOP, up, c.copper);
-  if (lod > 2) for (let x = P[0][0] + 0.65; x < P[1][0]; x += 0.65) { const s = frame([x, P[0][1]], [x, P[2][1]]); bar(out, 'copper', s, 0, s.L, TOP, TOP + 0.03, -0.02, 0.02, c.copper); }
+  if (lod > 2) for (let x = P[0][0] + 0.65; x < P[1][0]; x += 0.65) { const s = frame([x, P[0][1]], [x, P[2][1]]); bar(out, 'copper', s, 0.12, s.L - 0.12, TOP, TOP + 0.03, -0.02, 0.02, c.copper); }
 }
 
 // ---- the two salons toward the garden, with their pergolas ------------------------------------------
@@ -308,18 +310,17 @@ function salons(out) {
   const ring = lod < 2 ? chamfer.slice(0, 5) : [[RIGHT, z0], [inner, z0], [inner, -4.32], [16.38, -4.32], [16.38, z1], [x1, z1], [x1, g0], [16.32, g0], [16.32, -11.16], [15.94, -11.16], [15.94, -11.38], [gx, -11.38], [gx, REAR]];
   const top = lod < 2 ? PARAPET : PARAPET - 0.13;
   ring.slice(1).forEach((b, i) => {
-    const p = frame(ring[i], b), long = p.L > 4, holes = long ? [[0.75, 2.75], [3.55, 5.55]].map(([u0, u1]) => ({ u0, u1, y0: 1.95, y1: 4.42, lights: [0.5] })) : [];
+    const p = frame(ring[i], b), long = p.L > 4, holes = long ? [0.6, 2.55, 4.5].map((u0) => ({ u0, u1: u0 + 1.3, y0: 1.95, y1: 4.42 })) : [];
     wall(out, p, BASE, PLINTH, [], { role: 'plinth', color: c.plinth }); wall(out, p, PLINTH, top, holes); for (const h of holes) opening(out, p, h);
   });
   bead(out, 15.12, z0, PLINTH, top, 0.05); bead(out, inner, z0, PLINTH, top); bead(out, gx, REAR, PLINTH, top); bead(out, x1, g0, PLINTH, top); bead(out, x1, z1, PLINTH, top);
   terrace(out, chamfer, ([x]) => x === RIGHT && 'x');
-  // round one on the south side, glazed between granite piers
-  const cx = -11.1, cz = -8.15, rx = 3.28, rz = 3.44, n = [4, 6, 8, 12][lod], round = Array.from({ length: n + 1 }, (_, i) => { const g = (Math.PI * i) / n; return [cx - rx * Math.sin(g), cz - rz * Math.cos(g)]; });
-  const wide = lod > 2 ? (i) => i % 3 !== 0 && i < 9 : (i) => i % 2 === 1 && i < 6;
+  // round one on the south side with five windows between granite piers
+  const cx = -11.1, cz = -8.15, rx = 3.28, rz = 3.44, turns = lod === 0 ? [0, 50, 90, 130, 180] : [0, 13, 35, 46, 68, 79, 101, 112, 134, 145, 167, 180], n = turns.length - 1;
+  const onCurve = (g, r) => [cx - (rx + r) * Math.sin((g * Math.PI) / 180), cz - (rz + r) * Math.cos((g * Math.PI) / 180)], round = turns.map((g) => onCurve(g, 0));
   round.slice(1).forEach((b, i) => {
-    const p = frame(round[i], b); wall(out, p, BASE, PLINTH, [], { role: 'plinth', color: c.plinth });
-    const h = lod > 0 && wide(i) ? { u0: 0, u1: p.L, y0: 1.95, y1: HEAD } : null; wall(out, p, PLINTH, top, h ? [h] : []);
-    if (h) curved(out, p, h, lod < 3 || i % 3 === 1, lod < 3 || i % 3 === 2);
+    const p = frame(round[i], b), holes = lod > 0 && i % 2 ? [{ u0: 0.02, u1: p.L - 0.02, y0: 1.95, y1: 4.42 }] : [];
+    wall(out, p, BASE, PLINTH, [], { role: 'plinth', color: c.plinth }); wall(out, p, PLINTH, top, holes); for (const h of holes) opening(out, p, h);
   });
   const back = frame(round[n], [LEFT, round[n][1]]); wall(out, back, BASE, PLINTH, [], { role: 'plinth', color: c.plinth }); wall(out, back, PLINTH, top);
   bead(out, cx, REAR, PLINTH, top); bead(out, cx, round[n][1], PLINTH, top);
@@ -331,10 +332,12 @@ function salons(out) {
   for (const x of [16.25, 15.0]) block(out, 'timber', [x - 0.08, 8.5, -11.45], [x + 0.08, 8.68, -4.1], c.timber);
   const every = lod > 2 ? 0.42 : lod > 1 ? 0.6 : 1.2;
   for (let z = -11.3; z < -4.1; z += every) block(out, 'timber', [RIGHT, 8.68, z - 0.05], [17.0, 8.82, z + 0.05], c.timber);
-  const at = (g, r) => [cx - (rx + r) * Math.sin((g * Math.PI) / 180), cz - (rz + r) * Math.cos((g * Math.PI) / 180)];
-  for (const g of [12, 38, 64, 90, 116, 142, 168]) post(...at(g, -0.45));
-  for (let i = 0; i < 6; i++) { const a = at(12 + 26 * i, -0.45), b = at(38 + 26 * i, -0.45), p = frame(a, b); panel(out, 'timber', p, 0, p.L, 8.5, 8.68, 0.08, c.timber); face(out, 'timber', [p(0, 8.5, -0.08), p(p.L, 8.5, -0.08), p(p.L, 8.68, -0.08), p(0, 8.68, -0.08)], p.back, c.timber); face(out, 'timber', [p(0, 8.5, -0.08), p(p.L, 8.5, -0.08), p(p.L, 8.5, 0.08), p(0, 8.5, 0.08)], down, c.timber); }
-  for (let z = cz - 3.2; z < cz + 3.25; z += every) block(out, 'timber', [cx - (rx + 0.2) * Math.sqrt(Math.max(0, 1 - ((z - cz) / (rz + 0.2)) ** 2)), 8.68, z - 0.05], [LEFT, 8.82, z + 0.05], c.timber);
+  // over the round terrace beams spread like a fan from the house, with battens along the curve
+  const cols = [15, 45, 75, 105, 135, 165], middle = [LEFT, cz], lerp = (q, f) => [middle[0] + (q[0] - middle[0]) * f, middle[1] + (q[1] - middle[1]) * f];
+  const timber = (a, b, y0, y1, w) => { const p = frame(a, b); panel(out, 'timber', p, 0, p.L, y0, y1, w, c.timber); for (const [y, dir] of [[y1, up], [y0, down]]) face(out, 'timber', [p(0, y, -w), p(p.L, y, -w), p(p.L, y, w), p(0, y, w)], dir, c.timber); face(out, 'timber', [p(0, y0, -w), p(p.L, y0, -w), p(p.L, y1, -w), p(0, y1, -w)], p.back, c.timber); if (lod > 1) for (const [u, dir] of [[0, p.left], [p.L, p.t]]) face(out, 'timber', [p(u, y0, -w), p(u, y0, w), p(u, y1, w), p(u, y1, -w)], dir, c.timber); };
+  for (const g of cols) { post(...onCurve(g, -0.45)); timber(middle, onCurve(g, 0.1), 8.5, 8.68, 0.07); }
+  const rows = lod > 2 ? [0.34, 0.45, 0.56, 0.67, 0.78, 0.89, 1] : lod > 1 ? [0.4, 0.6, 0.8, 1] : [0.6, 1], stops = [2, ...cols, 178];
+  for (const f of rows) for (let i = 1; i < stops.length; i++) timber(lerp(onCurve(stops[i - 1], 0.05), f), lerp(onCurve(stops[i], 0.05), f), 8.68, 8.8, 0.045);
 }
 /** Raised terrace before the garden doors, with steps between two low walls. */
 function gardenTerrace(out) {

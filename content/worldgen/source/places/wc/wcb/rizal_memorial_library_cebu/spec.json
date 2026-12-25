@@ -9,7 +9,7 @@
     "longitude": 123.89202452342168,
     "latitude": 10.312059629392428
   },
-  "visualBrief": "Pale Neoclassical library with a recessed green-arched street façade, paired stairs, balcony and small seated figure.",
+  "visualBrief": "Cream U-shaped house of three floors around a small court: five green arched windows under a frieze with octagonal cartouches, the name on the parapet, a balustraded terrace with a seated Rizal over the arched library door, two stairs rising from the door toward the wings, and a balcony window under a broken pediment on each wing.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z is the front on Osmeña Boulevard.",
@@ -19,13 +19,20 @@
     "architect": "Juan M. Arellano",
     "openingYear": 1939,
     "storeys": 3,
-    "architecturalHeightMeters": 11,
-    "heightBasis": "Retained OSM building height rounded to the nearest metre."
+    "architecturalHeightMeters": 14.2,
+    "heightBasis": "Measured in open photographs with the mapped width of the court as scale; about 5 percent uncertain."
   },
   "geometrySource": "Original meter-scale construction from published architectural references.",
   "referencePages": [
+    "https://commons.wikimedia.org/wiki/File:Cebu_City_Public_Library_(Osme%C3%B1a_Boulevard,_Cebu_City;_01-12-2024).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cebu_City_Public_Library_(Osme%C3%B1a_Boulevard,_Cebu_City;_09-05-2022).jpg",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Library_in_Cebu_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_%26_Museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_and_Museum_-_Facade.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_and_Museum_-_Feb_2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_and_Museum_-_Right-wing_tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_and_Museum.jpg",
     "https://pia.gov.ph/news/nhcp-unveils-rizal-memorial-library-and-museum-historical-marker/",
-    "https://commons.wikimedia.org/wiki/File:Rizal_Memorial_Library_and_Museum_in_Cebu_City%2C_Cebu%2C_Philippines.jpg",
     "https://www.sunstar.com.ph/cebu/a-legacy-of-learning-the-story-of-cebu-city-public-library",
     "https://www.openstreetmap.org/way/230288049",
     "https://www.openstreetmap.org/way/1289547125",
@@ -53,37 +60,43 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "stucco": {
+          "wall": {
             "slot": "wall",
-            "graph": "stucco",
-            "roughness": 0.81
-          },
-          "stone": {
-            "slot": "wall",
-            "graph": "stone_limestone",
-            "roughness": 0.83
-          },
-          "paving": {
-            "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.92
-          },
-          "roof": {
-            "slot": "roof",
-            "graph": "membrane",
-            "roughness": 0.93
+            "graph": "plaster_lime",
+            "roughness": 0.86
           },
           "trim": {
             "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.49,
-            "metallic": 0.16
+            "graph": "concrete_plain",
+            "roughness": 0.82
           },
-          "glass": {
+          "base": {
+            "slot": "foundation",
+            "graph": "concrete_plain",
+            "roughness": 0.9
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "concrete_plain",
+            "roughness": 0.92
+          },
+          "tile": {
+            "slot": "foundation",
+            "graph": "tile_ceramic",
+            "roughness": 0.75
+          },
+          "metal": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.55,
+            "metallic": 0.12
+          },
+          "pane": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "roughness": 0.27,
-            "metallic": 0.18
+            "name": "Green glass, louvres and door leaves",
+            "roughness": 0.42,
+            "metallic": 0.05
           }
         }
       }
@@ -92,22 +105,24 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Representative entrance, relief, fenestration, seated figure and roof details. Source photograph pixels and sign lettering are excluded. Exterior only."
+    "Heights were measured in photographs with the mapped width of the court as scale and are about 5 percent uncertain.",
+    "No open photograph shows the outer sides, the rear or the roof: their windows repeat the court sides and the roof is a plain sunken deck.",
+    "The plaster scrolls, the seated group and the wrought iron are simplified. Shrubs in the urns are plain green forms."
   ],
   "qaCameras": [
     {
       "name": "blvd-front",
       "position": [
-        30,
-        13,
-        43
+        17,
+        7,
+        37
       ],
       "lookAt": [
         0,
-        4.5,
-        1
+        6,
+        4
       ],
-      "fov": 41
+      "fov": 44
     },
     {
       "name": "rear",
@@ -118,46 +133,88 @@
       ],
       "lookAt": [
         0,
-        4,
+        6,
         0
       ],
-      "fov": 45
+      "fov": 42
+    },
+    {
+      "name": "court",
+      "position": [
+        -1.4,
+        1.7,
+        21.5
+      ],
+      "lookAt": [
+        0,
+        5.6,
+        6
+      ],
+      "fov": 62
+    },
+    {
+      "name": "stair-and-wing",
+      "position": [
+        -6.5,
+        2.2,
+        21.5
+      ],
+      "lookAt": [
+        5.5,
+        5.6,
+        8
+      ],
+      "fov": 54
+    },
+    {
+      "name": "wing-balcony",
+      "position": [
+        13.5,
+        2,
+        25.5
+      ],
+      "lookAt": [
+        11.6,
+        6.6,
+        13
+      ],
+      "fov": 54
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    30.8881893157959,
-    12.669999957084656,
-    21.8274507522583
+    31.9509334564209,
+    17.09999990463257,
+    26.267449378967285
   ],
   "actualBounds": {
     "min": [
-      -15.34391975402832,
-      -1.6699999570846558,
-      -8.437450408935547
+      -15.873920440673828,
+      -2.9000000953674316,
+      -8.967450141906738
     ],
     "max": [
-      15.544269561767578,
-      11,
-      13.390000343322754
+      16.07701301574707,
+      14.199999809265137,
+      17.299999237060547
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stucco",
-      "slot": "wall",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.membrane",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "roof",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "slot": "trim",
       "uv": "repeats"
     },
     {
@@ -169,13 +226,18 @@
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.tile_ceramic",
+      "slot": "foundation",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2370,
-    "vertices": 4812,
-    "materials": 6,
-    "bytes": 205376,
-    "sha256": "sha256:37d7839e69e68e6a4746623a40f14e39028540589ad354b218b6d1193fd4cec8"
+    "triangles": 12379,
+    "vertices": 27299,
+    "materials": 7,
+    "bytes": 1135548,
+    "sha256": "sha256:5671ad36d27ddf8ca53deb897f63d4f775479f529343d56a489c892316d08871"
   }
 }

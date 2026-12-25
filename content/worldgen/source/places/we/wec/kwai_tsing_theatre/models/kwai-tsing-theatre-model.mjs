@@ -483,8 +483,35 @@ function canopy(o, a, b, lod, mast = false) {
     if (lod >= 2) tube(o, 'metal', high, P([L * 0.5, A.foyerTop, 0]), 0.025, 5);
   }
 }
-function colonnade(o, a, b, lod) {
-  const { L, P, n } = edgeFrame(a, b);
+function colonnade(o, a, b, lod, { closeStart = false, closeEnd = false } = {}) {
+  const { L, P, n, u } = edgeFrame(a, b);
+  // The recess ends against the foyer and against the end wall of the wing: without these returns one looks into the building.
+  for (const [x, facing] of [
+    ...(closeStart ? [[0, 1]] : []),
+    ...(closeEnd ? [[L, -1]] : []),
+  ])
+    Q(
+      o,
+      'wall',
+      [
+        [x, 0.2, 0],
+        [x, 0.2, -A.columnRecess],
+        [x, 10.8, -A.columnRecess],
+        [x, 10.8, 0],
+      ].map(P),
+      [u[0] * facing, 0, u[1] * facing],
+    );
+  Q(
+    o,
+    'roof',
+    [
+      [0, 10.8, 0],
+      [L, 10.8, 0],
+      [L, 10.8, -A.columnRecess],
+      [0, 10.8, -A.columnRecess],
+    ].map(P),
+    [0, -1, 0],
+  );
   curtain(o, a, b, lod, { recess: A.columnRecess, top: 10.8 });
   strip(o, 'wall', a, b, 10.8, 11.5);
   windowWall(o, a, b, 11.5, A.barTop, [[12.1, 14.4]], lod, { depth: 0.5, spacing: 6, width: 3 });
@@ -494,7 +521,11 @@ function colonnade(o, a, b, lod) {
     tube(o, 'wall', P([x, 0.2, -0.05]), P([x, 11.5, -0.05]), 0.48, [4, 6, 10, 16][lod], C.wall);
   }
   if (lod) {
-    for (const y of [4.5, 10.7]) {
+    // The gallery floor half way up, seen from below and from above; the ceiling closes the recess at the top.
+    for (const [y, up] of [
+      [4.5, 1],
+      [4.3, -1],
+    ])
       Q(
         o,
         'roof',
@@ -504,10 +535,9 @@ function colonnade(o, a, b, lod) {
           [L, y, -A.columnRecess],
           [0, y, -A.columnRecess],
         ].map(P),
-        [0, 1, 0],
+        [0, up, 0],
       );
-      strip(o, 'roof', a, b, y - 0.2, y);
-    }
+    strip(o, 'roof', a, b, 4.3, 4.5);
     colonnadeEvidence.push({
       center: worldPoint(P([L / (N * 2), 6, 0])),
       normal: worldVector(n),
@@ -553,8 +583,11 @@ export function buildKwai(o, _frame = null, lod = 3) {
       curtain(o, a, b, lod, { door: index === 33 || index === 34 });
       strip(o, 'metal', a, b, 9.4, 9.8, 0.035);
       strip(o, 'wall', a, b, 9.8, 10.9);
+      // The last bay of the foyer front runs on under the higher side wing: its wall goes up to the wing's parapet.
+      if (top > A.foyerTop) strip(o, 'wall', a, b, 10.9, top + 0.8);
       canopy(o, a, b, lod, [29, 33, 37].includes(index));
-    } else if (index >= 39 && index <= 40) colonnade(o, a, b, lod);
+    } else if (index >= 39 && index <= 40)
+      colonnade(o, a, b, lod, { closeStart: index === 39, closeEnd: index === 40 });
     else if (index >= 15 && index <= 28)
       windowWall(o, a, b, 0.2, top, [[0.65, 3.1]], lod, { spacing: 7, width: 3.1 });
     else if (index >= 3 && index <= 10)
@@ -691,6 +724,6 @@ export const kwaiModel = {
     p.geometryBasis,
     p.sectionBasis,
     'Five exact already-published2006/2007 Chong Fat creatorPD exteriors only; protected hero/nightphotos, interiors, ads/sculptures and unrelated imagery unselected. No supplemental imagery/copied texture pixels/generated bitmap or article/media/rightsmetadata repair. Native48control whole outline retained; internal boundaries/heights/hidden elevations/opening census/finish and canopy support arrangement original bounded estimates. Glass/canopy use opaque medium-fi surfaces without an interior/sorting claim.',
-    'Independent400m129x129field16641values/two raw tiles frozen before all floors/sections/geometry. Fixed-.6065m provider-relative SW datum unchanged; urban source includes tall building artifacts and source ground/thresholds are unsurveyed. Geographic preview/replaceFootprint=false, no fit/flatten/reacquire or plaza plate.',
+    'Independent400m129x129field16641values/two raw tiles frozen before all floors/sections/geometry. Fixed-.6065m provider-relative SW datum unchanged; urban source includes tall building artifacts and source ground/thresholds are unsurveyed. That study kept replaceFootprint=false and no fit/flatten/reacquire or plaza plate. The present placement record takes the mapped theatre away and stands at a fixed 6.5m on a site grade (sources: reference-rights/open-review.md).',
   ],
 };

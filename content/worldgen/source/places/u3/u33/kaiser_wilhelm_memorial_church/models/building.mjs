@@ -155,6 +155,8 @@ function gable(out, F, u, half, y, Y, depth, detail, { slot = 'stone', color = S
     quad4(out, slot, ...q([P(0, -0.1, 0.25), P(0, w, 0.25), P(1, w, 0.25), P(1, -0.1, 0.25)]), detail > 1 ? STONE_DARK : COPPER_DARK);
     quad4(out, 'copper', ...q([P(0, w, 0.25), P(0, w, -1), P(1, w, -1), P(1, w, 0.25)]), COPPER);
     if (detail > 1) quad4(out, 'copper', ...q([P(0, w, -1), P(0, 0, -1), P(1, 0, -1), P(1, w, -1)]), COPPER);
+    // The lower end of the coping.
+    if (detail > 1) quad4(out, 'copper', ...q([P(0, -0.1, 0.25), P(0, -0.1, -1), P(0, w, -1), P(0, w, 0.25)]), COPPER);
   }
 }
 
@@ -182,8 +184,8 @@ function body(out, detail) {
     abox(out, 'brick', [4.9, FLOOR - 0.1, -13.35], [7.4, EAVE - 0.4, -4.9], RUIN, { bottom: false });
     abox(out, 'stone', [-9.9, FLOOR - 0.1, 4.9], [5, EAVE, 13.2], STONE, { bottom: false });
     abox(out, 'brick', [4.9, FLOOR - 0.1, 4.9], [7.4, EAVE - 0.4, 13.15], RUIN, { bottom: false });
-    abox(out, 'stone', [-9.9, 20.5, -5], [5, EAVE, 5], STONE, { bottom: true });
-    abox(out, 'brick', [4.9, 20.4, -5], [7.4, EAVE - 0.4, 5], RUIN, { bottom: true });
+    abox(out, 'stone', [-9.9, 20.5, -4.9], [5, EAVE, 4.9], STONE, { bottom: true });
+    abox(out, 'brick', [4.9, 20.4, -4.9], [7.4, EAVE - 0.4, 4.9], RUIN, { bottom: true });
     pierced(out, 'stone', W, [-5, 5, FLOOR, 20.6], disc(0, 15.2, 4.2, pick(detail, 0, 0, 14, 28)), 2, STONE, RUIN_DARK);
     pierced(out, 'brick', E, [-5, 5, FLOOR, 20.6], arch(0, FLOOR + 0.5, 7.6, 10.4, pick(detail, 0, 0, 5, 10)), 2.3, RUIN, RUIN_DARK);
     const n = pick(detail, 0, 0, 14, 28);
@@ -286,10 +288,10 @@ function apses(out, detail) {
 /** Clock tower: square to octagon, clocks, arcades, belfry, and the broken copper spire. */
 function shaft(out, detail) {
   const at = (r, y) => oct([0, 0], r, y);
-  // The square crossing narrows to eight sides.
+  // The square crossing narrows to eight sides; its foot stands in the walls, the east wall being the lowest and nearest.
   const base = at(6.5, 0).map(([x, , z]) => {
     const k = Math.abs(x) > Math.abs(z);
-    return [Math.sign(x) * (k ? 7.55 : 5), 24.3, Math.sign(z) * (k ? 5 : 7.55)];
+    return [Math.sign(x) * (k ? (x > 0 ? 7.35 : 7.55) : 5), 24, Math.sign(z) * (k ? 5 : 7.55)];
   });
   band(out, 'brick', base, at(6.45, 33), RUIN);
   const rings = [[33, 6.45], [45, 6.3], [45.1, 6.8], [45.9, 6.8]];
@@ -298,7 +300,7 @@ function shaft(out, detail) {
   const E = facade([6.9, 0], [0, -1]);
   // Upper nave arch, open into the dark drum.
   const o = arch(0, 25, 5.6, 6.2, pick(detail, 1, 3, 5, 10));
-  const lean = (u, y, d) => E.P(u, y, d + 0.55 - (y - 24.3) * 0.11);
+  const lean = (u, y, d) => E.P(u, y, d + 0.45 - (y - 24) * 0.1);
   if (detail > 1) fan(out, 'brick', o.map(([u, y]) => lean(u * 1.2, y > 25 ? y + 0.6 : y, 0.08)), RUIN_DARK);
   fan(out, 'glass', o.map(([u, y]) => lean(u, y, 0.16)), VOID);
   const ring = oct([0, 0], 6.45);

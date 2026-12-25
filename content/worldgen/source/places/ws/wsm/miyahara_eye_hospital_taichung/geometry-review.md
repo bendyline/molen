@@ -1,16 +1,7 @@
-# Miyahara former eye hospital geometry review
+# Miyahara exterior review
 
-The 1927 red-brick arcade and 2012 glass mansard follow the named Miyahara shell W654378518. The two entrance sills face Zhongshan Road and five longer arches face Luchuan East Street. Their seven sills sit about 4–12 cm above retained ground. The cutout preserves the adjoining block, streets and river.
+The long wall, the rear and the notch follow OpenStreetMap way 654378518. The chamfered entrance, the low walls and the glass come from the cameras of three open photographs solved together; see [open sources and estimates](reference-rights/open-review.md).
 
-Medium-fi exterior of the 2012 adaptation. Floor heights and material reflectance are approximate. The map retains the adjacent block and Luchuan riverbank.
+The near level has the seven arches with their brick rings, thirteen upper windows with the bricked one behind its grille, the cement cornice with rounded posts, the columns with their capitals, the porch with wooden doors, the copper alcove and the crossing bars on every side of the glass. District and skyline keep the folds, the dark undersides and the brick walls in the mean colors of the parts they stand for.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| skyline | 200 |
-| district | 1714 |
-| street | 4420 |
-| closeup | 4420 |
-
-Source sha256:038e5e8851d3fb59b57d84117734fb6530b7742dba7a3417687f3e172829b8f5. Runtime sha256:8747ee0f8b021b5578477e76cc1a964ad48edd3ade9988f6ebb2ed9d761c66f1.
-
-[Native geographic placement review](native-placement-review.json)
+The older [placement review](native-placement-review.json) was written for the former model.

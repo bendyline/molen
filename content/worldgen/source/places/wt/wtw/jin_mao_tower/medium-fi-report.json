@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.jin_mao_tower",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.jin_mao_tower",
-    "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433"
+    "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249"
   },
-  "sourceHash": "sha256:1eec5337a770b7d2407155ff6f18390365110187c586c234ff14da4dd5af9b3d",
-  "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:9a6c49505e9c994b277c93398855bdbd12ee6e3af1f864b08ad6597022547627",
+  "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
-      "bytes": 87332,
-      "gzipBytes": 13328,
-      "triangles": 857,
-      "cpuBytes": 85928,
-      "gpuBytes": 85928,
+      "hash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
+      "bytes": 96624,
+      "gzipBytes": 15264,
+      "triangles": 936,
+      "cpuBytes": 95220,
+      "gpuBytes": 95220,
       "errorMeters": 3,
       "drawCalls": 1
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
-      "bytes": 288624,
-      "gzipBytes": 56235,
-      "triangles": 3107,
-      "cpuBytes": 284828,
-      "gpuBytes": 284828,
+      "hash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
+      "bytes": 315108,
+      "gzipBytes": 65304,
+      "triangles": 3356,
+      "cpuBytes": 311304,
+      "gpuBytes": 311304,
       "errorMeters": 1.5,
       "drawCalls": 3
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:65a5f0d1e7b7bfb5ae0c86b56b5b4f6550b74b24a3dd2b93fcad6ddf3da14314",
-      "bytes": 1391116,
-      "gzipBytes": 260928,
-      "triangles": 15725,
-      "cpuBytes": 1387292,
-      "gpuBytes": 1387292,
+      "hash": "sha256:cadef7c4b88c01ca30237325888e2efa96a6ce4f044a4647f3c428fdd4451889",
+      "bytes": 1423092,
+      "gzipBytes": 275627,
+      "triangles": 15996,
+      "cpuBytes": 1419264,
+      "gpuBytes": 1419264,
       "errorMeters": 0.65,
       "drawCalls": 3
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
-      "bytes": 2623568,
-      "gzipBytes": 479164,
-      "triangles": 29601,
-      "cpuBytes": 2619740,
-      "gpuBytes": 2619740,
+      "hash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
+      "bytes": 3229048,
+      "gzipBytes": 653861,
+      "triangles": 33764,
+      "cpuBytes": 3225216,
+      "gpuBytes": 3225216,
       "errorMeters": 0.3,
       "drawCalls": 3
     }
@@ -97,29 +104,29 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:3e70b1e326a7ebb28a8771a199e02050c19733883ed1749fcd6def9defc1357b",
+      "hash": "sha256:b6d4099307a67195ff5c48bf729d720bbd8af8bfe3a8ac9ed1f4f1c4edb3bac3",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          432,
+          431.9999,
           444.25,
           747
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -132,35 +139,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:6bd3c00503ad272e81e1861a894db0fb453484bf2a5f1b30a1ddc6214d3e3862",
+      "hash": "sha256:019e44f1837be29bd5e9f64d2c49c7cc92417b355b73c2b595ea25030dda810e",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          432,
+          431.9999,
           444.25,
           747
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -173,35 +188,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:8f0ca2826372d819ef940ec83a894aa6a267a158c5c84a40e42d103a8c14b4b7",
+      "hash": "sha256:1d1b18c0b2680383785c99a3f00f89fe29f28833e35b06868836b606220046c4",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          432,
+          431.9999,
           444.25,
           747
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -214,35 +237,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:74f16f9a195df4d4da9c35975e437f567a9eb5b2b214a0027d809a0eb24dc14a",
+      "hash": "sha256:542fd3c50dc2041111c6e43065004704058240433589c1731751d476cfd3b5d5",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          432,
+          431.9999,
           444.25,
           747
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -255,35 +286,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:6147179a9e181bdb67a22db7cec997394656cec70a60a167f6ba42df35aff3aa",
+      "hash": "sha256:a3aaa07e6d93d4002172213039589401ebee807ae8f394e487442ebe30430a70",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 29605,
+        "triangles": 29854,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -296,35 +335,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:b9fd3e72efca4c4b70e5fa2c80511040f29a304cb76a7b1612ede024b6e9185e",
+      "hash": "sha256:99a409586d21834dce07ef8a0e9e09907dbbb26cfa23ed2ff09a81fa82c9e9b6",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 29605,
+        "triangles": 29854,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -337,35 +384,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:ace48c4435bd7cd62f4b9d2c1d82657d64e92f212fefcdbaeb4ac3383ef101ee",
+      "hash": "sha256:88806bc166663346f33bdef996795c3f01d3215a0a9702358814dce20a0dd22c",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 9,
-        "triangles": 29605,
+        "triangles": 29854,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -378,35 +433,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:fda03e09c7bc82226489bb1be8d718e39111dcd00ff3690b3c865a323a9154de",
+      "hash": "sha256:1ae1b0f4fed1b1026f381e809c79410576b0dfbb738e7f119a497f662ba143ab",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 29605,
+        "triangles": 29854,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -419,35 +482,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:674da1daa27652c8c37aeeb5094a2a32a1bc729401e5fa77ddf01762450e1a2c",
+      "hash": "sha256:82b760071d4a720fd33131be0d6786ba9dcdb983e46ad78d3b1f3412ab0c54ad",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27355,
+        "triangles": 27434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          1746,
+          1745.9999,
           1110.25,
           3024
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -460,35 +531,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:13697ee7858e9fbb489532ad7405d435921cc167aee30663ef5b48ed03389981",
+      "hash": "sha256:b75b65e6301a2e16c1ff127a0a1c372eb07ffa850948ae724348d3756f487390",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27355,
+        "triangles": 27434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          1746,
+          1745.9999,
           1110.25,
           3024
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -501,35 +580,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:57f94d87cb59acc3ae17d859dee0a8fee60ff12b5968defe84b7d6b4fd51bb0f",
+      "hash": "sha256:21d700b45f3b98fe3102bf7f90aa63e5c1c531cd6bf3f4d7b184198ddb479cce",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 27355,
+        "triangles": 27434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          1746,
+          1745.9999,
           1110.25,
           3024
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -542,35 +629,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:2106132e01afa039c8ffbc4475b934afdf5aeb7ecd185f81eecf680aacc27eee",
+      "hash": "sha256:0addb8826723af23e0fa3c1d7f4a0de39b8322a1d74e73ef4972146c429224f0",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27355,
+        "triangles": 27434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          1746,
+          1745.9999,
           1110.25,
           3024
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -583,35 +678,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:f02391f8c4bec0170255447098d618320c6bb7fdb15f379dc039db07eff8ea98",
+      "hash": "sha256:db10381cf810b05b7cc413eea4e655183d4ef9ad327720d8aebaf4138613a903",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 3,
-        "triangles": 21659,
+        "triangles": 21738,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          1746,
+          1745.9999,
           1110.25,
           3024
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -624,23 +727,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/pagoda-setbacks.png",
-      "hash": "sha256:e70afff4b1cbde6bb8a2393d3a1ba631a4a4c3b416d70b94734c35c13ce629af",
+      "hash": "sha256:a15220afb5ad5349b0be632bd7e77990910c871aaa46c3464a839018206b1125",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 29495,
+        "triangles": 33606,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -665,23 +776,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/curtain-wall.png",
-      "hash": "sha256:32b6116fc70b9662c47110c7f0cc99fe7efb2651a9ac89c2d872e8db775b8e0a",
+      "hash": "sha256:796f311f9b267991d2884fbfc89c467d7bc98cef5d3508dbb1a28db5797426ff",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -706,23 +825,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/braced-crown.png",
-      "hash": "sha256:58c918219abeb56deae36632846e90fd99ea1a398adc109432a952f2aff5bab4",
+      "hash": "sha256:11c106cc5e376da3b06b07658c84c0d49b5b038a03a2ce78184efdc51aaf0050",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 3,
-        "triangles": 29495,
+        "triangles": 33606,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -747,23 +874,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/ground.png",
-      "hash": "sha256:85bdb3ea92d1b9258f345723d1afe181d7395990e38889464c3a81db8dd9b24b",
+      "hash": "sha256:bbc3c0247dd3a7f32f72517206aa97e3a61765e65ff057a4b64892a9b50f668d",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -788,23 +923,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/far-silhouette.png",
-      "hash": "sha256:83a666d57781ab7455c4fe3647240a6736ce4f88a27b355652a3e3360e7e62f7",
+      "hash": "sha256:0fa1abccac2acfce089de5c245cbe2606caebf6e7cc3e2a39eed87378474aad2",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -829,23 +972,129 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/entrance-roof.png",
+      "hash": "sha256:f09641c14fb1121b9d88b2b94f2c9eed8bb2d467b5c3f7e3de569f5e9840699c",
+      "state": {
+        "assetId": "molen.worldgen.structure.jin_mao_tower",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 60262,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
+        },
+        "position": [
+          -62,
+          17,
+          86
+        ],
+        "lookAt": [
+          -24,
+          5,
+          24
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
+      }
+    },
+    {
+      "path": "medium-fi/drive-under-roof.png",
+      "hash": "sha256:b62d1035e38a8ba4abe930d2f439516701b169f3df430115052bd55d22d7cd66",
+      "state": {
+        "assetId": "molen.worldgen.structure.jin_mao_tower",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
+        "level": "closeup",
+        "distance": "street",
+        "time": "noon",
+        "mode": "high",
+        "drawCalls": 9,
+        "triangles": 60262,
+        "groundY": -14,
+        "terrainFixture": {
+          "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
+          "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
+        },
+        "position": [
+          66,
+          3,
+          -4
+        ],
+        "lookAt": [
+          24,
+          5.5,
+          27
+        ],
+        "graphReads": {
+          "molen.worldgen.material.concrete_boardformed": 1,
+          "molen.worldgen.material.membrane": 1,
+          "molen.worldgen.material.window_punched": 1,
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_granite": 1
+        },
+        "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+        "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
+        "cameraYaw": 0,
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jin-mao-tower-skyline.png",
-      "hash": "sha256:5cd4509e46a5c7391d4252281b357e2ae843df60bfbbb9c849952556e3e3af35",
+      "hash": "sha256:9f950da2a875c60d64c9825fb70e96858b75ee85d9aa1b748d0f5f413f92b1bb",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27355,
+        "triangles": 27434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -870,23 +1119,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jin-mao-tower-district.png",
-      "hash": "sha256:83602ff28977747047ebf7ac1bc0d61c04d1e9826c7c199936f89c4544d8a4a6",
+      "hash": "sha256:56a6a71dbf520de46649c488f77a3eaa3b1f26745e720bd162947c4b7c9d7bd0",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 29605,
+        "triangles": 29854,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -911,23 +1168,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jin-mao-tower-street.png",
-      "hash": "sha256:7de2caa17ed1411c218b49c46dd3b2b54585f775bd3cbae3be1530938e31bf2d",
+      "hash": "sha256:35144e1e67753627491db6b2104ea8d0944e19a897bfe8e536b5e136699b1b6c",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:65a5f0d1e7b7bfb5ae0c86b56b5b4f6550b74b24a3dd2b93fcad6ddf3da14314",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:cadef7c4b88c01ca30237325888e2efa96a6ce4f044a4647f3c428fdd4451889",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42223,
+        "triangles": 42494,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -952,23 +1217,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-jin-mao-tower-closeup.png",
-      "hash": "sha256:e92b7496a610f6b1388374f6cb3db6238fef2cee0c58e26bf163b65768980ba9",
+      "hash": "sha256:b0f31da27e7eb76c7847f4ec1ccba50adb06a56d62f8df5fa52a13145cd5e941",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
@@ -993,35 +1266,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:aba96442bd230fa21a83385868567f973de750f170423c37496a30aaf9b7bfec",
+      "hash": "sha256:f4a137d4347b834c336d566c14857b9cc63f941930cd5d7825960a8c48a24861",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:948b9fb2d2cc3030af6a0777bffa726b8ad1dc278a57628a17a0263fff11e8dc",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:afa988fe13d0dd09b6c631ca78d6eb5cc438e4a2e9ed933132187fe7bb9145c8",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 7,
-        "triangles": 27355,
+        "triangles": 27434,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -1034,35 +1315,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:b9fd3e72efca4c4b70e5fa2c80511040f29a304cb76a7b1612ede024b6e9185e",
+      "hash": "sha256:99a409586d21834dce07ef8a0e9e09907dbbb26cfa23ed2ff09a81fa82c9e9b6",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:8301336e45fc69710a80fa3b8610a3ea4bb1c4e5d13b6a0fb53309b9f56262a4",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:e3b3e7d0c4508a823d0e2d3359f195627d567a473dc6c16f2cd763f8ba36bc9f",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 29605,
+        "triangles": 29854,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -1075,35 +1364,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:1381dcd47dfc707c7abf699951eff3fa1f1db7d94825aa7fd4e0fecd3aa72125",
+      "hash": "sha256:7304b786b13c000a52de07c5f49b858e52996aa854976215a670475c92991103",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:65a5f0d1e7b7bfb5ae0c86b56b5b4f6550b74b24a3dd2b93fcad6ddf3da14314",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:cadef7c4b88c01ca30237325888e2efa96a6ce4f044a4647f3c428fdd4451889",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 42223,
+        "triangles": 42494,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -1116,35 +1413,43 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:22dfebc912a831e82bbc79273d69ace3ebd3363991f4ff5cab987282818468ee",
+      "hash": "sha256:040ac82678de61c307887e7ec956158a442143007c2ec8d4c074b0e4a0e3deb8",
       "state": {
         "assetId": "molen.worldgen.structure.jin_mao_tower",
-        "runtimeHash": "sha256:802dea977bb090de11c0ec5ddf2bda3f33863cfea638bc134cda60ea2bfae433",
-        "lodHash": "sha256:836c004be72f32ff0d38712b071c6fef63eb2c8a1b6e50c9dc9539298271fc8a",
+        "runtimeHash": "sha256:852c395e41afc9461337bdcf2f66af911f1db733667a749c02282806ae939249",
+        "lodHash": "sha256:3f522dfd7381f44fffd9705deba4655067133954fd82fab81dd2c3fe62014084",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 9,
-        "triangles": 56099,
+        "triangles": 60262,
         "groundY": -14,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.terrain.json",
           "heightmap": "content/worldgen/source/places/wt/wtw/jin_mao_tower/terrain-fit.height.png"
         },
         "position": [
-          873,
+          872.9999,
           768.25,
           1512
         ],
         "lookAt": [
-          0,
+          -0.0001,
           309.25,
           0
         ],
@@ -1157,8 +1462,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.modern_apartments",
         "contextScale": 9,
+        "reviewCenter": [
+          -0.0001,
+          210.25,
+          0
+        ],
+        "cameraFar": 5400,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

@@ -40,3 +40,11 @@
 - The north side is not shown in any open photograph. Its projection follows the map. Height and windows there are representative.
 - The rooms below the walkway, the loggia walls and the script on the inscription band are simplified.
 - Colors were chosen by eye from photographs in different light.
+
+## Ground under the placement
+
+- [ATLAS/ICESat-2 L2A Global Geolocated Photon Data (ATL03), Version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA National Snow and Ice Data Center, read 2026-12-25 through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service. Licence, from NASA's catalogue record: "These data are freely, openly, and fully available to use without restrictions, provided that you cite the data". Heights turned from the ellipsoid to the EGM2008 geoid with the [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif) of the public-domain NGA grid. Passes of 2020-08-23 and 2023-08-18 (track 906). Facts taken: 1211.6 to 1212.1 m on the road beside the west stair and south of the forecourt, 1210.7 to 1207.7 m on the lower outer road, 1203 to 1206 m farther down the west, north and south slopes.
+- [Aerial view of the Gaddafi mosque in Uganda](https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Gaddafi_mosque_in_Uganda.jpg), Tusk media, 2019-10-20, CC BY-SA 4.0. Fact taken: the inner yard is level along the whole west side, and a wall holds it above the outer road.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-25: the heights at the outer edge of the grade.
+
+The site grade "Uganda National Mosque, Old Kampala hill" holds the yard at 1211.8 m. No open photograph shows the ground on the north and east sides; there the yard is continued as far as the mapped ring road.

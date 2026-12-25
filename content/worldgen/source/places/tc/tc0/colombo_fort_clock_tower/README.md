@@ -1,5 +1,7 @@
 # Colombo Fort Clock Tower
 
-A tapered warm stone clock tower with four large dials, a balustraded gallery and a dark former lighthouse lantern.
+A square cream tower with toothed brown quoins on a rusticated brown base with four open arches. A dial on every side, louvred round-headed lights, a balustraded gallery, and the glazed lighthouse lantern under a gilded dome.
 
-Exterior of the 1857 clock tower. Height follows the national account. Width, exact local bearing and the graded traffic island around the foot remain estimates. The present Galle Buck Lighthouse and Khan Clock Tower are separate structures. [Geometry review](geometry-review.md).
+The masonry tower is 29 m high; the lantern and its vane reach 36.8 m. Position and direction follow OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/tc/tc0/colombo_fort_clock_tower/models/generate.mjs`.

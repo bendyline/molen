@@ -37,3 +37,12 @@ Four photographs by -wuppertaler, 4 May 2024, CC BY 4.0, on Wikimedia Commons:
 The open terrain has a mound of up to 17 m at the west end of the building, on both terrains. The photographs show level ground round
 the whole cross. The mound lies where the building is highest, so the height data probably hold a part of the building itself. The
 model stands at 33.5 m above the sea, the height of the terrain along the middle of the long arm.
+
+## Ground under the placement
+
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0, read 2026-12-24: an even plain, 34 m round the monument, 30 m in the west, 26 m by the avenue in the south.
+- [Copernicus DEM GLO-30](https://doi.org/10.5270/ESA-c5d3d65), © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA, free licence with attribution, read 2026-12-24: 33.1 to 33.7 m on the open ground north of the long arm.
+- The published planet terrain and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (zoom 14), read 2026-12-24: false hills of up to 50 m and hollows of 23 m round the monument.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: outline of the two basins in the west and course of the avenues.
+
+The site grade "Faro a Colón, plaza and lawns, Santo Domingo Este" takes the shape of GEDTM30 and lays the plaza at 33.5 m, the height at which the model already stood. The mound described above is gone with it.

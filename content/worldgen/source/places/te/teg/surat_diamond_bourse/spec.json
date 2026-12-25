@@ -9,42 +9,42 @@
     "longitude": 72.79507,
     "latitude": 21.10989
   },
-  "visualBrief": "Nine pale-framed blue glass trade towers with terracotta cores, a shared glazed circulation spine and multiple long shaded courts.",
+  "visualBrief": "Nine office wings, four west and five east, on a spine 430 m long. Each wing is two offset slabs of dark blue glass in pale stone frames above a recessed ground floor on pillars, ending in a lower block and a red panel that stands free. The red west wall of the spine carries a grid of small square windows and swings out at both ends into tall curved blades; in the north two lower blades and a plain red block stand beside it. A low bronze drum with a pale roof lies in the northwest.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "Local +Z follows the southern end of the site plan. The five-block side sits on local east and the four-block side on local west."
+    "front": "North, toward the blades and the red end block",
+    "origin": "Center of the mapped site at forecourt level",
+    "note": "+X is east and +Z south. The five wings lie on local east, the four wings on local west."
   },
   "sourceFacts": {
-    "architecturalHeightMeters": 81.9,
+    "publishedHeightMeters": 81.9,
     "officeBlockCount": 9,
     "operatorFloorsAboveGroundFloor": 15,
     "architectSiteAcres": 35.3,
-    "inaugurated": 2023
+    "inaugurated": 2023,
+    "mappedOutlineSquareMeters": 30737
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.morphogenesis.org/projects/surat-diamond-bourse/",
-    "https://www.suratdiamondbourse.in/upload/image/circular/86-2nd%20Round%20E-Auction_Office_Layout_plan_R1.pdf#page=2",
-    "https://www.suratdiamondbourse.in/upload/image/SDB%20Brochure.pdf#page=22",
-    "https://www.suratdiamondbourse.in/upload/image/SDB%20Brochure.pdf#page=6",
-    "https://keralakaumudi.com/en/news/news.php?id=1060075&u=surat-diamond-bourse-the-world%E2%80%99s-largest-corporate-building-is-in-india-1060075",
-    "https://www.hindustantimes.com/india-news/pm-modi-inaugurates-surat-diamond-bourse-worlds-biggest-workspace-101702793391871.html",
-    "https://mapcarta.com/W1238631789",
-    "https://whc.unesco.org/en/statesparties/in/"
+    "https://commons.wikimedia.org/wiki/File:Surat_Diamond_Bourse_Aerial_View_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surat_Diamond_Bourse_Aerial_View.jpg",
+    "https://commons.wikimedia.org/wiki/File:Surat_Diamond_Bourse_Courts.jpg",
+    "https://www.openstreetmap.org/way/1238631790",
+    "https://www.openstreetmap.org/way/1467356682",
+    "https://en.wikipedia.org/wiki/Surat_Diamond_Bourse",
+    "https://www.morphogenesis.org/projects/surat-diamond-bourse/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       72.79507,
       21.10989
     ],
     "heading": 0,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/way/1238631789",
+    "source": "https://www.openstreetmap.org/way/1238631790",
     "sourceDocument": "site-reference.json",
-    "note": "The named commercial way marks the Bourse site and separates it from the adjacent DREAM City station. The operator's north-marked typical floor plan places the spine north–south and assigns four western and five eastern wings. Signed cardinal orientation follows the plan. The draft uses site center while individual roof outlines and spine-level fit await native checks."
+    "note": "Plan, position and direction from OpenStreetMap way 1238631790 with its building parts and way 1467356682. The model is drawn in east and south axes, so its heading is zero."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -56,36 +56,35 @@
         "export": "buildDistrict",
         "errorMeters": 2,
         "surfaces": {
-          "base": {
-            "graph": "concrete_plain",
-            "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.88
+          "red": {
+            "graph": "stone_sandstone",
+            "slot": "wall",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "stone": {
             "graph": "stone_limestone",
-            "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.83
+            "slot": "trim",
+            "roughness": 0.84,
+            "metallic": 0
           },
           "roof": {
             "graph": "concrete_plain",
             "slot": "roof",
-            "metallic": 0,
-            "roughness": 0.79
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "frames": {
+          "bronze": {
             "graph": "metal_painted",
-            "slot": "trim",
-            "metallic": 0.45,
-            "roughness": 0.53
+            "slot": "wall",
+            "roughness": 0.5,
+            "metallic": 0.15
           },
-          "glazing": {
+          "glass": {
             "localRef": "palette:#ffffff",
-            "name": "blue-grey bourse curtain walls",
             "slot": "window",
-            "metallic": 0.38,
-            "roughness": 0.23
+            "roughness": 0.14,
+            "metallic": 0.2
           }
         }
       }
@@ -94,76 +93,111 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "The wing roofs stand at 71 m and the red wall at 73 m, solved from two aerial photographs with the mapped plan. The published 81.9 m are higher; what they include is not known.",
+    "The open photographs show the north end, the west courts and the roofs. The east front of the spine between the wings is not shown and is left plain. The south end follows its mapped outline and repeats the northern forms.",
+    "The square canopy of the northernmost east wing is photographed. Whether the other east wings have one is not known; they have none here.",
+    "Rooftop plant, courtyard gardens and the openwork of the red panels are simplified or left out. The gate houses and the long low building in the south stay with the map."
   ],
   "qaCameras": [
     {
-      "name": "nine-wings-and-shaded-courts",
+      "name": "north-end-from-above",
       "position": [
-        345,
-        285,
-        391
+        -10,
+        97,
+        -345
+      ],
+      "lookAt": [
+        -3,
+        24,
+        -128
+      ],
+      "fov": 54
+    },
+    {
+      "name": "blades-drum-and-west-wings",
+      "position": [
+        -188,
+        121,
+        -306
+      ],
+      "lookAt": [
+        -60,
+        36,
+        -114
+      ],
+      "fov": 54
+    },
+    {
+      "name": "court-and-window-wall",
+      "position": [
+        -150,
+        14,
+        -33
       ],
       "lookAt": [
         0,
-        26,
+        34,
+        -44
+      ],
+      "fov": 58
+    },
+    {
+      "name": "west-courts-from-above",
+      "position": [
+        -262,
+        190,
+        60
+      ],
+      "lookAt": [
+        -20,
+        18,
         0
       ],
-      "fov": 50
+      "fov": 52
     },
     {
-      "name": "spine-and-court-entry",
+      "name": "east-side",
       "position": [
-        46,
-        16,
-        226
+        330,
+        150,
+        250
       ],
       "lookAt": [
-        1,
-        25,
-        130
-      ],
-      "fov": 60
-    },
-    {
-      "name": "connected-west-and-east-bars",
-      "position": [
-        -115,
-        485,
-        -145
-      ],
-      "lookAt": [
-        0,
+        10,
         28,
         0
       ],
-      "fov": 49
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    272,
-    81.9000015258789,
-    358.3999938964844
+    239,
+    76.90000009536743,
+    431.2113800048828
   ],
   "actualBounds": {
     "min": [
-      -136,
-      0,
-      -179.1999969482422
+      -123.4000015258789,
+      -3.9000000953674316,
+      -221.66085815429688
     ],
     "max": [
-      136,
-      81.9000015258789,
-      179.1999969482422
+      115.5999984741211,
+      73,
+      209.55052185058594
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "wall",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -173,21 +207,20 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "ref": "matgraph:molen.worldgen.material.stone_limestone",
       "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
-      "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 13672,
-    "vertices": 27344,
+    "triangles": 14287,
+    "vertices": 29101,
     "materials": 5,
-    "bytes": 1151692,
-    "sha256": "sha256:e3e52dfb41ff7f642e83df304b0473ec8257ed680dac6699f62c075d144b78ec"
+    "bytes": 1222352,
+    "sha256": "sha256:5f0dd7a2f619208bb85f14d99a51c618a9db651619af366feba1f241270b2d54"
+  },
+  "mediumFiContext": {
+    "groundY": 0,
+    "scale": 3.8
   }
 }

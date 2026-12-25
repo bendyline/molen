@@ -1,22 +1,24 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.parliament_buildings_barbados",
-  "inputHash": "sha256:26c2299e6e2909b04ae93b53e8700cdcf07d5c5d8a2e50408c829e7e677c06e6",
-  "sourceHash": "sha256:8281b1e53be4a91d1b85cea5e3df0b5a2cbeaa6adb9d716e091600e14e03d7a9",
-  "runtimeHash": "sha256:0963db87a229e435af19a316f67fdd9d2c7062e862f98ab05db4d2993f7c14e7",
+  "inputHash": "sha256:195f7c81cf61c7c0cb796671eb4c25d672bc083dea3c77aa1fc01da09b7190cb",
+  "sourceHash": "sha256:4cf5fee5497827bfd11df4355d8425d53afb3db4ab86f0812b2dd1659ca4396b",
+  "runtimeHash": "sha256:4f7916a950ad6f427ebd03275abd5743e502eab57fda333eeacc377a60f464d7",
   "reviewGroundY": null,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:be7d5e56c01884d67704e6843871fc4ab733dc4e8b6d53622449fe359cebb7c9",
   "footprintLabel": "Two original separate Parliament wing outlines; open courtyard",
   "reflectionMode": "sky-pmrem",
   "clippingMode": "bounds",
-  "reviewBoundedPlacement": true,
-  "targetOnly": true,
-  "placementHash": "sha256:4761873a209e4d3b6f49d5ed56bb94cb7baf7568c42bf50fbb5e47399a17fbae",
+  "placementHash": "sha256:39886b66c1b3f7da8574d432ae01f7978b1b83330106f59c89ce202581a2609d",
   "materialGraphs": {
-    "matgraph:molen.worldgen.material.stone_limestone_weathered": {
-      "path": "materials/stone_limestone_weathered.matgraph.json",
-      "hash": "sha256:6ab8dd8c12980ee8c94bee2b015cdbbf4933a760794f2daf3f664de224e6132f"
+    "matgraph:molen.worldgen.material.stone_ashlar": {
+      "path": "materials/stone_ashlar.matgraph.json",
+      "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
+    },
+    "matgraph:molen.worldgen.material.membrane": {
+      "path": "materials/membrane.matgraph.json",
+      "hash": "sha256:e2f0fb4aa24f75d296c063c00cc5e533bc545dae394e630915c2c4092d1cc3e4"
     },
     "matgraph:molen.worldgen.material.slate": {
       "path": "materials/slate.matgraph.json",
@@ -38,7 +40,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:c66f505363cb2e0126c120c2aff600878fd9dec803e10c4cb48f740ca0fafa5f",
+      "hash": "sha256:da4d62944043db1a0c9a51391c2ff2f334de61ee095859c8922b7477bd99c605",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -49,31 +51,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -84,16 +87,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -101,31 +95,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:a3fbbaf5cb45741bfa287903331bd7c4bc8d57e55c8da549944d48f303873626",
+      "hash": "sha256:1c6f0a315efaeb70ca4d7aa859c0113a77f6fff6be09ccc1c552bbc457c0eeb8",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -136,31 +119,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -171,16 +155,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -188,31 +163,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:cdd6cf2162c298c0a9f4218e37e5a5b04ca7ccd15f1a6b6f1f91f2ad351fa25c",
+      "hash": "sha256:2d97eabb0756a3f67b02ad1072252a96a639eb24063a46d8dd40cb44fdc4e53c",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -223,31 +187,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -258,16 +223,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -275,31 +231,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:a3bc1ae47cfe6a8c05fb28b4da5e95d8f8e6d1e8eed6b3b1e735ad2c8a1d54d2",
+      "hash": "sha256:2faaaea027fd67309ecc000c8ba39d4f151e95edd79622e297adb2438a727ee2",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -310,31 +255,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -345,16 +291,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -362,42 +299,31 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/west-clocktower-and-open-gallery.png",
-      "hash": "sha256:941923b7f840366fdc1eabfb239fa1b8f23424d8897309f9e1de72c22fd00ce1",
+      "hash": "sha256:470eec3ae18d3dc596a2d77ae0bdf954b702e52c2af87d23a269cfd80ceb01f8",
       "camera": {
         "name": "west-clocktower-and-open-gallery",
         "position": [
-          10,
-          22,
+          17,
+          9,
           52
         ],
         "lookAt": [
-          -22,
-          18,
-          3
+          -20,
+          11,
+          14
         ]
       },
       "state": {
@@ -406,31 +332,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -441,16 +368,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -458,31 +376,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/rounded-oriels-and-pointed-arcade.png",
-      "hash": "sha256:90704d4d0eda5407a39069657ae21b7eb152d67febf3f09e9a332a64fdda7886",
+      "hash": "sha256:27d354cdca86fd2da0562466c6c66503dd3215b3ffc0cd13a28ab078de336125",
       "camera": {
         "name": "rounded-oriels-and-pointed-arcade",
         "position": [
@@ -502,31 +409,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -537,16 +445,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -554,31 +453,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/east-gallery-gable-and-open-courtyard.png",
-      "hash": "sha256:81be0a754ab5625fa999229e6db3fc836da1b663ccba415a174fad82e1b2f88f",
+      "hash": "sha256:c4b03c179ea5936665809007a50b5d66ba84804f8b8b3d8d8cb124f04f8fb2f8",
       "camera": {
         "name": "east-gallery-gable-and-open-courtyard",
         "position": [
@@ -598,31 +486,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -633,16 +522,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -650,31 +530,20 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 7,
-        "renderedTriangles": 64425
+        "draws": 8,
+        "renderedTriangles": 65972
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:2490b6996b072647646d32892a57fcdb3c50edc6ca6037b557d107c21f985f88",
+      "hash": "sha256:9bd7f1393f24eb48e3911541009bb9d72e3e0bb666f17a3c09857b6b7b13d6aa",
       "camera": {
         "name": "placement",
         "placement": true
@@ -685,31 +554,32 @@
         "placementId": "parliament-buildings-barbados",
         "position": [
           0,
-          0,
+          10.18,
           0
         ],
         "heading": 0,
-        "meshes": 6,
-        "triangles": 64423,
+        "meshes": 7,
+        "triangles": 65970,
         "bounds": {
           "min": [
-            -39.36357498168945,
-            -0.4000000059604645,
-            -41.657196044921875
+            -39.37356185913086,
+            9.280000023841858,
+            -41.666683197021484
           ],
           "max": [
-            39.58319854736328,
-            40,
-            42.459251403808594
+            39.586029052734375,
+            38.18,
+            42.58594512939453
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_weathered": "4954e5b6-6ffd-42a1-8bae-0306d83dc99b",
-          "worldgen:matgraph:molen.worldgen.material.slate": "664000f2-d472-4131-8c18-6374878732e8",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "caf7c6fa-227c-48e5-aa1e-e8eb327bc514",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "07624d51-4062-4deb-b259-859e028ff6d2",
-          "worldgen:matgraph:molen.worldgen.material.wood_plain": "34b48b2b-409b-455c-96e5-664be1f69c8d"
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "6cf7fc2a-e556-4b89-9a45-bdd3a9faf56f",
+          "worldgen:matgraph:molen.worldgen.material.membrane": "a82f97f0-6cd2-484d-aa5f-982dac2b8a09",
+          "worldgen:matgraph:molen.worldgen.material.slate": "7dfcffc6-a5c4-4a2d-8335-01a6cf5395f5",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "138a2f7b-cc22-4fce-94a7-c14ddd8b8998",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "f74f7a8d-9c09-42ba-8e32-d7285c3a343e",
+          "worldgen:matgraph:molen.worldgen.material.wood_plain": "b5bf9689-2d4c-40de-880a-a1bdc8c254c7"
         },
         "loads": [
           "molen.worldgen.structure.parliament_buildings_barbados"
@@ -720,16 +590,7 @@
           -59.612915246323595,
           13.098439790879231
         ],
-        "terrainSamples": [
-          {
-            "placementId": "parliament-buildings-barbados",
-            "coordinate": [
-              -59.61413,
-              13.09698
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "parliament-buildings-barbados"
         ],
@@ -737,26 +598,15 @@
         "groundCoversCutoutProbe": null,
         "groundCutoutProbes": 0,
         "surfaceReads": {
-          "molen.worldgen.material.plaster_lime": 1,
-          "molen.worldgen.material.stone_limestone": 1,
-          "molen.worldgen.material.tile_ceramic": 1,
-          "molen.worldgen.material.metal_painted": 1,
-          "molen.worldgen.material.concrete_plain": 1,
-          "molen.worldgen.material.stucco": 1,
-          "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.brick_longformat": 1,
-          "molen.worldgen.material.wood_plain": 1,
           "molen.worldgen.material.stone_ashlar": 1,
-          "molen.worldgen.material.brick_flemish": 1,
-          "molen.worldgen.material.metal_copper": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.membrane": 1,
           "molen.worldgen.material.slate": 1,
-          "molen.worldgen.material.stone_sandstone_raw": 1,
-          "molen.worldgen.material.plaster_tadelakt": 1,
-          "molen.worldgen.material.stone_limestone_weathered": 1
+          "molen.worldgen.material.metal_painted": 1,
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.wood_plain": 1
         },
-        "draws": 8,
-        "renderedTriangles": 64425
+        "draws": 9,
+        "renderedTriangles": 65972
       }
     }
   ],

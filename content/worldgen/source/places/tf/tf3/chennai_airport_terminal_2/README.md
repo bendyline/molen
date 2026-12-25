@@ -1,3 +1,9 @@
 # Chennai International Airport Terminal 2
 
-Original Phase I exterior of Chennai's integrated terminal, including the undulating canopy, continuous glass wall, apron and repeated gold-toned supports. `models/generate.mjs` builds the master, source inventory and portable scene. [Geometry review](geometry-review.md) and [reference record](reference-rights/sources.json).
+The New Integrated Terminal of Chennai International Airport, opened in April 2023 as Terminal 2. The town side looks south-southeast over the raised departures road.
+
+Position, size and direction follow the outline in OpenStreetMap.
+
+Sources and estimates: [open review](reference-rights/open-review.md).
+
+Rebuild with `node content/worldgen/source/places/tf/tf3/chennai_airport_terminal_2/models/generate.mjs`; add `--check` to compare.

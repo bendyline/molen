@@ -6,39 +6,40 @@
   "collectionName": "Urban areas 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 47.99306,
-    "latitude": 29.26833
+    "longitude": 47.9925914,
+    "latitude": 29.2675812
   },
-  "visualBrief": "The original low circular shopping centre wraps in ochre masonry with large arched glass entry galleries and a prominent cylindrical entry corner. Broad layered roof curves distinguish the 2009 building.",
+  "visualBrief": "A wide round building without windows. The upper wall is rough sand-colored stone, divided by smooth cream strips that lean alternately to the left and to the right; below it runs a darker base of mixed stone. At the west end a block of dark upright metal slats with a sign plate stands on the same base. In the south a tall, thin, bowed advertising blade cuts through the wall beside a recess and rises above the roof. In the north the round plan ends in straight sides.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The public complex reference point anchors the original circular mall, a separate site from W1290838253, a 6 m service building about 225 m northwest. W930568057 identifies the 2020 eastern extension. The axis faces the highway-side arrival provisionally."
+    "front": "+Z faces south, +X faces east (heading 0)",
+    "origin": "Middle of the mapped circle at the level of the ground outside"
   },
   "sourceFacts": {
-    "originalOpeningYear": 2009,
-    "developerReportedOriginalLeasableSquareMeters": 60000
+    "modelTopMeters": 33,
+    "wallHeightMeters": 25,
+    "openingYear": 2009,
+    "heightNote": "The wall is about 22 to 23 m above the eye of the photographer on the ring road, from a camera solved with the mapped circle. The ground at the mall is taken 2.5 m below that eye."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://www.tamdeen.com/news/360deg-kuwait-ground-breaking",
-    "https://content.aia.org/sites/default/files/2019-08/FAIA_2019_Gunning_Jeffery.pdf#page=30",
-    "https://en.wikipedia.org/wiki/360_Mall",
-    "https://mapcarta.com/W1290838253",
-    "https://mapcarta.com/W930568057"
+    "https://commons.wikimedia.org/wiki/File:360_Mall_in_Kuwait_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:360_degree_mall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bloomingdale%27s_sign_in_Arabic_script,_Kuwait.jpg",
+    "https://www.openstreetmap.org/way/164141057",
+    "https://en.wikipedia.org/wiki/360_Mall"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      47.99306,
-      29.26833
+      47.9925914,
+      29.2675812
     ],
-    "heading": 0.25,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://en.wikipedia.org/wiki/360_Mall",
+    "source": "https://www.openstreetmap.org/way/164141057",
     "sourceDocument": "site-reference.json",
-    "note": "The public complex reference point anchors the original circular mall, a separate site from W1290838253, a 6 m service building about 225 m northwest. W930568057 identifies the 2020 eastern extension. The axis faces the highway-side arrival provisionally. Pending native viewer footprint, terrain contact and overlap review."
+    "note": "Outline of OpenStreetMap way 164141057, heading 0. Heights from one photograph with a camera solved from the mapped circle."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -46,73 +47,128 @@
     "export": "buildSkyline",
     "errorMeters": 5,
     "surfaces": {
-      "wall": {
-        "graph": "stone_limestone_weathered",
+      "stone": {
         "slot": "wall",
-        "metallic": 0,
-        "roughness": 0.89
+        "graph": "stone_sandstone",
+        "roughness": 0.9,
+        "metallic": 0
       },
       "base": {
-        "graph": "stone_limestone",
         "slot": "foundation",
-        "metallic": 0,
-        "roughness": 0.92
+        "graph": "stone_sandstone",
+        "roughness": 0.92,
+        "metallic": 0
       },
-      "trim": {
-        "graph": "metal_bronze_cast",
+      "strip": {
         "slot": "trim",
-        "metallic": 0.31,
-        "roughness": 0.63
+        "graph": "concrete_plain",
+        "roughness": 0.86,
+        "metallic": 0
       },
       "roof": {
-        "graph": "metal_standing_seam",
         "slot": "roof",
-        "metallic": 0.25,
-        "roughness": 0.62
+        "graph": "membrane",
+        "roughness": 0.92,
+        "metallic": 0
+      },
+      "panel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.5,
+        "metallic": 0.1
       },
       "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "low-reflective blue mall glazing",
         "slot": "window",
-        "metallic": 0.13,
-        "roughness": 0.29
+        "localRef": "palette:#ffffff",
+        "name": "Skylight glass and panel joints",
+        "roughness": 0.3,
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 2.2,
         "surfaces": {
-          "wall": {
-            "graph": "stone_limestone_weathered",
+          "stone": {
             "slot": "wall",
-            "metallic": 0,
-            "roughness": 0.89
+            "graph": "stone_sandstone",
+            "roughness": 0.9,
+            "metallic": 0
           },
           "base": {
-            "graph": "stone_limestone",
             "slot": "foundation",
-            "metallic": 0,
-            "roughness": 0.92
+            "graph": "stone_sandstone",
+            "roughness": 0.92,
+            "metallic": 0
           },
-          "trim": {
-            "graph": "metal_bronze_cast",
+          "strip": {
             "slot": "trim",
-            "metallic": 0.31,
-            "roughness": 0.63
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
           },
           "roof": {
-            "graph": "metal_standing_seam",
             "slot": "roof",
-            "metallic": 0.25,
-            "roughness": 0.62
+            "graph": "membrane",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "low-reflective blue mall glazing",
             "slot": "window",
-            "metallic": 0.13,
-            "roughness": 0.29
+            "localRef": "palette:#ffffff",
+            "name": "Skylight glass and panel joints",
+            "roughness": 0.3,
+            "metallic": 0.12
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "stone": {
+            "slot": "wall",
+            "graph": "stone_sandstone",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "base": {
+            "slot": "foundation",
+            "graph": "stone_sandstone",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "strip": {
+            "slot": "trim",
+            "graph": "concrete_plain",
+            "roughness": 0.86,
+            "metallic": 0
+          },
+          "roof": {
+            "slot": "roof",
+            "graph": "membrane",
+            "roughness": 0.92,
+            "metallic": 0
+          },
+          "panel": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "roughness": 0.5,
+            "metallic": 0.1
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "Skylight glass and panel joints",
+            "roughness": 0.3,
+            "metallic": 0.12
           }
         }
       }
@@ -121,97 +177,133 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "Only the south side, seen from the ring road in 2015, is shown by an openly licensed photograph. The rhythm of the strips is repeated round the east side; the north and west sides are plain stone.",
+    "The map shows a recess behind the dark block today. The photograph of 2015 shows the stone wall running on there and the mapped lane in front still follows the circle, so the model keeps the circle.",
+    "Entrances, the canopy in the west, the footbridge to the eastern extension, the extension and the car parks are left out.",
+    "The advertisement on the blade and the lettering of the sign are left plain.",
+    "Shape and place of the skylight are assumed; an interior photograph shows only that the court has a glazed roof."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "ring-road",
       "position": [
-        240,
-        145,
-        330
+        -179.5,
+        4,
+        198
       ],
       "lookAt": [
-        0,
-        14,
-        0
+        -54,
+        24,
+        116
       ],
-      "fov": 45
+      "fov": 30
     },
     {
-      "name": "reverse-overview",
+      "name": "south-wall",
       "position": [
-        -255,
-        167,
-        -280
+        -20,
+        3,
+        160
       ],
       "lookAt": [
-        0,
+        -20,
         14,
-        0
+        80
       ],
-      "fov": 45
+      "fov": 50
     },
     {
-      "name": "close-detail",
+      "name": "west-block",
       "position": [
-        56,
-        12,
-        140
+        -150,
+        4,
+        120
+      ],
+      "lookAt": [
+        -80,
+        14,
+        55
+      ],
+      "fov": 44
+    },
+    {
+      "name": "east-side",
+      "position": [
+        190,
+        30,
+        130
+      ],
+      "lookAt": [
+        20,
+        8,
+        10
+      ],
+      "fov": 44
+    },
+    {
+      "name": "roof",
+      "position": [
+        -150,
+        120,
+        190
       ],
       "lookAt": [
         0,
-        12,
-        81
+        5,
+        10
       ],
-      "fov": 45
+      "fov": 46
     }
   ],
   "size": [
-    223.1999969482422,
-    30.75,
-    204.04999542236328
+    178.19468688964844,
+    42.5,
+    207.09004974365234
   ],
   "actualBounds": {
     "min": [
-      -111.5999984741211,
-      0,
-      -94.8499984741211
+      -81.30000305175781,
+      -9.5,
+      -106.5
     ],
     "max": [
-      111.5999984741211,
-      30.75,
-      109.19999694824219
+      96.89468383789062,
+      33,
+      100.59004974365234
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone_weathered",
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
+      "ref": "matgraph:molen.worldgen.material.membrane",
       "slot": "roof",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_bronze_cast",
+      "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "trim",
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 2876,
-    "vertices": 5576,
-    "materials": 5,
-    "bytes": 238532,
-    "sha256": "sha256:99f517516af1575d72fcd1c95e2f9e8775267f1c5081d2761693e615ea700976"
+    "triangles": 14681,
+    "vertices": 44043,
+    "materials": 6,
+    "bytes": 1765408,
+    "sha256": "sha256:e43b326e1ca3b9114d64a632b242074298fc836174dceadce0e254ff321ad271"
   }
 }

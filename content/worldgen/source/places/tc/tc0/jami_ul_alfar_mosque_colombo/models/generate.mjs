@@ -19,6 +19,7 @@ import {
   buildDistrict,
   buildMaster,
   buildSkyline,
+  buildStreet,
   surfaces,
 } from './striped-brick-and-pomegranates.mjs';
 
@@ -42,7 +43,8 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 40000);
+const street = meshFor(buildStreet, 16000).mesh.triangleCount;
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
@@ -73,6 +75,11 @@ spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
 spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels.street = {
+  export: 'buildStreet',
+  errorMeters: 0.6,
+  surfaces,
+};
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,
@@ -95,5 +102,5 @@ for (const [name, bytes, old] of outputs) {
   else if (!old?.equals(bytes)) await writeIndex(resolve(dir, name), bytes);
 }
 console.log(
-  `${spec.id}: ${mesh.triangleCount} master, ${district} district, ${skyline} skyline triangles. ${sha256}`,
+  `${spec.id}: ${mesh.triangleCount} master, ${street} street, ${district} district, ${skyline} skyline triangles. ${sha256}`,
 );

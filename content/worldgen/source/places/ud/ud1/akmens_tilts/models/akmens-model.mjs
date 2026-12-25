@@ -171,6 +171,11 @@ function column(o, slot, x, z, profile, color, n = 8) {
     color,
   );
 }
+/** Half width of the flat face of a torch pillar between its chamfers, and its half depth, h over the foot. */
+function torchFace(h) {
+  const t = Math.max(0, h - 1.05);
+  return h < 1 ? [1.55 / 2 - 0.16, 0.75] : [(1.35 - 0.16 * t) / 2 - 0.16, (1.3 - 0.14 * t) / 2];
+}
 function torch(o, x, z, S) {
   const y = akmensDeckY(x) + 0.18;
   if (S.torch <= 2) {
@@ -284,14 +289,14 @@ function torch(o, x, z, S) {
   }
   if (S.stone > 1) {
     for (let row = 0; row < 7; row++) {
-      const h = 0.43 + row * 0.45,
-        w = 1.48 - row * 0.075;
+      const h = 0.5 + row * 0.45,
+        [r, d] = torchFace(h);
       for (const side of [-1, 1])
         box(
           o,
           'stone',
-          [x - w / 2, y + h, z + side * (w / 2 + 0.006) - 0.012],
-          [x + w / 2, y + h + 0.025, z + side * (w / 2 + 0.006) + 0.012],
+          [x - r, y + h, z + side * (d + 0.006) - 0.012],
+          [x + r, y + h + 0.025, z + side * (d + 0.006) + 0.012],
           col.fascia,
         );
     }
@@ -299,16 +304,16 @@ function torch(o, x, z, S) {
   if (S.stone === 1)
     for (let row = 0; row < 7; row++) {
       const h = 1.05 + row * 0.35,
-        w = 1.35 - (h - 1.05) * 0.16;
+        [r, d] = torchFace(h);
       for (const side of [-1, 1])
         o.addQuad(
           'stone',
           'palette:#ffffff',
           [
-            [x - w / 2, y + h, z + side * (w / 2 + 0.008)],
-            [x + w / 2, y + h, z + side * (w / 2 + 0.008)],
-            [x + w / 2, y + h + 0.025, z + side * (w / 2 + 0.008)],
-            [x - w / 2, y + h + 0.025, z + side * (w / 2 + 0.008)],
+            [x - r, y + h, z + side * (d + 0.03)],
+            [x + r, y + h, z + side * (d + 0.03)],
+            [x + r, y + h + 0.025, z + side * (d + 0.03)],
+            [x - r, y + h + 0.025, z + side * (d + 0.03)],
           ],
           [0, 0, side],
           null,
@@ -316,16 +321,20 @@ function torch(o, x, z, S) {
         );
     }
 }
+// The feet of piers and abutments end at the viewer's zero level, 5.15 m under the model's own zero and below every
+// drawn river level.
+const FOOT = -5.2;
 function pier(o, x, S) {
-  const cap = akmensGirderBottom(x) - 0.25,
+  const foot = FOOT,
+    cap = akmensGirderBottom(x) - 0.25,
     ring = (y, w, d) => chamferedRectangle(x, y, 0, w, d, 0.9);
   loft(
     o,
     'stone',
     S.torch < 0
-      ? [ring(-0.8, 7, 26.6), ring(cap, 6.2, 26.2)]
+      ? [ring(foot, 7.6, 26.9), ring(cap, 6.2, 26.2)]
       : [
-          ring(-0.8, 7, 26.6),
+          ring(foot, 7, 26.6),
           ring(0.65, 6.8, 26.4),
           ring(cap - 0.5, 5.7, 25.8),
           ring(cap - 0.5, 6.2, 26.2),
@@ -335,31 +344,40 @@ function pier(o, x, S) {
   );
   if (S.stone > 1) {
     for (let y = 0.3; y < cap - 0.6; y += 0.48) {
+      // The joints follow the batter of the faces and stop at the chamfers.
+      const k = Math.max(0, (y - 0.65) / (cap - 1.15)),
+        half = (6.8 - 1.1 * k) / 2,
+        end = (26.4 - 0.6 * k) / 2,
+        flat = half - 0.9,
+        reach = end - 0.9;
       for (const side of [-1, 1]) {
         box(
           o,
           'stone',
-          [x - 2.84, y, side * 12.85 - 0.025],
-          [x + 2.84, y + 0.035, side * 12.85 + 0.025],
+          [x - flat, y, side * end - 0.025],
+          [x + flat, y + 0.035, side * end + 0.025],
           col.fascia,
         );
         for (let j = 0; j < 4; j++) {
-          const xx = x - 2.55 + j * 1.45 + (Math.round(y / 0.48) % 2) * 0.5;
+          const xx = x - flat + 0.3 + (j * (2 * flat - 0.6)) / 4 + (Math.round(y / 0.48) % 2) * 0.5;
           box(
             o,
             'stone',
-            [xx, y, side * 12.88 - 0.03],
-            [xx + 0.035, Math.min(y + 0.48, cap - 0.5), side * 12.88 + 0.03],
+            [xx, y, side * end - 0.03],
+            [xx + 0.035, Math.min(y + 0.48, cap - 0.5), side * end + 0.03],
             col.fascia,
           );
         }
+        const a = x + side * half;
+        for (let z = -11.5; z < reach; z += 1.6)
+          box(
+            o,
+            'stone',
+            [a - 0.02, y, z],
+            [a + 0.02, y + 0.032, Math.min(z + 1.55, reach)],
+            col.fascia,
+          );
       }
-      if (S.stone > 1)
-        for (const side of [-1, 1])
-          for (let z = -11.5; z < 12; z += 1.6) {
-            const a = x + side * 2.83;
-            box(o, 'stone', [a - 0.016, y, z], [a + 0.016, y + 0.032, z + 1.55], col.fascia);
-          }
     }
   }
   if (S.torch > 1)
@@ -367,16 +385,18 @@ function pier(o, x, S) {
       box(o, 'iron', [x - 1.4, cap, z - 0.35], [x + 1.4, cap + 0.26, z + 0.35], col.iron);
   if (S.stone === 1)
     for (let y = 0.3; y < cap - 0.6; y += 0.48) {
-      const w = 6.8 + ((5.7 - 6.8) * (y - 0.65)) / (cap - 1.15);
+      const k = Math.max(0, (y - 0.65) / (cap - 1.15)),
+        w = 6.8 - 1.1 * k,
+        z = (26.4 - 0.6 * k) / 2 + 0.03;
       for (const side of [-1, 1])
         o.addQuad(
           'stone',
           'palette:#ffffff',
           [
-            [x - w / 2 + 0.9, y, side * 12.92],
-            [x + w / 2 - 0.9, y, side * 12.92],
-            [x + w / 2 - 0.9, y + 0.022, side * 12.92],
-            [x - w / 2 + 0.9, y + 0.022, side * 12.92],
+            [x - w / 2 + 0.9, y, side * z],
+            [x + w / 2 - 0.9, y, side * z],
+            [x + w / 2 - 0.9, y + 0.022, side * z],
+            [x - w / 2 + 0.9, y + 0.022, side * z],
           ],
           [0, 0, side],
           null,
@@ -646,7 +666,7 @@ export function buildAkmensLevel(target, level = 'master') {
       o,
       'stone',
       [
-        chamferedRectangle(x, -0.6, 0, w, 28.5, 0.6),
+        chamferedRectangle(x, FOOT, 0, w, 28.5, 0.6),
         chamferedRectangle(x, D(x) - 0.45, 0, w, 28.5, 0.6),
       ],
       col.stone,

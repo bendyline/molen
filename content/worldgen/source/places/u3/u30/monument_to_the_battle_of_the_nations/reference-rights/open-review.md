@@ -24,4 +24,12 @@ Text only, as recorded in the README: 91 m high, built 1898 to 1913 by Bruno Sch
 
 - The relief is suggested with simple forms; the twelve warriors share one stance.
 - The pillared niche of the northeast side wall is repeated in the southwest.
-- The site is raised 1.3 m because the World holds the basin about 2.6 m too high.
+- The stair to the basin is 2.6 m high instead of 3.8 m; the site itself stands at its true height.
+
+## Ground under the placement
+
+Read 2026-12-25. Landesamt für Geobasisinformation Sachsen (GeoSN), dl-de/by-2-0 (the licence is named on its page [Allgemeine Nutzungsbedingungen](https://www.landesvermessung.sachsen.de/allgemeine-nutzungsbedingungen-8954.html)): [DGM1](https://www.geodaten.sachsen.de/downloadbereich-digitale-hoehenmodelle-4851.html), 1 m terrain model, tile 33318_5686, flown in January 2023. It reads 140.77 m on the water of the basin, 145.1 m on the plaza, 148.5 m on the ramparts, 152.8 m on the mound behind the monument and 162.9 m round the terraces.
+
+The open elevation data lay about 3 m too high in the east and 4 to 11 m too high over the cemetery in the west, and the basin was drawn at 144.4 to 144.5 m. The basin now has its true level, a second site grade gives the basin, its walks, the ramparts and the back of the mound their true form, and the mound and the monument stand 1.3 m lower than before, at their true height.
+
+Estimates: the bed of the basin (139.8 m); two pits and some heaps of earth behind the monument on the day of the flight are levelled. The stair to the basin was modelled 2.6 m high instead of 3.8 m, so the quay stands 1.7 m over the water, in truth about 0.5 m.

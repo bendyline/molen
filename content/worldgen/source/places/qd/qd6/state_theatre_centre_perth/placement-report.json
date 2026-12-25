@@ -1,31 +1,33 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.state_theatre_centre_perth",
-  "inputHash": "sha256:81d88076adaa0272a683a3f59043a82736fb2be8be275e291884195a5bf6a551",
-  "sourceHash": "sha256:7e7eb115cede0f14f9a90a657b8cfd042437e05ae768a90274a31c3ec8229ff3",
-  "runtimeHash": "sha256:4f714f56f0443938b781b2a90070419981e4d8958685384b2951dc8818535b2d",
+  "inputHash": "sha256:dab9f8f483339dda7d4e5b86b85c711b75c5d6ee4e13aa6e2d8a40028a6fb6e9",
+  "sourceHash": "sha256:b9ef5e1938d5e669a50e598c9f3a16ac0cf623701c455003f85959e6dc801ecf",
+  "runtimeHash": "sha256:7dc8b8d1691d953b93ec71893ae097918db5bff2651b893075935fc9800ed05f",
   "placementHash": "sha256:2f87a3b7b97f294effb2d3ef5fe5b4c67642714443c34f494bfad27126102d4b",
-  "reviewedOn": "2026-12-24",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
   "status": "passed",
   "placementId": "state.theatre.centre.perth",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
-  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the Protomaps build of 2026-12-23 (zoom 15, ODbL), and its lowest parts against open Terrarium elevation (zoom 14) with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "state.theatre.centre.perth",
     "status": "preview",
     "datum": "sea-level",
     "heading": -28.8,
     "baseElevation": 15.92,
-    "groundAtAnchor": 16,
-    "siteGrades": [],
+    "groundAtAnchor": 15.96,
+    "siteGrades": [
+      "Art Gallery of Western Australia, concourse and Roe Street"
+    ],
     "planM2": 3274,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0.993,
       "modelOutsideMapped": 0.01,
-      "centroidOffsetM": 0,
+      "centroidOffsetM": 0.1,
       "buildings": [
         {
           "osm": "way/194941644",
@@ -38,12 +40,6 @@
           "id": 35184935544463,
           "areaM2": 1313,
           "covered": 1
-        },
-        {
-          "osm": "way/1528953959",
-          "id": 35185901042791,
-          "areaM2": 145,
-          "covered": 0.99
         }
       ]
     },
@@ -54,8 +50,8 @@
     "genericBuildingsLeftInsideModel": [],
     "roadsThroughModel": [
       {
-        "id": 35184860947790,
-        "osm": "way/488858958",
+        "id": 35184860947793,
+        "osm": "way/488858961",
         "kind": "footway",
         "level": "tunnel",
         "insideM": 30
@@ -65,10 +61,21 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.51,
+      "gapP95": -1.36,
+      "gapMax": -1.15,
+      "zeroMin": -5.13,
+      "zeroP50": -0.03,
+      "zeroMax": 0.33,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 15.92,
+      "groundAtAnchor": 16,
       "gapP50": -1.56,
-      "gapP95": -0.88,
       "gapMax": -0.74,
-      "zeroMin": -4.6,
+      "zeroMin": -5.11,
       "zeroP50": -0.08,
       "zeroMax": 0.75,
       "floatingRimShare": 0

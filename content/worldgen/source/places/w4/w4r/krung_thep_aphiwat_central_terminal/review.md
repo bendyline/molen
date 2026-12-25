@@ -1,5 +1,9 @@
 # Krung Thep Aphiwat Central Terminal exterior review
 
+## Fresh exterior review · 2026-12-25
+
+The exterior was rebuilt from openly licensed photographs and satellite pictures; see [open sources and estimates](reference-rights/open-review.md). The earlier model showed seven parallel barrel roofs along the building and an entrance arch 43 m high. The photographs show one roof that arches along the length of the building, and an entrance shell of about 30 m that springs from the ground. The sections below describe the earlier model; its footprint and placement evidence still apply.
+
 The revised terminal uses the measured 545.49 m main enclosure and 195.77 m overall mapped roof width. The train-shed zone is 147.46 m wide. Its seven bays, southeast notch and offset entrance arch follow the current mapped roof and aerial photograph. Rail reports give 596.6 m by 244 m for the station project. The model retains the reported 43 m height and the pale silver roof, blue-gray bands, dark glazing and round clock seen in the daylight references. [Built aerial](https://www.pattayamail.com/thailandnews/bangkok-central-train-station-undergoes-final-inspection-before-jan-19-launch-421041) · [Mapped terminal](https://www.openstreetmap.org/way/539144057)
 
 | Authored level | Triangles |

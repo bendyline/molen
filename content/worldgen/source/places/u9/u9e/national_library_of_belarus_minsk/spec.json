@@ -9,22 +9,22 @@
     "longitude": 27.646174728870392,
     "latitude": 53.93121790925201
   },
-  "visualBrief": "Glazed 26-face diamond above curved three-level reading-room terraces, pale book-page entry walls and a panoramic observation deck.",
+  "visualBrief": "A glass rhombicuboctahedron with eight floors of pale blue glass, a slanting lattice above and a dark belly below, sunk into a round white podium with terraces and ribbons of glass; a round glass lift shaft stands behind, joined by a high bridge, and two leaning granite pages frame the main entrance.",
   "size": [
-    163.2933578491211,
-    80.46999835968018,
-    186.37364959716797
+    163.2541275024414,
+    83.99999713897705,
+    172.67808532714844
   ],
   "actualBounds": {
     "min": [
-      -86.34568786621094,
+      -86.28604125976562,
       -6.800000190734863,
-      -88.24365234375
+      -88.18392944335938
     ],
     "max": [
-      76.94766998291016,
-      73.66999816894531,
-      98.12999725341797
+      76.96808624267578,
+      77.19999694824219,
+      84.49415588378906
     ]
   },
   "nativeAxes": {
@@ -32,11 +32,18 @@
     "front": "+Z toward the Francysk Skaryna memorial and main public plaza",
     "origin": "Retained library POI at 214.07 m above sea level"
   },
-  "sourceFacts": [
-    "Mikhail Vinogradov and Viktor Kramarenko’s purpose-built national library opened in June 2006.",
-    "The glass rhombicuboctahedron has 18 square and eight triangular facets. The library director records 73.67 metres and a broad three-level stylobate.",
-    "The public granite entry faces the Francysk Skaryna memorial. The terrace, service sites and park have independent retained geometry."
-  ],
+  "sourceFacts": {
+    "opened": 2006,
+    "architects": [
+      "Mikhail Vinogradov",
+      "Viktor Kramarenko"
+    ],
+    "publishedHeightMeters": 73.67,
+    "publishedShape": "Rhombicuboctahedron, 18 squares and 8 triangles",
+    "crystalEdgeMeters": 27.37,
+    "podiumTerraces": 3,
+    "liftShaftTopMeters": 77.2
+  },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
@@ -61,13 +68,11 @@
     }
   ],
   "referencePages": [
-    "https://www.ifla.org/files/assets/hq/publications/ifla-journal/ifla-journal-4-2007.pdf#page=34",
-    "https://itl-engg.com/index.php/en/11-cat-projects-en/project-management/32-traditional-building-2",
-    "https://www.grafcafe.by/library.html",
-    "https://awards-api.skyscrapercenter.com/building/the-national-library-of-belarus/9548",
-    "https://www.openstreetmap.org/way/25319604",
-    "https://www.openstreetmap.org/node/280796033",
-    "https://www.openstreetmap.org/way/173144420"
+    "https://commons.wikimedia.org/wiki/File:Park_of_National_Library_of_Belarus.jpg",
+    "https://en.wikipedia.org/wiki/National_Library_of_Belarus",
+    "https://be.wikipedia.org/wiki/Нацыянальная_бібліятэка_Беларусі",
+    "https://www.ifla.org/files/assets/hq/publications/ifla-journal/ifla-journal-4-2007.pdf",
+    "https://www.openstreetmap.org/way/25319604"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -84,10 +89,56 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model uses representative glass, relief and surface details. Podium geometry follows the retained feature polygons."
+    "Only one open photograph was found, taken from the park behind the library. The main entrance follows the published description, and the two pointed wings on the front side follow the mapped outline only.",
+    "The published height of 73.67 m is taken for the parapet of the roof terrace. The lift shaft rises about 3.5 m above it, as the photograph shows.",
+    "The podium levels of 3.4, 9 and 14.8 m come from the photograph with an uncertainty of about one metre; the mapped heights of 6.4, 12.8 and 19.2 m are higher.",
+    "The dark window openings of the crystal repeat one pattern on all sides, and the light panels that show pictures at night are not drawn."
   ],
   "qaCameras": [
     {
+      "name": "park-side",
+      "position": [
+        81,
+        9,
+        -200
+      ],
+      "lookAt": [
+        10,
+        32,
+        -5
+      ],
+      "fov": 40
+    },
+    {
+      "name": "main-entrance",
+      "position": [
+        46,
+        9,
+        142
+      ],
+      "lookAt": [
+        3,
+        26,
+        40
+      ],
+      "fov": 56
+    },
+    {
+      "name": "lift-shaft-and-bridge",
+      "position": [
+        44,
+        58,
+        -104
+      ],
+      "lookAt": [
+        -6,
+        50,
+        -8
+      ],
+      "fov": 46
+    },
+    {
+      "name": "whole-from-the-front",
       "position": [
         125,
         65,
@@ -98,20 +149,7 @@
         27,
         2
       ],
-      "fov": 40
-    },
-    {
-      "position": [
-        -137,
-        76,
-        -172
-      ],
-      "lookAt": [
-        0,
-        24,
-        0
-      ],
-      "fov": 40
+      "fov": 42
     }
   ],
   "runtimeLodOverlay": {
@@ -121,35 +159,32 @@
     "errorMeters": 5,
     "surfaces": {
       "wall": {
-        "slot": "wall",
         "graph": "plaster_lime",
+        "slot": "wall",
         "roughness": 0.9
       },
       "stone": {
-        "slot": "trim",
         "graph": "stone_limestone",
+        "slot": "trim",
         "roughness": 0.86
       },
       "terrace": {
-        "slot": "foundation",
         "graph": "concrete_plain",
+        "slot": "foundation",
         "roughness": 0.91
       },
       "metal": {
-        "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.73
+        "slot": "trim",
+        "roughness": 0.6,
+        "metallic": 0.1
       },
       "glazing": {
+        "localRef": "palette:#ffffff",
+        "name": "tinted glass",
         "slot": "window",
-        "localRef": "palette:#5d8e93",
-        "roughness": 0.32,
-        "baseColorFactor": [
-          0.57,
-          0.73,
-          0.77,
-          1
-        ]
+        "roughness": 0.28,
+        "metallic": 0.05
       }
     },
     "authoredLevels": {
@@ -157,35 +192,32 @@
         "export": "buildDistrict",
         "surfaces": {
           "wall": {
-            "slot": "wall",
             "graph": "plaster_lime",
+            "slot": "wall",
             "roughness": 0.9
           },
           "stone": {
-            "slot": "trim",
             "graph": "stone_limestone",
+            "slot": "trim",
             "roughness": 0.86
           },
           "terrace": {
-            "slot": "foundation",
             "graph": "concrete_plain",
+            "slot": "foundation",
             "roughness": 0.91
           },
           "metal": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "tinted glass",
             "slot": "window",
-            "localRef": "palette:#5d8e93",
-            "roughness": 0.32,
-            "baseColorFactor": [
-              0.57,
-              0.73,
-              0.77,
-              1
-            ]
+            "roughness": 0.28,
+            "metallic": 0.05
           }
         },
         "errorMeters": 2.2
@@ -194,35 +226,32 @@
         "export": "buildStreet",
         "surfaces": {
           "wall": {
-            "slot": "wall",
             "graph": "plaster_lime",
+            "slot": "wall",
             "roughness": 0.9
           },
           "stone": {
-            "slot": "trim",
             "graph": "stone_limestone",
+            "slot": "trim",
             "roughness": 0.86
           },
           "terrace": {
-            "slot": "foundation",
             "graph": "concrete_plain",
+            "slot": "foundation",
             "roughness": 0.91
           },
           "metal": {
-            "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73
+            "slot": "trim",
+            "roughness": 0.6,
+            "metallic": 0.1
           },
           "glazing": {
+            "localRef": "palette:#ffffff",
+            "name": "tinted glass",
             "slot": "window",
-            "localRef": "palette:#5d8e93",
-            "roughness": 0.32,
-            "baseColorFactor": [
-              0.57,
-              0.73,
-              0.77,
-              1
-            ]
+            "roughness": 0.28,
+            "metallic": 0.05
           }
         },
         "errorMeters": 1.2
@@ -233,10 +262,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 9683,
-    "vertices": 20243,
+    "triangles": 18440,
+    "vertices": 42288,
     "materials": 5,
-    "bytes": 848232,
-    "sha256": "sha256:6a75394e6c48c219cfd33697ec8b7c83b966462dab0d37433300ab65a131a51a"
+    "bytes": 1746928,
+    "sha256": "sha256:9616615613f89d5a8e5f8dc01d6052dc79059bcfa42273d4ae1d3f91ded99f89"
   }
 }

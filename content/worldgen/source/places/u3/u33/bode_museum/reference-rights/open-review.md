@@ -21,6 +21,7 @@ Ground heights of the World from its published terrain.
 ## Changes made in this review
 
 - The entrance steps ran round the whole bow, so that their ends hung over the river. They now lie before the three middle arches, where the terrace of the bridge is.
+- The low walls before and behind the short roofs of the pediments ended 0.3 m under the roof, so the sky showed through a slit. They now reach the roof.
 
 ## Estimates
 

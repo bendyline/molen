@@ -39,7 +39,7 @@ for (let i = 0; i < master.mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], master.mesh.positions[i]);
   max[axis] = Math.max(max[axis], master.mesh.positions[i]);
 }
-assert.equal(min[1], 0);
+assert(min[1] <= 0);
 if (spec.sourceFacts.architecturalHeightMeters !== undefined) {
   assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
 }
@@ -49,6 +49,8 @@ if (spec.sourceFacts.architecturalWidthMeters !== undefined) {
 source.files.models[0].sha256 = hash(master.bytes);
 spec.size = max.map((v, i) => v - min[i]);
 spec.actualBounds = { min, max };
+spec.runtimeLodOverlay.surfaces = surfaces;
+spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
 spec.sharedSurfaces = master.materials.flatMap((material) =>
   material.sharedSurface ? [material.sharedSurface] : [],
 );

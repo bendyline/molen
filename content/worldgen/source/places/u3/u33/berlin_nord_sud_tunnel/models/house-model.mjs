@@ -1,460 +1,554 @@
-/** Whole physical Nord-Sud S-Bahn tunnel: original numeric network/envelopes, written facts only. */
+/**
+ * Berlin Nord-Süd S-Bahn tunnel: the whole buried network with its four open mouths.
+ *
+ * Plan: the official tunnel outlines and the mapped tunnel tracks. Heights: fitted to the ground,
+ * the cuttings and the water beds the world map draws; see native-map/drawn-tunnel-plan.json and
+ * reference-rights/open-review.md. Model y = 0 stands 40 m above sea level.
+ */
 import '../../../../../../../../packages/worldgen/scripts/install-deterministic-math.mjs';
 import fs from 'node:fs';
-import { MeshBufferBuilder } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { normalFor } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { rgb } from '../../../../../../../../packages/worldgen/scripts/landmark-model-helpers.mjs';
-export const P = JSON.parse(fs.readFileSync(new URL('../plan-controls.json', import.meta.url)));
-const D = JSON.parse(
-  fs.readFileSync(new URL('../native-map/derived-tunnel-plan.json', import.meta.url)),
-);
-export const surfaces = {
+import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
+
+const read = (name) => JSON.parse(fs.readFileSync(new URL(`../${name}.json`, import.meta.url)));
+const P = read('plan-controls');
+const D = read('native-map/drawn-tunnel-plan');
+const y = (height) => height - D.datumElevationMeters;
+
+const surfaces = {
   lining: { slot: 'wall', graph: 'concrete_plain', roughness: 0.96, metallic: 0 },
   roof: { slot: 'roof', graph: 'concrete_boardformed', roughness: 0.94, metallic: 0 },
   bed: { slot: 'foundation', graph: 'gravel', roughness: 0.99, metallic: 0 },
   metal: { slot: 'trim', graph: 'metal_painted', roughness: 0.66, metallic: 0.3 },
-  platform: { slot: 'door', graph: 'stone_ashlar', roughness: 0.94, metallic: 0 },
+  sleeper: { slot: 'door', graph: 'stone_ashlar', roughness: 0.94, metallic: 0 },
 };
 const C = {
-  lining: rgb('b5b4aa'),
+  shell: rgb('b5b4aa'),
   roof: rgb('a6aaa2'),
-  bed: rgb('88867a'),
+  lining: rgb('77766f'),
+  head: rgb('b3b1a6'),
+  bed: rgb('6f6c63'),
   metal: rgb('59636a'),
-  platform: rgb('b6b1a5'),
+  sleeper: rgb('8d877b'),
+  dark: rgb('23252a'),
 };
-const sub = (a, b) => a.map((v, i) => v - b[i]),
-  cross = (a, b) => [
-    a[1] * b[2] - a[2] * b[1],
-    a[2] * b[0] - a[0] * b[2],
-    a[0] * b[1] - a[1] * b[0],
-  ],
-  dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0),
-  area = (r) =>
-    r.reduce((s, p, i) => {
-      const q = r[(i + 1) % r.length];
-      return s + p[0] * q[1] - p[1] * q[0];
-    }, 0) / 2;
-export const componentEvidence = [];
-function face(o, k, q, n) {
-  q = q.map((p) => p.map(Math.fround));
+/** Per level: tolerances of the outline and of the long profile, smallest inner ring. */
+const LEVELS = [
+  { plan: 10, profile: 3, ring: 1e9, stations: [0, 4, 6, 99] },
+  { plan: 1.2, profile: 0.6, ring: 400, stations: [0, 3, 5, 6, 8, 99] },
+  { plan: 0.4, profile: 0.35, ring: 30 },
+  { plan: 0, profile: 0, ring: 0 },
+];
+const GAUGE = 0.7175; // half the distance between the rail centres
+const mix = (a, b, t) => a + (b - a) * t;
+const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
+const signedArea = (r) =>
+  r.reduce((s, p, i) => {
+    const q = r[(i + 1) % r.length];
+    return s + p[0] * q[1] - p[1] * q[0];
+  }, 0) / 2;
+function interpolate(table, x, column) {
+  if (x <= table[0][0]) return table[0][column];
+  for (let i = 1; i < table.length; i++)
+    if (x <= table[i][0]) {
+      const [a, b] = [table[i - 1], table[i]];
+      return mix(a[column], b[column], (x - a[0]) / (b[0] - a[0]));
+    }
+  return table.at(-1)[column];
+}
+
+/** Planar convex face turned towards want. */
+function face(out, slot, points, want, color) {
+  const q = points.map((p) => p.map(Math.fround));
   for (let i = 1; i < q.length - 1; i++) {
-    let t = [q[0], q[i], q[i + 1]],
-      v = cross(sub(t[1], t[0]), sub(t[2], t[0]));
-    if (Math.hypot(...v) < 1e-7) continue;
-    if (n && dot(v, n) < 0) t = [t[0], t[2], t[1]];
-    o.addTriangle(
-      k,
+    let t = [q[0], q[i], q[i + 1]];
+    const n = cross(sub(t[1], t[0]), sub(t[2], t[0]));
+    if (Math.hypot(...n) < 1e-7) continue;
+    if (dot(n, want) < 0) t = [t[0], t[2], t[1]];
+    out.addTriangle(
+      slot,
       'palette:#ffffff',
       t,
       normalFor(...t),
       t.map((p) => [p[0] + p[2], p[1]]),
-      C[k],
+      color,
     );
   }
 }
-export function floorAt(z) {
-  const a = D.profileLocalZ;
-  if (z <= a[0][0]) return a[0][1];
-  if (z >= a.at(-1)[0]) return a.at(-1)[1];
-  for (let i = 1; i < a.length; i++)
-    if (z <= a[i][0]) {
-      const t = (z - a[i - 1][0]) / (a[i][0] - a[i - 1][0]);
-      return a[i - 1][1] + t * (a[i][1] - a[i - 1][1]);
-    }
-  throw Error('Grade interpolation failed');
-}
-export function ceilingAt(z) {
-  let factor = 0;
-  const b = D.transitionMeters;
-  for (const [lo, hi] of D.junctionZonesLocalZ)
-    factor = Math.max(
-      factor,
-      Math.max(0, Math.min(1, (z - lo + b) / (2 * b), (hi + b - z) / (2 * b))),
-    );
-  return (
-    floorAt(z) +
-    P.tunnel.railTop +
-    P.tunnel.clearance +
-    factor * (P.tunnel.junctionClearance - P.tunnel.clearance)
-  );
-}
-export const roofAt = (z) => ceilingAt(z) + P.tunnel.roofThickness;
-const cuts = [
-  ...new Set([
-    ...D.profileLocalZ.map((p) => p[0]),
-    ...D.junctionZonesLocalZ.flatMap(([a, b]) => [
-      a - D.transitionMeters,
-      a + D.transitionMeters,
-      b - D.transitionMeters,
-      b + D.transitionMeters,
-    ]),
-  ]),
-].sort((a, b) => a - b);
-function clip(q, z, greater) {
-  const out = [];
-  for (let i = 0; i < q.length; i++) {
-    const a = q[i],
-      b = q[(i + 1) % q.length],
-      aa = greater ? a[1] >= z : a[1] <= z,
-      bb = greater ? b[1] >= z : b[1] <= z;
-    if (aa) out.push(a);
-    if (aa !== bb) {
-      const t = (z - a[1]) / (b[1] - a[1]);
-      out.push([a[0] + t * (b[0] - a[0]), z]);
-    }
-  }
-  return out;
-}
-function cap(o, k, rings, height, up, lod) {
-  const tmp = new MeshBufferBuilder();
-  if (
-    !tmp.addCap(
-      k,
-      'palette:#ffffff',
-      rings[0],
-      rings.slice(1),
-      () => 0,
-      [0, up, 0],
-      (p) => p,
-      C[k],
-    )
-  )
-    throw Error('Whole tunnel envelope cap failed');
-  const m = tmp.finalize();
-  for (let i = 0; i < m.indices.length; i += 3) {
-    const q = Array.from(m.indices.slice(i, i + 3)).map((j) => [
-      m.positions[j * 3],
-      m.positions[j * 3 + 2],
-    ]);
-    const min = Math.min(...q.map((p) => p[1])),
-      max = Math.max(...q.map((p) => p[1]));
-    let pieces = [q];
-    for (const z of cuts)
-      if (z > min + 0.001 && z < max - 0.001) {
-        const next = [];
-        for (const p of pieces) {
-          const a = clip(p, z, true),
-            b = clip(p, z, false);
-          if (a.length >= 3) next.push(a);
-          if (b.length >= 3) next.push(b);
-        }
-        pieces = next;
-      }
-    for (const p of pieces)
-      face(
-        o,
-        k,
-        p.map(([x, z]) => [x, height(z), z]),
-        [0, up, 0],
-      );
-  }
-  componentEvidence.push({ kind: 'complete-envelope-cap', slot: k, lod, rings: rings.length });
-}
+
+/** Frame of a mouth: t runs into the tunnel, u to the right of it. */
+const mouths = D.mouths.map((m) => {
+  const v = m.inward,
+    n = [-v[1], v[0]];
+  const local = (p) => {
+    const d = sub(p, m.origin);
+    return [dot(d, v), dot(d, n)];
+  };
+  const at = (t, u) => m.origin.map((o, k) => o + v[k] * t + n[k] * u);
+  const onMouth = (p) => {
+    const [t, u] = local(p);
+    return Math.abs(t - m.mouth) < 0.03 && Math.abs(u) < 9;
+  };
+  const edge = D.rings
+    .flat()
+    .filter(onMouth)
+    .map((p) => local(p)[1]);
+  return { ...m, v, n, at, local, onMouth, edge: [Math.min(...edge), Math.max(...edge)] };
+});
+const mouthOf = (p) => mouths.findIndex((m) => m.onMouth(p));
+
 function distance(p, a, b) {
   const v = sub(b, a),
-    w = sub(p, a),
-    L = dot(v, v),
-    t = L ? Math.max(0, Math.min(1, dot(w, v) / L)) : 0;
+    l = dot(v, v),
+    t = l ? clamp(dot(sub(p, a), v) / l) : 0;
   return Math.hypot(...p.map((q, i) => q - a[i] - t * v[i]));
 }
-function rdp(q, tol) {
-  if (q.length < 3) return q;
-  let k = 0,
-    best = tol;
-  for (let i = 1; i < q.length - 1; i++) {
-    const d = distance(q[i], q[0], q.at(-1));
-    if (d > best) {
-      best = d;
-      k = i;
-    }
-  }
-  return k
-    ? [...rdp(q.slice(0, k + 1), tol).slice(0, -1), ...rdp(q.slice(k), tol)]
-    : [q[0], q.at(-1)];
-}
-function simplify(r, tol) {
-  if (!tol) return r;
-  let k = 1,
+/** Corner between a and b that lies farthest from the straight line, with its distance. */
+function farthest(points, a, b) {
+  let far = 0,
     best = 0;
-  for (let i = 1; i < r.length; i++) {
-    const d = Math.hypot(...sub(r[i], r[0]));
-    if (d > best) {
-      best = d;
-      k = i;
-    }
+  for (let i = a + 1; i < b; i++) {
+    const d = distance(points[i], points[a], points[b]);
+    if (d > best) [best, far] = [d, i];
   }
-  const q = [
-    ...rdp(r.slice(0, k + 1), tol).slice(0, -1),
-    ...rdp([...r.slice(k), r[0]], tol).slice(0, -1),
-  ];
-  return q.length >= 3 ? q : r;
+  return [best, far];
 }
-export function ringsFor(lod) {
-  const tol = [8, 1.5, 0.15, 0.001][lod];
-  return D.rings
-    .filter((r, i) => i === 0 || Math.abs(area(r)) >= [500, 60, 1, 0.1][lod])
-    .map((r) => simplify(r, tol));
+function thin(points, tolerance, stay = [0, points.length - 1]) {
+  const kept = new Set(stay);
+  const split = (a, b) => {
+    const [d, i] = farthest(points, a, b);
+    if (d <= tolerance) return;
+    kept.add(i);
+    split(a, i);
+    split(i, b);
+  };
+  stay.slice(1).forEach((end, i) => {
+    split(stay[i], end);
+  });
+  return [...kept].sort((a, b) => a - b);
 }
-const headFrames = P.portals.map((p) => {
-  const w = P.nativeRailways.find((w) => w.nodes[0] === p.id || w.nodes.at(-1) === p.id),
-    q = w.nodes[0] === p.id ? w.local[1] : w.local.at(-2),
-    d = sub(q, p.local),
-    L = Math.hypot(...d),
-    v = d.map((x) => x / L);
-  return { ...p, V: v, N: [v[1], -v[0]] };
-});
-function portalIntervals(a, b) {
-  const out = [];
-  for (const h of headFrames) {
-    let lo = 0,
-      hi = 1;
-    for (const [axis, min, max] of [
-      [h.N, -P.tunnel.portalCutHalfWidth, P.tunnel.portalCutHalfWidth],
-      [h.V, -P.tunnel.portalCutDepth, P.tunnel.portalCutDepth],
-    ]) {
-      const p = dot(sub(a, h.local), axis),
-        v = dot(sub(b, a), axis);
-      if (Math.abs(v) < 1e-10) {
-        if (p < min || p > max) {
-          lo = 2;
-          break;
-        }
-      } else {
-        const x = (min - p) / v,
-          y = (max - p) / v;
-        lo = Math.max(lo, Math.min(x, y));
-        hi = Math.min(hi, Math.max(x, y));
+function crosses(a, b, c, d) {
+  const side = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+/** Outline with fewer corners. The corners at the mouths stay, and it never crosses itself. */
+function thinRing(ring, tolerance) {
+  if (!tolerance) return ring;
+  const from = Math.max(
+    0,
+    ring.findIndex((p) => mouthOf(p) >= 0),
+  );
+  const r = [...ring.slice(from), ...ring.slice(0, from), ring[from]];
+  const last = r.length - 1;
+  const half = r.reduce(
+    (far, p, i) => (Math.hypot(...sub(p, r[0])) > Math.hypot(...sub(r[far], r[0])) ? i : far),
+    1,
+  );
+  let kept = thin(
+    r,
+    tolerance,
+    r.flatMap((p, i) => (i === 0 || i === half || i === last || mouthOf(p) >= 0 ? [i] : [])),
+  );
+  for (;;) {
+    const more = new Set();
+    for (let i = 1; i < kept.length; i++)
+      for (let j = i + 1; j < kept.length; j++)
+        if (crosses(r[kept[i - 1]], r[kept[i]], r[kept[j - 1]], r[kept[j]]))
+          for (const k of [i, j]) {
+            const [, far] = farthest(r, kept[k - 1], kept[k]);
+            if (far) more.add(far);
+          }
+    if (!more.size) break;
+    kept = [...kept, ...more].sort((a, b) => a - b);
+  }
+  return kept.slice(0, -1).map((i) => r[i]);
+}
+/** Long profile with fewer knots; the roof goes down and the bed too, so nothing rises. */
+function thinProfile(tolerance) {
+  if (!tolerance) return D.profile;
+  const stay = new Set([0, D.profile.length - 1]);
+  const split = (a, b) => {
+    let far = 0,
+      best = tolerance;
+    for (let i = a + 1; i < b; i++)
+      for (const column of [1, 3]) {
+        const line = interpolate([D.profile[a], D.profile[b]], D.profile[i][0], column);
+        const d = Math.abs(D.profile[i][column] - line);
+        if (d > best) [best, far] = [d, i];
       }
+    if (far) {
+      stay.add(far);
+      split(a, far);
+      split(far, b);
     }
-    if (lo < hi && hi > 0 && lo < 1) out.push([Math.max(0, lo), Math.min(1, hi)]);
-  }
+  };
+  split(0, D.profile.length - 1);
+  return [...stay]
+    .sort((a, b) => a - b)
+    .map((i) => {
+      const [z, bed, ceiling, roof] = D.profile[i];
+      return [z, bed - tolerance / 2, ceiling - tolerance, roof - tolerance];
+    });
+}
+
+function clip(polygon, z, keepAbove) {
+  const out = [];
+  polygon.forEach((a, i) => {
+    const b = polygon[(i + 1) % polygon.length];
+    const [ina, inb] = [a, b].map((p) => (keepAbove ? p[1] >= z : p[1] <= z));
+    if (ina) out.push(a);
+    if (ina !== inb) {
+      // the same end first from both sides, so that neighbours share the point
+      const [p, q] = a[1] < b[1] ? [a, b] : [b, a];
+      out.push([mix(p[0], q[0], (z - p[1]) / (q[1] - p[1])), z]);
+    }
+  });
   return out;
 }
-function walls(o, r, lod) {
-  for (let i = 0; i < r.length; i++) {
-    const a = r[i],
-      b = r[(i + 1) % r.length],
-      L = Math.hypot(...sub(b, a));
-    if (L < 0.001) continue;
-    const n = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L],
-      intervals = portalIntervals(a, b),
-      ts = [
-        0,
-        1,
-        ...intervals.flat(),
-        ...cuts
-          .filter((z) => z > Math.min(a[1], b[1]) && z < Math.max(a[1], b[1]))
-          .map((z) => (z - a[1]) / (b[1] - a[1])),
-      ].sort((a, b) => a - b);
-    for (let j = 1; j < ts.length; j++) {
-      const t0 = ts[j - 1],
-        t1 = ts[j];
-      if (t1 - t0 < 1e-7) continue;
-      const p = a.map((x, k) => x + (b[k] - x) * t0),
-        q = a.map((x, k) => x + (b[k] - x) * t1),
-        isPortal = intervals.some(([lo, hi]) => (t0 + t1) / 2 > lo && (t0 + t1) / 2 < hi),
-        quad = (k, aa, bb, low, high, normal) =>
-          face(
-            o,
-            k,
-            [
-              [aa[0], low(aa[1]), aa[1]],
-              [bb[0], low(bb[1]), bb[1]],
-              [bb[0], high(bb[1]), bb[1]],
-              [aa[0], high(aa[1]), aa[1]],
-            ],
-            normal,
-          );
-      if (isPortal) {
-        quad('roof', p, q, ceilingAt, roofAt, [n[0], 0, n[1]]);
-        quad('lining', p, q, (z) => floorAt(z) - 0.6, floorAt, [n[0], 0, n[1]]);
-      } else {
-        quad('lining', p, q, (z) => floorAt(z) - 0.6, roofAt, [n[0], 0, n[1]]);
-        if (lod > 1) {
-          const pp = p.map((x, k) => x - n[k] * P.tunnel.wallThickness),
-            qq = q.map((x, k) => x - n[k] * P.tunnel.wallThickness);
-          quad('lining', pp, qq, floorAt, ceilingAt, [-n[0], 0, -n[1]]);
-        }
-      }
+/** Whole outline as a surface that follows the long profile. */
+function sheet(out, slot, color, rings, knots, height, up, skip = () => false) {
+  const corners = rings.flat(),
+    starts = rings.slice(1).map((_, i) => rings.slice(0, i + 1).flat().length);
+  const triangles = earcut(corners.flat(), starts);
+  for (let i = 0; i < triangles.length; i += 3) {
+    let pieces = [triangles.slice(i, i + 3).map((k) => corners[k])];
+    for (const z of knots)
+      pieces = pieces.flatMap((p) => {
+        const s = p.map((q) => q[1]);
+        if (z <= Math.min(...s) + 1e-4 || z >= Math.max(...s) - 1e-4) return [p];
+        return [clip(p, z, true), clip(p, z, false)].filter((q) => q.length > 2);
+      });
+    for (const p of pieces) {
+      if (skip(p.reduce((s, q) => s + q[1], 0) / p.length)) continue;
+      face(
+        out,
+        slot,
+        p.map(([x, z]) => [x, height(z), z]),
+        [0, up, 0],
+        color,
+      );
     }
   }
 }
-function box(o, k, center, V, N, length, width, lo, hi) {
-  const p = (u, v, y) => [center[0] + V[0] * u + N[0] * v, y, center[1] + V[1] * u + N[1] * v],
-    q = [
-      p(-length / 2, -width / 2, lo),
-      p(length / 2, -width / 2, lo),
-      p(length / 2, width / 2, lo),
-      p(-length / 2, width / 2, lo),
-      p(-length / 2, -width / 2, hi),
-      p(length / 2, -width / 2, hi),
-      p(length / 2, width / 2, hi),
-      p(-length / 2, width / 2, hi),
-    ],
-    mid = [center[0], (lo + hi) / 2, center[1]];
-  for (const ids of [
-    [0, 3, 2, 1],
-    [4, 5, 6, 7],
-    [0, 1, 5, 4],
-    [1, 2, 6, 5],
-    [2, 3, 7, 6],
-    [3, 0, 4, 7],
-  ]) {
-    const a = ids.map((i) => q[i]),
-      c = a.reduce((s, p) => s.map((v, i) => v + p[i] / 4), [0, 0, 0]);
-    face(o, k, a, sub(c, mid));
-  }
-}
-function portal(o, h, lod) {
-  const c = h.local,
-    y = floorAt(c[1]),
-    top = ceilingAt(c[1]);
-  for (const side of [-1, 1]) {
-    const p = c.map((v, k) => v + h.N[k] * side * 2.18);
-    box(o, 'platform', p, h.V, h.N, 0.9, 0.36, y - 0.6, top + 0.22);
-  }
-  box(o, 'roof', c, h.V, h.N, 1.0, 4.9, top, top + 0.8);
-  if (lod > 0) {
-    box(o, 'platform', c, h.V, h.N, 5.5, 4.3, y - 0.12, y + 0.05);
-    for (const side of [-1, 1]) {
-      const p = c.map((v, k) => v + h.N[k] * side * 2.43 + h.V[k] * -2.0);
-      box(o, 'lining', p, h.V, h.N, 4, 0.3, y - 0.4, y + 1.2);
-    }
-  }
-  componentEvidence.push({
-    kind: 'actual-external-track-mouth',
-    node: h.id,
-    local: c,
-    originalTrackhead: true,
-  });
-}
-function tracks(o, lod) {
-  if (lod === 0) return;
-  for (const w of P.nativeRailways) {
-    const coords = lod === 1 ? rdp(w.local, 1.5) : lod === 2 ? rdp(w.local, 0.15) : w.local;
-    const upper =
-        w.tags.service === 'yard' &&
-        w.tags.level === '-1' &&
-        coords.some(
-          (p) => p[1] > D.junctionZonesLocalZ[0][0] && p[1] < D.junctionZonesLocalZ[0][1],
-        ),
-      rise = upper ? P.tunnel.upperSidingRise : 0;
-    for (let i = 1; i < coords.length; i++) {
-      const a = coords[i - 1],
-        b = coords[i],
-        L = Math.hypot(...sub(b, a));
-      if (L < 0.05) continue;
-      const V = sub(b, a).map((v) => v / L),
-        N = [V[1], -V[0]],
-        point = (p, t, y) => [p[0] + N[0] * t, floorAt(p[1]) + rise + y, p[1] + N[1] * t];
-      for (const side of [-1, 1]) {
-        const t = side * 0.7175;
+/** Side walls: one skin seen from the ground outside, one seen from the tracks. */
+function sides(out, ring, outside, knots, h, inner) {
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length],
+      d = sub(b, a),
+      l = Math.hypot(...d);
+    if (l < 1e-3 || (mouthOf(a) >= 0 && mouthOf(a) === mouthOf(b))) return;
+    const n = [(outside * d[1]) / l, 0, (-outside * d[0]) / l];
+    const cuts = [
+      0,
+      ...knots
+        .filter((z) => z > Math.min(a[1], b[1]) + 1e-4 && z < Math.max(a[1], b[1]) - 1e-4)
+        .map((z) => (z - a[1]) / d[1])
+        .sort((p, q) => p - q),
+      1,
+    ];
+    for (let j = 1; j < cuts.length; j++) {
+      const [p, q] = [cuts[j - 1], cuts[j]].map((t) => a.map((v, k) => mix(v, b[k], t)));
+      const skin = (low, high, normal, color) =>
         face(
-          o,
-          'metal',
+          out,
+          'lining',
           [
-            point(a, t - 0.035, 0.22),
-            point(b, t - 0.035, 0.22),
-            point(b, t + 0.035, 0.22),
-            point(a, t + 0.035, 0.22),
+            [p[0], low(p[1]), p[1]],
+            [q[0], low(q[1]), q[1]],
+            [q[0], high(q[1]), q[1]],
+            [p[0], high(p[1]), p[1]],
           ],
-          [0, 1, 0],
+          normal,
+          color,
         );
-        if (lod === 3)
-          for (const s of [-1, 1])
-            face(
-              o,
-              'metal',
-              [
-                point(a, t + s * 0.035, 0.08),
-                point(b, t + s * 0.035, 0.08),
-                point(b, t + s * 0.035, 0.22),
-                point(a, t + s * 0.035, 0.22),
-              ],
-              [N[0] * s, 0, N[1] * s],
-            );
-      }
-      if (lod === 3 && w.tags.usage === 'main' && i % 3 === 0) {
-        const c = a.map((v, k) => (v + b[k]) / 2),
-          y = floorAt(c[1]) + rise;
-        box(o, 'platform', c, V, N, 0.24, 2.5, y + 0.02, y + 0.08);
-      }
+      skin(h.base, h.roof, n, C.shell);
+      if (inner)
+        skin(
+          h.bed,
+          h.ceiling,
+          n.map((v) => -v),
+          C.lining,
+        );
     }
-    componentEvidence.push({
-      kind: 'complete-original-track-path',
-      nativeWay: w.id,
-      controls: w.local.length,
-      fullPath: true,
-      upperSidingEstimated: upper,
-    });
-  }
-}
-function roofFrames(o, lod) {
-  if (lod < 2) return;
-  const spacing = lod === 3 ? 130 : 320;
-  for (const w of P.nativeRailways.filter((w) => w.tags.usage === 'main')) {
-    let carry = 0;
-    for (let i = 1; i < w.local.length; i++) {
-      const a = w.local[i - 1],
-        b = w.local[i],
-        L = Math.hypot(...sub(b, a));
-      if (L < 0.1) continue;
-      const V = sub(b, a).map((v) => v / L),
-        N = [V[1], -V[0]];
-      carry += L;
-      if (carry < spacing) continue;
-      carry = 0;
-      const c = a.map((v, k) => (v + b[k]) / 2),
-        y = floorAt(c[1]),
-        top = ceilingAt(c[1]);
-      for (const s of [-1, 1]) {
-        const p = c.map((v, k) => v + N[k] * s * 1.96);
-        box(o, 'metal', p, V, N, 0.15, 0.15, y + 0.4, top);
-      }
-      box(o, 'metal', c, V, N, 0.18, 4.1, top - 0.02, top + 0.65);
-    }
-  }
-}
-export function buildHouse(o, _frame, lod = 3) {
-  componentEvidence.length = 0;
-  const rings = ringsFor(lod);
-  cap(o, 'roof', rings, roofAt, 1, lod);
-  if (lod > 1) {
-    cap(o, 'lining', rings, ceilingAt, -1, lod);
-    cap(o, 'bed', rings, floorAt, 1, lod);
-    cap(o, 'lining', rings, (z) => floorAt(z) - 0.6, -1, lod);
-  }
-  for (const r of rings) walls(o, r, lod);
-  for (const h of headFrames) portal(o, h, lod);
-  tracks(o, lod);
-  roofFrames(o, lod);
-  componentEvidence.push({
-    kind: 'whole-original-network-envelope',
-    nativeRoutes: 98,
-    nativeEnvelopes: 17,
-    nativeRailControls: 765,
-    nativeEnvelopeControls: 2104,
-    externalTrackHeads: 6,
-    stationWidenings: 6,
-    wholeBranchesAndIntrinsicStubs: true,
-    solidPropertySlab: false,
   });
 }
-export const houseSkyline = (o, f) => buildHouse(o, f, 0),
-  houseDistrict = (o, f) => buildHouse(o, f, 1),
-  houseStreet = (o, f) => buildHouse(o, f, 2),
-  houseCloseup = (o, f) => buildHouse(o, f, 3);
+
+/** Concrete frame around a mouth, the open ramp before it, and the tracks down the ramp. */
+function mouth(out, m, h, lod) {
+  const [edgeLeft, edgeRight] = m.edge;
+  const first = m.stations[0],
+    front = m.mouth - 0.5;
+  const across = [edgeLeft, 0, edgeRight].map((u) => m.at(m.mouth, u)[1]);
+  const left = Math.max(first[1] - 0.06, edgeLeft + 0.05),
+    right = Math.min(first[2] + 0.06, edgeRight - 0.05),
+    sill = Math.max(...across.map(h.bed)) + 0.03,
+    lintel = Math.min(...across.map(h.ceiling)) - 0.05,
+    outerLeft = Math.min(edgeLeft - 0.3, first[1] - 0.62),
+    outerRight = Math.max(edgeRight + 0.3, first[2] + 0.62),
+    foot = Math.min(...across.map(h.base), sill - 1.25) - 0.02,
+    top = y(Math.max(first[4], first[5]) + 1);
+  const q = (t, u, height) => {
+    const [x, z] = m.at(t, u);
+    return [x, height, z];
+  };
+  const inward = [m.v[0], 0, m.v[1]],
+    outward = inward.map((v) => -v),
+    toRight = [m.n[0], 0, m.n[1]],
+    toLeft = toRight.map((v) => -v);
+  const upright = (t, u0, u1, y0, y1, want, color = C.head) =>
+    face(out, 'roof', [q(t, u0, y0), q(t, u1, y0), q(t, u1, y1), q(t, u0, y1)], want, color);
+  const flank = (u, t0, t1, y0, y1, want) =>
+    face(out, 'roof', [q(t0, u, y0), q(t1, u, y0), q(t1, u, y1), q(t0, u, y1)], want, C.head);
+  const level = (yy, u0, u1, t0, t1, want) =>
+    face(out, 'roof', [q(t0, u0, yy), q(t0, u1, yy), q(t1, u1, yy), q(t1, u0, yy)], want, C.head);
+  for (const [t, want] of [
+    [front, outward],
+    [m.mouth, inward],
+  ]) {
+    upright(t, outerLeft, left, foot, top, want);
+    upright(t, right, outerRight, foot, top, want);
+    upright(t, left, right, lintel, top, want);
+    upright(t, left, right, foot, sill, want);
+  }
+  flank(outerLeft, front, m.mouth, foot, top, toLeft);
+  flank(outerRight, front, m.mouth, foot, top, toRight);
+  flank(left, front, m.mouth, sill, lintel, toRight);
+  flank(right, front, m.mouth, sill, lintel, toLeft);
+  level(top, outerLeft, outerRight, front, m.mouth, [0, 1, 0]);
+  level(foot, outerLeft, outerRight, front, m.mouth, [0, -1, 0]);
+  level(lintel, left, right, front, m.mouth, [0, -1, 0]);
+  level(sill, left, right, front, m.mouth, [0, 1, 0]);
+  if (lod < 2) upright(m.mouth - 0.1, left, right, sill, lintel, outward, C.dark);
+
+  // ramp: an open concrete trough along the drawn cutting
+  const picked = LEVELS[lod].stations?.map((i) => m.stations.at(Math.min(i, m.stations.length - 1)));
+  const rows = (picked ?? m.stations).map(([t, l, r, drawn, groundLeft, groundRight], i) => {
+    const along = i ? t : front;
+    const bed = mix(sill, y(drawn) - 0.25, clamp((m.mouth - along) / 12));
+    const rim = (ground) =>
+      Math.max(y(ground) + clamp((ground - drawn) / 2, 0.2, 1), y(drawn) + 0.35);
+    return {
+      t: along,
+      bed,
+      foot: Math.min(bed, y(groundLeft), y(groundRight)) - 1.2,
+      l: l - 0.06,
+      r: r + 0.06,
+      rimLeft: rim(groundLeft),
+      rimRight: rim(groundRight),
+    };
+  });
+  for (let i = 1; i < rows.length; i++) {
+    const [a, b] = [rows[i - 1], rows[i]];
+    const strip = (slot, ends, want, color) =>
+      face(
+        out,
+        slot,
+        [
+          q(a.t, ends(a)[0], ends(a)[1]),
+          q(b.t, ends(b)[0], ends(b)[1]),
+          q(b.t, ends(b)[2], ends(b)[3]),
+          q(a.t, ends(a)[2], ends(a)[3]),
+        ],
+        want,
+        color,
+      );
+    strip('roof', (s) => [s.l, s.bed, s.l, s.rimLeft], toRight, C.head);
+    strip('roof', (s) => [s.r, s.bed, s.r, s.rimRight], toLeft, C.head);
+    strip('roof', (s) => [s.l - 0.45, s.foot, s.l - 0.45, s.rimLeft], toLeft, C.head);
+    strip('roof', (s) => [s.r + 0.45, s.foot, s.r + 0.45, s.rimRight], toRight, C.head);
+    strip('roof', (s) => [s.l - 0.45, s.rimLeft, s.l, s.rimLeft], [0, 1, 0], C.head);
+    strip('roof', (s) => [s.r, s.rimRight, s.r + 0.45, s.rimRight], [0, 1, 0], C.head);
+    strip('roof', (s) => [s.l - 0.45, s.foot, s.r + 0.45, s.foot], [0, -1, 0], C.head);
+    strip('bed', (s) => [s.l, s.bed, s.r, s.bed], [0, 1, 0], C.bed);
+  }
+  const end = rows.at(-1);
+  upright(end.t, end.l - 0.45, end.l, end.foot, end.rimLeft, outward);
+  upright(end.t, end.r, end.r + 0.45, end.foot, end.rimRight, outward);
+  upright(end.t, end.l, end.r, end.foot, end.bed, outward);
+  if (lod < 2) return;
+  const lines =
+    first[2] - first[1] > 5 ? [(s) => s.l + 1.88, (s) => s.r - 1.88] : [(s) => (s.l + s.r) / 2];
+  for (const line of lines)
+    track(
+      out,
+      rows.map((s) => {
+        const [x, z] = m.at(s.t, line(s));
+        return [x, s.bed, z];
+      }),
+      lod,
+      () => lod === 3,
+    );
+}
+
+/** Two rails, and sleepers where they can be seen, along a line of points on the bed. */
+function track(out, line, lod, sleepers) {
+  let next = 0.35,
+    run = 0;
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]];
+    const l = Math.hypot(b[0] - a[0], b[2] - a[2]);
+    if (l < 0.05) continue;
+    const v = [(b[0] - a[0]) / l, (b[2] - a[2]) / l],
+      n = [v[1], -v[0]];
+    const at = (s, u, lift) => [
+      mix(a[0], b[0], s / l) + n[0] * u,
+      mix(a[1], b[1], s / l) + lift,
+      mix(a[2], b[2], s / l) + n[1] * u,
+    ];
+    for (const side of [-GAUGE, GAUGE]) {
+      face(
+        out,
+        'metal',
+        [
+          at(0, side - 0.035, 0.2),
+          at(l, side - 0.035, 0.2),
+          at(l, side + 0.035, 0.2),
+          at(0, side + 0.035, 0.2),
+        ],
+        [0, 1, 0],
+        C.metal,
+      );
+      if (lod === 3)
+        for (const s of [-1, 1])
+          face(
+            out,
+            'metal',
+            [
+              at(0, side + s * 0.035, 0),
+              at(l, side + s * 0.035, 0),
+              at(l, side + s * 0.035, 0.2),
+              at(0, side + s * 0.035, 0.2),
+            ],
+            [n[0] * s, 0, n[1] * s],
+            C.metal,
+          );
+    }
+    for (; next < run + l; next += 0.7) {
+      const s = next - run;
+      if (!sleepers(at(s, 0, 0)) || s < 0.13 || s > l - 0.13) continue;
+      face(
+        out,
+        'sleeper',
+        [at(s - 0.12, -1.25, 0.06), at(s + 0.12, -1.25, 0.06), at(s + 0.12, 1.25, 0.06), at(s - 0.12, 1.25, 0.06)],
+        [0, 1, 0],
+        C.sleeper,
+      );
+    }
+    run += l;
+  }
+}
+/** The two sidings on the upper level at Potsdamer Platz stand on a deck over the lower tracks. */
+const upperRise = (z) =>
+  interpolate(
+    [
+      [56, 0],
+      [100, 3.2],
+      [560, 3.2],
+      [600, 0],
+    ],
+    z,
+    1,
+  );
+function tracks(out, h, knots, lod) {
+  const nearMouth = (p) =>
+    lod === 3 &&
+    mouths.some((m) => {
+      const [t, u] = m.local([p[0], p[2]]);
+      return t < 45 && Math.abs(u) < 14;
+    });
+  for (const way of P.nativeRailways) {
+    const upper = way.tags.service === 'yard' && way.tags.level === '-1';
+    const plan =
+      lod === 3 ? way.local : thin(way.local, LEVELS[lod].plan).map((i) => way.local[i]);
+    // follow every bend of the bed, and stop at the frame of a mouth
+    const line = plan.flatMap((a, i) => {
+      const b = plan[i + 1];
+      if (!b) return [a];
+      const cuts = knots
+        .filter((z) => z > Math.min(a[1], b[1]) + 0.05 && z < Math.max(a[1], b[1]) - 0.05)
+        .map((z) => (z - a[1]) / (b[1] - a[1]))
+        .sort((p, q) => p - q);
+      return [a, ...cuts.map((t) => a.map((v, k) => mix(v, b[k], t)))];
+    });
+    track(
+      out,
+      line.map(([x, z]) => [x, h.bed(z) + (upper ? upperRise(z) : 0), z]),
+      lod,
+      nearMouth,
+    );
+    if (!upper) continue;
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1], line[i]],
+        l = Math.hypot(...sub(b, a));
+      if (l < 0.05) continue;
+      const n = [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
+      const at = (p, u, lift) => [
+        p[0] + n[0] * u,
+        h.bed(p[1]) + upperRise(p[1]) + lift,
+        p[1] + n[1] * u,
+      ];
+      const plank = (u0, y0, u1, y1, want) =>
+        face(out, 'lining', [at(a, u0, y0), at(b, u0, y0), at(b, u1, y1), at(a, u1, y1)], want, C.shell);
+      plank(-1.8, -0.02, 1.8, -0.02, [0, 1, 0]);
+      plank(-1.8, -0.32, 1.8, -0.32, [0, -1, 0]);
+      plank(-1.8, -0.32, -1.8, -0.02, [-n[0], 0, -n[1]]);
+      plank(1.8, -0.32, 1.8, -0.02, [n[0], 0, n[1]]);
+    }
+  }
+}
+
+function build(out, _frame, lod = 3) {
+  const profile = thinProfile(LEVELS[lod].profile),
+    column = (i) => (z) => y(interpolate(profile, z, i));
+  const h = { bed: column(1), ceiling: column(2), roof: column(3) };
+  h.base = (z) => h.bed(z) - 0.6;
+  const rings = D.rings
+    .filter((r, i) => i === 0 || Math.abs(signedArea(r)) > LEVELS[lod].ring)
+    .map((r) => thinRing(r, LEVELS[lod].plan));
+  const inner = lod > 1;
+  const knots = [
+    ...new Set([...profile.map((p) => p[0]), ...(inner ? D.openCeilingLocalZ.flat() : [])]),
+  ].sort((a, b) => a - b);
+  // where the drawn tracks lie close under the surface, the map's own tunnel brings the ceiling
+  const open = (z) => D.openCeilingLocalZ.some(([a, b]) => z > a && z < b);
+  sheet(out, 'roof', C.roof, rings, knots, h.roof, 1);
+  sheet(out, 'lining', C.shell, rings, knots, h.base, -1);
+  if (inner) {
+    sheet(out, 'lining', C.lining, rings, knots, h.ceiling, -1, open);
+    sheet(out, 'bed', C.bed, rings, knots, h.bed, 1);
+  }
+  rings.forEach((ring, i) => {
+    sides(out, ring, Math.sign(signedArea(ring)) * (i ? -1 : 1), knots, h, inner);
+  });
+  for (const m of mouths) mouth(out, m, h, lod);
+  if (inner) tracks(out, h, knots, lod);
+}
+export const houseSkyline = (out, frame) => build(out, frame, 0);
+export const houseDistrict = (out, frame) => build(out, frame, 1);
+export const houseStreet = (out, frame) => build(out, frame, 2);
+export const houseCloseup = (out, frame) => build(out, frame, 3);
+
 const root = 'content/worldgen/source/places/u3/u33/berlin_nord_sud_tunnel',
   camera = [4300, 3800, 5200],
-  look = [0, -5, 0],
-  north = headFrames.find((p) => p.id === 249189056),
-  south = headFrames.find((p) => p.id === 290175306),
-  headCamera = (h) => [
-    h.local[0] - h.V[0] * 65,
-    floorAt(h.local[1]) + 20,
-    h.local[1] - h.V[1] * 65,
-  ],
-  headLook = (h) => [h.local[0], floorAt(h.local[1]) + 2, h.local[1]];
+  look = [0, -5, 0];
+/** View of a mouth: t before the frame, u beside it, height above the bed. */
+function view(name, title, t, u, height, lookAhead = 6) {
+  const m = mouths.find((each) => each.name === name),
+    bed = y(m.stations[0][3]);
+  const point = (tt, uu, h) => {
+    const [x, z] = m.at(tt, uu);
+    return [x, bed + h, z];
+  };
+  return { name: title, position: point(t, u, height), lookAt: point(lookAhead, 0, 2) };
+}
 export const houseModel = {
   id: P.model,
   key: P.model,
@@ -462,51 +556,38 @@ export const houseModel = {
   title: 'Berlin Nord–Süd S-Bahn tunnel — complete original network',
   recipe: 'house-model.mjs',
   surfaces,
-  build: buildHouse,
+  build,
   category: 'landmark',
   quality: 'medium-fi-exterior',
   reviewStatus: 'review-in-qa.json',
   geographicStatus: 'active-geographic-preview',
   orientationPolicy: 'approximate-visualization',
   progressLedger: 'qualla-002.PROGRESS.md',
-  brief:
-    'Whole original curved S-Bahn tunnel/17officialstation-tunnel envelopes/98complete750VDBrailpaths/bothsouthernbranches/all6externaltrackheads/6stationwidenings/intrinsicupper/sidingstubs. Full thinroof/floor/lining shell with hollowrailspace, actualmouths/rectangularframes, estimated3.8mstandard/7.04mjunctionclearance and frozenoriginalgrade. OfficialnumericALKIS/OSMand writtenengineer/operatorfacts only; everyimageunused. Missing/layeredplan, exactprofile/section/finish/grade are estimates; no mainline/U-Bahn/newS21 or arbitraryoneportalproxy.',
+  brief: P.brief,
   camera,
   lookAt: look,
-  portableGroundY: -16.63,
+  portableGroundY: -23.5,
   mediumFiContext: {
     scale: 1,
-    groundY: 0,
+    groundY: -23.5,
     far: 100000,
     terrain: { descriptor: 'terrain-review.terrain.json', heightmap: 'terrain-review.height.png' },
   },
-  embeddedCanonicalGraphs: [
-    'concrete_plain',
-    'concrete_boardformed',
-    'gravel',
-    'metal_painted',
-    'stone_ashlar',
-  ],
+  embeddedCanonicalGraphs: Object.values(surfaces).map((s) => s.graph),
   qaCameras: [
-    { name: 'complete-curved-network-both-southern-branches', position: camera, lookAt: look },
+    { name: 'whole-network-with-both-southern-branches', position: camera, lookAt: look },
+    view('north-west', 'north-west-mouth-and-ramp', -46, 9, 15),
+    view('north-east', 'north-east-mouth-and-ramp', -46, 9, 15),
+    view('south-west', 'south-west-double-mouth-and-ramp', -48, 12, 16),
+    view('south-east', 'south-east-double-mouth-and-ramp', -48, 12, 16),
     {
-      name: 'actual-northern-open-tunnel-mouth',
-      position: headCamera(north),
-      lookAt: headLook(north),
-    },
-    {
-      name: 'potsdamer-widening-upper-sidings-roof',
+      name: 'potsdamer-platz-widening-and-sidings',
       position: [-200, 95, 1100],
-      lookAt: [-400, -5, 850],
-    },
-    {
-      name: 'actual-southern-paired-portal-mouths',
-      position: headCamera(south),
-      lookAt: headLook(south),
+      lookAt: [-400, -12, 850],
     },
   ],
   qaLodCameras: ['skyline', 'district', 'street', 'closeup'].map((reviewLod) => ({
-    name: `whole-original-nordsud-${reviewLod}`,
+    name: `whole-network-${reviewLod}`,
     position: camera,
     lookAt: look,
     reviewLod,
@@ -515,15 +596,14 @@ export const houseModel = {
     module: `${root}/models/house-model.mjs`,
     level: 'skyline',
     export: 'houseSkyline',
-    errorMeters: 8,
+    errorMeters: 10,
     surfaces,
     authoredLevels: {
-      district: { export: 'houseDistrict', errorMeters: 1.5, surfaces },
-      street: { export: 'houseStreet', errorMeters: 0.15, surfaces },
+      district: { export: 'houseDistrict', errorMeters: 1.2, surfaces },
+      street: { export: 'houseStreet', errorMeters: 0.4, surfaces },
       closeup: { export: 'houseCloseup', errorMeters: 0.001, surfaces },
     },
   },
   limitations: P.limitations,
-  sourceLicense:
-    'Original deterministic procedural geometry under repository license. Allimages/photographs/figures/drawings unused; writtenengineer/operatorfacts only. OfficialBerlinALKISnumericdataDL-DE-Zero2.0; originalOSMnumericnetworkODbL1.0. Missing/layeredplan/verticalprofile/sections/roofconstruction/finish/grade estimated; no sourceimagetracing or surveyed/currentreplacementclaim.',
+  sourceLicense: P.sourceLicense,
 };

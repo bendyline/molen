@@ -1,0 +1,160 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.anzac_bridge_sydney",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:d5f6cdd7958295f9785a7559b4ebb4490f406a6c15fdd27cf170f8bcc50b9c08",
+  "sourceHash": "sha256:4a782c7498b583bd20acc401483b53445ed251099ddfd47b652c18300c1d3d54",
+  "runtimeHash": "sha256:e1e8db6f6d511c4f15d5d1111236332e724ed0a61155bdc96c7830bf40b04a19",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:f329a2f4a4cfd1df1df9e6badd199f182a8d32e7f02ed189c9d2c2518ab0e8bf",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/across-johnstons-bay.png",
+      "shots/east-pylon-and-stays.png",
+      "shots/driving-to-pyrmont.png",
+      "shots/under-the-deck.png"
+    ],
+    "notes": "The two pylons are A-shaped with a closed top, spread to the deck and draw in again below it to one foot, as in the photographs from Johnstons Bay and from the shore at night. The dark stays fan down in two planes to both deck edges, each pylon carries a flag, and the deck rises to the middle and bends toward Pyrmont. From the road the view through the first pylon agrees with the photograph from the footway. The cross ribs under the deck agree with the night photographs."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:1d5bfdad9ac7c25e4dbbb14a7b5cc4969657c870070ba656b6d694728917349f",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/across-johnstons-bay.png",
+      "shots/shared/east-pylon-and-stays.png",
+      "shots/shared/driving-to-pyrmont.png",
+      "shots/shared/under-the-deck.png"
+    ],
+    "notes": "With the shared materials the concrete is a warm light grey, the road dark with white lane marks, the stays nearly black. In the far turntable frames the stays break into thin dotted lines, which is the limit of the picture and not a gap in the model."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:e34411ca5416ffcf150310c7b41fe9f0ccac0f25b8429941cefba0bb0e01903c",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/across-johnstons-bay.png",
+      "medium-fi/east-pylon-and-stays.png",
+      "medium-fi/driving-to-pyrmont.png",
+      "medium-fi/under-the-deck.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "Pylons, stays and road stay readable at noon and late in both modes. The far levels draw fewer stays; the skyline level shows the road as one plain band. The outline does not jump in the four transitions."
+  },
+  "captureReportHash": "sha256:f329a2f4a4cfd1df1df9e6badd199f182a8d32e7f02ed189c9d2c2518ab0e8bf",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "Anzac Bridge from the west abutment to the Pyrmont side: both concrete pylons with their stay fans and flags, the curved deck with lanes, barriers, footway and lamps, crossbeams, approach piers",
+    "notes": "The pylons' places come from the shadows in open satellite pictures and the map, the deck axis from the mapped lanes, span lengths and pylon height from published figures. The number of stays, the ribs and the lamps are simplified."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Openly licensed photographs from Wikimedia Commons, OpenStreetMap for the lanes and the outline, Copernicus Sentinel-2 for the pylons, Geoscience Australia lidar ground (CC BY 4.0), published dimensions."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:823c844aca95480cf2ca885f86ff820c2421d9e343c5b18a28e8551475c46120",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:f43cdb390260ca6acb7db2787fb098ec8ad74731a5ee258eb40d250b83733148",
+        "bytes": 63268,
+        "gzipBytes": 13128,
+        "triangles": 788,
+        "cpuBytes": 61896,
+        "gpuBytes": 61896,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:2ddb99ab48146a305b0bdab5a49ec5d13ec6af7126926ce24a1f718166f5b582",
+        "bytes": 170432,
+        "gzipBytes": 50063,
+        "triangles": 2500,
+        "cpuBytes": 165552,
+        "gpuBytes": 165552,
+        "errorMeters": 2,
+        "drawCalls": 4
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:8d8a2f24f0fec05c078859ea57ac14a3f75cc2480af03b500c1c4e9929b79073",
+        "bytes": 370568,
+        "gzipBytes": 107073,
+        "triangles": 5908,
+        "cpuBytes": 365676,
+        "gpuBytes": 365676,
+        "errorMeters": 0.4,
+        "drawCalls": 4
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:332b8a3ad2d9f77fafb6d7287cc2759adc97b2942b45750364a9487fc40de054",
+        "bytes": 1355020,
+        "gzipBytes": 339837,
+        "triangles": 14614,
+        "cpuBytes": 1352424,
+        "gpuBytes": 1352424,
+        "errorMeters": 0,
+        "drawCalls": 4
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: medium-fi/east-pylon-and-stays.png, medium-fi/driving-to-pyrmont.png, shots/shared/under-the-deck.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Heights of the deck between the pylons follow the published clearance and the photographs, not a survey.",
+    "The statues at the western end and the signs are not modeled.",
+    "The viaduct east of the modeled end keeps the simple form drawn from the map."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:d5f6cdd7958295f9785a7559b4ebb4490f406a6c15fdd27cf170f8bcc50b9c08",
+    "sourceHash": "sha256:4a782c7498b583bd20acc401483b53445ed251099ddfd47b652c18300c1d3d54",
+    "runtimeHash": "sha256:e1e8db6f6d511c4f15d5d1111236332e724ed0a61155bdc96c7830bf40b04a19",
+    "placementHash": "sha256:032fab7db7abbcd3803a5e6d1e12c2f5921c905aa5738fb98219ff5a33ee8c25",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "anzac.bridge.sydney",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:eed17473df660c4ae48a4be96ed186d9679ea51e9a2f1bde81e364c1b34377d3",
+    "notes": "The new site grade puts the shores and the west abutment at their true lidar heights, like the deck. At the western end the ground now stands at 19.4 to 19.7 m under a deck of 20.9 m, so the road runs onto the bridge without the former 10 m step; under the eastern spans the ground lies at 3 to 5 m instead of up to 9 m. The bed of the bay is flat at 0 m, 2.15 m under the drawn water. All pier and pylon feet reach at least 4.5 m into ground or bed on both terrains, and no ground stands over the model. The red marks in the plan are the free spans. The eastern end stands on no abutment, because the mapped viaduct of the Western Distributor goes on from it at the same height (22.3 m, ways 3997051 and 3919480). The private walkway along the deck, drawn before as a second bridge about 15 m below it, is now replaced. Axis, bend and ends lie on the mapped lanes. Bank Street, the wharf roads, the ferry line and the mapped piers pass under the deck."
+  }
+}

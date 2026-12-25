@@ -27,6 +27,7 @@ Ground heights of the World from its published terrain, with the site grade for 
 - Victoria's gown hung in even dark and light stripes. It now has deep uneven folds, a wavy overfold and round arms; the wings have even gold.
 - The top drum carried gun barrels like the others. It now has the hanging laurel, the barrels below have their wreaths, and only the lowest drum has garlands from barrel to barrel; the plain gold hoops are gone.
 - The sandstone is a little darker, the eagle capital clearly darker.
+- An open ring between the foot of the shaft and the lowest drum, through which the sky showed, is closed.
 
 ## Estimates
 

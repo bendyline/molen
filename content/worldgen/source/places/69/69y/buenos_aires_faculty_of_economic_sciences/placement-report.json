@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.buenos_aires_faculty_of_economic_sciences",
-  "inputHash": "sha256:414f7345cf267642aff7a6419a39aba2465e0ac95077fd96488dfbfa0dc16e69",
-  "sourceHash": "sha256:0aaa34556e066809325052f4c864c139e7e0f9e40787e712d1be1629e32e22da",
-  "runtimeHash": "sha256:e662795b9707796765f553335de9852334c11c980a090a1deec63651361179bb",
-  "placementHash": "sha256:d45ac276e4d284d7c1f7270f5ecc2f8e5e1cb2a29a4982eafe5c08f63c56eb5d",
+  "inputHash": "sha256:5db51d9030ca6977d396e1f06deff92b9e9aaf804bd8569747572a53d62d7b54",
+  "sourceHash": "sha256:50039cd931e7da0a9091acaa2c8fdd2ecc91b21fc5c82fb6c89ec1e668d3b06f",
+  "runtimeHash": "sha256:20c92924a1ce2f1187d104ec7d7a6ac484c5c515d30122b62bbb835260b7676f",
+  "placementHash": "sha256:afbb24b851ec6dd000315390ae4cfa359318f09d1fbbb0b4b407c0d1e8b1120e",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "buenos-aires-faculty-of-economic-sciences",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,7 +17,8 @@
     "status": "preview",
     "datum": "terrain",
     "heading": -89.1,
-    "baseElevation": 33.42,
+    "baseElevation": 32.64,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 33.95,
     "siteGrades": [],
     "planM2": 10290,
@@ -119,25 +120,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -2.82,
-      "gapP95": -0.13,
-      "gapMax": 1.04,
-      "zeroMin": -2.49,
-      "zeroP50": -0.42,
-      "zeroMax": 3.44,
-      "floatingRimShare": 0.03
+      "gapP50": -4.41,
+      "gapP95": -1.71,
+      "gapMax": -0.55,
+      "zeroMin": -3.28,
+      "zeroP50": -1.21,
+      "zeroMax": 2.65,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 31.27,
+      "baseElevation": 31.22,
       "groundAtAnchor": 34.24,
-      "gapP50": -4.92,
-      "gapMax": -0.82,
-      "zeroMin": -4.89,
-      "zeroP50": -2.52,
-      "zeroMax": 1.09,
+      "gapP50": -5.77,
+      "gapMax": -2.16,
+      "zeroMin": -4.94,
+      "zeroP50": -2.57,
+      "zeroMax": 1.04,
       "floatingRimShare": 0
     }
   },
-  "notes": "The mapped faculty (relation 1912524, 9652 m²) goes with all 26 mapped parts of its wings and court buildings, and the model has a body in each place, overlap 0.939, centres 0.6 m apart; the court spaces stay open and the streets around the block are free. The ground lies within 2.5 m of the floor nearly everywhere and is level at the west front and the Avenida Córdoba side. Along 40 m of the east wall the published terrain falls to 3.4 m below the floor, and the wall ends up to 1.04 m above it; on the regional terrain the same wall reaches 0.8 m into the ground. The east wall's foundation should go about 1.5 m deeper."
+  "notes": "The outline covers the mapped university block with an overlap of 0.94 and its middle lies 0.6 m from the mapped one. The 27 mapped buildings and building parts of the block go, on the near and on the far level; no neighboring house is touched. Model zero is now tied to the sidewalk of Avenida Córdoba 18 m west of the portico, because the earlier point lay on ground that rises toward the roofs and lifted both entrances about 0.8 m over the street. The foundation was deepened from 2.4 to 3.2 m below model zero and the portico and its steps got plinths, since the terrain falls toward Junín. On the published terrain the ground now stands at least 0.55 m over the lowest edge all round, on the regional one at least 2.2 m, and nothing floats; before, 3 percent of the rim hung up to 1.0 m in the air. In the explorer the steps on Avenida Córdoba begin at the sidewalk and the sill of the Uriburu portal lies just over it. On the regional terrain the sidewalk at Uriburu comes to within 0.1 m of that sill. In the inner courts and at the south-east corner, where no entrance lies, the open terrain still holds the height of roofs and covers up to about 3 m of the walls."
 }

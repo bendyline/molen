@@ -26,3 +26,11 @@ Ground heights: the published planet terrain and [Mapzen Terrain Tiles](https://
 - The south side and the ends repeat the section of the north side.
 - The porch stands in the middle of the north side: its near edge lies about 49 m from the western corner in the photograph.
 - Colors are taken by eye from the photographs of 2022.
+
+## Ground under the placement
+
+- [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4), Maarten Pronk, 4TU.ResearchData, CC BY 4.0, read 2026-12-24 (tile N22E088): bare ground without trees and roofs, 3.8 to 4.8 m under the hall and the ways round it, so the land is flat.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: the drawn streets within 100 m of the hall have a median of 11.5 m on both; heights at the outer edge of the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: the streets and service ways round the hall.
+
+The site grade "Netaji Indoor Stadium and the ways round it, Kolkata" makes the hall and its ways level at 11.5 m, as the photographs of 2022 show the paving on the entrance side. The height is the level of the drawn streets, not a surveyed height: the map's terrain stands some 7 m too high throughout this district.

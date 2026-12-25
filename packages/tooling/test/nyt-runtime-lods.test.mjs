@@ -97,7 +97,8 @@ it('keeps the full mast, low eastern podium, open court, planted grove and omitt
   ]) {
     const { g, triangles: ts, values } = decode(await readFile(path)),
       ps = g.meshes.flatMap((m) => m.primitives).map((p) => g.accessors[p.attributes.POSITION]);
-    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(0);
+    // The stone base goes on under zero, because Eighth Avenue lies lower than the courtyard.
+    expect(Math.min(...ps.map((a) => a.min[1]))).toBe(-1.75);
     expect(Math.max(...ps.map((a) => a.max[1]))).toBeCloseTo(319, 3);
     expect(nearest(ts, [30, 50, 15], [0, -1, 0]), `${path} eastern podium`).toBeCloseTo(25.4, 3);
     expect(nearest(ts, [0, 350, 0], [0, -1, 0]), `${path} courtyard has no roof`).toBeCloseTo(

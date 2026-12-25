@@ -216,7 +216,7 @@ function circular(
         );
         face(
           o,
-          [at(b, y1, r), at(a, y1, r), at(a, y1, inner), at(b, y1, inner)],
+          [at(a, y1, r), at(b, y1, r), at(b, y1, inner), at(a, y1, inner)],
           'pink',
           'sandstone',
         );
@@ -402,8 +402,13 @@ function curtains(o, d) {
     for (const x of [-43, 8, 37])
       for (const z of [-8, 0, 4]) rect(o, x, 15.2, z, 1.1, 1.2, 1.2, 'coping');
     // Surviving short crenellations are restrained; much of the wall top is eroded.
-    for (const x of [-39, -34, -29, -12, -7, -2, 19, 24, 29])
-      rect(o, x, 17.2, -18.8, 1.3, 0.9, 1, 'coping');
+    // They stand on the north parapet, which runs 1 m outside the line of the wall.
+    for (const x of [-39, -34, -29, -12, -7, -2, 19, 24, 29]) {
+      const i = north.findIndex(([end]) => end > x),
+        [a, b] = [north[i - 1], north[i]];
+      const z = a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]) - 1;
+      rect(o, x, 17.18, z, 1.3, 0.9, 0.96, 'coping');
+    }
   }
 }
 // Surviving transverse pointed roof arch, open above and below: no reconstructed roof.
@@ -542,10 +547,16 @@ function ranges(o, d) {
   );
   if (d) {
     transverseArch(o, -4, 9.7, 11, 12.7, 16.7, d);
-    // Broken haunches in the great hall are broad fragments, not a complete bay arcade.
-    for (const x of [-33, -28, -23, -18, -13])
+    // Broken haunches in the great hall are broad fragments, not a complete bay arcade. Each one
+    // grows out of the inner face of its own bent wall: the curtain (3 m) or the court wall (1.7 m).
+    const wallAt = (line, x) => {
+      const i = line.findIndex(([end]) => end > x),
+        [a, b] = [line[i - 1], line[i]];
+      return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]);
+    };
+    for (const x of [-33.6, -28, -23, -18, -13])
       for (const side of [-1, 1]) {
-        const z = 12 + side * 4.6,
+        const z = side > 0 ? wallAt(south, x) - 1.25 : wallAt(front, x) + 0.6,
           q = local(o, x, z);
         face(
           q,
@@ -559,6 +570,54 @@ function ranges(o, d) {
           'sandstone',
           true,
         );
+        // Thickness of the stone: underside, both ends and both cheeks close the fragment.
+        const w = -side * 1.7,
+          solid = (p, n) =>
+            face(
+              q,
+              normalFor(...p.slice(0, 3)).reduce((sum, v, i) => sum + v * n[i], 0) < 0
+                ? [...p].reverse()
+                : p,
+              'pink',
+              'sandstone',
+            );
+        solid(
+          [
+            [-0.6, 11.2, 0],
+            [0.6, 11.2, 0],
+            [0.6, 13.1, w],
+            [-0.6, 13.1, w],
+          ],
+          [0, -1, 0],
+        );
+        solid(
+          [
+            [-0.6, 13.1, w],
+            [0.6, 13.1, w],
+            [0.6, 13.7, w],
+            [-0.6, 13.7, w],
+          ],
+          [0, 0, w],
+        );
+        solid(
+          [
+            [-0.6, 11.2, 0],
+            [0.6, 11.2, 0],
+            [0.6, 12, 0],
+            [-0.6, 12, 0],
+          ],
+          [0, 0, -w],
+        );
+        for (const e of [-0.6, 0.6])
+          solid(
+            [
+              [e, 11.2, 0],
+              [e, 13.1, w],
+              [e, 13.7, w],
+              [e, 12, 0],
+            ],
+            [e, 0, 0],
+          );
       }
   }
   // L-shaped royal range: south hall/chamber and eastern great chamber, all roofless.

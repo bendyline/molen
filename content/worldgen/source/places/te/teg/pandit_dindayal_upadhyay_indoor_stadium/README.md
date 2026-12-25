@@ -1,7 +1,7 @@
 # Pandit Dindayal Upadhyay Indoor Stadium
 
-Freestanding circular arena with shallow radially seamed bronze roof, angular bronze cladding, dark entrance bays and several broad exterior stairs.
+A round arena in Surat with a cream wall folded into 32 bays above a shaded ground floor and a shallow ribbed roof.
 
-The municipal venue lists a 104 m outer diameter and 25.30 m center roof height. The mid-2010s cladding reference documents radial bronze sheets and angular exterior panels; the stairs and support subdivisions are estimated from the built views.
+Position follows OpenStreetMap. Sources and estimates: [open review](reference-rights/open-review.md).
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+Rebuild with `node content/worldgen/source/places/te/teg/pandit_dindayal_upadhyay_indoor_stadium/models/generate.mjs`.

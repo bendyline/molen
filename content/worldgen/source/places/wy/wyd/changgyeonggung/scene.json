@@ -3,22 +3,30 @@
   "name": "Changgyeonggung",
   "seed": "changgyeonggung",
   "tickRate": 30,
-  "physics": { "engine": "none" },
+  "physics": {
+    "engine": "none"
+  },
   "camera": {
     "mode": "fixed",
-    "position": [153, 164.662569, 194],
-    "lookAt": [-68, 7.662569, -94],
-    "fov": 62
+    "position": [67, -0.6, -54],
+    "lookAt": [37.5, 2.4, -47.6],
+    "fov": 56
   },
   "entities": [
     {
       "id": "structure",
       "components": {
-        "transform": { "pos": [0, 0, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [0, 0, 0],
+          "rot": [0, 0, 0, 1]
+        },
         "renderable": {
           "kind": "gltf",
           "ref": "molen.worldgen.structure.changgyeonggung",
-          "shadows": { "cast": true, "receive": true }
+          "shadows": {
+            "cast": true,
+            "receive": true
+          }
         }
       }
     },
@@ -26,7 +34,11 @@
       "id": "environment",
       "components": {
         "environment": {
-          "ambient": { "sky": "#dce5ed", "ground": "#6c7473", "intensity": 1.15 },
+          "ambient": {
+            "sky": "#dce5ed",
+            "ground": "#6c7473",
+            "intensity": 1.15
+          },
           "sun": {
             "direction": [-0.46, 0.77, 0.44],
             "color": "#fff1d3",
@@ -43,13 +55,20 @@
     {
       "id": "ground",
       "components": {
-        "transform": { "pos": [0, -27.389719000000003, 0], "rot": [0, 0, 0, 1] },
+        "transform": {
+          "pos": [0, -3.6, 0],
+          "rot": [0, 0, 0, 1]
+        },
         "renderable": {
           "kind": "primitive",
           "ref": "box",
-          "primitive": { "size": [1408, 1.18, 1408] },
+          "primitive": {
+            "size": [1408, 1.18, 1408]
+          },
           "materialRef": "palette:#aaa293",
-          "shadows": { "receive": true }
+          "shadows": {
+            "receive": true
+          }
         }
       }
     }

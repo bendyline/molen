@@ -27,3 +27,14 @@ Protomaps tiles, ODbL, for the lane (way 1214005375) and the neighboring buildin
 - The gate and the railings follow the street edge of the parcel.
 - Wall heights, the backs of the halls and the windows of the side ranges are generic.
 - The foundations go 2.7 m down, below the lowest ground on the open terrain, which falls about 3 m toward the southeast corner here. The real site is level as far as the photograph shows.
+
+## Ground under the placement
+
+Read on 2026-12-25 for the site grade "Quán Âm Pagoda, temple parcel, Cho Lon".
+
+- [HCMC Quan Am](https://commons.wikimedia.org/wiki/File:HCMC_Quan_Am.jpg), Lerdsuwa, 22 September 2005, CC BY-SA 3.0, and [Chùa Ôn Lăng](https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_%C3%94n_L%C4%83ng.jpg), Bùi Thụy Đào Nguyên, 10 June 2008, CC BY-SA 3.0: the street and the forecourt are level.
+- [GEDTM30](https://doi.org/10.5281/zenodo.15645631), CC BY 4.0: 11.1 to 11.6 m at the gate, 12 m behind the halls.
+- [Way 366664393](https://www.openstreetmap.org/way/366664393), © OpenStreetMap contributors, ODbL 1.0: the parcel, whose outline sets the extent of the level ground.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain: 9 to 12.6 m under the temple, with the houses of the block in it.
+
+The grade lays the parcel level at 11.0 m, the mean of the drawn heights of Lão Tử street at the gate on the two terrains (10.5 and 11.5 m). It fits the street as drawn and is not a true height above the sea: the whole drawn district lies some meters too high.

@@ -16,6 +16,6 @@ Exact already-published3072x2048QuallaNPSstaff2003exterior/nativeSHA1was inspect
 
 No55acrememorial grounds, esplanade/landscape/courtyardpavement/roads, detached administration/pavilions/outdoorstage, murals/sculpture/lettering, interiors/furniture/performers/people/vehicles. Own covered portals and short endfins are part of building; no invented park slab or artwork.
 
-Original160mTerrariumgrid/rawtiles/heightPNGretained unchanged at fixed innercourt[-14,0]. Exact plaza threshold/stonegrade and hostterraincontact remain unverified. Mapped roof-edge/wall correspondence and proposed source sections remain approximate; replaceFootprint=false.
+Original160mTerrariumgrid/rawtiles/heightPNGretained unchanged at fixed innercourt[-14,0]. Exact plaza threshold/stonegrade and hostterraincontact remain unverified. Mapped roof-edge/wall correspondence and proposed source sections remain approximate; the placement replaces the mapped building.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chamizal_cultural_center`. Add `--check` to verify exact regeneration. 1945 triangles; 5 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=chamizal_cultural_center`. Add `--check` to verify exact regeneration. 1961 triangles; 5 materials; no embedded photographs.

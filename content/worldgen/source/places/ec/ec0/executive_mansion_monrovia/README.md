@@ -18,6 +18,6 @@ Detailedscreenbands are genuine open original geometricdiamond lattice with rece
 
 Native projectedcanopy controlpoints locate its upperroof envelope, not surveyedgroundfootings; wholeoriginal maincore and structuralfrontprojection retained. Fourcanopyposts and boundedmidlanding/approachstair are intrinsic, separatefence/gates/yardplatform/nearbyCapitol/officebuildings/landscape/trees/roads/people/vehicles/flags and undergroundshelter/pool/rooms excluded. No whole-site floor.
 
-Independent400m129x129field/16641samples and originalrawsource tilebytes frozen beforegeometry; no fitting/flattening/reacquisition. CompositeDEMmay containstructure/vegetation/outliers, not surveyed thresholddatum. Portable/shared/context use separateflatinspectionground. Nativeplacement preview/replaceFootprint=false; exactestategrade/threshold/footing/compatiblehostattachment unverified.
+Independent400m129x129field/16641samples and originalrawsource tilebytes frozen beforegeometry; no fitting/flattening/reacquisition. CompositeDEMmay containstructure/vegetation/outliers, not surveyed thresholddatum. Portable/shared/context use separateflatinspectionground. The walls and the piers under the canopy posts go 1m below the entrance ground. The placement replaces the mapped mansion; exactestategrade/threshold/footing/compatiblehostattachment unverified.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=executive_mansion_monrovia`. Add `--check` to verify exact regeneration. 53704 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=executive_mansion_monrovia`. Add `--check` to verify exact regeneration. 53768 triangles; 6 materials; no embedded photographs.

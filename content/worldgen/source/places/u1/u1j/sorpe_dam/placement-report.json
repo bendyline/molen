@@ -4,23 +4,25 @@
   "inputHash": "sha256:43e2dd61bd4be27191171641187b94b7ac8694e8897c43203d1d46bfcee646ad",
   "sourceHash": "sha256:01081e0f19f8a1ad51c2f4188fba78ecf137817170762ddb6b3fffd00f42ec68",
   "runtimeHash": "sha256:fc74fd199b13037bfb6f204606c70f74786787f4f51e1c7c201bec213df30be6",
-  "placementHash": "sha256:20394655b79fa2e2f8a2d1dbdbb28522e3a48a37c4c1a4b844dd8c6c55abce4c",
+  "placementHash": "sha256:45cd5ae6195c063c5dea752c34f8dfff76c3d3ab4a18f1fa504e6b6ac3ae56a6",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "sorpe-dam",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "sorpe-dam",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 290.14,
-    "baseReadFrom": "raw elevation data, before site grades",
-    "groundAtAnchor": 298.24,
-    "siteGrades": [],
+    "baseElevation": 291.7,
+    "groundAtAnchor": 285.1,
+    "siteGrades": [
+      "Sorpe Dam, dam body",
+      "Sorpe Dam, valley side and shoulders"
+    ],
     "planM2": 0,
     "footprint": {
       "mappedIdentity": null,
@@ -39,25 +41,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -27.77,
-      "gapP95": -4.16,
-      "gapMax": -2.43,
-      "zeroMin": -28.29,
-      "zeroP50": 5.17,
-      "zeroMax": 65.9,
+      "gapP50": -12.75,
+      "gapP95": -0.18,
+      "gapMax": 0.87,
+      "zeroMin": 3.24,
+      "zeroP50": 18.77,
+      "zeroMax": 70.72,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 290.76,
-      "groundAtAnchor": 297.36,
-      "gapP50": -26.25,
-      "gapMax": -1.83,
-      "zeroMin": -29.52,
-      "zeroP50": 5.76,
-      "zeroMax": 66.61,
+      "baseElevation": 291.7,
+      "groundAtAnchor": 285.1,
+      "gapP50": -12.75,
+      "gapMax": 0.87,
+      "zeroMin": 3.24,
+      "zeroP50": 18.77,
+      "zeroMax": 70.72,
       "floatingRimShare": 0
     }
   },
-  "notes": "Needs a site grade. The dam lies on the mapped dam, but it is wholly under the drawn ground: the modeled crest is at 284.3 m, while the open terrain stands at 288 to 314 m along the crest line. The lake is drawn at 285.6 m, above the crest. The published crest height is 285 m. The ground under the body has to come down to just under 284 m along the crest and to about 223 m at the foot in the northeast, and the lake has to lie below the crest."
+  "notes": "The dam lies on the mapped dam; the mapped crest path and the curved cascade run along the modeled ones. Two site grades from the open survey DGM1 of North Rhine-Westphalia (Datenlizenz Deutschland Zero 2.0) replace the ridge of 288 to 314 m that buried the whole model. The crest stands at 286.65 m, 1.0 m over the lake, which the viewer draws at 285.6 m; both are above the real heights (crest 285.2 m, full level 283.03 m), because the bed of the lake in the open terrain is at 285 m and keeps the water there. No part of the crest is under the ground any more, at both ends the ground reaches 286.3 to 286.6 m 5 m behind the model, and the downstream face stands up to 12 m clear and ends in the ground at its foot. The basin below stays at 223.8 m. The orange and red dots are steps of the cascade, at most 0.9 m over the ground; its lowest pool lies under the water level of the basin."
 }

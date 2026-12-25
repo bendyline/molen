@@ -9,22 +9,22 @@
     "longitude": 121.04819922021662,
     "latitude": 14.650801287847964
   },
-  "visualBrief": "Three pale Art Deco pylons with mourning angels and wreaths, joined by a high lookout above the rotunda, a triangular marble base and two broad stairs.",
+  "visualBrief": "Three slender, tapering pylons of pale marble, each crowned by a cream-gold angel with a wreath and two tall upright wings, joined near the top by two triangular slabs, above a round chamber on a triangular podium with rounded corners, relief panels and two pairs of stairs.",
   "size": [
-    52.70880126953125,
-    68.59999990463257,
-    52.398799896240234
+    51.38614273071289,
+    68.65000295639038,
+    50.880001068115234
   ],
   "actualBounds": {
     "min": [
-      -26.354400634765625,
+      -26.033071517944336,
       -2.5999999046325684,
-      -29.56879997253418
+      -29.760000228881836
     ],
     "max": [
-      26.354400634765625,
-      66,
-      22.829999923706055
+      25.353071212768555,
+      66.05000305175781,
+      21.1200008392334
     ]
   },
   "nativeAxes": {
@@ -35,7 +35,8 @@
   "sourceFacts": {
     "publishedHeightMeters": 66,
     "designer": "Federico Ilustre",
-    "completionYear": 1978
+    "completionYear": 1978,
+    "reference": "https://en.wikipedia.org/wiki/Quezon_Memorial_Shrine"
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
@@ -50,19 +51,25 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "trim",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.concrete_plain",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://quezoncity.gov.ph/place/quezon-memorial-shrine-museo-ni-manuel-quezon/",
-    "https://memory.nhcp.gov.ph/wp-content/uploads/2024/03/Kasaysayan-vol.-III-no.-1-4-1978.pdf#page=12",
-    "https://commons.wikimedia.org/wiki/File:Quezon_Memorial_Shrine,_Apr_2026.jpg",
-    "https://en.wikipedia.org/wiki/Quezon_Memorial_Shrine",
-    "https://whc.unesco.org/en/list/677/maps/",
+    "https://commons.wikimedia.org/wiki/File:Quezon_Monument_in_Quezon_Memorial.jpg",
+    "https://commons.wikimedia.org/wiki/File:Unveiling_of_the_Manuel_L._Quezon_historical_marker.jpg",
+    "https://commons.wikimedia.org/wiki/File:05756jfQuezon_City_Memorial_Circlefvf_31.JPG",
+    "https://commons.wikimedia.org/wiki/File:Quezon_Memorial_Circle,_Commonwealth_Avenue-Philcoa_NB_drone_(Quezon_City;_03-03-2026).jpg",
+    "https://commons.wikimedia.org/wiki/File:Quezon_Memorial_Circle_-_Quezon_Memorial_Shrine.jpg",
     "https://www.openstreetmap.org/way/5137720",
-    "https://quezoncity.gov.ph/wp-content/uploads/2024/02/QCM_2.jpg"
+    "https://en.wikipedia.org/wiki/Quezon_Memorial_Shrine",
+    "https://quezoncity.gov.ph/place/quezon-memorial-shrine-museo-ni-manuel-quezon/"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -75,56 +82,71 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/5137720",
     "orientationPolicy": "approximate-visualization",
-    "note": "The trial model seats the historic triangular base and both stairways on the retained paved grounds. Check the approached museum entrances and pylon view in World Explorer."
+    "note": "The rounded triangular podium, its two stair blocks and the three pylons follow OpenStreetMap ways 5137720, 563648114, 563648115 and 582383884 to 582383888. The lawn is model zero, 55.1 m above sea level."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Winged figures and inset relief panels use simplified original geometry at medium-fi scale.",
-    "Public plan and daylight photos establish the exterior. Lower chamber heights and doorway moldings are approximate. The surrounding park and freestanding flags are outside this model."
+    "Heights follow the published 66 m; photographs give the parts between with an error of about 0.5 m.",
+    "Angels, wings and relief panels are simplified original shapes; the reliefs show standing figures, not the real scenes.",
+    "The doors at the ends of the two stair blocks, the planters on the far roof side and the inside of the chamber are inferred. Statue, flagpole, fountains and lawns are outside the model."
   ],
   "qaCameras": [
     {
-      "name": "memorial-oblique",
+      "name": "statue-side",
       "position": [
-        25,
-        58,
-        106
+        -58.8,
+        2.4,
+        32.8
       ],
       "lookAt": [
-        0,
-        30,
-        0
+        -1.2,
+        29,
+        1.2
       ],
-      "fov": 45
+      "fov": 62
     },
     {
-      "name": "plaza-approach",
+      "name": "drone-side",
       "position": [
-        10,
-        8,
-        99
+        112,
+        103,
+        -150
       ],
       "lookAt": [
         0,
-        31,
+        28,
         0
       ],
-      "fov": 46
+      "fov": 26
     },
     {
       "name": "crown",
       "position": [
-        8,
-        68,
-        47
+        -30,
+        44,
+        19
       ],
       "lookAt": [
         0,
-        58,
+        57,
         0
       ],
-      "fov": 52
+      "fov": 44
+    },
+    {
+      "name": "stairs-and-reliefs",
+      "position": [
+        -14,
+        4,
+        46
+      ],
+      "lookAt": [
+        0,
+        8,
+        8
+      ],
+      "fov": 55
     }
   ],
   "runtimeLodOverlay": {
@@ -145,11 +167,17 @@
         "roughness": 0.87,
         "metallic": 0
       },
-      "bronze": {
+      "figure": {
+        "slot": "trim",
+        "graph": "plaster_lime",
+        "roughness": 0.62,
+        "metallic": 0
+      },
+      "metal": {
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.55,
-        "metallic": 0.3
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -168,11 +196,17 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "bronze": {
+          "figure": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.3
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -192,11 +226,17 @@
             "roughness": 0.87,
             "metallic": 0
           },
-          "bronze": {
+          "figure": {
+            "slot": "trim",
+            "graph": "plaster_lime",
+            "roughness": 0.62,
+            "metallic": 0
+          },
+          "metal": {
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.3
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -207,10 +247,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 2914,
-    "vertices": 5780,
-    "materials": 3,
-    "bytes": 245480,
-    "sha256": "sha256:f5fe4b2be9b6cbe33b762997c1d5bc67b58bde78838d12095c2d0b8033be9287"
+    "triangles": 16104,
+    "vertices": 35034,
+    "materials": 4,
+    "bytes": 1457396,
+    "sha256": "sha256:fbec96ee29dbcc769f83137793b513765ab97fc4fb282377076b6b3b7b710d31"
   }
 }

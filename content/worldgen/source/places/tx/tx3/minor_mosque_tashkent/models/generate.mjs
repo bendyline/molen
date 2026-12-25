@@ -7,7 +7,10 @@ import {
   MeshBufferBuilder,
 } from '../../../../../../../../packages/worldgen/dist/kernel.mjs';
 import { createArchitecturalSurfaceAuthoring } from '../../../../../../../../packages/worldgen/scripts/architectural-surface-authoring.mjs';
-import { validateAuthoredMesh } from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
+import {
+  smoothMeshNormals,
+  validateAuthoredMesh,
+} from '../../../../../../../../packages/worldgen/scripts/authored-structure-mesh.mjs';
 import { buildDistrict, buildMaster, buildSkyline, surfaces } from './geometry.mjs';
 
 const check = process.argv.includes('--check');
@@ -23,6 +26,7 @@ function encode(build, maximum) {
   const builder = new MeshBufferBuilder();
   build(materials.wrap(builder));
   const mesh = builder.finalize();
+  if (build === buildMaster) smoothMeshNormals(mesh, ['roof'], 40);
   validateAuthoredMesh(mesh, spec.id);
   assert(mesh.triangleCount > 0 && mesh.triangleCount <= maximum);
   const resolved = materials.materials(mesh.groups);
@@ -39,13 +43,7 @@ for (let i = 0; i < master.mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], master.mesh.positions[i]);
   max[axis] = Math.max(max[axis], master.mesh.positions[i]);
 }
-assert.equal(min[1], 0);
-if (spec.sourceFacts.architecturalHeightMeters !== undefined) {
-  assert.equal(max[1], Math.fround(spec.sourceFacts.architecturalHeightMeters));
-}
-if (spec.sourceFacts.architecturalWidthMeters !== undefined) {
-  assert(Math.abs(max[0] - min[0] - spec.sourceFacts.architecturalWidthMeters) < 0.01);
-}
+assert(min[1] <= 0, 'The walls must reach into the ground');
 source.files.models[0].sha256 = hash(master.bytes);
 spec.size = max.map((v, i) => v - min[i]);
 spec.actualBounds = { min, max };

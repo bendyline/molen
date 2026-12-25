@@ -1,0 +1,105 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.baotou_museum",
+  "inputHash": "sha256:c432c88db5bb446eb5c2df1006c5712babcf946eb3196405faee5997a16fe561",
+  "sourceHash": "sha256:26a5483f1f05ec675d1eb17001775347978c0cf1c38c5bfbabd6915d9a3473ec",
+  "runtimeHash": "sha256:21246f928f22ac4bfceac77dc25c11e12ca602a6d4dabd50b55af7a8009b295d",
+  "placementHash": "sha256:cf227cc84d19e4ab599fad93f2c2f2e20fce179d727ac3b200e5b618b0b5d526",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "baotou.museum",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "baotou.museum",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -93.6,
+    "baseElevation": 1054.82,
+    "groundAtAnchor": 1057.34,
+    "siteGrades": [],
+    "planM2": 5807,
+    "footprint": {
+      "mappedIdentity": "way/1244101811",
+      "overlapIoU": 0.963,
+      "modelOutsideMapped": 0.01,
+      "centroidOffsetM": 1.3,
+      "buildings": [
+        {
+          "osm": "way/1244101811",
+          "id": 35185616190643,
+          "areaM2": 5850,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1244101806",
+          "id": 35185616190638,
+          "areaM2": 2789,
+          "covered": 1
+        },
+        {
+          "osm": "way/1244101807",
+          "id": 35185616190639,
+          "areaM2": 1310,
+          "covered": 0.9
+        },
+        {
+          "osm": "way/1244101808",
+          "id": 35185616190640,
+          "areaM2": 961,
+          "covered": 1
+        },
+        {
+          "osm": "way/1244101809",
+          "id": 35185616190641,
+          "areaM2": 733,
+          "covered": 1
+        },
+        {
+          "osm": "way/1244101810",
+          "id": 35185616190642,
+          "areaM2": 538,
+          "covered": 1
+        },
+        {
+          "osm": "way/1244101812",
+          "id": 35185616190644,
+          "areaM2": 1456,
+          "covered": 0.01
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.46,
+      "gapP95": -0.78,
+      "gapMax": -0.65,
+      "zeroMin": -3.16,
+      "zeroP50": -2.01,
+      "zeroMax": 0.8,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1054.82,
+      "groundAtAnchor": 1057.01,
+      "gapP50": -3.26,
+      "gapMax": -0.85,
+      "zeroMin": -3.36,
+      "zeroP50": -1.81,
+      "zeroMax": 0.6,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model takes the place of way 1244101811 and its five parts (six mapped buildings removed, overlap 0.96, middles 1.3 m apart); the tourism bureau behind it stays mapped. Its long side with the stair faces the avenue in the west. The elevation data falls 4 m from the back to the stair: the foot of the stair meets the ground, the walls reach at least 0.65 m into it all around, and up to 3 m of the back walls lie in the ground. No mapped road crosses the model."
+}

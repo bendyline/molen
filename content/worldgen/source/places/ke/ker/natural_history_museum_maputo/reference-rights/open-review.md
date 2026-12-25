@@ -14,4 +14,13 @@
 - Heights and the width of the front block come from photograph 4108712146. The corner shafts of the mapped wings and the ratio of equal windows on both planes give its scale: front block 14 m wide and about 9.5 m in front of the wings. Allow about 8%.
 - The photographs show square corners where the map draws two sloping lines beside the front; the model follows the photographs.
 - Rear, roof and the side walls of the front block are not on any open photograph and stay plain. The second triple window of each long side repeats the first.
-- Ground: the published terrain has the roof in it and reads 65 to 68 m around the building. GEDTM30 (CC BY 4.0, https://doi.org/10.5281/zenodo.15645631) reads 61 to 62 m, almost level, which fits the photographs.
+- Ground: 61.5 m, level under the museum and its garden, set by the site grade "Maputo Natural History Museum, garden and streets around"; the model zero stands at 61.6 m. An estimate, not surveyed ground.
+
+## Ground heights
+
+| Source | Author and licence | Read | Facts taken |
+| --- | --- | --- | --- |
+| [GEDTM30](https://doi.org/10.5281/zenodo.15645631) | OpenGeoHub and others, CC BY 4.0 | 2026-12-25 | 61 to 62 m under the museum, almost level. |
+| [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), passes of 2020-06-10, 2021-06-09 and 2024-09-01, through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) | T. A. Neumann and others, NASA; free to use without restriction, citation asked | 2026-12-25 | Ground 200 to 450 m east of the museum, about 2.7 m under GEDTM30 and 5 to 7 m under the elevation tiles. The bay beside the city reads 0.4 m in the same pass. |
+| [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) | NGA, public domain | 2026-12-25 | Turns the laser heights into heights above the sea. |
+| [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) and the published planet terrain | source-specific open-data terms | 2026-12-25 | The false hill of 65 to 68 m and the streets of 62 to 66 m around. |

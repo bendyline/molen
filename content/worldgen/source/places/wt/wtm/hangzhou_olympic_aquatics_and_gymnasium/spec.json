@@ -9,7 +9,7 @@
     "longitude": 120.22767931034483,
     "latitude": 30.235351206896553
   },
-  "visualBrief": "One connected pale aluminum shell rises over the aquatics and gymnasium wings, with a recessed saddle, warm oculi and shared landscaped public terrace.",
+  "visualBrief": "One silver aluminum shell spans two halls: a lower one of 35 m in the northwest and a higher one of 45 m in the southeast. Its south flank rises steeply over two scooped copper-colored portals and opens to a field of small dark gaps below the taller hall. Two oval openings lie in the saddle. The shell stands on a raised terrace with sunken planted courts, a white parapet and shops along the canal side.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
@@ -23,7 +23,7 @@
     "aquaticHeightMeters": 35,
     "publicTerraceHeightMeters": 8
   },
-  "geometrySource": "Original geometry based on the mapped roof ring, the architect’s drawings, public daylight exterior photographs and stated generic rules for the terrace, stairs and roof apertures.",
+  "geometrySource": "Original geometry on the mapped shell and terrace outlines. Heights follow published figures and the skyline of an openly licensed drone photograph; portals, openings and the perforated field were measured in the same photograph with a fitted camera.",
   "referencePages": [
     "https://www.archiposition.com/items/1491e41ca1",
     "https://zjnews.zjol.com.cn/zjnews/202407/t20240710_30399536.shtml",
@@ -42,7 +42,7 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/385665186",
     "sourceDocument": "site-reference.json",
-    "note": "The continuous shell follows the eaves of the mapped roof ring (OSM way 385665186) with the published crown heights. The podium is a generic rectangular 8 m terrace reaching 8 m beyond the mapped eaves, with generic stairs. The stadium, training tower, promenade, river and independent crossings remain mapped.",
+    "note": "The shell follows OpenStreetMap way 385665186 and the raised terrace relation 8229211 with its sunken courts, ways 1006441351 to 1006441355. Crown heights are the published 35 m and 45 m. Portals, saddle openings and the perforated field were measured in an openly licensed drone photograph with a fitted camera. The stadium, training hall, river and bridges remain mapped.",
     "heading": -0.5639057518613488,
     "datum": "sea-level",
     "elevation": 8.35
@@ -60,13 +60,13 @@
           "metal": {
             "graph": "metal_painted",
             "slot": "roof",
-            "metallic": 0.32,
-            "roughness": 0.56
+            "metallic": 0.12,
+            "roughness": 0.52
           },
           "hem": {
             "graph": "metal_painted",
             "slot": "trim",
-            "metallic": 0.29,
+            "metallic": 0.08,
             "roughness": 0.63
           },
           "footing": {
@@ -78,7 +78,50 @@
           "warm": {
             "graph": "metal_painted",
             "slot": "wall",
-            "metallic": 0.18,
+            "metallic": 0.08,
+            "roughness": 0.66
+          },
+          "glass": {
+            "localRef": "palette:#ffffff",
+            "name": "recessed arena curtain wall",
+            "slot": "window",
+            "metallic": 0.17,
+            "roughness": 0.24
+          },
+          "planted": {
+            "localRef": "palette:#ffffff",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.94
+          }
+        }
+      },
+      "closeup": {
+        "export": "buildMaster",
+        "errorMeters": 0,
+        "surfaces": {
+          "metal": {
+            "graph": "metal_painted",
+            "slot": "roof",
+            "metallic": 0.12,
+            "roughness": 0.52
+          },
+          "hem": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "metallic": 0.08,
+            "roughness": 0.63
+          },
+          "footing": {
+            "graph": "concrete_plain",
+            "slot": "foundation",
+            "metallic": 0,
+            "roughness": 0.86
+          },
+          "warm": {
+            "graph": "metal_painted",
+            "slot": "wall",
+            "metallic": 0.08,
             "roughness": 0.66
           },
           "glass": {
@@ -96,77 +139,143 @@
           }
         }
       }
+    },
+    "surfaces": {
+      "metal": {
+        "graph": "metal_painted",
+        "slot": "roof",
+        "metallic": 0.12,
+        "roughness": 0.52
+      },
+      "hem": {
+        "graph": "metal_painted",
+        "slot": "trim",
+        "metallic": 0.08,
+        "roughness": 0.63
+      },
+      "footing": {
+        "graph": "concrete_plain",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "warm": {
+        "graph": "metal_painted",
+        "slot": "wall",
+        "metallic": 0.08,
+        "roughness": 0.66
+      },
+      "glass": {
+        "localRef": "palette:#ffffff",
+        "name": "recessed arena curtain wall",
+        "slot": "window",
+        "metallic": 0.17,
+        "roughness": 0.24
+      },
+      "planted": {
+        "localRef": "palette:#ffffff",
+        "slot": "foundation",
+        "metallic": 0,
+        "roughness": 0.94
+      }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "reviewed-medium-fi",
   "limitations": [
-    "Roof panel pattern, crescent entry frames, paving furniture and public terrace landscaping are representative medium-fi details.",
-    "Absolute grade is fitted to the settled World Explorer surface. The architect’s plans provide the 8 m relative terrace height, with no surveyed absolute elevations for the modeled treads.",
-    "The model ends at the venue side of external crossings. Bridge, river, training venue and interior areas remain outside the authored scope."
+    "The north side of the shell has no open photograph; it follows the outline and the skyline seen from the south.",
+    "Seams of the cladding, trees, shop fronts and beds are simplified. The bridges to the stadium and to the exposition center end at the terrace; a stair stands where the stadium bridge leaves it."
   ],
   "qaCameras": [
     {
-      "name": "paired-silver-wings",
+      "name": "canal-side",
       "position": [
-        380,
-        178,
-        325
+        -215,
+        105,
+        300
       ],
       "lookAt": [
-        18,
-        14,
-        4
+        10,
+        8,
+        10
       ],
-      "fov": 52
+      "fov": 58
     },
     {
-      "name": "north-public-terrace",
+      "name": "aquatics-portal",
       "position": [
-        2,
-        63,
-        -248
+        -190,
+        14,
+        118
       ],
       "lookAt": [
-        7,
-        14,
-        -37
+        -128,
+        18,
+        40
       ],
       "fov": 62
     },
     {
-      "name": "roof-and-recessed-oculi",
+      "name": "perforated-flank",
       "position": [
-        49,
-        257,
-        131
+        30,
+        34,
+        176
+      ],
+      "lookAt": [
+        55,
+        20,
+        40
+      ],
+      "fov": 62
+    },
+    {
+      "name": "street-stairs",
+      "position": [
+        -40,
+        34,
+        -262
+      ],
+      "lookAt": [
+        10,
+        16,
+        -60
+      ],
+      "fov": 62
+    },
+    {
+      "name": "saddle-openings",
+      "position": [
+        40,
+        150,
+        130
       ],
       "lookAt": [
         0,
-        17,
-        8
+        18,
+        15
       ],
-      "fov": 55
+      "fov": 50
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    523,
-    45,
-    265
+    575.5960388183594,
+    46.91089630126953,
+    334
   ],
   "actualBounds": {
     "min": [
-      -262,
-      0,
-      -158
+      -268.5976867675781,
+      -2,
+      -156
     ],
     "max": [
-      261,
-      45,
-      107
+      306.99835205078125,
+      44.91089630126953,
+      178
     ]
   },
   "sharedSurfaces": [
@@ -192,10 +301,10 @@
     }
   ],
   "mesh": {
-    "triangles": 8534,
-    "vertices": 22532,
+    "triangles": 9508,
+    "vertices": 25218,
     "materials": 6,
-    "bytes": 917160,
-    "sha256": "sha256:b9380e95354754b0d01ed8ed6c2704f58356abc8adf2b92d2e852efd4ff272ce"
+    "bytes": 1025588,
+    "sha256": "sha256:0742b30d8d7aa3f7f562434bce93ea0a3c052de63a269c78974374948795b9ab"
   }
 }

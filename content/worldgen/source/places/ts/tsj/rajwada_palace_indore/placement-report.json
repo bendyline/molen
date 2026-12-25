@@ -1,0 +1,63 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.rajwada_palace_indore",
+  "inputHash": "sha256:14d86d500d6d5a7823edd1ac4d301275e693374b62ce56f71b18dd44105feb2c",
+  "sourceHash": "sha256:3e5412560979496ac6d5e29e7ab6d7f3758a088b56c42769e71a379e97c2f084",
+  "runtimeHash": "sha256:df1bf4b423be27125bcfbab3543fd13025c1b57aa0220436dc3bd7e74a19dd90",
+  "placementHash": "sha256:526a1bf44f41a81d55bc67967b75c5e9d9e69f3f4a66d0c46fb3529fd4322037",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "rajwada.palace.indore",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "rajwada.palace.indore",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 92.2,
+    "baseElevation": 552.31,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 552.57,
+    "siteGrades": [],
+    "planM2": 2171,
+    "footprint": {
+      "mappedIdentity": "way/191830230",
+      "overlapIoU": 0,
+      "modelOutsideMapped": 1,
+      "centroidOffsetM": null,
+      "buildings": []
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.59,
+      "gapP95": -2.33,
+      "gapMax": -2,
+      "zeroMin": -4.72,
+      "zeroP50": -1.77,
+      "zeroMax": 1,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 552.5,
+      "groundAtAnchor": 552.67,
+      "gapP50": -3.81,
+      "gapMax": -1.37,
+      "zeroMin": -4.9,
+      "zeroP50": -1.7,
+      "zeroMax": 1.37,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan lies between the mapped streets on the west side of the garden, with the front to the east and the gate on the axis of the mapped statue. The planet map holds no building outline here, so nothing is removed, and no road crosses the model. The whole rim reaches at least 1.4 m below the drawn ground on both terrains. The court stands 2.3 m higher than the square, as the rising ground and a view through the gate show."
+}

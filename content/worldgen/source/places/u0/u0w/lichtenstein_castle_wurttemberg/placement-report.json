@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.lichtenstein_castle_wurttemberg",
-  "inputHash": "sha256:ac7c4fe82f630a42b642a83c9c4bb3d5b19533d09ac56a6f949cf1c8579fb8f6",
-  "placementHash": "sha256:cb768ff411ed423ad1d1a90dc7ec749589141a9cedccadcc8152c449de951c90",
+  "inputHash": "sha256:4fb755deef43438fe176a75640f97e65cc606cd75e9af6d853833d387512c0e6",
+  "sourceHash": "sha256:0f022f8ef2491b3b35197845e8586f98c843dfc73368ed07b6d9320c5393d679",
+  "runtimeHash": "sha256:e0a18aee2405a620f2165e6bc1f5603fd0de80de30ca48b0972c7a703407fb06",
+  "placementHash": "sha256:964ab1a178eb4c9c12d76e787eee4d8493216b8faee19f4c7381159a12163cfb",
   "entry": {
     "id": "lichtenstein.castle.wurttemberg",
     "title": "Lichtenstein Castle (Württemberg)",
@@ -13,7 +15,7 @@
     ],
     "heading": -0.765266,
     "datum": "sea-level",
-    "elevation": 806,
+    "elevation": 816.5,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q155693",
@@ -207,8 +209,8 @@
     "bounds": [
       9.2574405,
       48.4060677,
-      9.2585264,
-      48.4068093
+      9.258636,
+      48.4068923
     ],
     "surfacePassageIds": [
       35184491348084,
@@ -217,7 +219,146 @@
     "minLevel": 12,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/31481768",
-    "note": "Heading along the main house. Y = 0 is the court level at the bridge, 806 m; the crag, walls and foundations run deep because the smoothed ground falls from 812 m at the outer court to about 790 m on the valley side. No grade: the site is a cliff edge. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Heading along the main house. Y = 0 is 816.5 m, 1 m under the threshold of the gate. The levels follow the open 1 m terrain model of Baden-Württemberg (laser survey of 2017; data source: LGL, www.lgl-bw.de, dl-de/by-2-0): plateau at the outer end of the bridge 815.4 m, rock under the main house 818 to 819 m, outer court 812 to 813 m, bottom of the ditch 808 to 809.5 m. The published elevation data smooth the cliff edge away and lie about 10 m lower at the bridge; the site grade \"Lichtenstein Castle, ditch and outer end of the bridge\" restores plateau, ditch and outer court. The crag is part of the model and runs deep into the slope on the valley side. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "lichtenstein.castle.wurttemberg",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "lichtenstein.castle.wurttemberg",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -43.8,
+    "baseElevation": 816.5,
+    "groundAtAnchor": 803.23,
+    "siteGrades": [
+      "Lichtenstein Castle, ditch and outer end of the bridge"
+    ],
+    "planM2": 1400,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.744,
+      "modelOutsideMapped": 0.21,
+      "centroidOffsetM": 2.8,
+      "buildings": [
+        {
+          "osm": "way/48752402",
+          "id": 35184420841234,
+          "areaM2": 457,
+          "covered": 0.91
+        },
+        {
+          "osm": "way/119259257",
+          "id": 35184491348089,
+          "areaM2": 385,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/31481768",
+          "id": 35184403570600,
+          "areaM2": 247,
+          "covered": 0.93
+        },
+        {
+          "osm": "way/473421047",
+          "id": 35184845509879,
+          "areaM2": 121,
+          "covered": 0.94
+        },
+        {
+          "osm": "way/606473612",
+          "id": 35184978562444,
+          "areaM2": 85,
+          "covered": 0.95
+        },
+        {
+          "osm": "way/473421048",
+          "id": 35184845509880,
+          "areaM2": 45,
+          "covered": 0.88
+        },
+        {
+          "osm": "way/335038564",
+          "id": 35184707127396,
+          "areaM2": 39,
+          "covered": 1
+        },
+        {
+          "osm": "way/48752404",
+          "id": 35184420841236,
+          "areaM2": 52,
+          "covered": 0.68
+        },
+        {
+          "osm": "way/119259254",
+          "id": 35184491348086,
+          "areaM2": 43,
+          "covered": 0.08
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184491348084,
+        "osm": "way/119259252",
+        "kind": "footway",
+        "level": "tunnel",
+        "insideM": 4
+      },
+      {
+        "id": 35184544646693,
+        "osm": "way/172557861",
+        "kind": "footway",
+        "level": "ground",
+        "insideM": 8
+      },
+      {
+        "id": 35184707176526,
+        "osm": "way/335087694",
+        "kind": "steps",
+        "level": "ground",
+        "insideM": 2
+      },
+      {
+        "id": 35184665502425,
+        "osm": "way/293413593",
+        "kind": "path",
+        "level": "tunnel",
+        "insideM": 14
+      }
+    ],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -13.84,
+      "gapP95": -6.46,
+      "gapMax": -4.88,
+      "zeroMin": 0.87,
+      "zeroP50": 5.53,
+      "zeroMax": 36.37,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 816.5,
+      "groundAtAnchor": 803.23,
+      "gapP50": -13.94,
+      "gapMax": -4.89,
+      "zeroMin": 0.87,
+      "zeroP50": 5.52,
+      "zeroMax": 36.37,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan was looked at on the map: house, keep, forecourt, gatehouse and outer houses lie on their mapped outlines; the overlap of 0.75 comes from crag, bridge and small turrets. The castle was raised from 806 to 816.5 m, to the levels of the 1 m terrain model: the bridge meets the plateau at 815.4 m, the outer court lies at 812 to 814 m and the forecourt 3 to 5 m above it. The site grade \"Lichtenstein Castle, ditch and outer end of the bridge\" follows the same survey for plateau, ditch and cliff edge; the valley below keeps its form. Five views in the explorer (east, bridge, west, ditch, valley) show the castle on its crag above the trees, the deck level with the plateau, the ditch under the bridge and the road through the open gatehouse. Nothing floats: the lowest masonry is 4.9 m or more under the ground all round. East of the bridge the mapped footpath is draped over the edge of the ditch."
 }

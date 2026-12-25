@@ -14,6 +14,6 @@ The 2008 public-domain ridge photograph supports the large-scale silhouettes and
 
 Per-building floors, roof and dome sections, shutter widths, vent and window counts, smaller instrument details and hidden faces are original medium-fi estimates. Generic openings clear approximate review grade under the rule in terrain-contact-review.json.
 
-Footprint-local footings reach the independent reviewed terrain. The original model datum, native terrain field, numeric ground grid and the separately sampled placement reference remain intact. Actual host levels, terrace edges, thresholds and construction foundation depths remain approximate.
+Footprint-local footings reach the two grounds that the viewer draws, with the model zero at a fixed height of 2394.8 m (viewerGroundReview in terrain-contact-review.json). The native terrain field and numeric ground grid remain intact. Actual host levels, terrace edges, thresholds and construction foundation depths remain approximate.
 
 Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=las_campanas_observatory`. Add `--check` to verify exact regeneration. 14072 triangles; 6 materials; no embedded photographs.

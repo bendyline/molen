@@ -544,6 +544,13 @@ function forework(o, d) {
   for (const x of [-3.5, 3.5]) portal(local(g, x, 0), 0.9, 2.9, 6.2, 4, d, 0.45);
   bar(o, [-35, 57], [-1, 67], 4, 8, 2.8);
   bar(o, [13, 71], [48, 66], 4, 7, 3);
+  for (const [a, b, w] of [
+    [[-35, 57], [-1, 67], 2.8],
+    [[13, 71], [48, 66], 3],
+  ]) {
+    const foot = stirlingFoot([a, b], false) - (grade.foreworkFloor - 4);
+    if (foot < 4) bar(o, a, b, foot, 4 - foot, w);
+  }
   battlements(
     o,
     [
@@ -560,7 +567,7 @@ function forework(o, d) {
       rect(o, 'sandstone', x, 11, 69, 1.7, 0.7, 1.7);
     }
 }
-function smallBuilding(o, id, base, eaves, ridge, d) {
+function smallBuilding(o, id, base, eaves, ridge, d, foot) {
   if (!d) {
     const p = part(id).outline,
       lo = [0, 1].map((i) => Math.min(...p.map((q) => q[i]))),
@@ -569,10 +576,10 @@ function smallBuilding(o, id, base, eaves, ridge, d) {
       o,
       'sandstone',
       (lo[0] + hi[0]) / 2,
-      base,
+      foot,
       (lo[1] + hi[1]) / 2,
       hi[0] - lo[0],
-      ridge - base,
+      ridge - foot,
       hi[1] - lo[1],
     );
     return;
@@ -591,7 +598,7 @@ function smallBuilding(o, id, base, eaves, ridge, d) {
     ),
     a = p[0],
     b = p[1];
-  shell(o, p, [], base, eaves);
+  shell(o, p, [], foot, eaves);
   // Rectangular bounding roof along the first mapped edge; only low ancillary buildings use it.
   const angle = Math.atan2(a[1] - b[1], b[0] - a[0]),
     c = Math.cos(angle),
@@ -634,6 +641,33 @@ export function stirlingGround(x, z) {
   return (
     (at(0, 0) * (1 - fx) + at(1, 0) * fx) * (1 - fz) + (at(0, 1) * (1 - fx) + at(1, 1) * fx) * fz
   );
+}
+/** Foot of masonry over a closed ring or line of plan points: below the lowest ground within 3 m,
+ * so that a cliff edge drawn on a coarser terrain grid leaves no gap. */
+function stirlingFoot(points, closed = true) {
+  let y = Infinity;
+  for (let i = closed ? 0 : 1; i < points.length; i++) {
+    const a = points[(i + points.length - 1) % points.length],
+      b = points[i],
+      n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+    for (let j = 0; j <= n; j++) {
+      const [x, z] = mix(a, b, j / n);
+      for (const dx of [-3, 0, 3])
+        for (const dz of [-3, 0, 3]) y = Math.min(y, stirlingGround(x + dx, z + dz));
+    }
+  }
+  return Math.max(y - 0.4, grade.foundationFloor);
+}
+/** Plan corners of a box in a frame turned by angle about center. */
+function planBox([cx, cz], angle, x, z, w, d) {
+  const c = Math.cos(angle),
+    s = Math.sin(angle);
+  return [
+    [x - w / 2, z - d / 2],
+    [x + w / 2, z - d / 2],
+    [x + w / 2, z + d / 2],
+    [x - w / 2, z + d / 2],
+  ].map(([u, v]) => [cx + u * c + v * s, cz - u * s + v * c]);
 }
 const MEANS = {
   sandstone: [0.6849383831581978, 0.6023767969729558, 0.46768227309766186],
@@ -679,18 +713,34 @@ function apron(o, center, angle, start, len, width, y) {
     nx = (Math.cos(angle) * width) / 2,
     nz = (-Math.sin(angle) * width) / 2,
     end = stirlingGround(x + dx * (start + len), z + dz * (start + len)) + 0.05;
-  face(
-    o,
-    'sandstone',
-    [
-      [x + dx * start - nx, y + 0.04, z + dz * start - nz],
-      [x + dx * start + nx, y + 0.04, z + dz * start + nz],
-      [x + dx * (start + len) + nx, end, z + dz * (start + len) + nz],
-      [x + dx * (start + len) - nx, end, z + dz * (start + len) - nz],
-    ],
-    'paving',
-    true,
-  );
+  const top = [
+    [x + dx * start - nx, y + 0.04, z + dz * start - nz],
+    [x + dx * start + nx, y + 0.04, z + dz * start + nz],
+    [x + dx * (start + len) + nx, end, z + dz * (start + len) + nz],
+    [x + dx * (start + len) - nx, end, z + dz * (start + len) - nz],
+  ];
+  face(o, 'sandstone', top, 'paving', true);
+  // Closed sides: the ramp is a causeway, not a sheet over the slope.
+  for (const [i, j] of [
+    [0, 3],
+    [2, 1],
+  ]) {
+    const a = top[i],
+      b = top[j],
+      foot = stirlingFoot(
+        [
+          [a[0], a[2]],
+          [b[0], b[2]],
+        ],
+        false,
+      );
+    face(o, 'sandstone', [
+      [a[0], Math.min(foot, a[1] - 0.1), a[2]],
+      [b[0], Math.min(foot, b[1] - 0.1), b[2]],
+      b,
+      a,
+    ]);
+  }
 }
 function gradedWall(o, a, b, h, w, segmentLength = 12) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]),
@@ -700,12 +750,13 @@ function gradedWall(o, a, b, h, w, segmentLength = 12) {
       bb = mix(a, b, (i + 1) / n),
       ya = stirlingGround(...aa) - 0.8,
       yb = stirlingGround(...bb) - 0.8,
+      foot = Math.min(ya, yb, stirlingFoot([aa, bb], false)),
       g = edge(o, aa, bb),
       ll = l / n;
     for (const sign of [-1, 1]) {
       const p = [
-        [0, ya, (sign * w) / 2],
-        [ll, yb, (sign * w) / 2],
+        [0, foot, (sign * w) / 2],
+        [ll, foot, (sign * w) / 2],
         [ll, yb + h, (sign * w) / 2],
         [0, ya + h, (sign * w) / 2],
       ];
@@ -805,10 +856,18 @@ function enclosure(o, d) {
     if (name === 'forework') continue;
     const g = local(o, ...ctl.center, ctl.angle);
     portal(g, ctl.width, 5, ctl.depth, ctl.floor, d);
+    const plinth = (x, w, depth) => {
+      const foot = stirlingFoot(planBox(ctl.center, ctl.angle, x, 0, w, depth));
+      if (foot < ctl.floor) rect(g, 'sandstone', x, foot, 0, w, ctl.floor - foot, depth);
+    };
+    plinth(0, ctl.width + 4, ctl.depth);
     if (name === 'north') {
       if (d) roofRect(g, 8, 6, ctl.floor + 8, ctl.floor + 11.5);
     } else {
-      for (const x of [-15, 15]) rect(g, 'sandstone', x, ctl.floor, 0, 21.8, 7, 2.2);
+      for (const x of [-15, 15]) {
+        rect(g, 'sandstone', x, ctl.floor, 0, 21.8, 7, 2.2);
+        plinth(x, 21.8, 2.2);
+      }
       if (d)
         for (const x of [-5, 5]) {
           loft(
@@ -863,8 +922,17 @@ function reviewed(o, level) {
     if (!d && ![68955282, 68955243, 748875706, 748875670, 68955274].includes(id)) continue;
     if (d === 1 && [68955308, 748875669].includes(id)) continue;
     const p = part(id).outline,
-      floor = Math.max(...p.map((q) => stirlingGround(...q))) + 0.12;
-    smallBuilding(shift(raw, floor - base), id, base, eaves, ridge, d);
+      floor = Math.max(...p.map((q) => stirlingGround(...q))) + 0.12,
+      lift = floor - base;
+    smallBuilding(
+      shift(raw, lift),
+      id,
+      base,
+      eaves,
+      ridge,
+      d,
+      Math.min(base, stirlingFoot(p) - lift),
+    );
   }
 }
 export const buildStirlingReviewedMaster = outward((o) => reviewed(o, 'closeup'), { grade: -34 });

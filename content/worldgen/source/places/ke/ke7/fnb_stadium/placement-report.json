@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fnb_stadium",
-  "inputHash": "sha256:fd591da40a519dd2fe04e35c656b16d60fe0c249fd9241542398e53eb6e560d5",
+  "inputHash": "sha256:22dd92ea4563a97b1230cff347cc3d239647dc072d5ab34453baf795dda0e012",
   "sourceHash": "sha256:2f91f3fc113941a709404628602883051e3126d176bb73c96c0fc1bc0cde6c2a",
   "runtimeHash": "sha256:ff3efe5585b1604c4308fbd998b0293e8584e551d30b4f532d63cfafd4ee2135",
-  "placementHash": "sha256:1043c21af830944c1c5f3a72c4dda9f9b760091555bda8f0c463170d6523e8e4",
+  "placementHash": "sha256:113e94fd486b6c9920d700b071958892bdea022ba1ab8a5076dda8871707c747",
   "entry": {
     "id": "fnb.stadium",
     "title": "FNB Stadium",
@@ -14,8 +14,8 @@
       -26.234736599999998
     ],
     "heading": 0.023383820974738855,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 1700,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q163521",
@@ -197,24 +197,16 @@
           -114.63422130999999
         ]
       ],
-      "basis": "The inspected exterior picture supports the broad rounded calabash, earth-tone mosaic, white undulating roof and inclined feet. Retained stadium/roof/pitch loops and western hospitality band set approximate scale and signed heading. Standard viewer PMTiles working datum 1696.3178584257548m contains high samples under the stadium. The existing reversible ground opening follows only the stadium/podium footprint and preserves surrounding raw PMTiles. The model supplies its own level pitch/apron and bounded podium; browser outer skirt toes meet surrounding sampled terrain. Field/floor and grade remain reconstructed, not surveyed."
-    },
-    "terrainReference": {
-      "anchor": [
-        27.982639075,
-        -26.234736599999998
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles working datum; bounded reconstructed level pitch/apron."
+      "basis": "The inspected exterior picture supports the broad rounded calabash, earth-tone mosaic, white undulating roof and inclined feet. Retained stadium/roof/pitch loops and western hospitality band set approximate scale and signed heading. The ground opening follows only the stadium and podium footprint, inside the level forecourt of the site grade (1700 m). The model supplies its own level pitch, apron and podium. Field, floor and grade are reconstructed, not surveyed."
     },
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/48848017",
-    "note": "The inspected exterior picture supports the broad rounded calabash, earth-tone mosaic, white undulating roof and inclined feet. Retained stadium/roof/pitch loops and western hospitality band set approximate scale and signed heading. Standard viewer PMTiles working datum 1696.3178584257548m contains high samples under the stadium. The existing reversible ground opening follows only the stadium/podium footprint and preserves surrounding raw PMTiles. The model supplies its own level pitch/apron and bounded podium; browser outer skirt toes meet surrounding sampled terrain. Field/floor and grade remain reconstructed, not surveyed. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The inspected exterior picture supports the broad rounded calabash, earth-tone mosaic, white undulating roof and inclined feet. Retained stadium/roof/pitch loops and western hospitality band set approximate scale and signed heading. The height is fixed at 1700 m, the level forecourt of the site grade \"FNB Stadium, Johannesburg, forecourts and streets round the bowl\"; before it the open elevation data carried the stands as hills and the facade stood 7 to 24 m in the ground. The ground opening follows only the stadium and podium footprint; the model supplies its own level pitch, apron and podium. Field, floor and forecourt level are reconstructed, not surveyed."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "fnb.stadium",
   "groundContactVerified": true,
   "approximateGeographicPreview": true,
@@ -222,11 +214,13 @@
   "checks": {
     "placement": "fnb.stadium",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 1.3,
-    "baseElevation": 1696.72,
-    "groundAtAnchor": 1696.72,
-    "siteGrades": [],
+    "baseElevation": 1700,
+    "groundAtAnchor": 1700,
+    "siteGrades": [
+      "FNB Stadium, Johannesburg, forecourts and streets round the bowl"
+    ],
     "planM2": 59928,
     "footprint": {
       "mappedIdentity": null,
@@ -258,25 +252,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -12.11,
-      "gapP95": -7.82,
-      "gapMax": -7,
-      "zeroMin": -24.28,
-      "zeroP50": -12.14,
-      "zeroMax": -7.03,
+      "gapP50": 0.03,
+      "gapP95": 0.03,
+      "gapMax": 0.03,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
       "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 1695.51,
-      "groundAtAnchor": 1695.51,
-      "gapP50": -12.88,
-      "gapMax": -8.97,
-      "zeroMin": -25.2,
-      "zeroP50": -12.91,
-      "zeroMax": -9,
+      "baseElevation": 1700,
+      "groundAtAnchor": 1700,
+      "gapP50": 0.03,
+      "gapMax": 0.03,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
       "floatingRimShare": 0
     }
   },
-  "notes": "The mapped stadium (relation 952173) and its roof ring (relation 1639587) go and the model covers both (IoU 0.98, 0.1 m off centre); the buildings in the east stay. Nothing floats, but the stadium stands in a pit: both terrains carry the stands as hills. The base is read on the pitch, 1696.7 m, and the ground just outside the facade reads 1703 to 1723 m, so the lower 7 to 13 m of the 40 m high facade are buried almost all round and up to 24 m in the south-west. The streets farther out lie at 1698 to 1700 m in the north, east and north-west. The ground around the stadium has to be graded to about 1698 m."
+  "notes": "The mapped stadium (relation 952173) and its roof ring (relation 1639587) go and the model covers both (overlap 0.98, 0.1 m off center); the buildings in the east stay. Both terrains carried the stands and old mine dumps as hills, so that 7 to 24 m of the facade were buried. A site grade now takes the shape of a bare-earth model that laser heights confirm, with a level forecourt at 1700 m, and the record has that fixed height. The foot of the model lies 0.03 m above the graded ground on both terrains, all round. Looked at in the explorer from the foot, north, south and air: the inclined supports and the podium stand on the level forecourt, no gap or flicker at the ground opening. The one level of the forecourt is an assumption; the real south side is higher than the north side."
 }

@@ -1,0 +1,157 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.jeddah_superdome",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:f40e6063e7875c6c54d3a6006a811da8d45c8983dbfe6f79b0221cff99415ce8",
+  "sourceHash": "sha256:ac7f7d94b8ce47e4f62cf252367425446580797635dddf794895033c89f929ff",
+  "runtimeHash": "sha256:62492536c16aacee10087945876dcbed1a877ee1e366a43f6b79ab9ab8e7d771",
+  "visualReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:94dda42023f5336ca0f07747d31f9722f50ccc5c20e15a8cbb688b591db6a24d",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/west-entrance.png",
+      "shots/dome-panels.png",
+      "shots/east-doors.png"
+    ],
+    "notes": "The old draft was replaced. The model reads as a shallow white dome of triangles on a low wall, with a flat entrance building where the map has one. The turntable shows no holes or torn faces. It was compared with no photograph: none with an open licence was found on Wikimedia Commons or Flickr. The panels, their seams, the colours, the wall and the entrance front are therefore not checked, and the review stays pending."
+  },
+  "sharedSurfaceReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:8ea8b0183ab4f68e02ee2a68accc61e6b9b8ebe7c2acf29c0a6680b800e47833",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/west-entrance.png",
+      "shots/shared/dome-panels.png",
+      "shots/shared/east-doors.png"
+    ],
+    "notes": "White panels with pale seams, a warmer wall with a darker foot and blue-grey glass stay distinct."
+  },
+  "mediumFiReview": {
+    "status": "pending",
+    "captureReportHash": "sha256:33343e2f53ec83ae4767369d2b6da4bca2ac8306e373e0d8f1350a0bfd34a636",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/west-entrance.png",
+      "medium-fi/dome-panels.png",
+      "medium-fi/east-doors.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The dome keeps its outline from street to skyline distance, at noon and late, in both modes. The seams between the panels end with the street level."
+  },
+  "captureReportHash": "sha256:94dda42023f5336ca0f07747d31f9722f50ccc5c20e15a8cbb688b591db6a24d",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "pending",
+    "scope": "Jeddah Superdome exterior: shallow geodesic dome on a low round wall, entrance building on the west side, two goods doors on the east side",
+    "notes": "The circle and the entrance building follow the map to 0.5 m. The rise of the cap follows from the published covered area and dome surface, the total height of 46 m is published."
+  },
+  "imageryReview": {
+    "status": "pending",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "OpenStreetMap for the plan, published text of the contractor, the record list and the encyclopedia for diameter, height and areas. No photograph."
+  },
+  "runtimeLodReview": {
+    "status": "pending",
+    "recipeHash": "sha256:72ddf5b9f88be6991ab2b716e1abac88dcd3ff7cea28670ccbcc7701a56ea0fc",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:04aaa42c3f2f864809610cd1f2e446e0db3e4cf3a9a6b12fc2ba68b6295d4e45",
+        "bytes": 65972,
+        "gzipBytes": 11891,
+        "triangles": 641,
+        "cpuBytes": 64580,
+        "gpuBytes": 64580,
+        "errorMeters": 5,
+        "drawCalls": 1
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:0f8adb49a301e37ec763886766adc474d035924d23be25bf45df3ce062f08974",
+        "bytes": 217528,
+        "gzipBytes": 41726,
+        "triangles": 2340,
+        "cpuBytes": 211392,
+        "gpuBytes": 211392,
+        "errorMeters": 2,
+        "drawCalls": 5
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:e9770577bcce941d3c54cc5074de4ca220acc15c55c3bd1b3d5c0ef791da505b",
+        "bytes": 1028252,
+        "gzipBytes": 250322,
+        "triangles": 11168,
+        "cpuBytes": 1025232,
+        "gpuBytes": 1025232,
+        "errorMeters": 0,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:e9770577bcce941d3c54cc5074de4ca220acc15c55c3bd1b3d5c0ef791da505b",
+        "bytes": 1028252,
+        "gzipBytes": 250322,
+        "triangles": 11168,
+        "cpuBytes": 1025232,
+        "gpuBytes": 1025232,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/west-entrance.png, shots/shared/dome-panels.png",
+    "currentFramesInspected": 35
+  },
+  "limitations": [
+    "No openly licensed photograph was found.",
+    "The net of the dome is a regular one in five sectors; the true net is not known.",
+    "The height of 2 m comes from laser heights east of the dome and from a pass before it was built, good to about 0.7 m."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:f40e6063e7875c6c54d3a6006a811da8d45c8983dbfe6f79b0221cff99415ce8",
+    "sourceHash": "sha256:ac7f7d94b8ce47e4f62cf252367425446580797635dddf794895033c89f929ff",
+    "runtimeHash": "sha256:62492536c16aacee10087945876dcbed1a877ee1e366a43f6b79ab9ab8e7d771",
+    "placementHash": "sha256:c38c30747b64782b706038e1d7b0381b2f7e80f78843929400e6961de0f3670b",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "passed",
+    "placementId": "jeddah.superdome",
+    "groundContactVerified": true,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:83e5464aed12ced5d954f253ea7090e3121914bd03ae592808ce34083e9b0c3d",
+    "notes": "Position and heading fit: overlap 0.985 with the two mapped parts, the viewer replaces the same two, no road or other building stands in the model. The dome now stands at 2.0 m on level ground at 1.9 m (site grade \"Jeddah Superdome grounds, Jeddah\"), which carries both outlines and the forecourt in the west. On both terrains the ground lies 0.1 m below the ground level of the model along the whole outline and no part of the rim floats. Before, the open terrain ran from 2.4 m below the sea to 5.5 m above it along the wall and covered up to 3.5 m of the wall and half of the entrance front in places. The level is supported by laser heights of 1.5 to 1.9 m on the ground 35 to 70 m east of the wall from 2022 to 2026; at the west front only a pass of 2019, before the dome was built, was found, which read 2.1 to 3.0 m, so the forecourt may really lie up to 1 m higher."
+  }
+}

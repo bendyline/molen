@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.stowe_house",
-  "inputHash": "sha256:9ff8cabfe89409a4326ddc1492b7e29d788243225399ab87aa6c8dd7b7efbe47",
-  "sourceHash": "sha256:65dbd037e4d565d6a32c9fa1e816d42ca55b141f02e08d82e3ba41c7f79f864f",
-  "runtimeHash": "sha256:4c5b41420344cd2f77b07e5d6dc2a0305163c0a0692656e9f2710c33573d9b47",
+  "inputHash": "sha256:313c6f851091435045916dfe47f6359029b7d83bdbfa1653db6ac80744161b23",
+  "sourceHash": "sha256:d6f34a38a5bd5351ead636294c0d2713cc70b72186cab9829d334003e6abb43f",
+  "runtimeHash": "sha256:040914fc27bd5ca161719b75f8b5efd8c68cdfdeae3ff7bee0fec2fc370d590f",
   "placementHash": "sha256:0c084e3e5ba989379f52a181e85b94f2007d17b38cf326d113077e58e9e0e9d1",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "stowe-house",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,6 +18,7 @@
     "datum": "terrain",
     "heading": 25.8,
     "baseElevation": 136.75,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 136.64,
     "siteGrades": [],
     "planM2": 5550,
@@ -77,25 +78,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.08,
-      "gapP95": -0.14,
-      "gapMax": 0.78,
+      "gapP50": -1.15,
+      "gapP95": -0.75,
+      "gapMax": -0.65,
       "zeroMin": -0.19,
       "zeroP50": 0.59,
       "zeroMax": 1.15,
-      "floatingRimShare": 0.01
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 136.79,
       "groundAtAnchor": 136.56,
-      "gapP50": -1,
-      "gapMax": 0.83,
+      "gapP50": -1.05,
+      "gapMax": -0.58,
       "zeroMin": -0.12,
       "zeroP50": 0.7,
       "zeroMax": 1.22,
-      "floatingRimShare": 0.01
+      "floatingRimShare": 0
     }
   },
-  "notes": "A cutout along the plan of the main house now clears it out of the mapped estate building, relation/8449423 (8,527 m2), together with the mapped part of the house itself, relation/13761901 (4,923 m2). It clips, because the outline also holds the service courts on both sides (relations 13761902, 13761903 and 13761904), which are not modelled; the plain setting would have removed them, and they now stay. The house, its pavilions and the west colonnade lie on the mapped part; the east colonnade of the model stands up to about 3 m further out than the mapped one, and a small back wing in the west is not modelled. The great south stair reaches about 13 m in front of the outline and meets the lawn within 0.34 m. Along the south and east fronts the walls end 0.7 m or more in the ground, at both colonnades 0.87 m or more. Pending for the north entrance: the wall under the four-column portico begins at 0.25 m above the zero level and the ground there is 0.5 m below it, so its foot floats 0.75 to 0.78 m between the two side stairs (0.83 m on the regional terrain). That wall should go down about 1.2 m further."
+  "notes": "The five mapped outlines of the house and its wings (relation/8449423 and relation/13761901 to 13761904) give way to the model, the same on the far and the near level. The model covers the main block and the pavilions but not all of the low service courts, hence the overlap of 0.51. The house keeps its reference point at 136.75 m. The north landing, the side flights, the south steps and the pedestals ended above the ground, by up to 0.78 m on the planet terrain and 0.83 m on the regional one; they now go 1 to 1.8 m deep and end at least 0.58 m below both. The open 1 m lidar has the real ground at 131 to 134 m: both terrain sets are 3 to 5 m too high here but even, so house and garden stand right against each other and only the height above the sea is off."
 }

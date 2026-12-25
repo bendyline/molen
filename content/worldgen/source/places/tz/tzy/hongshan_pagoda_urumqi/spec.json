@@ -1,70 +1,92 @@
 {
   "id": "hongshan_pagoda_urumqi",
   "assetId": "molen.worldgen.structure.hongshan_pagoda_urumqi",
-  "title": "Hongshan Pagoda, Ürümqi",
-  "category": "tower",
+  "title": "Hongshan Pagoda",
+  "category": "historic pagoda",
   "collectionName": "Next 100 urban areas",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 87.59914,
-    "latitude": 43.80643
+    "longitude": 87.5991368,
+    "latitude": 43.8064257
   },
-  "visualBrief": "A small solid hexagonal brick pagoda with nine diminishing stacked stages, projecting brick eaves, a stone base and a dark finial.",
+  "visualBrief": "Small solid pagoda of 1788 on the western edge of the Red Hill. Six sides, nine tiers that grow narrower, brick painted red. Every tier has a plain wall, a row of bricks set on edge and a cornice of stepped courses; a rounded six-sided cap closes the top. A red steel fence with wire mesh stands around the plinth on the bare rock.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate local grade below the center of the named map feature",
-    "note": "The axis bisects the front of a hexagonal face in the draft. True face azimuth awaits a georeferenced roof plan."
+    "front": "+Z, one of the six faces; it looks south-south-east (bearing about 158 degrees)",
+    "origin": "Axis of the tower at the foot of the plinth"
   },
   "sourceFacts": {
     "architecturalHeightMeters": 10.5,
     "faces": 6,
-    "storeys": 9
+    "tiers": 9,
+    "baseSideMeters": 2.2,
+    "built": 1788,
+    "plan": "Regular hexagon, side of the base 2.2 m as published.",
+    "tiers read from": "A distant, nearly level photograph, scaled to the published height; compared with two photographs taken beside the tower."
   },
-  "geometrySource": "Original meter-scale model constructed from architecture and exterior references.",
+  "geometrySource": "Original procedural modeling from the mapped outlines, published dimensions and openly licensed photographs.",
   "referencePages": [
-    "https://guideme.city/urumqi/hongshan_gongyuan/",
-    "https://commons.wikimedia.org/wiki/Category:Hongshan_Pagoda_(%C3%9Cr%C3%BCmqi)",
-    "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E5%B1%B1%E5%85%AC%E5%9B%AD_2024-08-08_03.jpg",
-    "https://mapcarta.com/N14386869696",
-    "https://whc.unesco.org/en/statesparties/cn/"
+    "https://www.openstreetmap.org/node/14386869696",
+    "https://commons.wikimedia.org/wiki/File:Hong_Shan_Pagoda.jpg",
+    "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E5%B1%B1%E5%85%AC%E5%9B%AD_2024-08-08_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Zhenglong_Pagoda_(40344042604).jpg",
+    "https://commons.wikimedia.org/wiki/File:Urumqi_Hong_Shan_pagoda.jpg",
+    "https://guideme.city/urumqi/hongshan_gongyuan/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      87.59914,
-      43.80643
+      87.5991368,
+      43.8064257
     ],
-    "heading": 0,
+    "heading": 0.384,
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/node/14386869696",
-    "sourceDocument": "site-reference.json",
-    "note": "The tagged tower node and geolocated 2024 summit photograph put the structure at the west tip of Red Hill. Use a terrain anchor without modifying the ridge or larger park; site grade is pending."
+    "note": "Position from the mapped tower (OpenStreetMap node 14386869696, version 4, name 红山塔, wikidata Q110107927). The recorded position of an open photograph of 2024 taken beside the tower lies 8 m from it."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tz/tzy/hongshan_pagoda_urumqi/models/hongshan-pagoda.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
+    "surfaces": {
+      "brick": {
+        "slot": "wall",
+        "graph": "brick",
+        "roughness": 0.94
+      },
+      "rock": {
+        "slot": "foundation",
+        "graph": "stone_granite",
+        "roughness": 0.96
+      },
+      "steel": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
+      }
+    },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.2,
         "surfaces": {
           "brick": {
             "slot": "wall",
             "graph": "brick",
             "roughness": 0.94
           },
-          "footing": {
+          "rock": {
             "slot": "foundation",
             "graph": "stone_granite",
-            "roughness": 0.94
+            "roughness": 0.96
           },
-          "trim": {
+          "steel": {
             "slot": "trim",
-            "graph": "stone_granite",
-            "roughness": 0.92
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
           }
         }
       }
@@ -73,71 +95,87 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior preview. Architectural and landscape details are selectively reconstructed.",
-    "Geographic footprint, grade and map collision remain pending."
+    "OpenStreetMap has two points for the tower. The model stands on the newer one (node 14386869696, name, kind and Wikidata entry, edited 2026), which agrees within 8 m with the recorded position of the photograph of 2024. An older point (node 2301144260) lies 53 m farther north.",
+    "The bearing of the faces is derived from the light on two photographs with known time and is accurate to about 10 degrees.",
+    "The open terrain is too smooth for the cliff. The model brings its own piece of rock under the fence; the shape of this rock is an estimate.",
+    "The wire mesh is drawn wider apart than the real one."
   ],
   "qaCameras": [
     {
-      "name": "summit-profile",
+      "name": "tiers-from-south-east",
       "position": [
-        10,
-        7.3,
+        9,
+        3.2,
         14
       ],
       "lookAt": [
         0,
-        4.7,
+        5,
         0
       ],
-      "fov": 44
+      "fov": 42
     },
     {
-      "name": "brick-eaves",
+      "name": "fence-and-lower-tiers",
       "position": [
-        -5.2,
-        3.8,
-        10
+        -4.6,
+        2.2,
+        7.4
       ],
       "lookAt": [
         0,
-        5.2,
+        3.4,
         0
       ],
-      "fov": 52
+      "fov": 58
     },
     {
-      "name": "tiered-roof",
+      "name": "cornices-close",
       "position": [
-        9,
-        15,
+        3.4,
+        7.6,
+        3.6
+      ],
+      "lookAt": [
+        0,
+        7.3,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "rock-and-tower-from-west",
+      "position": [
+        -19,
+        7,
         -9
       ],
       "lookAt": [
         0,
-        5.5,
+        3,
         0
       ],
-      "fov": 44
+      "fov": 40
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    4.760000228881836,
-    10.5,
-    4.122281074523926
+    14.873359680175781,
+    16.5,
+    14.923409938812256
   ],
   "actualBounds": {
     "min": [
-      -2.380000114440918,
-      0,
-      -2.061140537261963
+      -6.864276885986328,
+      -6,
+      -7.9401445388793945
     ],
     "max": [
-      2.380000114440918,
+      8.009082794189453,
       10.5,
-      2.061140537261963
+      6.983265399932861
     ]
   },
   "sharedSurfaces": [
@@ -147,7 +185,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_granite",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -158,10 +196,10 @@
     }
   ],
   "mesh": {
-    "triangles": 969,
-    "vertices": 1941,
+    "triangles": 4190,
+    "vertices": 12570,
     "materials": 3,
-    "bytes": 83896,
-    "sha256": "sha256:f0505c5f5f50b0565fead01682fd3a0dc38139c330ecd93bf52569d711fd3d6d"
+    "bytes": 505196,
+    "sha256": "sha256:733e3034387d0f0161487ba5cd0c067282e2f0db63a9a15cab9cc4b5aeb035e7"
   }
 }

@@ -1,9 +1,12 @@
 # Irina Viner-Usmanova Gymnastics Palace geometry review
 
-The mapped footprint measures 138.523 × 91.121 m. The public elevation faces southwest toward the patterned Luzhniki forecourt. The enclosed model covers 11,450.26 m², close to the project engineer's 11,450 m² build-up area. The two exact buffered copies of the mapped building are both fully replaced, with the adjacent native footprints outside the mask.
+2026-12-25. The exterior was rebuilt from openly licensed photographs. The former model had a thin gold strip under the roof edge and waves of nearly equal shape; the real soffit is a wide folded surface, and the waves grow from about 2 m to 18 m in height.
 
-The architect elevations show five waves that rise toward the southeast. The silver roof turns down to the low glazed arch at that end and reaches the engineer's published 37 m peak. The public elevation uses a gold soffit above blue-gray upper glazing and the recessed entrance doors. The close native view confirms the revised mirrored glazing and horizontal divisions above the transparent entrance layer.
+- Roof edge and glass top of the long sides follow two tables read from the photographs, with valleys at the same height and crests that rise toward the southeast.
+- The soffit joins both lines with triangular gold tiles, also over the northwest end, where the roof is arched.
+- The last wave forms a saddle: its two edges reach 37 m, its middle about 26 m.
+- The roof falls to the ground at the southeast end, and a wide arch about 11 m high opens between its feet.
+- Panes, fins, canopies and doors as the photographs show them on the southwest and northwest sides.
+- The paving stands 0.08 m above the placement height of 121.95 m, and the foundation reaches 1.2 m below it.
 
-The opening connects to the paved southwest forecourt. Its settled grade measured 121.962–121.966 m beside the 122.23 m threshold. The main approach, two side crossings and planted strips are distinguishable from the native roads and surrounding grounds.
-
-The 5,184-triangle master and street, 2,140-triangle district and 636-triangle skyline meshes passed deterministic generation and verified LOD import. The scene validates and passed 30 headless ticks. Commercial imagery references were removed on 2026-12-15. See the [native placement review](native-placement-review.json) for the exact model and map hashes and the [source record](reference-rights/sources.json) for the exterior evidence.
+The older [native placement review](native-placement-review.json) belongs to the former model.

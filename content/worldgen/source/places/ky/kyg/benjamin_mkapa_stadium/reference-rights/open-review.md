@@ -31,4 +31,12 @@ A camera was fitted to four corners of the mapped pitch, two corners of the pitc
 
 ## Ground
 
-Both open terrain sets are wrong inside the grounds: 15 m in the east, up to 55 m in the northwest corner of the forecourt, where the photograph shows level parking rows. The middle value in every ring round the stadium, from 115 to 300 m from its center, lies between 27.1 and 28.0 m. The placement uses 27.5 m. The ground itself needs a correction ("site grade") at that height.
+Both open elevation sets are wrong inside the grounds and around them: 15 m in the east stand, up to 55 m in the northwest corner of the forecourt, where the photograph shows level parking rows, and 33 to 36 m on the streets in the north. Their middle value round the stadium, 27.1 to 28.0 m, was too high as well.
+
+| Source | Author and licence | Read | Facts taken |
+| --- | --- | --- | --- |
+| [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), passes of 2019-09-17, 2019-11-18 and 2020-05-17, through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) | T. A. Neumann and others, NASA; free to use without restriction, citation asked | 2026-12-25 | 25.0 to 25.6 m across the parking field and the west edge of the stadium, 24.5 to 24.7 m on the streets north of it, 20.4 to 21.1 m 500 m farther east. |
+| [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4) | Maarten Pronk, 4TU.ResearchData, CC BY 4.0 | 2026-12-25 | 23 to 24.5 m, nearly level, falling gently to the east. |
+| [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) | NGA, public domain | 2026-12-25 | Turns the laser heights into heights above the sea. |
+
+The site grade "Benjamin Mkapa Stadium, yards and streets around" lays stadium and yards level at 25.2 m; the model zero stands at 25.3 m.

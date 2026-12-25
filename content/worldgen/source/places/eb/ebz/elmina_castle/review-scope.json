@@ -53,56 +53,55 @@
   },
   "nativeAxes": {
     "up": "+Y",
-    "lateral": "+X toward sea-end battery in the reconstructed plan",
-    "longitudinal": "+Z toward reconstructed entrance side",
-    "origin": "Site anchor; Y0 standard PMTiles working datum."
+    "lateral": "+X toward the sea batteries, along the long curtain walls",
+    "longitudinal": "+Z toward the entrance bridge",
+    "origin": "Middle of the castle; Y0 about sea level, court at 4.8 m."
   },
   "sourceFacts": {
     "identity": "Q55264655 reference coordinate;GMMB St.George’s Castle description",
     "reportedStoreys": 4,
     "measuredDimensionsAvailable": false,
-    "reconstructedHeightMeters": 31,
+    "reconstructedHeightMeters": 22,
     "reconstructedEnvelopeMeters": [
-      134,
-      113
+      142,
+      75
     ],
     "originalMasterHash": "sha256:247cb4df4e4732b85a31ae3861a8ac2e8a3e69e8bf5e68b2ca21a970b512d5e5",
-    "originalMasterRecipe": "packages/worldgen/scripts/elmina-castle-model.mjs#buildElminaRuntime",
-    "runtimePlanScale": 0.9
+    "originalMasterRecipe": "packages/worldgen/scripts/elmina-castle-model.mjs#buildElminaRuntime"
   },
   "reconstruction": {
-    "basis": "Inspected reference pictures and standard viewer PMTiles.",
+    "basis": "Mapped plan from OpenStreetMap, laser heights of ICESat-2 and open photographs.",
     "scope": "Bounded approximate current exterior."
   },
   "limitations": [
-    "Approximate current exterior and placement from one inspected picture and standard viewer PMTiles, without metric survey or exact thresholds.",
-    "Original detailed architectural master/hash/recipe preserved. Derived0.9 plan scale and-.95rad heading are visual-fit estimates; original internal building/bastion plan remains interpreted.",
-    "Working court, bridge gradient and bounded foundation levels reconstructed. Terrain cutouts, accurate waterlines, dungeon/interior, town/harbor buildings and Fort St.Jago excluded.",
-    "Six common graphs and explicit dark recess slot, zero embedded images. Footprint replacement remains off; physical-device timing unmeasured."
+    "Plan of the curtain wall and inner blocks from OpenStreetMap, rounded to simple shapes; heights from a few laser points (about 0.3 m on ground, 1 m on roofs) and photographs, no survey.",
+    "The first interpreted recipe stays in elmina-castle-model.mjs with its own controls; the current model passes the mapped plan to it.",
+    "Dungeons, interior, harbor and Fort St. Jago are not modelled. The sizes of the entrance, the drawbridge, the loggia, the eight-sided tower and the court stairs are read from photographs. The west battery stands as high as the others, although laser points put a part of its platform about 3.5 m lower.",
+    "Six common graphs and explicit dark recess slot, zero embedded images. A cutout takes away the mapped castle blocks under the model; physical-device timing unmeasured."
   ],
   "geographic": {
     "status": "preview-proposal",
     "anchor": [
-      -1.348211,
-      5.08274
+      -1.3480748,
+      5.0827219
     ],
-    "heading": -0.95,
+    "heading": -0.7,
     "groundModelY": 0,
     "replaceFootprint": false,
     "groundContactReviewed": true,
-    "groundContactBasis": "Inspected aerial picture confirms battered white bastions, terraced sea battery, open courts and stepped white governor blocks. Standard viewer PMTiles shows the coastal fort buildings and western castle parking. An approximate-.95rad heading and0.9horizontal plan scale fit the entrance toward that parking and sea-end batteries toward the coast. A reconstructed0.8m working rise keeps the court above coarse ground; wall/pier bottoms extend below sampled terrain and bridge deck approaches coarse ground at its outer end. Anchor -1.348211,5.08274; heading -0.95; standard PMTiles datum 10.98536388100999m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
-    "reviewStatus": "Picture and PMTiles visual fit",
-    "notes": "Inspected aerial picture confirms battered white bastions, terraced sea battery, open courts and stepped white governor blocks. Standard viewer PMTiles shows the coastal fort buildings and western castle parking. An approximate-.95rad heading and0.9horizontal plan scale fit the entrance toward that parking and sea-end batteries toward the coast. A reconstructed0.8m working rise keeps the court above coarse ground; wall/pier bottoms extend below sampled terrain and bridge deck approaches coarse ground at its outer end. Anchor -1.348211,5.08274; heading -0.95; standard PMTiles datum 10.98536388100999m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
+    "groundContactBasis": "Heading -0.70 rad lays the model's long walls on the mapped curtain wall (OpenStreetMap way 557404221). Zero is about sea level: the court then lies at 5.2 m above the sea and the highest ridge at 22.4 m, as laser points of ICESat-2 have them. Walls, piers and gate reach 1.2 m below zero, under the ground on every side.",
+    "reviewStatus": "Fitted to the mapped plan and to laser heights",
+    "notes": "Heading -0.70 rad lays the model's long walls on the mapped curtain wall (OpenStreetMap way 557404221). Zero is about sea level: the court then lies at 5.2 m above the sea and the highest ridge at 22.4 m, as laser points of ICESat-2 have them. Walls, piers and gate reach 1.2 m below zero, under the ground on every side.",
     "terrainReference": {
       "anchor": [
-        -1.348211,
-        5.08274
+        -1.3480748,
+        5.0827219
       ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
+      "modelHeight": 3.8,
+      "basis": "The ground under the court, 4.2 m above the sea on the corrected terrain; the paving of the model lies 1 m above it."
     }
   },
-  "geographicNote": "Inspected aerial picture confirms battered white bastions, terraced sea battery, open courts and stepped white governor blocks. Standard viewer PMTiles shows the coastal fort buildings and western castle parking. An approximate-.95rad heading and0.9horizontal plan scale fit the entrance toward that parking and sea-end batteries toward the coast. A reconstructed0.8m working rise keeps the court above coarse ground; wall/pier bottoms extend below sampled terrain and bridge deck approaches coarse ground at its outer end. Anchor -1.348211,5.08274; heading -0.95; standard PMTiles datum 10.98536388100999m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
+  "geographicNote": "Heading -0.70 rad lays the model's long walls on the mapped curtain wall (OpenStreetMap way 557404221). Zero is about sea level: the court then lies at 5.2 m above the sea and the highest ridge at 22.4 m, as laser points of ICESat-2 have them. Walls, piers and gate reach 1.2 m below zero, under the ground on every side.",
   "sourceDocuments": [
     "map-frame.json",
     "reference-metadata.json",
@@ -324,148 +323,148 @@
     {
       "name": "whole-elmina-skyline",
       "position": [
-        135,
-        90,
-        165
+        112,
+        72,
+        132
       ],
       "lookAt": [
-        0,
-        12,
-        4
+        -2,
+        6,
+        2
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "whole-elmina-district",
       "position": [
-        135,
-        90,
-        165
+        112,
+        72,
+        132
       ],
       "lookAt": [
-        0,
-        12,
-        4
+        -2,
+        6,
+        2
       ],
       "reviewLod": "district"
     },
     {
       "name": "whole-elmina-street",
       "position": [
-        135,
-        90,
-        165
+        112,
+        72,
+        132
       ],
       "lookAt": [
-        0,
-        12,
-        4
+        -2,
+        6,
+        2
       ],
       "reviewLod": "street"
     },
     {
       "name": "whole-elmina-closeup",
       "position": [
-        135,
-        90,
-        165
+        112,
+        72,
+        132
       ],
       "lookAt": [
-        0,
-        12,
-        4
+        -2,
+        6,
+        2
       ],
       "reviewLod": "closeup"
     }
   ],
   "mediumFiContext": {
-    "groundY": -12,
+    "groundY": 1.8,
     "scale": 2,
     "neighborStyle": "molen.worldgen.catalog.english_terrace"
   },
   "camera": {
     "position": [
-      135,
-      90,
-      165
+      112,
+      72,
+      132
     ],
     "lookAt": [
-      0,
-      12,
-      4
+      -2,
+      6,
+      2
     ]
   },
   "qaCameraOverrides": {
     "entrance-bridge-and-battered-walls": {
       "position": [
-        -97.2,
-        34.8,
-        104.4
+        -30,
+        18,
+        66
       ],
       "lookAt": [
-        -25.2,
-        11.8,
-        27
+        0,
+        9,
+        20
       ]
     },
     "sea-battery-and-watch-towers": {
       "position": [
-        107.10000000000001,
-        44.8,
-        70.2
+        118,
+        34,
+        62
       ],
       "lookAt": [
-        30.6,
-        11.8,
-        0.9
+        52,
+        9,
+        2
       ]
     },
     "open-courts-and-governor-roofs": {
       "position": [
-        64.8,
-        117.8,
-        57.6
+        52,
+        72,
+        74
       ],
       "lookAt": [
-        -6.3,
-        10.8,
+        -4,
+        8,
         0
       ]
     },
     "former-church-brick-pilasters": {
       "position": [
-        7.2,
-        13.8,
-        18
+        14,
+        9.5,
+        3.5
       ],
       "lookAt": [
-        -6.3,
-        11.8,
-        7.2
+        34,
+        8,
+        1.2
       ]
     },
     "upper-governor-loggia": {
       "position": [
-        -64.8,
-        37.8,
-        -78.3
+        -40,
+        18,
+        58
       ],
       "lookAt": [
-        -31.5,
-        24.8,
-        -23.400000000000002
+        -10,
+        12,
+        16
       ]
     },
     "small-courtyard-openings": {
       "position": [
-        -28.8,
-        8.8,
-        12.6
+        -46,
+        26,
+        -22
       ],
       "lookAt": [
-        -18.900000000000002,
-        7.8,
-        12.6
+        -28,
+        6,
+        6
       ]
     }
   }

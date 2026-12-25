@@ -7,79 +7,90 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 12.4653083,
-    "latitude": 41.8366833
+    "longitude": 12.4653215,
+    "latitude": 41.8367058
   },
   "sourceFacts": {
     "inaugurated": 1940,
     "rowsOfArches": 6,
     "archesPerRow": 9,
     "squareBaseWidthMeters": 51.6,
-    "publishedTotalHeightMeters": 68
+    "publishedTotalHeightMeters": 68,
+    "statuesInGroundArches": 28
   },
-  "visualBrief": "Four equal pale travertine elevations. Six rows of nine recessed arches on each face. Raised podium and broad opposing ceremonial stairs.",
+  "visualBrief": "A white stone block with four equal sides and six rows of nine deep round arches. Dark arched windows stand behind the open galleries, and sky shows through the corner bays. A tall plain attic carries a three-line inscription. Twenty-eight marble figures stand in the ground arches. The block rises from five steps on a broad podium, with stairs on two sides, four horse groups at the corners and a long stair down to the lower square.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The principal draft axis faces the EUR civic approach toward the east-southeast.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z faces Viale della Civiltà del Lavoro, east-southeast.",
+    "origin": "Centre of the mapped tower, at the paving of the podium"
   },
   "referencePages": [
     "https://turismoroma.it/en/node/1269",
     "https://www.turismoroma.it/en/node/18586",
-    "https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana",
-    "https://www.comunidad.madrid/en/sites/default/files/aud/cultura/matter_hoja_de_sala_single_eng.pdf#page=10",
-    "https://whc.unesco.org/en/list/091/maps/",
-    "https://whc.unesco.org/en/list/1708/maps/",
-    "https://en.wikipedia.org/wiki/Palazzo_della_Civilt%C3%A0_Italiana",
-    "https://whc.unesco.org/en/list/091/maps/"
+    "https://www.openstreetmap.org/relation/1559654"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural model from the mapped outline and stairs, open photographs and published dimensions. Sources: reference-rights/open-review.md.",
   "limitations": [
-    "The 68 m figure describes the complete composition. Published height readings vary by base datum. Shell height and ceremonial podium are separately modeled from the visible proportions.",
-    "Survey the finished floor and the opposite stairs before choosing a terrain datum. The crown has an unlettered stone fascia."
+    "Row heights come from two open photographs fitted to the mapped plan.",
+    "The marble figures and the horse groups are simplified; the poses do not follow the single statues.",
+    "The rooms inside the podium are shown only by their row of low windows."
   ],
   "qaCameras": [
     {
-      "name": "civic plaza and arcades",
+      "name": "podium-corner",
       "position": [
-        95,
-        88,
-        123
+        92,
+        24,
+        128
       ],
       "lookAt": [
         0,
-        32,
+        23,
         0
       ],
-      "fov": 40
+      "fov": 42
     },
     {
-      "name": "opposite stair and facades",
+      "name": "long-stair",
       "position": [
-        -97,
-        73,
-        -110
+        -34,
+        -9,
+        -168
       ],
       "lookAt": [
         0,
-        32,
-        0
+        20,
+        -10
       ],
-      "fov": 43
+      "fov": 42
     },
     {
-      "name": "recessed travertine arches",
+      "name": "figures-and-galleries",
       "position": [
+        -30,
+        4,
+        56
+      ],
+      "lookAt": [
+        -6,
+        11,
+        22
+      ],
+      "fov": 52
+    },
+    {
+      "name": "inscription",
+      "position": [
+        34,
         40,
-        17,
-        80
+        92
       ],
       "lookAt": [
-        0,
-        27,
-        7
+        4,
+        48,
+        25
       ],
-      "fov": 46
+      "fov": 34
     }
   ],
   "runtimeLodOverlay": {
@@ -110,9 +121,54 @@
             "roughness": 0.9,
             "metallic": 0
           },
+          "marble": {
+            "localRef": "palette:#ffffff",
+            "name": "carved statue stone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
           "recess": {
             "localRef": "palette:#ffffff",
-            "name": "shadowed loggia interior",
+            "name": "dark arched windows behind the loggias",
+            "slot": "window",
+            "roughness": 0.9,
+            "metallic": 0
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 0.6,
+        "surfaces": {
+          "wall": {
+            "graph": "stone_limestone",
+            "slot": "wall",
+            "roughness": 0.89,
+            "metallic": 0
+          },
+          "white": {
+            "graph": "stone_limestone",
+            "slot": "trim",
+            "roughness": 0.79,
+            "metallic": 0
+          },
+          "step": {
+            "graph": "stone_ashlar",
+            "slot": "foundation",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "marble": {
+            "localRef": "palette:#ffffff",
+            "name": "carved statue stone",
+            "slot": "trim",
+            "roughness": 0.82,
+            "metallic": 0
+          },
+          "recess": {
+            "localRef": "palette:#ffffff",
+            "name": "dark arched windows behind the loggias",
             "slot": "window",
             "roughness": 0.9,
             "metallic": 0
@@ -122,20 +178,20 @@
     }
   },
   "size": [
-    74,
-    54.79999923706055,
-    88.77999877929688
+    85.93500137329102,
+    79.66999816894531,
+    161.00000381469727
   ],
   "actualBounds": {
     "min": [
-      -37,
-      0,
-      -44.38999938964844
+      -43,
+      -20,
+      -102.80000305175781
     ],
     "max": [
-      37,
-      54.79999923706055,
-      44.38999938964844
+      42.935001373291016,
+      59.66999816894531,
+      58.20000076293945
     ]
   },
   "sharedSurfaces": [
@@ -156,10 +212,14 @@
     }
   ],
   "mesh": {
-    "triangles": 10548,
-    "vertices": 21072,
-    "materials": 4,
-    "bytes": 887948,
-    "sha256": "sha256:37d45c937c2e6a6b4472523daf4380580a28b7b5fe48a5c8ce8b8b5f9a1c6e22"
+    "triangles": 33860,
+    "vertices": 66664,
+    "materials": 5,
+    "bytes": 2809400,
+    "sha256": "sha256:b4b22be59ccb9fa04f7cfa358494bb2adf829607a75e0a26c0afc8507efc2795"
+  },
+  "mediumFiContext": {
+    "groundY": -2.64,
+    "scale": 1
   }
 }

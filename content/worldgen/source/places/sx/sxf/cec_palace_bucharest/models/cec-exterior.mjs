@@ -112,6 +112,16 @@ function facades(out, L) {
   if (L > 0) course(out, 'ornament', Y.string - 0.35, Y.string + 0.3, 0.26, pale, L > 1);
   if (L > 1) course(out, 'ornament', Y.frieze - 0.02, Y.frieze + 0.14, 0.3, pale);
   course(out, 'ornament', Y.cornice, Y.deck, L > 0 ? 0.62 : 0.3, pale, L > 0, L > 0);
+  if (L > 0) {
+    // Coping and inner side of the parapet over the roof.
+    const R = L > 1 ? ringAt(-0.3) : outer, top = L > 1 ? Y.rail : Y.rail - 0.15;
+    outer.forEach((a, i) => {
+      if (portalEdge(i)) return;
+      const k = (i + 1) % outer.length, b = outer[k], A = R[i], B = R[k];
+      if (L > 1) quad4(out, 'ornament', [a[0], top, a[1]], [b[0], top, b[1]], [B[0], top, B[1]], [A[0], top, A[1]], pale);
+      quad4(out, 'stone', [B[0], Y.deck, B[1]], [A[0], Y.deck, A[1]], [A[0], top, A[1]], [B[0], top, B[1]], stone);
+    });
+  }
   if (L > 1) {
     course(out, 'ornament', Y.rail - 0.18, Y.rail, 0.1, pale, false);
     for (const [i, list] of Object.entries(bays)) for (const [u0, u1, count] of list) if (count > 1) {
@@ -126,7 +136,8 @@ function facades(out, L) {
 
 function mainRoof(out, L) {
   // Flat deck over the block without the portal, whose arch stays open to the front.
-  const plan = outer.filter((_, i) => i < 7 || i > 12);
+  // At the far level it also covers the cornice, which has no top of its own there.
+  const plan = (L > 0 ? outer : ringAt(0.3)).filter((_, i) => i < 7 || i > 12);
   for (const t of ShapeUtils.triangulateShape(plan.map(([x, z]) => new Vector2(x, z)), [])) {
     const [a, b, c] = t.map((i) => [plan[i][0], Y.deck + 0.02, plan[i][1]]);
     const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]) > 0;
@@ -172,19 +183,23 @@ const chamfered = (w, c) => [[-c, w], [c, w], [w, c], [w, -c], [c, -w], [-c, -w]
 function pavilion(out, cx, cz, faces, L) {
   const w = 3.86, P = square(w), c = [cx, cz];
   prism(out, 'stone', c, P, [[Y.deck, 1], [L === 0 ? 18.2 : 17.55, 1]], stone, false);
-  prism(out, 'ornament', c, P, L === 0 ? [[17.55, 1.1], [18.25, 1.1]] : [[17.55, 1], [17.75, 1.09], [18.25, 1.12]], pale, L > 0);
+  prism(out, 'ornament', c, P, L === 0 ? [[17.55, 1.1], [18.25, 1.04]] : [[17.55, 1], [17.75, 1.09], [18.25, 1.12]], pale, L > 0);
   // Pediments over the outer fronts.
   for (const [i, half] of faces) {
     const F = wallFace(outer[i], outer[(i + 1) % outer.length]);
     const m = i === 18 ? 26 : F.length / 2, d = 0.45, top = 16.6, y0 = Y.deck;
     const a = F.P(m - half, y0, d), b = F.P(m + half, y0, d), t = F.P(m, top, d), back = (q) => { const n = normalOf(F); return [q[0] - n[0] * 1.6, q[1], q[2] - n[1] * 1.6]; };
     tri(out, 'ornament', a, b, t, L > 0 ? shade : pale);
+    if (L === 0) tri(out, 'ornament', b, a, t, pale);
     if (L > 0) { quad4(out, 'roof', b, back(b), back(t), t, wing); quad4(out, 'roof', back(a), a, t, back(t), wing); }
     if (L > 0) {
       const e = 0.42, o = d + 0.28;
       const rake = (u0, u1, yA, yB) => {
         const q = [F.P(u0, yA - e, o), F.P(u1, yB - e, o), F.P(u1, yB, o), F.P(u0, yA, o)], r = [F.P(u0, yA - e, d), F.P(u1, yB - e, d), F.P(u1, yB, d - 0.1), F.P(u0, yA, d - 0.1)];
         quad4(out, 'ornament', ...q, pale); quad4(out, 'ornament', q[3], q[2], r[2], r[3], pale); quad4(out, 'ornament', r[0], r[1], q[1], q[0], pale);
+        // Its back over the roof behind and the end at the eaves.
+        quad4(out, 'ornament', r[1], r[0], r[3], r[2], pale);
+        if (L > 1) quad4(out, 'ornament', ...(u0 < m ? [r[0], q[0], q[3], r[3]] : [q[1], r[1], r[2], q[2]]), pale);
       };
       rake(m - half - 0.25, m, y0 + 0.36, top + 0.42); rake(m, m + half + 0.25, top + 0.42, y0 + 0.36);
       if (L > 1) {
@@ -217,6 +232,11 @@ function roundHall(out, cx, cz, L) {
   for (let k = 0; k < m; k++) {
     const a = (2 * Math.PI * k) / m, h = Math.PI / m;
     wallAt(a, 0.035, 17, 22.6, R + 0.2, 'ornament', pale);
+    // Sides of the pilaster strip, back to the wall.
+    for (const s of [-1, 1]) {
+      const q = (r, y) => [cx + r * Math.sin(a + s * 0.035), y, cz + r * Math.cos(a + s * 0.035)], [i, o] = s < 0 ? [R - 0.1, R + 0.2] : [R + 0.2, R - 0.1];
+      quad4(out, 'ornament', q(i, 17), q(o, 17), q(o, 22.6), q(i, 22.6), pale);
+    }
     if (k % 2) for (const s of [-0.04, 0.04]) wallAt(a + h + s, 0.028, 19.7, 21.5, R + 0.12, 'glass', pane);
   }
 }
@@ -292,7 +312,7 @@ function portal(out, L) {
     else lathe(out, 'ornament', [urn[0], urn[2]], [[18.6, 0.45, 0.45], [18.9, 0.3, 0.3], [19.3, 0.8, 0.8], [19.9, 0.72, 0.72], [20.2, 0.35, 0.35], [20.7, 0.42, 0.42], [21.3, 0.05, 0.05]], L === 1 ? 6 : 10, shade, { capTop: false });
     for (const u of [5.12, 6.73]) {
       const at = [AX + s * u, 6.6], n = [4, 8, 12, 18][L];
-      if (L === 0) { block('ornament', [s * u - 0.45, s * u + 0.45], 4.8, 13.9, 6.15, 7.05, pale); continue; }
+      if (L === 0) { prism(out, 'ornament', at, square(0.45), [[4.8, 1], [13.9, 1]], pale, false); continue; }
       lathe(out, 'ornament', at, [[4.8, 0.66, 0.66], [5.15, 0.64, 0.64], [5.3, 0.54, 0.54], [7.9, 0.53, 0.53]], n, pale, { capTop: false });
       lathe(out, 'ornament', at, [[7.9, 0.5, 0.5], [12.75, 0.43, 0.43]], n, stone, { capTop: false });
       lathe(out, 'ornament', at, [[12.75, 0.5, 0.5], [13.2, 0.6, 0.6], [13.7, 0.78, 0.78]], n, shade, { capTop: false });
@@ -305,8 +325,10 @@ function portal(out, L) {
       const q = [p(s * r, y0, zWall), p(s * 3.7, y0, zNiche), p(s * 3.7, y1, zNiche), p(s * r, y1, zWall)];
       quad4(out, 'stone', ...(s < 0 ? q : [q[1], q[0], q[3], q[2]]), col);
     }
-    const q = [p(s * r, 13.9, zFront + 0.15), p(s * r, 13.9, zWall), p(s * r, spring, zWall), p(s * r, spring, zFront + 0.15)];
-    quad4(out, 'stone', ...(s < 0 ? q : [q[1], q[0], q[3], q[2]]), pale);
+    for (const [y0, y1, z] of L < 2 ? [[13.9, spring, zFront + 0.15]] : [[13.9, 15.65, zFront], [15.65, spring, zFront + 0.15]]) {
+      const q = [p(s * r, y0, z), p(s * r, y0, zWall), p(s * r, y1, zWall), p(s * r, y1, z)];
+      quad4(out, 'stone', ...(s < 0 ? q : [q[1], q[0], q[3], q[2]]), pale);
+    }
     face('stone', ...span(r, R - 0.2), 15.65, spring, zFront + 0.15, pale);
   });
   // Arch: plain archivolt, moulded outer ring, coffered soffit, barrel roof behind.
@@ -322,7 +344,10 @@ function portal(out, L) {
     if (L < 2) soffit(r, za, 3.7, zNiche, shade);
     else { soffit(r, za, 4.2, 6.3, pale); soffit(4.2, 6.3, 3.95, 5.2, k % 2 ? carve : pale); soffit(3.95, 5.2, 3.7, zNiche, k % 2 ? shade : pale); }
     quad4(out, 'ornament', arc(R, k + 1, za - 0.5), arc(R, k, za - 0.5), arc(R, k, L === 0 ? za : zb), arc(R, k + 1, L === 0 ? za : zb), pale);
-    quad4(out, 'roof', arc(R - 0.12, k + 1, -7.6), arc(R - 0.12, k, -7.6), arc(R - 0.12, k, za - 0.5), arc(R - 0.12, k + 1, za - 0.5), wing);
+    if (L > 1) quad4(out, 'ornament', arc(R - 0.12, k + 1, za - 0.5), arc(R - 0.12, k, za - 0.5), arc(R, k, za - 0.5), arc(R, k + 1, za - 0.5), pale);
+    // The far levels carry the barrel at the height of the arch, without the step between them.
+    const roofR = L > 1 ? R - 0.12 : R;
+    quad4(out, 'roof', arc(roofR, k + 1, -7.6), arc(roofR, k, -7.6), arc(roofR, k, za - 0.5), arc(roofR, k + 1, za - 0.5), wing);
     tri(out, 'ornament', p(0, spring, zNiche), arc(3.7, k + 1, zNiche), arc(3.7, k, zNiche), L > 1 && k % 2 ? relief : shade);
   }
   for (const s of [-1, 1]) {

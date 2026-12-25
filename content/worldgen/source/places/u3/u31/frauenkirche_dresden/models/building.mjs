@@ -394,12 +394,16 @@ function plinth(out, detail) {
       half = F0.length / 2;
     const F = { P: (u, y, d) => F0.P(u + half, y, d) };
     const north = a[1] < -19 && b[1] < -19;
+    // Hardly any old block went into the ground storey of the south front and its two corners.
+    const renewed = a[1] > 11 && b[1] > 11;
+    // The west door kept its old frame and many blocks around it.
+    const west = a[0] < -19 && b[0] < -19 && k.type === 'front';
     const color = k.old || north ? OLD : STONE,
       trim = k.old ? OLD_TRIM : PALE;
     const free = half > 1.9;
     if (!free || k.type === 'plain') {
       flat(out, 'stone', F, -half, half, -1.4, PLINTH, 0, color);
-      if (half > 0.8) stones(out, F, [0.15 - half, half - 0.15], [0.4, PLINTH - 0.9], 0, k.old ? 7 : 5, detail, color === OLD ? SHADE : OLD);
+      if (half > 0.8) stones(out, F, [0.15 - half, half - 0.15], [0.4, PLINTH - 0.9], 0, k.old ? 7 : renewed ? 1 : 5, detail, color === OLD ? SHADE : OLD);
       return;
     }
     const hole = k.door ? outline(0, 1.15, 0.45, 6.6, 0) : k.type === 'narrow' ? outline(0, 0.7, 3.4, 6.3, 0) : outline(0, 1.3, 3.4, 6.3, 0);
@@ -418,20 +422,20 @@ function plinth(out, detail) {
         for (const s of SIDES) for (const y of [0.9, 2.9]) flat(out, 'glass', F, s * 0.6 - 0.38, s * 0.6 + 0.38, y, y + 1.6, -0.63, LOUVRE);
         for (const u of [-0.55, 0, 0.55]) flat(out, 'glass', F, u - 0.04, u + 0.04, 4.95, 6.6, -0.62, BAR);
       }
-      surround(out, F, hole, outline(0, 1.6, 0.45, 7.05, 0), 0.16, trim, detail);
+      surround(out, F, hole, outline(0, 1.6, 0.45, 7.05, 0), 0.16, west ? OLD : trim, detail);
       // Two steps before the door, and a hood over it on the four fronts.
       fbox(out, 'trim', F, -2.3, 2.3, -1.2, 0.22, 0, 1.5, SHADE);
       fbox(out, 'trim', F, -1.9, 1.9, 0.22, 0.45, 0, 0.9, SHADE);
       if (k.type === 'front') {
         const arc = [0.8, 0.4, 0, -0.4, -0.8].map((t) => [2.3 * t, PLINTH - 0.25 + 1.15 * (1 - t * t)]);
-        prism(out, 'trim', F, [[-2.3, PLINTH - 0.25], [2.3, PLINTH - 0.25], ...arc], -0.4, 0.75, PALE);
+        prism(out, 'trim', F, [[-2.3, PLINTH - 0.25], [2.3, PLINTH - 0.25], ...arc], -0.4, 0.75, west ? OLD_TRIM : PALE);
       }
     } else {
       glazed(out, F, hole, 0.5, detail, [3, 3]);
       surround(out, F, hole, outline(0, (k.type === 'narrow' ? 0.7 : 1.3) + 0.35, 3.4, 6.7, 0), 0.14, trim, detail);
     }
     for (const s of SIDES)
-      stones(out, F, s > 0 ? [2.45, half - 0.1] : [0.1 - half, -2.45], [0.4, PLINTH - 0.9], 0, north ? 12 : k.old ? 5 : 9, detail, color === OLD ? STONE : OLD);
+      stones(out, F, s > 0 ? [2.45, half - 0.1] : [0.1 - half, -2.45], [0.4, PLINTH - 0.9], 0, north || west ? 14 : k.old ? 5 : renewed ? 1 : 9, detail, color === OLD ? STONE : OLD);
   });
 }
 

@@ -4,7 +4,7 @@
   "inputHash": "sha256:8082f8e60d58e1fed5f06841228f82097d9ffba01fe340a5a9642b9dffcc1b5a",
   "sourceHash": "sha256:017a0c8f3ae087c2fd368752b6c07479cc9b17e6e527dadd9bb31d0854a00760",
   "runtimeHash": "sha256:ac54dc345f1bd3a89185227b26db8e4735382bbe0cb6d473ace23f67167284c7",
-  "placementHash": "sha256:b7a15538287042e9a9bd2d01d15b5595d6af2a7b2daf4229c0c7edac2a4bc710",
+  "placementHash": "sha256:512ac3e3aff4efc05b258f3460c27a245ef8b590c45da4ff8c66c721d268b7e9",
   "entry": {
     "id": "tower.of.hercules",
     "title": "Tower of Hercules",
@@ -14,8 +14,8 @@
       43.385941653
     ],
     "heading": 2.113013854843793,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 54.4,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q245151",
@@ -25,23 +25,25 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/255916025#map=20/43.38594/-8.40652",
-    "note": "+Y up; +Z is the modeled broad landing and entrance-facing elevation, directed northeast (about 59 degrees true); +X faces northwest. The offset staircase/lightning cylinder lies on the west side of the lantern (OSM building:part way 255916059 maps it about 3.6 m west-southwest of the shaft centre). Other podium accesses are outside this single-landing reconstruction. Signed quadrant follows the OSM-mapped access steps (ways 255916056 and 255916058, bearings 56-65 degrees) and plaque directions, not a surveyed entrance azimuth. The square map envelope remains 12.7 m versus the published 11.75 m core; no XY stretch. Platform radius, parapet, minor openings, upper-stage allocation and fittings are photo-proportioned. Host terrain-contact Y=0 is a viewer convention, not the 57 m hill elevation or a surveyed tide/vertical datum. Excavated visitor annex, inscription edicule, other podium accesses, interiors and entire park are not included. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "+Y up; +Z is the modeled broad landing and entrance-facing elevation, directed northeast (about 59 degrees true); +X faces northwest. The offset staircase/lightning cylinder lies on the west side of the lantern (OSM building:part way 255916059 maps it about 3.6 m west-southwest of the shaft centre). Other podium accesses are outside this single-landing reconstruction. Signed quadrant follows the OSM-mapped access steps (ways 255916056 and 255916058, bearings 56-65 degrees) and plaque directions, not a surveyed entrance azimuth. The square map envelope remains 12.7 m versus the published 11.75 m core; no XY stretch. Platform radius, parapet, minor openings, upper-stage allocation and fittings are photo-proportioned. Height: the foot of the platform stands at 54.4 m, so that its top, 2.6 m higher, is at 57.0 m, the height that Spain's bare-ground model MDT05 (CC BY 4.0 scne.es) shows on the platform and that the city of A Coruña publishes for the base of the tower. The elevation data of the viewer cut the hill off at about 40 m; two site grades of 25 December 2026 restore it after MDT05. Excavated visitor annex, inscription edicule, other podium accesses, interiors and entire park are not included. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "tower.of.hercules",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "tower.of.hercules",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 121.1,
-    "baseElevation": 40.47,
-    "groundAtAnchor": 40.47,
-    "siteGrades": [],
+    "baseElevation": 54.4,
+    "groundAtAnchor": 54.5,
+    "siteGrades": [
+      "Tower of Hercules, ground at the foot of the platform"
+    ],
     "planM2": 802,
     "footprint": {
       "mappedIdentity": null,
@@ -133,25 +135,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 0.52,
-      "gapP95": 1,
-      "gapMax": 1.04,
-      "zeroMin": -0.51,
-      "zeroP50": 0.52,
-      "zeroMax": 1.04,
-      "floatingRimShare": 0.57
+      "gapP50": -0.1,
+      "gapP95": -0.1,
+      "gapMax": -0.06,
+      "zeroMin": -0.1,
+      "zeroP50": -0.1,
+      "zeroMax": -0.06,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 40.09,
-      "groundAtAnchor": 40.09,
-      "gapP50": 0.47,
-      "gapMax": 1.33,
-      "zeroMin": -0.76,
-      "zeroP50": 0.47,
-      "zeroMax": 1.33,
-      "floatingRimShare": 0.54
+      "baseElevation": 54.4,
+      "groundAtAnchor": 54.5,
+      "gapP50": -0.1,
+      "gapMax": -0.06,
+      "zeroMin": -0.1,
+      "zeroP50": -0.1,
+      "zeroMax": -0.06,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped tower, way/255916025, with its thirteen stages and parts, the round platform way/255916027 (1,131 m2) with its raised part relation/12684902 and the small mapped part way/792221766 at its southern edge now go. The two mapped buildings to the north and south-east and the mapped stairs in the north-east stay. The shaft lies exactly on the map (centers 0.2 m apart). The platform of the model is smaller than the mapped one: its edge lies about 2.5 to 3 m further in all round, so the overlap is 0.71 and a ring of grass shows where the real platform is. Pending because the platform has a flat base at 40.47 m without a foundation, and the hill falls to the west: the edge floats 0.27 to 0.80 m on the north and north-east, where the entrance steps are, and up to 1.04 m on the north-west and west; 57% of the rim is more than 0.4 m up (up to 1.33 m on the regional terrain). In the south-east it lies up to 0.51 m in the ground. A foundation of about 1.6 m under the platform would mend it."
+  "notes": "The tower stands at a fixed 54.4 m above the sea on two new site grades after the 5 m ground model of the Spanish mapping agency: 57 m on the round platform, 53 to 54 m at its edge, and the hill down to the shore. Before, both terrains had only a low swell of about 40 m here, the platform hung 0.5 m over more than half of its edge (up to 1.0 m, 1.3 m on the regional terrain) and the tower stood 14 m too low. Now the foot stands 0.06 to 0.10 m in the ground all round on both terrains and nothing floats. The mapped tower, its platform (way/255916027) and the small mapped parts on it, 18 in all, go near and far. Model and outline overlap by 0.71, because the model has the round platform and the mapped set also counts steps and walls outside it. In the pictures of the viewer the tower sits on the hilltop; the plain mapped houses close by, one of them a red three-storey block, are annexes the model does not claim. Paths on the slopes moved with the ground, from 8 m down to 19 m up."
 }

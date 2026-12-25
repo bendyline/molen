@@ -220,6 +220,16 @@ function skin(out, wall, detail) {
         tri(out, 'brick', d, c, b, color);
       }
     }
+  // Where the folds start or end off the line of the wall, a cheek reaches back past the next wall.
+  if (wave)
+    for (const i of [0, cols - 1])
+      for (let j = 0; j < rows; j++) {
+        const { p, n } = line.at(S(i));
+        const [low, high] = [Yv(i, j), Yv(i, j + 1)];
+        const cheek = (y) => [p[0] - n[0] * 2, y, p[1] - n[1] * 2];
+        const q = [cheek(low), point(S(i), low), point(S(i), high), cheek(high)];
+        quad4(out, 'brick', ...(i ? q : q.reverse()), pick(tints.brick, i, j));
+      }
   if (wall.under)
     for (let i = 0; i + 1 < cols; i++) {
       const a = point(S(i), foot(S(i))),
@@ -232,9 +242,33 @@ function skin(out, wall, detail) {
       tri(out, 'brick', a, b, c, tints.soffit);
       tri(out, 'brick', a, c, d, tints.soffit);
     }
+  /** The point of the drawn faces at a place on the wall. */
+  const surface = (s, y) => {
+    const along = Math.max(0, Math.min(cols - 1.001, (s / line.length) * (cols - 1)));
+    const i = Math.floor(along),
+      u = along - i;
+    const low = Yv(i, 0) * (1 - u) + Yv(i + 1, 0) * u,
+      high = Yv(i, rows) * (1 - u) + Yv(i + 1, rows) * u;
+    const up = Math.max(0, Math.min(rows - 0.001, ((y - low) / (high - low)) * rows));
+    const j = Math.floor(up),
+      v = up - j;
+    const [a, b, c, d] = [
+      [i, j],
+      [i + 1, j],
+      [i + 1, j + 1],
+      [i, j + 1],
+    ].map(([k, l]) => point(S(k), Yv(k, l)));
+    const mix = (from, p, t, q, w) => from.map((x, k) => x + (p[k] - x) * t + (q[k] - x) * w);
+    if (!wave || (i + j) % 2)
+      return v > u
+        ? a.map((x, k) => x + (d[k] - x) * v + (c[k] - d[k]) * u)
+        : a.map((x, k) => x + (b[k] - x) * u + (c[k] - b[k]) * v);
+    return u + v < 1 ? mix(a, b, u, d, v) : mix(c, d, 1 - u, b, 1 - v);
+  };
   return {
     line,
     point,
+    surface,
     edge: (y) => Array.from({ length: cols }, (_, i) => point(S(i), Math.min(y, head(S(i))))),
   };
 }
@@ -247,7 +281,7 @@ function windowBox(out, p, n, y, w, h, depth, turn, detail, color) {
   const at = (u, v, d) => [p[0] + f[0] * d + r[0] * u, y + v, p[1] + f[1] * d + r[1] * u];
   const a = w / 2,
     b = h / 2;
-  if (detail === 0) {
+  if (detail === 0 || depth === 0.05) {
     quad4(out, 'glazing', at(-a, -b, depth), at(a, -b, depth), at(a, b, depth), at(-a, b, depth), color);
     return;
   }
@@ -255,7 +289,8 @@ function windowBox(out, p, n, y, w, h, depth, turn, detail, color) {
   const back = [at(-a, -b, -0.9), at(a, -b, -0.9), at(a, b, -0.9), at(-a, b, -0.9)];
   if (detail === 1) quad4(out, 'glazing', ...front, color);
   else quad4(out, 'glazingFrame', ...front, tints.frame);
-  for (let i = 0; i < 4; i++) {
+  // The first side is the underside: the district level does without it.
+  for (let i = detail === 1 ? 1 : 0; i < 4; i++) {
     const j = (i + 1) % 4;
     quad4(out, 'glazingFrame', back[i], back[j], front[j], front[i], tints.frame);
   }
@@ -272,7 +307,11 @@ function windowBox(out, p, n, y, w, h, depth, turn, detail, color) {
   );
 }
 /** Windows of a skin: `rows` are storey numbers, `count` windows spread over the wall. */
-function windows(out, made, { rows, count, from = 0, to = 1, loose = 0, size = 2.15, limit }, detail) {
+function windows(out, made, spec, detail) {
+  const { rows, from = 0, to = 1, loose = 0, limit } = spec;
+  // The skyline level shows two larger windows for three, so its triangles last for the parapets' backs.
+  const count = detail ? spec.count : Math.ceil((spec.count * 2) / 3);
+  const size = (spec.size ?? 2.15) * (detail ? 1 : 1.2);
   const { line, point } = made;
   for (const k of rows)
     for (let i = 0; i < count; i++) {
@@ -283,6 +322,22 @@ function windows(out, made, { rows, count, from = 0, to = 1, loose = 0, size = 2
       const { n } = line.at(s);
       const q = point(s, y);
       const high = k < 4 ? size * 1.12 : size;
+      if (detail === 0) {
+        // From afar the panes lie on the wall as drawn; free in the air each would need a back.
+        const corners = [
+          [1, -1],
+          [-1, -1],
+          [-1, 1],
+          [1, 1],
+        ].map(([u, v]) => {
+          const p = made.surface(s + (u * size) / 2, y + (v * high) / 2);
+          return [p[0] + n[0] * 0.12, p[1], p[2] + n[1] * 0.12];
+        });
+        const color = pick(tints.pane, i, k);
+        tri(out, 'glazing', corners[0], corners[1], corners[2], color);
+        tri(out, 'glazing', corners[0], corners[2], corners[3], color);
+        continue;
+      }
       // On the folds the box has to clear the wall at its corners too.
       const out4 = loose
         ? Math.max(
@@ -301,7 +356,8 @@ function windows(out, made, { rows, count, from = 0, to = 1, loose = 0, size = 2
         y,
         size,
         high,
-        loose ? out4 + 0.42 : 0.3,
+        // Up to the district level the panes of the flat walls lie on the brick, without a box.
+        loose ? out4 + 0.42 : detail < 2 ? 0.05 : 0.3,
         loose ? 0.34 * Math.sin(i * 3.3 + k * 2.1) : 0,
         detail,
         pick(tints.pane, i, k),
@@ -504,6 +560,20 @@ function shard(out, sides, close, floor, roof, detail) {
     const m = skin(out, { path, foot: () => floor, head, push, wave: Boolean(push) }, detail);
     for (const w of [spec ?? []].flat()) windows(out, m, { ...w, limit: head }, detail);
     ring.push(...flat(m.edge(roof)).slice(i ? 1 : 0));
+    // A strip of brick at the foot of the folded parapet, on the roof side: faces that lie mostly
+    // under the roof get no back of their own.
+    if (push && detail === 2) {
+      const n = Math.ceil(m.line.length / 1.25);
+      const on = (k, y) => m.surface((m.line.length * k) / n, y);
+      for (let k = 0; k < n; k++) {
+        if (head((m.line.length * k) / n) < roof + 1 || head((m.line.length * (k + 1)) / n) < roof + 1) continue;
+        const [a, b] = [on(k, roof - 0.1), on(k + 1, roof - 0.1)].map((q, j) => {
+          const { n: out2 } = m.line.at((m.line.length * (k + j)) / n);
+          return [q[0] - out2[0] * 0.15, q[1], q[2] - out2[1] * 0.15];
+        });
+        quad4(out, 'brick', b, on(k + 1, roof + 0.7), on(k, roof + 0.7), a, pick(tints.brick, k, 1));
+      }
+    }
   });
   cap(out, [...ring, ...close], roof);
 }
@@ -578,6 +648,8 @@ function laneGlass(out, detail) {
     glassPlane(out, b, back(b, s), back(c, s), c, Math.min(detail, 1));
     glassPlane(out, back(a, e), a, d, back(d, e), Math.min(detail, 1));
     quad4(out, 'glazingFrame', d, c, back(c, s), back(d, e), tints.bar);
+    // Its rear side over the roof.
+    glassPlane(out, back(b, s), back(a, e), back(d, e), back(c, s), 0);
   });
 }
 function building(out, detail) {
@@ -600,6 +672,8 @@ function building(out, detail) {
   core.forEach((p, i) => {
     glassWall(out, p, core[(i + 1) % core.length], detail ? 20 : 0, 47.6, detail);
   });
+  // In the slit beside the north-west lobe the same glass goes down to the ground.
+  if (detail) glassWall(out, [-11.2, -13.7], [-7.6, -15.93], 0, 20, detail);
   cap(out, core, 47.6);
   box(out, 'roof', [-5.4, 47.5, -7.3], [5.2, 54.3, 5.0], tints.roof);
 
@@ -674,14 +748,15 @@ function building(out, detail) {
     detail,
   );
   windows(out, mid, { rows: [1, 2, 3, 4], count: 6, from: 0.04, to: 0.86, loose: 0.7, size: 2.25 }, detail);
+  // As low as the lowest dip of the wall, so that no slit opens between the two.
   cap(
     out,
     [
-      ...flat(mid.edge(22.6)),
+      ...flat(mid.edge(22)),
       [11, 8],
       [6, -8],
     ],
-    22.6,
+    22,
   );
   goodsLineEntrance(out, detail);
 
@@ -853,7 +928,7 @@ function building(out, detail) {
   laneGlass(out, detail);
   entranceDoors(out, detail);
   goodsLineDeck(out, detail === 0 ? 'skyline' : 'master');
-  groundApproaches(out);
+  if (detail) groundApproaches(out);
 }
 /** Street doors where the campus map puts them. */
 function entranceDoors(out, detail) {

@@ -9,22 +9,22 @@
     "longitude": 27.561564445495605,
     "latitude": 53.91051147774121
   },
-  "visualBrief": "Langbard's pale stepped semicircular theatre on Trinity Hill with a wide granite stair toward the fountain, strong vertical bays, parallel flat terraces and angular stage wings.",
+  "visualBrief": "Pale stepped half-round theatre: a deep square-piered portico with the name in two lines and a bronze group on top, four small porches with statues, two storeys of slim pilasters and tall windows whose cornices step in and out, a windowless ribbed drum above them, and plain rectangular stage wings behind.",
   "size": [
-    110.22379684448242,
-    49.80000019073486,
-    120.33587265014648
+    111.12000274658203,
+    43,
+    131.20000076293945
   ],
   "actualBounds": {
     "min": [
-      -48.11667251586914,
-      -7.800000190734863,
-      -57.1558723449707
+      -48.560001373291016,
+      -6.5,
+      -57.70000076293945
     ],
     "max": [
-      62.10712432861328,
-      42,
-      63.18000030517578
+      62.560001373291016,
+      36.5,
+      73.5
     ]
   },
   "nativeAxes": {
@@ -32,11 +32,19 @@
     "front": "+Z faces southwest toward the public fountain and forecourt",
     "origin": "Retained theatre anchor at 216.2 m above sea level"
   },
-  "sourceFacts": [
-    "The 1939 theatre by Iosif Langbard has a broad stone stair and concentric semicircular volumes toward the southwest entrance.",
-    "The branching rear and transverse podium follow the archived building geometry. Twelve retained owned polygons give the 9, 20, 25, 31, 38 and 42 m heights.",
-    "Restoration sources document pale wall finishes, the flat roof, sculptural accents and the reinstated formal entry."
-  ],
+  "sourceFacts": {
+    "architect": "Iosif Langbard",
+    "built": "1933-1939",
+    "reconstructed": "2006-2009",
+    "mappedPartHeightsMeters": [
+      9,
+      20,
+      25,
+      31,
+      38,
+      42
+    ]
+  },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
   "sharedSurfaces": [
     {
@@ -55,26 +63,16 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.stone_limestone",
-      "slot": "trim",
-      "uv": "repeats"
-    },
-    {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.stone_granite",
       "slot": "foundation",
       "uv": "repeats"
     }
   ],
   "referencePages": [
-    "https://t.me/s/bolshoibelarus?before=29175",
-    "https://www.ais.by/story/1427",
-    "https://www.ais.by/story/673",
-    "https://www.ais.by/story/2412",
-    "https://www.caparol.by/obekty/pamjatniki-arkhitektury/nacionalnyi-akademicheskii-bolshoi-teatr-opery-i-baleta-respubliki-belarus-g-minsk-2008-g",
-    "https://hellominsk.by/attraction/bolshoi-theatre",
-    "https://www.openstreetmap.org/way/25327478",
-    "https://www.openstreetmap.org/way/352529534",
-    "https://www.openstreetmap.org/way/1476605452"
+    "https://commons.wikimedia.org/wiki/File:MinskNationalesOperntheater.jpg",
+    "https://commons.wikimedia.org/wiki/File:Belarus-Minsk-Opera_and_Ballet_Theatre-Reconstruction-1.jpg",
+    "https://ru.wikipedia.org/wiki/Большой_театр_Беларуси",
+    "https://www.openstreetmap.org/way/25327478"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -91,48 +89,67 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior medium-fi model uses the archived site outline and representative bays and artworks.",
-    "Public entry tread dimensions follow the mapped stair footprint and settled terrain. The retained elevation originated at z13 and does not resolve individual treads."
+    "One open photograph shows the finished front. The walls of the crossbar and of the stage wings repeat the bays of the front on the mapped outlines; an open photograph of 2006 shows the same system on the eastern side during the works.",
+    "Heights are scaled from the front photograph and may be wrong by about a metre at the drum. They are lower than the mapped heights: the drum ends 33.6 m above the anchor and the pylons 36.5 m, the map gives 38 and 42 m.",
+    "The stairs start at the portico and are steeper and shorter than the public stairs, because the ground of the map falls evenly here; the lamps beside them are left out.",
+    "The bronze figures are simplified, and the ribs on the sides of the drum are spaced after its front."
   ],
   "qaCameras": [
     {
-      "position": [
-        92,
-        50,
-        154
-      ],
-      "lookAt": [
-        7,
-        15,
-        1
-      ],
-      "fov": 43
-    },
-    {
-      "position": [
-        -89,
-        31,
-        -121
-      ],
-      "lookAt": [
-        6,
-        15,
-        1
-      ],
-      "fov": 43
-    },
-    {
+      "name": "front-from-the-square",
       "position": [
         17,
-        9,
-        91
+        2.4,
+        98
       ],
       "lookAt": [
-        7.8,
-        6,
+        8,
+        12.5,
+        30
+      ],
+      "fov": 48
+    },
+    {
+      "name": "portico-and-bronze-group",
+      "position": [
+        2,
+        3.2,
+        86
+      ],
+      "lookAt": [
+        8,
+        7.4,
+        58
+      ],
+      "fov": 42
+    },
+    {
+      "name": "statue-porch-and-windows",
+      "position": [
+        42,
+        9,
+        70
+      ],
+      "lookAt": [
+        28,
+        9.5,
         38
       ],
-      "fov": 47
+      "fov": 50
+    },
+    {
+      "name": "stage-wings",
+      "position": [
+        -74,
+        42,
+        -104
+      ],
+      "lookAt": [
+        4,
+        9,
+        -12
+      ],
+      "fov": 44
     }
   ],
   "runtimeLodOverlay": {
@@ -146,36 +163,28 @@
         "graph": "plaster_lime",
         "roughness": 0.9
       },
-      "limestone": {
-        "slot": "trim",
-        "graph": "stone_limestone",
-        "roughness": 0.88
-      },
       "granite": {
         "slot": "foundation",
-        "graph": "concrete_plain",
-        "roughness": 0.95
+        "graph": "stone_granite",
+        "roughness": 0.92
       },
-      "zinc": {
+      "sheet": {
         "slot": "roof",
         "graph": "metal_painted",
-        "roughness": 0.85
+        "roughness": 0.75,
+        "metallic": 0.1
+      },
+      "window": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "name": "glass and doors",
+        "roughness": 0.45
       },
       "bronze": {
         "slot": "trim",
         "graph": "metal_painted",
-        "roughness": 0.73
-      },
-      "glass": {
-        "slot": "window",
-        "localRef": "palette:#657573",
-        "roughness": 0.43,
-        "baseColorFactor": [
-          0.55,
-          0.68,
-          0.67,
-          1
-        ]
+        "roughness": 0.62,
+        "metallic": 0.15
       }
     },
     "authoredLevels": {
@@ -187,36 +196,28 @@
             "graph": "plaster_lime",
             "roughness": 0.9
           },
-          "limestone": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.88
-          },
           "granite": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.95
+            "graph": "stone_granite",
+            "roughness": 0.92
           },
-          "zinc": {
+          "sheet": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.85
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "glass and doors",
+            "roughness": 0.45
           },
           "bronze": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#657573",
-            "roughness": 0.43,
-            "baseColorFactor": [
-              0.55,
-              0.68,
-              0.67,
-              1
-            ]
+            "roughness": 0.62,
+            "metallic": 0.15
           }
         },
         "errorMeters": 2.2
@@ -229,36 +230,28 @@
             "graph": "plaster_lime",
             "roughness": 0.9
           },
-          "limestone": {
-            "slot": "trim",
-            "graph": "stone_limestone",
-            "roughness": 0.88
-          },
           "granite": {
             "slot": "foundation",
-            "graph": "concrete_plain",
-            "roughness": 0.95
+            "graph": "stone_granite",
+            "roughness": 0.92
           },
-          "zinc": {
+          "sheet": {
             "slot": "roof",
             "graph": "metal_painted",
-            "roughness": 0.85
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
+          "window": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "name": "glass and doors",
+            "roughness": 0.45
           },
           "bronze": {
             "slot": "trim",
             "graph": "metal_painted",
-            "roughness": 0.73
-          },
-          "glass": {
-            "slot": "window",
-            "localRef": "palette:#657573",
-            "roughness": 0.43,
-            "baseColorFactor": [
-              0.55,
-              0.68,
-              0.67,
-              1
-            ]
+            "roughness": 0.62,
+            "metallic": 0.15
           }
         },
         "errorMeters": 1.2
@@ -269,10 +262,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 12761,
-    "vertices": 25763,
-    "materials": 6,
-    "bytes": 1084336,
-    "sha256": "sha256:aca023124912193785e74ac01631fb650d92b2babc1c1f9ebddfc428adb58792"
+    "triangles": 39750,
+    "vertices": 79402,
+    "materials": 5,
+    "bytes": 3338712,
+    "sha256": "sha256:a6a0cca696d4d5beb14aef78f149de542bbe39f2891ad42635f01cd15906e119"
   }
 }

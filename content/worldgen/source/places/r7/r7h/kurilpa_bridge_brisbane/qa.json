@@ -149,15 +149,15 @@
     "inputHash": "sha256:488462f82a5741a39c5cfc1e73306ae3f72e5a8f512d431d39489da7a85cc548",
     "sourceHash": "sha256:6b1df4200d6ecc61bd24433c88e01bfdb54552f3e46ea12b7ca3a85f0056cc12",
     "runtimeHash": "sha256:3a0dc32600890bdeaaae78fe07042475f2d78bf1682539da2c5e6234d32b8c54",
-    "placementHash": "sha256:bac1c3b1db0742d343b471ef4ad19cfebe321c0aa8b1426b0786957d1189c9cf",
+    "placementHash": "sha256:59581eeb2eb18b77d20993a53ac407e5b5e1dfb1d38acfb93028d865bac504b8",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
     "status": "pending",
     "placementId": "kurilpa.bridge.brisbane",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:7ea7d2404ba3da631db3f132781bd0f2574c512e784641b4f111be7c72a56dc5",
-    "notes": "Position, heading and both ramp ends follow the mapped centreline, and the mapped bridge way is replaced by its exact number. The height is fixed at mean water level. The site needs a ground correction: the lidar gives 11 to 12 m at North Quay and 14 to 15 m at Tank Street, but the open terrain stands at 14 to 31 m there and buries the north approach, and it draws the river at 3.5 to 6 m instead of about 0 m. The south bank fits, 3.4 to 4.6 m in the lidar against about 4.1 m."
+    "reportHash": "sha256:b5095677789fcad810d784f4bb4974075f698c889ce33f2c92667c814558b3b0",
+    "notes": "On the corrected ground both ends of the bridge meet the land on both terrains: at the south ramp the ground lies 0.1 m or more above the lowest part of the ramp, and at Tank Street the pavement at 14.9 m meets the deck end at 15.4 m within the grading of the mapped street. Before, the ground stood up to 16 m above the north ramp and the river at 3.5 to 6.1 m; now nothing of the land covers the deck and the river is level at 2.15 m from the William Jolly Bridge to the Victoria Bridge. The large gaps in the plan are the open spans over the river and the expressway and the raised loop. The plan lies on the mapped centreline with its loop. Still pending for one reason, seen in the World Explorer in daylight on 2026-12-25: the viewer draws the outbound Riverside Expressway and two ramps (OSM ways 8014724, 42747349, 157480213) at about 21.6 m, above the deck, so the roadway covers the footbridge and the masts stand through it. In reality they pass below it at about 10.6 to 11.1 m by satellite laser. The cause is not the placement: the map tiles carry no layer numbers, so the viewer guesses which road is on top. Height entries in the road alignments cannot correct it in the planet release: they reach only the coarse map tiles up to level 13, while near roads come from the level 15 street tiles. Tried in the explorer, such entries changed nothing; with a test change held in memory that let them reach the street tiles, the expressway passed below the deck and the masts stood free. It needs a change of the viewer's code."
   }
 }

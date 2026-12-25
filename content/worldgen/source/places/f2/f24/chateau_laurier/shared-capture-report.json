@@ -1,16 +1,16 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.chateau_laurier",
-  "inputHash": "sha256:d31760aa392d93740e324fff1186a7c7b68415038b4b8a1cbf4f49c9e4b837db",
-  "sourceHash": "sha256:be3a1e56419822c672374d5cb92b91ca784c03431c0d2a3942643b2f7db21da6",
-  "runtimeHash": "sha256:8b0c0ae390daa236ba6a2d5d6980798bf00909c9e133780315a90c9792071efe",
+  "inputHash": "sha256:3bf11b3257d3f365289b643047469e59a0889e02e687de8282a1f13d8f8d8e62",
+  "sourceHash": "sha256:caa60ebe515ffa8ea6f7c53d8d2759da7e3fa7f7fc2c5fe9753bb5f56981c8d9",
+  "runtimeHash": "sha256:024f5a99e468e062f64d8773b9e4489d888c6c7db86958ddb3aa2ddc42f707c4",
   "reviewGroundY": null,
-  "fixtureHash": "sha256:3d4e062a0d69434f9993eeb088d730adfac8f59898924a503c68798bd8cf5ea1",
+  "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "footprintEvidenceHash": "sha256:25603ff279ba3620424f3fab46d4f6821bdeaa80569eba1b2fb753eefd082fda",
   "footprintLabel": "Combined hotel, roof facets, low central halls and entrance porticos; neighboring canal-side structure excluded.",
-  "reflectionMode": "none",
-  "clippingMode": "legacy",
-  "placementHash": "sha256:31cb6fd4ee37ef6f59e0928d8934fd8d492f0a339bbd7e1dd7214a752b5d0865",
+  "reflectionMode": "sky-pmrem",
+  "clippingMode": "bounds",
+  "placementHash": "sha256:c93dd63105905efd82fb9f77dba7617cb20a931d858d72de9cf9e88c6e064a90",
   "materialGraphs": {
     "matgraph:molen.worldgen.material.stone_limestone": {
       "path": "materials/stone_limestone.matgraph.json",
@@ -28,7 +28,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:d916fbbd8cbac31b2e0e21f4c7852c3deff1335c89a32ea08c061ef213d5a7e7",
+      "hash": "sha256:2a3222dcde0860ca315ab6083d296b0b71269de0a67c7ebafa959a59ca623e0b",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -39,49 +39,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -91,15 +83,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:e3f7a4416501f556b6c393d74e850cb4c978ad434c71f15b11867852d4b246f0",
+      "hash": "sha256:0868588a88fd67272a28af898f13ad4a31ff07c23f653f70be84d9cd161fdb84",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -110,49 +106,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -162,15 +150,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:cdfa6de5a8767e4f21826af6f370d3f71d8386873096d1abfec2fe19a0d336d8",
+      "hash": "sha256:6458cb350f350b525bacf31f8d766404b41c9b53bdcb52fdb1d76a281d850c8d",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -181,49 +173,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -233,15 +217,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:d85c4be3aed1a7fc474d65b737ea2521ac34a97cf9a06ecc334820c85529f1e3",
+      "hash": "sha256:bdf3bcff457ed95f5a6dba9f8fe3b8b930792210dd614c3de41cc8d01990f27f",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -252,49 +240,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -304,15 +284,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/front.png",
-      "hash": "sha256:bc6b9c9de8455449e3c0415d651ae97fb8c77eaf64836dd6565b8c784d467076",
+      "hash": "sha256:3d87fe9397086f68bab510e151f7b4887aca239be25812fe909fcdc89690221e",
       "camera": {
         "name": "front",
         "position": [
@@ -332,49 +316,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -384,15 +360,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/back.png",
-      "hash": "sha256:0ac38d3a5ce978a01975f8814121ee8747b68d5f2e6f354834a827af1fef9a27",
+      "hash": "sha256:52b6ba5ecc92b14f04196f53cce91ae04fbe0d554605472806e4377d3227c17b",
       "camera": {
         "name": "back",
         "position": [
@@ -412,49 +392,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -464,15 +436,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/pendant-bases.png",
-      "hash": "sha256:c374cd0e774df54aeaea1cc4bae6d2abafa8b8b02929027106bf51f541b18174",
+      "hash": "sha256:ccb7afbae4bca6cd4f1ae17870fa78a4af07440bcd68bb51bd22294dfec06b32",
       "camera": {
         "name": "pendant-bases",
         "position": [
@@ -492,49 +468,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -544,15 +512,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/tower-corbels.png",
-      "hash": "sha256:856e7f551e2f5292c662eb358d7eaeec9944fc5854c1edefe07097edb643a0a3",
+      "hash": "sha256:443fa6c44221c2233860f32479e9cbe1d380e1586766defc9f198e7619a1b074",
       "camera": {
         "name": "tower-corbels",
         "position": [
@@ -572,49 +544,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -624,15 +588,19 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 5,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     },
     {
       "path": "shots/shared/placement.png",
-      "hash": "sha256:8ff2655ffb29bb55ef578b906c6d681f19be38f12ff479f0a767cd4e1cfed958",
+      "hash": "sha256:922f1a2dc4136d7f57594bb6c6c1d2abb7135db044324d81f5039de653ad7b58",
       "camera": {
         "name": "placement",
         "placement": true
@@ -643,49 +611,41 @@
         "placementId": "chateau-laurier",
         "position": [
           0,
-          0,
+          72,
           0
         ],
         "heading": 0.55,
         "meshes": 4,
-        "triangles": 57751,
+        "triangles": 57597,
         "bounds": {
           "min": [
-            -90.02734665271541,
-            -9,
-            -77.91351401159791
+            -75.5445090543564,
+            63,
+            -66.97174091956175
           ],
           "max": [
-            68.3880341069871,
-            64,
-            88.44860344426704
+            57.41626065999692,
+            136,
+            63.11169679844879
           ]
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "9c7e29ce-05d3-45e7-b828-108ce5354c29",
-          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "84db3e5a-e52d-4bbf-8acd-3e23c5fa995a",
-          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "dbcb43af-d5b0-4c94-ba4e-46cf2cdc1592"
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone": "246ea9cf-51c8-437d-ad06-43992f80fb34",
+          "worldgen:matgraph:molen.worldgen.material.metal_standing_seam": "d791d2d4-fa71-4594-92f4-66bce4e45621",
+          "worldgen:matgraph:molen.worldgen.material.stone_limestone_raw": "51cc66f0-5b80-46c9-948e-ca4b0ccd90f4"
         },
         "loads": [
-          "molen.worldgen.structure.chateau_laurier"
+          "molen.worldgen.structure.chateau_laurier",
+          "molen.worldgen.structure.parliament_hill"
         ],
         "selectionBounds": [
           -75.696746671598,
           45.424416811392426,
           -75.69346999506865,
-          45.426716498519774
+          45.4267164985198
         ],
-        "terrainSamples": [
-          {
-            "placementId": "chateau-laurier",
-            "coordinate": [
-              -75.694738947051,
-              45.42504070352161
-            ],
-            "height": 0
-          }
-        ],
+        "terrainSamples": [],
         "visibleStructures": [
           "chateau-laurier"
         ],
@@ -695,10 +655,14 @@
         "surfaceReads": {
           "molen.worldgen.material.stone_limestone": 1,
           "molen.worldgen.material.metal_standing_seam": 1,
-          "molen.worldgen.material.stone_limestone_raw": 1
+          "molen.worldgen.material.stone_limestone_raw": 1,
+          "molen.worldgen.material.stone_sandstone_raw": 1,
+          "molen.worldgen.material.metal_copper": 1,
+          "molen.worldgen.material.slate": 1,
+          "molen.worldgen.material.stone_sandstone": 1
         },
         "draws": 6,
-        "renderedTriangles": 57753
+        "renderedTriangles": 57599
       }
     }
   ],

@@ -1,9 +1,9 @@
 {
   "format": "molen/structure-shared-capture@1",
   "assetId": "molen.worldgen.structure.melbourne_shrine_of_remembrance",
-  "inputHash": "sha256:12eb06127e0c71becd5bc5768c55a6612dc60d6e42c04b12b19ab491aba208cd",
-  "sourceHash": "sha256:bc651a61e60525dab9e56cd317215a37b86d608fe99be9447a463b7933773fc8",
-  "runtimeHash": "sha256:d9371f71144d0fca45512e7d83655617ce09e2530e014a63ae3ac2841387d1b5",
+  "inputHash": "sha256:2112f44a8e606af4f728299d1a4627f8b243e58aa3b4baca3fe3b177f5329880",
+  "sourceHash": "sha256:32be661b5a4ccbd295ea271ad31cd9dddb6313c21bb840313c21ff530cc723d4",
+  "runtimeHash": "sha256:dca3edb0009eac46ddd87cc40f9613fd9694bfcd17974777a6499e2cf34c11d0",
   "reviewGroundY": 0,
   "fixtureHash": "sha256:d4cf4040be4df56a673dc6e1d0af98ec9859f10856b6018381b444dc90415e18",
   "reflectionMode": "sky-pmrem",
@@ -14,6 +14,10 @@
       "path": "materials/concrete_plain.matgraph.json",
       "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
     },
+    "matgraph:molen.worldgen.material.stone_ashlar": {
+      "path": "materials/stone_ashlar.matgraph.json",
+      "hash": "sha256:f5692cbd995206b1475a803b027d181a664bd3a20df51db34667f205abce8093"
+    },
     "matgraph:molen.worldgen.material.metal_painted": {
       "path": "materials/metal_painted.matgraph.json",
       "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
@@ -22,7 +26,7 @@
   "frames": [
     {
       "path": "shots/shared/angle-0.png",
-      "hash": "sha256:e0308f2b69666f75f2d5b83471e335c7af50a8be81be9ead40479ed2bb841019",
+      "hash": "sha256:d0524c36efbe3e7f4e44f19f353a2e11461e3b16b6303591c52157f57fffb599",
       "camera": {
         "name": "angle-0",
         "angle": 0.6
@@ -37,8 +41,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -53,8 +57,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -66,15 +71,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/angle-1.png",
-      "hash": "sha256:55d8b8cda6809d38fdad7ab4d1955eee3719a641a659acd256e361c0c3727807",
+      "hash": "sha256:a5b48f6285fd301a5f26f397e3404a9f173b998b9b170bc71d530f40a8aad007",
       "camera": {
         "name": "angle-1",
         "angle": 2.1707963267948966
@@ -89,8 +95,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -105,8 +111,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -118,15 +125,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/angle-2.png",
-      "hash": "sha256:449d0a33a41b8cce6ff3bfab93a78b73fa9dc807e5128cdab6360e70df9b18e7",
+      "hash": "sha256:e5ab7299d11ab5dfcfd784a8305cbe7eb04ce418a6cfe32d3c8f51d0852f3f4f",
       "camera": {
         "name": "angle-2",
         "angle": 3.741592653589793
@@ -141,8 +149,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -157,8 +165,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -170,15 +179,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/angle-3.png",
-      "hash": "sha256:26d1b605671b72836959369e0180195fb206f681e7e4c6d647729771b5a7bb59",
+      "hash": "sha256:38e901c7decfbe2dc3357bf2b799b592d6635e1f885fc51d69ced63c37e5d9e0",
       "camera": {
         "name": "angle-3",
         "angle": 5.312388980384689
@@ -193,8 +203,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -209,8 +219,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -222,15 +233,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/north-porch-from-the-forecourt.png",
-      "hash": "sha256:23bba64f9aacec2cf064976773a21ae864c1d19f10398502b739ac7b4dde8bc4",
+      "hash": "sha256:34edb62529a45fd2d9190401ee2520f03cf91c3b40329fdfc2aa9e2df561b94b",
       "camera": {
         "name": "north-porch-from-the-forecourt",
         "position": [
@@ -255,8 +267,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -271,8 +283,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -284,15 +297,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/pyramid-from-the-southwest.png",
-      "hash": "sha256:2bce39816015d125ac45ed9020983f4ccdf971d3d8ea904ec68dcec634b12d6e",
+      "hash": "sha256:43be9aca7018bbe2f8c4c5828ea58f1eb7ca47d9da63b5851bd9d4fa50f8d604",
       "camera": {
         "name": "pyramid-from-the-southwest",
         "position": [
@@ -317,8 +331,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -333,8 +347,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -346,15 +361,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/columns-and-gable.png",
-      "hash": "sha256:52ac6d33a95bfee4e91e0be49692b29707afc70a24937fc4b82bceb93fd67e46",
+      "hash": "sha256:a44c77a9b0fcb5c8a461ea725faae9a65dca0b562c709dceab6c0384e5bfbec7",
       "camera": {
         "name": "columns-and-gable",
         "position": [
@@ -379,8 +395,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -395,8 +411,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -408,15 +425,16 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     },
     {
       "path": "shots/shared/side-wall-and-corner-groups.png",
-      "hash": "sha256:ae0f1bed07ffa6086c7240e5eb97a20f077e863fe80cee110ef528c118ffeec5",
+      "hash": "sha256:fe70cd8b5c5b3bca3e1e439b9164f0bbf609c9d0c6bc847c80edf32b91ba0ed1",
       "camera": {
         "name": "side-wall-and-corner-groups",
         "position": [
@@ -441,8 +459,8 @@
           0
         ],
         "heading": 0,
-        "meshes": 5,
-        "triangles": 12270,
+        "meshes": 6,
+        "triangles": 12988,
         "bounds": {
           "min": [
             -34,
@@ -457,8 +475,9 @@
         },
         "reviewGroundY": 0,
         "surfaces": {
-          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "4d50b368-edda-46a6-bd77-b464ef6d5836",
-          "worldgen:matgraph:molen.worldgen.material.metal_painted": "67e7b22b-9d13-4e7f-89a7-e69fe30e2711"
+          "worldgen:matgraph:molen.worldgen.material.concrete_plain": "da0f5bcd-85ef-4dff-8564-cc44cbc3a507",
+          "worldgen:matgraph:molen.worldgen.material.stone_ashlar": "d0cf4cba-38df-4561-af3c-31cfa8aeb8f0",
+          "worldgen:matgraph:molen.worldgen.material.metal_painted": "9bdeec10-e702-485c-ae4e-ea3d267e2065"
         },
         "loads": [
           "molen.worldgen.structure.melbourne_shrine_of_remembrance"
@@ -470,10 +489,11 @@
         "groundCutoutProbes": 0,
         "surfaceReads": {
           "molen.worldgen.material.concrete_plain": 1,
+          "molen.worldgen.material.stone_ashlar": 1,
           "molen.worldgen.material.metal_painted": 1
         },
-        "draws": 6,
-        "renderedTriangles": 12272
+        "draws": 7,
+        "renderedTriangles": 12990
       }
     }
   ],

@@ -167,8 +167,11 @@ function stands(out, n) {
   if (n > 0)
     band(out, 'concrete', [0, 30, 60][n], oval(58.4, 40, 0.2), oval(58.4, 40, 1.9), pale, 'in');
   // The dark gangway between the tiers under the pale front of the upper one.
-  if (n === 2)
+  if (n === 2) {
     band(out, 'concrete', round, oval(76.4, 36.6, 6.5), oval(76.4, 36.6, 7.7), recess, 'in');
+    // Its floor, which closes the joint behind the last row.
+    band(out, 'concrete', round, oval(75.4, 36.6, 6.42), oval(76.4, 36.6, 6.5), recess, 'up');
+  }
   const lip = oval(76.3, 36.6, n === 2 ? 7.7 : 6.5);
   band(out, 'concrete', round, lip, oval(76.3, 36.6, 9.2), pale, 'in');
   if (n === 2)

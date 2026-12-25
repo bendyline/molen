@@ -12,6 +12,7 @@ import {
 import earcut from '../../../../../../../../packages/worldgen/scripts/polygon-triangulation.mjs';
 
 export const surfaces = {
+  ashlar: { graph: 'stone_ashlar', slot: 'wall', metallic: 0, roughness: 0.9 },
   granite: { graph: 'concrete_plain', slot: 'wall', metallic: 0, roughness: 0.88 },
   roof: { graph: 'metal_painted', slot: 'roof', metallic: 0.05, roughness: 0.7 },
   paving: { graph: 'concrete_plain', slot: 'foundation', metallic: 0, roughness: 0.92 },
@@ -19,17 +20,18 @@ export const surfaces = {
   door: { localRef: 'palette:#ffffff', slot: 'door', metallic: 0.05, roughness: 0.5 },
 };
 
-const stone = rgb('d2c8b0'),
-  pale = rgb('ddd4bf'),
-  shade = rgb('b9ae96'),
-  base = rgb('c4baa3'),
-  tread = rgb('dbd7cb'),
+const stone = rgb('cdc6b4'),
+  pale = rgb('d8d2c2'),
+  shade = rgb('b7b0a0'),
+  base = rgb('c0b9a8'),
+  tread = rgb('d2cdc0'),
   floor = rgb('a8a599'),
   bed = rgb('8d8372'),
   flat = rgb('9b9a8e'),
-  copper = ['a9b09c', '9fa793'].map(rgb),
-  slab = rgb('b6b89d'),
-  bronze = rgb('4a4a40'),
+  slate = ['6d6b67', '62605d'].map(rgb),
+  slab = rgb('bdb8a8'),
+  bronze = rgb('3b3a33'),
+  black = rgb('232321'),
   dark = rgb('6d6656');
 
 /** Heights above the mound, from the city point cloud 2018 and building footprints 2023. */
@@ -39,6 +41,7 @@ const TERRACE = 3.2,
   BEAM = 11.5,
   EAVES = 13.75,
   RIDGE = 16.75,
+  CORNICE = 14.2,
   BODY = 17.5,
   ATTIC = 21.7,
   DRUM = 24.9,
@@ -169,7 +172,7 @@ function terrace(out, tier) {
     outer.push(edge.map((p) => q(...p)));
     inner.push(back.map((p) => q(...p)));
   }
-  prism(out, 'granite', outer.flat(), DEEP, TERRACE, stone, { top: floor, topSlot: 'paving' });
+  prism(out, 'ashlar', outer.flat(), DEEP, TERRACE, stone, { top: floor, topSlot: 'paving' });
   outer.forEach(
     (edge, k) =>
       tier > 0 &&
@@ -189,7 +192,7 @@ function terrace(out, tier) {
     slabBox(out, 'paving', q, -9, 9, 27.6, 33.6, DEEP, 0.02, tread);
     for (const s of [-1, 1]) {
       const [a, b] = s < 0 ? [-10.2, -9] : [9, 10.2];
-      slabBox(out, 'granite', q, a, b, 27.5, 33.9, DEEP, TERRACE + 0.55, stone);
+      slabBox(out, 'ashlar', q, a, b, 27.5, 33.9, DEEP, TERRACE + 0.55, stone);
       if (tier > 1)
         slabBox(
           out,
@@ -202,6 +205,7 @@ function terrace(out, tier) {
           TERRACE + 0.55,
           TERRACE + 0.82,
           pale,
+          { bottom: true },
         );
     }
   }
@@ -264,7 +268,23 @@ function porch(out, k, tier) {
     const [a, b] = s < 0 ? [-10.4, -9.2] : [9.2, 10.4];
     box('granite', a, b, 18.9, 21.5, TERRACE - 0.5, 5.5, stone);
     box('granite', a, b, 21.5, 23.3, TERRACE - 0.5, 6.7, stone);
-    if (tier > 1) box('granite', a - 0.1, b + 0.1, 21.4, 23.4, 6.7, 6.95, pale);
+    if (tier > 1) {
+      box('granite', a - 0.1, b + 0.1, 21.4, 23.4, 6.7, 6.95, pale, { bottom: true });
+      lathe(
+        out,
+        'carved',
+        q((a + b) / 2, 22.4),
+        [
+          [0.4, 6.94],
+          [0.28, 7.2],
+          [0.48, 8.0],
+          [0.72, 8.3],
+          [0.72, 8.45],
+        ],
+        tier > 2 ? 12 : 8,
+        pale,
+      );
+    }
   }
   for (const x of COLUMNS) {
     const [a, b] = q(x, 18);
@@ -355,9 +375,13 @@ function porch(out, k, tier) {
     );
   }
   box('carved', -0.45, 0.45, z1 - 0.7, z1 - 0.1, RIDGE + rake - 0.1, RIDGE + rake + 0.55, pale);
-  // Tall doorway to the sanctuary.
-  box('granite', -2.3, 2.3, 13.5, 13.95, PORCH - 0.1, PORCH + 5.1, pale);
-  box('door', -1.55, 1.55, 13.5, 14, PORCH - 0.1, PORCH + 4.5, bronze);
+  // Three tall openings to the sanctuary behind the middle columns, with bronze gates; pilasters beside them.
+  for (const x of [-2.8, 0, 2.8]) {
+    box('door', x - 1, x + 1, 13.5, 13.98, PORCH - 0.1, BEAM - 0.35, black);
+    box('door', x - 0.9, x + 0.9, 13.9, 14.06, PORCH - 0.1, PORCH + 2.3, bronze);
+  }
+  for (const x of [-9.8, -7, -4.2, 4.2, 7, 9.8])
+    box('granite', x - 0.35, x + 0.35, 13.5, 13.95, PORCH - 0.1, BEAM, pale);
 }
 
 /** Square temple with its four corner piers. */
@@ -377,27 +401,29 @@ function temple(out, tier) {
     [-13.6 - g, 9.3 - g],
     [-13.6 - g, 13.7 + g],
   ];
-  const far = tier === 0;
   const roof = { top: flat, topSlot: 'roof' };
-  prism(out, 'granite', outline(0), TERRACE - 0.5, far ? BODY : BODY - 0.75, stone, roof);
-  if (far) {
-    prism(out, 'granite', square(9.7), BODY - 1, ATTIC, stone, roof);
-    return;
+  if (tier === 0) prism(out, 'ashlar', outline(0), TERRACE - 0.5, CORNICE, stone, roof);
+  else prism(out, 'ashlar', outline(0), TERRACE - 0.5, CORNICE - 0.5, stone, { top: null });
+  // Blocks on the corner piers, higher than the walls between them.
+  for (let k = 0; k < 4; k++) {
+    const q = turn(k),
+      cap = tier > 1 ? BODY - 0.45 : BODY;
+    slabBox(out, 'ashlar', q, 9.3, 13.6, 9.3, 13.6, CORNICE - 0.1, cap, stone, roof);
+    if (tier > 1)
+      slabBox(out, 'granite', q, 9.2, 13.7, 9.2, 13.7, cap, BODY, pale, { bottom: true });
   }
+  prism(out, 'ashlar', square(9.7), CORNICE - 0.5, tier > 1 ? ATTIC - 0.8 : ATTIC, stone, roof);
+  if (tier === 0) return;
   prism(out, 'granite', outline(0.22), TERRACE - 0.5, PORCH, base);
-  prism(out, 'granite', outline(0.3), BODY - 1.55, BODY - 1.05, pale, { bottom: tier > 1 });
-  const [a, b] = [outline(0), outline(-0.55)];
-  a.forEach((p, i) => {
-    const j = (i + 1) % a.length;
-    prism(out, 'granite', [p, a[j], b[j], b[i]], BODY - 0.75, BODY, pale);
-  });
-  prism(out, 'granite', square(9.7), BODY - 1, ATTIC - 0.8, stone, roof);
+  prism(out, 'granite', outline(0.3), CORNICE - 0.5, CORNICE, pale, { ...roof, bottom: tier > 1 });
+  if (tier < 2) return;
+  prism(out, 'granite', outline(0.1), CORNICE - 1.6, CORNICE - 1.4, pale, { bottom: true });
   parapet(out, 'granite', 9.7, 0.6, ATTIC - 0.8, ATTIC, pale);
-  if (tier > 1)
-    prism(out, 'granite', square(9.95), ATTIC - 1.35, ATTIC - 0.95, pale, { bottom: true });
+  prism(out, 'granite', square(9.95), ATTIC - 1.35, ATTIC - 0.95, pale, { bottom: true });
 }
 function pyramid(out, tier) {
-  prism(out, 'granite', square(7.65), ATTIC - 1, DRUM, stone, { top: copper[0], topSlot: 'roof' });
+  prism(out, 'ashlar', square(7.65), ATTIC - 1, DRUM, stone, { top: slate[0], topSlot: 'roof' });
+  if (tier > 1) prism(out, 'granite', square(7.8), DRUM - 0.75, DRUM - 0.1, pale, { bottom: true });
   const half = (y) => 7.5 - ((7.5 - 2.4) * (y - DRUM)) / (CROWN - DRUM);
   if (tier === 0)
     for (let k = 0; k < 4; k++) {
@@ -413,7 +439,7 @@ function pyramid(out, tier) {
         p(7.5, DRUM, 7.5),
         p(2.4, CROWN, 2.4),
         p(-2.4, CROWN, 2.4),
-        copper[0],
+        slate[0],
       );
       if (k === 0)
         quad4(
@@ -423,7 +449,7 @@ function pyramid(out, tier) {
           p(2.4, CROWN, 2.4),
           p(2.4, CROWN, -2.4),
           p(-2.4, CROWN, -2.4),
-          copper[1],
+          slate[1],
         );
     }
   else {
@@ -434,12 +460,12 @@ function pyramid(out, tier) {
         DRUM + ((CROWN - DRUM) * (s + 1)) / count,
       ];
       const h = tier > 1 ? half(y0) - 0.02 : half((y0 + y1) / 2);
-      prism(out, 'roof', square(h), y0 - 0.05, y1, copper[s % 2], { top: copper[0] });
+      prism(out, 'roof', square(h), y0 - 0.05, y1, slate[s % 2], { top: slate[0] });
     }
   }
   // Crown after a Greek choragic monument: drum, spreading leaves and tip.
   const n = [4, 6, 10, 16][tier];
-  if (tier > 0) prism(out, 'carved', square(1.1), CROWN - 0.05, CROWN + 0.3, pale);
+  if (tier > 0) prism(out, 'carved', square(1.1), CROWN - 0.05, CROWN + 0.3, dark);
   lathe(
     out,
     'carved',
@@ -453,7 +479,7 @@ function pyramid(out, tier) {
       [0.05, TOP],
     ],
     n,
-    shade,
+    dark,
   );
 }
 /** The four groups of figures on stepped blocks at the corners of the temple. */

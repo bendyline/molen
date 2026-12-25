@@ -8,8 +8,8 @@ Authoring state: **review-in-qa.json**. Current completion evidence is in [qa.js
 
 - [Union Church, Hong Kong](https://qualla.com/union-church-hong-kong/)
 
-The old lot is recorded by the native 2017 map. The exact sanctuary, tower dimensions, step details and rear elevations are estimated from the original 2007 photography and the official building description.
+The old lot is recorded by the native 2017 map. The exact sanctuary, tower dimensions, step details and rear elevations are estimated from open photographs of 2007 and 2017 and the official building description.
 
 The modeled church is the demolished sanctuary. The 2023 replacement remains separate from the dated model.
 
-Build: `node content/worldgen/source/places/we/wec/union_church_hong_kong/models/generate-union-church-hong-kong.mjs`. Add `--check` to verify exact regeneration. 3437 triangles; 7 materials; no embedded photographs.
+Build: `node content/worldgen/source/places/we/wec/union_church_hong_kong/models/generate-union-church-hong-kong.mjs`. Add `--check` to verify exact regeneration. 3173 triangles; 7 materials; no embedded photographs.

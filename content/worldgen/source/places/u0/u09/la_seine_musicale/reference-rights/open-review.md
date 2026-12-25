@@ -18,3 +18,10 @@
 - The glazed band of the east side stands for the published inner street of 230 m; its form is not known from an open picture.
 - Lattice strips, space frame and legs of the sail are simplified in number and thickness.
 - Panel colors of the sail are taken from the orthophoto and darkened.
+
+## Ground under the placement
+
+Between the garden arms the planet terrain and the Terrarium tiles roll from about 29 m to almost 38 m and stood up to 2 m over the paving of the forecourt. The site grade "La Seine Musicale, forecourt between the garden arms" lays the ground there at 35.95 m, 0.15 m under the paving of the model.
+
+- [IGN LiDAR HD](https://geoservices.ign.fr/lidarhd), ground model (layer IGNF_LIDAR-HD_MNT of [data.geopf.fr](https://data.geopf.fr/wms-r/wms)), Licence Ouverte / Open Licence Etalab 2.0, read 2026-12-24 at 0.5 m: forecourt level at 35.7 to 36.1 m, low walk on the west bank about 29 m, water about 27 m.
+- The published planet terrain and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (zoom 14), read 2026-12-24: the heights the grade replaces. They read about 1 m higher than the survey on the river.

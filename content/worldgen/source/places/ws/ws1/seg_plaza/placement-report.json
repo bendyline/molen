@@ -4,12 +4,12 @@
   "inputHash": "sha256:a0ba6d90755cb64490c23cc0bddbce36dd4cd1be4ecc797f2d6a731e373ed1da",
   "sourceHash": "sha256:20472998a79b4a66a37034a9b4dee759bfd0501a741b26cc9c5630567e3c308b",
   "runtimeHash": "sha256:a6e249109fe504999efeb11d7e40ca8a77fab00df699e7c72e6357b2eda81cb0",
-  "placementHash": "sha256:3ca16784fe30d515f8bf22346e5af762f1b69150a88dbc5131f3323ae8e225e9",
+  "placementHash": "sha256:44f209f93e9a0b55975b9c21e8bad517a5050f284e3ff4ad1dc0188a0c96bb21",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "seg-plaza",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,9 +17,11 @@
     "status": "preview",
     "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 34.33,
-    "groundAtAnchor": 33.1,
-    "siteGrades": [],
+    "baseElevation": 21.77,
+    "groundAtAnchor": 12.4,
+    "siteGrades": [
+      "SEG Plaza, Shennan Middle Road to Zhenzhong Road"
+    ],
     "planM2": 5457,
     "footprint": {
       "mappedIdentity": null,
@@ -57,25 +59,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -3.07,
-      "gapP95": 1.62,
-      "gapMax": 2.32,
-      "zeroMin": -7.31,
-      "zeroP50": 14.16,
-      "zeroMax": 19.55,
-      "floatingRimShare": 0.11
+      "gapP50": -7.86,
+      "gapP95": -7.85,
+      "gapMax": -7.84,
+      "zeroMin": 9.35,
+      "zeroP50": 9.37,
+      "zeroMax": 9.39,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 34.33,
-      "groundAtAnchor": 34.46,
-      "gapP50": -6.44,
-      "gapMax": -0.79,
-      "zeroMin": -6.81,
-      "zeroP50": 10.79,
-      "zeroMax": 16.44,
+      "baseElevation": 21.77,
+      "groundAtAnchor": 12.4,
+      "gapP50": -7.86,
+      "gapMax": -7.84,
+      "zeroMin": 9.35,
+      "zeroP50": 9.37,
+      "zeroMax": 9.39,
       "floatingRimShare": 0
     }
   },
-  "notes": "Podium and octagonal tower lie on ways 64896107, 1206798534 and 616357301 with an overlap of 0.985 and no centre offset; the three mapped shapes are taken away, the blocks across the lanes in the north and east stay, and no road runs through the plan. minLevel only sets from which map level the tower is shown. Pending because the height is wrong. The open terrain contains the towers of the district: it stands at 40 m under the west half of the podium and falls to between 10 and 20 m along the lane on the east side. The fixed base of 34.33 m was read from that hump, so the building stands about 20 m too high, and the southeast corner of the podium hangs up to 2.32 m in the air even with its 7 m deep foundation. The bare-ground model GEDTM30 gives 13 to 16 m under the building. The site needs level ground at about 14 m and the base height set to it."
+  "notes": "Podium and octagonal tower lie on their mapped outlines (overlap 0.985, offset 0 m), inside the cutout; no street or path crosses them. The building stood on a hill of roofs, its street level about 12.5 m above the real street, with one corner of the foundation 2.3 m in the air. A site grade from laser heights of the streets now gives level ground at 12.4 m under the plan on both terrains. The street level of the model, 9.37 m below its zero, stands exactly there, so the stone plinth and all podium floors show; the foundation goes 7.9 m deep and nothing floats along the rim. In the grade the ground falls from 14.5 m at Zhenzhong Road in the north to between 9 and 10 m on Shennan Middle Road in the south, as the laser reads it. Along the building it is set level, although the real paving is about 1 m higher at the north side than at the south."
 }

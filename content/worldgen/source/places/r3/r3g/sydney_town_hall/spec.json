@@ -9,7 +9,7 @@
     "longitude": 151.206323,
     "latitude": -33.873235
   },
-  "visualBrief": "A Victorian town hall in yellow sandstone: two tall storeys of arched windows, corner pavilions with paired Corinthian columns, slate mansards with dark red iron cresting and small stone lanterns, a 55 m clock tower with a round colonnaded top over the George Street porch, and the long roof of the Centennial Hall behind.",
+  "visualBrief": "A Victorian town hall in yellow sandstone: a middle block with an open porch, a loggia and a pediment under a 55 m clock tower with a round colonnaded top, wings of arched windows, corner pavilions with paired Corinthian columns, slate mansards with dark red iron cresting, and the Centennial Hall behind with pedimented glass bays and curved zinc roofs.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z faces George Street (east); +X faces Druitt Street (north).",
@@ -81,6 +81,12 @@
             "roughness": 0.65,
             "metallic": 0.1
           },
+          "zinc": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
           "iron": {
             "graph": "metal_painted",
             "slot": "trim",
@@ -129,6 +135,12 @@
             "roughness": 0.65,
             "metallic": 0.1
           },
+          "zinc": {
+            "graph": "metal_corrugated",
+            "slot": "roof",
+            "roughness": 0.75,
+            "metallic": 0.1
+          },
           "iron": {
             "graph": "metal_painted",
             "slot": "trim",
@@ -148,53 +160,53 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Storey and roof heights are read from photographs of single bays and from the published tower and hall heights; they may be off by one to two meters.",
+    "Heights are measured from one frontal photograph and agree with the mapped tower stages; they may be off by about one meter.",
     "Town Hall House, St Andrew's Cathedral and Sydney Square are separate and not included.",
-    "The roof of the Centennial Hall, its vents and the glass dome over the vestibule are simplified.",
+    "The pedimented glass bay of the Centennial Hall is photographed on one side only and drawn on both. The main roof of the hall, its vents and the glass dome over the vestibule are not seen in the photographs and simplified.",
     "Carvings, lion heads and capitals are reduced to plain blocks."
   ],
   "qaCameras": [
     {
       "name": "george-street",
       "position": [
-        30,
+        4,
         2.6,
-        92
+        84
       ],
       "lookAt": [
-        0,
-        20,
-        18
+        0.4,
+        22,
+        27
       ],
-      "fov": 52
+      "fov": 66
     },
     {
-      "name": "druitt-street",
+      "name": "front-from-the-square",
       "position": [
-        78,
-        6,
-        34
+        -46,
+        2.6,
+        66
       ],
       "lookAt": [
-        16,
-        13,
-        0
+        -2,
+        19,
+        22
       ],
-      "fov": 58
+      "fov": 62
     },
     {
-      "name": "corner-pavilion",
+      "name": "hall-bay-on-druitt-street",
       "position": [
-        44,
-        3,
-        46
+        74,
+        5,
+        -14
       ],
       "lookAt": [
         18,
-        12,
-        22
+        14,
+        -16
       ],
-      "fov": 50
+      "fov": 46
     },
     {
       "name": "roofs-from-the-southwest",
@@ -238,6 +250,11 @@
       "uv": "repeats"
     },
     {
+      "ref": "matgraph:molen.worldgen.material.metal_corrugated",
+      "slot": "roof",
+      "uv": "repeats"
+    },
+    {
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "roof",
       "uv": "repeats"
@@ -259,11 +276,11 @@
     }
   ],
   "mesh": {
-    "triangles": 39308,
-    "vertices": 81052,
-    "materials": 7,
-    "bytes": 3393648,
-    "sha256": "sha256:08bb02a64c6c6e3746c04d6c903004669a6a6f23b5f8b190a68ec6638948b36d"
+    "triangles": 39923,
+    "vertices": 82325,
+    "materials": 8,
+    "bytes": 3447324,
+    "sha256": "sha256:12337540644ce2d7de7ba716e60d5529d3b07cf0850aecb940a49b959e88d8fd"
   },
   "mediumFiContext": {
     "groundY": 0,

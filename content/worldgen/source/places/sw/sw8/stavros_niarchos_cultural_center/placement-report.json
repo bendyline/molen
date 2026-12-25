@@ -1,0 +1,100 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.stavros_niarchos_cultural_center",
+  "inputHash": "sha256:5131c036414f897ac49d9b6670fcdf0a215c53b2afba2b266f100dc0150af599",
+  "sourceHash": "sha256:65028414d904cfeec063630c87b08787676ecc53a1bea31432b0a85fab40984f",
+  "runtimeHash": "sha256:756ed09c695ca553418817ea0f7740f00245d413137c37db5f5cb681313f2df3",
+  "placementHash": "sha256:9172875463d345552d77cf7f72372c99a819a7ffb72e0a3d32149efc0962c00e",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "stavros.niarchos.cultural.center",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "stavros.niarchos.cultural.center",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 44.2,
+    "baseElevation": 1.5,
+    "groundAtAnchor": 1.5,
+    "siteGrades": [
+      "Stavros Niarchos Cultural Center, Athens: agora, promenade and streets"
+    ],
+    "planM2": 50232,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.513,
+      "modelOutsideMapped": 0.48,
+      "centroidOffsetM": 82,
+      "buildings": [
+        {
+          "osm": "way/376880079",
+          "id": 35184748968911,
+          "areaM2": 16927,
+          "covered": 1
+        },
+        {
+          "osm": "way/448157449",
+          "id": 35184820246281,
+          "areaM2": 9508,
+          "covered": 0.96
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [
+      {
+        "id": 35184821276924,
+        "osm": "way/449188092",
+        "kind": "service",
+        "level": "ground",
+        "insideM": 114
+      },
+      {
+        "id": 35185278958647,
+        "osm": "way/906869815",
+        "kind": "service",
+        "level": "tunnel",
+        "insideM": 52
+      },
+      {
+        "id": 35184771014720,
+        "osm": "way/398925888",
+        "kind": "sidewalk",
+        "level": "ground",
+        "insideM": 13
+      }
+    ],
+    "roadsReplaced": 5,
+    "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.5,
+      "gapP95": -6.49,
+      "gapMax": 0.03,
+      "zeroMin": -0.44,
+      "zeroP50": 0,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 1.5,
+      "groundAtAnchor": 1.5,
+      "gapP50": -6.5,
+      "gapMax": 0.03,
+      "zeroMin": -0.44,
+      "zeroP50": 0,
+      "zeroMax": 0.13,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading follow the two mapped buildings, which the model covers in full with no generic building left inside. The overlap is only 0.51 because the park hill is part of the model but not a mapped building. The site grade \"Stavros Niarchos Cultural Center, Athens: agora, promenade and streets\" lowers the ground from 3 to 9 m to a level 1.5 m and does not raise it for the hill, which the model carries. ICESat-2 measures 1.2 to 1.7 m on the promenade and 0.6 to 0.9 m on the canal; the 2 m of GEDTM30 was about 0.5 m too high. The canal has a sunken bed and a fixed water level of 0.9 m, so its surface lies about 0.6 m below the promenade instead of 0.6 m above it. No part of the rim floats on either terrain. In the daylight explorer the glass walls start at the paving of the agora, the canal fills its bed between level banks, the garage wall meets the street behind, and the park hill runs out onto the lawn. The service street behind the houses is kept on purpose. The high esplanade east of the canal is missing."
+}

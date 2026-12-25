@@ -980,13 +980,14 @@ function lowerWards(o) {
     // Reservoir railings, gun emplacements, and Mons Meg are close-view details.
     const c2 = [19, -29];
     gun(o, c2[0], 21.8, c2[1], Math.PI, 3.8, 0.4);
+    // The northern guns stand behind the mapped battery wall, on the ground of the terrace.
     for (const [x, z] of [
-      [-18, -63],
-      [-28, -61],
-      [-38, -61],
-      [-76, -64],
+      [-18, -51.8],
+      [-28, -52.6],
+      [-38, -58],
+      [-58, -62],
     ])
-      gun(o, x, 6, z, Math.PI, 2.7, 0.15);
+      gun(o, x, edinburghGroundY(x, z) - 0.05, z, Math.PI, 2.7, 0.15);
     for (const [x, z, a] of [
       [85, -9, 2.25],
       [92, -3, 1.95],
@@ -998,7 +999,8 @@ function lowerWards(o) {
 }
 function gun(o, x, y, z, a, len, r) {
   if (!near(o)) return;
-  const f = frame(o, x, y, z, a),
+  // The wheels reach down to 0.22 m above the carriage's own zero: set them on the floor.
+  const f = frame(o, x, y - 0.22, z, a),
     dark = [0.14, 0.17, 0.15];
   for (const dx of [-0.58, 0.58]) {
     tube(f, 'metal', [dx - 0.08, 0.7, 0], [dx + 0.08, 0.7, 0], 0.48, 0.48, fine(o) ? 12 : 6, dark);
@@ -1158,6 +1160,14 @@ export function edinburghTerrainFacetY(x, z) {
     ? at(0, 0) * (1 - a - b) + at(1, 0) * a + at(0, 1) * b
     : at(1, 1) * (a + b - 1) + at(1, 0) * (1 - b) + at(0, 1) * (1 - a);
 }
+/** Foot of a wall: below the lowest ground within 3 m, so that a cliff edge drawn on a coarser
+ * terrain grid leaves no gap. The lowest foot stays that of the western sallyport wall. */
+function edinburghFootY(x, z) {
+  let y = edinburghGroundY(x, z);
+  for (const dx of [-3, 0, 3])
+    for (const dz of [-3, 0, 3]) y = Math.min(y, Math.max(-21.7, edinburghGroundY(x + dx, z + dz)));
+  return y - 0.35;
+}
 const workingFloors = {
   41294347: 11,
   41299983: 5.1,
@@ -1222,16 +1232,14 @@ function grounded(out, detail, shift, baseY = 0) {
               const t = i / Math.max(1, steps),
                 x = a[0] + (b[0] - a[0]) * t,
                 z = a[2] + (b[2] - a[2]) * t;
-              foundationY = Math.min(foundationY, edinburghGroundY(x, z) - 0.35);
+              foundationY = Math.min(foundationY, edinburghFootY(x, z));
             }
           }
           const points = p.map(([x, y, z]) => {
             const s = typeof shift === 'function' ? shift(x, z) : shift;
             return [
               x,
-              y <= baseY + 1e-6
-                ? Math.min(y + s - 0.35, edinburghGroundY(x, z) - 0.35, foundationY)
-                : y + s,
+              y <= baseY + 1e-6 ? Math.min(y + s - 0.35, edinburghFootY(x, z), foundationY) : y + s,
               z,
             ];
           });

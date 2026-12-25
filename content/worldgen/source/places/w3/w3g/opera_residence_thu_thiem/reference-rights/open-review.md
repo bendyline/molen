@@ -24,3 +24,11 @@
 - The pool terrace, the court garden and the fountain are not visible in an open photograph. They stand as built earlier.
 
 The older entries in `sources.json` name pages of the architect, the developer and the façade supplier. None of them was opened for this review.
+
+## Ground under the placement
+
+- [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007), NASA / National Snow and Ice Data Center, free and open data with the request to cite it, read 2026-12-25. Pass of 2019-08-14, heights above EGM2008: street Đường R12 on the north-northeast side 4.0 to 4.2 m beside the podium and 3.5 to 3.7 m farther along it, street Đường N12 on the south-southwest side 3.0 to 3.1 m, block east of Đường D6 3.0 to 3.7 m.
+- [OpenStreetMap](https://www.openstreetmap.org/way/1082491359) contributors, ODbL, read 2026-12-25: outline of the podium, way 1082491359, now the source of the placement record in place of the architect's page.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain: humps of 4.5 to 6.8 m round the podium that do not exist, and a hollow of 1.8 to 2 m in the south-southwest street.
+
+The site grade "Opera Residence, ground and streets round the podium" follows the laser heights to about 0.4 m and meets the podium at 3.25 to 3.6 m, under its paving at 3.7 m. Estimate: the level of the west side, 3.4 to 3.6 m, where no laser pass crosses.

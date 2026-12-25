@@ -21,6 +21,12 @@ Published numbers from [Anzac Bridge, English Wikipedia](https://en.wikipedia.or
 - Copernicus Sentinel-2 scenes S2B_T56HLH_20260702T000526, S2C_T56HLH_20260703T235258 and S2B_T56HLH_20260712T000502 from the [Earth Search catalogue](https://earth-search.aws.element84.com/v1), free and open licence of the Copernicus programme; contains modified Copernicus Sentinel data 2026. Shadows of both pylons on the water: they stand 343 m apart in the scenes (345 m published), and their middle lies 19.5 m farther east than in the earlier record.
 - [Geoscience Australia 5 m elevation model from lidar](https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer), CC BY 4.0 (Commonwealth of Australia, Geoscience Australia). Read 2026-12-24. West abutment 20.6 m, shores 1 to 4 m.
 
+## Ground
+
+The site grade "Anzac Bridge, Sydney, shores and west abutment" takes its heights from the Geoscience Australia elevation model without an offset: 20.3 m on the road at the west abutment, 2 to 3 m on the western shore, 4 to 5 m on Bank Street. Land lower than 3 m is drawn at 3 m, because the bay is drawn at 2.15 m; the path ramp beside Bank Street, which the elevation model holds as a hill, is cut down to 4.5 m; the bed of the bay (0 m) is an estimate. Read on 2026-12-24 and 2026-12-25.
+
+- Ways [1197971412](https://www.openstreetmap.org/way/1197971412) (private walkway along the deck) and [3919480](https://www.openstreetmap.org/way/3919480) (viaduct that runs into the deck at its eastern end), ODbL 1.0. Read 2026-12-25. Both are replaced inside the outline of the bridge.
+
 ## Estimates
 
 - The place of the pylons may be off by a few meters: a pixel of the satellite scenes is 10 m wide.

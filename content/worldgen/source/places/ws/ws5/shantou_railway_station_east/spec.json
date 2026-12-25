@@ -9,22 +9,22 @@
     "longitude": 116.75314,
     "latitude": 23.37471
   },
-  "visualBrief": "A thin broad white wave eave with a diamond-light roof, dark blue-grey central curtain glazing, pale curved columns, sheltered upper entries, and the lower east public exit behind the square.",
+  "visualBrief": "A broad hall over the tracks under one pale roof. The roof is gently arched, carries eight raised lens-shaped lights and sweeps out at the east front to two corners with a thin white eave and a wide sloping soffit. Fourteen tall white round columns stand in the front row, seven on each side of the entrance, and two more behind each corner. Behind them white grooved piers rise from the terrace and bend forward into the soffit like waves, between dark glazing. Red characters read Shantou Station above the eave.",
   "size": [
-    327.3999938964844,
-    38.933382987976074,
-    258.70001220703125
+    338.1999969482422,
+    55.1150016784668,
+    261.3500061035156
   ],
   "actualBounds": {
     "min": [
-      -157.6999969482422,
-      -4.199999809265137,
+      -168.5,
+      -5.5,
       -128.60000610351562
     ],
     "max": [
       169.6999969482422,
-      34.73338317871094,
-      130.10000610351562
+      49.6150016784668,
+      132.75
     ]
   },
   "nativeAxes": {
@@ -34,8 +34,9 @@
   },
   "sourceFacts": {
     "phaseOneOpenedYear": 2024,
-    "publishedFacadeColumnCount": 22,
-    "publishedApproximateMaximumFacadeColumnsMeters": 23,
+    "publishedColumnCount": 22,
+    "publishedColumnsWithFourGrooves": 14,
+    "publishedHighestColumnMeters": 23,
     "mappedEastFacadeLengthMeters": 327.36
   },
   "materialMethod": "Shared architectural surfaces with tinted local accents.",
@@ -59,11 +60,17 @@
   "referencePages": [
     "https://www.shantou.gov.cn/cnst/ywdt/styw/content/post_2370878.html",
     "https://www.cnr.cn/gd/dishidongtai/20240920/t20240920_526911514.shtml",
-    "https://mapcarta.com/W1316907807",
+    "https://www.openstreetmap.org/way/1316907807",
+    "https://www.openstreetmap.org/way/1316907806",
+    "https://commons.wikimedia.org/wiki/File:Aerial_View,_Shantou_Railway_Station_20240610-C.jpg",
     "https://commons.wikimedia.org/wiki/File:Aerial_View,_Shantou_Railway_Station_20240610-D.jpg",
-    "https://whc.unesco.org/en/statesparties/cn/",
-    "https://www.shantou.gov.cn/cnst/ywdt/styw/content/post_2591211.html",
-    "https://www.openstreetmap.org/way/1316907806"
+    "https://commons.wikimedia.org/wiki/File:Construction_Site_of_East_Building,_Shantou_Railway_Station_20240610-A.jpg",
+    "https://commons.wikimedia.org/wiki/File:Construction_Site_of_East_Building,_Shantou_Railway_Station_20240610-B.jpg",
+    "https://commons.wikimedia.org/wiki/File:Construction_Site_of_East_Building,_Shantou_Railway_Station_20240610-C.jpg",
+    "https://commons.wikimedia.org/wiki/File:20251001_Shantou_Zhan.jpg",
+    "https://commons.wikimedia.org/wiki/File:Shantou_Railway_Station_20260503.jpg",
+    "https://commons.wikimedia.org/wiki/File:MPS_MTW_%E7%B2%A4D1132%E8%AD%A6@2.jpg",
+    "https://www.shantou.gov.cn/cnst/ywdt/styw/content/post_2591211.html"
   ],
   "geographicProposal": {
     "status": "draft",
@@ -75,56 +82,73 @@
     "groundModelY": 0,
     "source": "https://www.openstreetmap.org/way/1316907807",
     "orientationPolicy": "approximate-visualization",
-    "note": "The completed 2024 East Hall follows the mapped north–south façade axis. Its white over-track roof, diamond skylights, 22 pale curved supports, central glazings and east public exit are independent of the north canopy, ongoing western phase and neighboring square structures."
+    "note": "The East Hall of 2024 follows the mapped north-south facade axis. Its roof plan, front columns and decks come from open aerial photographs that share one camera fit; the mapped platforms and roads and the published column height give the scale. The middle of the hall lies on the middle of the mapped main block."
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "This medium-fi asset depicts the Phase 1 East Hall as seen from the public exterior. The separately mapped northern platform canopy, old station and West Hall construction are outside its envelope.",
-    "Roof, concourse and column heights are visual approximations within the public elevation descriptions. Railway interiors and operating details are outside the model."
+    "The model shows the East Hall of 2024 with its two drop-off decks and the arrivals front below the terrace. The mapped northern canopy, the lower canopy and the taxi deck in the south, the square and the West Hall stay outside.",
+    "Plan and heights come from one camera fit over five aerial photographs of June 2024. They are good to about one meter on the front and two at the back.",
+    "The photographs from the air show the hall three months before its opening. The finished front is confirmed by two later photographs from the ground, but the finished west end and roof are not.",
+    "The mapped outline is 327 m wide at the front. In the photographs the roof is about 263 m wide there. The model follows the photographs.",
+    "The shelter along the drop-off is a plain slab on posts; the real one is curved and stands on forked posts. The small signature beside the characters, the planters and the steps of the square are not modeled."
   ],
   "qaCameras": [
     {
-      "name": "east-square",
+      "name": "front-from-the-south-east",
       "position": [
-        -11,
-        15,
-        316
+        -190,
+        9,
+        262
       ],
       "lookAt": [
-        -12,
-        17,
-        110
+        -22,
+        23,
+        100
       ],
-      "fov": 64
+      "fov": 50
     },
     {
-      "name": "south-departure-deck",
+      "name": "roof-from-the-south-east",
       "position": [
-        -182,
-        21,
-        115
+        -195,
+        82,
+        325
       ],
       "lookAt": [
-        -132,
-        14,
-        45
+        -4,
+        18,
+        30
       ],
-      "fov": 62
+      "fov": 48
     },
     {
-      "name": "roof-and-corridor",
+      "name": "east-front",
       "position": [
-        178,
-        131,
-        235
+        -4,
+        26,
+        330
       ],
       "lookAt": [
-        -18,
-        11,
-        -21
+        -4,
+        24,
+        100
       ],
-      "fov": 49
+      "fov": 52
+    },
+    {
+      "name": "west-end-and-south-deck",
+      "position": [
+        -350,
+        104,
+        -400
+      ],
+      "lookAt": [
+        0,
+        16,
+        -10
+      ],
+      "fov": 36
     }
   ],
   "runtimeLodOverlay": {
@@ -142,7 +166,7 @@
         "slot": "trim",
         "graph": "metal_painted",
         "roughness": 0.55,
-        "metallic": 0.28
+        "metallic": 0.15
       },
       "roof": {
         "slot": "roof",
@@ -152,9 +176,9 @@
       "glass": {
         "slot": "window",
         "localRef": "palette:#ffffff",
-        "name": "Blue-grey station glazing",
+        "name": "Dark blue-grey station glazing",
         "roughness": 0.39,
-        "metallic": 0.16
+        "metallic": 0.12
       }
     },
     "authoredLevels": {
@@ -170,7 +194,7 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.28
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
@@ -180,9 +204,9 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey station glazing",
+            "name": "Dark blue-grey station glazing",
             "roughness": 0.39,
-            "metallic": 0.16
+            "metallic": 0.12
           }
         },
         "errorMeters": 2.2
@@ -199,7 +223,7 @@
             "slot": "trim",
             "graph": "metal_painted",
             "roughness": 0.55,
-            "metallic": 0.28
+            "metallic": 0.15
           },
           "roof": {
             "slot": "roof",
@@ -209,9 +233,9 @@
           "glass": {
             "slot": "window",
             "localRef": "palette:#ffffff",
-            "name": "Blue-grey station glazing",
+            "name": "Dark blue-grey station glazing",
             "roughness": 0.39,
-            "metallic": 0.16
+            "metallic": 0.12
           }
         },
         "errorMeters": 1.2
@@ -222,10 +246,10 @@
     "optimize": false
   },
   "mesh": {
-    "triangles": 4604,
-    "vertices": 11256,
+    "triangles": 12442,
+    "vertices": 29370,
     "materials": 4,
-    "bytes": 463276,
-    "sha256": "sha256:fc556df5090a6658b095e0e57827244cd4bc882cbe6e1ddb42cc8d34d56507f0"
+    "bytes": 1209412,
+    "sha256": "sha256:dc20c9da0bc3626c540539fa5ebdd8d407c95f6f31e53772d29d41f56a845266"
   }
 }

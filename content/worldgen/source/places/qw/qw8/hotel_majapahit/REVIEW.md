@@ -57,5 +57,9 @@ frame and dry reference must match the pre-repair snapshot. Roof/ceiling rays
 also check the repaired physical join.
 
 Final current-frame decisions and hashes belong in `qa.json`. Placement is
-a bounded source-relative preview without footprint replacement or cutout.
-Another host terrain field needs its own contact review.
+a bounded preview with a building cutout: the mapped historic ranges go, the later
+eastern wing stays as a mapped building. Since 25 December 2026 it has the fixed
+height 6.9 m on the level site grade "Hotel Majapahit, Surabaya, compound and the
+blocks beside it" (`content/earth/terrain/site-grades.json`): both elevation sources
+of the viewer held roofs under the rear courts, while DeltaDTM reads flat ground of
+2.5 to 3.3 m there.

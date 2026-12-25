@@ -17,14 +17,22 @@ const p = JSON.parse(
   A = p.parameters.architecturalSections,
   R = p.outline.slice(0, -1),
   ref = 'palette:#ffffff';
+// Level 0 is the forecourt at the foot of the gate stair. The hilltop falls some 6 m from there to the
+// northern bastions, so the battered curtain runs on below level 0 into the slope.
+const wallFoot = -7.6,
+  stairFoot = -1.2;
 const C = {
-    rubble: rgb('898276'),
-    plaster: rgb('bf987c'),
+    // Read from open photographs: stones in reddish earth mortar, parapets of pale sand-colored plaster.
+    rubble: rgb('9d8168'),
+    plaster: rgb('ccab86'),
     roof: rgb('ac6549'),
     trim: rgb('c6bca5'),
     wood: rgb('57554a'),
-    metal: rgb('44483e'),
+    metal: rgb('4a3f3a'),
   },
+  ochre = rgb('cba775'), // the barracks in the court
+  brick = rgb('94695a'), // the gate stair
+  weathered = rgb('b9ae9f'), // the sentry box
   surfaces = {
     rubble: { slot: 'wall', graph: 'stone_drywall', roughness: 0.99, metallic: 0 },
     plaster: { slot: 'wall', graph: 'plaster_lime', roughness: 0.98, metallic: 0 },
@@ -191,11 +199,11 @@ function arch(x, y, w, h, n) {
     ]),
   ];
 }
-function reveal(o, s, r, P, n, depth, back = true, col) {
+function reveal(o, s, r, P, n, depth, back = true, col, sides) {
   for (let i = 0; i < r.length; i++) {
     const a = r[i],
       b = r[(i + 1) % r.length];
-    Q(o, s, [P(...a), P(...b), P(...b, -depth), P(...a, -depth)]);
+    Q(o, s, [P(...a), P(...b), P(...b, -depth), P(...a, -depth)], undefined, sides);
   }
   if (back) panel(o, 'wood', r, (x, y) => P(x, y, -depth), n, [], col ?? rgb('41463b'));
 }
@@ -222,12 +230,12 @@ function wall(o, d, i) {
     const l = gx - A.gateWidth / 2 - 0.12,
       r = gx + A.gateWidth / 2 + 0.12;
     for (const q of [
-      rect(0, 0, l, A.walkFloor),
-      rect(r, 0, f.l, A.walkFloor),
-      rect(l, 0, r, A.gateFloor),
+      rect(0, wallFoot, l, A.walkFloor),
+      rect(r, wallFoot, f.l, A.walkFloor),
+      rect(l, wallFoot, r, A.gateFloor),
     ])
       panel(o, 'rubble', q, WP, f.n);
-  } else panel(o, 'rubble', rect(0, 0, f.l, A.walkFloor), WP, f.n, holes);
+  } else panel(o, 'rubble', rect(0, wallFoot, f.l, A.walkFloor), WP, f.n, holes);
   const h = gate ? A.gateParapetTop : A.walkFloor + A.parapetHeight,
     station = p.parameters.cannonSlots.find((c) => c.edge === i),
     slot = station ? ft.l * station.t : null;
@@ -285,12 +293,17 @@ function wall(o, d, i) {
       [0, 1, 0],
     );
     for (const s of [-1, 1])
-      Q(o, 'plaster', [
-        ft.P(x + s * 0.52, A.walkFloor + 0.25),
-        ft.P(x + s * 0.52, h),
-        fi.P(xi + s * 0.92, h),
-        fi.P(xi + s * 0.92, A.walkFloor + 0.2),
-      ]);
+      Q(
+        o,
+        'plaster',
+        [
+          ft.P(x + s * 0.52, A.walkFloor + 0.25),
+          ft.P(x + s * 0.52, h),
+          fi.P(xi + s * 0.92, h),
+          fi.P(xi + s * 0.92, A.walkFloor + 0.2),
+        ],
+        [-s * ft.u[0], 0, -s * ft.u[1]],
+      );
     for (const [lo, hi, li, ri] of [
       [0, x - 0.52, 0, xi - 0.92],
       [x + 0.52, ft.l, xi + 0.92, fi.l],
@@ -298,6 +311,18 @@ function wall(o, d, i) {
       Q(o, 'plaster', [ft.P(lo, h), ft.P(hi, h), fi.P(ri, h), fi.P(li, h)], [0, 1, 0]);
   } else Q(o, 'plaster', [ft.P(0, h), ft.P(ft.l, h), fi.P(fi.l, h), fi.P(0, h)], [0, 1, 0]);
   if (gate) {
+    // The parapet over the gate is higher than its neighbors: close its two ends.
+    const low = A.walkFloor + A.parapetHeight;
+    for (const [x, xi, side] of [
+      [0, 0, -1],
+      [ft.l, fi.l, 1],
+    ])
+      Q(
+        o,
+        'plaster',
+        [ft.P(x, low), ft.P(x, h), fi.P(xi, h), fi.P(xi, low)],
+        [side * ft.u[0], 0, side * ft.u[1]],
+      );
     const outer = rect(
       ft.l * A.gateStation - 0.97,
       A.walkFloor,
@@ -333,8 +358,8 @@ const lowerUV = [
     [14.5, 2],
     [14.5, 7.6],
     [16.6, 7.6],
-    [16.6, 17.8],
-    [14.5, 17.8],
+    [16.6, 15.8],
+    [14.5, 15.8],
     [14.5, 19.5],
     [1.2, 19.5],
     [1.2, 21.8],
@@ -344,8 +369,8 @@ const lowerUV = [
   ],
   LOWER = lowerUV.map((v) => K(...v));
 function courtyard(o, d) {
-  flat(o, 'rubble', top, A.walkFloor, [LOWER], true, rgb('b3a28b'));
-  flat(o, 'rubble', LOWER, A.courtFloor, [], true, rgb('b3a28b'));
+  flat(o, 'rubble', top, A.walkFloor, [LOWER], true, rgb('aaa496'));
+  flat(o, 'rubble', LOWER, A.courtFloor, [], true, rgb('aaa496'));
   for (let i = 0; i < LOWER.length; i++) {
     const f = frame(LOWER[i], LOWER[(i + 1) % LOWER.length]);
     Q(
@@ -447,6 +472,19 @@ function doorway(o, d) {
       'roof',
       [P(x - 2.2, 0, depth), P(x + 2.2, 0, depth), P(x + w / 2, y, 0), P(x - w / 2, y, 0)],
       [0, 1, 0],
+      brick,
+    );
+    Q(
+      o,
+      'roof',
+      [
+        P(x - 2.2, stairFoot, depth),
+        P(x + 2.2, stairFoot, depth),
+        P(x + 2.2, 0, depth),
+        P(x - 2.2, 0, depth),
+      ],
+      f.n,
+      brick,
     );
     return;
   }
@@ -461,25 +499,33 @@ function doorway(o, d) {
       'roof',
       [P(x - ww / 2, hh, z), P(x + ww / 2, hh, z), P(x + ww / 2, hh, zz), P(x - ww / 2, hh, zz)],
       [0, 1, 0],
+      brick,
     );
     Q(
       o,
       'roof',
       [
-        P(x - ww / 2, j * rise, z),
-        P(x + ww / 2, j * rise, z),
+        P(x - ww / 2, j ? j * rise : stairFoot, z),
+        P(x + ww / 2, j ? j * rise : stairFoot, z),
         P(x + ww / 2, hh, z),
         P(x - ww / 2, hh, z),
       ],
       f.n,
+      brick,
     );
     for (const s of [-1, 1])
-      Q(o, 'roof', [
-        P(x + (s * ww) / 2, 0, z),
-        P(x + (s * ww) / 2, hh, z),
-        P(x + (s * ww) / 2, hh, zz),
-        P(x + (s * ww) / 2, 0, zz),
-      ]);
+      Q(
+        o,
+        'roof',
+        [
+          P(x + (s * ww) / 2, stairFoot, z),
+          P(x + (s * ww) / 2, hh, z),
+          P(x + (s * ww) / 2, hh, zz),
+          P(x + (s * ww) / 2, stairFoot, zz),
+        ],
+        [s * f.u[0], 0, s * f.u[1]],
+        brick,
+      );
   }
 }
 function room(o, room, d) {
@@ -519,12 +565,12 @@ function room(o, room, d) {
         specs.push({ kind: door ? 'door' : 'window', r });
       }
     }
-    panel(o, 'plaster', rect(0, A.courtFloor, f.l, eave), f.P, out, holes);
+    panel(o, 'plaster', rect(0, A.courtFloor, f.l, eave), f.P, out, holes, ochre);
     for (const h of specs) {
       if (h.kind === 'passage') continue;
       const depth = h.kind === 'window' ? A.windowRecess : A.doorRecess,
         P = f.P;
-      reveal(o, 'plaster', h.r, P, out, depth);
+      reveal(o, 'plaster', h.r, P, out, depth, true, undefined, ochre);
       if (d > 1 && h.kind === 'window') {
         const l = h.r[0][0],
           r = h.r[1][0],
@@ -564,19 +610,15 @@ function room(o, room, d) {
     for (let i = 0; i < archR.length; i++) {
       const a = archR[i],
         b = archR[(i + 1) % archR.length];
-      Q(o, 'plaster', [W(a[0], a[1], v0), W(b[0], b[1], v0), W(b[0], b[1], v1), W(a[0], a[1], v1)]);
+      if (a[1] === A.courtFloor && b[1] === A.courtFloor) continue; // The court's floor runs through the passage.
+      Q(
+        o,
+        'plaster',
+        [W(a[0], a[1], v0), W(b[0], b[1], v0), W(b[0], b[1], v1), W(a[0], a[1], v1)],
+        undefined,
+        ochre,
+      );
     }
-    Q(
-      o,
-      'rubble',
-      [
-        W(gx - 0.95, A.courtFloor, v0),
-        W(gx + 0.95, A.courtFloor, v0),
-        W(gx + 0.95, A.courtFloor, v1),
-        W(gx - 0.95, A.courtFloor, v1),
-      ],
-      [0, 1, 0],
-    );
   }
   const alongU = x1 - x0 >= v1 - v0,
     lo = alongU ? x0 : v0,
@@ -605,6 +647,7 @@ function room(o, room, d) {
       'plaster',
       [RP(end, eave, side0 + 0.23), RP(end, eave, side1 - 0.23), RP(end, roof, mid)],
       [axis[0] * sign, 0, axis[1] * sign],
+      ochre,
     );
   }
   if (d > 1) {
@@ -742,6 +785,7 @@ function bartizan(o, d) {
         'plaster',
         [rings[j - 1][i], rings[j - 1][k], rings[j][k], rings[j][i]],
         [rings[j][i][0] - c[0], 0, rings[j][i][2] - c[1]],
+        weathered,
       );
     }
   const bands = d === 0 ? 2 : d === 1 ? 3 : d === 2 ? 5 : 9;
@@ -762,11 +806,39 @@ function bartizan(o, d) {
         'plaster',
         [last[i], last[k], rr[k], rr[i]],
         [rr[i][0] - c[0], rr[i][1] - F - 6.1, rr[i][2] - c[1]],
+        weathered,
       );
     }
     last = rr;
   }
-  beam(o, 'trim', [c[0], F + 6.8, c[1]], [c[0], F + 7.15, c[1]], 0.08, d === 0 ? 4 : 8);
+  // The finial in the photographs: a tapering stone with a ball on it.
+  const sides = d === 0 ? 4 : d === 1 ? 5 : 10,
+    finial = [
+      [6.76, 0.2],
+      [6.9, 0.18],
+      [7.24, 0.08],
+      ...(d > 1
+        ? [
+            [7.29, 0.115],
+            [7.38, 0.115],
+          ]
+        : []),
+      [7.45, 0.02],
+    ].map(([y, r]) =>
+      Array.from({ length: sides }, (_, i) => [
+        c[0] + r * Math.sin((i * 2 * Math.PI) / sides),
+        F + y,
+        c[1] + r * Math.cos((i * 2 * Math.PI) / sides),
+      ]),
+    );
+  for (let j = 1; j < finial.length; j++)
+    for (let i = 0; i < sides; i++) {
+      const k = (i + 1) % sides,
+        q = [finial[j - 1][i], finial[j - 1][k], finial[j][k], finial[j][i]],
+        x = (q[0][0] + q[1][0]) / 2 - c[0],
+        z = (q[0][2] + q[1][2]) / 2 - c[1];
+      Q(o, 'plaster', q, [x, 0, z], weathered);
+    }
   if (d) {
     const f = frame([c[0] - 0.35, c[1] + 0.67], [c[0] + 0.35, c[1] + 0.67]);
     panel(o, 'wood', arch(0.35, 4.45, 0.48, 1.3, d === 3 ? 10 : 5), f.P, [0, 0, 1]);
@@ -774,7 +846,15 @@ function bartizan(o, d) {
 }
 function build(o, _f, d = 3) {
   for (let i = 0; i < R.length; i++) wall(o, d, i);
-  flat(o, 'rubble', R, 0, [], false);
+  const t = wallFoot / A.walkFloor; // the outline at the foot of the batter
+  flat(
+    o,
+    'rubble',
+    R.map((v, i) => v.map((x, k) => x + (top[i][k] - x) * t)),
+    wallFoot,
+    [],
+    false,
+  );
   courtyard(o, d);
   for (const r of p.parameters.rooms) room(o, r, d);
   doorway(o, d);
@@ -850,6 +930,6 @@ export const santaRosaModel = {
     'Whole native19-control fort/bastions/batteredroughrubblecurtain/ochreparapets/realopenembrasures/fiveintrinsiccannons/wholelowercourtyardandraisedwalk/Ushapedlowbarracks/trueopenarchpassage/higherguardroom/domedbartizan/realrecessedwoodgate/cresttablet/taperedbrickentrystair. Interiorroomplan/heights/batter/roofprofiles/cannoncensus/gatestation/bartizanlocation/hiddenwindows original boundedphotoestimates, notmetricpanorama projection or privateinterior. Finecrest is simplified originalrelief withoutlettering.',
     'Five exactpublishedQualla creatorOwn/selfCC0 originals byWilfredor/ThePhotographer individuallyinspected/nativeSHA1matched. No supplemental photos/generatedbitmap/photo textures/copiedmesh/protectedplan/rightsmetadata repair. Otherislandforts/roads/trees/hill/people/antenna/flags/lettering excluded.',
     'Six actualmaterialcombinations maximum: stone_drywall/plaster_lime/clay_fired/stone_limestone_raw plusopaquewood/metal palettes. Physicalbarreltile ribs/windowbars/doorstuds/hollowcannonbores atnear levels; skyline preserveswholefort/court/roof/arch/gate/cannons withreducedprofiles.',
-    'Independent400m129x129/16641values/two rawTerrariumtiles frozen before allfloors/sections/geometry. Floor0 relativefixed96.5453m datum unsurveyed; exacthillfoundation/gatestep/plazaattachment unresolved. No fieldfit/flatten/reacquire, geographicpreview/replaceFootprintfalse. Intrinsiccourt/gunwalk arestructure; no hill/road/siteplate.',
+    'Level 0 is the paved forecourt at the foot of the gate stair. The curtain and bastions continue with the same batter to 7.6 m below it, because the open elevation data fall by 5 to 7 m from the forecourt to the northern bastions; the photographs show the walls standing higher on the downhill sides, but the real heights of their feet are not surveyed. The hilltop itself is not levelled, and road, hill and forecourt paving are not part of the model.',
   ],
 };

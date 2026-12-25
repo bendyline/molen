@@ -697,17 +697,22 @@ function build(o, frame, detail) {
           );
   }
   hub(o, detail);
-  if (detail)
-    for (const f of frame.features.slice(1, 7)) {
-      if (f.id === 'buildings/35184422281912') continue;
-      const parts = outbuildings[f.id];
-      prism(o, f.rings, -3, Math.min(...parts.map(([top]) => top)), stone);
-      ridges(f.rings[0]).forEach(([a, b, width], i) => {
-        const [top, rise] = parts[i];
-        if (i === 0 && parts.length > 1) prism(o, [rect(a, b, width)], -3, top, stone);
-        pitched(o, a, b, width, top, rise, 0, false);
-      });
+  // The far level keeps these too: the explorer takes the ground plan that replaces mapped buildings from it.
+  for (const f of frame.features.slice(1, 7)) {
+    if (f.id === 'buildings/35184422281912') continue;
+    const parts = outbuildings[f.id];
+    if (!detail) {
+      const [top, rise] = parts[0];
+      prism(o, f.rings, -3, top + rise / 2, stone);
+      continue;
     }
+    prism(o, f.rings, -3, Math.min(...parts.map(([top]) => top)), stone);
+    ridges(f.rings[0]).forEach(([a, b, width], i) => {
+      const [top, rise] = parts[i];
+      if (i === 0 && parts.length > 1) prism(o, [rect(a, b, width)], -3, top, stone);
+      pitched(o, a, b, width, top, rise, 0, false);
+    });
+  }
   // The outer wall follows three mapped corner towers; it stays level along the front and rises to the north with the street.
   for (let i = 0; i < 4; i++) {
     const a = corners[i],

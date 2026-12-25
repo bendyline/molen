@@ -16,7 +16,7 @@ Main facade and twin towers, rear wing layout, three guest-house footprints, poo
 
 The 1941 aerial is supplementary layout evidence only. Modern exterior photographs control visible fabric; exact current roof services and restoration details remain uncertain.
 
-Neptune pool center is mapped; basin dimensions come from California State Parks. Detailed curved perimeter, retaining joins and vertical terrace levels are interpretations, with unmodified host terrain retained for review.
+Neptune pool center is mapped; basin dimensions come from California State Parks. Detailed curved perimeter, retaining joins and the exact edges of the terraces are interpretations; the ground around them is a site grade after the USGS survey.
 
 Guest roofs and hidden sides are conservative approximations. Outlying service buildings, the broader estate, vegetation and zoo are outside this model. Reference photos are not embedded or redistributed.
 

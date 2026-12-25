@@ -1,8 +1,10 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.putra_mosque",
   "inputHash": "sha256:07b7a44c93e48ac5d5654f0659a90bc23cec25f8c7423dbee757515b279e37bb",
-  "placementHash": "sha256:cd1dc4ba52358b3cc0e508c823d3965d2835fbbdc35d3f7350edec92852d77d5",
+  "sourceHash": "sha256:6a288123e9b754c7dc654d688e76102f4f0b462229935ffea757e0c7f7219adf",
+  "runtimeHash": "sha256:509f6ed5c9c2578972f434b6517eef2219c0389a4502008a41625e8b105f9669",
+  "placementHash": "sha256:3965e6b545a0877563772f2ca3c7a73f597d7529b2b7054875c8dd5530442cde",
   "entry": {
     "id": "putra.mosque",
     "title": "Putra Mosque",
@@ -19,7 +21,177 @@
       "wikidata": "Q2344561",
       "maxDistance": 80
     },
-    "replaceFootprint": true,
+    "replaceFootprint": false,
+    "buildingCutout": {
+      "outline": [
+        [
+          -49.47,
+          49.33
+        ],
+        [
+          -49.42,
+          -49.34
+        ],
+        [
+          47.43,
+          -49.27
+        ],
+        [
+          47.49,
+          -49.14
+        ],
+        [
+          49.63,
+          -49.13
+        ],
+        [
+          49.47,
+          49.26
+        ]
+      ],
+      "outlines": [
+        [
+          [
+            -49.47,
+            49.33
+          ],
+          [
+            -49.42,
+            -49.34
+          ],
+          [
+            47.43,
+            -49.27
+          ],
+          [
+            47.49,
+            -49.14
+          ],
+          [
+            49.63,
+            -49.13
+          ],
+          [
+            49.47,
+            49.26
+          ]
+        ],
+        [
+          [
+            71.93,
+            23.02
+          ],
+          [
+            74.2,
+            20.59
+          ],
+          [
+            74.23,
+            18.68
+          ],
+          [
+            74.04,
+            18.24
+          ],
+          [
+            74.23,
+            18.16
+          ],
+          [
+            74.32,
+            17.26
+          ],
+          [
+            77.3,
+            17.47
+          ],
+          [
+            79.54,
+            15.12
+          ],
+          [
+            81.93,
+            17.39
+          ],
+          [
+            85.24,
+            17.48
+          ],
+          [
+            85.15,
+            20.77
+          ],
+          [
+            87.13,
+            22.8
+          ],
+          [
+            87.13,
+            22.89
+          ],
+          [
+            85.12,
+            25.12
+          ],
+          [
+            84.96,
+            28.12
+          ],
+          [
+            84.9,
+            28.18
+          ],
+          [
+            82.06,
+            28.21
+          ],
+          [
+            79.8,
+            30.6
+          ],
+          [
+            77.3,
+            28.07
+          ],
+          [
+            75.3,
+            28.21
+          ],
+          [
+            75.3,
+            28.26
+          ],
+          [
+            74.15,
+            28.29
+          ],
+          [
+            74.1,
+            28.23
+          ],
+          [
+            74.07,
+            27.09
+          ],
+          [
+            74.13,
+            27.09
+          ],
+          [
+            74.18,
+            24.98
+          ]
+        ]
+      ],
+      "minimumCoverage": 0.9,
+      "basis": "The mapped mosque with its domes, turrets and minaret, all shown by the model; the arcade roof round the forecourt, on which the model does not stand, stays. Outlines grown by 0.6 m, OpenStreetMap ODbL 1.0."
+    },
+    "bounds": [
+      101.6883,
+      2.9353,
+      101.6904,
+      2.9369
+    ],
     "groundCutout": {
       "outline": [
         [
@@ -191,16 +363,137 @@
       "modelHeight": 0,
       "basis": "Standard Protomaps20261014 /Mapzen-USGS viewer extractN0478;datum 44.59826109734036 m. 1035 selected-pad samples span -13.885171013491355 to 14.905460220561409 m. Floor -5.0104090150284195 m is the median of 155 main/minaret edge samples plus0.3 m. The synthetic review terrain seats the pads with an8 m apron and8 m outer blend to prevent coarse3.6 m fixture interpolation from burying the facade;this is an illustrative fixture adjustment,not measured shoreline grading. Two masks cover the complete selected podium and minaret base;independent mapped hall/pavilion parts explain filling the retained relation inner rings. Footings sample grade at<=3 m. Host water and circulation remain separate. Exact waterline,pier depth,stairs,thresholds,retaining levels and foundation engineering are unverified."
     },
-    "bounds": [
-      101.6883,
-      2.9353,
-      101.6904,
-      2.9369
-    ],
     "minLevel": 13,
     "status": "preview",
     "source": "https://build.protomaps.com/20261014.pmtiles",
     "note": "Retained Q2344561 /relation8518759 identity,anchor,undirected axis,10-vertex outer envelope and all five inner rings remain unchanged in the source record. Current named mosque POI and podium ring share id52776566652007. The large inner ring is occupied by separately mapped hall geometry and the four circular rings by mapped domed pavilions;they are not treated as open courtyards. All current parts fully inside the retained outer envelope,plus three explicit minaret controls,are selected. The minaret sits outside the square podium. Front facing,rooftop roles,arcade/lattice rhythm and exact vertical datums remain approximate. Adjacent circulation/causeway buildings remain host content. Standard Protomaps20261014 /Mapzen-USGS viewer extractN0478;datum 44.59826109734036 m. 1035 selected-pad samples span -13.885171013491355 to 14.905460220561409 m. Floor -5.0104090150284195 m is the median of 155 main/minaret edge samples plus0.3 m. The synthetic review terrain seats the pads with an8 m apron and8 m outer blend to prevent coarse3.6 m fixture interpolation from burying the facade;this is an illustrative fixture adjustment,not measured shoreline grading. Two masks cover the complete selected podium and minaret base;independent mapped hall/pavilion parts explain filling the retained relation inner rings. Footings sample grade at<=3 m. Host water and circulation remain separate. Exact waterline,pier depth,stairs,thresholds,retaining levels and foundation engineering are unverified. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "putra.mosque",
+  "groundContactVerified": false,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "putra.mosque",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": -22.5,
+    "baseElevation": 42.07,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 42.07,
+    "siteGrades": [],
+    "planM2": 9799,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.979,
+      "modelOutsideMapped": 0.02,
+      "centroidOffsetM": 0.2,
+      "buildings": [
+        {
+          "osm": "relation/8518759",
+          "id": 52776566652007,
+          "areaM2": 5257,
+          "covered": 1
+        },
+        {
+          "osm": "way/122160157",
+          "id": 35184494248989,
+          "areaM2": 3832,
+          "covered": 1
+        },
+        {
+          "osm": "way/122160158",
+          "id": 35184494248990,
+          "areaM2": 1186,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8518763",
+          "id": 52776566652011,
+          "areaM2": 397,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8518761",
+          "id": 52776566652009,
+          "areaM2": 327,
+          "covered": 1
+        },
+        {
+          "osm": "relation/8518760",
+          "id": 52776566652008,
+          "areaM2": 213,
+          "covered": 1
+        },
+        {
+          "osm": "way/265385286",
+          "id": 35184637474118,
+          "areaM2": 111,
+          "covered": 1
+        },
+        {
+          "osm": "way/265385295",
+          "id": 35184637474127,
+          "areaM2": 111,
+          "covered": 1
+        },
+        {
+          "osm": "way/122160150",
+          "id": 35184494248982,
+          "areaM2": 110,
+          "covered": 1
+        },
+        {
+          "osm": "way/265385291",
+          "id": 35184637474123,
+          "areaM2": 110,
+          "covered": 1
+        },
+        {
+          "osm": "way/265385280",
+          "id": 35184637474112,
+          "areaM2": 109,
+          "covered": 1
+        },
+        {
+          "osm": "way/265385287",
+          "id": 35184637474119,
+          "areaM2": 109,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.39,
+      "gapP95": 0.12,
+      "gapMax": 1.34,
+      "zeroMin": -17.73,
+      "zeroP50": 3.28,
+      "zeroMax": 12.5,
+      "floatingRimShare": 0.03
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 46.46,
+      "groundAtAnchor": 46.46,
+      "gapP50": -0.42,
+      "gapMax": 3.32,
+      "zeroMin": -12.85,
+      "zeroP50": 6.38,
+      "zeroMax": 16.25,
+      "floatingRimShare": 0.36
+    }
+  },
+  "notes": "Retained Q2344561 /relation8518759 identity,anchor,undirected axis,10-vertex outer envelope and all five inner rings remain unchanged in the source record. Current named mosque POI and podium ring share id52776566652007. The large inner ring is occupied by separately mapped hall geometry and the four circular rings by mapped domed pavilions;they are not treated as open courtyards. All current parts fully inside the retained outer envelope,plus three explicit minaret controls,are selected. The minaret sits outside the square podium. Front facing,rooftop roles,arcade/lattice rhythm and exact vertical datums remain approximate. Adjacent circulation/causeway buildings remain host content. Standard Protomaps20261014 /Mapzen-USGS viewer extractN0478;datum 44.59826109734036 m. 1035 selected-pad samples span -13.885171013491355 to 14.905460220561409 m. Floor -5.0104090150284195 m is the median of 155 main/minaret edge samples plus0.3 m. The synthetic review terrain seats the pads with an8 m apron and8 m outer blend to prevent coarse3.6 m fixture interpolation from burying the facade;this is an illustrative fixture adjustment,not measured shoreline grading. Two masks cover the complete selected podium and minaret base;independent mapped hall/pavilion parts explain filling the retained relation inner rings. Footings sample grade at<=3 m. Host water and circulation remain separate. Exact waterline,pier depth,stairs,thresholds,retaining levels and foundation engineering are unverified. Independently reproduced the retained 10 outer vertices and all five inner rings, 54 current PMTiles controls with 814 vertices and verbatim properties/height tags, and the named mosque point. The separately mapped hall and domed pavilions occupy the retained inner rings; these are not open courts. All 390 footprint checks preserve eight host buildings. All 1,068 FrontSide probes pass for lower arcade passages, near soffits, opaque hall fields, hall roof, all ten finials, paved bases and seated foundations. Standard DEM reproduces 1,035 selected-pad samples, 155 edge samples and 1,384 seated/blended fixture samples. The 16-bit fixture is reproducible. Its 8 m apron and 8 m outer blend prevent coarse terrain interpolation from burying facades; this illustrative fixture adjustment does not verify actual shoreline grading, host water level or pier contact. A cutout (2026-12-25) takes away the same 54 mapped parts as before; the mapped arcade round the forecourt (way 23006814), which the setting before cut at a tile line, stays whole. The explorer draws it as a plain block, because its roof tag does not reach the map tiles."
 }

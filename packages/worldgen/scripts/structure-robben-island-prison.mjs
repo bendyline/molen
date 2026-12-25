@@ -78,6 +78,7 @@ function at(o, x, z, a = 0, base = 0) {
     },
   };
 }
+const unit = (n) => n.map((v) => v / Math.hypot(...n));
 function face(o, s, x, y, z, w, h, c, n = 1) {
   quad(
     o,
@@ -100,8 +101,8 @@ function windowSill(o, x, z, y, w) {
       [x - w / 2, y - 0.12, z + 0.28],
     ],
     b = p.map((v) => [v[0], v[1] - 0.08, v[2]]);
-  quad(o, 'metal', p, [0, 0.36, 0.1], red);
-  quad(o, 'metal', b, [0, -0.36, -0.1], red);
+  quad(o, 'metal', p, unit([0, 0.36, 0.1]), red);
+  quad(o, 'metal', b, unit([0, -0.36, -0.1]), red);
   for (let i = 0; i < 4; i++) {
     const j = (i + 1) % 4,
       n = [
@@ -172,7 +173,7 @@ function gable(o, w, depth, y, rise, d) {
         [W, Y + rise, 0],
         [-W, Y + rise, 0],
       ],
-      [0, D, sign * rise],
+      unit([0, D, sign * rise]),
       roof,
     );
     if (d)
@@ -185,11 +186,12 @@ function gable(o, w, depth, y, rise, d) {
           [W, Y + rise - 0.12, 0],
           [-W, Y + rise - 0.12, 0],
         ],
-        [0, -D, -sign * rise],
+        unit([0, -D, -sign * rise]),
         roof,
       );
     if (d) {
-      B(o, 'metal', 0, Y - 0.08, sign * D, w + 0.8, 0.14, 0.16, white);
+      // Eave boards and rakes cover the whole 12 cm edge of the roof, or one sees in between its sheets.
+      B(o, 'metal', 0, Y - 0.15, sign * D, w + 0.8, 0.21, 0.16, white);
       if (d > 1) {
         const step = d > 2 ? 0.55 : 3.5;
         for (let x = -W + 0.1; x < W; x += step) {
@@ -202,7 +204,7 @@ function gable(o, w, depth, y, rise, d) {
               [x + 0.045, Y + rise + 0.018, 0],
               [x, Y + rise + 0.018, 0],
             ],
-            [0, D, sign * rise],
+            unit([0, D, sign * rise]),
             white,
           );
         }
@@ -225,7 +227,15 @@ function gable(o, w, depth, y, rise, d) {
     );
     if (d > 1)
       for (const s of [-1, 1])
-        beam(o, 'metal', [sign * W, Y, s * D], [sign * W, Y + rise, 0], 0.12, 0.14, white);
+        beam(
+          o,
+          'metal',
+          [sign * W, Y - 0.045, s * D],
+          [sign * W, Y + rise - 0.045, 0],
+          0.12,
+          0.23,
+          white,
+        );
   }
 }
 function block(
@@ -257,6 +267,7 @@ function block(
     const f = at(q, 0, 0, sign === 1 ? 0 : Math.PI);
     masonry(f, w, whiteTop ? 2.05 : h, depth / 2 + 0.015, d);
     if (!(sign === 1 ? front : back) || !d) continue;
+    // Windows are cut to end below the eaves of the low outbuildings.
     const count = Math.max(1, Math.round((w - 2) / 3.3));
     const positions =
       entrance && sign === 1
@@ -269,7 +280,7 @@ function block(
         depth / 2 + 0.06,
         1.45 + y,
         whiteTop ? 0.8 : 1.35,
-        whiteTop ? 1.05 : 1.35,
+        Math.min(whiteTop ? 1.05 : 1.35, h - 1.45 - 0.2),
         barredFront && sign === 1 ? d : d > 1 ? d : 0,
         entrance ? red : white,
         barredFront && sign === 1,
@@ -284,7 +295,7 @@ function block(
       const f = at(q, (sign * w) / 2, 0, (sign * Math.PI) / 2);
       masonry(f, depth, whiteTop ? 2.05 : h, 0.015, d);
       for (const xx of [-depth / 3, 0, depth / 3])
-        window(f, xx, 0.06, 1.45 + y, 0.9, 1.3, d > 1 ? d : 0);
+        window(f, xx, 0.06, 1.45 + y, 0.9, Math.min(1.3, h - 1.45 - 0.2), d > 1 ? d : 0);
     }
   if (entrance) {
     B(q, 'plaster', -5, y, depth / 2 + 0.12, 4.4, 2.8, 0.3, white);
@@ -294,7 +305,10 @@ function block(
   }
 }
 function wall(o, a, b, y, h, d) {
-  beam(o, 'concrete', [a[0], y + h / 2, a[1]], [b[0], y + h / 2, b[1]], 0.38, h, concrete);
+  // The yards slope along these walls: their footing reaches 2.2 m below the level at mid length.
+  const foot = 2.2,
+    mid = y + (h - foot) / 2;
+  beam(o, 'concrete', [a[0], mid, a[1]], [b[0], mid, b[1]], 0.38, h + foot, concrete);
   if (d > 1) beam(o, 'concrete', [a[0], y + h, a[1]], [b[0], y + h, b[1]], 0.48, 0.13, white);
 }
 function hBlock(o, cx, cz, d) {

@@ -28,3 +28,15 @@ Ground heights: open planet terrain and [Mapzen Terrain Tiles](https://github.co
 - Heights from the same scale: podium 8.6 m, tall block 24.2 m. Terrace 3.3 m from the size of people on and below it.
 - The tall block is ten bays (54.5 m) deep, up to the rear edge of the mapped courts. No open view shows its rear.
 - The rear part has the height of the podium. Side and rear walls repeat the front.
+
+## Ground under the placement
+
+- [ATLAS/ICESat-2 L2A Global Geolocated Photon Data (ATL03), Version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA National Snow and Ice Data Center, read 2026-12-24 through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service. Licence, from NASA's catalogue record: "These data are freely, openly, and fully available to use without restrictions, provided that you cite the data". Pass of 21 October 2024 (track 535), heights turned from the ellipsoid to the EGM2008 geoid with the [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif) of the public-domain NGA grid. Ground heights: 3.2 to 3.6 m on the esplanade about 90 m in front of the entrance, 3.8 to 4.0 m at the Autoroute, 0 to 0.3 m on the sea.
+- [DeltaDTM](https://doi.org/10.4121/21997565.v4), M. Pronk and others, CC BY 4.0, read 2026-12-24: mostly 4 to 5 m round the building. It reads 0.3 m higher than the laser here and was lowered by that.
+- [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), source-specific open-data terms, zoom 14, and the published planet terrain, read 2026-12-24: the false hill, the false land in the sea, and the ground outside the grade.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, published planet tiles, read 2026-12-24: the edge of the sea and the lagoon.
+- The photographs named above: one flat paved esplanade up to the foot of the building.
+
+The site grade "Palais du Peuple Conakry, esplanade and shore" gives the ground. The building stands level at 3.8 m. The sea and the lagoon keep their level.
+
+Estimate: the laser profile does not cross the building. The height there follows from the esplanade and from DeltaDTM and is good to about 0.7 m.

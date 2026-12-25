@@ -9,11 +9,11 @@
     "longitude": 31.0303663,
     "latitude": -29.8289948
   },
-  "visualBrief": "White oval stadium on a raised platform. A steel arch of 340 m rises to 106 m on one northern foot and splits in two at the south, where the bowl stands open between its legs. Cables carry a folded white membrane whose inner edge rises to a row of points. Tall white columns and blades with light perforated screens form the facade, higher on the long sides than over the ends.",
+  "visualBrief": "White oval stadium on a raised platform that stands 5 m over the northern plaza and more than 7 m over the streets on its long sides. A steel arch of 340 m rises to 106 m on one northern foot and splits in two at the south, where the bowl stands open between its legs. Cables carry a folded white membrane that rises to a row of points short of its inner edge. Tall white columns and blades with light perforated screens form the facade, higher on the long sides than over the ends. The platform runs out in a broad arm with lawns to the road bridge in the north-west, and in the south over a street to six flights of broad steps.",
   "nativeAxes": {
     "up": "+Y",
     "front": "+Z",
-    "origin": "Center of the mapped roof at the level of the plaza around the platform",
+    "origin": "Center of the mapped roof at the level of the plaza at the northern foot of the arch, 7.3 m above the sea",
     "note": "Local +X follows the arch to its single northern foot; +Z is the seaward east side. Bowl, roof opening and arch follow OpenStreetMap relation 318673 and way 172893308."
   },
   "sourceFacts": {
@@ -125,9 +125,10 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Heights of the rim and of the roof edge are read from one frontal photograph and allow about 2 m.",
-    "The slope of the southern way in, the seat colors and the inner tiers are estimates; the promenade north-west of the platform is left out.",
-    "The cable car, the roof lights, the ramps and the plaza are not part of the model.",
+    "Levels of the platform, pitch, southern steps, rim and roof follow laser passes that cross the site on a few lines; between them the shape is evened out, and allow about 1 m for the roof.",
+    "Seat colors, the upper tiers and their steps are estimates.",
+    "The street that the map takes under the southern part of the platform has no opening; the dark set-back rooms under the platform edge stand for its mouths.",
+    "The cable car, the roof lights and the plazas on the ground are not part of the model.",
     "The perforated metal screens between the columns are drawn as closed light panels, as they look from outside by day."
   ],
   "qaCameras": [
@@ -148,16 +149,16 @@
     {
       "name": "southern-legs",
       "position": [
-        -275,
-        26,
-        60
+        -345,
+        14,
+        70
       ],
       "lookAt": [
-        -60,
-        40,
+        -90,
+        30,
         0
       ],
-      "fov": 52
+      "fov": 50
     },
     {
       "name": "east-side",
@@ -186,21 +187,35 @@
         -10
       ],
       "fov": 48
+    },
+    {
+      "name": "north-west-arm",
+      "position": [
+        330,
+        70,
+        -330
+      ],
+      "lookAt": [
+        120,
+        14,
+        -80
+      ],
+      "fov": 50
     }
   ],
   "size": [
-    490.3999938964844,
+    588.5,
     113.46271276473999,
-    304
+    427.8999938964844
   ],
   "actualBounds": {
     "min": [
-      -255,
+      -322.29998779296875,
       -6.3627142906188965,
-      -151.89999389648438
+      -275.79998779296875
     ],
     "max": [
-      235.39999389648438,
+      266.20001220703125,
       107.0999984741211,
       152.10000610351562
     ]
@@ -228,10 +243,15 @@
     }
   ],
   "mesh": {
-    "triangles": 10988,
-    "vertices": 23400,
+    "triangles": 11615,
+    "vertices": 24327,
     "materials": 5,
-    "bytes": 977512,
-    "sha256": "sha256:f0f89928fc511d201d05231af9c73c71f7a185017052c76cafd293fcc561f7ad"
+    "bytes": 1018428,
+    "sha256": "sha256:539731ed05c564d3f3a316d22b9665bc3176ba8f1124dd5cf25254b4ab67d9f0"
+  },
+  "mediumFiContext": {
+    "groundY": -2.65,
+    "neighborStyle": "molen.worldgen.catalog.modern_apartments",
+    "scale": 1
   }
 }

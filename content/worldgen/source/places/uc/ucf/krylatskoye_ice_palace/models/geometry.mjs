@@ -407,16 +407,18 @@ function stair(out, vTop, vLand, vFoot, inner, outer, detail) {
       bar(out, 'tube', at(a, deck + ha + 1.78, (edge + w) / 2), at(b, deck + hb + 1.78, (edge + w) / 2), 0.08, 0.08, pale);
     }
     const count = ha === hb ? 1 : 6;
+    // Treads end inside the thickness of the sides, which are straight where the plan is curved.
+    const [left, right] = [inner - 0.02, outer + 0.27];
     for (let k = 0; k < count; k++) {
       const [p, q] = [a + ((b - a) * k) / count, a + ((b - a) * (k + 1)) / count];
       const h = ha + ((hb - ha) * k) / count;
       const down = ha + ((hb - ha) * (k + 1)) / count;
-      face(out, 'base', [at(p, deck + h, inner), at(q, deck + h, inner), at(q, deck + h, outer), at(p, deck + h, outer)],
+      face(out, 'base', [at(p, deck + h, left), at(q, deck + h, left), at(q, deck + h, right), at(p, deck + h, right)],
         paving, [0, 1, 0]);
       const t = at(q, 0);
       const s = at(p, 0);
-      if (down < h) face(out, 'base', [at(q, deck + down, inner), at(q, deck + h, inner), at(q, deck + h, outer),
-        at(q, deck + down, outer)], concrete, [t[0] - s[0], 0, t[2] - s[2]]);
+      if (down < h) face(out, 'base', [at(q, deck + down, left), at(q, deck + h, left), at(q, deck + h, right),
+        at(q, deck + down, right)], concrete, [t[0] - s[0], 0, t[2] - s[2]]);
     }
   }
   const away = at(vTop, 0).map((value, i) => value - at(vLand, 0)[i]);

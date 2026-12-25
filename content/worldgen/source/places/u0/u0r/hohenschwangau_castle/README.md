@@ -28,4 +28,4 @@ The yellow castle above the Alpsee that Crown Prince Maximilian of Bavaria had D
 - Window rows are regular where the photographs do not show a wall; the northeast front of the Kavaliersbau is partly guessed.
 - The timber sheds and galleries on the north slope follow the orthophoto; their heights are estimated.
 - Statues, frescoes, coats of arms and the swan are hinted at; garden, fountains, stairs and the paths between the courts are left out.
-- The gateway under the gate wing is a dark recess, not a passage.
+- The passage through the gate wing and the opening in the forecourt wall follow the mapped road; their width, height and arch shape are estimated.

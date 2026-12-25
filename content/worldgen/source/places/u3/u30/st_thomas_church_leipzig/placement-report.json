@@ -1,7 +1,9 @@
 {
-  "format": "molen/structure-placement-report@1",
+  "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.st_thomas_church_leipzig",
   "inputHash": "sha256:c63b2e29007ac6371b17c5ae406eda2e4e4dd268429dad0711366f58139d7756",
+  "sourceHash": "sha256:5080f8a6202a6b21d5f38f0d1c50be08d1ea4c5d5fb7f995295022ff0b8e60b8",
+  "runtimeHash": "sha256:ed4c4eba8a3d53f159a9e54194f52f8a0fbad5d45362f662d4425f677129cabe",
   "placementHash": "sha256:5d8169d5aec8459654741f6226f6d36a4b09f6e08e59b8b6ff1da8fea8875894",
   "entry": {
     "id": "st.thomas.church.leipzig",
@@ -149,5 +151,133 @@
     "source": "https://www.openstreetmap.org/way/41803555",
     "note": "The square round the church is graded level in terrain/site-grades.json. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
   },
-  "review": "Explicit authoring proposal; registration is not geographic or maximum-fidelity approval."
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "st.thomas.church.leipzig",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "st.thomas.church.leipzig",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 7.1,
+    "baseElevation": 119.5,
+    "groundAtAnchor": 119.5,
+    "siteGrades": [
+      "St. Thomas Church, Leipzig"
+    ],
+    "planM2": 2219,
+    "footprint": {
+      "mappedIdentity": null,
+      "overlapIoU": 0.934,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 0.3,
+      "buildings": [
+        {
+          "osm": "way/41803555",
+          "id": 35184413892387,
+          "areaM2": 2104,
+          "covered": 0.99
+        },
+        {
+          "osm": "way/187715427",
+          "id": 35184559804259,
+          "areaM2": 1166,
+          "covered": 1
+        },
+        {
+          "osm": "way/187715431",
+          "id": 35184559804263,
+          "areaM2": 246,
+          "covered": 1
+        },
+        {
+          "osm": "way/694223787",
+          "id": 35185066312619,
+          "areaM2": 134,
+          "covered": 1
+        },
+        {
+          "osm": "way/187715426",
+          "id": 35184559804258,
+          "areaM2": 117,
+          "covered": 1
+        },
+        {
+          "osm": "way/131450363",
+          "id": 35184503539195,
+          "areaM2": 97,
+          "covered": 1
+        },
+        {
+          "osm": "way/704704445",
+          "id": 35185076793277,
+          "areaM2": 85,
+          "covered": 1
+        },
+        {
+          "osm": "way/694223782",
+          "id": 35185066312614,
+          "areaM2": 77,
+          "covered": 1
+        },
+        {
+          "osm": "way/704704449",
+          "id": 35185076793281,
+          "areaM2": 71,
+          "covered": 1
+        },
+        {
+          "osm": "way/187715432",
+          "id": 35184559804264,
+          "areaM2": 68,
+          "covered": 1
+        },
+        {
+          "osm": "way/704704444",
+          "id": 35185076793276,
+          "areaM2": 67,
+          "covered": 1
+        },
+        {
+          "osm": "way/694223784",
+          "id": 35185066312616,
+          "areaM2": 51,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.2,
+      "gapP95": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 119.5,
+      "groundAtAnchor": 119.5,
+      "gapP50": -1.2,
+      "gapMax": -1.2,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan overlaps the mapped church by 0.934 with 0.3 m between the centers; no mapped block and no road is left inside. On its site grade the ground lies exactly at the model's zero along the whole rim, and the foundation reaches 1.2 m below it."
 }

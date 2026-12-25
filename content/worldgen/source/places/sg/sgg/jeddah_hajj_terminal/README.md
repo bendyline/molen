@@ -1,7 +1,9 @@
 # King Abdulaziz Airport Hajj Terminal
 
-Ten groups of repeated square white tensile tents in two broad banks, with tall steel masts over open processing halls.
+The pilgrims' terminal of the airport of Jeddah, designed by Skidmore, Owings & Merrill with Fazlur Khan: 210 fabric tents hung from steel pylons, in two banks of five modules with a planted mall between them.
 
-SOM and reference plans describe 210 membranes in ten modules supported by 45 m steel pylons. The structural account reports 45.75 m square units in 3 by 7 columns. The master geometry keeps all unit counts and approximates the gap between the banks and shop infill.
+The model shows the tents with their rings and cables, the pylons with their box girders, the plaza below and the two-storey halls along the aprons. The mall, its trees, the roads, the passenger bridges and the market under the tents are not part of it.
 
-See [geometry-review.md](geometry-review.md) and [site-reference.json](site-reference.json).
+`models/two-fields-of-tensile-tents.mjs` holds the shape for all four levels. Regenerate with `node content/worldgen/source/places/sg/sgg/jeddah_hajj_terminal/models/generate.mjs`; add `--check` to verify the bytes.
+
+Sources and estimates: `reference-rights/open-review.md`.

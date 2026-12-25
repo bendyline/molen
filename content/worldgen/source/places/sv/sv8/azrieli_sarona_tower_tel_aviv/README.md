@@ -1,9 +1,7 @@
 # Azrieli Sarona Tower
 
-Two overlapping glazed volumes turn as they rise above a low retail podium. Regular silvery facade courses clarify the twist against the cooler blue-gray glazing.
+Two glazed halves turn together as they rise and slide apart, so that a dark slit opens toward the roof on the north and the south side. Gray glazed retail blocks with planted decks surround the foot.
 
-Model height follows the USGBC project profile. Floor plate dimensions, twist angles and street frontage are medium-fi estimates. The older Azrieli Center complex is separate.
+The plan follows the building parts in OpenStreetMap. The appearance follows openly licensed photographs. Sources and estimates: [open review](reference-rights/open-review.md).
 
-The standalone scene uses shared Molen surfaces. The geographic placement remains a draft while native footprint and grade are reviewed. See [site-reference.json](site-reference.json) and [geometry-review.md](geometry-review.md).
-
-`node content/worldgen/source/places/sv/sv8/azrieli_sarona_tower_tel_aviv/models/generate.mjs`
+Rebuild with `node content/worldgen/source/places/sv/sv8/azrieli_sarona_tower_tel_aviv/models/generate.mjs`.

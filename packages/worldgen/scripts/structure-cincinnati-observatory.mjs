@@ -108,12 +108,16 @@ function cap(o, s, r, y, up = true) {
       [0, up ? 1 : -1, 0],
     );
 }
-function prism(o, s, r, lo, hi) {
+function sides(o, s, r, lo, hi) {
   r = clockwise(r);
   for (let i = 0; i < r.length; i++) {
     const f = frame(r[i], r[(i + 1) % r.length]);
     strip(o, s, f, f.len / 2, lo, f.len, hi - lo, 0);
   }
+}
+function prism(o, s, r, lo, hi) {
+  r = clockwise(r);
+  sides(o, s, r, lo, hi);
   cap(o, s, r, hi);
   cap(o, s, r, lo, false);
 }
@@ -278,7 +282,7 @@ function pediment(o, f, width, base, peak, depth, d, oculus = false) {
     );
   }
 }
-function stairs(o, f, width, yTop, depth, n) {
+function stairs(o, f, width, yTop, depth, n, foot) {
   for (let i = 0; i < n; i++) {
     const front = depth + (n - i) * 0.32,
       back = depth + (n - i - 1) * 0.32,
@@ -290,10 +294,12 @@ function stairs(o, f, width, yTop, depth, n) {
       f.P(width / 2, lo, front),
       f.P(-width / 2, lo, front),
     ].map((p) => [p[0], p[2]]);
-    prism(o, 'stone', r, lo - 0.12, hi);
+    prism(o, 'stone', r, foot, hi);
   }
 }
-function dome(o, center, r, y, d, cone = false) {
+/** Heights of the domes and roofs follow the public-domain USGS 3DEP laser survey of 2021. */
+const CONE_SLOPE = 1.66;
+function dome(o, center, r, y, d, cone = false, stretch = 1) {
   const n = [12, 20, 36, 48][d],
     rows = cone ? 1 : [3, 4, 8, 12][d],
     ring = (j, offset = 0) => {
@@ -301,7 +307,7 @@ function dome(o, center, r, y, d, cone = false) {
         rr = cone ? (j === 0 ? r : 0) : r * Math.cos(t);
       return Array.from({ length: n }, (_, i) => [
         center[0] + (rr + offset) * Math.cos((i / n) * Math.PI * 2),
-        y + (cone ? j * r * 0.8 : r * Math.sin(t)),
+        y + (cone ? j * r * CONE_SLOPE : r * stretch * Math.sin(t)),
         center[1] + (rr + offset) * Math.sin((i / n) * Math.PI * 2),
       ]);
     };
@@ -321,7 +327,7 @@ function dome(o, center, r, y, d, cone = false) {
   }
   cap(o, 'metal', circle(...center, r, n), y, false);
   if (d > 0) {
-    const ribs = d === 1 ? 8 : d === 2 ? 20 : 24;
+    const ribs = d === 1 ? 8 : d === 2 ? 18 : 24;
     for (let i = 0; i < ribs; i++) {
       const a = (i / ribs) * Math.PI * 2;
       for (let j = 0; j < rows; j++) {
@@ -381,6 +387,8 @@ function dome(o, center, r, y, d, cone = false) {
       }
   }
 }
+// The hilltop falls 1.1 m to the northeast corner of the Herget building.
+const HERGET_FOOT = -1.6;
 function herget(o, d) {
   const original = plan.buildings[0].outline,
     body = clockwise([
@@ -412,13 +420,13 @@ function herget(o, d) {
         door,
       });
     }
-    wall(o, f, -0.28, 6.7, holes, d, 1.25);
+    wall(o, f, HERGET_FOOT, 6.7, holes, d, 1.25);
     if (d > 1 && side && f.len > 8)
       for (let j = 0; j < 3; j++)
         block(o, 'glass', f, ((j + 0.5) / 3) * f.len, 0.1, 0.85, 0.65, 0.025, 0);
   }
   cornice(o, original, 7.3, d);
-  cap(o, 'stone', body, -0.28, false);
+  cap(o, 'stone', body, HERGET_FOOT, false);
   const porch = frame([-0.37, 8.05], [0.63, 8.05]),
     f = { ...porch, P: (x, y, z = 0) => [x - 0.37, y, 8.05 + z] },
     porchRing = [
@@ -427,7 +435,7 @@ function herget(o, d) {
       [4.48, 8.42],
       [-5.25, 8.42],
     ];
-  prism(o, 'stone', porchRing, -0.1, 1.25);
+  prism(o, 'stone', porchRing, HERGET_FOOT, 1.25);
   for (const x of [-4.28, 4.28]) {
     block(o, 'trim', f, x, 1.25, 0.72, 5.25, 0.34, -0.35);
     if (d > 1) for (let y = 1.6; y < 6.4; y += 0.42) strip(o, 'stone', f, x, y, 0.72, 0.024, 0.35);
@@ -464,7 +472,7 @@ function herget(o, d) {
     ],
   ])
     rail(o, a, b, 1.3, d);
-  stairs(o, f, 1.9, 1.25, 0.45, 7);
+  stairs(o, f, 1.9, 1.25, 0.45, 7, -0.8);
   for (const [a, b] of [
     [
       [-10.9, -8.3],
@@ -498,16 +506,29 @@ function herget(o, d) {
     [4.85, 2.0],
     [-5.25, 2.0],
   ];
-  prism(o, 'brick', drum, 7.3, 8.35);
-  cornice(o, drum, 8.55, d);
-  dome(o, [-0.2, -3.05], 4.7, 8.55, d);
+  prism(o, 'brick', drum, 7.3, 9.8);
+  cornice(o, drum, 10, d);
+  prism(o, 'metal', circle(-0.2, -3.05, 4.95, [12, 20, 36, 48][d]), 9.95, 10.8);
+  dome(o, [-0.2, -3.05], 4.95, 10.8, d);
   for (const x of [-9.0, -6.5]) {
     box(o, 'brick', [x - 0.25, 7.3, -6.7], [x + 0.25, 9.05, -6.12], C.brick);
     box(o, 'brick', [x - 0.34, 8.85, -6.8], [x + 0.34, 9.07, -6.03], C.brick);
     if (d > 1) box(o, 'roof', [x - 0.17, 9.07, -6.63], [x + 0.17, 9.09, -6.19], C.roof);
   }
 }
-function mitchel(o, d) {
+/**
+ * The Mitchel building stands lower on the hill than the Herget building. Its heights below are
+ * counted from its own old zero, 1.3 m under that of the Herget building: floor 0.75, roof edge 5.6.
+ */
+const MITCHEL_DROP = -1.3;
+const drop = (ps) => ps.map((p) => [p[0], p[1] + MITCHEL_DROP, p[2]]);
+const lowered = (o) => ({
+  addTriangle: (s, r, ps, ...rest) => o.addTriangle(s, r, drop(ps), ...rest),
+  addQuad: (s, r, ps, ...rest) => o.addQuad(s, r, drop(ps), ...rest),
+  addConvexPolygon: (s, r, ps, ...rest) => o.addConvexPolygon(s, r, drop(ps), ...rest),
+});
+function mitchel(top, d) {
+  const o = lowered(top);
   const r = clockwise(plan.buildings[1].outline),
     body = clockwise([plan.buildings[1].outline[0], ...plan.buildings[1].outline.slice(4)]);
   for (let i = 0; i < body.length; i++) {
@@ -516,42 +537,54 @@ function mitchel(o, d) {
       south = f.n[2] > 0.8,
       holes = [];
     if (front) {
-      for (const t of [0.1, 0.3, 0.7, 0.9]) holes.push({ x: f.len * t, y: 0.8, w: 1.25, h: 3.35 });
-      holes.push({ x: 45.0 - body[i][1], y: 0.32, w: 1.65, h: 3.3, door: true });
+      for (const t of [0.1, 0.3, 0.7, 0.9]) holes.push({ x: f.len * t, y: 1.55, w: 1.25, h: 2.4 });
+      holes.push({ x: 45.0 - body[i][1], y: 0.75, w: 1.65, h: 2.87, door: true });
     } else if (f.len > 3) {
       const count = f.len > 8 ? 2 : 1;
       for (let j = 0; j < count; j++) {
         if (south) continue;
-        holes.push({ x: (f.len * (j + 0.5)) / count, y: 0.8, w: 1.25, h: 3.35 });
+        holes.push({ x: (f.len * (j + 0.5)) / count, y: 1.55, w: 1.25, h: 2.4 });
       }
     }
-    wall(o, f, -2.4, 5.1, holes, d, -0.1);
-    if (d > 1 && f.n[0] > 0.1 && f.len > 3) strip(o, 'glass', f, f.len / 2, -1.8, 1, 0.95, 0.025);
+    wall(o, f, -2.4, 5.1, holes, d, 0.65);
+    if (d > 1 && f.n[0] > 0.1 && f.len > 3) strip(o, 'glass', f, f.len / 2, -0.35, 1, 0.7, 0.025);
   }
   cornice(o, r, 5.6, d);
   cap(o, 'stone', r, -2.4, false);
   const c = [42.35, 45.63],
     s = [43.05, 36.75],
     n = [10, 16, 24, 32][d];
-  prism(o, 'brick', circle(...c, 3.8, n), 5.6, 6.5);
-  prism(o, 'trim', circle(...c, 3.88, n), 6.38, 6.56);
-  dome(o, c, 3.8, 6.56, d);
-  prism(o, 'brick', circle(...s, 2.13, n), 5.6, 6.1);
-  prism(o, 'trim', circle(...s, 2.23, n), 5.96, 6.16);
-  dome(o, s, 2.23, 6.16, d, true);
+  prism(o, 'brick', circle(...c, 3.8, n), 5.6, 6.0);
+  prism(o, 'trim', circle(...c, 3.88, n), 5.88, 6.06);
+  dome(o, c, 3.8, 6.06, d);
+  prism(o, 'brick', circle(...s, 2.13, n), 5.6, 5.95);
+  prism(o, 'trim', circle(...s, 2.23, n), 5.82, 6.0);
+  dome(o, s, 2.23, 6.0, d, true);
+  if (d > 2)
+    profile(
+      o,
+      [
+        { y: 9.55, r: 0.06, slot: 'metal', color: C.metal },
+        { y: 9.85, r: 0.06, slot: 'metal', color: C.metal },
+        { y: 9.98, r: 0.17, slot: 'metal', color: C.metal },
+        { y: 10.12, r: 0.03, slot: 'metal', color: C.metal },
+      ],
+      8,
+      s,
+    );
   const f = frame([30.76, 45.0], [30.76, 46.0]),
     porch = [f.P(-2.15, 0, 0), f.P(2.15, 0, 0), f.P(2.15, 0, 2.0), f.P(-2.15, 0, 2.0)].map((p) => [
       p[0],
       p[2],
     ]);
-  prism(o, 'stone', porch, -0.3, 0.32);
-  for (const x of [-1.65, 1.65]) column(o, f.P(x, 0, 1.6), 0.32, 4.55, 0.19, d);
-  for (const x of [-1.95, 1.95]) block(o, 'trim', f, x, 0.32, 0.26, 4.28, 0.18, -0.03);
+  prism(o, 'stone', porch, -2.4, 0.75);
+  for (const x of [-1.65, 1.65]) column(o, f.P(x, 0, 1.6), 0.75, 4.55, 0.19, d);
+  for (const x of [-1.95, 1.95]) block(o, 'trim', f, x, 0.75, 0.26, 3.85, 0.18, -0.03);
   block(o, 'trim', f, 0, 4.55, 4.55, 0.45, 2.02, -0.01);
   pediment(o, f, 4.7, 5.0, 5.6, 2.05, d);
   const arch = [
-    [-0.82, 0.32],
-    [0.82, 0.32],
+    [-0.82, 0.75],
+    [0.82, 0.75],
     [0.82, 3.15],
     ...Array.from({ length: 13 }, (_, i) => [
       0.82 * Math.cos((i / 12) * Math.PI),
@@ -560,8 +593,8 @@ function mitchel(o, d) {
   ];
   panel(o, 'glass', arch, [], f, -0.2);
   if (d > 0) {
-    for (const x of [-0.9, 0.9]) strip(o, 'trim', f, x, 0.32, 0.12, 2.85, 0.03);
-    strip(o, 'trim', f, 0, 0.32, 0.06, 2.82, -0.15);
+    for (const x of [-0.9, 0.9]) strip(o, 'trim', f, x, 0.75, 0.12, 2.42, 0.03);
+    strip(o, 'trim', f, 0, 0.75, 0.06, 2.39, -0.15);
     strip(o, 'trim', f, 0, 3.0, 1.65, 0.06, -0.15);
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI,
@@ -577,11 +610,28 @@ function mitchel(o, d) {
       );
     }
   }
-  stairs(o, f, 2.0, 0.32, 2.05, 3);
+  // Five steps between low stone walls lead from the drive to the porch.
+  stairs(o, f, 2.1, 0.75, 2, 5, -0.9);
+  for (const sg of [-1, 1])
+    prism(
+      o,
+      'stone',
+      [
+        [1.05, 2],
+        [2.1, 2],
+        [2.1, 3.3],
+        [1.05, 3.3],
+      ].map(([x, z]) => {
+        const p = f.P(sg * x, 0, z);
+        return [p[0], p[2]];
+      }),
+      -0.9,
+      0.6,
+    );
   if (d > 1)
     for (const i of [0, 4, 5]) {
       const a = r[i];
-      box(o, 'trim', [a[0] - 0.13, -0.1, a[1] - 0.13], [a[0] + 0.13, 5.1, a[1] + 0.13], C.trim);
+      box(o, 'trim', [a[0] - 0.13, 0.65, a[1] - 0.13], [a[0] + 0.13, 5.1, a[1] + 0.13], C.trim);
     }
 }
 function skyline(o) {
@@ -596,7 +646,7 @@ function skyline(o) {
       original[8],
       original[13],
     ];
-  prism(o, 'stone', body, -0.28, 1.25);
+  prism(o, 'stone', body, HERGET_FOOT, 1.25);
   prism(o, 'brick', body, 1.25, 6.8);
   const porch = [
     [-5.25, 4],
@@ -604,7 +654,7 @@ function skyline(o) {
     [4.48, 8.42],
     [-5.25, 8.42],
   ];
-  prism(o, 'stone', porch, -0.1, 1.25);
+  prism(o, 'stone', porch, HERGET_FOOT, 1.25);
   for (const r of [original]) {
     const ring = clockwise(r);
     for (let i = 0; i < ring.length; i++) {
@@ -629,19 +679,15 @@ function skyline(o) {
     );
   }
   pediment(o, f, 10, 7.3, 9.08, 0, 0, true);
-  prism(
-    o,
-    'brick',
-    [
-      [-5.25, -8.15],
-      [4.85, -8.15],
-      [4.85, 2],
-      [-5.25, 2],
-    ],
-    7.3,
-    8.55,
-  );
-  dome(o, [-0.2, -3.05], 4.7, 8.55, 0);
+  const drum = [
+    [-5.25, -8.15],
+    [4.85, -8.15],
+    [4.85, 2],
+    [-5.25, 2],
+  ];
+  sides(o, 'brick', drum, 7.3, 10);
+  cap(o, 'roof', drum, 10);
+  dome(o, [-0.2, -3.05], 4.95, 10, 0, false, 5.75 / 4.95);
   for (const x of [-9, -6.5])
     box(o, 'brick', [x - 0.3, 7.3, -6.7], [x + 0.3, 9.07, -6.12], C.brick);
   for (const x of [-10.9, 10.9]) {
@@ -649,16 +695,21 @@ function skyline(o) {
     strip(o, 'trim', rf, 5, 7.36, 10, 0.1);
     strip(o, 'trim', rf, 5, 7.96, 10, 0.1);
   }
+  mitchelSkyline(lowered(o));
+}
+function mitchelSkyline(o) {
   const mr = plan.buildings[1].outline;
-  prism(o, 'brick', mr, -2.4, 5.2);
+  sides(o, 'stone', mr, -2.4, 0.65);
+  sides(o, 'brick', mr, 0.65, 5.2);
+  cap(o, 'stone', mr, -2.4, false);
   for (let i = 0; i < mr.length; i++) {
     const mf = frame(mr[i], mr[(i + 1) % mr.length]);
     strip(o, 'trim', mf, mf.len / 2, 5.2, mf.len, 0.4);
   }
   cap(o, 'roof', mr, 5.6);
   for (const [center, radius, bottom, cone] of [
-    [[42.35, 45.63], 3.8, 6.56, false],
-    [[43.05, 36.75], 2.23, 6.16, true],
+    [[42.35, 45.63], 3.8, 6.06, false],
+    [[43.05, 36.75], 2.23, 6, true],
   ]) {
     prism(o, 'brick', circle(...center, radius, 10), 5.6, bottom);
     dome(o, center, radius, bottom, 0, cone);
@@ -669,7 +720,7 @@ function skyline(o) {
     profile(
       o,
       [
-        { y: 0.32, r: 0.2, slot: 'trim', color: C.trim },
+        { y: 0.75, r: 0.2, slot: 'trim', color: C.trim },
         { y: 4.6, r: 0.17, slot: 'trim', color: C.trim },
       ],
       5,
@@ -684,7 +735,10 @@ function build(o, _f, d = 3) {
   herget(o, d);
   mitchel(o, d);
 }
-export const cincinnatiSkyline = outward((o, f) => build(o, f, 0), { grade: -3 });
+export const cincinnatiSkyline = outward((o, f) => build(o, f, 0), {
+  grade: -3,
+  maxTriangles: 1000,
+});
 export const cincinnatiDistrict = outward((o, f) => build(o, f, 1), {
   grade: -3,
   maxTriangles: 4000,
@@ -736,7 +790,7 @@ export const cincinnatiModel = {
   geographicStatus: 'preview-proposal',
   groundContactBasis:
     plan.geometryBasis +
-    ' Independent160mhilltop field frozen before geometry at fixed south Herget approach[0,12]. Exact Mitchel downslope foundation/threshold and hostcontact approximate.',
+    ' Independent160mhilltop field frozen before geometry at fixed south Herget approach[0,12]. Mitchel floor and ground heights follow the USGS 3DEP survey relative to that approach.',
   runtimeLodOverlay: {
     module: 'packages/worldgen/scripts/structure-cincinnati-observatory.mjs',
     level: 'skyline',
@@ -753,6 +807,6 @@ export const cincinnatiModel = {
     'Complete two intrinsic observatory building exteriors only. Original full map plans retain all17/22vertices; centimeter-scale collinear Herget wall jogs simplified between retained principal corners, with original full roof envelope. Silver Herget dome/portico/roof and Mitchel front controlled by two2019CC0exteriors. Primary architectural text and native curved plans establish concealed Mitchel main rear dome and northeast cone turret. Heights/vertical basement offsets/roof profiles/window census/ornaments/rear details remain bounded medium-fi estimates.',
     'Operator reports Herget renovation beganJuly2026; temporary works and current cosmetic condition excluded/unverified. Permanent1895ribbed silver dome represented closed; no moving slit/telescope/interior. Main porch genuine open air below entablature; high windows recessed in nearer levels; open balustrades simplified at distance.',
     'Shared procedural brick/limestone/painted-metal and muted local glazing; no photograph texture or generatedbitmap. Qualla-published exact4032x3024WarrenLeMayCC0exteriors/nativeSHA1matched before geometry. Interior/attic/markers/astronomy/unrelated/attribution imagery unused. Primary architectural document used only for text facts, no images/diagrams.',
-    'No separate radio tower/survey markers/driveways/grounds/landscape/campusslab/neighbor houses, interiors/telescopes/lettering/people/cars or temporaryrenovation. Independent original160mterrain/rawtiles/grid/heightPNG frozen unchanged; no flattening/fitting. Exact front stairs/downslopebase/hostcontact unverified; replaceFootprint=false.',
+    'No separate radio tower/survey markers/driveways/grounds/landscape/campusslab/neighbor houses, interiors/telescopes/lettering/people/cars or temporaryrenovation. Independent original160mterrain/rawtiles/grid/heightPNG frozen unchanged; no flattening/fitting. On 25 December 2026 the Mitchel building was set 1.3 m lower, with its floor 0.55 m under the approach of the Herget building, five entrance steps and a visible stone base, and the Herget dome was raised to 15.8 m, after the public-domain USGS 3DEP laser survey and CC0 photographs of 2017 and 2019; the foundations now follow the slope. The sloping stone ramp on the north side of the Mitchel building is not modeled. The placement record replaces the mapped buildings.',
   ],
 };

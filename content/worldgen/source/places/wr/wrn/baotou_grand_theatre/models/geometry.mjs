@@ -5,12 +5,12 @@ import { box, quad } from '../../../../../../../../packages/worldgen/scripts/str
 import { entry, podium, sideGrade, wings } from './plan.mjs';
 
 export const surfaces = {
-  terracotta: { slot: 'wall', graph: 'brick_longformat', roughness: 0.93 },
-  fold: { slot: 'trim', graph: 'clay_fired', roughness: 0.93 },
-  terrace: { slot: 'foundation', graph: 'stone_ashlar', roughness: 0.95 },
-  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.92 },
-  glass: { slot: 'window', graph: 'window_grid', roughness: 0.58 },
-  screen: { slot: 'trim', graph: 'metal_copper', roughness: 0.77 },
+  terracotta: { slot: 'wall', graph: 'brick_longformat', roughness: 0.93, metallic: 0 },
+  fold: { slot: 'trim', graph: 'clay_fired', roughness: 0.93, metallic: 0 },
+  terrace: { slot: 'foundation', graph: 'stone_ashlar', roughness: 0.95, metallic: 0 },
+  roof: { slot: 'roof', graph: 'metal_standing_seam', roughness: 0.92, metallic: 0 },
+  glass: { slot: 'window', graph: 'window_grid', roughness: 0.58, metallic: 0 },
+  screen: { slot: 'trim', graph: 'metal_painted', roughness: 0.77, metallic: 0.1 },
 };
 const tile = rgb('8c443d');
 const darkTile = rgb('733332');
@@ -20,7 +20,8 @@ const roof = rgb('6e625e');
 const glass = rgb('566e76');
 const frame = rgb('4a4142');
 const display = rgb('2d3f50');
-const bottom = -1.72;
+// Below the lowest ground at the northwest end of the forecourt.
+const bottom = -3.2;
 const center = (entry.doors[0] + entry.doors[1]) / 2;
 const lerp = (a, b, t) => a + (b - a) * t;
 const at = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
@@ -235,6 +236,8 @@ function approach(out, tier) {
         );
       }
     }
+    // Front edge of the apron, down into the ground.
+    side(out, 'terrace', [a, outer], [b, outer], bottom, bottom, yA, yB, n, stair);
     apron(outer, yA, yB, first, ...y(0));
     const steps = [4, 7, entry.steps, entry.steps][tier];
     for (let j = 0; j < steps; j++) {
@@ -252,6 +255,11 @@ function approach(out, tier) {
       [b, entry.deck, upper],
     ];
     quad(out, 'terrace', landing, [0, 1, 0], stair);
+    if (i === 1 || i === sideGrade.length - 1) {
+      const x = i === 1 ? a : b;
+      const wall = [[x, upper], [x, align(x) - 0.015]];
+      side(out, 'terrace', ...wall, bottom, bottom, entry.deck, entry.deck, [i === 1 ? -1 : 1, 0, 0], stair);
+    }
   }
 }
 function build(out, tier) {

@@ -1,0 +1,89 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.mogadishu_stadium",
+  "inputHash": "sha256:f673bf10fa201198f96d036e0bb5b4708134c034341e1e1205082271e6bbb080",
+  "sourceHash": "sha256:98d4979fbf43c93a526930701a6bbb33aebe9ad970b7e709b765eacbf880dd36",
+  "runtimeHash": "sha256:77b5c4ec8df2e0d046555ac1a806d2e8faa7bca3b2d485397b809a6758e8a128",
+  "placementHash": "sha256:213c616a1161c8fbb2c97bfb8b2710abca17a3fab24d14aa54ce566d6c6822b2",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "mogadishu.stadium",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "mogadishu.stadium",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": -82.2,
+    "baseElevation": 66.45,
+    "groundAtAnchor": 66.3,
+    "siteGrades": [
+      "Mogadishu Stadium, field, stands and ring road"
+    ],
+    "planM2": 13919,
+    "footprint": {
+      "mappedIdentity": "way/609620228",
+      "overlapIoU": 0.871,
+      "modelOutsideMapped": 0.12,
+      "centroidOffsetM": 1.1,
+      "buildings": [
+        {
+          "osm": "relation/8464541",
+          "id": 52776566597789,
+          "areaM2": 11533,
+          "covered": 0.98
+        },
+        {
+          "osm": "way/1023031129",
+          "id": 35185395119961,
+          "areaM2": 730,
+          "covered": 0.96
+        },
+        {
+          "osm": "way/1023031128",
+          "id": 35185395119960,
+          "areaM2": 329,
+          "covered": 1
+        },
+        {
+          "osm": "way/1023031127",
+          "id": 35185395119959,
+          "areaM2": 252,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -3.85,
+      "gapP95": -3.85,
+      "gapMax": 7.36,
+      "zeroMin": 0.15,
+      "zeroP50": 0.15,
+      "zeroMax": 0.15,
+      "floatingRimShare": 0.02
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 66.45,
+      "groundAtAnchor": 66.3,
+      "gapP50": -3.85,
+      "gapMax": 7.36,
+      "zeroMin": 0.15,
+      "zeroP50": 0.15,
+      "zeroMax": 0.15,
+      "floatingRimShare": 0.02
+    }
+  },
+  "notes": "Bowl, main building in the west and the block in the east lie on their mapped outlines (overlap 0.87, offset 1.1 m). All generic buildings are removed and no road lies inside. The model stands at 66.45 m on its site grade; the ground under pitch, stands and ring road is level at 66.3 m on both terrains. The rim shows 2 percent above the ground, 7.4 m at most: this is the cabin that hangs over the south end of the bowl, all other walls and stairs reach the ground. In the explorer the pitch is free of ground, the ring road runs level around the bowl, and the streets and houses outside stand on the ground."
+}

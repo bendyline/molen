@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.municipal_theatre_ignacio_a_pane",
-  "inputHash": "sha256:fe09600aa822995cfd18d5cf1d12311a8f30b559e4743bdd8c7ccaa7527fa643",
-  "sourceHash": "sha256:4a7e97f65e964807473d417f874875536527f5626ce8c26ca02142820225524d",
-  "runtimeHash": "sha256:980307bb9eaf228ee14ca5276be0ad37f433e7f7db103c87dbc08ea5e3b5e651",
-  "placementHash": "sha256:3694149fff7345af227e36aa79bffafc9923b82078488e51fbd31b0aa8c0be4c",
+  "inputHash": "sha256:1e58b1f40babd3d47d27cc607f7d452d2259bb3db2db918cfcbd911368abf3e1",
+  "sourceHash": "sha256:1044f0a2d28f5eeb563436bcda971fb5ca6dfb373aff5ea3c75fd2f08e28b6c3",
+  "runtimeHash": "sha256:70971e5235c65896d384fc8b3cef14d75288a026a4be28572ede16da2ab70c5f",
+  "placementHash": "sha256:29a4cb4112025f009d9728018af6b0503fa5321ed1e8a56f187af1b0a85b0269",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "municipal-theatre-ignacio-a-pane",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,7 +17,8 @@
     "status": "preview",
     "datum": "terrain",
     "heading": 0,
-    "baseElevation": 88.03,
+    "baseElevation": 87.14,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 85.89,
     "siteGrades": [],
     "planM2": 1857,
@@ -51,25 +52,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 1.89,
-      "gapP95": 3.29,
-      "gapMax": 3.44,
-      "zeroMin": 0.43,
-      "zeroP50": 2.07,
-      "zeroMax": 3.62,
-      "floatingRimShare": 0.92
+      "gapP50": -4.11,
+      "gapP95": -2.72,
+      "gapMax": -2.56,
+      "zeroMin": -0.46,
+      "zeroP50": 1.19,
+      "zeroMax": 2.74,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 88.66,
+      "baseElevation": 87.37,
       "groundAtAnchor": 86.22,
-      "gapP50": 2.65,
-      "gapMax": 4.36,
-      "zeroMin": 0.73,
-      "zeroP50": 2.83,
-      "zeroMax": 4.54,
-      "floatingRimShare": 1
+      "gapP50": -3.76,
+      "gapMax": -2.05,
+      "zeroMin": -0.56,
+      "zeroP50": 1.54,
+      "zeroMax": 3.25,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The mapped theatre (way 277951940, 1728 m², and its corner part way 390842566) goes and the model takes its place, overlap 0.903, centres 1.2 m apart; only the cut corner in the west differs by a few square meters. Streets and the block across them stay clear. The base does not meet the ground: the floor is set at 88.0 m from a point outside the west corner, the foundation is only 0.18 m deep, and the terrain falls to the northeast, so 92 % of the rim hangs free, 0.7 m at the west corner and up to 3.4 m along the northeast wall (regional 4.4 m). Both terrains agree on this slope; the building needs a foundation about 4 m deep below its floor, and a floor nearer to the street front at about 87 m."
+  "notes": "The model takes the place of the mapped theater and its rear part (ways 277951940 and 390842566); the outlines overlap by 0.90 and their middles lie 1.2 m apart. Model zero is now tied to the sidewalk of Presidente Franco in front of the main entrance; the earlier point was too high and left the whole rim up to 3.4 m in the air on the published terrain and 4.4 m on the regional one. The walls were carried down from 0.2 to 5.3 m below model zero, because the block falls about 3 m toward the rear street, 4 to 5 m with the graded streets. Now nothing floats: the ground stands at least 2.6 and 1.9 m over the lowest edge, and still 1.0 and 0.4 m with the streets as the viewer grades them. At the entrance the ground lies 0.3 to 0.5 m over model zero on the published terrain and between 0.1 m under and 0.3 m over it on the regional one. In the explorer the ground-floor windows and the entrance stand at the sidewalk, and the side and rear walls reach into the sloping lawn and street without a gap. The rear wall shows up to about 3 m of plain lower wall, which is an estimate."
 }

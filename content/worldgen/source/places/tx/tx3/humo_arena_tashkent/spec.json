@@ -9,114 +9,130 @@
     "longitude": 69.25193,
     "latitude": 41.30796
   },
-  "visualBrief": "Broad metallic layered roof with a high oval main rink and lower secondary rink, continuous silver fins, dark lobby glass and a wide stepped forecourt.",
+  "visualBrief": "Egg-shaped arena under one low silver roof, wide in the north-east and narrow in the south-west. The ribbed light metal wall leans outward to a rounded eave with dark louver bands; toward the north and west it changes into a dark screen wall with level seams. A raised promenade runs around it, a broad flight of stairs climbs to it from the east plaza, and beside the stairs a glass building opens like a fan in three steps under white bands, two of which bend down to the ground. A blue bird emblem hangs over the stairs.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "+Z",
-    "origin": "Approximate ground below the mapped center",
-    "note": "The named arena way gives a mapped center. The long wing-like roof follows an approximate west-southwest to east-northeast axis. The principal public forecourt faces the local positive Z side. Footprint wall, axis and stylobate grade remain draft."
+    "front": "+Z south and +X east, in map axes; the public front with the stairs and the glass building faces east",
+    "origin": "Mapped center of the arena, plaza level in the east"
   },
   "sourceFacts": {
-    "architecturalWidthMeters": 187,
     "architecturalHeightMeters": 40,
-    "publishedDepthMeters": 104,
+    "publishedPlanMeters": [
+      187,
+      104
+    ],
+    "mappedOutlineMeters": [
+      198.4,
+      118.6
+    ],
+    "levelsAboveGround": 6,
     "seats": 12500,
     "opened": 2019,
-    "steelworkHeightMeters": 36
+    "plan": "OpenStreetMap way 636288920 version 14 (37 points); promenade edge, stairs and glass front from the fences, steps and edges mapped around it.",
+    "heights": "Read from one open photograph whose viewpoint was solved from the mapped corners of the stairs, the glass building and the outline; the roof peak came out at 40.7 m and is set to the published 40 m."
   },
-  "geometrySource": "Original deterministic meter-scale exterior geometry.",
+  "geometrySource": "Original procedural modeling from the mapped outlines, published dimensions and openly licensed photographs.",
   "referencePages": [
+    "https://www.openstreetmap.org/way/636288920",
+    "https://commons.wikimedia.org/wiki/File:Humo_Arena_(Tashkent,_UZB)_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Humo_Arena_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:Humo_arena.jpg",
+    "https://commons.wikimedia.org/wiki/File:Humo_Arena_Toshkent.jpg",
     "https://hchumo.uz/uz/show-text.asp?t=arena",
-    "https://president.uz/en/2433",
-    "https://www.haslinger.co.at/en/projects/sports-complexes/project/details/projekt/humo-arena-tashkent/311/",
-    "https://mapcarta.com/W636288920",
-    "https://nestone.mbc.uz/"
+    "https://www.haslinger.co.at/en/projects/sports-complexes/project/details/projekt/humo-arena-tashkent/311/"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
       69.25193,
       41.30796
     ],
-    "heading": 0.41,
+    "heading": 0,
     "groundModelY": 0,
-    "source": "https://mapcarta.com/W636288920",
-    "sourceDocument": "site-reference.json",
-    "note": "The named arena way gives a mapped center. The long wing-like roof follows an approximate west-southwest to east-northeast axis. The principal public forecourt faces the local positive Z side. Footprint wall, axis and stylobate grade remain draft. Pending native viewer footprint, terrain contact and overlap review."
+    "source": "https://www.openstreetmap.org/way/636288920",
+    "note": "The model is drawn in map axes on the mapped outline of the arena (OpenStreetMap way 636288920, version 14), so position and heading (0) come from the map. The mapped promenade (relation 20244189, layer 2), the glass building (relation 20244187) and the stairs (ways 1484362382, 1484362383 and 839394477) are drawn on their outlines. The mapped ring road (way 689252163) lies under the promenade and stays below the model. Base height: the open terrain on the east plaza."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
     "module": "content/worldgen/source/places/tx/tx3/humo_arena_tashkent/models/geometry.mjs",
     "export": "buildSkyline",
-    "errorMeters": 5,
+    "errorMeters": 4,
     "surfaces": {
-      "base": {
-        "graph": "concrete_panel",
-        "slot": "foundation",
-        "roughness": 0.88,
-        "metallic": 0
-      },
-      "wall": {
-        "graph": "metal_stainless_beadblasted",
+      "skin": {
         "slot": "wall",
-        "roughness": 0.6,
-        "metallic": 0.34
-      },
-      "shell": {
         "graph": "metal_standing_seam",
-        "slot": "roof",
-        "roughness": 0.6,
-        "metallic": 0.34
+        "roughness": 0.62,
+        "metallic": 0.2
       },
-      "trim": {
-        "graph": "metal_stainless",
+      "roof": {
+        "slot": "roof",
+        "graph": "metal_standing_seam",
+        "roughness": 0.58,
+        "metallic": 0.2
+      },
+      "metal": {
         "slot": "trim",
-        "roughness": 0.52,
-        "metallic": 0.32
+        "graph": "metal_painted",
+        "roughness": 0.6,
+        "metallic": 0.1
+      },
+      "deck": {
+        "slot": "foundation",
+        "graph": "concrete_panel",
+        "roughness": 0.9
       },
       "glass": {
-        "localRef": "palette:#ffffff",
-        "name": "blue-gray lobby and clerestory glass",
         "slot": "window",
-        "roughness": 0.34,
-        "metallic": 0.11
+        "localRef": "palette:#ffffff",
+        "name": "Dark glazing, louvers and shaded openings",
+        "roughness": 0.35
+      },
+      "emblem": {
+        "slot": "trim",
+        "localRef": "palette:#fefefe",
+        "name": "Blue bird emblem",
+        "roughness": 0.6
       }
     },
     "authoredLevels": {
       "district": {
         "export": "buildDistrict",
-        "errorMeters": 2,
+        "errorMeters": 1.2,
         "surfaces": {
-          "base": {
-            "graph": "concrete_panel",
-            "slot": "foundation",
-            "roughness": 0.88,
-            "metallic": 0
-          },
-          "wall": {
-            "graph": "metal_stainless_beadblasted",
+          "skin": {
             "slot": "wall",
-            "roughness": 0.6,
-            "metallic": 0.34
-          },
-          "shell": {
             "graph": "metal_standing_seam",
-            "slot": "roof",
-            "roughness": 0.6,
-            "metallic": 0.34
+            "roughness": 0.62,
+            "metallic": 0.2
           },
-          "trim": {
-            "graph": "metal_stainless",
+          "roof": {
+            "slot": "roof",
+            "graph": "metal_standing_seam",
+            "roughness": 0.58,
+            "metallic": 0.2
+          },
+          "metal": {
             "slot": "trim",
-            "roughness": 0.52,
-            "metallic": 0.32
+            "graph": "metal_painted",
+            "roughness": 0.6,
+            "metallic": 0.1
+          },
+          "deck": {
+            "slot": "foundation",
+            "graph": "concrete_panel",
+            "roughness": 0.9
           },
           "glass": {
-            "localRef": "palette:#ffffff",
-            "name": "blue-gray lobby and clerestory glass",
             "slot": "window",
-            "roughness": 0.34,
-            "metallic": 0.11
+            "localRef": "palette:#ffffff",
+            "name": "Dark glazing, louvers and shaded openings",
+            "roughness": 0.35
+          },
+          "emblem": {
+            "slot": "trim",
+            "localRef": "palette:#fefefe",
+            "name": "Blue bird emblem",
+            "roughness": 0.6
           }
         }
       }
@@ -125,73 +141,89 @@
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "Exterior visualization with approximate unsurveyed dimensions where source measurements are unavailable.",
-    "Geographic placement pending native Earth review."
+    "The mapped outline is about 6 percent larger than the published 187 by 104 m. The model keeps the mapped outline, because the ring road, fences and stairs are mapped around it.",
+    "Heights come from one photograph and carry an error of about 1 m. The far side of the glass building, its roof and its slope toward the north are estimates.",
+    "The north and west sides are known only from one night photograph of the lit screen. The podium wall below the promenade there is a plain estimate.",
+    "The emblem is simplified and carries no text. The footbridge in the north, lamps, fences and planting are left out."
   ],
   "qaCameras": [
     {
-      "name": "front-overview",
+      "name": "east-plaza-stairs-and-glass-building",
       "position": [
-        167,
-        83,
-        185
+        186,
+        9,
+        58
       ],
       "lookAt": [
-        0,
-        17.7,
+        20,
+        13,
         0
       ],
-      "fov": 45
+      "fov": 40
     },
     {
-      "name": "reverse-overview",
+      "name": "aerial-from-east",
+      "position": [
+        190,
+        95,
+        110
+      ],
+      "lookAt": [
+        20,
+        6,
+        -5
+      ],
+      "fov": 44
+    },
+    {
+      "name": "screen-wall-from-north-west",
       "position": [
         -170,
-        99,
-        -167
+        40,
+        -120
       ],
       "lookAt": [
         0,
-        17.7,
+        12,
         0
       ],
-      "fov": 45
+      "fov": 44
     },
     {
-      "name": "close-detail",
+      "name": "emblem-over-the-stairs",
       "position": [
-        38,
-        8,
-        99
+        118,
+        12,
+        84
       ],
       "lookAt": [
-        12,
-        14,
-        46
+        45,
+        11,
+        34
       ],
-      "fov": 45
+      "fov": 42
     }
   ],
   "size": [
-    187,
-    40,
-    104.02993774414062
+    226.54669189453125,
+    42.5,
+    207.5999984741211
   ],
   "actualBounds": {
     "min": [
-      -93.5,
-      0,
-      -52.01496887207031
+      -102.61238861083984,
+      -2.5,
+      -105.0999984741211
     ],
     "max": [
-      93.5,
+      123.9343032836914,
       40,
-      52.01496887207031
+      102.5
     ]
   },
   "sharedSurfaces": [
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless_beadblasted",
+      "ref": "matgraph:molen.worldgen.material.metal_standing_seam",
       "slot": "wall",
       "uv": "repeats"
     },
@@ -201,7 +233,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.metal_stainless",
+      "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
     },
@@ -212,10 +244,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3264,
-    "vertices": 6680,
-    "materials": 5,
-    "bytes": 282904,
-    "sha256": "sha256:e9801660f105cf8ce4cfcf02a2049242220a1b607a1bc97840082793cea31aaf"
+    "triangles": 7233,
+    "vertices": 21699,
+    "materials": 6,
+    "bytes": 871576,
+    "sha256": "sha256:b3f4d36b5d87f363a106369f553a36e398e09dfc452b79590aa21c86e124dc46"
   }
 }

@@ -7,76 +7,106 @@
   "quality": "medium-fi",
   "fidelityTarget": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 37.11778,
-    "latitude": 36.185
+    "longitude": 37.117642,
+    "latitude": 36.1849146
   },
   "sourceFacts": {
-    "opened": 2007,
-    "pitchMeters": [
-      105,
-      68
-    ],
-    "principalStandTiers": 3
+    "osmWay": 447489898,
+    "osmRelation": 16403795,
+    "wikidata": "Q734097",
+    "architect": "Stanisław Kuś",
+    "photographedState": "2005 to 2010"
   },
-  "visualBrief": "Wide open-center stadium with three tiers of stands. Cantilevered concrete canopy divided into radial segments. Pale repetitive perimeter columns and access bays.",
+  "visualBrief": "Oval concrete stadium with a full roof ring. Outside, 78 thin curved fins carry a pale grey shell that bends down to a dark gap over beige bands, thin blue columns and a tall base. Inside, three stands of pale blue seats with brown and yellow stairs, two orange fronts, an arcade under the roof, an orange roof edge and a rail of floodlights surround a red running track and a striped field.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "The trial long axis follows the approximate north-northeast field alignment. Local positive Z denotes the southern end.",
-    "origin": "Published map reference point with local grade at zero"
+    "front": "+Z points to the west side; +X follows the long axis of the field to the south-south-east.",
+    "origin": "Middle of the football field, at field level"
   },
   "referencePages": [
-    "https://stadiumdb.com/stadiums/syr/aleppo_international_stadium",
+    "https://commons.wikimedia.org/wiki/File:Aleppo_International_Stadium,_day_view,_2009_(1).jpg",
     "https://commons.wikimedia.org/wiki/File:Aleppo_International_Stadium,_day_view,_2009_(2).jpg",
-    "https://www.gettyimages.co.uk/detail/news-photo/an-aerial-view-shows-the-aleppo-stadium-long-used-as-a-news-photo/2252784421",
-    "https://en.wikipedia.org/wiki/Aleppo_International_Stadium",
-    "https://whc.unesco.org/document/119296",
-    "https://mapcarta.com/29554794",
-    "https://whc.unesco.org/document/119296"
+    "https://commons.wikimedia.org/wiki/File:Aleppo_International_Stadium,_night_view,_2009_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:Aleppo_International_Stadium,_night_view,_2010_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Stadion_Narodowy_w_Aleppo_(Syria).jpg",
+    "https://www.openstreetmap.org/way/447489898",
+    "https://www.openstreetmap.org/way/447489900"
   ],
-  "geometrySource": "Original procedural modeling based on public historical, owner and visual sources.",
+  "geometrySource": "Original procedural modeling from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "limitations": [
-    "This source models the documented architectural envelope and 2007 bowl arrangement. Rehabilitation was reported in 2025 and later imagery records continuing damage, so current roof and surface condition need confirmation before activation."
+    "The state shown is that of photographs of 2005 to 2010. No open photograph after 2012 was found, so later damage or repair is not shown.",
+    "The outside was seen in one photograph from the south-west; the walls below the deck, the entrances and the stairs are estimates.",
+    "Heights come from cameras fitted to the field lines of two photographs and may be off by about 1.5 m. The number of 78 fins comes from the bays in the same photographs and may be off by two.",
+    "Outer stairs, fences, floodlight masts, scoreboards and lettering in the seats are left out."
   ],
   "qaCameras": [
     {
-      "name": "roof and open bowl",
+      "name": "whole-bowl",
       "position": [
-        193,
-        175,
-        212
+        170,
+        130,
+        270
       ],
       "lookAt": [
         0,
-        12,
+        6,
         0
       ],
-      "fov": 44
+      "fov": 46
     },
     {
-      "name": "perimeter approaches",
+      "name": "stands-from-south-corner",
       "position": [
-        -187,
-        95,
-        -218
+        92,
+        20,
+        36
+      ],
+      "lookAt": [
+        -20,
+        14,
+        -20
+      ],
+      "fov": 62
+    },
+    {
+      "name": "roof-and-fins",
+      "position": [
+        -70,
+        16,
+        190
+      ],
+      "lookAt": [
+        -18,
+        20,
+        70
+      ],
+      "fov": 50
+    },
+    {
+      "name": "outside-south-west",
+      "position": [
+        152,
+        5,
+        277
       ],
       "lookAt": [
         0,
-        13,
-        0
-      ],
-      "fov": 45
-    },
-    {
-      "name": "concrete piers and canopy",
-      "position": [
-        125,
-        30,
-        86
-      ],
-      "lookAt": [
-        86,
         18,
-        28
+        0
+      ],
+      "fov": 36
+    },
+    {
+      "name": "field-from-above",
+      "position": [
+        0,
+        230,
+        120
+      ],
+      "lookAt": [
+        0,
+        0,
+        0
       ],
       "fov": 48
     }
@@ -97,58 +127,101 @@
             "roughness": 0.88,
             "metallic": 0
           },
-          "soffit": {
-            "graph": "concrete_plain",
+          "shell": {
+            "graph": "concrete_panel",
             "slot": "roof",
-            "roughness": 0.91,
+            "roughness": 0.9,
             "metallic": 0
           },
-          "edge": {
+          "seats": {
             "graph": "metal_painted",
             "slot": "trim",
-            "roughness": 0.63,
-            "metallic": 0.05
+            "roughness": 0.7,
+            "metallic": 0.02
           },
-          "track": {
-            "localRef": "palette:#ffffff",
-            "name": "running lanes",
-            "slot": "foundation",
-            "roughness": 0.93,
+          "paint": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.8,
             "metallic": 0
           },
-          "turf": {
+          "ground": {
             "localRef": "palette:#ffffff",
-            "name": "grass field",
+            "name": "track and grass",
             "slot": "foundation",
             "roughness": 0.95,
             "metallic": 0
           },
-          "seats": {
+          "window": {
             "localRef": "palette:#ffffff",
-            "name": "graded stand rows",
-            "slot": "trim",
-            "roughness": 0.86,
+            "name": "dark openings",
+            "slot": "window",
+            "roughness": 0.6,
+            "metallic": 0.03
+          }
+        }
+      },
+      "street": {
+        "export": "buildStreet",
+        "errorMeters": 1.2,
+        "surfaces": {
+          "concrete": {
+            "graph": "concrete_plain",
+            "slot": "wall",
+            "roughness": 0.88,
             "metallic": 0
+          },
+          "shell": {
+            "graph": "concrete_panel",
+            "slot": "roof",
+            "roughness": 0.9,
+            "metallic": 0
+          },
+          "seats": {
+            "graph": "metal_painted",
+            "slot": "trim",
+            "roughness": 0.7,
+            "metallic": 0.02
+          },
+          "paint": {
+            "graph": "stucco",
+            "slot": "trim",
+            "roughness": 0.8,
+            "metallic": 0
+          },
+          "ground": {
+            "localRef": "palette:#ffffff",
+            "name": "track and grass",
+            "slot": "foundation",
+            "roughness": 0.95,
+            "metallic": 0
+          },
+          "window": {
+            "localRef": "palette:#ffffff",
+            "name": "dark openings",
+            "slot": "window",
+            "roughness": 0.6,
+            "metallic": 0.03
           }
         }
       }
     }
   },
   "size": [
-    225.4600067138672,
-    33.87799835205078,
-    285.05999755859375
+    290.59999084472656,
+    48.45000076293945,
+    230.55357360839844
   ],
   "actualBounds": {
     "min": [
-      -112.7300033569336,
-      0,
-      -142.52999877929688
+      -144.39999389648438,
+      -6,
+      -115.77678680419922
     ],
     "max": [
-      112.7300033569336,
-      33.87799835205078,
-      142.52999877929688
+      146.1999969482422,
+      42.45000076293945,
+      114.77678680419922
     ]
   },
   "sharedSurfaces": [
@@ -158,7 +231,7 @@
       "uv": "repeats"
     },
     {
-      "ref": "matgraph:molen.worldgen.material.concrete_plain",
+      "ref": "matgraph:molen.worldgen.material.concrete_panel",
       "slot": "roof",
       "uv": "repeats"
     },
@@ -166,13 +239,21 @@
       "ref": "matgraph:molen.worldgen.material.metal_painted",
       "slot": "trim",
       "uv": "repeats"
+    },
+    {
+      "ref": "matgraph:molen.worldgen.material.stucco",
+      "slot": "trim",
+      "uv": "repeats"
     }
   ],
   "mesh": {
-    "triangles": 6408,
-    "vertices": 12816,
-    "materials": 5,
-    "bytes": 541416,
-    "sha256": "sha256:26ce728edb22857bf48ac9d30d96efc252ea8252cb3263d53d48fd37efeea216"
+    "triangles": 22759,
+    "vertices": 45391,
+    "materials": 6,
+    "bytes": 1910784,
+    "sha256": "sha256:7ebea0d8fe9be36ee01631ea8e082b59b82383f152ac67ebc5e09fbd8555f381"
+  },
+  "mediumFiContext": {
+    "groundY": -1
   }
 }

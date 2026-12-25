@@ -20,4 +20,4 @@ Explicit approximate floor terraces use photographed connected-front thresholds 
 
 Outdoor copper still and barrel display are intrinsic photographed exterior features, with approximate courtyard registration/scale; no interior stillhouseequipment. Copper exit mouth and kiln vent cupola are real openings, other windows/doors closed behind frames. Representative simplified machinery/repeat census and unlettered turquoise barrel ends; no trademarks/signage, village buildings or natural shoreline.
 
-Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bruichladdich_distillery`. Add `--check` to verify exact regeneration. 26006 triangles; 6 materials; no embedded photographs.
+Build: `node packages/worldgen/scripts/generate-authored-places.mjs --ids=bruichladdich_distillery`. Add `--check` to verify exact regeneration. 26030 triangles; 6 materials; no embedded photographs.

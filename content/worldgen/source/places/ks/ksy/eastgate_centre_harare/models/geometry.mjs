@@ -102,7 +102,7 @@ function facade(out, f, detail, { bays, street }) {
   // Shopfronts and the open lattice of the plant floor over them.
   pane(out, 'glazing', f, 0.5, f.length - 0.5, 0.9, 4.75, 0.04, glass);
   pane(out, 'glazing', f, 0.5, f.length - 0.5, 5.15, 6.45, 0.04, shade);
-  if (detail) bar(out, 'concrete', f, 0, f.length, 4.7, 5.15, 0.9, ledge, { ends: detail > 1 });
+  if (detail) bar(out, 'concrete', f, 0, f.length, 4.7, 5.15, 0.9, ledge, { bottom: detail > 1 });
   if (detail > 1 && street) {
     const count = bays * 2;
     for (let i = 0; i < count; i++) cross(out, f, ((i + 0.12) * f.length) / count, ((i + 0.88) * f.length) / count, 5.25, 6.35, 0.12, 0.24, lattice);
@@ -111,14 +111,15 @@ function facade(out, f, detail, { bays, street }) {
     const y = OFFICES + k * STOREY;
     // The solid band is 1.6 m, the ribbon over it 2.1 m.
     if (detail) {
-      if (detail > 1) bar(out, 'concrete', f, 0, f.length, y - 0.15, y + 1.05, 0.42, wallGray, { top: false, ends: false });
-      bar(out, 'concrete', f, inset, f.length - inset, y + 1.05, y + 1.42, 0.95, ledge, { ends: detail > 1 });
+      if (detail > 1) bar(out, 'concrete', f, 0, f.length, y - 0.15, y + 1.05, 0.42, wallGray);
+      bar(out, 'concrete', f, inset, f.length - inset, y + 1.05, y + 1.42, 0.95, ledge, { bottom: detail > 1 });
     }
     pane(out, 'glazing', f, 0.35, f.length - 0.35, y + (detail ? 1.42 : 1.2), y + STOREY - 0.15, 0.05, glass);
     if (detail > 1) {
       pane(out, 'masonry', f, 0.35, f.length - 0.35, y + 1.42, y + 1.68, 0.1, brickRed);
       const fins = street ? 4 : 3;
-      for (let i = 0; i < bays; i++) for (let j = 0; j < fins; j++) {
+      // None behind the stair towers, which cover their bays.
+      for (let i = 0; i < bays; i++) for (let j = 0; j < fins && !(street && TOWERS.includes(i)); j++) {
         const s = (i + 0.2 + (0.6 * j) / (fins - 1)) * bay;
         pane(out, 'concrete', f, s - 0.17, s + 0.17, y + 1.68, y + STOREY - 0.15, 0.16, paneFrame);
       }
@@ -136,7 +137,7 @@ function facade(out, f, detail, { bays, street }) {
       }
     }
   }
-  bar(out, 'concrete', f, 0, f.length, EAVE - 1.0, EAVE, detail ? 0.6 : 0.1, ledge, { ends: detail > 1, bottom: detail > 0 });
+  bar(out, 'concrete', f, 0, f.length, EAVE - 1.0, EAVE, detail ? 0.6 : 0.1, ledge, { ends: detail > 0, bottom: detail > 1 });
 }
 
 /** A lattice stair tower: dark core, corner posts, floor bands and two crosses on every floor. */
@@ -148,7 +149,9 @@ function tower(out, f, center, detail) {
   const s1 = center + half;
   const core = detail ? 1.75 : depth;
   bar(out, 'concrete', f, s0, s1, FOOT, top, core, detail ? shade : lattice, { bottom: false, from: -2.6 });
-  face(out, 'concrete', [f.at(s0, EAVE, -2.6), f.at(s1, EAVE, -2.6), f.at(s1, top, -2.6), f.at(s0, top, -2.6)].reverse(), lattice);
+  // The back of the head, seen across the flat roof.
+  const [wide, high, rear] = detail ? [0.12, top + 0.2, -2.7] : [0, top, -2.6];
+  face(out, 'concrete', [f.at(s0 - wide, EAVE, rear), f.at(s1 + wide, EAVE, rear), f.at(s1 + wide, high, rear), f.at(s0 - wide, high, rear)], lattice);
   if (!detail) return;
   for (const s of [s0, s1 - 1.05]) bar(out, 'concrete', f, s - 0.12, s + 1.17, FOOT, top + 0.35, depth + 0.12, lattice, { bottom: false, from: -2.7 });
   if (detail > 1) pane(out, 'concrete', f, center - 0.2, center + 0.2, 1.2, top, depth, lattice);
@@ -158,7 +161,7 @@ function tower(out, f, center, detail) {
     if (k < 0) continue;
     for (const [a, b] of [[s0 + 1.1, center - 0.2], [center + 0.2, s1 - 1.1]]) cross(out, f, a, b, y + 1.0, y + STOREY - 0.3, depth - 0.06, 0.42, lattice);
   }
-  bar(out, 'concrete', f, s0, s1, top - 0.35, top + 0.2, depth + 0.06, lattice, { ends: false, from: -2.6 });
+  bar(out, 'concrete', f, s0, s1, top - 0.35, top + 0.2, depth + 0.06, lattice, { ends: false, from: -2.7 });
 }
 
 /** A round brick flue with a flaring cap; pale courses ring the shaft close by. */

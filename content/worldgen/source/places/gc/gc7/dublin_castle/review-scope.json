@@ -4,36 +4,47 @@
   "appearance": {
     "standard": "docs-src/guide/medium-fi.md",
     "paletteSrgb": {
-      "stone": "#bdb7a6",
-      "trim": "#ded8c7",
-      "brick": "#ba8269",
+      "stone": "#b4ac9b",
+      "trim": "#d2cab8",
+      "rubble": "#a29a8a",
+      "granite": "#d9d7cd",
+      "brick": "#b07860",
+      "redbrick": "#a5614c",
+      "panel": "#8a5140",
+      "stock": "#a8977c",
       "roof": "#68717a",
+      "lead": "#8f979c",
       "copper": "#82b8a0",
-      "glass": "#4d6178",
-      "paving": "#b5afa1",
+      "glass": "#46586c",
+      "bars": "#e4e0d4",
+      "door": "#35506e",
+      "dark": "#3d4247",
+      "red": "#c2563c",
+      "yellow": "#ecd06a",
+      "green": "#83a392",
+      "blue": "#a3bfd6",
+      "pink": "#d8aca0",
+      "cream": "#e6d9ba",
       "grass": "#8aa065",
-      "red": "#b86f62",
-      "ochre": "#dbc480",
-      "blue": "#8cabc1",
-      "cream": "#e6decc",
-      "dark": "#4f5559"
+      "paving": "#a59d90"
     },
     "colorEncoding": "sRGB decoded to linear COLOR_0",
     "materialBudget": 7,
-    "materialBudgetReason": "Seven merged groups distinguish stone/brick/render, slate/copper roofing, glazing and lawn across the mixed historic campus; five shared graphs, no private textures.",
+    "materialBudgetReason": "Seven merged groups: pale stone, brick, painted render, slate and lead, green copper, glass, lawn. Five of them use shared graphs; no private textures.",
     "identityFeatures": [
-      "Round medieval Record Tower beside pinnacled Gothic Chapel Royal",
-      "Bedford octagonal clock tower and green ogee dome above an open court with flanking gates",
-      "Circular serpent-pattern garden south of painted State Apartments and blue Bermingham Tower"
+      "Round grey Record Tower with its battlements beside the pinnacled Chapel Royal",
+      "Bedford Tower with clock stage and green dome on the open Upper Yard, between two stone gates with lead figures",
+      "Garden side in red, yellow, green and blue: painted blocks, blue octagonal tower and round Bermingham Tower above the garden wall",
+      "Round lawn with winding brick paths in front of the battlemented Coach House"
     ],
     "kind": "current",
     "currentWorldEligible": true
   },
   "nativeAxes": {
     "up": "+Y",
-    "longitudinal": "+X east-northeast,12.49 degrees north of east",
-    "front": "+Z gardens; -Z Dame/Castle Street; Lower Court toward +X",
-    "origin": "Site anchor; Y0 standard PMTiles working datum."
+    "longitudinal": "+X east-northeast, 12.49 degrees north of east",
+    "front": "+Z garden; -Z Castle Street; Lower Yard toward +X",
+    "origin": "Centre of the mapped campus; y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head."
   },
   "sourceFacts": {
     "mapIdentity": "way/350242806 exact Q742767",
@@ -41,23 +52,33 @@
       262.431,
       245.981
     ],
-    "publishedRecordWallThicknessUpToMeters": 4.8,
-    "bedfordFacadeBays": 5,
-    "bedfordFacadeStoreys": 2,
-    "originalMasterHash": "sha256:2c0581c7d1f82f7fc14473f121f65eee2157d6cf38b4826ce35b2bb53641efab",
-    "originalMasterRecipe": "packages/worldgen/scripts/dublin-castle-model.mjs#buildDublinRuntime"
+    "surveyedLevels": {
+      "datum": "metres above Ordnance Datum Malin Head, laser survey 2015",
+      "upperYard": 11.3,
+      "lowerYard": [
+        9.3,
+        5.5
+      ],
+      "garden": 6.5,
+      "eavesUpperYard": 24.5,
+      "bedfordFinial": 44.3,
+      "recordTowerParapet": 31.4,
+      "berminghamTowerEaves": 27.3,
+      "chapelRidge": 25.4
+    }
   },
   "reconstruction": {
-    "basis": "Inspected reference pictures and standard viewer PMTiles.",
-    "scope": "Bounded approximate current exterior."
+    "basis": "OpenStreetMap outlines of the buildings, levels of the 2015 laser survey, openly licensed photographs.",
+    "scope": "Exterior of the historic buildings of the castle and the round garden, as they stand today."
   },
   "limitations": [
-    "Approximate current exterior from picture and standard viewer PMTiles; no bespoke research, survey or exact thresholds.",
-    "Original detailed architectural recipe and master remain preserved. Independent derivative fits foundations and coarse court/garden ground surfaces.",
-    "Open courts, Georgian ranges, Bedford dome/gates, round medieval towers, Gothic chapel and circular garden define identity; fine carving and openings reconstructed.",
-    "Existing exterior campus only; neighboring offices, future proposals, temporary events and navigable interiors excluded. Garden serpent paths are stylized; exact paint colors and paving remain approximate.",
-    "Five shared material graphs and two local slots; seven merged groups justified by the mixed campus. No embedded images. Physical-device timing pending.",
-    "The broad campus paving sheet is omitted from the runtime derivative to avoid hiding the garden; discrete courts, lawn, ring and stylized paths follow coarse PMTiles ground."
+    "Outlines are the mapped ones, heights come from a laser survey flown in March 2015; what was built or changed since then is not in the model.",
+    "Sizes of windows, doors, cornices, columns and figures are estimated from photographs. Fine carving, glazing patterns and stone joints are simplified.",
+    "No openly licensed photograph was found of the west side of the conference range, of the north front of the clock tower building and of the backs of the Ship Street Barracks: their windows repeat the neighbouring fronts and their number is a guess.",
+    "Railings, lamps, flagpoles, roof lights, lifts and other plant on the roofs are left out, and so are interiors, temporary stages and sculptures.",
+    "The paving of the yards, the streets and the gardens outside the lawn belong to the ground of the viewer, not to the model. The Revenue offices, the Assay Office and other neighbours are not part of the model.",
+    "Colours are chosen by eye from photographs taken between 2007 and 2023; the painted garden fronts have been repainted several times.",
+    "Five shared material graphs, no images of its own; frame times on real phones and laptops were not measured."
   ],
   "geographic": {
     "status": "preview-proposal",
@@ -69,24 +90,23 @@
     "groundModelY": 0,
     "replaceFootprint": false,
     "groundContactReviewed": true,
-    "groundContactBasis": "The inspected aerial picture confirms the Georgian brick quadrangle, green Bedford clock dome, medieval Record tower/chapel pairing and southern round garden. Standard viewer PMTiles and the retained campus outline determine approximate scale, location and signed orientation. Structures use a reconstructed4.5m working rise to clear the coarse northern ground; foundations extend below terrain and low court/garden surfaces follow the sampled ground. Anchor -6.266610512,53.342658821; heading 0.217908808734; standard PMTiles datum 13.959391147912555m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
-    "reviewStatus": "Picture and PMTiles visual fit",
-    "notes": "The inspected aerial picture confirms the Georgian brick quadrangle, green Bedford clock dome, medieval Record tower/chapel pairing and southern round garden. Standard viewer PMTiles and the retained campus outline determine approximate scale, location and signed orientation. Structures use a reconstructed4.5m working rise to clear the coarse northern ground; foundations extend below terrain and low court/garden surfaces follow the sampled ground. Anchor -6.266610512,53.342658821; heading 0.217908808734; standard PMTiles datum 13.959391147912555m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
+    "groundContactBasis": "The outlines of the single buildings are the mapped ones and agree with the laser survey of 2015 within about half a metre, so the model lies on the map without any shift. y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head. The Lower Yard falls from 9.3 to 5.5 m, the garden lies at 6.5 m, the lane between palace and garden at 5.6 to 6.1 m; walls go down to about 4.5 m. The ground of the viewer is 5 to 10 m too high in the whole district; the placement keeps the true relief of the castle and lifts it as a whole.",
+    "reviewStatus": "Outlines on the map, levels of the laser survey",
+    "notes": "The outlines of the single buildings are the mapped ones and agree with the laser survey of 2015 within about half a metre, so the model lies on the map without any shift. y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head. The Lower Yard falls from 9.3 to 5.5 m, the garden lies at 6.5 m, the lane between palace and garden at 5.6 to 6.1 m; walls go down to about 4.5 m. The ground of the viewer is 5 to 10 m too high in the whole district; the placement keeps the true relief of the castle and lifts it as a whole.",
     "terrainReference": {
       "anchor": [
         -6.266610512,
         53.342658821
       ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
+      "modelHeight": -4.8,
+      "basis": "The anchor lies in the garden, 4.8 m below the paving of the Upper Yard."
     }
   },
-  "geographicNote": "The inspected aerial picture confirms the Georgian brick quadrangle, green Bedford clock dome, medieval Record tower/chapel pairing and southern round garden. Standard viewer PMTiles and the retained campus outline determine approximate scale, location and signed orientation. Structures use a reconstructed4.5m working rise to clear the coarse northern ground; foundations extend below terrain and low court/garden surfaces follow the sampled ground. Anchor -6.266610512,53.342658821; heading 0.217908808734; standard PMTiles datum 13.959391147912555m. Floors are reconstructed and foundations extend below the coarse sampled ground.",
+  "geographicNote": "The outlines of the single buildings are the mapped ones and agree with the laser survey of 2015 within about half a metre, so the model lies on the map without any shift. y = 0 is the paving of the Upper Yard, 11.3 m above Ordnance Datum Malin Head. The Lower Yard falls from 9.3 to 5.5 m, the garden lies at 6.5 m, the lane between palace and garden at 5.6 to 6.1 m; walls go down to about 4.5 m. The ground of the viewer is 5 to 10 m too high in the whole district; the placement keeps the true relief of the castle and lifts it as a whole.",
   "sourceDocuments": [
     "map-frame.json",
     "reference-metadata.json",
     "review-scope.json",
-    "pmtiles-fit.json",
     "terrain-review.terrain.json",
     "terrain-review.height.png"
   ],
@@ -307,62 +327,62 @@
     {
       "name": "whole-dublin-skyline",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "skyline"
     },
     {
       "name": "whole-dublin-district",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "district"
     },
     {
       "name": "whole-dublin-street",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "street"
     },
     {
       "name": "whole-dublin-closeup",
       "position": [
-        185,
-        130,
-        170
+        150,
+        120,
+        190
       ],
       "lookAt": [
-        0,
-        13,
-        0
+        -28,
+        4,
+        -22
       ],
       "reviewLod": "closeup"
     }
   ],
   "mediumFiContext": {
-    "groundY": -3,
+    "groundY": -4.8,
     "scale": 1.2,
     "neighborStyle": "molen.worldgen.catalog.english_terrace"
   }

@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.conwy_castle",
-  "inputHash": "sha256:3244eb207c628c8b6ce5fefe29d5ee5de71f5aa61793734c9ad0aa4c1477deb5",
-  "sourceHash": "sha256:844e6ad1da5e7737d2cee1a73060a33471719adcdc1294f5490c8d83a95585a8",
-  "runtimeHash": "sha256:bb60c26a5eb9f6df35e1d59082f95473893cf77f88bed55f6ae75447e4274ad8",
-  "placementHash": "sha256:605399a86af92ca87a9097a21eeeeea2f61ee4be6d350e563cc3241d5119dc47",
+  "inputHash": "sha256:1fabff56cfd113a290b79f0822a8b253b3371f87a4550d4c7e4b04b41c926e9b",
+  "sourceHash": "sha256:c027170fd78acf26b68bc61c5a39a596c47b8fc0cacd42ed896b39a12a3f1695",
+  "runtimeHash": "sha256:c5e200713a5f5e6bd46d5956809e533af6a6d4d0e9d6939c75c1feec7232eff1",
+  "placementHash": "sha256:b3446e253adda03113333f765f0d8a79abfbfdf798b5a4a9510d28ed130a9ada",
   "entry": {
     "id": "conwy.castle",
     "title": "Conwy Castle",
@@ -14,8 +14,8 @@
       53.280022417
     ],
     "heading": 0.07442147105,
-    "datum": "terrain",
-    "elevation": 0,
+    "datum": "sea-level",
+    "elevation": 17.5,
     "orientation": "fixed",
     "mapIdentity": {
       "wikidata": "Q756830",
@@ -1536,46 +1536,40 @@
       "minimumCoverage": 0.5,
       "basis": "OpenStreetMap outlines, each grown by 0.5 m, of the castle: the curtain walls (relation/3237449, whose outer ring encloses both wards), the eight towers and their stair turrets, the two barbicans (ways 240032497 and 240020732), the Middle Gate (way/1069672424) and the King's Hall in the inner ward (way/204966442). The King's Hall is mapped as a solid block 17 m high; the model shows that ward open, so the block goes with the rest."
     },
-    "terrainReference": {
-      "anchor": [
-        -3.82555084,
-        53.280022417
-      ],
-      "modelHeight": 0,
-      "basis": "Standard viewer PMTiles sample; reconstructed floors."
-    },
     "minLevel": 13,
     "status": "preview",
     "source": "https://www.openstreetmap.org/way/52467063",
-    "note": "Two overhead pictures confirm eight open round towers, paired roofless wards and the bent south hall. Standard viewer PMTiles and the cached exact castle outline set placement and east-west orientation. Court3.5m above the working sample clears the coarse rock surface; western town entry and eastern river barbican remain approximate. Anchor -3.82555084,53.280022417; heading 0.07442147105; standard PMTiles datum 8.781932169860132m. Floors are reconstructed and foundations extend below the coarse sampled ground. Preview uses the host terrain sample at the authored base; ground slope, facade azimuth and final site fit remain review items."
+    "note": "The mapped castle outline (way/52467063) sets position and heading: eight open round towers, two roofless wards and the bent south hall. Height: 17.5 m above sea level for the model's zero, so that the tower tops come out at 41 to 42 m, where the Welsh Government 1 m lidar (Open Government Licence v3) has them (40.0 to 41.7 m); the wards then lie at 21 m, the survey has 21 to 26 m. The wall feet follow the bare ground of the same survey, and the site grades \"Conwy Castle rock\" and \"Conwy estuary, quay and causeway\" give the rock and the river bed that the open elevation data lacks. The western town entry and the river barbican stay approximate."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "conwy.castle",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "conwy.castle",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 4.3,
-    "baseElevation": 8.75,
-    "groundAtAnchor": 8.75,
-    "siteGrades": [],
-    "planM2": 4215,
+    "baseElevation": 17.5,
+    "groundAtAnchor": 20.7,
+    "siteGrades": [
+      "Conwy Castle rock"
+    ],
+    "planM2": 4204,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0.428,
       "modelOutsideMapped": 0.56,
-      "centroidOffsetM": 12.2,
+      "centroidOffsetM": 12.1,
       "buildings": [
         {
           "osm": "relation/3237449",
           "id": 52776561370697,
           "areaM2": 796,
-          "covered": 0.92
+          "covered": 0.91
         },
         {
           "osm": "way/240032497",
@@ -1691,25 +1685,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.67,
-      "gapP95": -1.41,
-      "gapMax": 0.95,
-      "zeroMin": -2.69,
-      "zeroP50": 0.48,
-      "zeroMax": 3.01,
-      "floatingRimShare": 0.01
+      "gapP50": -5.89,
+      "gapP95": -1.34,
+      "gapMax": -1.11,
+      "zeroMin": -8.29,
+      "zeroP50": -1.64,
+      "zeroMax": 8.16,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 8.8,
-      "groundAtAnchor": 8.8,
-      "gapP50": -1.67,
-      "gapMax": -0.68,
-      "zeroMin": -3.28,
-      "zeroP50": 0.45,
-      "zeroMax": 4.18,
+      "baseElevation": 17.5,
+      "groundAtAnchor": 20.7,
+      "gapP50": -5.89,
+      "gapMax": -1.11,
+      "zeroMin": -8.29,
+      "zeroP50": -1.64,
+      "zeroMax": 8.16,
       "floatingRimShare": 0
     }
   },
-  "notes": "A cutout on the mapped outlines now takes away the curtain walls, the eight towers with their stair turrets, the two barbicans, the Middle Gate and the King's Hall in the inner ward. The plain setting would have left the King's Hall (way/204966442): it is mapped as a solid block 17 m high, and it would have stood in the ward that the model shows open. The houses of the town, the railway and the bridges stay. The model lies on the mapped walls; the overlap of 0.43 comes from the wards, and the western apron of the model reaches about 8 m beyond the map. The walls end 1.4 m or more in the ground nearly everywhere. Pending for one short stretch: the wall of the east barbican above the river ends 0.40 to 0.95 m above the ground for about 3 m, because the ground falls away there (7.4 to 7.9 m against the base of 8.75 m). On the regional terrain it stands 0.68 m in the ground. A foundation about 1.3 m deeper on that wall would mend it."
+  "notes": "Nineteen mapped outlines of the castle, the ruined halls and towers among them (relation/3237449 and its neighbours), give way to the model. The model also covers the wards, so the overlap with the mapped walls is 0.43; towers and curtains lie on their mapped lines. Zero is fixed at 17.5 m above the sea: the tower tops come out at 41 to 42 m, where the open 1 m lidar has them. Two site grades from the same survey give the rock on which the castle stands and the low ground at the river, instead of an even slope. Before, the base hung up to 0.95 m on the planet terrain; now every wall ends at least 1.1 m inside the rock on both terrains. The footways through the wards stay mapped. The sunken floor of the great hall lies free of the ground; only in the hollow northwest tower and in a narrow strip along the north wall the rock rises 0.2 to 1.2 m over the floor of the model."
 }

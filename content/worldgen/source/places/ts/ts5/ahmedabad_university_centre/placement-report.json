@@ -1,0 +1,71 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.ahmedabad_university_centre",
+  "inputHash": "sha256:b577706be4fb19ba450384ee7b51fe78c2ce00b2628779de42ea349a8808a9f2",
+  "sourceHash": "sha256:54825b6fd3ad74416008ee5e1ff31d8b5b18811d3a98c21d3e6ccc6b2cfcc1f5",
+  "runtimeHash": "sha256:c4a739ad10c31952ca1d9357e37e36350a543fc91926232f4f160dd25166f7f9",
+  "placementHash": "sha256:f975135a589b784228f5fa8883b83f14d70d3c7b8017817d958443b5d2881bc8",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "ahmedabad.university.centre",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "ahmedabad.university.centre",
+    "status": "preview",
+    "datum": "sea-level",
+    "heading": 0,
+    "baseElevation": 52.6,
+    "groundAtAnchor": 52.6,
+    "siteGrades": [
+      "Ahmedabad University Centre, the level plaza"
+    ],
+    "planM2": 3467,
+    "footprint": {
+      "mappedIdentity": "way/1242718842",
+      "overlapIoU": 0.972,
+      "modelOutsideMapped": 0.03,
+      "centroidOffsetM": 0,
+      "buildings": [
+        {
+          "osm": "way/1242718842",
+          "id": 35185614807674,
+          "areaM2": 3371,
+          "covered": 1
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -1.15,
+      "gapP95": -1.15,
+      "gapMax": -1.15,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 52.6,
+      "groundAtAnchor": 52.6,
+      "gapP50": -1.15,
+      "gapMax": -1.15,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The plan covers all of the mapped way 1242718842 with an overlap of 0.972 and no centre offset. No street or path crosses the model. A site grade makes the plaza level at 52.6 m, because the terrain has a false hump and hollow under the building; the walls stand on it all round."
+}

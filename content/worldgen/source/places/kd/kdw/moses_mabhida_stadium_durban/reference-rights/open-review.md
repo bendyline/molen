@@ -1,4 +1,4 @@
-# Open sources of the review of 24 December 2026
+# Open sources of the reviews of 24 and 25 December 2026
 
 | Source | Author and licence | Read | Facts taken |
 | --- | --- | --- | --- |
@@ -12,8 +12,12 @@ Two small pictures in the same Commons category ("Mabhida Stadium.jpg" and "Mose
 
 ## Estimates and their rule
 
-- The panorama gives heights through the ratio of the arch, 104 m at the mapped apex, to its foot: rim about 26 m at the northern end and 40 m where it leaves the view, which fits 47 m on the long sides. The roof points come to 37 m at the northern tip and about 61 m near the middle. Allow 2 to 3 m.
-- Platform: 5 m, from twelve steps and people beside them.
-- Edge of the platform and the area of the southern way in: OpenStreetMap relation 1136344 and way 708211459. No open photograph shows the slope of that way.
-- Seat colors, inner tiers and the southern slope are plain estimates.
-- Ground: the published terrain has the roof in it; see the placement report.
+- Levels, all in meters above the sea; model zero is the northern plaza at 7.3 m. Passes of [ICESat-2 ATL03, version 7](https://doi.org/10.5067/ATLAS/ATL03.007) between 2019 and 2026, read 2026-12-25 through [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) (T. A. Neumann and others, NASA; free to use without restriction, citation asked) and turned into heights above the sea with the [EGM2008 geoid grid](https://cdn.proj.org/us_nga_egm08_25.tif) (NGA, public domain), read:
+  - platform 12.1 to 12.5 m, also on its north-western arm and on the three lawns there, which are level with the paving; falling behind the southern legs to 11.3 m, level as far as the southern steps;
+  - southern steps: six flights with landings at 10.3, 9.4, 8.5, 7.6 and 6.7 m, down to 5.7 m, 69 m long as mapped;
+  - plaza at the northern foot 7.3 to 7.5 m; streets and tracks along the west side 4.7 to 5.2 m, east side 4.9 to 6.8 m; pitch 4.7 to 4.9 m;
+  - roof: outer edge 35 m over the ends to 52 m on the long sides, inner edge 42 to 56 m, folds up to 64 m a little outside the inner edge. The model roof was fitted to some 5,500 of these points; it lies on them on average and within about 1 m.
+- The panorama agrees: twelve steps up from the plaza, roof points about 37 m over it at the northern tip.
+- Edge of the platform, its arm, the lawns, the southern part, the steps and the cascade between them: OpenStreetMap relation 1136344 with ways 44107915 and 1100450846, and ways 1434356996, 708211459, 1434356993, 1434356995 and 1434356994, read 2026-12-25. The cascade is drawn as a flat strip of water color.
+- Seat colors and the upper tiers are plain estimates; the lower tier runs from the pitch up to the platform.
+- Ground: both elevation sources have the roof in them and stand 3 to 5 m over the laser on all open ground around. [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4) (Maarten Pronk, 4TU.ResearchData, CC BY 4.0) agrees with the laser to about half a meter. The site grade "Moses Mabhida Stadium, platform edge and plazas" lays the measured ground round the platform.

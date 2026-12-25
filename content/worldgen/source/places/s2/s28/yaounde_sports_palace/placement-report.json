@@ -4,12 +4,12 @@
   "inputHash": "sha256:4519b0a97522593167a256582f4c8b14fc3a5c9ec5c38c62f9f49f796560bcc6",
   "sourceHash": "sha256:2b236c314d26a92d60f53ca764f30f94c42648e997f86e12c2392e22cfceab55",
   "runtimeHash": "sha256:40b9af02cdbb87a5d7bec508376b9a045536c658e8931baa38effcd77a14e932",
-  "placementHash": "sha256:94382d3c4213ef71fc046112e5ac84453872eb040a3996c45cedb218d4737d57",
+  "placementHash": "sha256:c93504d162d5927cae5f3033fb534343e1d7a6f89badafc1ff6ab5bfa8d4ecbb",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "yaounde.sports.palace",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -17,9 +17,11 @@
     "status": "preview",
     "datum": "sea-level",
     "heading": 40.1,
-    "baseElevation": 718.7,
-    "groundAtAnchor": 719.68,
-    "siteGrades": [],
+    "baseElevation": 714.8,
+    "groundAtAnchor": 714.8,
+    "siteGrades": [
+      "Yaoundé Sports Palace, forecourt and streets"
+    ],
     "planM2": 9041,
     "footprint": {
       "mappedIdentity": "way/220772938",
@@ -53,25 +55,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 3.32,
-      "gapP95": 16.34,
-      "gapMax": 17.41,
-      "zeroMin": -5.05,
-      "zeroP50": 3.52,
-      "zeroMax": 6.23,
-      "floatingRimShare": 0.64
+      "gapP50": 1.1,
+      "gapP95": 10.62,
+      "gapMax": 13.09,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.5
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 718.7,
-      "groundAtAnchor": 720.8,
-      "gapP50": 2.71,
-      "gapMax": 16.36,
-      "zeroMin": -3.03,
-      "zeroP50": 2.36,
-      "zeroMax": 5.95,
-      "floatingRimShare": 0.59
+      "baseElevation": 714.8,
+      "groundAtAnchor": 714.8,
+      "gapP50": 1.1,
+      "gapMax": 13.09,
+      "zeroMin": 0,
+      "zeroP50": 0,
+      "zeroMax": 0,
+      "floatingRimShare": 0.5
     }
   },
-  "notes": "Position and heading follow way 220772938 and its mapped front steps, and the mapped building is covered in full. The open terrain predates the levelled forecourt: it falls about 10 m across the building, from 6.2 m above the floor on one side to 5.1 m below it on the other. The site needs a grade at about 718.7 m, the open terrain at the mapped north and west gates, over a radius of about 62 m around the anchor. Until then the podium is half buried on the uphill side and stands on its foundation wall on the other."
+  "notes": "The plan lies on way 220772938 with an overlap of 0.86; the difference is the round eave, which hangs outside the mapped walls. The front stair stands over the mapped steps, way 237012482, and no street touches the model. Two site grades now hold the yard level at 714.8 m on both terrains, so the ground meets the model zero all round the walls (largest difference 0.35 m with the street earthworks). The red dots on the plan are the rim of the rolled eave, 1.7 m above the yard at the sides and up to 13 m over the front and the rear; the walls behind it reach 8 m into the ground. The level comes from Copernicus GLO-30 and carries an error of about 1 m."
 }

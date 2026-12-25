@@ -1,10 +1,10 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.sheikh_jaber_al_ahmad_al_sabah_causeway_ramp_17",
-  "inputHash": "sha256:9f64ac56cd1fa2174c03e01762949acf04d3079eab65b083a94d0120a6b63fab",
-  "sourceHash": "sha256:bf651c72078f8d58c92641fc7b064775e1053eb2ce1b379879340a9ac41f34d4",
-  "runtimeHash": "sha256:4eb8ec66502d87b4faef55bf1a806d82352061f33730956f51b5b43d22115826",
-  "placementHash": "sha256:ef74b0ca63e03cf4e244724b766af92f49a81be932d75f5615188b5d90a88aa0",
+  "inputHash": "sha256:743cf188be56c947da5e313565426917faf40868c8d4eedb489bdc966f92f68d",
+  "sourceHash": "sha256:e2599e551020083c674bbf2eeb42d2b3284ba7696b5b7c90d32403dfd2cb18eb",
+  "runtimeHash": "sha256:205072705f79a4f6ad96ea05b334b36901263bcf63c32fcb50fbceeb97922bb7",
+  "placementHash": "sha256:8fbf05be9b72939257a628ce6b1fb6cd5658f28b75fd74341a2dd1e57467adc0",
   "entry": {
     "id": "sheikh.jaber.al.ahmad.al.sabah.causeway.ramp.17",
     "title": "Sheikh Jaber Causeway · Causeway interchange ramp 17",
@@ -73,7 +73,7 @@
     "minLevel": 13,
     "status": "preview",
     "source": "https://data.source.coop/protomaps/openstreetmap/v4.pmtiles",
-    "note": "Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates. Preview places the authored base at the recorded absolute sea-level elevation; local tide and terrain resolution remain host-dependent."
+    "note": "Placement follows the authored bounds and the mapped carriageways. Deck height: an estimate; no laser pass hits this link. It stays 0.06 to 0.33 m under the deck of viaduct 18, like the measured links on the south side of the island. Pier places are estimates. The record gives absolute heights above sea level; local tide and terrain resolution depend on the viewer."
   },
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
@@ -88,9 +88,12 @@
     "datum": "sea-level",
     "heading": -118.7,
     "baseElevation": 0,
-    "groundAtAnchor": 0.08,
-    "siteGrades": [],
-    "planM2": 659,
+    "groundAtAnchor": 3.8,
+    "siteGrades": [
+      "Sheikh Jaber Causeway north island motorway embankment and slip roads",
+      "Sheikh Jaber Causeway north island northern bridge end, fine ground"
+    ],
+    "planM2": 739,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0,
@@ -114,28 +117,28 @@
     ],
     "roadsReplaced": 1,
     "replaceRoadsNote": "Only ids named in replaceRoads are counted as replaced. The record may also remove roads by its length, width, outline, deck endpoints or connected approaches; that is not modelled here, so roads along a modelled bridge deck can still be listed above.",
-    "waterShare": 0.17,
+    "waterShare": 0.15,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": 2.22,
-      "gapP95": 6.44,
-      "gapMax": 6.64,
-      "zeroMin": -0.08,
-      "zeroP50": -0.08,
-      "zeroMax": -0.08,
-      "floatingRimShare": 0.72
+      "gapP50": 6.69,
+      "gapP95": 10.63,
+      "gapMax": 10.64,
+      "zeroMin": -12.12,
+      "zeroP50": -3.8,
+      "zeroMax": 0,
+      "floatingRimShare": 0.83
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 0,
-      "groundAtAnchor": 0,
-      "gapP50": 2.3,
-      "gapMax": 6.71,
-      "zeroMin": 0,
-      "zeroP50": 0,
+      "groundAtAnchor": 3.8,
+      "gapP50": 6.69,
+      "gapMax": 10.64,
+      "zeroMin": -12.12,
+      "zeroP50": -3.8,
       "zeroMax": 0,
-      "floatingRimShare": 0.73
+      "floatingRimShare": 0.83
     }
   },
-  "notes": "Plan opened: the link leaves main_18 at 8.48 m over the water, 0.04 m below its deck, and comes down on the island to 0.23 m, over ground of 0.08 m, where the mapped link road, way 687403790, begins 0.1 m from its line. It lies on way 687403785 within 0.05 m. The one pier stands 1.2 m deep. The red rim is the free edge between the deck and the abutment; no road is mapped below."
+  "notes": "Plan opened: the link lies on way 687403785 within 0.05 m, partly over the water. Its start at 12.28 m is 0.06 m under viaduct 18, its island end at 12.01 m stands on made ground of 11.8 to 12.1 m, and slip road 687403790 goes on there. One pier with its foot 5 m deep; nothing mapped is crossed."
 }

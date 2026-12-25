@@ -17,3 +17,11 @@ All read on 24 December 2026. The pages named in `sources.json` are not openly l
 - **Entrance side.** Not seen in an open photograph; the measured side portico stands in the middle of the front, with five doors between its piers.
 - **Depth of the recesses.** Slots 1.3 m and porticoes 5 m deep, judged from the shadows.
 - **Steps.** Four steps of 15 cm to the porticoes.
+
+## Ground under the placement
+
+- [DeltaDTM v1.1](https://doi.org/10.4121/21997565.v4), M. Pronk, 4TU.ResearchData, CC BY 4.0, tile N14W018, read 2026-12-24: the plaza, the avenue and the ground up to the railway lie on one level at 3 to 4 m; the hillside begins west of the avenue. Under the theatre the model has a hole of 8 to 10 m, probably the building pit; that part was not used.
+- The published planet terrain and [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (zoom 14), read 2026-12-24: 1 to 3 m higher than DeltaDTM in the open ground around the site; they show a dip to 3 m at the west corner of the theatre and a slope from 8.5 to 4 m across the museum.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL, read 2026-12-24: course of the avenue and of the railway.
+
+The site grade "Dakar, Grand Théâtre National, Museum of Black Civilisations and the avenue beside them" takes the shape from DeltaDTM and adds 1.6 m, so that it joins the elevation data; both plazas lie at 5.0 m. The absolute height is an estimate good to about 1 m.

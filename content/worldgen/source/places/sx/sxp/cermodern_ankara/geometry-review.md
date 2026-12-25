@@ -1,16 +1,7 @@
 # CerModern geometry review
 
-Reviewed December 1, 2026. Inspected all four detail levels and seven offline views. The three workshop roof ridges and open yard read from a distance. At grade the old masonry, wide glazed gables and contemporary curved glass link are visible. The northeast draft follows the documented workshop run and public courtyard. The retained parcel controls identify the museum site, while exact building footprint and ground fit remain pending.
+2026-12-25. The former model showed three equal sheds at a guessed heading. The building was built again from open photographs and the mapped outline.
 
-| Runtime level | Triangles |
-| --- | ---: |
-| Skyline | 372 |
-| District | 2,816 |
-| Street | 4,512 |
-| Closeup | 6,336 |
+The model now has the 94 m hall with stone gable, half-round window, raking stone cornice, timber eaves and seventeen ridge lights; three lower halls with ridges at 9.1 m and valleys at 7 m; the stone fronts with three doors each; the ribbed and panelled side walls with one window every 5.06 m; the glass front of the wing with posts every 1.9 m and its concrete edge; the curved green glass end; the 10 m concrete block with slit and corner window; the courtyard floor with its glass inlay; and the blue and cream carriage.
 
-The generated master and all four runtime detail levels reproduced exactly. Geometry checks, shared-material bindings, asset file hashes, source and placement schemas, scene validation, and a 30-tick headless simulation passed. The offline views use the GLBs' portable material colors and a neutral flat ground plane.
-
-CerModern way W435399786 identifies the restored arts center and its yard parcel. The northeast frontage follows the documented workshop axis and public yard, with exact shed footprints and podium grade still pending. Native map polygons, elevation samples and browser review remain pending. The draft placement disables footprint replacement.
-
-Master hash `sha256:e974ca68104c35b2f6625f1067ae51c38094673ee70ff35fe561065613c2b521`.
+Cameras fitted to three photographs agree with the mapped outlines within a few pixels: eaves of the long hall at 6.3 m, its ridge at 9.7 m, the glass head of the wing at 4.7 m and its roof edge at 5.9 m. The rear and the south-west side are estimates.

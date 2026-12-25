@@ -15,7 +15,7 @@ import {
   hashBytes,
   writeIndex,
 } from '../../../../../../../../packages/worldgen/scripts/structure-model-files.mjs';
-import { buildDistrict, buildMaster, buildSkyline, surfaces } from './ribbon-hotel.mjs';
+import { buildDistrict, buildMaster, buildSkyline, buildStreet, surfaces } from './ribbon-hotel.mjs';
 
 const dir = fileURLToPath(new URL('..', import.meta.url));
 const sourcePath = 'content/worldgen/source/places/r3/r3g/the_ribbon_sydney';
@@ -37,7 +37,8 @@ const meshFor = (build, maxTriangles) => {
   );
   return { mesh, materials: authoring.materials(mesh.groups) };
 };
-const { mesh, materials } = meshFor(buildMaster, 16000);
+const { mesh, materials } = meshFor(buildMaster, 64000);
+meshFor(buildStreet, 16000);
 const skyline = meshFor(buildSkyline, 1000).mesh.triangleCount;
 const district = meshFor(buildDistrict, 4000).mesh.triangleCount;
 const master = Buffer.from(encodeGlb(mesh, materials, spec.title));
@@ -52,7 +53,7 @@ for (let i = 0; i < mesh.positions.length; i++) {
   min[axis] = Math.min(min[axis], mesh.positions[i]);
   max[axis] = Math.max(max[axis], mesh.positions[i]);
 }
-assert(min[1] <= 0, 'Source model must touch authored grade');
+assert(min[1] < 0, 'Source model must touch authored grade');
 if (spec.sourceFacts.architecturalHeightMeters)
   assert(Math.abs(max[1] - spec.sourceFacts.architecturalHeightMeters) < 0.002);
 const oldMaster = await read(sourceModel.path).catch((error) => {
@@ -67,7 +68,7 @@ spec.actualBounds = { min, max };
 spec.sharedSurfaces = materials.flatMap(({ sharedSurface }) =>
   sharedSurface ? [sharedSurface] : [],
 );
-spec.runtimeLodOverlay.authoredLevels.district.surfaces = surfaces;
+for (const level of Object.values(spec.runtimeLodOverlay.authoredLevels)) level.surfaces = surfaces;
 spec.mesh = {
   triangles: mesh.triangleCount,
   vertices: mesh.vertexCount,

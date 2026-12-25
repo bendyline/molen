@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.saint_jean_baptiste_bonzola_cathedral_mbuji_mayi",
+  "inputHash": "sha256:9a62f0a87e3ecb291af4f3cc54b0d3434fbd0e430e2780331a3bbcf3819135f0",
+  "sourceHash": "sha256:f901398299f3c4701a4699ca1ac5bcd45aa5a9eb151ac020a02860a849b0eb97",
+  "runtimeHash": "sha256:10db962711c657c1336f72559ebed09e3976e66cf6a1f7939e75622ac23cfa70",
+  "placementHash": "sha256:5d3b35a4fb3cb164f2181cf665220a355c79277acf24149849e835d9af9d951b",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "saint.jean.baptiste.bonzola.cathedral.mbuji.mayi",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "saint.jean.baptiste.bonzola.cathedral.mbuji.mayi",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 162.6,
+    "baseElevation": 638.89,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 641.17,
+    "siteGrades": [],
+    "planM2": 1014,
+    "footprint": {
+      "mappedIdentity": "way/206325947",
+      "overlapIoU": 0.893,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 0.6,
+      "buildings": [
+        {
+          "osm": "way/206325947",
+          "id": 35184578414779,
+          "areaM2": 929,
+          "covered": 0.99
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": true,
+      "buildingCutout": false
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -6.12,
+      "gapP95": -3.69,
+      "gapMax": -3.59,
+      "zeroMin": -3.8,
+      "zeroP50": -2.11,
+      "zeroMax": 0.41,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 638.15,
+      "groundAtAnchor": 640.03,
+      "gapP50": -5.94,
+      "gapMax": -3.41,
+      "zeroMin": -3.69,
+      "zeroP50": -1.94,
+      "zeroMax": 0.59,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "The model covers mapped way 206325947 to 99%, overlap 0.893, centers 0.6 m apart. The rest is the steps, the buttress feet and the tower, which stands about 2 m outside the outline. Only the mapped cathedral is replaced and no road is crossed. The front is the north-northeast end: the long nave arm, the mapped forecourt loop with the roundabout named after the cathedral, and the shadows in the photograph agree on it. The model stands at the ground beside the front steps. Both open terrain sets rise toward the rear, as the ground along the side wall does in the photograph, so up to 3.8 m of the rear walls lie in the ground."
+}

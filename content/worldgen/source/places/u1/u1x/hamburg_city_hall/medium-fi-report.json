@@ -4,11 +4,11 @@
   "assetId": "molen.worldgen.structure.hamburg_city_hall",
   "renderedAsset": {
     "assetId": "molen.worldgen.structure.hamburg_city_hall",
-    "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e"
+    "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d"
   },
-  "sourceHash": "sha256:f8d6f45992b3b78e0c60e425954832cab2864b5c232fa88edbc6f130a57eceb6",
-  "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-  "fixtureHash": "sha256:782972c8391d269788b4c64692c17e95fb4ced73248d13e1aed1525b895a2629",
+  "sourceHash": "sha256:3ddd95a00d585185df49c25ada7edf8dde6c08dad9217e7c7390cc9be710d7cb",
+  "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+  "fixtureHash": "sha256:81d3cbdf9d60405a3e007d1d0d8fb2cdca435afb6c125b08b0c07799dea22ab0",
   "rig": {
     "palette": {
       "dayZenith": "#2a6cc4",
@@ -18,14 +18,21 @@
       "nightHorizon": "#121c32",
       "ground": "#9a8f70",
       "sun": "#fff8f0",
-      "moon": "#dae5f5"
+      "moon": "#dae5f5",
+      "glow": "#5f4c2c"
     },
     "lighting": {
-      "sunIntensity": 6.1,
-      "dayAmbient": 1.25,
+      "sunIntensity": 4.5,
+      "moonIntensity": 0.25,
+      "dayAmbient": 1.7,
       "nightAmbient": 0.05,
+      "nightFill": 0.2,
+      "nightFillColor": "#5a78b4",
+      "moonFill": 0.6,
+      "glowFill": 0.05,
       "skyLightSaturation": 0.3,
-      "referenceElevation": 26
+      "referenceElevation": 26,
+      "circumsolar": 0.2
     },
     "toneMapping": "aces",
     "exposure": 1.05
@@ -35,48 +42,48 @@
     {
       "name": "skyline",
       "file": "model.skyline.glb",
-      "hash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
-      "bytes": 81376,
-      "gzipBytes": 20175,
-      "triangles": 984,
-      "cpuBytes": 75240,
-      "gpuBytes": 75240,
+      "hash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
+      "bytes": 73700,
+      "gzipBytes": 17471,
+      "triangles": 880,
+      "cpuBytes": 67560,
+      "gpuBytes": 67560,
       "errorMeters": 0.94,
       "drawCalls": 5
     },
     {
       "name": "district",
       "file": "model.district.glb",
-      "hash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
-      "bytes": 233456,
-      "gzipBytes": 56029,
-      "triangles": 2906,
-      "cpuBytes": 227280,
-      "gpuBytes": 227280,
+      "hash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
+      "bytes": 267964,
+      "gzipBytes": 64028,
+      "triangles": 3340,
+      "cpuBytes": 261780,
+      "gpuBytes": 261780,
       "errorMeters": 0.4,
       "drawCalls": 5
     },
     {
       "name": "street",
       "file": "model.street.glb",
-      "hash": "sha256:e5fcd762c19c98bc24336794825fdabf5a954850f86ff7568cdc28afd190ccc2",
-      "bytes": 717216,
-      "gzipBytes": 165858,
-      "triangles": 9069,
-      "cpuBytes": 711020,
-      "gpuBytes": 711020,
+      "hash": "sha256:7908347ad8d7cc02b54fbaa8a1116570ef3fda004e401893ec166b6dbf400def",
+      "bytes": 776176,
+      "gzipBytes": 179287,
+      "triangles": 9811,
+      "cpuBytes": 769976,
+      "gpuBytes": 769976,
       "errorMeters": 0.16,
       "drawCalls": 5
     },
     {
       "name": "closeup",
       "file": "model.closeup.glb",
-      "hash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
-      "bytes": 764132,
-      "gzipBytes": 175364,
-      "triangles": 9639,
-      "cpuBytes": 757928,
-      "gpuBytes": 757928,
+      "hash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
+      "bytes": 823088,
+      "gzipBytes": 189477,
+      "triangles": 10381,
+      "cpuBytes": 816884,
+      "gpuBytes": 816884,
       "errorMeters": 0.04,
       "drawCalls": 5
     }
@@ -84,11 +91,11 @@
   "terrainFixture": {
     "descriptor": {
       "path": "terrain-review.terrain.json",
-      "hash": "sha256:c050e747db84ddb664b42c01869bc1519d1d69399ffc2480c6917cd17a416ebb"
+      "hash": "sha256:9102a00cff212c4b94e3bc4a751a3428d122556bb35a16e546a15898b494b570"
     },
     "heightmap": {
       "path": "terrain-review.height.png",
-      "hash": "sha256:bda758c20a99c30ded0da3b19e54482c24e3b39088d6a31a6f4baf4a16b69e35"
+      "hash": "sha256:36bbc4a082ddbdbbd4e911c7731fff96b2e85b54e6d26dbb45178bd931b47c3e"
     }
   },
   "fixtureEntities": [],
@@ -97,17 +104,17 @@
   "frames": [
     {
       "path": "medium-fi/street-noon-economy.png",
-      "hash": "sha256:34e78ddf760af8be2d212c8f4c387a5bbe38d9c25e840d72f844cef7b9e91a71",
+      "hash": "sha256:b625f84efc1cbfecfe4718ad56717e3573c991ae60f09e53dd77378bf0f53f57",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -115,12 +122,12 @@
         },
         "position": [
           99.53599999999999,
-          108.69999999999999,
+          108.64,
           192.85829999999999
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -134,23 +141,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-noon-high.png",
-      "hash": "sha256:48a6e980c807160c0be6fa5a305509d68d5f02ed4413052b03950af9e7668592",
+      "hash": "sha256:dace733362a9bf39206619fd56c542e5965ef4da641e60a84af4309df6a1bca9",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -158,12 +173,12 @@
         },
         "position": [
           99.53599999999999,
-          108.69999999999999,
+          108.64,
           192.85829999999999
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -177,23 +192,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-economy.png",
-      "hash": "sha256:2ef3a30bce346fee7e41ec4c9d8d434047e5db6919ecf514ba2d0d5847dccab6",
+      "hash": "sha256:2423793d621d6f5514f940600b987d0f5e620a3720e4e999064119149a21d1a2",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -201,12 +224,12 @@
         },
         "position": [
           99.53599999999999,
-          108.69999999999999,
+          108.64,
           192.85829999999999
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -220,23 +243,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/street-late-high.png",
-      "hash": "sha256:c9946926ab40a4a1a7d0d6fa25fa5f977c2829b0eff4320f0a2383e84ff6a1bb",
+      "hash": "sha256:d7efee404a331edcbcf71cebee5f7b12191527d58d085abc4c529f265bce1062",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -244,12 +275,12 @@
         },
         "position": [
           99.53599999999999,
-          108.69999999999999,
+          108.64,
           192.85829999999999
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -263,23 +294,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-economy.png",
-      "hash": "sha256:b4a7e5251b430824e0c89e3f2f6c174a5ee17471c07cc31f0a95ec97f5c00c72",
+      "hash": "sha256:cfaf7cd17f5b0d27e083246f9ca492952b89ca244e7c40a4de924cfca7b726c4",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41916,
+        "triangles": 42350,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -287,12 +326,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -306,23 +345,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-noon-high.png",
-      "hash": "sha256:37f090bbab225488281cd7aca402ed028c6fa8610ed72ff5197ea0a098243119",
+      "hash": "sha256:a130a636602e7ce8dcf90c6b1bbb785dded446217ec661a92fe6fbf9d46d6a20",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41916,
+        "triangles": 42350,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -330,12 +377,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -349,23 +396,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-economy.png",
-      "hash": "sha256:a2232e11b2114e38fd49d16b7f45cf99974e572af1bfb3c49f10f5c17871e573",
+      "hash": "sha256:255abf43c5609350c3a07a51e1392251921b34b3dddd8750786bce0436c639f3",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 41916,
+        "triangles": 42350,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -373,12 +428,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -392,23 +447,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/block-late-high.png",
-      "hash": "sha256:142526a787b31ba41719c88f32cf7be987456b4b983d4e09e544ae3eaf1902d8",
+      "hash": "sha256:2279e4d5235ddaefcf3120604e76054cc9c6905fa037de48b533af1518967ab8",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
         "level": "district",
         "distance": "block",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41916,
+        "triangles": 42350,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -416,12 +479,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -435,23 +498,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-economy.png",
-      "hash": "sha256:b9a4cfab167e7ca7d21fff970a72d52caf2504263ed7a70378a6f7672a43f68a",
+      "hash": "sha256:b6bb8ca4d730b1b8e6868692640221692a6332f2afd5a0162f3a30f585459cc1",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39994,
+        "triangles": 39890,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -459,12 +530,12 @@
         },
         "position": [
           398.836,
-          260.4,
+          260.34,
           711.5083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -478,23 +549,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-noon-high.png",
-      "hash": "sha256:b634d8a85cffbae28288aa501c69d56ce977e4e608879b0586f00b6d3f57edd9",
+      "hash": "sha256:f09cbae2d7ebb7a2cf1f0403588af5ef155b8e993ad18e6a9a075da09e6645c3",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39994,
+        "triangles": 39890,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -502,12 +581,12 @@
         },
         "position": [
           398.836,
-          260.4,
+          260.34,
           711.5083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -521,23 +600,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-economy.png",
-      "hash": "sha256:9530c305eb6cf1346860d564f97b372cec7a2c4ac299c3c6f52c6bcf34bef7e9",
+      "hash": "sha256:2d4bceb8d1be7851b65b24c30913165cf3432f33a5a9e5942d4486dfde5cc4b4",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "economy",
         "drawCalls": 11,
-        "triangles": 39994,
+        "triangles": 39890,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -545,12 +632,12 @@
         },
         "position": [
           398.836,
-          260.4,
+          260.34,
           711.5083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -564,23 +651,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/skyline-late-high.png",
-      "hash": "sha256:334a3383ea0eb954297a420a3f07917c723524545fdb667cfcd44196ea06a87f",
+      "hash": "sha256:61e443bc57ab010393265f3375aa47b895c59497e6e6770e2c0f946a37f73636",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "late",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39994,
+        "triangles": 39890,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -588,12 +683,12 @@
         },
         "position": [
           398.836,
-          260.4,
+          260.34,
           711.5083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -607,23 +702,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/silhouette.png",
-      "hash": "sha256:846de5bc86e345de89e3f2033a023cad1d579f6ab1a9fe13cf66332e9bdb805b",
+      "hash": "sha256:4d62f8da3ac621b78974a95a1e1f0630ad88d936f7714f616d39e073641b1283",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "skyline",
         "time": "noon",
         "mode": "economy",
         "drawCalls": 7,
-        "triangles": 33754,
+        "triangles": 33650,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -631,12 +734,12 @@
         },
         "position": [
           398.836,
-          260.4,
+          260.34,
           711.5083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -650,23 +753,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/rathausmarkt-and-clock-tower.png",
-      "hash": "sha256:94e111c17735410c2352e7c5d752745c6a8e9ca272bf7317a1cc34f56149e6f3",
+      "hash": "sha256:06e502c359a5ae1664ba9e4755946426d92d9741bd33b7f98e40926746bfaa94",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -693,23 +804,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/sandstone-portal-and-copper-dormers.png",
-      "hash": "sha256:684ed947ef2ed76ca0731cd7e18664bf2992d46f1501b82495aa18c39f14a315",
+      "hash": "sha256:d3be00f7bc86297e68f9a0c77f07f78904bd565756783ff5937552e286e625d1",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -736,23 +855,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/hygieia-courtyard-and-rear-roofs.png",
-      "hash": "sha256:338402f8b82f895e6642fcc78a60dc1d67bddcdfa99ef94a2ed56e035da4eaad",
+      "hash": "sha256:cb6aafa2d912b8318f08dbc329cfd9fc71098af81a7e3e40338378989ef59a68",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -779,23 +906,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hamburg-rathaus-skyline.png",
-      "hash": "sha256:3b16c374e9540e95fed94bd9ad39547560a941f2bb91f0f0c911ab8a953abb2c",
+      "hash": "sha256:977b9224aeddbf0366f2423f147fa74d0ee3aa8d3a6058f5e6d03ab24de59393",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39994,
+        "triangles": 39890,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -822,23 +957,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hamburg-rathaus-district.png",
-      "hash": "sha256:fc649e2b943c5fcff1615c262ce4260671245938be2db959b5005302fa71db0c",
+      "hash": "sha256:c0091a29f7dc4661427b3a0222a5b90ea6051d826527b3e416c4bd690e534b0d",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
         "level": "district",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41916,
+        "triangles": 42350,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -865,23 +1008,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hamburg-rathaus-street.png",
-      "hash": "sha256:e897044dd9b3b211b6eee3c4ae172b30f3773f1a86e66b51343743d5dd8cc9bd",
+      "hash": "sha256:ac48ddb3c3c806a4cf2de80abc8e3f2926e086eea3478111f2e5466fb60ca30e",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:e5fcd762c19c98bc24336794825fdabf5a954850f86ff7568cdc28afd190ccc2",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:7908347ad8d7cc02b54fbaa8a1116570ef3fda004e401893ec166b6dbf400def",
         "level": "street",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48079,
+        "triangles": 48821,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -908,23 +1059,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/whole-hamburg-rathaus-closeup.png",
-      "hash": "sha256:19ccb999302bcdf3df071b4f9204f5ac3c1b91a7e923def1064d55ce8ef46ecb",
+      "hash": "sha256:501e0f08501aa3deec5ff202a23949d481913b6302f9fe42202ca6bf4c06b747",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "street",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -951,23 +1110,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-skyline.png",
-      "hash": "sha256:1b3a18559419f35af589f52931ae55ad0d31c6f6fb233bcf1d3a348720272dbc",
+      "hash": "sha256:3eabcc4acff08c9f2f36fec1bac44d5fbda7d997300bf5984e59207335b3bb92",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:45de3971657fbf8f4c30c218ab5a2b32b5dcca4ab4416065f5ea884e3850d531",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f793a53e8196f9ca046d5725bf8e8753fcdfec6b0fef257e09e8de57e5a935fc",
         "level": "skyline",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 39994,
+        "triangles": 39890,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -975,12 +1142,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -994,23 +1161,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-district.png",
-      "hash": "sha256:37f090bbab225488281cd7aca402ed028c6fa8610ed72ff5197ea0a098243119",
+      "hash": "sha256:a130a636602e7ce8dcf90c6b1bbb785dded446217ec661a92fe6fbf9d46d6a20",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:3cfade2bc58ed9fe216957a772b5ab690b82717852bdf6c0af82f7809efc353e",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:f3963972fef5f3c4b61d323605799f28c3809548d83f3da505ebe9250856e9a6",
         "level": "district",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 41916,
+        "triangles": 42350,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -1018,12 +1193,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -1037,23 +1212,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-street.png",
-      "hash": "sha256:31cef212b428dcb2f5a147629cbe5a796bc1e7b2e840308c94909a8a8a2e3c8d",
+      "hash": "sha256:cb4c76b5d2aee3e66f13d61c9d4b23091b7473c174ea4d7376b3140262bd9c35",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:e5fcd762c19c98bc24336794825fdabf5a954850f86ff7568cdc28afd190ccc2",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:7908347ad8d7cc02b54fbaa8a1116570ef3fda004e401893ec166b6dbf400def",
         "level": "street",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48079,
+        "triangles": 48821,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -1061,12 +1244,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -1080,23 +1263,31 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     },
     {
       "path": "medium-fi/transition-closeup.png",
-      "hash": "sha256:c15e825cfb40f4f3ab6ffe78425dc68aade4d001e50f6c3c2b7a29f60f9b2369",
+      "hash": "sha256:5d9cc99383e32d8f86a4e1f662e4545d18768155686127cddcd6c5f77e509027",
       "state": {
         "assetId": "molen.worldgen.structure.hamburg_city_hall",
-        "runtimeHash": "sha256:f2b227c913dc28595b75c7858f3c31ba1b6da624896c826a7f262f028c61fd5e",
-        "lodHash": "sha256:bedb8491578e9ac493c777ee0076a89ca052115bf9ff6a6da02816e545267317",
+        "runtimeHash": "sha256:42f8db5ebd90125cef8c00c6c878bb3931b1e39edf0b5029b4df0f572e02d81d",
+        "lodHash": "sha256:29618e09aec32be8a8f97311ce8fb624444dc3988bdbb15f7562f642b004e63f",
         "level": "closeup",
         "distance": "block",
         "time": "noon",
         "mode": "high",
         "drawCalls": 11,
-        "triangles": 48649,
+        "triangles": 49391,
         "groundY": -4,
         "terrainFixture": {
           "descriptor": "content/worldgen/source/places/u1/u1x/hamburg_city_hall/terrain-review.terrain.json",
@@ -1104,12 +1295,12 @@
         },
         "position": [
           199.986,
-          182.5,
+          182.44,
           367.1083
         ],
         "lookAt": [
           1.136,
-          77.94999999999999,
+          77.89,
           22.7083
         ],
         "graphReads": {
@@ -1123,8 +1314,16 @@
         },
         "neighborStyle": "molen.worldgen.catalog.siheyuan",
         "contextScale": 2.05,
+        "reviewCenter": [
+          1.136,
+          55.34,
+          22.7083
+        ],
+        "cameraFar": 3000,
+        "cameraNear": 0.5,
+        "waterFixture": null,
         "cameraYaw": 0,
-        "reflections": "sky-pmrem"
+        "reflections": "none"
       }
     }
   ],

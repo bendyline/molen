@@ -4,22 +4,113 @@
   "wikidataId": "Q622225",
   "module": "alexandria-stadium.mjs",
   "placementId": "alexandria.international.stadium",
-  "mapIdentity": { "featureIds": ["25381769"], "wikidata": "Q622225", "names": ["Alexandria International Sports Stadium", "Alexandria Stadium", "استاد الإسكندرية"] },
-  "axis": "+Z faces the historic stadium entrance on the side of the Royal Pavilion",
-  "anchor": [29.91381, 31.19742],
-  "heading": null,
-  "headingBasis": "Mapped stadium way 25381769 supplies the public venue center. Early published drawings and contemporary views fix the Royal Pavilion along the stand and the entrance composition. No verified mapped gate or stadium vertices were available to settle the signed orientation.",
-  "brief": "A low oval track bowl with the Graeco-Roman entrance arch, two-level Royal Pavilion and contemporary floodlight arrays.",
-  "facts": { "heightMeters": 34, "publishedPlayingFieldMeters": [109, 69], "historicalAthleticGroundLengthMeters": 207, "openedYear": 1929, "royalPavilionStoreys": 2 },
-  "limits": ["The two architectural landmarks and current open bowl are represented. Modern seating, narrow façade bands, entrance placement and floodlight heights are estimated from exterior views.", "The older city walls and street traffic are separate context."],
-  "cameras": [
-    { "name": "entrance-and-open-bowl", "position": [-169, 128, 241], "lookAt": [0, 8, 1], "fov": 48 },
-    { "name": "seats-track-and-royal-pavilion", "position": [93, 155, -151], "lookAt": [0, 5, 14], "fov": 49 },
-    { "name": "monumental-arch-and-classical-piers", "position": [19, 3.65, 128], "lookAt": [0, 8, 83], "fov": 58 },
-    { "name": "royal-pavilion-from-field", "position": [43, 13, 1], "lookAt": [1, 12, 57], "fov": 57 }
+  "mapIdentity": {
+    "wikidata": "Q622225",
+    "names": [
+      "Alexandria International Sports Stadium",
+      "Alexandria Stadium",
+      "استاد الإسكندرية"
+    ]
+  },
+  "axis": "+X runs along the field to the east stand, -X is the monumental gate on the street, +Z the south stand toward the railway",
+  "anchor": [
+    29.913232,
+    31.197072
   ],
-  "reviewGround": 278,
-  "terrain": { "source": "Standard Terrarium z15/19106/13392", "limit": "No exact standard tile or raw mapped main footprint was retained. The proposal uses mapped orientation until the entrance sign and ground alignment are verified." },
-  "mapSource": "https://mapcarta.com/W25381769",
-  "state": "draft"
+  "heading": 0.33859,
+  "headingBasis": "The stadium grounds are OpenStreetMap way 25381769; each stand, the pavilion and the gate have their own mapped outlines there (ways 602128179 to 602128184, 1227327076 to 1227327084). The model stands on these outlines, with its long axis along the south stand and the gate in the west. Pending on the ground: the open terrain runs from about 1 to 31 m within the arena, which is not the level field and street of the photographs. GEDTM30 gives about 8.7 m for the field and 10.6 m for the street at the gate; the fixed height follows it and the site needs a grade.",
+  "brief": "A long oval arena of 1929 with running track and field. The monumental gate in the west has three arches, eight columns in pairs, a frieze with discs, red panels and a stepped attic. Curved stands close both ends behind walls of brick panels and white pilasters under a pierced balustrade. White tents cover the south stand; on the north side a pavilion with tiled awnings and a loggia stands between small covered stands. Four lattice masts carry the floodlights.",
+  "facts": {
+    "heightMeters": 55.3,
+    "mappedLengthMeters": 270,
+    "openedYear": 1929,
+    "gateArches": 3,
+    "floodlightMasts": 4
+  },
+  "limits": [
+    "Heights are read from photographs with the mapped outlines as scale: gate about 18 m above the street, masts about 55 m, tents about 15 m above the field, each good to about a tenth.",
+    "The inscription on the attic is shown as plain strokes, and the reliefs of athletes over the side arches are reduced to simple figures.",
+    "The rows of seats are fewer than the real ones; the inner rooms, the stairs in the stands and the street furniture are left out.",
+    "The street at the gate lies about 2 m above the field. On the flat ground of a study view the foot of the gate therefore shows 2 m of foundation."
+  ],
+  "cameras": [
+    {
+      "name": "monumental-gate-from-the-street",
+      "position": [
+        -172,
+        5.2,
+        9
+      ],
+      "lookAt": [
+        -134,
+        11.4,
+        1.4
+      ],
+      "fov": 50
+    },
+    {
+      "name": "whole-arena-from-the-north-west",
+      "position": [
+        -178,
+        92,
+        -172
+      ],
+      "lookAt": [
+        -6,
+        -4,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "pavilion-and-north-stands-from-the-field",
+      "position": [
+        8,
+        9,
+        38
+      ],
+      "lookAt": [
+        2,
+        6.5,
+        -56
+      ],
+      "fov": 62
+    },
+    {
+      "name": "south-stand-with-tents-from-the-field",
+      "position": [
+        -34,
+        8,
+        -34
+      ],
+      "lookAt": [
+        14,
+        7,
+        56
+      ],
+      "fov": 56
+    },
+    {
+      "name": "south-wall-over-the-railway",
+      "position": [
+        -46,
+        17,
+        132
+      ],
+      "lookAt": [
+        8,
+        9,
+        56
+      ],
+      "fov": 54
+    }
+  ],
+  "reviewGround": 340,
+  "terrain": {
+    "source": "GEDTM30 (CC BY 4.0), planet release terrain and Mapzen Terrain Tiles",
+    "limit": "The planet release and Mapzen terrain run from about 1 to 31 m within the arena and are plainly wrong there. GEDTM30 gives 8.5 to 9 m for the field and 10.2 to 10.8 m for the street at the gate."
+  },
+  "mapSource": "https://www.openstreetmap.org/way/25381769",
+  "state": "preview",
+  "origin": "Level of the field; the street at the gate lies about 2 m higher"
 }

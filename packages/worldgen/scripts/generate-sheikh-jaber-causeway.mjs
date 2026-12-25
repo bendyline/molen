@@ -82,17 +82,29 @@ const selected = process.argv
   ?.slice(6)
   .split(',');
 const buildAll = !selected || selected.includes(collection);
-// Heights are absolute. Review pictures of pieces that stand inland put their test ground at the
+// Heights are absolute. Review pictures of pieces that stand on land put their test ground at the
 // level of the graded site (site-grades.json); the other pieces stand in the sea or on the shore.
 const reviewGround = {
-  doha_01: 5,
+  doha_01: 5.9,
   doha_02: 2.4,
   main_01: 4,
-  main_24: 2.6,
-  main_25: 33,
+  main_02: 3.6,
+  main_06: 3.75,
+  main_17: 3.75,
+  main_24: 2.8,
+  main_25: 36,
+  ramp_06: 3.6,
+  ramp_07: 3.6,
+  ramp_09: 3.6,
+  ramp_10: 3.6,
+  ramp_11: 3.6,
   ramp_12: 3.6,
   ramp_13: 4.5,
   ramp_14: 4.5,
+  ramp_15: 3.75,
+  ramp_16: 3.75,
+  ramp_17: 3.75,
+  ramp_18: 3.75,
 };
 // The review cameras stand near sea level: lift them too where the ground is higher than they are.
 const reviewContext = (groundY) => ({
@@ -187,7 +199,7 @@ for (const section of layout.sections) {
     actualBounds: bounds,
     size,
     geometrySource:
-      'Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with Terrarium terrain samples.',
+      'Original deterministic exterior geometry from ordinary photographs and OpenStreetMap carriageways via Protomaps PMTiles, with deck heights from ICESat-2 laser passes.',
     materialMethod:
       'Shared board-formed concrete, plain concrete and painted metal with metric UVs and vertex tints.',
     sharedSurfaces: materials.flatMap((material) =>
@@ -206,7 +218,7 @@ for (const section of layout.sections) {
       groundModelY: 0,
       groundContactReviewed: draft.status === 'preview',
       groundContactBasis:
-        'The section uses absolute deck and footing heights fitted to standard Terrarium samples.',
+        'The section uses absolute deck heights from ICESat-2 laser passes and estimates between them; the footings reach below the graded ground or the sea.',
       replaceFootprint: false,
       replaceRoads: draft.replaceRoads,
       mapIdentity: { maxDistance: section.kind === 'ramp' ? 5 : 20 },
@@ -217,7 +229,7 @@ for (const section of layout.sections) {
       wikidataId: references.wikidataId,
       source: draft.source,
       notes:
-        'Placement follows the authored bounds and paired map axes. Deck elevations, pier stations and steel-span extents are visual estimates.',
+        'Placement follows the authored bounds and paired map axes. Deck heights between the laser passes, pier stations and steel-span extents are visual estimates.',
     },
     sourceGeometry: { module, export: 'buildMaster', layoutHash: hashEvidenceText(layoutBytes) },
     runtimeLodOverlay: {

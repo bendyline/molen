@@ -1,667 +1,164 @@
 {
   "format": "molen/structure-qa@1",
   "assetId": "molen.worldgen.structure.eastern_state_penitentiary",
-  "reviewedOn": "2026-12-20",
+  "status": "completed",
+  "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "inputHash": "sha256:1a1e6c0ed95b5f90ebf8e9e92991aa2f2002bb76af85a755e48c26f0f1687272",
-  "sourceHash": "sha256:1c1c3b88f3a324bef99dc82181c032bc85ab7dab748de7f6f72c7a1b125055a4",
-  "runtimeHash": "sha256:7de2ff5d84180a1d63786db77820d7b6d5bd1ade6313d0dbb5a22b252f96deb4",
-  "captureReportHash": "sha256:e7aac5618ec7ca64c7f0bfc469cb10c0cc688264784923c6e999f6db9d5c1fef",
+  "inputHash": "sha256:64c454eddd135d9babe1d79ed1c6be0e08ec909c697b44adbca2f31c0bdfbabe",
+  "sourceHash": "sha256:0f21d3dcb1ce1f754737f92316e356157a9f36176cc16c3f65d30e2c9d163598",
+  "runtimeHash": "sha256:1861090a90276250d1d0919d83b7466d0b0912f79f1f2762bd96f29db3447d32",
   "visualReview": {
     "status": "passed",
-    "captureReportHash": "sha256:e7aac5618ec7ca64c7f0bfc469cb10c0cc688264784923c6e999f6db9d5c1fef",
+    "captureReportHash": "sha256:f3d64321eaf150eb92517b9ec2e2f251a4aac6be37d31313c05c26cc8914af32",
     "inspectedFrames": [
-      "shots/turntable/angle_3.png"
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/front.png",
+      "shots/back.png",
+      "shots/barbican-entry.png",
+      "shots/entrance-depth.png",
+      "shots/portcullis-surround.png"
     ],
-    "notes": "2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (concrete on top; otherwise the smaller on the larger). In the worst of the views tried 2.67% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.37% of one changed). The earlier findings still hold. 2026-12-20: Where surfaces of different looks lay in one plane, the upper one now stands 3 cm proud through layered() (concrete on top; otherwise the smaller on the larger). In the worst of the views tried 2.67% of the picture changed look from one depth setting to the next before; nothing visible does now. The design is unchanged. The current frame listed was looked at, and pictures of the whole model from eight sides at every level were compared by machine with the version before (at most 0.37% of one changed). The earlier findings still hold. All10current portable views inspected. Built real barbican entrance air,stone floor,chamfered lintel,barred gate,recessed faux-portcullis backing/stone reveals,vents and side hatch. Source-native ground remains unmodified. Whole front/back and new close-ups retain the existing surviving prison exterior."
+    "notes": "The roofs now follow a laser survey. Broad low cellblocks lie beside narrow high ones with skylights in rows, flat roofs fill the space between them, and an eight-sided hub with a wooden guard tower, gallery and glazed cabin stands in the middle. The outer wall is higher than the low wings and rises to the north. In the turntable I see no holes, loose parts or torn faces. The gate with its barred opening is as before."
   },
   "sharedSurfaceReview": {
     "status": "passed",
-    "captureReportHash": "sha256:a8c654c8404ced6471333090afe52853fec9304193b7c7ef24c62550faa4a506",
+    "captureReportHash": "sha256:729ed1049db6095e6a70432511c821e39b910be9c1597b095f6dcaf549d7cb82",
     "inspectedFrames": [
-      "shots/shared/entrance-depth.png"
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/front.png",
+      "shots/shared/back.png",
+      "shots/shared/barbican-entry.png",
+      "shots/shared/entrance-depth.png",
+      "shots/shared/portcullis-surround.png",
+      "shots/shared/placement.png"
     ],
-    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. All10current shared-material/geographic views inspected,including north-up mapped footprint overlay and three new entrance close-ups. Stone/slate/concrete/metal bindings retained. Entrance has depth between actual iron bars and inner opaque boundary. Fixed map transform and unload pass;flat fixture is transform/material evidence,not independent terrain-data accuracy.",
-    "materialGraphs": {
-      "matgraph:molen.worldgen.material.brick": {
-        "path": "materials/brick.matgraph.json",
-        "hash": "sha256:0d83da52c63819c2636fa92d7942aaf998d11bcda0dc871ba475d82ab852cd1f"
-      },
-      "matgraph:molen.worldgen.material.concrete_plain": {
-        "path": "materials/concrete_plain.matgraph.json",
-        "hash": "sha256:084d319308d660e35652327476457a28b053525d92f59d407b38b7e28efb3030"
-      },
-      "matgraph:molen.worldgen.material.slate": {
-        "path": "materials/slate.matgraph.json",
-        "hash": "sha256:415a755f4462877200571fa4137b0c5b877310fdd3d4e6e986ff361bbcceebd1"
-      },
-      "matgraph:molen.worldgen.material.metal_painted": {
-        "path": "materials/metal_painted.matgraph.json",
-        "hash": "sha256:023f6fcdd13f0245029945a23d7238aff4b8c4ee08dc6342bbffd2f767bdea56"
-      },
-      "matgraph:molen.worldgen.material.stone_sandstone": {
-        "path": "materials/stone_sandstone.matgraph.json",
-        "hash": "sha256:2f5b48da5259f2cee9850edef58b8e502ba23c61f64dfff79eb0dfc65e20d364"
-      }
-    }
+    "notes": "With the shared materials the coursed stone of wall and gatehouse, the dark roofs and the pale skylights separate well on the sunlit and the shaded sides. The watch boxes on the corner towers keep their red brick and dark roofs."
   },
   "mediumFiReview": {
     "status": "passed",
-    "captureReportHash": "sha256:87b30ae4660557746056c1ade218e89451d6f26261def09131ed93240d9fe9e7",
+    "captureReportHash": "sha256:736f07efd00e25515b34d36aa2338b7ee4fe248a18e665c56e9f4a5f858ec623",
     "inspectedFrames": [
-      "medium-fi/skyline-noon-economy.png"
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/front.png",
+      "medium-fi/back.png",
+      "medium-fi/barbican-entry.png",
+      "medium-fi/entrance-depth.png",
+      "medium-fi/portcullis-surround.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
     ],
-    "notes": "2026-12-20: The frame listed was looked at before a last change of import order that left the model byte for byte the same, and compared by machine with the current one. The earlier findings still hold. 2026-12-20: The current frame listed was looked at. The earlier findings still hold. All22current version2frames inspected across lighting/quality,front/back,three entrance details and four forced levels. Actual air,chamfer/floor/recess survive distance simplification. Existing seven radial roofs,later infill,hub,gatehouse and perimeter retained. Synthetic neighbors are style context;native source-ground values remain unchanged."
+    "notes": "The star of cellblocks inside the square wall is clear at street, block and skyline distance, at noon and late, in both modes. The skyline level drops the flat infill roofs and the skylights, so pale ground shows between the wings there; wall, gatehouse, hub and wings stay. The view from the north shows a dark strip below the wall: the test scene's terrain patch ends there 3 to 5 m above its flat plane, and the camera looks under it."
   },
+  "captureReportHash": "sha256:f3d64321eaf150eb92517b9ec2e2f251a4aac6be37d31313c05c26cc8914af32",
   "geographicReview": {
-    "inputHash": "sha256:a8928e24d0f3a106d22549f44f8101942d5ca36727b71175fd466adaee617199",
-    "sourceHash": "sha256:1c1c3b88f3a324bef99dc82181c032bc85ab7dab748de7f6f72c7a1b125055a4",
-    "runtimeHash": "sha256:7de2ff5d84180a1d63786db77820d7b6d5bd1ade6313d0dbb5a22b252f96deb4",
+    "inputHash": "sha256:64c454eddd135d9babe1d79ed1c6be0e08ec909c697b44adbca2f31c0bdfbabe",
+    "sourceHash": "sha256:0f21d3dcb1ce1f754737f92316e356157a9f36176cc16c3f65d30e2c9d163598",
+    "runtimeHash": "sha256:1861090a90276250d1d0919d83b7466d0b0912f79f1f2762bd96f29db3447d32",
     "placementHash": "sha256:db0c833316963780d975855f2de6504dea0e9cbb1e9f479f779b019ef5598b75",
     "reviewedOn": "2026-12-25",
     "reviewedBy": "Claude",
-    "status": "pending",
+    "status": "passed",
     "placementId": "eastern-state-penitentiary",
-    "groundContactVerified": false,
+    "groundContactVerified": true,
     "approximateGeographicPreview": true,
     "report": "placement-report.json",
-    "reportHash": "sha256:5f204c0a7b93a45c9f552dedf5a9d7bb6241592c4dec76469320fbaaf9d7c0d1",
-    "notes": "The gatehouse, the hub, all cellblocks and the four corner towers lie on their mapped outlines (relation 19277077 and nine small buildings, centers 2.8 m apart); all of these now go, and the row houses across the four streets stay. The overlap is 0.85 because the perimeter wall, which the model has, is not mapped as a building. The gatehouse faces Fairmount Avenue on the south, where the ground is within 0.4 m of the model's zero. Inside the wall the ground is higher: 2.6 m above zero at the hub and 2.0 to 3.1 m along the northern cellblocks, the same within 0.3 m on the regional terrain and in the bundle's own grid. The cellblock walls are 4.2 m high to the eaves, so only 1 to 2 m of them show. The gatehouse should stay where it is, and the hub and cellblocks should stand about 2.4 m higher. Two flat roofs in the north-west yard reach out over their L-shaped walls and hang 1.5 to 2.5 m above the ground, 24 m of rim; that is the model, not the ground."
+    "reportHash": "sha256:35caab2d979b3d39fb085b4494b69316310b02688629a5d329a3c9659b1673ec",
+    "notes": "The plan covers relation 19277077 (23,074 m2) and the gatehouse, way 50193080, with an overlap of 0.87 and centers 1.0 m apart (before 0.85 and 2.8 m). Ten mapped buildings go and none is left inside. A view in the explorer had shown two of them, in the north-west and east of the yard, still standing, because the far level of the model lacked the yard buildings; it has them now, and the removal rule applied to that level takes all ten. In a new view from above the west yard no generic building stands inside the wall any more, and a view from the street behind shows the north wall closed on its sidewalk. Two sidewalks of Fairmount Avenue touch the plan for 5 and 10 m. The finding was the level of hub and cellblocks: they stood 2 to 3 m deep in the yard. The survey puts the pavement at the gate at 27.4 m and the yard at 29.3 to 30.1 m, and both terrains agree with it. On 24 December all roofs, the hub, the outer wall and the towers were set to their surveyed heights, and all walls now go 3 m below the level of the gate. Before, small roofs hung up to 2.5 m above the planet terrain and 3.1 m above the regional one, over 1 percent of the rim. Now nothing floats: the foot is at least 1.97 m and 1.87 m below the ground, and 1.85 m and 1.65 m on the ground as the viewer draws it. The gate opens at the pavement. Uncertain: the small building in the north-west corner of the yard was not standing in the survey of 2015."
   },
   "fidelityReview": {
     "target": "medium-fi",
     "status": "passed",
-    "scope": "Surviving prison exterior,radial/later cellblock masses,hub,castellated gatehouse/perimeter and physical1937barbican entrance recess. Cell interiors,city surroundings and navigable passage excluded.",
-    "notes": "Four individually inspected exact original HABS government photographs replace old CC photos and unverified visitor-map imagery:JackE.Boucher1998whole facade/barbican/reverse gate and2003aerial. Actual film borders,original captions and government photographer role are bound. New physical recess has floor,jambs,chamfered lintel,iron bars,side hatch and vents;faux portcullis now has backing behind real stone reveals and grid. It ends at an opaque inner boundary;no interior rooms or navigable prison corridor are claimed. Original footprint,levels,seven radial roofs,later infill,hub,watch boxes and placement retained. Exact recess depth,bar spacing,decay,roof junctions,unseen details,material color and2026condition remain estimates;monochrome originals do not establish color. All42current renders inspected;no source pixels embedded."
+    "scope": "Eastern State Penitentiary exterior: outer wall with corner towers, gatehouse, hub with guard tower, cellblocks and small yard buildings",
+    "notes": "Ridges, eaves, widths, wall and tower heights come from the survey: 72 percent of the built area lies within 0.5 m of it and 80 percent within 1 m. The view from the gate tower agrees with HABS photograph PA-1729-33. The gate tower is square instead of eight-sided, and the entrance barbican stands about 2.5 m too far out and is 1.3 m too low."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Laser points of 2015 and ground model of the United States Geological Survey (public domain), photographs of the Historic American Buildings Survey (works of the United States Government) and OpenStreetMap; listed in reference-rights/open-review.md."
   },
   "runtimeLodReview": {
     "status": "passed",
-    "recipeHash": "sha256:d14a58caf3d6ca5f512b5fb5d715495392417946e8063c472b8bcc136a47ad44",
+    "recipeHash": "sha256:5e167776640b0474e86e22323abeeb252a20b90cf0f0450ff8fcb9f90834cbef",
     "levels": [
       {
         "name": "skyline",
         "file": "model.skyline.glb",
-        "hash": "sha256:4c1079e76960482ab55940c2ae91b02c3df66c9d64fc5e83b606e05310eec212",
-        "bytes": 50408,
-        "gzipBytes": 10293,
-        "triangles": 628,
-        "cpuBytes": 48984,
-        "gpuBytes": 48984,
+        "hash": "sha256:b89bfdad0bcf1cfeb09a01bc1f45c0b88c31cffc44ade9609d99b5b26e9e1c0f",
+        "bytes": 76376,
+        "gzipBytes": 16518,
+        "triangles": 972,
+        "cpuBytes": 74952,
+        "gpuBytes": 74952,
         "errorMeters": 4,
         "drawCalls": 1
       },
       {
         "name": "district",
         "file": "model.district.glb",
-        "hash": "sha256:34a003048d339e0d2f7238e9ce567748b79a0ef21e9d64e5c00ba17b349954e8",
-        "bytes": 288256,
-        "gzipBytes": 64900,
-        "triangles": 3835,
-        "cpuBytes": 281024,
-        "gpuBytes": 281024,
+        "hash": "sha256:bbc508afd10e4fe0ed678f1f886aaf842d17296c16a398304fd5775d2dfab6df",
+        "bytes": 285004,
+        "gzipBytes": 69139,
+        "triangles": 3825,
+        "cpuBytes": 277724,
+        "gpuBytes": 277724,
         "errorMeters": 1.4,
         "drawCalls": 6
       },
       {
         "name": "street",
         "file": "model.street.glb",
-        "hash": "sha256:a75457a2cea97698cfcf948f0a664ad9d9b4d7a5f4bb6e1039db6d3b5ec4c7f1",
-        "bytes": 751880,
-        "gzipBytes": 146053,
-        "triangles": 9786,
-        "cpuBytes": 744592,
-        "gpuBytes": 744592,
+        "hash": "sha256:ff73504efe7805bf9a3f31666c166801420c8dd3bd43e18734d5e94b668c2de6",
+        "bytes": 867532,
+        "gzipBytes": 173928,
+        "triangles": 11293,
+        "cpuBytes": 860228,
+        "gpuBytes": 860228,
         "errorMeters": 0.4,
         "drawCalls": 6
       },
       {
         "name": "closeup",
         "file": "model.closeup.glb",
-        "hash": "sha256:95f0537d347436699cfa55d43dc68c823a19a8d588dc5fb69e4ad9887af3ad5e",
-        "bytes": 3055452,
-        "gzipBytes": 501665,
-        "triangles": 25434,
-        "cpuBytes": 3052080,
-        "gpuBytes": 3052080,
+        "hash": "sha256:4e36898c3561b376866a93e18da263508355682351f3a495b7c0eba217fd348c",
+        "bytes": 1571648,
+        "gzipBytes": 272020,
+        "triangles": 13069,
+        "cpuBytes": 1568280,
+        "gpuBytes": 1568280,
         "errorMeters": 0,
         "drawCalls": 6
       }
-    ],
-    "notes": "622/3815/9747/25395triangles and1/6/6/6draws pass strict limits. Four levels retain actual entrance opening/floor/chamfer;nearer levels add physical bars,reveals,hatch and vents. Existing radial/infill silhouette and materials retained. Declared error budgets are authoring bounds,not a measured global error certificate."
+    ]
   },
-  "geometryValidation": {
-    "status": "passed",
-    "sourceRegeneration": "exact",
-    "sourceRuntimeVerified": true,
-    "sourceTriangles": 25395,
-    "sourceMaterials": 6,
-    "runtimeLodsVerified": 4,
-    "actualImportedEntranceChecks": [
-      {
-        "level": "skyline",
-        "triangles": 622,
-        "drawCalls": 1,
-        "controls": 16,
-        "failed": 0,
-        "controlResults": [
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": -0.55
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.11
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.55
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "chamfer preserves central headroom",
-            "pass": true
-          },
-          {
-            "name": "upper corner is actual sloping stone",
-            "pass": true
-          },
-          {
-            "name": "air continues behind bars toward inner boundary",
-            "pass": true
-          },
-          {
-            "name": "opaque inner boundary avoids invented prison interiors",
-            "pass": true,
-            "z": 98.13999938964844
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": -94.15,
-            "z": -6.55
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 101.9,
-            "z": -2.45
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 6.4,
-            "z": -102.7
-          }
-        ]
-      },
-      {
-        "level": "district",
-        "triangles": 3815,
-        "drawCalls": 6,
-        "controls": 18,
-        "failed": 0,
-        "controlResults": [
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": -0.55
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.11
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.55
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "chamfer preserves central headroom",
-            "pass": true
-          },
-          {
-            "name": "upper corner is actual sloping stone",
-            "pass": true
-          },
-          {
-            "name": "air continues behind bars toward inner boundary",
-            "pass": true
-          },
-          {
-            "name": "opaque inner boundary avoids invented prison interiors",
-            "pass": true,
-            "z": 98.13999938964844
-          },
-          {
-            "name": "actual recessed iron bars",
-            "pass": true
-          },
-          {
-            "name": "pointed faux-portcullis surround has actual depth",
-            "pass": true
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": -94.15,
-            "z": -6.55
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 101.9,
-            "z": -2.45
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 6.4,
-            "z": -102.7
-          }
-        ]
-      },
-      {
-        "level": "street",
-        "triangles": 9747,
-        "drawCalls": 6,
-        "controls": 18,
-        "failed": 0,
-        "controlResults": [
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": -0.55
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.11
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.55
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "chamfer preserves central headroom",
-            "pass": true
-          },
-          {
-            "name": "upper corner is actual sloping stone",
-            "pass": true
-          },
-          {
-            "name": "air continues behind bars toward inner boundary",
-            "pass": true
-          },
-          {
-            "name": "opaque inner boundary avoids invented prison interiors",
-            "pass": true,
-            "z": 98.13999938964844
-          },
-          {
-            "name": "actual recessed iron bars",
-            "pass": true
-          },
-          {
-            "name": "pointed faux-portcullis surround has actual depth",
-            "pass": true
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": -94.15,
-            "z": -6.55
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 101.9,
-            "z": -2.45
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 6.4,
-            "z": -102.7
-          }
-        ]
-      },
-      {
-        "level": "closeup",
-        "triangles": 25395,
-        "drawCalls": 6,
-        "controls": 18,
-        "failed": 0,
-        "controlResults": [
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": -0.55
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.11
-          },
-          {
-            "name": "entrance has real air in front of barred gate",
-            "pass": true,
-            "dx": 0.55
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": -0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 98.6,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 99.5,
-            "y": 0
-          },
-          {
-            "name": "continuous physical entrance floor",
-            "pass": true,
-            "dx": 0.6,
-            "z": 101.3,
-            "y": 0
-          },
-          {
-            "name": "chamfer preserves central headroom",
-            "pass": true
-          },
-          {
-            "name": "upper corner is actual sloping stone",
-            "pass": true
-          },
-          {
-            "name": "air continues behind bars toward inner boundary",
-            "pass": true
-          },
-          {
-            "name": "opaque inner boundary avoids invented prison interiors",
-            "pass": true,
-            "z": 98.13999938964844
-          },
-          {
-            "name": "actual recessed iron bars",
-            "pass": true
-          },
-          {
-            "name": "pointed faux-portcullis surround has actual depth",
-            "pass": true
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": -94.15,
-            "z": -6.55
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 101.9,
-            "z": -2.45
-          },
-          {
-            "name": "retained high perimeter walls",
-            "pass": true,
-            "x": 6.4,
-            "z": -102.7
-          }
-        ]
-      }
-    ],
-    "retainedMapAndTerrainFiles": [
-      "map-frame.json",
-      "terrain-grid.json",
-      "terrain-review.terrain.json",
-      "terrain-review.height.png"
-    ],
-    "embeddedImages": 0,
-    "khronosValidated": false,
-    "verification": [
-      "node content/worldgen/source/places/dr/dr4/eastern_state_penitentiary/verify-entrance.mjs"
-    ],
-    "notes": "Targeted generation/import/exact regeneration,asset integrity,strict LOD/material budgets,actual source/imported Float32 normals/winding/UVs and entrance air/floor/chamfer/backing controls pass. Five targeted HABS source-policy tests pass;the only eligibility adjustment permits the same named government photographer with an omitted final initial period. Different names,private-source credits,unbound files and missing grants are rejected. No unchanged model was regenerated or revalidated."
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/angle-3.png, medium-fi/street-noon-high.png",
+    "currentFramesInspected": 42
   },
   "limitations": [
-    "Original medium-fi surviving exterior now controlled by four individually inspected original HABS government photographs:1998front/barbican/reverse gate and2003aerial. Earlier CC photographs,museum visitor map and lithograph are excluded as current imagery controls. Not a measured survey or exact2026condition inventory.",
-    "Seven original radial wings, later infill and separate gatehouse are differentiated. Detailed decay, exact skylight counts, hidden roof joins, smaller yard partitions and service fixtures are generalized.",
-    "The 1855 hero lithograph is rejected as current form evidence; its historic central turret and rows of separate exercise yards are not restored.",
-    "Three mapped corner controls establish the perimeter; northeast corner closure, roof heights and unseen rear details remain photographic interpretations. Ground contact uses coarse host terrain, not surveyed pavement levels.",
-    "No interiors, surrounding streets, temporary visitor attractions or reference-photo textures are included. Research images remain local and are not embedded in runtime packs.",
-    "The barbican has real floor,jambs,chamfered lintel,recess and barred gate. It terminates at an opaque inner boundary;cell interiors and a navigable prison passage are excluded. Existing footprint/levels are retained;recess depth,bar spacing,vent/hatch proportions and unseen details are estimates. Monochrome originals do not establish material color."
-  ],
-  "identityMigration": {
-    "record": "content/worldgen/source/qualla-structures/batches/naming-migration.json",
-    "previousInputHash": "sha256:b8788ff75127447293ff64f1f20eea2df698ea59119ef7fcc5a3db70793f9e90",
-    "basis": "Identity-only rename; exact source/runtime/LOD/heightfield/capture bytes verified unchanged. Existing visual inspection findings retained. No new capture or changed geometry is claimed."
-  },
-  "imageryReview": {
-    "policy": "qualla-public-domain-imagery@1",
-    "status": "passed",
-    "scope": "all-model-reference-imagery",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:77b779056961e7717471ca1d8de1f464403a014db07d6321b913bad7131710b3",
-    "referenceInputHash": "6ebb91743f57ddb915e85b4adbfca02a272b55dd8257db4fc0052992e05aacc6",
-    "acceptedReferencePaths": [],
-    "auxiliaryReferencePaths": [
-      ".artifacts/reference-photos/habs-front.tif",
-      ".artifacts/reference-photos/habs-barbican.tif",
-      ".artifacts/reference-photos/habs-reverse-gate.tif",
-      ".artifacts/reference-photos/habs-aerial.tif"
-    ],
-    "imageryEvidenceHash": "sha256:dcf51864902f963c8d124f02a44aa77c6b56e446dbefa75da9da193f186b93f4",
-    "excludedHistoricalImagery": [
-      {
-        "path": "_m/d/r/4/e/eastern-state-penitentiary-solitary-wk/eastern-state-peniteniary-11-1.jpg",
-        "reason": "Earlier attribution-licensed reference excluded from current construction."
-      },
-      {
-        "path": "_m/d/r/4/e/eastern-state-penitentiary-solitary-wk/eastern-state-in-the-rain.jpg",
-        "reason": "Earlier attribution-licensed reference excluded from current construction."
-      },
-      {
-        "reason": "Earlier museum visitor map,historic lithograph and unverified supplemental images excluded as current imagery controls. OSM vectors remain factual map evidence;original HABS aerial now controls surviving broad layout."
-      }
-    ],
-    "inventoryStatus": "passed",
-    "notes": "Started with local Qualla story and32candidate records. Current published media list is empty;public-domain dog/interior/1836plan candidates do not show the surviving entrance. Old relevant selected photos require attribution and are excluded. Four exact original government HABS TIFFs were then individually inspected. Saved primary catalog,native bytes,caption index,explicit original-government public-domain grant and Boucher government role prove these actual originals;collection labels alone are insufficient. No questionable source or embedded image used."
-  },
-  "constructionReview": {
-    "status": "completed-for-bounded-medium-fi-exterior",
-    "model": "eastern_state_penitentiary",
-    "reviewedOn": "2026-10-18",
-    "inputHash": "sha256:77b779056961e7717471ca1d8de1f464403a014db07d6321b913bad7131710b3",
-    "sourceHash": "sha256:18cb0e4ebdb452bee828cf722f76176ccd0b98494c95189c9f459b80d5443424",
-    "runtimeHash": "sha256:e1f6a4373b9c39e40eb6d9c4fe28e4496268aee9072821b8b43c51f6e55d2b4b",
-    "built": [
-      "Physical deep entrance in1937barbican replacing solid block/dark panel",
-      "Stone floor,jambs and actual chamfered lintel",
-      "Recessed iron gate with air between bars",
-      "Stone reveals and iron grid in faux-portcullis surround",
-      "Small barred side hatch and two vents"
-    ],
-    "framesInspected": 42,
-    "portableFrames": 10,
-    "sharedFrames": 10,
-    "mediumFiV2Frames": 22,
-    "terrainFilesChanged": 0,
-    "mapFrameChanged": false,
-    "placementChanged": false,
-    "storyWrites": 1,
-    "triangles": [
-      622,
-      3815,
-      9747,
-      25395
-    ],
-    "drawCalls": [
-      1,
-      6,
-      6,
-      6
-    ],
-    "limits": "Four individually inspected exact original HABS government photographs replace old CC photos and unverified visitor-map imagery:JackE.Boucher1998whole facade/barbican/reverse gate and2003aerial. Actual film borders,original captions and government photographer role are bound. New physical recess has floor,jambs,chamfered lintel,iron bars,side hatch and vents;faux portcullis now has backing behind real stone reveals and grid. It ends at an opaque inner boundary;no interior rooms or navigable prison corridor are claimed. Original footprint,levels,seven radial roofs,later infill,hub,watch boxes and placement retained. Exact recess depth,bar spacing,decay,roof junctions,unseen details,material color and2026condition remain estimates;monochrome originals do not establish color. All42current renders inspected;no source pixels embedded.",
-    "completedStorySync": {
-      "linkedStories": 1,
-      "writtenArticles": 1,
-      "repeatChanges": 0
-    }
-  }
+    "The gate tower is simplified to a square, and the barbican keeps its earlier place and height.",
+    "Skylight counts, the windows of the passages at the hub and all colors are estimates.",
+    "Ruined roofs are shown whole, and trees and rubble in the yard are left out."
+  ]
 }

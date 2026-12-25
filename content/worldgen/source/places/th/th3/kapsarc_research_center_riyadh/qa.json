@@ -1,0 +1,162 @@
+{
+  "format": "molen/structure-qa@1",
+  "assetId": "molen.worldgen.structure.kapsarc_research_center_riyadh",
+  "status": "pending",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "inputHash": "sha256:da023ab1c6e59ba230b68b4f771ab63fb5ec56e278fdc2237a183c4c0aaa9cc9",
+  "sourceHash": "sha256:08dbe90adb484650cb4eb043ca557298626169a834349ae64aff4c41b0cc67b0",
+  "runtimeHash": "sha256:0b34d886c17e53bc19b07e633269178e700809d35be11179bcb17a6aaf1fa1d8",
+  "visualReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:c9a14b85e0be8b37148dad42564ff767ae9f05bf964e4307bcf72a1e274c36a1",
+    "inspectedFrames": [
+      "preview.png",
+      "shots/turntable/angle_0.png",
+      "shots/turntable/angle_1.png",
+      "shots/turntable/angle_2.png",
+      "shots/turntable/angle_3.png",
+      "shots/roof-cells-from-the-east.png",
+      "shots/court-under-the-canopies.png",
+      "shots/leaning-walls-from-the-south.png",
+      "shots/perforated-east-front.png"
+    ],
+    "notes": "White, many-sided cells spread from a central court, each with a faceted roof that climbs to the point of a triangular light court. The outer walls lean outwards under a dark band, with patches of dark three- and four-sided openings. In the court, white ceilings hang between dark steel beams on trunks with arms. The turntable shows no holes, torn faces or loose parts."
+  },
+  "sharedSurfaceReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:809e987d0c8931e2ab1a9fcbf6c85b338e7d3798912e985cd0b468218419cd83",
+    "inspectedFrames": [
+      "shots/shared/angle-0.png",
+      "shots/shared/angle-1.png",
+      "shots/shared/angle-2.png",
+      "shots/shared/angle-3.png",
+      "shots/shared/roof-cells-from-the-east.png",
+      "shots/shared/court-under-the-canopies.png",
+      "shots/shared/leaning-walls-from-the-south.png",
+      "shots/shared/perforated-east-front.png"
+    ],
+    "notes": "With the shared materials roofs and sunny walls are off-white and shaded walls are cool grey. Openings, roof band and steel stay dark and clear. Panel joints are thin and even; on a few twisted walls some joint lines fade out near the top. The solar panels on southern slopes read as mid grey."
+  },
+  "mediumFiReview": {
+    "status": "passed",
+    "captureReportHash": "sha256:02e51992bc24b6a8f8f667f578825dbf65e806b4f8cf22fc96cd845704e99a5f",
+    "inspectedFrames": [
+      "medium-fi/street-noon-economy.png",
+      "medium-fi/street-noon-high.png",
+      "medium-fi/street-late-economy.png",
+      "medium-fi/street-late-high.png",
+      "medium-fi/block-noon-economy.png",
+      "medium-fi/block-noon-high.png",
+      "medium-fi/block-late-economy.png",
+      "medium-fi/block-late-high.png",
+      "medium-fi/skyline-noon-economy.png",
+      "medium-fi/skyline-noon-high.png",
+      "medium-fi/skyline-late-economy.png",
+      "medium-fi/skyline-late-high.png",
+      "medium-fi/silhouette.png",
+      "medium-fi/roof-cells-from-the-east.png",
+      "medium-fi/court-under-the-canopies.png",
+      "medium-fi/leaning-walls-from-the-south.png",
+      "medium-fi/perforated-east-front.png",
+      "medium-fi/transition-skyline.png",
+      "medium-fi/transition-district.png",
+      "medium-fi/transition-street.png",
+      "medium-fi/transition-closeup.png"
+    ],
+    "notes": "The standard street camera of the test scene stands on a roof and shows only panels and a light court, at noon and late in both modes. The own cameras at street height show walls, band, openings and court clearly at noon. At block distance the roof cells and light courts stay, but the wall openings drop out; at skyline distance the cluster of white cells remains. The transition frames keep the outline."
+  },
+  "captureReportHash": "sha256:c9a14b85e0be8b37148dad42564ff767ae9f05bf964e4307bcf72a1e274c36a1",
+  "fidelityReview": {
+    "target": "medium-fi",
+    "status": "passed",
+    "scope": "KAPSARC main complex exterior: tall roof cells with light courts, leaning perforated walls, and the court under its steel canopies; the six-sided building to the west, paths and gardens stay with the map",
+    "notes": "Cell plan, light courts, grooves and low canopies follow an open aerial photograph of 2024 whose camera was solved. The lean of the walls, dark band, panel size, density of the openings, steel trunks and framed openings match four open photographs taken on the ground. The true place of each wall opening is not copied, and the pleats of the court ceilings are left out."
+  },
+  "imageryReview": {
+    "status": "passed",
+    "sourceRecord": "reference-rights/open-review.md",
+    "notes": "Five Wikimedia Commons photographs under CC0, CC BY 3.0, CC BY 4.0 and CC BY-SA 4.0 for the appearance, OpenStreetMap way 327776820 for the outline, published facts from Wikipedia for dates and floor area."
+  },
+  "runtimeLodReview": {
+    "status": "passed",
+    "recipeHash": "sha256:0f6b7e12b0787fb57076138072d5345bd1cec2e680e9b251415222e2062d7626",
+    "levels": [
+      {
+        "name": "skyline",
+        "file": "model.skyline.glb",
+        "hash": "sha256:0d2e5fbae2129eb6ac59a22728c7ddbf6d5c1cbe929b6aeb7113022f651251b9",
+        "bytes": 76188,
+        "gzipBytes": 25481,
+        "triangles": 787,
+        "cpuBytes": 73592,
+        "gpuBytes": 73592,
+        "errorMeters": 5,
+        "drawCalls": 2
+      },
+      {
+        "name": "district",
+        "file": "model.district.glb",
+        "hash": "sha256:8fcecfe0fb649ea25b9857e231a1b2772383927e0062c2cc95f3310e080c1579",
+        "bytes": 312972,
+        "gzipBytes": 119455,
+        "triangles": 3298,
+        "cpuBytes": 309192,
+        "gpuBytes": 309192,
+        "errorMeters": 2.2,
+        "drawCalls": 3
+      },
+      {
+        "name": "street",
+        "file": "model.street.glb",
+        "hash": "sha256:4fa51b44fbbc86833e9c87ef71c66198acb84add0399b9fd69dc34dd45cc43be",
+        "bytes": 1054792,
+        "gzipBytes": 410454,
+        "triangles": 11316,
+        "cpuBytes": 1048716,
+        "gpuBytes": 1048716,
+        "errorMeters": 1.2,
+        "drawCalls": 5
+      },
+      {
+        "name": "closeup",
+        "file": "model.closeup.glb",
+        "hash": "sha256:aaf7255fc649f5d33e314672fad20c0adade82c7401556d0063ab0f6f8eb475e",
+        "bytes": 2886180,
+        "gzipBytes": 1148466,
+        "triangles": 24596,
+        "cpuBytes": 2883192,
+        "gpuBytes": 2883192,
+        "errorMeters": 0,
+        "drawCalls": 5
+      }
+    ]
+  },
+  "validation": {
+    "completed": true,
+    "viewing": "Every listed frame on two labelled contact sheets, 460 px a frame; at full size: shots/shared/leaning-walls-from-the-south.png, shots/shared/roof-cells-from-the-east.png, medium-fi/court-under-the-canopies.png",
+    "currentFramesInspected": 38
+  },
+  "limitations": [
+    "Roof heights come from one aerial photograph and one photograph from the ground, good to about 2 m; the western cells are less certain.",
+    "The parts behind the western cells are hidden in the photographs; there the roof cells fill the mapped outline.",
+    "Wall openings follow the photographed size and density, not the true place of each opening.",
+    "Place and number of the steel trunks, the pleated ceilings, the granite walls of the court and the planted light courts are simplified or left out.",
+    "The open terrain varies by several meters over a court that the photographs show level."
+  ],
+  "geographicReview": {
+    "inputHash": "sha256:da023ab1c6e59ba230b68b4f771ab63fb5ec56e278fdc2237a183c4c0aaa9cc9",
+    "sourceHash": "sha256:08dbe90adb484650cb4eb043ca557298626169a834349ae64aff4c41b0cc67b0",
+    "runtimeHash": "sha256:0b34d886c17e53bc19b07e633269178e700809d35be11179bcb17a6aaf1fa1d8",
+    "placementHash": "sha256:ffe2d5664d55680483979258ddd2cf5f6be2d136236269692244ab0c1adf9caf",
+    "reviewedOn": "2026-12-25",
+    "reviewedBy": "Claude",
+    "status": "pending",
+    "placementId": "kapsarc.research.center.riyadh",
+    "groundContactVerified": false,
+    "approximateGeographicPreview": true,
+    "report": "placement-report.json",
+    "reportHash": "sha256:af7d7c9b118d4f381c02696e906b2b413b6c10ca582087b16b7250319a9c1af0",
+    "notes": "Position, size and direction are settled: the model fills the outline of OpenStreetMap way 327776820 with an overlap of 0.99 and a center offset of 0.4 m. The mapped building goes, also when the viewer decides from the far level, and no street crosses the model. The ground is not settled. The court is one level in the photographs, but the open terrain varies from about 612 to 626 m over the site, so it covers the court and the feet of some walls by up to 4 m and leaves the base bare elsewhere. The site needs a level grade at about 616.0 m, the open terrain in the middle of the court."
+  }
+}

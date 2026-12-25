@@ -1,26 +1,28 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.santa_rosa_de_la_eminencia_castle",
-  "inputHash": "sha256:fede9be5c48ae3ada8983fcab51ae5ca77869d892105456629367ab8476f1d2c",
-  "sourceHash": "sha256:5fdc54f66e207b91746fe981e9f986ebc0187fa03eb4dce5ba3ec7056cfddb9d",
-  "runtimeHash": "sha256:c49f1a77288c8b316806e84d7f8ad5cf698bb2455c4687d7489df26646e1627a",
-  "placementHash": "sha256:b7aa80ba11a50ceec84b5720a1b240ee5b30280c339effeb175402f39759985f",
+  "inputHash": "sha256:d9efc0b45d5df5ecabf3156c69a29b46c12c2321505ab541ea2008c51fd1f1e4",
+  "sourceHash": "sha256:b1295deba01255b0df9388da7b15d1e1105ca972cfd5960fa76189eef3bec12c",
+  "runtimeHash": "sha256:821c7aa028f318e44dd8c6805d9f89f707ae8cb3bfb50e81c5d238b8bb5a10b7",
+  "placementHash": "sha256:55dc5bfbaf1b8fe55f1754398e384e14b82147f045e3c3ebbb6447d830a38d1d",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "santa-rosa-de-la-eminencia-castle",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
     "placement": "santa-rosa-de-la-eminencia-castle",
     "status": "preview",
-    "datum": "terrain",
+    "datum": "sea-level",
     "heading": 0,
-    "baseElevation": 99.26,
-    "groundAtAnchor": 101.16,
-    "siteGrades": [],
-    "planM2": 873,
+    "baseElevation": 101.82,
+    "groundAtAnchor": 100.3,
+    "siteGrades": [
+      "Santa Rosa de la Eminencia Castle, La Asunción, ground at the foot of the walls"
+    ],
+    "planM2": 871,
     "footprint": {
       "mappedIdentity": null,
       "overlapIoU": 0,
@@ -38,25 +40,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.13,
-      "gapP95": 1.9,
-      "gapMax": 2.6,
-      "zeroMin": -3.81,
-      "zeroP50": -1.13,
-      "zeroMax": 2.6,
-      "floatingRimShare": 0.35
+      "gapP50": -4.77,
+      "gapP95": -1.77,
+      "gapMax": -1.17,
+      "zeroMin": -0.11,
+      "zeroP50": 2.83,
+      "zeroMax": 6.43,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
-      "baseElevation": 96.79,
-      "groundAtAnchor": 99.75,
-      "gapP50": -1.65,
-      "gapMax": 1.96,
-      "zeroMin": -5.33,
-      "zeroP50": -1.65,
-      "zeroMax": 1.96,
-      "floatingRimShare": 0.2
+      "baseElevation": 101.82,
+      "groundAtAnchor": 100.3,
+      "gapP50": -4.77,
+      "gapMax": -1.17,
+      "zeroMin": -0.11,
+      "zeroP50": 2.83,
+      "zeroMax": 6.43,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The planet tiles of October 2026 carry no buildings at this fort, so this plan has no outline to compare with; the earlier scan of the regional tiles had way 203587857 (881 m2) 98% under the model, and that outline now goes wherever the map draws it. No road touches the star-shaped plan and nothing else is mapped near it. The ground does not fit: the walls start at the model's zero, 99.3 m, and the terrain falls across the fort from south to north. The northern bastions hang 0.7 to 2.6 m in the air (up to 2.0 m on the regional terrain), while the ground buries the south side, where the gate and its stair are, by 2.2 to 3.8 m (up to 5.3 m on the regional one). It needs a level top of the hill at about 99.3 m under the walls and the stair."
+  "notes": "The fort follows way 203587857. The published tiles have no mapped building there, so none has to go. The terrain has the ridge at 101 to 103 m, which fits the hill in the photographs. The viewer's leveling of the reservoir 94 m to the west used to cut this ridge to 80.5 m. The reservoir now has its own level of 81 m, 20.8 m under the forecourt as in laser heights from space, and a shore of its own, so the hills round it stay whole. One site grade at the foot of the walls is left, 101.8 m at the gate and up to 6.5 m lower along the northern and western walls. The record stands at a fixed height of 101.82 m above the sea, the same on both terrains. Every wall ends at least 1.1 m in the ground, median 4.7 m, and no ground stands over the court. In the explorer the bastions go into the falling slope without a gap from the northeast and the west, the reservoir lies in its hollow with no cut cliffs, and from the air the fort sits on its ridge above water and town."
 }

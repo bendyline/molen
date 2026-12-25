@@ -6,37 +6,43 @@
   "collectionName": "Urban areas ranked 101–200",
   "quality": "medium-fi",
   "referenceCoordinate": {
-    "longitude": 79.088175,
-    "latitude": 21.1522444444
+    "longitude": 79.08816122607138,
+    "latitude": 21.15226761193643
   },
-  "visualBrief": "The two-storey west headhouse is a warm, long station in red sandstone, with repeated Roman arches, cream arch bands and a raised crest above the broad entrance canopy.",
+  "visualBrief": "A long two-storey front of warm sandstone, level from end to end. Round arches run along the ground floor and paired windows between pilasters above, each under a panel with carved wheels. Both ends project as pavilions with a raised block on the parapet. In the middle a stepped gable with a large clock, scrolls and the town sign rises over a wide porch of five round columns between broad corner piers.",
   "nativeAxes": {
     "up": "+Y",
-    "front": "Local +Z faces the documented west forecourt. Model X follows the railway’s approximate north–south axis.",
-    "origin": "Local model grade beneath the draft site anchor"
+    "front": "+Z faces the forecourt, about 7 degrees north of west",
+    "origin": "Front wall under the clock, at forecourt level"
   },
   "sourceFacts": {
-    "headhouseOpened": 1925,
-    "principalStoreys": 2
+    "storeys": 2,
+    "opened": "1925-01",
+    "lengthMetersMapped": 103.8,
+    "heightMetersEstimated": 19,
+    "clockDiameterMetersEstimated": 2
   },
-  "geometrySource": "Original meter-scale construction from published architectural references.",
+  "geometrySource": "Original meter-scale construction from openly licensed photographs, published facts and OpenStreetMap outlines.",
   "referencePages": [
-    "https://rb.indianrailways.gov.in/public/ourOrganization/public/pdf/2_%20Heritage%20Stations%20and%20Buildings%20%20-%20AUGUST%202025_a3221554_1759308178709.pdf#page=1",
+    "https://commons.wikimedia.org/wiki/File:Nagpur_Junction.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nagpur_Railway_Station_Stitch.jpg",
     "https://commons.wikimedia.org/wiki/File:Nagpur_Station,_Great_Indian_Peninsula_Railway,_opened_January_1925.jpg",
-    "https://www.thehitavada.com/Encyc/2025/1/16/Iconic-Nagpur-Railway-Station-building.html",
-    "https://www.indianrailwaysresult.in/railwayboard/uploads/directorate/Heritage/Indian%20Railways%20Heritage%20Listing-%20Booklet%20by%20INTACH.pdf#page=22"
+    "https://commons.wikimedia.org/wiki/File:Railway_Station_of_Orange_City.jpg",
+    "https://commons.wikimedia.org/wiki/File:Nagpur_Railway_Station_at_night.jpg",
+    "https://www.openstreetmap.org/way/1311709303",
+    "https://en.wikipedia.org/wiki/Nagpur_Junction_railway_station"
   ],
   "geographicProposal": {
-    "status": "draft",
+    "status": "preview",
     "anchor": [
-      79.088175,
-      21.1522444444
+      79.08816122607138,
+      21.15226761193643
     ],
-    "heading": -1.5707963267948966,
+    "heading": -1.6965,
     "groundModelY": 0,
-    "source": "https://www.openstreetmap.org/node/13360738966",
+    "source": "https://www.openstreetmap.org/way/1311709303",
     "sourceDocument": "site-reference.json",
-    "note": "The heritage inventory gives the coordinates of the older west headhouse. The general OSM station node 13360738966 is about 15 m away and does not establish an occupied outline. The detailed footprint, street threshold and active rail clearance remain pending."
+    "note": "Center, size and direction from the northern 104 m of OpenStreetMap way 1311709303, whose recessed front and projecting ends match the photographs. The front faces the forecourt in the west."
   },
   "runtimeLodOverlay": {
     "level": "skyline",
@@ -48,111 +54,176 @@
         "export": "buildDistrict",
         "errorMeters": 3,
         "surfaces": {
-          "cream": {
-            "slot": "wall",
-            "graph": "stone_limestone_raw",
-            "roughness": 0.83
-          },
           "stone": {
             "slot": "wall",
             "graph": "stone_sandstone",
+            "metallic": 0,
             "roughness": 0.86
           },
           "trim": {
             "slot": "trim",
             "graph": "stone_limestone_raw",
-            "roughness": 0.79
+            "metallic": 0,
+            "roughness": 0.82
           },
-          "metal": {
-            "slot": "trim",
-            "graph": "metal_painted",
-            "roughness": 0.46,
-            "metallic": 0.12
-          },
-          "concrete": {
+          "plaster": {
             "slot": "wall",
-            "graph": "concrete_plain",
-            "roughness": 0.84
+            "graph": "plaster_lime",
+            "metallic": 0,
+            "roughness": 0.86
           },
           "roof": {
             "slot": "roof",
             "graph": "membrane",
-            "roughness": 0.72
+            "metallic": 0,
+            "roughness": 0.8
+          },
+          "sign": {
+            "slot": "trim",
+            "graph": "metal_painted",
+            "metallic": 0.02,
+            "roughness": 0.55
+          },
+          "glass": {
+            "slot": "window",
+            "localRef": "palette:#ffffff",
+            "metallic": 0.05,
+            "roughness": 0.4
           }
         }
+      }
+    },
+    "surfaces": {
+      "stone": {
+        "slot": "wall",
+        "graph": "stone_sandstone",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "trim": {
+        "slot": "trim",
+        "graph": "stone_limestone_raw",
+        "metallic": 0,
+        "roughness": 0.82
+      },
+      "plaster": {
+        "slot": "wall",
+        "graph": "plaster_lime",
+        "metallic": 0,
+        "roughness": 0.86
+      },
+      "roof": {
+        "slot": "roof",
+        "graph": "membrane",
+        "metallic": 0,
+        "roughness": 0.8
+      },
+      "sign": {
+        "slot": "trim",
+        "graph": "metal_painted",
+        "metallic": 0.02,
+        "roughness": 0.55
+      },
+      "glass": {
+        "slot": "window",
+        "localRef": "palette:#ffffff",
+        "metallic": 0.05,
+        "roughness": 0.4
       }
     }
   },
   "fidelityTarget": "medium-fi",
   "fidelityStatus": "pending",
   "limitations": [
-    "The model is the 1925 station headhouse exterior. Adjacent extensions, tracks, metro and ongoing forecourt redevelopment are outside the asset. Dimensions follow historical and contemporary photos."
+    "Heights were solved from one photograph of the whole front with the mapped outline as scale; expect about 0.4 m of error for the walls and 0.6 m for the gable.",
+    "The map joins a later range of 133 m to the south end. No open photograph shows it, so it is a plain block of the mapped outline with generic openings and an assumed height of 7.3 m.",
+    "No open photograph shows the platform side; its windows repeat the rhythm of the front without the carving. The north end follows the photograph of 1925.",
+    "The picture frame under the clock is left blank and the Marathi name on the sign is only suggested. The flagpoles, the platform roofs and the locomotive in the forecourt are left out."
   ],
   "qaCameras": [
     {
-      "name": "Primary approach",
+      "name": "front-from-the-forecourt",
       "position": [
-        110,
-        45,
-        107
-      ],
-      "lookAt": [
-        0,
-        7,
-        0
-      ],
-      "fov": 39
-    },
-    {
-      "name": "Opposite elevation",
-      "position": [
-        -116,
-        44,
-        110
-      ],
-      "lookAt": [
-        0,
-        7,
-        0
-      ],
-      "fov": 40
-    },
-    {
-      "name": "Entrance and foundation",
-      "position": [
-        18,
-        9,
-        55
-      ],
-      "lookAt": [
-        0,
+        -20,
         8,
-        11
+        72
       ],
-      "fov": 42
+      "lookAt": [
+        1,
+        8,
+        0
+      ],
+      "fov": 50
+    },
+    {
+      "name": "porch-and-clock-gable",
+      "position": [
+        15,
+        4,
+        29
+      ],
+      "lookAt": [
+        -1,
+        8.6,
+        2
+      ],
+      "fov": 52
+    },
+    {
+      "name": "north-pavilion",
+      "position": [
+        -77,
+        4,
+        33
+      ],
+      "lookAt": [
+        -26,
+        7.5,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "name": "platform-side",
+      "position": [
+        -70,
+        24,
+        -58
+      ],
+      "lookAt": [
+        4,
+        5,
+        -4
+      ],
+      "fov": 46
     }
   ],
   "importOptions": {
     "optimize": false
   },
   "size": [
-    103.80000305175781,
-    17.34999930858612,
-    31.605000495910645
+    237.39947891235352,
+    25.65000009536743,
+    23.158350467681885
   ],
   "actualBounds": {
     "min": [
-      -51.900001525878906,
-      -0.12999999523162842,
-      -15.039999961853027
+      -52.45000076293945,
+      -3.9000000953674316,
+      -15.758350372314453
     ],
     "max": [
-      51.900001525878906,
-      17.219999313354492,
-      16.565000534057617
+      184.94947814941406,
+      21.75,
+      7.400000095367432
     ]
   },
   "sharedSurfaces": [
+    {
+      "ref": "matgraph:molen.worldgen.material.plaster_lime",
+      "slot": "wall",
+      "uv": "repeats"
+    },
     {
       "ref": "matgraph:molen.worldgen.material.stone_sandstone",
       "slot": "wall",
@@ -175,10 +246,10 @@
     }
   ],
   "mesh": {
-    "triangles": 3848,
-    "vertices": 7246,
-    "materials": 4,
-    "bytes": 309952,
-    "sha256": "sha256:872e0a6d3c5eb4fbaf60891f3bc6feb0d615f6c918246a95129ad7703eec418e"
+    "triangles": 10751,
+    "vertices": 20501,
+    "materials": 6,
+    "bytes": 870780,
+    "sha256": "sha256:ff1633753123eadbdec2d90bd211b8e4f9e5917a1afb101a51a40f8618f9600e"
   }
 }

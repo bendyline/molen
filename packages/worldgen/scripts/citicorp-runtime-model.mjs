@@ -725,6 +725,22 @@ function render(out, m) {
         ],
         [0.34, 0.35, 0.32],
       );
+      // The street side of the same wall, under the coping: it closes the wall where the pavement lies lower.
+      const l = Math.hypot(B[0] - a[0], B[1] - a[1]),
+        d = [((B[0] - a[0]) / l) * 0.17, ((B[1] - a[1]) / l) * 0.17],
+        A = [a[0] - d[0] - d[1], a[1] - d[1] + d[0]],
+        E = [B[0] + d[0] - d[1], B[1] + d[1] + d[0]];
+      face(
+        out,
+        'stone',
+        [
+          [E[0], floor, E[1]],
+          [E[0], street(B[0]), E[1]],
+          [A[0], street(a[0]), A[1]],
+          [A[0], floor, A[1]],
+        ],
+        granite,
+      );
       beam(
         out,
         'stone',

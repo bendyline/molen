@@ -1,0 +1,70 @@
+{
+  "format": "molen/structure-placement-review@1",
+  "assetId": "molen.worldgen.structure.w_amman_tower",
+  "inputHash": "sha256:f10156748fecf76b6eeffd76ab9314f2e4872d802f3b82805598cfefa9391247",
+  "sourceHash": "sha256:0f3ad90d3e4705c2d89b49cc23d1740089fab853efb7210ad3fcb19fce98bfe8",
+  "runtimeHash": "sha256:e46cbc4f5c73c3e7c29d48fe45a37216ef7497c091db1b088c99ad4b5904d3da",
+  "placementHash": "sha256:be7063cd2ed396f2142e75ff2c44b6d330c95ab6f1243c3b16a2020e8c041190",
+  "reviewedOn": "2026-12-25",
+  "reviewedBy": "Claude",
+  "status": "passed",
+  "placementId": "w.amman.tower",
+  "groundContactVerified": true,
+  "approximateGeographicPreview": true,
+  "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
+  "checks": {
+    "placement": "w.amman.tower",
+    "status": "preview",
+    "datum": "terrain",
+    "heading": 82.6,
+    "baseElevation": 893.38,
+    "baseReadFrom": "raw elevation data, before site grades",
+    "groundAtAnchor": 891.88,
+    "siteGrades": [],
+    "planM2": 2358,
+    "footprint": {
+      "mappedIdentity": "way/909380543",
+      "overlapIoU": 0.675,
+      "modelOutsideMapped": 0.06,
+      "centroidOffsetM": 14,
+      "buildings": [
+        {
+          "osm": "way/909380543",
+          "id": 35185281469375,
+          "areaM2": 3122,
+          "covered": 0.71
+        }
+      ]
+    },
+    "removesMappedBuilding": {
+      "replaceFootprint": false,
+      "buildingCutout": true
+    },
+    "genericBuildingsLeftInsideModel": [],
+    "roadsThroughModel": [],
+    "roadsReplaced": 0,
+    "waterShare": 0,
+    "ground": {
+      "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
+      "gapP50": -5.93,
+      "gapP95": -4.04,
+      "gapMax": -3.68,
+      "zeroMin": -0.79,
+      "zeroP50": 0.07,
+      "zeroMax": 2.32,
+      "floatingRimShare": 0
+    },
+    "groundRegional": {
+      "note": "the same on Terrarium z14",
+      "baseElevation": 893.8,
+      "groundAtAnchor": 892.24,
+      "gapP50": -5.81,
+      "gapMax": -3.15,
+      "zeroMin": -1.14,
+      "zeroP50": 0.19,
+      "zeroMax": 2.85,
+      "floatingRimShare": 0
+    }
+  },
+  "notes": "Position and heading follow OpenStreetMap way 909380543 and its long east side; the photograph from the east shows the tower south of the avenue and the Rotana Tower north of it, as on the map. No generic building is left inside the model and no road runs through it. Overlap is 0.671 only because the map tiles still hold an older outline that reaches about 40 m farther west; the current outline fits. The terrain falls about 3 m across the site, 895 to 892 m, GEDTM30 agrees within 2 to 4 m, and the walls reach 6 m below the street, so no edge floats."
+}

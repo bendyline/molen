@@ -25,3 +25,10 @@ The older model was an oval drum with a cone-shaped weave and coloured round pod
 - Two arched canopies for each bay: from the size of people in the esplanade photograph, 8 to 10 m for each arch.
 - Which third of the concourse is open and which holds kiosks: a regular pattern in place of the real one.
 - Foundations go 12.5 m below the esplanade, a round figure below the lower west ground.
+
+## Terrain correction of 2026-12-25
+
+- [ATLAS/ICESat-2 L2A Global Geolocated Photon Data (ATL03), Version 7](https://doi.org/10.5067/ATLAS/ATL03.007), T. A. Neumann and others, NASA National Snow and Ice Data Center, read 2026-12-25 through the [OpenAltimetry](https://openaltimetry.earthdatacloud.nasa.gov/) service. Licence, from NASA's catalogue record: "These data are freely, openly, and fully available to use without restrictions, provided that you cite the data". Passes of track 1037 from 2020-06-02 to 2025-08-22, heights turned from the ellipsoid to the EGM2008 geoid with the [PROJ copy](https://cdn.proj.org/us_nga_egm08_25.tif) of the public-domain NGA grid. Facts taken: the open ground west of the stadium and around the sports halls 30.0 to 31.0 m over 390 m from north to south, rising to 34 m farther north; hall roofs 44 to 46 m. No pass crosses the stadium itself.
+- The published terrain and the [Mapzen Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (source-specific open-data terms), read 2026-12-25: both older than the stadium, 42 m on the east side.
+
+The site grade "Japoma Stadium, Douala, bowl and western sports campus" uses these heights. The pitch at 31.5 m is an estimate (esplanade 42 m minus 10.5 m from the camera of the inside photograph); it lies half a meter to one meter above the measured western ground.

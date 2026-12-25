@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.watergate_complex",
-  "inputHash": "sha256:d0f15cb55cb929611f2aa1c946ea2d03b2c130fe04d47f67cabfed7b8b1dae4c",
-  "sourceHash": "sha256:babd93e9b82ca6e1685f17024dab3a0a410bd9b36069fe6f3663fe6626d7f1f0",
-  "runtimeHash": "sha256:a658aa69172c956cadb0bf3569604f3f31df3d7094022717b93fc5e2df870b01",
+  "inputHash": "sha256:60a6b0799eb517cecd610aef2ca85667e5a33e762f7dfc04aa7885d06352eca4",
+  "sourceHash": "sha256:b6a55ee155d8737171269c5357f64aaa739ea426ddd4a7cdb10623abc8796610",
+  "runtimeHash": "sha256:42b329ea56e2c3baa27eb3a3f43235e334f8c1bc53c979814ab93a73d2eecf07",
   "placementHash": "sha256:19f49d4a46b64f7c7159548822d664b5b0d65040a6ea3cf9a7b38b348018e7cd",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "watergate-complex",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -20,12 +20,12 @@
     "baseElevation": 10.28,
     "groundAtAnchor": 10.28,
     "siteGrades": [],
-    "planM2": 19924,
+    "planM2": 19401,
     "footprint": {
       "mappedIdentity": null,
-      "overlapIoU": 0.878,
-      "modelOutsideMapped": 0.12,
-      "centroidOffsetM": 2.4,
+      "overlapIoU": 0.902,
+      "modelOutsideMapped": 0.1,
+      "centroidOffsetM": 2,
       "buildings": [
         {
           "osm": "way/66417587",
@@ -119,7 +119,7 @@
         "osm": "way/26596959",
         "kind": "footway",
         "level": "ground",
-        "insideM": 21
+        "insideM": 4
       },
       {
         "id": 35184579811546,
@@ -147,25 +147,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -4.14,
-      "gapP95": 1.9,
-      "gapMax": 8.92,
-      "zeroMin": -0.63,
+      "gapP50": -4.41,
+      "gapP95": -2.32,
+      "gapMax": -1.35,
+      "zeroMin": -0.52,
       "zeroP50": 2.41,
-      "zeroMax": 5.54,
-      "floatingRimShare": 0.08
+      "zeroMax": 5.48,
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 10.52,
       "groundAtAnchor": 10.52,
-      "gapP50": -3.79,
-      "gapMax": 9.34,
-      "zeroMin": -0.15,
-      "zeroP50": 2.85,
-      "zeroMax": 6.41,
-      "floatingRimShare": 0.1
+      "gapP50": -3.97,
+      "gapMax": -0.68,
+      "zeroMin": -0.88,
+      "zeroP50": 2.84,
+      "zeroMax": 6.15,
+      "floatingRimShare": 0
     }
   },
-  "notes": "The five curved blocks follow way 66417587 and its parts (17,494 m2, overlap 0.88, centers 2.4 m apart); the outline and all parts now go. The building to the north, the Howard Johnson site across the avenue and the block to the south-east stay. Two service drives and a footpath run into the courts under the low links, up to 29 m. The blocks reach the ground everywhere: it falls from about the model's zero on the east to 5.5 m below it on the west (6.4 m on the regional terrain), and the foundation goes 6.8 m down. Two low things in the court do not: the curved arcade hangs 0.4 to 5.6 m above the ground (up to 7.0 m regional) over most of its 111 m of rim, because it ends at a fixed height, and the arrival canopy along the south wing hangs up to 8.9 m up without a base at its west end. The arcade is not on the map either. It must follow the slope of the court or go."
+  "notes": "The plan covers way 66417587 (17,494 m2) with an overlap of 0.90 and centers 2.0 m apart; that outline and 17 parts and roofs in it go, and no mapped building is left inside. Two service drives run into the courts for up to 29 m and a footpath for 4 m, as on the map. The finding was the court arcade: a ring on posts and a hotel canopy hung up to 8.9 m above the planet terrain and 9.3 m above the regional one, over 8 and 10 percent of the rim. No open source shows either, so they were taken out on 24 December. The survey shows a step in the court, from a flat curved strip at 10.4 to 10.6 m down to a terrace at 7.0 m, and an open aerial photograph shows a glazed one-storey arcade in that step. The model now has it there, with its roof at the upper and its floor at the lower level. Nothing floats any more: the foot is at least 1.35 m below the planet terrain and 0.68 m below the regional one. Three views in the explorer show the arcade in the bank between the lawn and the paved pool garden. Uncertain: the coarse terrain has a slope instead of the step, so it hides up to about 2 m of the arcade's front, and on the regional terrain it lies up to 0.8 m over the rear edge of its roof. A few mapped trees stand on that roof."
 }

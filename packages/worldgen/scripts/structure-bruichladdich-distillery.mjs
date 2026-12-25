@@ -167,11 +167,13 @@ function window(o, f, x, y, w, h, d, door = false) {
       pale,
     );
 }
+/** Depth of the walls below the floor: the courts fall by up to two metres along some buildings. */
+const FOOT = 2.6;
 function wallBody(o, b, y, h, d) {
   const p = cw(b.outline),
     warehouse = b.tags.building === 'warehouse',
     front = b.id === 'way/366391925';
-  cap(o, 'wall', p, y - 1.4, false);
+  cap(o, 'wall', p, y - FOOT, false);
   if (d > 0) cap(o, 'wall', p, y + h, true);
   for (let k = 0; k < p.length; k++) {
     const a = p[k],
@@ -208,7 +210,7 @@ function wallBody(o, b, y, h, d) {
         features.push({ x: (f.l * (i + 0.5)) / 8, y: y + 3.7, w: 1.1, h: 1.6 });
     const holes =
       d >= 2 ? features.map((q) => rect(q.x - q.w / 2, q.y, q.x + q.w / 2, q.y + q.h)) : [];
-    face(o, 'wall', rect(0, y - 1.4, f.l, y + h), holes, f);
+    face(o, 'wall', rect(0, y - FOOT, f.l, y + h), holes, f);
     for (const q of features) window(o, f, q.x, q.y, q.w, q.h, d, q.door);
     if (d >= 2 && f.l > 6) {
       B(o, 'paint', f.p(0, y + h - 0.1, 0.06), f.p(f.l, y + h - 0.1, 0.06), 0.1, 0.1, dark);
@@ -528,7 +530,7 @@ function display(o, d) {
     x,
     z,
     [
-      [y, 1.6],
+      [d === 0 ? -1.4 : y, 1.6],
       [y + 0.65, 1.85],
       [y + 1.25, 1.95],
       [y + 2, 1.55],
@@ -593,7 +595,10 @@ function display(o, d) {
     );
     cylinder(o, 'paint', [x - 1.7, y + 1.1, z + 0.6], [x - 1.7, y + 1.1, z + 0.95], 0.32, 12, dark);
   }
+  // The still and the row of barrels stand on low masonry bases, because the court falls below them.
   if (d >= 1) {
+    box(o, 'wall', [x - 1.9, -1.6, z - 1.9], [x + 1.9, y, z + 1.8], pale);
+    box(o, 'wall', [x - 10.1, -1.6, z + 1.8], [x + 10.1, 0.05, z + 2.7], pale);
     box(o, 'wood', [x - 10, 0.05, z + 1.9], [x + 10, 0.35, z + 2.6]);
     for (let i = 0; i < 12; i++) barrel(o, x - 9.2 + i * 1.67, z + 2.25, d);
   }

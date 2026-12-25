@@ -1,15 +1,15 @@
 {
   "format": "molen/structure-placement-review@1",
   "assetId": "molen.worldgen.structure.fort_orange_dutch_brazil",
-  "inputHash": "sha256:93872a916537f9bfd1da1e0d584095d8748d57a80d234784290c168fdb9997b8",
-  "sourceHash": "sha256:f63c837a4ea7e6561bcbf706e03ba21d58a172aef2d7c5efb52b59d1dd266dcb",
-  "runtimeHash": "sha256:d6fdb6fb04dbadda14746a470a1cac9d6e32a3326a2dadbfad9185821b8b653a",
+  "inputHash": "sha256:b679ed2e2165ad89c5de2c5529c5e9c3ce4222667c2ef78aaed8ebd12eec6f0a",
+  "sourceHash": "sha256:a80c7359ff18e92904528266d223886afa899a721014ecccdc60c62319a0931c",
+  "runtimeHash": "sha256:060802892cf5bdffae5b6a402c1d11bb7eb8b15dfeafad076fe55499133c493a",
   "placementHash": "sha256:989620425556f4ad2d7fc9c52206c9b61e77c668256792883046201ae906b38f",
   "reviewedOn": "2026-12-25",
   "reviewedBy": "Claude",
-  "status": "pending",
+  "status": "passed",
   "placementId": "fort-orange-itamaraca",
-  "groundContactVerified": false,
+  "groundContactVerified": true,
   "approximateGeographicPreview": true,
   "method": "The model plan, from its runtime GLB, over the OpenStreetMap buildings, roads and water of the published planet release (tiles of 2026-10-04, zoom 15, ODbL), and its lowest parts against the terrain of that release (qualla-world 2026-10, zoom 13) and against Terrarium zoom 14, both with the authored site grades. The plan drawing was looked at. Numbers are metres.",
   "checks": {
@@ -18,6 +18,7 @@
     "datum": "terrain",
     "heading": 0,
     "baseElevation": 2.79,
+    "baseReadFrom": "raw elevation data, before site grades",
     "groundAtAnchor": 4.16,
     "siteGrades": [],
     "planM2": 7361,
@@ -57,25 +58,25 @@
     "waterShare": 0,
     "ground": {
       "note": "metres; gap = lowest part near the rim minus ground (positive floats); zero = model y0 minus ground",
-      "gapP50": -1.52,
-      "gapP95": 0.3,
-      "gapMax": 0.6,
+      "gapP50": -2.72,
+      "gapP95": -0.9,
+      "gapMax": -0.6,
       "zeroMin": -4.44,
       "zeroP50": -1.22,
       "zeroMax": 0.9,
-      "floatingRimShare": 0.03
+      "floatingRimShare": 0
     },
     "groundRegional": {
       "note": "the same on Terrarium z14",
       "baseElevation": 2.21,
       "groundAtAnchor": 4.53,
-      "gapP50": -2.08,
-      "gapMax": -0.27,
+      "gapP50": -3.28,
+      "gapMax": -1.47,
       "zeroMin": -3.78,
       "zeroP50": -1.78,
       "zeroMax": 0.03,
       "floatingRimShare": 0
     }
   },
-  "notes": "The mapped fort (relation 8300930, 6420 m²) and the two roofed ranges in its court (ways 588417034 and 588417036) go, and the model has rampart, four bastions, court and both ranges in the same outline, overlap 0.979, centres 0.2 m apart. The access road ends at the north wall and does not enter. The ground opening follows the fort. Along about 17 m of the southeast bastion, at the beach, the published terrain lies 0.7 to 0.9 m below the datum and the wall ends up to 0.6 m above it, so the opening shows a gap; on the regional terrain the same wall reaches 0.27 m or more into the ground everywhere. The scarp foot of that bastion should go about 1 m deeper."
+  "notes": "The star outline covers the mapped fort with an overlap of 0.98 and the two centres lie 0.2 m apart. The mapped fort (relation 8300930) and its two courtyard ranges (ways 588417034 and 588417036) go, on the near and on the far level, and no other building is touched. The beach falls away under the southeast bastion: on the published terrain about 17 m of the scarp there hung up to 0.6 m in the air. A plain stone footing now carries the whole scarp 1.2 m deeper. The ground stands at least 0.6 m over its lowest edge on the published terrain and at least 1.5 m on the regional one, and nothing floats. In the explorer the southeast bastion runs straight down into the sand at the water's edge, and from the air the walls close with the beach all along the south side. On the land side the open terrain is higher than the real ditch and covers up to about 4.4 m of the west and northeast walls, but it stays below the parapet everywhere. The court level against the beach is an estimate from photographs, not a survey."
 }
