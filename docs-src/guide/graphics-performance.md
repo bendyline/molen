@@ -250,15 +250,18 @@ only on tiles whose lenses are within their draw distance (`updateSignals`). Ove
 those two were 51 and 17 ms of each second of a flight.
 
 A lit shader on WebGL carries every feature from the start, switched by uniforms, so that nothing is
-compiled at dusk or when quality changes. That is only cheap if a feature costs nothing while it is
-off, and three habits keep it so. No texture is read inside a loop: three's unroller writes the soft
-shadows' loops out in full, because as loops they took a fifth of the time to draw a night frame in
-which none ran, and more by day. A light that gives no light, the sun at night, has no shadow looked up. And a pixel
-works out from its own place and normal what it can (`three/lit-inputs.ts`: the fog's depth, the
-haze's ray, its place in each shadow map) in place of 18 more numbers passed from every vertex.
-Together, on an Apple M5 Max in Chrome, these took 35-42% off the time to draw a frame over Osaka by
-day and by night, in its streets and in a Seattle suburb, for the same picture. Other GPUs have not
-been measured. A material of your own that adds to the lit shaders should do the same.
+compiled at dusk or when quality changes. That is only cheap if a feature costs next to nothing while
+it is off, and four habits keep it so. The soft shadows' loops are written out in full by three's
+unroller: as loops they took a fifth of the time to draw a night frame in which none ran, and more by
+day. (It depends on the loop: the lamp field's, written out, drew no faster.) A light that gives no
+light, the sun at night, has no shadow looked up. A pixel works out from its own place and normal what
+it can (`three/lit-inputs.ts`: the fog's depth, the haze's ray, its place in each shadow map) in place
+of 18 more numbers passed from every vertex. Together, on an Apple M5 Max in Chrome, these took 35-42%
+off the time to draw a frame over Osaka by day and by night, in its streets and in a Seattle suburb,
+for the same picture. And a uniform that switches a feature starts at off: a plain `Vector4()` has a
+`w` of 1, which left the lamp field's twelve beams on, and black, until the first night, for another
+14% of a day frame over Osaka and a few percent in the suburb. Other GPUs have not been measured. A
+material of your own that adds to the lit shaders should do the same.
 
 Night lighting adds no three lights. Three's forward renderer lights every lit fragment with
 every light in the scene through the full physical model, and re-sends each light's uniforms to
@@ -550,7 +553,13 @@ coarse terrain tile, and four per finest tile, so near detail stays around the c
 A model whose near levels draw leaf cards chooses them by 160 m cells while the camera is within
 their reach, and a closed canopy gives its cards up sooner than open ground (see
 [World generation](worldgen.md), `detailCells`): over dense forest the cards, not the tree count,
-were most of the GPU's frame.
+were most of the GPU's frame. Near the ground the same cells, on WebGL, leave out ground cover past
+its reach. Judge a cut like that from the air as well as the street: at eye level leaving those
+tufts out changed almost nothing of a Seattle suburb, but from 60 m over a park in Rome it wiped the
+texture off its fields. The cells therefore reach farther with height, until the batch is drawn
+whole. They save 0.6 to 1.6 million of a street-level frame's 9 to 11 million triangles at High, for
+20 to 50 draws more; on an M5 Max that made no difference to the frame time that could be measured,
+where all of the ground cover together is 4 to 7% of it. Slower GPUs have not been measured.
 On WebGL the plants of a cell are drawn together from a distance, whatever their species: one draw
 covers every species the camera is far enough from to see at its distant level, and each of the
 others keeps its own. Over central Osaka that took a frame at High from 1,390 draws to 901 and the

@@ -231,21 +231,22 @@ export class LampField {
     this.texture.needsUpdate = true;
     const color = new THREE.Color(options.beamColor ?? '#fff1dc');
     this.beamColor = [color.r, color.g, color.b];
+    // All zero. A vector of three's own starts with a w of 1, which here means on: until the first
+    // night cleared it, every lit pixel of a day went through twelve black beams (2026-12-24: 14% of
+    // the time to draw a frame over Osaka), and a kind of lamp nobody had named shone black.
+    const off = (): THREE.Vector4 => new THREE.Vector4(0, 0, 0, 0);
     this.uniforms = {
       molenLampData: { value: this.texture },
-      molenLampAnchor: { value: new THREE.Vector4() },
+      molenLampAnchor: { value: off() },
       molenLampGrid: { value: new THREE.Vector4(0, 0, 1, this.reach) },
-      molenLampView: { value: new THREE.Vector4() },
+      molenLampView: { value: off() },
       molenLampFade: { value: new THREE.Vector4(fadeFrom, this.fadeTo, this.focusWeight, 0) },
       molenLampColor: { value: new THREE.Color(options.color ?? '#ffe1a1') },
       molenLampPalette: {
-        value: Array.from({ length: LAMP_FIELD_KINDS }, () => new THREE.Vector4()),
+        value: Array.from({ length: LAMP_FIELD_KINDS }, off),
       },
       molenLampBeams: {
-        value: Array.from(
-          { length: LAMP_FIELD_MAX_BEAMS * LAMP_FIELD_BEAM_VECTORS },
-          () => new THREE.Vector4(),
-        ),
+        value: Array.from({ length: LAMP_FIELD_MAX_BEAMS * LAMP_FIELD_BEAM_VECTORS }, off),
       },
     };
     this.reaches.fill(this.reach);
@@ -564,6 +565,8 @@ vec3 molenLampLight( vec3 viewPosition, vec3 viewNormal, float rough, vec3 f0, i
 		all( lessThan( cellAt, vec2( ${LAMP_FIELD_CELLS}.0 ) ) ) ) {
 		ivec2 cell = ivec2( cellAt );
 		vec3 lamps = vec3( 0.0 );
+		// Left as loops, unlike the soft shadows' (sun-shadow.ts): written out, sixteen copies of the
+		// lamp's sum drew no faster, by day or with the lamps lit (2026-12-24, Apple M5 Max).
 		for ( int t = 0; t < ${LAMP_FIELD_CELL_TEXELS}; t ++ ) {
 			vec4 slots = texelFetch( molenLampData, ivec2( cell.x * ${LAMP_FIELD_CELL_TEXELS} + t, cell.y ), 0 );
 			if ( slots.x < 0.0 ) break;
