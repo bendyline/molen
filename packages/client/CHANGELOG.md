@@ -1,3 +1,19 @@
+## @bendyline/molen-client [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.30...@bendyline/molen-client@0.0.31) (2026-12-26)
+
+### Bug Fixes
+
+* Content updates ([00b0595](https://github.com/bendyline/molen/commit/00b059594c43961c48110e4608213f64c81fb194))
+* Doc updates ([ad83b83](https://github.com/bendyline/molen/commit/ad83b83c6c7010dd897511ff4e624e8f15de7c80))
+* Local updates and load fixes ([60dbad4](https://github.com/bendyline/molen/commit/60dbad4e7f38f5e76d76b2eb5defa1a955e04ebb))
+* Perf updates ([b0a609c](https://github.com/bendyline/molen/commit/b0a609c6d0834cdc978f999853d5f407c707b063))
+* Updates for activities ([6becc81](https://github.com/bendyline/molen/commit/6becc819fd3e929572fea0598f0c303fdafc16bf))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.23
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+
 ## @bendyline/molen-client [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-client@0.0.29...@bendyline/molen-client@0.0.30) (2026-12-24)
 
 ### Bug Fixes

@@ -1,3 +1,10 @@
+## @bendyline/molen-pack [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-pack@0.0.23...@bendyline/molen-pack@0.0.24) (2026-12-26)
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+
 ## @bendyline/molen-pack [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-pack@0.0.22...@bendyline/molen-pack@0.0.23) (2026-12-24)
 
 

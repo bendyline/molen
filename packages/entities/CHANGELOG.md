@@ -1,3 +1,17 @@
+## @bendyline/molen-entities [0.0.29](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.28...@bendyline/molen-entities@0.0.29) (2026-12-26)
+
+### Bug Fixes
+
+* Content updates ([3b12f15](https://github.com/bendyline/molen/commit/3b12f152e1bcc22e986dbb09c528ed789b5dab49))
+* Updates for activities ([6becc81](https://github.com/bendyline/molen/commit/6becc819fd3e929572fea0598f0c303fdafc16bf))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.24
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+* **@bendyline/molen-pack:** upgraded to 0.0.24
+
 ## @bendyline/molen-entities [0.0.28](https://github.com/bendyline/molen/compare/@bendyline/molen-entities@0.0.27...@bendyline/molen-entities@0.0.28) (2026-12-24)
 
 ### Bug Fixes

@@ -1,3 +1,16 @@
+## @bendyline/molen-kernel [0.0.24](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.23...@bendyline/molen-kernel@0.0.24) (2026-12-26)
+
+### Bug Fixes
+
+* Content updates ([00b0595](https://github.com/bendyline/molen/commit/00b059594c43961c48110e4608213f64c81fb194))
+* Local updates and load fixes ([60dbad4](https://github.com/bendyline/molen/commit/60dbad4e7f38f5e76d76b2eb5defa1a955e04ebb))
+* Updates for activities ([6becc81](https://github.com/bendyline/molen/commit/6becc819fd3e929572fea0598f0c303fdafc16bf))
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+
 ## @bendyline/molen-kernel [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-kernel@0.0.22...@bendyline/molen-kernel@0.0.23) (2026-12-24)
 
 ### Bug Fixes

@@ -1,3 +1,27 @@
+## @bendyline/molen-worldgen [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.30...@bendyline/molen-worldgen@0.0.31) (2026-12-26)
+
+### Bug Fixes
+
+* Allow terrain-update SOURCES in Biome ([5c39892](https://github.com/bendyline/molen/commit/5c39892ad3280bfe0d02451fbcb00b4f9136e4c6))
+* Content reviews ([727199f](https://github.com/bendyline/molen/commit/727199f02d1ad401686dec55c692114908185387))
+* Content update ([1070ce1](https://github.com/bendyline/molen/commit/1070ce134f6283c02ea4809bf601b64967016527))
+* Content updates ([fcd8e7c](https://github.com/bendyline/molen/commit/fcd8e7c80aa7126f7f2eaea35af204bd68f10bb9))
+* Doc updates ([ad83b83](https://github.com/bendyline/molen/commit/ad83b83c6c7010dd897511ff4e624e8f15de7c80))
+* More content updates ([e4dd26d](https://github.com/bendyline/molen/commit/e4dd26d5526516e977520dbfdc51883a7cfccdc8))
+* Perf updates ([b0a609c](https://github.com/bendyline/molen/commit/b0a609c6d0834cdc978f999853d5f407c707b063))
+* Placement fixes ([8d74bfd](https://github.com/bendyline/molen/commit/8d74bfd884c6a055a33e77df1a44873f7b359a8d))
+* Review updates ([9dcd918](https://github.com/bendyline/molen/commit/9dcd918c9567e117b317907b68089c3e08481628))
+* Sidecar updates ([d1f1f23](https://github.com/bendyline/molen/commit/d1f1f23d145c31aca8fb567b1a0ac8990a04abfc))
+* Structures, perf ([9c5c330](https://github.com/bendyline/molen/commit/9c5c330ce9cb957a7491d8340b281ee2fb938971))
+
+
+### Dependencies
+
+* **@bendyline/molen-kernel:** upgraded to 0.0.24
+* **@bendyline/molen-materials:** upgraded to 0.0.23
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+* **@bendyline/molen-client:** upgraded to 0.0.31
+
 ## @bendyline/molen-worldgen [0.0.30](https://github.com/bendyline/molen/compare/@bendyline/molen-worldgen@0.0.29...@bendyline/molen-worldgen@0.0.30) (2026-12-24)
 
 ### Bug Fixes

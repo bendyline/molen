@@ -1,3 +1,10 @@
+## @bendyline/molen-materials [0.0.23](https://github.com/bendyline/molen/compare/@bendyline/molen-materials@0.0.22...@bendyline/molen-materials@0.0.23) (2026-12-26)
+
+
+### Dependencies
+
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+
 ## @bendyline/molen-materials [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-materials@0.0.21...@bendyline/molen-materials@0.0.22) (2026-12-24)
 
 

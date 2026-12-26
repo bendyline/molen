@@ -1,3 +1,10 @@
+## @bendyline/molen-schema [0.0.22](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.21...@bendyline/molen-schema@0.0.22) (2026-12-26)
+
+### Bug Fixes
+
+* Local updates and load fixes ([60dbad4](https://github.com/bendyline/molen/commit/60dbad4e7f38f5e76d76b2eb5defa1a955e04ebb))
+* Updates for activities ([6becc81](https://github.com/bendyline/molen/commit/6becc819fd3e929572fea0598f0c303fdafc16bf))
+
 ## @bendyline/molen-schema [0.0.21](https://github.com/bendyline/molen/compare/@bendyline/molen-schema@0.0.20...@bendyline/molen-schema@0.0.21) (2026-12-24)
 
 ### Bug Fixes

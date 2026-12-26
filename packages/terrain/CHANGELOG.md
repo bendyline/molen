@@ -1,3 +1,19 @@
+## @bendyline/molen-terrain [0.0.32](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.31...@bendyline/molen-terrain@0.0.32) (2026-12-26)
+
+### Bug Fixes
+
+* Content reviews ([727199f](https://github.com/bendyline/molen/commit/727199f02d1ad401686dec55c692114908185387))
+* Structures, perf ([9c5c330](https://github.com/bendyline/molen/commit/9c5c330ce9cb957a7491d8340b281ee2fb938971))
+
+
+### Dependencies
+
+* **@bendyline/molen-materials:** upgraded to 0.0.23
+* **@bendyline/molen-pack:** upgraded to 0.0.24
+* **@bendyline/molen-schema:** upgraded to 0.0.22
+* **@bendyline/molen-client:** upgraded to 0.0.31
+* **@bendyline/molen-kernel:** upgraded to 0.0.24
+
 ## @bendyline/molen-terrain [0.0.31](https://github.com/bendyline/molen/compare/@bendyline/molen-terrain@0.0.30...@bendyline/molen-terrain@0.0.31) (2026-12-24)
 
 ### Bug Fixes
